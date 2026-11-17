@@ -681,6 +681,8 @@ export async function createGatewayApp(overrides = {}) {
     }
     return config.corsOrigins.includes(origin) || config.corsOrigins.includes("*") || origin === config.publicBaseUrl;
   };
+  const isExplicitlyTrustedOrigin = (origin) => Boolean(origin) &&
+    (config.corsOrigins.includes(origin) || origin === config.publicBaseUrl);
   app.use((req, res, next) => {
     // 管理接口支持令牌；生成与媒体链的远程鉴权需和前端请求、SSE、Blob 一起迁移。
     if (config.allowRemote && config.gatewayToken && (req.path.startsWith("/api/") || req.path === "/admin")) {
@@ -693,7 +695,10 @@ export async function createGatewayApp(overrides = {}) {
     if (!SAFE_METHODS.has(req.method)) {
       const origin = String(req.headers.origin || "");
       const site = String(req.headers["sec-fetch-site"] || "");
-      if (site === "cross-site" || !isAllowedOrigin(origin)) {
+      // canvas.localhost -> 127.0.0.1:8190 在浏览器中属于 cross-site，
+      // 但它是管理员显式列入 CORS 白名单的可信入口。
+      // 其他跨站来源（包括泛匹配 *）仍不得执行写入操作。
+      if (!isAllowedOrigin(origin) || (site === "cross-site" && !isExplicitlyTrustedOrigin(origin))) {
         res.status(403).json({ ok: false, error: { message: "跨站请求被拒绝" } });
         return;
       }
@@ -1085,20 +1090,30 @@ export async function createGatewayApp(overrides = {}) {
     if (!config.hive0ServiceUrl) {
       throw new HttpError("Hive0 服务接口未配置，无法重启 Canvas Lab", { status: 503, code: "hive0_unavailable" });
     }
+    // 重启 canvas-lab.target 会立即终止当前 Gateway 进程；先检查 helper，
+    // 再向浏览器返回「已受理」，避免重启成功却出现网络错误。
     try {
-      const response = await fetch(`${config.hive0ServiceUrl}/__hive/services/canvas-lab/restart`, {
-        method: "POST",
-        signal: AbortSignal.timeout(90000),
+      const probe = await fetch(`${config.hive0ServiceUrl}/__hive/helper`, {
+        signal: AbortSignal.timeout(3000),
       });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok || data.ok === false) {
-        throw new HttpError(data.error || "Hive0 重启 Canvas Lab 失败", { status: response.status === 409 ? 409 : 502, code: "restart_failed", details: data });
-      }
-      res.json({ ok: true, ...data });
+      if (!probe.ok) throw new Error(`Hive0 helper HTTP ${probe.status}`);
     } catch (error) {
-      if (error instanceof HttpError) throw error;
       throw new HttpError(`无法联系 Hive0 服务接口：${error.message}`, { status: 503, code: "hive0_unreachable" });
     }
+    res.status(202).json({ ok: true, restarting: true });
+    setTimeout(() => {
+      void fetch(`${config.hive0ServiceUrl}/__hive/services/canvas-lab/restart`, {
+        method: "POST",
+        signal: AbortSignal.timeout(90000),
+      }).then(async (response) => {
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || data.ok === false) {
+          logger.error(`Hive0 重启 Canvas Lab 失败：${data.error || `HTTP ${response.status}`}`);
+        }
+      }).catch((error) => {
+        logger.error(`无法联系 Hive0 重启 Canvas Lab：${error.message}`);
+      });
+    }, 150).unref();
   });
 
   app.post("/api/system/shutdown", (req, res) => {

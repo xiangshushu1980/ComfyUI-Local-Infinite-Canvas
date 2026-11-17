@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import http from "node:http";
 import fsp from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -17,6 +18,8 @@ let mock;
 let gateway;
 let server;
 let baseUrl;
+let helper;
+let helperRestartCalls = 0;
 
 before(async () => {
   tempDir = await fsp.mkdtemp(path.join(os.tmpdir(), "comfyui-security-test-"));
@@ -27,6 +30,19 @@ before(async () => {
   }
   mock = createMockComfyServer({ port: 0, delayMs: 10, quiet: true });
   await mock.start();
+  helper = http.createServer((req, res) => {
+    res.setHeader("Content-Type", "application/json");
+    if (req.method === "GET" && req.url === "/__hive/helper") {
+      res.end(JSON.stringify({ ok: true }));
+    } else if (req.method === "POST" && req.url === "/__hive/services/canvas-lab/restart") {
+      helperRestartCalls += 1;
+      res.end(JSON.stringify({ ok: true }));
+    } else {
+      res.writeHead(404).end(JSON.stringify({ error: "not found" }));
+    }
+  });
+  helper.listen(0, "127.0.0.1");
+  await new Promise((resolve) => helper.once("listening", resolve));
   gateway = await createGatewayApp({
     allowRemote: true,
     gatewayToken: token,
@@ -35,7 +51,8 @@ before(async () => {
     dataDir: path.join(tempDir, "data"),
     outputDir: path.join(tempDir, "data", "outputs"),
     publicBaseUrl: "http://127.0.0.1:18199",
-    corsOrigins: ["http://localhost:3000"],
+    hive0ServiceUrl: `http://127.0.0.1:${helper.address().port}`,
+    corsOrigins: ["http://localhost:3000", "http://canvas.localhost"],
     maxUploadBytes: 64,
     maxTotalUploadBytes: 96,
   });
@@ -56,6 +73,7 @@ after(async () => {
   }
   if (server?.listening) await new Promise((resolve) => server.close(resolve));
   await mock?.stop();
+  if (helper?.listening) await new Promise((resolve) => helper.close(resolve));
   if (tempDir) await fsp.rm(tempDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 });
 
@@ -100,6 +118,43 @@ test("health, generation and media stay compatible while management routes accep
   assert.equal(headerAuth.status, 200);
   const bearerAuth = await fetch(`${baseUrl}/api/tasks`, { headers: { authorization: `Bearer ${token}` } });
   assert.equal(bearerAuth.status, 200);
+});
+
+test("trusted canvas.localhost cross-site writes work, unlisted origins still fail", async () => {
+  const heartbeat = (origin, site = "cross-site") => fetch(`${baseUrl}/api/session/heartbeat`, {
+    method: "POST",
+    headers: {
+      "x-gateway-token": token,
+      "content-type": "application/json",
+      "sec-fetch-site": site,
+      ...(origin ? { origin } : {}),
+    },
+    body: JSON.stringify({ id: "gateway-origin-regression" }),
+  });
+
+  const trusted = await heartbeat("http://canvas.localhost");
+  assert.equal(trusted.status, 200);
+  assert.equal((await trusted.json()).ok, true);
+
+  for (const origin of ["http://evil.example", "http://localhost:4009", undefined]) {
+    const rejected = await heartbeat(origin);
+    assert.equal(rejected.status, 403, String(origin));
+    assert.equal((await rejected.json()).error.message, "跨站请求被拒绝");
+  }
+});
+
+test("Canvas Lab restart acknowledges before asking helper to stop its own Gateway", async () => {
+  const previousCalls = helperRestartCalls;
+  const response = await fetch(`${baseUrl}/api/system/restart-canvas-lab`, {
+    method: "POST",
+    headers: { "x-gateway-token": token, origin: "http://canvas.localhost", "sec-fetch-site": "cross-site" },
+  });
+  assert.equal(response.status, 202);
+  assert.deepEqual(await response.json(), { ok: true, restarting: true });
+  for (let attempt = 0; attempt < 30 && helperRestartCalls === previousCalls; attempt += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  }
+  assert.equal(helperRestartCalls, previousCalls + 1);
 });
 
 test("setup diagnostics require the management token and never echo secrets or local paths", async () => {
