@@ -1,0 +1,60 @@
+{
+  "status": "PUBLISHED_IMAGES_ONLY_MARKDOWN_PLUGIN_UNSUPPORTED",
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "preNodeCount": 47,
+  "postNodeCount": 53,
+  "existingNodesPreserved": true,
+  "connectionsPreserved": true,
+  "newNodeIds": [
+    "war96-007-depth",
+    "war96-007-confidence",
+    "war96-007-graybox-main",
+    "war96-007-graybox-top",
+    "war96-007-views",
+    "war96-007-da3-top"
+  ],
+  "images": [
+    {
+      "nodeId": "war96-007-depth",
+      "sourcePath": "native_run_01/depth.png",
+      "sourceSha256": "b91758eb26df1ac766fd92c38684f4eac4c2f40b691adc9e36dea1d556469851",
+      "previewJpegSha256": "a7c45f630f5df6b655e63d58b3dc5244561b4a3712b8e7410a7c5f7f45dea98e"
+    },
+    {
+      "nodeId": "war96-007-confidence",
+      "sourcePath": "native_run_01/confidence.png",
+      "sourceSha256": "f510dc7195b85d4d53c1181d1c48fe957b582c49a9eaf80f5f10fdfce50d4a92",
+      "previewJpegSha256": "a745068e9b64f11e11d7698d4f1156e16b17a8d57364f44910dddb1000765e7a"
+    },
+    {
+      "nodeId": "war96-007-graybox-main",
+      "sourcePath": "blender_run_03/graybox_main.png",
+      "sourceSha256": "982e3729c6eddcc87ed715b9d5a83cb800c3df1a8f27f25bb830867cb616ca0e",
+      "previewJpegSha256": "273fa5bc099962b49c57054b78e4057aeddba36bf60f742fa599f2f3dcbde54d"
+    },
+    {
+      "nodeId": "war96-007-graybox-top",
+      "sourcePath": "blender_run_03/graybox_top.png",
+      "sourceSha256": "0117911fcb69e999292ca099e5b76f8a1d84e374468fa425d4374085f3dcafe2",
+      "previewJpegSha256": "7bf4fe7b0e1da3a8c04600287b76eda7bd261dadcac30e41392cf78e284488f2"
+    },
+    {
+      "nodeId": "war96-007-views",
+      "sourcePath": "blender_run_03/comparison-contact-sheet.png",
+      "sourceSha256": "4012a181d301fd5c93bb7a3e6d6c594eb1cfb31d5b0926fcaccaa86fd4b5c85b",
+      "previewJpegSha256": "6de081531b8124c1f2ac5eecbe4ecf5a298c79e503e23505dc6a1089c00985a0"
+    },
+    {
+      "nodeId": "war96-007-da3-top",
+      "sourcePath": "blender_run_03/da3_top.png",
+      "sourceSha256": "535649365fef621a42935f06b8ee30de55f9cfc4b32a223e0a2a48fe7c9233f5",
+      "previewJpegSha256": "03a62a68db3e3dcc78908e9d22d8206205de5d053793d2527d63362cfa47e782"
+    }
+  ],
+  "viewportSet": true,
+  "mainMarkdownNodeCreated": false,
+  "markdownBlocker": "Canvas Agent nodeTypeSchema does not accept markdown:doc; browser can create manually",
+  "noAdditionalTitleOrIdTxt": true,
+  "browserPixelReverified": false,
+  "claims": "DA3 mono GLB visible-surface + independent X1 heuristic Blender graybox, not unified metric scene"
+}

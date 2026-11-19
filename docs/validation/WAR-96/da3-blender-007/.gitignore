@@ -1,0 +1,9 @@
+# 007 original media, Blender binary projects and session logs remain on Eric; SHA in manifest.
+**/*.png
+**/*.jpg
+**/*.jpeg
+**/*.glb
+**/*.blend
+**/*.blend1
+**/*.log
+**/__pycache__/

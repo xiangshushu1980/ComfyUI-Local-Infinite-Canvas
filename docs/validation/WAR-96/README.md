@@ -1,0 +1,120 @@
+# WAR-96｜《错过的钥匙》Scene Layout B0/B1 基线验证
+
+- 日期：2026-11-18；机器：Eric（WSL + Windows Blender 5.2.3 LTS）
+- Linear：WAR-96；任务状态：执行基线完成，等待用户视觉审阅。
+- 工作范围：B 结构化提案优先；A 单张图片仅后续选择性对照。无人物或人物代理、Rig、动作、H3、ComfyUI、付费 API、GPU、模型下载、生产源代码修改。
+- **证据属性**：低模程序化代理技术验证，不是正式 Director Plan 或影片质量验收。
+
+## 一、已接受的技术决策
+
+B：剧本空间约束→Agent 结构化 Scene Proposal→复用 Eric 现有 production.layout.compile_layout→单一 Blender .blend→主视/反打/俯视+遮罩+轮廓。场景图与米制假设在批准前只是提案；所有相机从同一三维场景输出。
+
+本次首测仅做房间、北墙长桌、东墙门洞、纸叠、蓝色文件夹、钥匙 K；不运行 A 图片参考路线。depth、normal、精细模型及角色留待后续，不能把独立 AI 正反打当作同一空间的证据。
+
+## 二、输入和编译事实
+
+- 提案：run1/proposal.json，SHA-256 c9fc07d58676b21cde3910dcb2bc510cbd607ff8a51de64ac5333587b5e8853f。
+- **候选假设，不是剧本事实**：房间 5.0×4.0×2.8m、墙厚 0.12m；北墙桌 2.0×0.80×0.75m、中心 (0,1.40)；东墙门净宽 0.90m、高 2.05m、中心 Y=-0.55m，无门扇。X 东、Y 北、Z 上。
+- 编译源：run1/layout.json，SHA-256 ad40d45fe3c2d6ea9eae4f9aa52a14b281ff2b537b4124da9d20590048484400。
+- 编译结果：run1/compiled-scene.json，SHA-256 f9ce8cf9cb074098056736a4e7f166a94217454749d7c9f27fe7720f5815d748。
+- 稳定实体 ID：north_table、paper_stack、blue_folder、key_K。桌用 ground support + world relative_to + rectangular lane clearance，三件静物用桌面 support_on 锚点。
+- 房壳与东门洞由独立最薄参数化构建脚本添加；不属于现有 relation compiler 对物件的完整 mesh 几何检查。
+- **重要工程边界**：本次 manifest、geometry profiles 仅绑定自行定义的程序化 proxy 几何，尚无 3D production ready manifest、经实际资产测量的 profile 或正式身份卡。只调用既有 Python 编译器和校验接口，没有把这种 proxy 伪装成可投产资产流程。
+
+## 三、实际运行、失败和修订
+
+使用现有 Blender MCP pool 私有租约执行 bpy 脚本，未直启 Blender executable、未改配置或用户前台场景。Cycles CPU，640×400，RGB 各 5 samples；遮罩色块各 1 sample。原始场景 run1/scene.blend 保存后在同一 MCP 会话中重开，成功核对实例 ID 和编译变换。
+
+**B0 失败证据（保留）：**run1 的三张 RGB 过曝；近纯白像素比例主视 99.5414%、反打 100%、俯视 77.6887%。虽然遮罩可清晰区分桌、纸、蓝夹、钥匙，RGB 不能算视觉通过。
+
+**B1 有界修订（独立版本）：**只调整 area light 700→80、world background strength 0.7→0.32、exposure 0→-2.1，反打机位移至 (0,1.86,2.54)，35→26mm 以改善看见桌面。所有物体 mesh 顶点签名、位置与旋转保持不变，复核成功。run2/main.png、reverse.png、top.png 的近纯白像素比例均为 0。实际人工观察：主视和反打能辨识三件静物并呈左右对应反转；俯视能看到房间、北桌、门洞与道具；但低采样噪声明显、钥匙小，不构成导演视觉质量 PASS。
+
+| 检查 | 本案观测 | 判定 |
+| --- | --- | --- |
+| 实例与编译变换 | 四个编译实例与实际 Blender 变换一致 | 有限 PASS |
+| 桌支撑地面 | AABB 底面距 Z=0 为 0m | 有限 PASS |
+| 纸叠/蓝夹/钥匙支撑 | 三件 AABB 底部距桌面顶部 0m，XY 在桌面内 | 有限 PASS，不是 full-mesh 接触/物理稳定证明 |
+| 东墙门洞 | 生成开口净宽 0.90m | 有限 PASS，无门扇 |
+| 指定矩形 lane | 桌边缘和 lane 平面间隙 0.10m | 有限 PASS，不是全程路径连通证明 |
+| 角色排除 | 无人物、代理或 Rig | PASS |
+| B0 RGB 视觉可读性 | 严重过曝 | FAIL，完整保存 |
+| B1 三视与色块遮罩 | 来自同一 .blend；RGB 可读，噪声明显 | 有限 PASS |
+| B1 轮廓图 | 从遮罩做二维边缘提取 | 可用的轮廓预览，并非真实 hidden-edge |
+| B1 保存重开 | 同一 MCP 会话重开后检查 mesh 签名 | 有限 PASS，不是独立新进程复核 |
+| full-mesh 碰撞、真实资产身份、完整通路、depth/normal、真实用户审阅、A 图片效果 | 未验证 | UNKNOWN |
+
+**技术告警：**两次成功执行的 MCP 会话在断开清理时都报告 Windows PowerShell SIGTERM 警告。B1 第一次客户端初始化卡住，终止自己的隔离会话后第二次成功。不得描述为“生命周期全绿”；未关闭或操作用户前台 Blender。
+
+**遮罩精度边界：**semantic color mask 是 Blender 材质发光色预览，可能受色彩管理影响，不是可用于像素级检测的 integer Object ID AOV。outline 是从遮罩边缘推导的二维可见轮廓，不是隐藏面线框或独立图像模型。
+
+## 四、证据与哈希
+
+| 文件 | SHA-256 |
+| --- | --- |
+| run1/scene.blend | 7d6d00a9451c62e7657584dcfc2877cbea844a2fc355fd1f3b2be9a5e311b33b |
+| run2/scene.blend | 4f1379486f678a5017a11ef0ca029f37ae6285f340a4830e14a575e626f72aa3 |
+| run2/contact-sheet.png | 7669e1c846ae1325289853bc9255319b8ae63bea9c6a5a81f320a0cc02a9049e |
+| run2/scene-report.json | d49766ec95447d6760ecbd9a32b1ab36c939246c2cc1be2e5d0ae34cbd99418e |
+
+run1/scene-build-report.json、run1/image-qc.json、run2/image-qc.json、MCP 会话 JSON、日志、所有 RGB/遮罩/轮廓原图与两版 scene.blend 均留在 Eric 的 docs/validation/WAR-96/；scripts/ 下为原始 Python 执行/审计脚本。run2/contact-sheet.png 包含 3×3 九张图的单张审阅拼图。目录 .gitignore 排除本地二进制 PNG/blend/log（并未删除），文档/脚本仍在工作树，**没有 commit/push 或异机备份**。运行脚本拒绝覆盖旧 run1/run2，后续实验须新版本路径。
+
+## 五、结论及审阅门控
+
+第一版 **B 静态基线技术可行（限定）**：在不新增外部大型依赖的情况下，让现有关系编译器提供可追溯物体位置，再从同一 Blender 场景生成可编辑灰盒和多视角审阅材料。此结论仅涉及**从结构化约束进入 Blender 的能力**，并不说明 Agent 自主布局的美学合理性、图片理解或专业导演构图已通过。
+
+下一步：用户先审阅 run2/contact-sheet.png 的比例、桌面布置和反打可读性；若同意，再择一张可用的场景创意参考图，单独执行可控 A 提案对照，比较与 B 相同身份/约束下的布局合理性、修订量与成本。不在本任务中自动改 production Schema、Director Skill、Canvas Agent，WAR-35/37/42 不受影响。
+
+
+## 六、2026-11-18 · 已发布到真实 Canvas Lab 画布（用户请求）
+
+用户要求直接把 WAR-96 结果放到画布，缺少专门节点时使用 TXT 和图片节点。按 Eric docs/agent/canvas-agent-remote-control-20261112.md 的正式入口，使用 Canvas Agent 已连接的网页画布与 `POST /api/tools` → `canvas_apply_ops`（不经模型生成工具）。
+
+- 目标画布 Project ID：`BjDW-xgNb_3E5WpH1QZj3`，即已存 WAR-37／WAR-42 审阅节点的真实画布；本次未新建或覆盖项目。
+- 只追加 **9 个 native image 节点**（三视：main/reverse/top × RGB/semantic_color_mask/outline）和 **2 个 native text 节点**（判定与局限），统一前缀 `war96-b1-review-20261118-`；布局在旧节点右侧 x≈3180–4300，y≈75–1700。
+- 图片来源 `run2/*.png`，发布时转为 640×400 JPEG data URL 并记录原 PNG SHA-256 / 实际发布 JPEG SHA-256。此举是画布原生图片导入，**不是新图片生成**；Eric 原 PNG 和 .blend 保留不变。
+- 写入前后调用 `canvas_get_state` 复核：节点 **12→23**，11 个新增 ID 均存在，原有 12 节点的 ID、类型、标题、位置、metadata 逐项保持不变，连接数不变。Canvas viewport 移到新审阅区域 `{x:-1400,y:-15,k:0.55}`。
+- 所有新节点标记 `studyOnly=true`、`formalApproval=false`、`candidateVerdict=REVIEW_PENDING`。图像工具回读只保留 data URL 前缀并截断，**无法用 API 独立还原浏览器实际展示的完整 JPEG 字节**，所以不得称像素级 UI 展示复核通过。
+- **原始调用、全部 ID、文件哈希与核对证明**：`canvas-publication.json`，SHA-256 `0e0cb97f77a2a28abd36d097e5f9a1584d7c58ff911f6d65dcf1a17340d1c8f5`；可复核脚本 `scripts/publish_to_canvas.py`。
+- 未更新 WAR-37／42 原节点，未触碰其正式批准/候选状态，未修改 Canvas Agent 生产代码；研究文档和脚本仍仅 Eric 本地，尚未 Git commit/push。
+
+**下一门控**：用户直接在 Canvas 上审阅真实三视、遮罩及物件比例与位置，提出局部修订；画布展示不意味着自动通过 Scene Layout 的美学、角色走位或导演质量验证。A 单图提案对照仍未获授权。
+
+
+## 七、2026-11-18 · A1 单张图片引导布局（新增的真实能力检验）
+
+用户批准进入「图片→Scene Proposal」下一轮；依据 `image-guided-a1/README.md`，使用现有本地 Qwen Image 2.1（`qwen-image-v1/general`）只生成 **1 张 1024×576 / seed 96111802** 的办公室参考图，PNG SHA-256 `ee02e80157f45940b6825a2c1ce89b3a13981095bc13ac9a47cf943e888846ca`，单次提交完成后 gpu:0 租约由执行 Codex 显式释放。另起只读 Codex **只附上图片，不给原提示词与剧本**，视觉提取为 **7 类物体、8 条候选关系**（含一条可能反向的前后关系）。
+
+**可见进步**：桌、椅、柜、搁板、纸和蓝色平物构成比例较自然的办公室。**关键失败**：视觉 Agent 判断门与桌处在同一面后墙，不能证明《错过的钥匙》的北桌/东门；银色钥匙 K 无法从像素可靠识别。绝对方位、隐藏面和米制尺度未知，不能因原生成提示词提到了钥匙而将其写成「图片中观察到」。
+
+后置判定：`image-guided-a1/scene-proposal-a1.json` SHA-256 `a61d730f6c1b27a5b42dc776cf3c1a4b3321a8ebed964f26333faf33af1c3d2e`；`image-guided-a1/comparison-a1.json` SHA-256 `5410682c8dd9c36d3d09800c6630f36c404da31f24e177f4e94a4fe098bcc9f6`。**`COMPOSITION_ONLY_NOT_APPROVED_FOR_BLENDER`**，不误将图片的创意合理性当作剧本空间真值，不再跑旧 B0 实验。
+
+已按用户 Canvas 工作方式向同一画布追加 **1 图片 + 2 文本**（23→26 节点），原 B1 和 WAR-37/42 节点保持不变；发布凭据 `image-guided-a1/canvas-publication-a1.json` SHA-256 `9c4e593a972d3774c0c854a2041cd35c482cb4d04b65f3c528a5d48747a45673`。下一门控请用户在画布直接判断图片布局与东门/K 冲突后是**定向改一张图**，还是先由剧本约束纠偏得到融合版 Proposal；两者都尚未执行。当前未修改 Director Plan 及正式 Canvas 工具/3D 生产代码。
+
+
+## 八、方案 X / X1 首轮一致性参考体（2026-11-18／19）
+
+用户进一步确认：图像生粗三维模型的作用是提供**位置、体块比例及多视角几何一致性参照**，不要求直接成为 Blender 生产资产；三张独立生成的正反打/顶视不作为主线，而是从共享三维参考产生多个视角。详细执行记录及原始代码、截图、OBJ、SHA 见 **`consistency-x1/README.md`**。
+
+结果分开判定：现成 DA3 Base 权重和 `depth-guided-scene-layout` Skill 已在 Eric，**不需要安装/再造**；但本轮 ComfyUI 当时只有约 7.9GiB GPU 空闲，DA3 新样本没有提交/输出。CPU 备选版本已利用 A1 图片可见物体与粗 ROI 估计，生成「原图同墙门、无钥匙」与「剧本纠偏东门、补 K」两套**假设的盒体 OBJ**；各套从同一体块输出四机位 RGB/8bit/16bit 深度。此为 CPU NumPy Ray-AABB 渲染，**既不是 DA3 图像深度，也不是 Blender 原生 Z 渲染**。Blender MCP 受 Blender 5.2 compositing 兼容和连接初始化影响未形成可验证 .blend。Canvas Lab 已追加 4 图 + 1 TXT（26→31），保留旧节点。最重要的缺口仍是**从原图自动恢复可信的尺寸、位置及可核验的 DA3 GLB 并让 Blender 摆位**，不能将本阶段算为方案 X 最终完成。
+
+## 七、X2（2026-11-19）：布局约束的真实 Qwen 单图及 Canvas
+
+本轮获得用户对 X2 的明确实验授权，沿 X1 结构化剧本融合布局制作 CPU 北上俯视/西南主透视控制图，实际核验 Qwen Image 2.1 `general` 双参考输入，通过 Eric 4090 上的真实 Hive 租约与原生 ComfyUI API **仅生成一张** 1024×576 / 8 step / seed 96111802 的图片。PNG SHA-256 `f1d7904f099b0d711d27d8c8566f04a61841a8e3bec07921c37e29087267e5f5`。前置 workflow wrapper 缺真实 Codex host ID 而在提交前退出；随后原生 API 一次成功，租约已释放，历史失败证据全部保存。未 H3、未改生产代码。
+
+真实图像与先前 A1 逐项复核：北桌与东侧正交墙的唯一门可辨，桌面白纸/蓝夹/唯一银钥匙 K 可见，次要家具、通道基本可读；但 CG 感比 A1 强，单张图不证明 3D/米制/隐藏面与真反打，且两轮 prompt 发生变化，不是严格因果消融。**X2 图像级有限 PASS，用户正式审阅待办，WAR-96 仍 In Progress。**
+
+新增 Canvas Lab 原画布控制图/说明 31→37、真实图与对照/说明 37→41，回读确认原全部节点及连线均未变，预览不是独立浏览器像素复核。**详细权威证据**：`controlled-x2/README.md`；原 workflow、权重 SHA、图片源和原始历史与 Canvas 发布清单均在同目录。仍仅 Eric 本地、没有 Git commit/push。
+
+## 八、2026-11-19 · Canvas 实验编号与 X1 显存阻塞复盘
+
+用户要求画布里每组测试有**唯一递增的数字**，能通过数字指代实验，并单独显示大号数字和标题。本轮使用正式 Canvas Agent API 仅追加 TXT，不改生产代码：**001–006 六组，原 41 节点 → 53 节点（12 张新 TXT）**；原节点/连接原位保留并经 API 回读核对。**007 预留给下一个独立实验**。权威注册表与发布脚本：`canvas-index/experiment-number-registry-v1.json`、`canvas-index/publish_index_v1.py`；背景与后续编号规则：`canvas-index/README.md`。编号仅在当前共用画布内唯一，不等同 Linear Issue ID。
+
+同时复盘上一轮 DA3 Base“显存不足”：X1 **没有 DA3 推理 OOM**，是空闲显存约 7.9 GiB 小于保守的 15 GiB 门槛，于申请 Hive 租约和提交前主动停止。之后 X2 验证 ComfyUI 存在大量空闲模型缓存，队列空、Hive 无其他租约，持本任务 Hive gpu:0 租约使用正式 `POST /free` 后空闲显存恢复约 17.3 GiB、再到 22.3 GiB，Qwen 单张运行成功并释放租约。此前 X1 没做缓存清理，因此不能据 X1 的数值断言 DA3 Base 在 24GiB 4090 上无法运行。至于 X1 当时的实际显存组成，没有精确历史进程快照，不能宣称 100% 就是相同缓存。**应按模型实际显存需求评估，勿沿用对所有模型一刀切的 15 GiB 阈值**。ChatGPT→DCR 直接运行仍须使用真实 Hive 租约；旧 Comfy Skill runner 因缺 Codex/Pi host ID 曾在提交前失败，X2 经原生 API + Hive 真租约实现，不得伪造 host ID。详细证据保存在 `controlled-x2/README.md` 与上述编号索引文档。
+
+## 九、007 / X3：真实 DA3 Base 深度/GLB → Blender（2026-11-19）
+
+沿用 006/X2 冻结 Qwen 场景图（SHA `f1d7904f…e5f5`），不重新抽图、不运行 H3。经 Hive 真 `gpu:0` 租约、ComfyUI 0.44 与本机已有 DA3 Base fp16 mono 504px 单次提交成功，得到真实 `depth.png`、`confidence.png`、`surface.glb`；结束后 queue 空且 lease 确认释放。GLB 142,802 顶点/281,980 三角形，为 **单图可见表面**，非完整房间或米制尺度；手工 ROI 可见地板／北墙、东墙近垂直，桌面近水平（详见目录分析 JSON）。
+
+Blender MCP 已实际导入 GLB，并在独立 `.blend` 中把其参考集合与 X1 冻结剧本融合白模分开，完成主视／反打／俯视双组 6 张实际渲染。前两版 GLB 预览坐标错误、一次 MCP 初始化超时与清理 SIGTERM 均保留；第三版修复后保存成功。白模的北桌、东门、纸／蓝夹／唯一 K 及支撑是 **X1 结构化脚本约束**，不是 DA3 对单图自主恢复的身份或可信米制几何。DA3 反打显现折面、缺面，隐藏面与同一物理 3D 布局一致性未通过；Blender 原生 Z/整数 ID 与独立摄像机重投影未测。
+
+已通过正式 Canvas Agent 向同一画布追加 007 的 6 个图像节点（47→53），旧节点/连线完整保留；未新增独立编号/标题 TXT。**正式 Agent 尚不支持创建 Markdown 插件主节点**，用户可在浏览器手动创建后将 007 标题/摘要放进去；该展示阻塞不影响技术测试结果。实验编号注册表升级：007 已分配、下一个 008。完整 SHA、工作流、Hive/Comfy/Blender/Canvas 原始证据及最终评价：**`docs/validation/WAR-96/da3-blender-007/README.md`**；本轮仍保持 WAR-96 In Progress，无生产代码/Skill 修改。

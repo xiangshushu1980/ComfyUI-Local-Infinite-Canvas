@@ -1,0 +1,159 @@
+{
+  "blend_file": {
+    "bytes": 8420495,
+    "path": "blender_scene_007.blend",
+    "sha256": "c4e0ce3c03d8bc3b58d2f31a43e9103df974f2fa6f2ce4b2eb932ce388fa3ae6"
+  },
+  "da3_glb_meshes": 1,
+  "da3_reference": {
+    "glb_faces_count": 281980,
+    "glb_mesh_bbox_after_preview": [
+      [
+        4.38355,
+        -2.04035,
+        -0.79241
+      ],
+      [
+        9.41835,
+        2.51879,
+        3.53494
+      ]
+    ],
+    "glb_vertex_count": 142527,
+    "native_units": "unknown",
+    "orientation_method": "two DA3 visible plane normals, user-visible preview not calibrated",
+    "preview_scale": 5.0,
+    "registered_to_graybox": false,
+    "sha256": "455eb9d5dda43a1940791f42c0dfacf89da1f8942c3b56477cea9b7838ec272e",
+    "source": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-96\\da3-blender-007\\native_run_01\\surface.glb",
+    "translation_world_x": 8
+  },
+  "east_door_bbox_m_assumed": [
+    [
+      2.4,
+      -0.93,
+      0.0
+    ],
+    [
+      2.43,
+      -0.03,
+      2.05
+    ]
+  ],
+  "editable_proxy_objects": 19,
+  "folder_bbox_m_assumed": [
+    [
+      -0.34,
+      1.485,
+      0.75
+    ],
+    [
+      0.06,
+      1.775,
+      0.775
+    ]
+  ],
+  "graybox_ids": [
+    "room_floor",
+    "room_west",
+    "room_back_north",
+    "room_east_lower",
+    "room_east_upper",
+    "room_east_header",
+    "east_door",
+    "north_table",
+    "table_leg_0_0",
+    "table_leg_0_1",
+    "table_leg_1_0",
+    "table_leg_1_1",
+    "visitor_chair",
+    "west_cabinet",
+    "west_shelf",
+    "documents",
+    "blue_folder",
+    "key_K"
+  ],
+  "key_bbox_m_assumed": [
+    [
+      0.18,
+      1.76,
+      0.75
+    ],
+    [
+      0.34,
+      1.82,
+      0.765
+    ]
+  ],
+  "key_count": 1,
+  "layout_coordinates": "X east, Y north, Z up; inherited X1 agent hypotheses",
+  "one_blender_scene": "Scene",
+  "outstanding": [
+    "No exact DA3->metric room correspondence",
+    "No GLB hidden wall/door depth",
+    "No model-authored isolated key_K mesh",
+    "No independently validated camera re-projection",
+    "Proxy positions are frozen X1 script assumptions, not recovered by DA3"
+  ],
+  "paper_bbox_m_assumed": [
+    [
+      -1.28,
+      1.42,
+      0.75
+    ],
+    [
+      -0.82,
+      1.7,
+      0.785
+    ]
+  ],
+  "renders": [
+    {
+      "bytes": 463247,
+      "file": "graybox_main.png",
+      "sha256": "982e3729c6eddcc87ed715b9d5a83cb800c3df1a8f27f25bb830867cb616ca0e"
+    },
+    {
+      "bytes": 473483,
+      "file": "graybox_reverse.png",
+      "sha256": "efd957a072cd23c10bd5cb0714310333816884b614f1fe47dfb4ad98371257f7"
+    },
+    {
+      "bytes": 383389,
+      "file": "graybox_top.png",
+      "sha256": "0117911fcb69e999292ca099e5b76f8a1d84e374468fa425d4374085f3dcafe2"
+    },
+    {
+      "bytes": 455968,
+      "file": "da3_front.png",
+      "sha256": "1ab6e72c1a51951ee5ce9d70b76397da19eaeed3e8123f2af661ba4d0832dfd7"
+    },
+    {
+      "bytes": 513077,
+      "file": "da3_reverse.png",
+      "sha256": "03dd993cf64ba60c5a496d4065825fceffcef74712901679e23d405112b6f7b8"
+    },
+    {
+      "bytes": 381619,
+      "file": "da3_top.png",
+      "sha256": "535649365fef621a42935f06b8ee30de55f9cfc4b32a223e0a2a48fe7c9233f5"
+    }
+  ],
+  "support_bottom_minus_table_top_m_assumed": {
+    "blue_folder": 0.0,
+    "documents": 0.0,
+    "key_K": 0.0
+  },
+  "table_bbox_m_assumed": [
+    [
+      -1.53,
+      1.22,
+      0.67
+    ],
+    [
+      0.57,
+      1.98,
+      0.75
+    ]
+  ]
+}

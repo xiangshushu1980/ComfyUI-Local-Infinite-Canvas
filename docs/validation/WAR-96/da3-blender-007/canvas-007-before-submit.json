@@ -1,0 +1,102 @@
+{
+  "status": "about_to_submit_once",
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "preNodeCount": 47,
+  "preNodeIds": [
+    "war37-normal-BjDW-xgN-beat",
+    "war37-normal-BjDW-xgN-shot01",
+    "war37-normal-BjDW-xgN-shot02",
+    "war37-normal-BjDW-xgN-shot03",
+    "war37-normal-BjDW-xgN-shot04",
+    "war37-normal-BjDW-xgN-story",
+    "war42-blender-link-smoke-20261118",
+    "war42-r2-failed-preview-shot02-f18",
+    "war42-r2-failed-preview-shot02-f35",
+    "war42-r2-failed-preview-shot03-f41",
+    "war42-r2-failed-preview-shot03-f61",
+    "war42-r2-provisional-review-failed-20261118",
+    "war96-b1-review-20261118-rgb-main",
+    "war96-b1-review-20261118-rgb-reverse",
+    "war96-b1-review-20261118-rgb-top",
+    "war96-b1-review-20261118-semantic_color_mask-main",
+    "war96-b1-review-20261118-semantic_color_mask-reverse",
+    "war96-b1-review-20261118-semantic_color_mask-top",
+    "war96-b1-review-20261118-outline-main",
+    "war96-b1-review-20261118-outline-reverse",
+    "war96-b1-review-20261118-outline-top",
+    "war96-b1-review-20261118-summary",
+    "war96-b1-review-20261118-limits",
+    "war96-a1-review-20261118-concept",
+    "war96-a1-review-20261118-observations",
+    "war96-a1-review-20261118-review",
+    "war96-x1-consistency-20261118-image-comparison",
+    "war96-x1-consistency-20261118-fused-comparison",
+    "war96-x1-consistency-20261118-fused-top",
+    "war96-x1-consistency-20261118-fused-front-depth",
+    "war96-x1-consistency-20261118-notes",
+    "war96-x2-controlled-20261119-perspective-input",
+    "war96-x2-controlled-20261119-topdown-input",
+    "war96-x2-controlled-20261119-perspective-review",
+    "war96-x2-controlled-20261119-topdown-review",
+    "war96-x2-controlled-20261119-notes",
+    "war96-x2-controlled-20261119-comparison",
+    "war96-x2-result-20261119-output",
+    "war96-x2-result-20261119-comparison",
+    "war96-x2-result-20261119-summary",
+    "war96-x2-result-20261119-method",
+    "canvas-lab-experiment-heading-001",
+    "canvas-lab-experiment-heading-002",
+    "canvas-lab-experiment-heading-003",
+    "canvas-lab-experiment-heading-004",
+    "canvas-lab-experiment-heading-005",
+    "canvas-lab-experiment-heading-006"
+  ],
+  "plannedNodeIds": [
+    "war96-007-depth",
+    "war96-007-confidence",
+    "war96-007-graybox-main",
+    "war96-007-graybox-top",
+    "war96-007-views",
+    "war96-007-da3-top"
+  ],
+  "sourceFiles": [
+    {
+      "nodeId": "war96-007-depth",
+      "sourcePath": "native_run_01/depth.png",
+      "sourceSha256": "b91758eb26df1ac766fd92c38684f4eac4c2f40b691adc9e36dea1d556469851",
+      "previewJpegSha256": "a7c45f630f5df6b655e63d58b3dc5244561b4a3712b8e7410a7c5f7f45dea98e"
+    },
+    {
+      "nodeId": "war96-007-confidence",
+      "sourcePath": "native_run_01/confidence.png",
+      "sourceSha256": "f510dc7195b85d4d53c1181d1c48fe957b582c49a9eaf80f5f10fdfce50d4a92",
+      "previewJpegSha256": "a745068e9b64f11e11d7698d4f1156e16b17a8d57364f44910dddb1000765e7a"
+    },
+    {
+      "nodeId": "war96-007-graybox-main",
+      "sourcePath": "blender_run_03/graybox_main.png",
+      "sourceSha256": "982e3729c6eddcc87ed715b9d5a83cb800c3df1a8f27f25bb830867cb616ca0e",
+      "previewJpegSha256": "273fa5bc099962b49c57054b78e4057aeddba36bf60f742fa599f2f3dcbde54d"
+    },
+    {
+      "nodeId": "war96-007-graybox-top",
+      "sourcePath": "blender_run_03/graybox_top.png",
+      "sourceSha256": "0117911fcb69e999292ca099e5b76f8a1d84e374468fa425d4374085f3dcafe2",
+      "previewJpegSha256": "7bf4fe7b0e1da3a8c04600287b76eda7bd261dadcac30e41392cf78e284488f2"
+    },
+    {
+      "nodeId": "war96-007-views",
+      "sourcePath": "blender_run_03/comparison-contact-sheet.png",
+      "sourceSha256": "4012a181d301fd5c93bb7a3e6d6c594eb1cfb31d5b0926fcaccaa86fd4b5c85b",
+      "previewJpegSha256": "6de081531b8124c1f2ac5eecbe4ecf5a298c79e503e23505dc6a1089c00985a0"
+    },
+    {
+      "nodeId": "war96-007-da3-top",
+      "sourcePath": "blender_run_03/da3_top.png",
+      "sourceSha256": "535649365fef621a42935f06b8ee30de55f9cfc4b32a223e0a2a48fe7c9233f5",
+      "previewJpegSha256": "03a62a68db3e3dcc78908e9d22d8206205de5d053793d2527d63362cfa47e782"
+    }
+  ],
+  "markdownMainPluginNode": "BLOCKED: nodeTypeSchema accepts only image/text/config/video/audio",
+  "doNotCreateStandaloneTitleTxt": true
+}

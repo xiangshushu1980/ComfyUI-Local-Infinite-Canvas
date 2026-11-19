@@ -2,10 +2,10 @@
   "schemaVersion": "2.0",
   "projectId": "BjDW-xgNb_3E5WpH1QZj3",
   "sourceRegistry": "experiment-number-registry-v1.json",
-  "lastAllocated": 6,
-  "nextSequence": 7,
+  "lastAllocated": 7,
+  "nextSequence": 8,
   "assignmentPolicy": "monotonically increasing project-local experiment numbers; permanent, never reuse; additions within an existing experiment retain the same number",
-  "currentPresentation": "one native text heading per experiment with embedded three-digit number",
+  "currentPresentation": "001–006 one native text heading per experiment; 007 six media images published but Markdown main node blocked by Canvas Agent nodeTypeSchema",
   "pre": "reflow-v2/pre-title-nodes.json",
   "verification": "reflow-v2/post-verification.json",
   "versionOneHistoricalNotOverwritten": true,
@@ -122,6 +122,26 @@
       "legacyNumericNodeId": "canvas-lab-experiment-number-006",
       "legacyNumericNodeStatus": "removed_after_snapshot",
       "headingFontSizePx": 32
+    },
+    {
+      "no": 7,
+      "key": "WAR-96-X3-DA3-BLENDER",
+      "issue": "WAR-96",
+      "title": "007 · WAR-96｜X3 DA3→Blender\n单图深度、GLB 与共享白模多视角",
+      "mainMarkdownNodeId": null,
+      "mainMarkdownStatus": "BLOCKED_CANVAS_AGENT_NODE_TYPE_SCHEMA",
+      "mainMarkdownExpectedContentPath": "../da3-blender-007/README.md",
+      "mediaPublished": true,
+      "memberNodeIds": [
+        "war96-007-depth",
+        "war96-007-confidence",
+        "war96-007-graybox-main",
+        "war96-007-graybox-top",
+        "war96-007-views",
+        "war96-007-da3-top"
+      ],
+      "evidencePath": "../da3-blender-007/canvas-publication-007.json",
+      "formalApproval": false
     }
   ]
 }

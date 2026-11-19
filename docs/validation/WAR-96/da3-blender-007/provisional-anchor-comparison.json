@@ -1,0 +1,52 @@
+{
+  "method": "Orientation from manually selected DA3 floor/east wall normal; scale fitted to desk item X separations; XYZ translation fitted to 3 desk item centers",
+  "scale_fitted_m_per_DA3_unit": 5.189656,
+  "translation_m": [
+    1.14315,
+    0.42098,
+    -0.05243
+  ],
+  "anchor_residual_m_assumed": {
+    "paper_stack": [
+      0.00272,
+      0.05437,
+      0.00219
+    ],
+    "blue_folder": [
+      -0.00862,
+      0.01315,
+      -0.00062
+    ],
+    "key_K": [
+      0.0059,
+      -0.06752,
+      -0.00158
+    ]
+  },
+  "door_center_frozen_layout": [
+    2.415,
+    -0.48,
+    1.025
+  ],
+  "door_center_approx_da3_fit": [
+    2.49628,
+    0.43427,
+    1.01285
+  ],
+  "door_residual_m_assumed": [
+    0.08128,
+    0.91427,
+    -0.01215
+  ],
+  "door_y_gap_to_key_comparison": {
+    "frozen_layout_m_assumed": 2.27,
+    "da3_projected_with_desk_scale_m_assumed": 1.2882
+  },
+  "not_a_valid_metric_test": true,
+  "warnings": [
+    "reference-layout.json belongs to X1 fused hypotheses, not proven X2 scene meter truth",
+    "Single-view DA3 has no calibrated camera pose/metric scale; samples are manual pixel ROIs",
+    "Door panel ROI and model wall planes cannot prove actual opening topology",
+    "Visualize disagreement only; errors in assumed meters are NOT physical reconstruction error"
+  ]
+}

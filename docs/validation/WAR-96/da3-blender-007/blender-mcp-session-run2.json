@@ -1,0 +1,14 @@
+{
+  "task": "WAR-96-007",
+  "transport": "existing isolated Blender MCP pool",
+  "stage": "SUCCESS",
+  "errors": [],
+  "preflight": {
+    "isError": false,
+    "sample": "[TextContent(type='text', text=\"Scene 'Scene' | 1 camera, 1 light, 1 mesh | active Cube | selected Cube | mode OBJECT\\n\\nShowing 3 of 3 (name | type | location | size | hidden | children):\\nCube | mesh | at (0.0, 0.0, 0.0) | size 2.0x2.0x2.0\\nLight | light | at (4.08, 1.01, 5.9)\\nCamera | camera | at (7.36, -6.93, 4.96)\", annotations=None, meta=None)]"
+  },
+  "result": {
+    "isError": false,
+    "sample": "[TextContent(type='text', text='Code executed successfully: 15:15:21 | INFO: Data are loaded, start creating Blender stuff\\n15:15:21 | INFO: Blender create Mesh node 0\\n15:15:21 | INFO: glTF import finished in 0.10s\\nInfo: Saved as \"blender_scene_007.blend\"\\nWAR96_007_BLENDER_OK {\"blend_sha256\": \"6da6cd9574e1022cb155af054125ebcc2e39ebe337db73d29ca947116aa3d143\", \"graybox_objects\": 19, \"DA3_vertices\": 142527, \"key_count\": 1, \"support\": {\"documents\": 0.0, \"blue_folder\": 0.0, \"key_K\": 0.0}, \"renders\": 6}\\n', annotations=None, meta=None)]"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "available_vram_bytes": 24064688128,
+  "comfyui_version": "0.44.0",
+  "input_source": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/controlled-x2/native_run_01/output-00.png",
+  "lease_id": "cc32342c-925b-49f6-9da2-c4a7d85b56dd",
+  "mode": "mono",
+  "model": "depth_anything_3_base.safetensors",
+  "queue_pending": 0,
+  "queue_running": 0,
+  "resolution": 504,
+  "scope": "single_image_not_metric_not_multiview",
+  "source_sha": "f1d7904f099b0d711d27d8c8566f04a61841a8e3bec07921c37e29087267e5f5"
+}
