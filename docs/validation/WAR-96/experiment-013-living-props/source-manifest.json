@@ -1,0 +1,50 @@
+{
+  "experimentNo": 13,
+  "purpose": "replay frozen 011 Qwen/DA3 evidence, rebuild Blender in two separately published stages",
+  "newQwenInference": false,
+  "newDa3Inference": false,
+  "sourceExperimentNo": 11,
+  "sourceFiles": {
+    "request-frozen.json": {
+      "sourceSha256": "8a8bd04a784556ddcf543010b2f2103b481c833fcaad32bddc0e05060f539b55",
+      "013Sha256": "e859a7842f862958b9bb7b631e69a693d2ed8ddc791b82bc3cb83b01a9742e32",
+      "byteIdentical": false
+    },
+    "semantic-observations.json": {
+      "sourceSha256": "7827ebeb2526de4991ebea39d30cfcfff0b30882a32174a79ec7c0acf66859ce",
+      "013Sha256": "45ce8895cb733dc5a2b9ab5174a1f9082cf918d79b89740915c329d0830ce711",
+      "byteIdentical": false
+    },
+    "scene-proposal.json": {
+      "sourceSha256": "5a7dbb172ea591cd35cacae10a32b7b5d22c41b3c1c6c299257f362ae94f63a2",
+      "013Sha256": "90ee50d274fd67f6d895ead6f97762fce604711a210bda2113d007db6bf2fffa",
+      "byteIdentical": false
+    },
+    "scene-proposal-v1-support-corrected.json": {
+      "sourceSha256": "024e139d605f6c3f590178c77b43f35b93be9952d576feea58724dc8d19f0d5c",
+      "013Sha256": "eba42f3555fbbe99d9b76de3afd09450b64b248d8420805e520e980143e7090c",
+      "byteIdentical": false
+    },
+    "qwen_source.png": {
+      "sourceSha256": "1ac48c010c6924cc863b2ec87d97235767dac6d138c8b70d840e6c17fa0ff045",
+      "013Sha256": "1ac48c010c6924cc863b2ec87d97235767dac6d138c8b70d840e6c17fa0ff045",
+      "byteIdentical": true
+    },
+    "da3_run_01/depth.png": {
+      "sourceSha256": "95a5b71ec2a367aa6ef4981c0f2bb8071f5da27ae91c4a7c1f0ccee6ed8b689b",
+      "013Sha256": "95a5b71ec2a367aa6ef4981c0f2bb8071f5da27ae91c4a7c1f0ccee6ed8b689b",
+      "byteIdentical": true
+    },
+    "da3_run_01/confidence.png": {
+      "sourceSha256": "cb63cf15fe8da5280f25d0739504db12d15c9cb6036041cdc174104b71f98ffa",
+      "013Sha256": "cb63cf15fe8da5280f25d0739504db12d15c9cb6036041cdc174104b71f98ffa",
+      "byteIdentical": true
+    },
+    "da3_run_01/surface.glb": {
+      "sourceSha256": "7b0ee40c8b0be1b003656f6d2938f419426ed1ce3b797fb0d4c82cbde0f2e411",
+      "013Sha256": "7b0ee40c8b0be1b003656f6d2938f419426ed1ce3b797fb0d4c82cbde0f2e411",
+      "byteIdentical": true
+    }
+  },
+  "createdAtUtc": "2026-11-19T14:58:49.236304+00:00"
+}

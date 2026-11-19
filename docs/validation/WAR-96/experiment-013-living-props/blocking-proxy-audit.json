@@ -1,0 +1,84 @@
+{
+  "experimentNo": 13,
+  "stageId": "S6_proxy_review",
+  "utc": "2026-11-19T15:01:14.913909+00:00",
+  "status": "LIMITED_PROXY_PASS_WITH_IMAGE_CONFLICT",
+  "pixelSourceStatus": "PARTIAL_IMAGE_PASS_WITH_GAPS",
+  "imagePromptFailures": [
+    "remote/magazine occlusion order reversed: image shows remote ON magazine, prompt asked remote partly UNDER"
+  ],
+  "metricRecoveryClaim": false,
+  "tableSupportChecks": [
+    {
+      "id": "tv_remote",
+      "initialContactDeltaM": -0.0,
+      "contactSource": "ASSUMED_MAGAZINE"
+    },
+    {
+      "id": "magazine",
+      "initialContactDeltaM": 0.0,
+      "contactSource": "ASSUMED_TABLE"
+    },
+    {
+      "id": "bowl",
+      "initialContactDeltaM": 0.0,
+      "contactSource": "ASSUMED_TABLE"
+    }
+  ],
+  "supportOrRouteIssues": [],
+  "assumedPersonRadiusMeters": 0.27,
+  "assumedDoorWidthM": 0.93,
+  "assumedRoute": [
+    [
+      2.6,
+      1.1
+    ],
+    [
+      2.03,
+      1.1
+    ],
+    [
+      2.03,
+      -1.38
+    ],
+    [
+      1.55,
+      -1.38
+    ]
+  ],
+  "proxyRouteSamples": 146,
+  "simplifiedObstacles": [
+    [
+      "table",
+      0,
+      0,
+      0.775,
+      0.475
+    ],
+    [
+      "sofa",
+      -1.0,
+      1.45,
+      1.275,
+      0.39
+    ],
+    [
+      "armchair",
+      -1.85,
+      -0.67,
+      0.36,
+      0.35
+    ]
+  ],
+  "actionId": "tv_remote",
+  "otherPropMatricesUnchanged": true,
+  "fullMeshCollision": null,
+  "directorReviewApproved": false,
+  "browserPixelReview": null,
+  "limits": [
+    "Simplified 2D AABB not Blender mesh contact",
+    "All metric dimensions Agent assumptions",
+    "No physical human rig or camera feasibility check",
+    "Partial Qwen prompt compliance failure remains recorded"
+  ]
+}

@@ -154,3 +154,20 @@ Blender MCP 已实际导入 GLB，并在独立 `.blend` 中把其参考集合与
 **新执行契约**：所有实际输入（prompt、参考图、结构化布局、workflow）与结果（Qwen A/B、DA3 深度/置信/GLB、Blender 多机位）、每次 Agent 修改前/后及理由、阶段开始/结束/真实耗时，都需可在同一画布完整追溯；源证据和 SHA 按 Eric 本地文件冻结，旧 006/007 不覆盖。008 先验证 Canvas Agent 能否按原要求维护主 Markdown 节点、依赖关系及过程可视化；展示能力阻塞时先记录，不为了编号另建标题 TXT，也不直接消耗 GPU。
 
 **权威新实验设计与阶段时间契约**：`docs/validation/WAR-96/experiment-008-plan.md`；长期展示规范：`docs/agent/canvas-experiment-presentation.md`。新案例默认小型会议室、中央长桌、东门、四椅朝桌、红杯与小笔，包含 Qwen 同提示词 A/B、代表性 DA3 和 Blender Agent 候选修订，最终从输入、版本到时间完整展示。**这里只完成设计与接续文件保存；008 编号还未正式登记，未调用 Qwen/DA3/Blender 生成，WAR-96 继续 In Progress。**
+
+
+## 十二、2026-11-19 · 008–012 真实实验与分层恢复 SOP v0.2（前述计划已执行）
+
+**本节覆盖上方 §十一的历史“008 尚未执行”快照**：008 已完成 LC1/LC2 真实 Qwen 图对照与 DA3/Blender 初步验证；009 会议室、010 办公桌、011 客厅、012 餐厅均实际开展大结构/小道具分层恢复研究，当前实验编号注册表下一号 **013**。历史失败及用户未批准状态保持，不回填覆盖旧证据。
+
+**长期操作手册的唯一权威入口**：`docs/agent/scene-layout-layered-recovery-playbook.md` **v0.2（研究级候选）**，S0–S8 阶段门槛和 O 图像直接观察 / D 相对深度 / A Agent 位置假设 / C 剧情硬约束；**经验账本** `docs/validation/WAR-96/layered-recovery-lessons.md`（L001–L010）。不将本文的状态摘要作为操作手册副本。模型/资源遵守 `docs/agent/hive-comfyui-dcr.md`，画布展示遵守 `docs/agent/canvas-experiment-presentation.md`。
+
+**冻结试验入口**：
+- 008：`experiment-008/layout-control-lc1-v2/`、`experiment-008/layout-control-lc2/`。
+- 009：`experiment-009-meeting-props/README.md`；010：`experiment-010-office-props/README.md`；比较 `layered-recovery-009-010-review.md`。
+- 011：`experiment-011-living-props/README.md`；012：`experiment-012-dining-props/README.md`；比较 `layered-recovery-011-012-review.md`。
+- Canvas 实验号注册：`canvas-index/experiment-number-registry-v2.json`；阶段耗时、SHA、ComfyUI/Hive、Blender/canvas receipts 在各例目录。
+
+**本阶段已确认**：两个新场景通过同一套 S4/S5/S6/S7 研究脚本复用；小道具稳定独立编辑与受控状态变化的功能性测试有限通过，真实多机位及 Canvas Agent API 发布回读通过。**没有通过的**：011 遥控器被杂志遮挡次序与 Prompt 相反，012 第四椅不能从像素确定（由 C+A 补建）；早期 009 椅子分组、010 关门偏差也已记录；公制几何恢复、真正 mesh/person Blocking、导演视觉批准及用户浏览器像素均未验证。011/012 的阶段发布为事后补齐，不是实时同步。当前 Canvas 实测 **146 节点、69 连接**，Hive 0 租约、ComfyUI 0 排队；无 H3 或生产代码修改。
+
+**下一步优先**：013 验证边运行边发布、真实浏览器显示/互动审阅、关键道具遮挡标记与真实人物/摄影机 Blocking。当前研究文件及媒体仅 Eric 本地，Git/远端备份不得假定已完成；WAR-96 仍 In Progress。

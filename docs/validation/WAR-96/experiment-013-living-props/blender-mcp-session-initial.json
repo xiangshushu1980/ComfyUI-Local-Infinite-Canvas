@@ -1,0 +1,18 @@
+{
+  "phase": "initial",
+  "experimentNo": 13,
+  "tool": "Blender MCP isolated pool",
+  "startedAtUtc": "2026-11-19T15:00:04.501605+00:00",
+  "buildScript": "docs/validation/WAR-96/scripts/blender_build_layered_from_proposal.py",
+  "configMutated": false,
+  "status": "SUCCESS",
+  "errors": [],
+  "preflight": {
+    "isError": false,
+    "summary": "[TextContent(type='text', text=\"Scene 'Scene' | 1 camera, 1 light, 1 mesh | active Cube | selected Cube | mode OBJECT\\n\\nShowing 3 of 3 (name | type | location | size | hidden | children):\\nCube | mesh | at (0.0, 0.0, 0.0) | size 2.0x2.0x2.0\\nLight | light | at (4.08, 1.01, 5.9)\\nCamera | camera | at (7.36, -6.93, 4.96)\", annotations=None, meta=None)]"
+  },
+  "result": {
+    "isError": false,
+    "sample": "[TextContent(type='text', text='Code executed successfully: 23:00:08 | INFO: Data are loaded, start creating Blender stuff\\n23:00:08 | INFO: Blender create Mesh node 0\\n23:00:09 | INFO: glTF import finished in 0.10s\\nInfo: Saved as \"13_initial.blend\"\\nWAR96_LAYERED_INITIAL 13 90e6250637410549677b036de1ac7704cb85171ff8ebf4bdf2d241cc8b7c1390 1315\\n', annotations=None, meta=None)]"
+  }
+}

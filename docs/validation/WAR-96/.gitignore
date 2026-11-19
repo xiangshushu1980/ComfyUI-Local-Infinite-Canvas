@@ -1,0 +1,12 @@
+run*/*.blend
+run*/*.blend1
+run*/*.png
+run*/*.log
+*.log
+image-guided-a1/**/*.png
+consistency-x1/run*/*.png
+consistency-x1/run*/*.obj
+consistency-x1/run*/*.mtl
+consistency-x1/run*/*.blend
+consistency-x1/run*/*.blend1
+consistency-x1/*.log

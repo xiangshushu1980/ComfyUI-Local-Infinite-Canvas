@@ -1,0 +1,167 @@
+{
+  "experimentNo": 13,
+  "scene": "living",
+  "sourceImageSha256": "1ac48c010c6924cc863b2ec87d97235767dac6d138c8b70d840e6c17fa0ff045",
+  "proposalRevision": "S3-candidate-v0",
+  "status": "AGENT_ASSUMPTION_NOT_AUTONOMOUS_METRIC_RECOVERY",
+  "sourceKind": "O+C+A",
+  "roomDimensionsAssumed": [
+    5.6,
+    4.65,
+    2.78
+  ],
+  "door": {
+    "stateObserved": "open",
+    "wallAssumed": "east",
+    "centerYAssumed": 1.1,
+    "clearWidthAssumed": 0.93
+  },
+  "table": {
+    "id": "coffee_table",
+    "centerAssumed": [
+      0,
+      0
+    ],
+    "sizeAssumed": [
+      1.55,
+      0.95,
+      0.46
+    ]
+  },
+  "furniture": [
+    {
+      "id": "sofa",
+      "type": "sofa",
+      "centerAssumed": [
+        -1.0,
+        1.45
+      ],
+      "sizeAssumed": [
+        2.55,
+        0.78,
+        0.91
+      ],
+      "sourceKind": "O+A"
+    },
+    {
+      "id": "armchair",
+      "type": "chair",
+      "centerAssumed": [
+        -1.85,
+        -0.67
+      ],
+      "sizeAssumed": [
+        0.72,
+        0.7,
+        0.82
+      ],
+      "headingDegAssumed": -40,
+      "sourceKind": "O+A"
+    }
+  ],
+  "chairs": [],
+  "props": [
+    {
+      "id": "tv_remote",
+      "shape": "box",
+      "sizeAssumed": [
+        0.22,
+        0.075,
+        0.028
+      ],
+      "initialPoseAssumed": [
+        -0.22,
+        -0.08,
+        0.502
+      ],
+      "color": "black",
+      "sourceKind": "O+A",
+      "observedRelation": "ON magazine (opposite of prompt); contact pose assumed",
+      "narrativeCritical": true
+    },
+    {
+      "id": "magazine",
+      "shape": "box",
+      "sizeAssumed": [
+        0.34,
+        0.29,
+        0.016
+      ],
+      "initialPoseAssumed": [
+        -0.23,
+        -0.1,
+        0.474
+      ],
+      "color": "blue",
+      "sourceKind": "O+A",
+      "observedRelation": "UNDER remote in image",
+      "narrativeCritical": false
+    },
+    {
+      "id": "bowl",
+      "shape": "cylinder",
+      "sizeAssumed": [
+        0.19,
+        0.19,
+        0.11
+      ],
+      "initialPoseAssumed": [
+        0.38,
+        0.2,
+        0.53
+      ],
+      "color": "white",
+      "sourceKind": "O+A",
+      "observedRelation": "on coffee table",
+      "narrativeCritical": false
+    }
+  ],
+  "action": {
+    "moveId": "tv_remote",
+    "targetPositionAssumed": [
+      0.34,
+      -0.27,
+      0.487
+    ],
+    "stationaryIds": [
+      "magazine",
+      "bowl"
+    ],
+    "story": "remote shifts from magazine to another section of coffee table"
+  },
+  "views": [
+    "main",
+    "top",
+    "reverse",
+    "detail"
+  ],
+  "routeAssumed": [
+    [
+      2.6,
+      1.1
+    ],
+    [
+      2.03,
+      1.1
+    ],
+    [
+      2.03,
+      -1.38
+    ],
+    [
+      1.55,
+      -1.38
+    ]
+  ],
+  "personRadiusAssumed": 0.27,
+  "unresolvedPromptMismatch": [
+    "remote/magazine occlusion order reversed: image shows remote ON magazine, prompt asked remote partly UNDER"
+  ],
+  "unknowns": [
+    "exact room dimensions",
+    "remote and magazine depth separation from DA3",
+    "hidden floor surfaces"
+  ],
+  "note": "Object IDs/visual relationships are manually interpreted from generated image; all metric poses and geometry are explicit Agent assumptions.",
+  "reusedFrozenSourceExperimentNo": 11
+}

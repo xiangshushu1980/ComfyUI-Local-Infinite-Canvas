@@ -1,0 +1,14 @@
+{
+  "experimentNo": 13,
+  "stage": "init",
+  "startedAtUtc": "2026-11-19T14:59:45.124110+00:00",
+  "nodeIds": [
+    "war96-013-main-markdown",
+    "war96-013-prompt",
+    "war96-013-qwen",
+    "war96-013-semantic"
+  ],
+  "oldNodeCount": 146,
+  "oldEdgeCount": 69,
+  "opsCount": 6
+}

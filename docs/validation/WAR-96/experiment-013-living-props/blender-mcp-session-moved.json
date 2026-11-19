@@ -1,0 +1,18 @@
+{
+  "phase": "moved",
+  "experimentNo": 13,
+  "tool": "Blender MCP isolated pool",
+  "startedAtUtc": "2026-11-19T15:00:30.637929+00:00",
+  "buildScript": "docs/validation/WAR-96/scripts/blender_build_layered_from_proposal.py",
+  "configMutated": false,
+  "status": "SUCCESS",
+  "errors": [],
+  "preflight": {
+    "isError": false,
+    "summary": "[TextContent(type='text', text=\"Scene 'Scene' | 1 camera, 1 light, 1 mesh | active Cube | selected Cube | mode OBJECT\\n\\nShowing 3 of 3 (name | type | location | size | hidden | children):\\nCube | mesh | at (0.0, 0.0, 0.0) | size 2.0x2.0x2.0\\nLight | light | at (4.08, 1.01, 5.9)\\nCamera | camera | at (7.36, -6.93, 4.96)\", annotations=None, meta=None)]"
+  },
+  "result": {
+    "isError": false,
+    "sample": "[TextContent(type='text', text='Code executed successfully: Info: Saved as \"13_moved.blend\"\\nWAR96_013_REOPENED_AND_MOVED 13 changed [\\'tv_remote\\'] stationaryIDs [\\'magazine\\', \\'bowl\\'] sha 2a64b9db23e31d0e40adeb01e300dcc5ca341f0ae1187cdba0377a0e94062a68\\n', annotations=None, meta=None)]"
+  }
+}

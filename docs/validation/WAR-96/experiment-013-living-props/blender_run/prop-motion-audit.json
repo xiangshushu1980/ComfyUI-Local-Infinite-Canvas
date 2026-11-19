@@ -1,0 +1,192 @@
+{
+  "stage": {
+    "experimentNo": 13,
+    "stageId": "S5_prop_moved",
+    "status": "SUCCESS",
+    "startedAtUtc": "2026-11-19T15:00:34.305895+00:00",
+    "endedAtUtc": "2026-11-19T15:00:35.241384+00:00",
+    "wallDurationMs": 935,
+    "targetId": "tv_remote",
+    "changedObjectIds": [
+      "tv_remote"
+    ],
+    "stationaryIds": [
+      "magazine",
+      "bowl"
+    ],
+    "stationaryWorldMatricesUnchanged": true,
+    "reopenedPriorSavedBlend": true,
+    "initialBlendSha256": "90e6250637410549677b036de1ac7704cb85171ff8ebf4bdf2d241cc8b7c1390",
+    "blendSha256": "2a64b9db23e31d0e40adeb01e300dcc5ca341f0ae1187cdba0377a0e94062a68",
+    "views": {
+      "main": "57bf3cb1b2940b733adf5c69859bb8311c7f53aedde2eb5fc649fac254ceed10",
+      "top": "b4f4bd05bb91a85c864e42bc4e1ddf41f4d4b7850e07093f4143e8eeaa0d304e",
+      "reverse": "d01b6be23838dccf12655be42b08cea68dad9a4baca09782de6ff886832b25b3",
+      "detail": "c601ab919a89137d66788c4850ae8fce94e8b2602972404e7a0f040a0280da8e"
+    }
+  },
+  "before": {
+    "tv_remote": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -0.22
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -0.08
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.49
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "magazine": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -0.23
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -0.1
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.468
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "bowl": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.38
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.2
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.515
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "after": {
+    "tv_remote": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.34
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -0.27
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.474
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "magazine": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -0.23
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -0.1
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.468
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "bowl": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.38
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.2
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.515
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "actualSceneObjectsChanged": [
+    "tv_remote"
+  ],
+  "note": "Separate Blender MCP execution reopened saved 013_initial.blend. Agent metric hypotheses only."
+}
