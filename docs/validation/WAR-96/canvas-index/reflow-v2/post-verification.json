@@ -1,0 +1,31 @@
+{
+  "status": "VERIFIED_SINGLE_HEADING_V2",
+  "atUTC": "2026-11-19T06:39:35.382415+00:00",
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "preNodeCount": 53,
+  "postNodeCount": 47,
+  "modifiedTitleCount": 6,
+  "removedRedundantNumberCount": 6,
+  "originalExperimentMediaAndReviewNodesPreserved": true,
+  "connectionsPreserved": true,
+  "unrelatedNodesPreserved": true,
+  "viewportPreserved": true,
+  "browserScreenshotVerified": false,
+  "currentHeadingIds": [
+    "canvas-lab-experiment-heading-001",
+    "canvas-lab-experiment-heading-002",
+    "canvas-lab-experiment-heading-003",
+    "canvas-lab-experiment-heading-004",
+    "canvas-lab-experiment-heading-005",
+    "canvas-lab-experiment-heading-006"
+  ],
+  "deletedNumericNodeIds": [
+    "canvas-lab-experiment-number-001",
+    "canvas-lab-experiment-number-002",
+    "canvas-lab-experiment-number-003",
+    "canvas-lab-experiment-number-004",
+    "canvas-lab-experiment-number-005",
+    "canvas-lab-experiment-number-006"
+  ],
+  "unrelatedNodeCount": 41
+}

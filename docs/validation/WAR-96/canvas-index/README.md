@@ -1,4 +1,4 @@
-# Canvas Lab 共享审阅画布：连续实验编号 v1
+# Canvas Lab 共享审阅画布：连续实验编号（当前 v2）
 
 **实际画布**：`BjDW-xgNb_3E5WpH1QZj3`（WAR-37 / WAR-42 / WAR-96 共用）。**权威机器**：Eric。
 
@@ -8,7 +8,7 @@
 
 编号在**本画布内唯一、正整数顺序递增、不可回收或更改旧编号**。显示 3 位：`001`…`999`；内部记录仍为整数。跨多个画布时必须同时确认 project ID，不能把不同画布的本地编号当作全局唯一 ID。
 
-唯一的编号→实验→原节点 ID 映射以 **`experiment-number-registry-v1.json`** 为准，`lastAllocated=6`，`nextSequence=7`。本目录的 `publication-intent-v1.json` 是写入前冻结登记，`publish_index_v1.py` 是一次性、append-only 的执行脚本（不是新 Skill 或生产逻辑）。
+**当前编号→实验→有效标题节点映射以 `experiment-number-registry-v2.json` 为准**，`lastAllocated=6`，`nextSequence=7`。`experiment-number-registry-v1.json`、`publication-intent-v1.json` 和 `publish_index_v1.py` 只记录首次发表的历史（后续数字卡已删除，旧 ID 不再是当前操作对象）。从两卡变为单卡的实际执行及回退见 `reflow-v2/README.md`。
 
 ## 本次已写入的分组
 
@@ -21,13 +21,13 @@
 | **005** | WAR-96 | X1 CPU 一致性参考体与四机位深度 |
 | **006** | WAR-96 | X2 双布局参考的真实 Qwen 单张图、A1 对照 |
 
-每组都有**独立 56px 数字文本节点**及**独立 28px 标题文本节点**，均在该组上方。原始 41 节点数据、位置、metadata 与连线都没有更改；实际新增 12 个节点，**41→53**，API `canvas_get_state` 回读确认。浏览器可见性和本地字体渲染没有通过屏幕截图独立审查。
+**v1 发表历史**：最初每组有一张 56px 数字卡和一张 28px 标题卡，节点由 41→53，回读确认原始 41 个实验内容节点不变。**v2 当前实况**：依用户要求把六组标题原位合并为 32px 单卡，并且仅移除六张重复编号卡，53→47，保留 41 个实验内容节点及连接和视角。旧数字/标题完整对象保存在 `reflow-v2/pre-title-nodes.json`，正式回读见 `reflow-v2/post-verification.json`。浏览器独立截图验收仍未执行。
 
 ## 后续使用规则
 
 1. 对话中说“006 的门”“把 006 和 004 对比”，应先读取本目录 registry 确认编号、Issue 和具体相关原始节点；**不要依赖仅记住顺序**。
 2. 同一实验新增数据，归属旧数字；如果是目标、评价和冻结输入明显不同的新实验，先检查登记和历史任务查重，申请下一数字（目前 **007**）。
-3. 发布新编号前读取原画布全部节点及该 registry，检查序列未冲突、既有编号未改；**以后每组只追加一张单独的标题卡**（原生 TXT 一张，首行例如 `007 · WAR-96 / X3`，28–32px；需要多组时一次 `canvas_apply_ops` 批量提交），回读验证旧节点/连接未被修改；最后更新 registry 的 nextSequence 和成员 ID。若并发或冲突，停止，不抢号，不重排历史。已发布 001–006 采用两张 TXT 的历史证据不修改。
+3. 发布新编号前读取原画布全部节点及该 registry，检查序列未冲突、既有编号未改；**以后每组只追加一张单独的标题卡**（原生 TXT 一张，首行例如 `007 · WAR-96 / X3`，28–32px；需要多组时一次 `canvas_apply_ops` 批量提交），回读验证旧节点/连接未被修改；最后更新 registry 的 nextSequence 和成员 ID。若并发或冲突，停止，不抢号，不重排历史。001–006 已按 v2 单卡执行，v1 两卡历史证据完整保留。
 4. 数字 ID 与 Issue ID 是两个不同体系：数字用于本画布视觉指代，Linear Issue 用于任务状态，Eric 本地 Markdown 是实验依据。编号不暗示实验成功或批准。
 5. 用户截图实际确认浏览器「选择节点」已有 Markdown、SVG、HTML、便利贴、组、导演 Beat 等类型，可用于更丰富交互/展示。Markdown 插件使用 `markdown:doc`，支持标题层级；**但当前 Canvas Agent `src/canvas/schemas.ts` 的 `nodeTypeSchema` 只接受内置节点类型**，不能仅凭浏览器安装成功便宣称 Agent 已能创建 Markdown 节点。未来可在正式 API 支持后用 Markdown 单卡替代 TXT 单卡，不为此任务改生产 Canvas/Director Skill 或删除历史编号节点。
 6. 一次性的原始证据 `publication-intent-v1.json`、registry 和脚本应保留，不覆盖；原节点的 Canvas 证据保持原状。

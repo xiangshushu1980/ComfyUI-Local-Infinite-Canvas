@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "2.0",
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "sourceRegistry": "experiment-number-registry-v1.json",
+  "lastAllocated": 6,
+  "nextSequence": 7,
+  "assignmentPolicy": "monotonically increasing project-local experiment numbers; permanent, never reuse; additions within an existing experiment retain the same number",
+  "currentPresentation": "one native text heading per experiment with embedded three-digit number",
+  "pre": "reflow-v2/pre-title-nodes.json",
+  "verification": "reflow-v2/post-verification.json",
+  "versionOneHistoricalNotOverwritten": true,
+  "groups": [
+    {
+      "no": 1,
+      "key": "WAR-37-DIRECTOR-PREVIEW",
+      "issue": "WAR-37",
+      "title": "001 · WAR-37｜导演预览\nStory / Beat / Shot · 初版审阅",
+      "headingNodeId": "canvas-lab-experiment-heading-001",
+      "memberNodeIds": [
+        "war37-normal-BjDW-xgN-beat",
+        "war37-normal-BjDW-xgN-shot01",
+        "war37-normal-BjDW-xgN-shot02",
+        "war37-normal-BjDW-xgN-shot03",
+        "war37-normal-BjDW-xgN-shot04",
+        "war37-normal-BjDW-xgN-story"
+      ],
+      "legacyNumericNodeId": "canvas-lab-experiment-number-001",
+      "legacyNumericNodeStatus": "removed_after_snapshot",
+      "headingFontSizePx": 32
+    },
+    {
+      "no": 2,
+      "key": "WAR-42-BLENDER-R2",
+      "issue": "WAR-42",
+      "title": "002 · WAR-42｜Blender / Shot R2\n白模四镜与链路复核",
+      "headingNodeId": "canvas-lab-experiment-heading-002",
+      "memberNodeIds": [
+        "war42-blender-link-smoke-20261118",
+        "war42-r2-failed-preview-shot02-f18",
+        "war42-r2-failed-preview-shot02-f35",
+        "war42-r2-failed-preview-shot03-f41",
+        "war42-r2-failed-preview-shot03-f61",
+        "war42-r2-provisional-review-failed-20261118"
+      ],
+      "legacyNumericNodeId": "canvas-lab-experiment-number-002",
+      "legacyNumericNodeStatus": "removed_after_snapshot",
+      "headingFontSizePx": 32
+    },
+    {
+      "no": 3,
+      "key": "WAR-96-B1",
+      "issue": "WAR-96",
+      "title": "003 · WAR-96｜B1 结构化布局\nBlender 三视 / 遮罩 / 轮廓",
+      "headingNodeId": "canvas-lab-experiment-heading-003",
+      "memberNodeIds": [
+        "war96-b1-review-20261118-limits",
+        "war96-b1-review-20261118-outline-main",
+        "war96-b1-review-20261118-outline-reverse",
+        "war96-b1-review-20261118-outline-top",
+        "war96-b1-review-20261118-rgb-main",
+        "war96-b1-review-20261118-rgb-reverse",
+        "war96-b1-review-20261118-rgb-top",
+        "war96-b1-review-20261118-semantic_color_mask-main",
+        "war96-b1-review-20261118-semantic_color_mask-reverse",
+        "war96-b1-review-20261118-semantic_color_mask-top",
+        "war96-b1-review-20261118-summary"
+      ],
+      "legacyNumericNodeId": "canvas-lab-experiment-number-003",
+      "legacyNumericNodeStatus": "removed_after_snapshot",
+      "headingFontSizePx": 32
+    },
+    {
+      "no": 4,
+      "key": "WAR-96-A1",
+      "issue": "WAR-96",
+      "title": "004 · WAR-96｜A1 Qwen 自由生图\n原始办公室图与盲视觉核对",
+      "headingNodeId": "canvas-lab-experiment-heading-004",
+      "memberNodeIds": [
+        "war96-a1-review-20261118-concept",
+        "war96-a1-review-20261118-observations",
+        "war96-a1-review-20261118-review"
+      ],
+      "legacyNumericNodeId": "canvas-lab-experiment-number-004",
+      "legacyNumericNodeStatus": "removed_after_snapshot",
+      "headingFontSizePx": 32
+    },
+    {
+      "no": 5,
+      "key": "WAR-96-X1",
+      "issue": "WAR-96",
+      "title": "005 · WAR-96｜X1 空间一致性\nCPU 参考体 / 四视图 / 深度",
+      "headingNodeId": "canvas-lab-experiment-heading-005",
+      "memberNodeIds": [
+        "war96-x1-consistency-20261118-fused-comparison",
+        "war96-x1-consistency-20261118-fused-front-depth",
+        "war96-x1-consistency-20261118-fused-top",
+        "war96-x1-consistency-20261118-image-comparison",
+        "war96-x1-consistency-20261118-notes"
+      ],
+      "legacyNumericNodeId": "canvas-lab-experiment-number-005",
+      "legacyNumericNodeStatus": "removed_after_snapshot",
+      "headingFontSizePx": 32
+    },
+    {
+      "no": 6,
+      "key": "WAR-96-X2",
+      "issue": "WAR-96",
+      "title": "006 · WAR-96｜X2 布局受控 Qwen\n双参考控制图 / 真实结果 / A1 对照",
+      "headingNodeId": "canvas-lab-experiment-heading-006",
+      "memberNodeIds": [
+        "war96-x2-controlled-20261119-comparison",
+        "war96-x2-controlled-20261119-notes",
+        "war96-x2-controlled-20261119-perspective-input",
+        "war96-x2-controlled-20261119-perspective-review",
+        "war96-x2-controlled-20261119-topdown-input",
+        "war96-x2-controlled-20261119-topdown-review",
+        "war96-x2-result-20261119-comparison",
+        "war96-x2-result-20261119-method",
+        "war96-x2-result-20261119-output",
+        "war96-x2-result-20261119-summary"
+      ],
+      "legacyNumericNodeId": "canvas-lab-experiment-number-006",
+      "legacyNumericNodeStatus": "removed_after_snapshot",
+      "headingFontSizePx": 32
+    }
+  ]
+}

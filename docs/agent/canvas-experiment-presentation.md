@@ -21,7 +21,7 @@
 
 ## 编号与标题：单卡优先
 
-编号总账：`docs/validation/WAR-96/canvas-index/experiment-number-registry-v1.json`。本画布 `001–006` 已分配并在真实画布发表；`007` 为下一个**独立实验**。编号是整个实验组的引用，不是每次生图或每张图片独有号码。不得回收、重排或删除历史输出。
+当前编号总账：`docs/validation/WAR-96/canvas-index/experiment-number-registry-v2.json`（v1 只保留初次发表的历史记录）。本画布 `001–006` 已分配，并在 2026-11-19 由两张 TXT 改为每组一张**32px 合并标题卡**，画布 53→47；`007` 为下一个**独立实验**。编号是整个实验组的引用，不是每次生图或每张图片独有号码。不得回收、重排或删除历史输出。
 
 **最小标题卡例子（与展示类型解耦）**：
 
@@ -32,6 +32,6 @@
 - 参考：006 X2（不可当作几何真值）
 ```
 
-浏览器已经具备 Markdown 节点时，可以手动使用以上 Markdown 单卡。**ChatGPT→DCR 直接创建**新实验时，现有正式 Canvas Agent 接口优先一次 `canvas_apply_ops` 添加**一张原生 TXT 标题卡**，例如 `007 · WAR-96 / X3\n布局与比例复核`，字号约 28–32，避免旧式“编号卡 + 标题卡”各一张；其它图片/审阅仍为独立数据节点。未来 Agent 验证支持 Markdown 后再升级单卡类型，不修改已发表 001–006 的两卡历史证据。
+浏览器已经具备 Markdown 节点时，可以手动使用以上 Markdown 单卡。**ChatGPT→DCR 直接创建**新实验时，现有正式 Canvas Agent 接口优先一次 `canvas_apply_ops` 添加**一张原生 TXT 标题卡**，例如 `007 · WAR-96 / X3\n布局与比例复核`，字号约 28–32，避免旧式“编号卡 + 标题卡”各一张；其它图片/审阅仍为独立数据节点。001–006 的真实展示已在用户授权下合并成一张 32px TXT 卡；此前两卡的完整数据和操作证据保存在 `docs/validation/WAR-96/canvas-index/reflow-v2/`。未来 Agent 验证支持 Markdown 后再升级单卡类型，不随意修改图片/实验结果。
 
 所有新实验的 metadata 至少包含 `experimentSequenceNo`、`experimentKey`、`issueId`、`studyOnly` / `formalApproval` 与来源路径；注册表维护旧组的成员 ID。新增多个实验尽量一次 batch `canvas_apply_ops`，写前读取当前项目和编号映射、写后回读确认旧节点/连线未变。状态/证据应以 Eric 本地 Markdown 为权威，Linear 仅保存索引。

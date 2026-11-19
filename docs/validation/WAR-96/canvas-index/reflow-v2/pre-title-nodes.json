@@ -1,0 +1,426 @@
+{
+  "atUTC": "2026-11-19T06:39:35.330948+00:00",
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "clientId": "wj9RqVWimOfYFWdTWvBfv",
+  "preNodeCount": 53,
+  "preConnectionCount": 0,
+  "preViewport": {
+    "x": -1843.3451159611182,
+    "y": 418.76108463022274,
+    "k": 0.2607869632701875
+  },
+  "preSelectedNodeIds": [],
+  "affectedOriginalNodes": {
+    "canvas-lab-experiment-number-001": {
+      "id": "canvas-lab-experiment-number-001",
+      "type": "text",
+      "title": "实验编号 · 001",
+      "position": {
+        "x": -185,
+        "y": -900
+      },
+      "width": 235,
+      "height": 185,
+      "metadata": {
+        "content": "001",
+        "status": "success",
+        "fontSize": 56,
+        "studyOnly": true,
+        "formalApproval": false,
+        "experimentSequenceNo": 1,
+        "experimentDisplayNo": "001",
+        "experimentKey": "WAR-37-DIRECTOR-PREVIEW",
+        "issueId": "WAR-37",
+        "experimentIndexVersion": "v1",
+        "catalogScope": "one_canvas_project",
+        "indexRegistry": "docs/validation/WAR-96/canvas-index/experiment-number-registry-v1.json",
+        "role": "experiment-number-large-text"
+      }
+    },
+    "canvas-lab-experiment-heading-001": {
+      "id": "canvas-lab-experiment-heading-001",
+      "type": "text",
+      "title": "001 · WAR-37 / 实验标题",
+      "position": {
+        "x": 70,
+        "y": -900
+      },
+      "width": 1120,
+      "height": 185,
+      "metadata": {
+        "content": "WAR-37 · 导演预览 · Story / Beat / Shot\n初版节点与导演可读性审阅",
+        "status": "success",
+        "fontSize": 28,
+        "studyOnly": true,
+        "formalApproval": false,
+        "experimentSequenceNo": 1,
+        "experimentDisplayNo": "001",
+        "experimentKey": "WAR-37-DIRECTOR-PREVIEW",
+        "issueId": "WAR-37",
+        "experimentIndexVersion": "v1",
+        "catalogScope": "one_canvas_project",
+        "indexRegistry": "docs/validation/WAR-96/canvas-index/experiment-number-registry-v1.json",
+        "role": "experiment-title-large-text",
+        "referencedNodeIds": [
+          "war37-normal-BjDW-xgN-beat",
+          "war37-normal-BjDW-xgN-shot01",
+          "war37-normal-BjDW-xgN-shot02",
+          "war37-normal-BjDW-xgN-shot03",
+          "war37-normal-BjDW-xgN-shot04",
+          "war37-normal-BjDW-xgN-story"
+        ]
+      }
+    },
+    "canvas-lab-experiment-number-002": {
+      "id": "canvas-lab-experiment-number-002",
+      "type": "text",
+      "title": "实验编号 · 002",
+      "position": {
+        "x": 1300,
+        "y": -900
+      },
+      "width": 235,
+      "height": 185,
+      "metadata": {
+        "content": "002",
+        "status": "success",
+        "fontSize": 56,
+        "studyOnly": true,
+        "formalApproval": false,
+        "experimentSequenceNo": 2,
+        "experimentDisplayNo": "002",
+        "experimentKey": "WAR-42-BLENDER-R2",
+        "issueId": "WAR-42",
+        "experimentIndexVersion": "v1",
+        "catalogScope": "one_canvas_project",
+        "indexRegistry": "docs/validation/WAR-96/canvas-index/experiment-number-registry-v1.json",
+        "role": "experiment-number-large-text"
+      }
+    },
+    "canvas-lab-experiment-heading-002": {
+      "id": "canvas-lab-experiment-heading-002",
+      "type": "text",
+      "title": "002 · WAR-42 / 实验标题",
+      "position": {
+        "x": 1555,
+        "y": -900
+      },
+      "width": 1250,
+      "height": 185,
+      "metadata": {
+        "content": "WAR-42 · Blender / Shot R2 白模验证\n链路烟测与四镜视觉复核",
+        "status": "success",
+        "fontSize": 28,
+        "studyOnly": true,
+        "formalApproval": false,
+        "experimentSequenceNo": 2,
+        "experimentDisplayNo": "002",
+        "experimentKey": "WAR-42-BLENDER-R2",
+        "issueId": "WAR-42",
+        "experimentIndexVersion": "v1",
+        "catalogScope": "one_canvas_project",
+        "indexRegistry": "docs/validation/WAR-96/canvas-index/experiment-number-registry-v1.json",
+        "role": "experiment-title-large-text",
+        "referencedNodeIds": [
+          "war42-blender-link-smoke-20261118",
+          "war42-r2-failed-preview-shot02-f18",
+          "war42-r2-failed-preview-shot02-f35",
+          "war42-r2-failed-preview-shot03-f41",
+          "war42-r2-failed-preview-shot03-f61",
+          "war42-r2-provisional-review-failed-20261118"
+        ]
+      }
+    },
+    "canvas-lab-experiment-number-003": {
+      "id": "canvas-lab-experiment-number-003",
+      "type": "text",
+      "title": "实验编号 · 003",
+      "position": {
+        "x": 3180,
+        "y": -210
+      },
+      "width": 235,
+      "height": 185,
+      "metadata": {
+        "content": "003",
+        "status": "success",
+        "fontSize": 56,
+        "studyOnly": true,
+        "formalApproval": false,
+        "experimentSequenceNo": 3,
+        "experimentDisplayNo": "003",
+        "experimentKey": "WAR-96-B1",
+        "issueId": "WAR-96",
+        "experimentIndexVersion": "v1",
+        "catalogScope": "one_canvas_project",
+        "indexRegistry": "docs/validation/WAR-96/canvas-index/experiment-number-registry-v1.json",
+        "role": "experiment-number-large-text"
+      }
+    },
+    "canvas-lab-experiment-heading-003": {
+      "id": "canvas-lab-experiment-heading-003",
+      "type": "text",
+      "title": "003 · WAR-96 / 实验标题",
+      "position": {
+        "x": 3435,
+        "y": -210
+      },
+      "width": 1380,
+      "height": 185,
+      "metadata": {
+        "content": "WAR-96 · B1 · 结构化 Scene Layout\nBlender 三视 / 遮罩 / 轮廓",
+        "status": "success",
+        "fontSize": 28,
+        "studyOnly": true,
+        "formalApproval": false,
+        "experimentSequenceNo": 3,
+        "experimentDisplayNo": "003",
+        "experimentKey": "WAR-96-B1",
+        "issueId": "WAR-96",
+        "experimentIndexVersion": "v1",
+        "catalogScope": "one_canvas_project",
+        "indexRegistry": "docs/validation/WAR-96/canvas-index/experiment-number-registry-v1.json",
+        "role": "experiment-title-large-text",
+        "referencedNodeIds": [
+          "war96-b1-review-20261118-limits",
+          "war96-b1-review-20261118-outline-main",
+          "war96-b1-review-20261118-outline-reverse",
+          "war96-b1-review-20261118-outline-top",
+          "war96-b1-review-20261118-rgb-main",
+          "war96-b1-review-20261118-rgb-reverse",
+          "war96-b1-review-20261118-rgb-top",
+          "war96-b1-review-20261118-semantic_color_mask-main",
+          "war96-b1-review-20261118-semantic_color_mask-reverse",
+          "war96-b1-review-20261118-semantic_color_mask-top",
+          "war96-b1-review-20261118-summary"
+        ]
+      }
+    },
+    "canvas-lab-experiment-number-004": {
+      "id": "canvas-lab-experiment-number-004",
+      "type": "text",
+      "title": "实验编号 · 004",
+      "position": {
+        "x": 4940,
+        "y": -210
+      },
+      "width": 235,
+      "height": 185,
+      "metadata": {
+        "content": "004",
+        "status": "success",
+        "fontSize": 56,
+        "studyOnly": true,
+        "formalApproval": false,
+        "experimentSequenceNo": 4,
+        "experimentDisplayNo": "004",
+        "experimentKey": "WAR-96-A1",
+        "issueId": "WAR-96",
+        "experimentIndexVersion": "v1",
+        "catalogScope": "one_canvas_project",
+        "indexRegistry": "docs/validation/WAR-96/canvas-index/experiment-number-registry-v1.json",
+        "role": "experiment-number-large-text"
+      }
+    },
+    "canvas-lab-experiment-heading-004": {
+      "id": "canvas-lab-experiment-heading-004",
+      "type": "text",
+      "title": "004 · WAR-96 / 实验标题",
+      "position": {
+        "x": 5195,
+        "y": -210
+      },
+      "width": 1130,
+      "height": 185,
+      "metadata": {
+        "content": "WAR-96 · A1 · Qwen 自由生图\n办公室图像与盲视觉关系检查",
+        "status": "success",
+        "fontSize": 28,
+        "studyOnly": true,
+        "formalApproval": false,
+        "experimentSequenceNo": 4,
+        "experimentDisplayNo": "004",
+        "experimentKey": "WAR-96-A1",
+        "issueId": "WAR-96",
+        "experimentIndexVersion": "v1",
+        "catalogScope": "one_canvas_project",
+        "indexRegistry": "docs/validation/WAR-96/canvas-index/experiment-number-registry-v1.json",
+        "role": "experiment-title-large-text",
+        "referencedNodeIds": [
+          "war96-a1-review-20261118-concept",
+          "war96-a1-review-20261118-observations",
+          "war96-a1-review-20261118-review"
+        ]
+      }
+    },
+    "canvas-lab-experiment-number-005": {
+      "id": "canvas-lab-experiment-number-005",
+      "type": "text",
+      "title": "实验编号 · 005",
+      "position": {
+        "x": 6500,
+        "y": -210
+      },
+      "width": 235,
+      "height": 185,
+      "metadata": {
+        "content": "005",
+        "status": "success",
+        "fontSize": 56,
+        "studyOnly": true,
+        "formalApproval": false,
+        "experimentSequenceNo": 5,
+        "experimentDisplayNo": "005",
+        "experimentKey": "WAR-96-X1",
+        "issueId": "WAR-96",
+        "experimentIndexVersion": "v1",
+        "catalogScope": "one_canvas_project",
+        "indexRegistry": "docs/validation/WAR-96/canvas-index/experiment-number-registry-v1.json",
+        "role": "experiment-number-large-text"
+      }
+    },
+    "canvas-lab-experiment-heading-005": {
+      "id": "canvas-lab-experiment-heading-005",
+      "type": "text",
+      "title": "005 · WAR-96 / 实验标题",
+      "position": {
+        "x": 6755,
+        "y": -210
+      },
+      "width": 1800,
+      "height": 185,
+      "metadata": {
+        "content": "WAR-96 · X1 · 空间一致性参考体\nCPU 参考体 / 四视 / 深度（非 DA3）",
+        "status": "success",
+        "fontSize": 28,
+        "studyOnly": true,
+        "formalApproval": false,
+        "experimentSequenceNo": 5,
+        "experimentDisplayNo": "005",
+        "experimentKey": "WAR-96-X1",
+        "issueId": "WAR-96",
+        "experimentIndexVersion": "v1",
+        "catalogScope": "one_canvas_project",
+        "indexRegistry": "docs/validation/WAR-96/canvas-index/experiment-number-registry-v1.json",
+        "role": "experiment-title-large-text",
+        "referencedNodeIds": [
+          "war96-x1-consistency-20261118-fused-comparison",
+          "war96-x1-consistency-20261118-fused-front-depth",
+          "war96-x1-consistency-20261118-fused-top",
+          "war96-x1-consistency-20261118-image-comparison",
+          "war96-x1-consistency-20261118-notes"
+        ]
+      }
+    },
+    "canvas-lab-experiment-number-006": {
+      "id": "canvas-lab-experiment-number-006",
+      "type": "text",
+      "title": "实验编号 · 006",
+      "position": {
+        "x": 8800,
+        "y": -210
+      },
+      "width": 235,
+      "height": 185,
+      "metadata": {
+        "content": "006",
+        "status": "success",
+        "fontSize": 56,
+        "studyOnly": true,
+        "formalApproval": false,
+        "experimentSequenceNo": 6,
+        "experimentDisplayNo": "006",
+        "experimentKey": "WAR-96-X2",
+        "issueId": "WAR-96",
+        "experimentIndexVersion": "v1",
+        "catalogScope": "one_canvas_project",
+        "indexRegistry": "docs/validation/WAR-96/canvas-index/experiment-number-registry-v1.json",
+        "role": "experiment-number-large-text"
+      }
+    },
+    "canvas-lab-experiment-heading-006": {
+      "id": "canvas-lab-experiment-heading-006",
+      "type": "text",
+      "title": "006 · WAR-96 / 实验标题",
+      "position": {
+        "x": 9055,
+        "y": -210
+      },
+      "width": 3490,
+      "height": 185,
+      "metadata": {
+        "content": "WAR-96 · X2 · 布局受控 Qwen 场景\n北桌东门 · 双图参考 · 单图对照",
+        "status": "success",
+        "fontSize": 28,
+        "studyOnly": true,
+        "formalApproval": false,
+        "experimentSequenceNo": 6,
+        "experimentDisplayNo": "006",
+        "experimentKey": "WAR-96-X2",
+        "issueId": "WAR-96",
+        "experimentIndexVersion": "v1",
+        "catalogScope": "one_canvas_project",
+        "indexRegistry": "docs/validation/WAR-96/canvas-index/experiment-number-registry-v1.json",
+        "role": "experiment-title-large-text",
+        "referencedNodeIds": [
+          "war96-x2-controlled-20261119-comparison",
+          "war96-x2-controlled-20261119-notes",
+          "war96-x2-controlled-20261119-perspective-input",
+          "war96-x2-controlled-20261119-perspective-review",
+          "war96-x2-controlled-20261119-topdown-input",
+          "war96-x2-controlled-20261119-topdown-review",
+          "war96-x2-result-20261119-comparison",
+          "war96-x2-result-20261119-method",
+          "war96-x2-result-20261119-output",
+          "war96-x2-result-20261119-summary"
+        ]
+      }
+    }
+  },
+  "otherIds": [
+    "war37-normal-BjDW-xgN-beat",
+    "war37-normal-BjDW-xgN-shot01",
+    "war37-normal-BjDW-xgN-shot02",
+    "war37-normal-BjDW-xgN-shot03",
+    "war37-normal-BjDW-xgN-shot04",
+    "war37-normal-BjDW-xgN-story",
+    "war42-blender-link-smoke-20261118",
+    "war42-r2-failed-preview-shot02-f18",
+    "war42-r2-failed-preview-shot02-f35",
+    "war42-r2-failed-preview-shot03-f41",
+    "war42-r2-failed-preview-shot03-f61",
+    "war42-r2-provisional-review-failed-20261118",
+    "war96-a1-review-20261118-concept",
+    "war96-a1-review-20261118-observations",
+    "war96-a1-review-20261118-review",
+    "war96-b1-review-20261118-limits",
+    "war96-b1-review-20261118-outline-main",
+    "war96-b1-review-20261118-outline-reverse",
+    "war96-b1-review-20261118-outline-top",
+    "war96-b1-review-20261118-rgb-main",
+    "war96-b1-review-20261118-rgb-reverse",
+    "war96-b1-review-20261118-rgb-top",
+    "war96-b1-review-20261118-semantic_color_mask-main",
+    "war96-b1-review-20261118-semantic_color_mask-reverse",
+    "war96-b1-review-20261118-semantic_color_mask-top",
+    "war96-b1-review-20261118-summary",
+    "war96-x1-consistency-20261118-fused-comparison",
+    "war96-x1-consistency-20261118-fused-front-depth",
+    "war96-x1-consistency-20261118-fused-top",
+    "war96-x1-consistency-20261118-image-comparison",
+    "war96-x1-consistency-20261118-notes",
+    "war96-x2-controlled-20261119-comparison",
+    "war96-x2-controlled-20261119-notes",
+    "war96-x2-controlled-20261119-perspective-input",
+    "war96-x2-controlled-20261119-perspective-review",
+    "war96-x2-controlled-20261119-topdown-input",
+    "war96-x2-controlled-20261119-topdown-review",
+    "war96-x2-result-20261119-comparison",
+    "war96-x2-result-20261119-method",
+    "war96-x2-result-20261119-output",
+    "war96-x2-result-20261119-summary"
+  ],
+  "otherNodesCanonicalSha256": "ba88bd827053777124758b7d2e5e5468cf9daababf8ae67d0d69d49256cadde6",
+  "connections": [],
+  "restoreNote": "If explicitly authorized to roll back: add six original number nodes and update six original title nodes from affectedOriginalNodes. All 41+ other nodes untouched."
+}

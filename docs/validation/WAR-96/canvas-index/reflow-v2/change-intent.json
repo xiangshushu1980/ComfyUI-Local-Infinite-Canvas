@@ -1,0 +1,182 @@
+{
+  "atUTC": "2026-11-19T06:39:35.330948+00:00",
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "ops": [
+    {
+      "type": "update_node",
+      "id": "canvas-lab-experiment-heading-001",
+      "patch": {
+        "title": "001｜WAR-37 · 实验索引",
+        "position": {
+          "x": -185,
+          "y": -900
+        },
+        "width": 1375,
+        "height": 190
+      },
+      "metadata": {
+        "content": "001 · WAR-37｜导演预览\nStory / Beat / Shot · 初版审阅",
+        "fontSize": 32,
+        "role": "experiment-single-heading-v2",
+        "experimentDisplayNo": "001",
+        "experimentSequenceNo": 1,
+        "experimentKey": "WAR-37-DIRECTOR-PREVIEW",
+        "issueId": "WAR-37",
+        "replacesLegacyNumericNodeId": "canvas-lab-experiment-number-001",
+        "experimentIndexVersion": "v2",
+        "indexRegistry": "docs/validation/WAR-96/canvas-index/experiment-number-registry-v2.json"
+      }
+    },
+    {
+      "type": "update_node",
+      "id": "canvas-lab-experiment-heading-002",
+      "patch": {
+        "title": "002｜WAR-42 · 实验索引",
+        "position": {
+          "x": 1300,
+          "y": -900
+        },
+        "width": 1505,
+        "height": 190
+      },
+      "metadata": {
+        "content": "002 · WAR-42｜Blender / Shot R2\n白模四镜与链路复核",
+        "fontSize": 32,
+        "role": "experiment-single-heading-v2",
+        "experimentDisplayNo": "002",
+        "experimentSequenceNo": 2,
+        "experimentKey": "WAR-42-BLENDER-R2",
+        "issueId": "WAR-42",
+        "replacesLegacyNumericNodeId": "canvas-lab-experiment-number-002",
+        "experimentIndexVersion": "v2",
+        "indexRegistry": "docs/validation/WAR-96/canvas-index/experiment-number-registry-v2.json"
+      }
+    },
+    {
+      "type": "update_node",
+      "id": "canvas-lab-experiment-heading-003",
+      "patch": {
+        "title": "003｜WAR-96 · 实验索引",
+        "position": {
+          "x": 3180,
+          "y": -210
+        },
+        "width": 1635,
+        "height": 190
+      },
+      "metadata": {
+        "content": "003 · WAR-96｜B1 结构化布局\nBlender 三视 / 遮罩 / 轮廓",
+        "fontSize": 32,
+        "role": "experiment-single-heading-v2",
+        "experimentDisplayNo": "003",
+        "experimentSequenceNo": 3,
+        "experimentKey": "WAR-96-B1",
+        "issueId": "WAR-96",
+        "replacesLegacyNumericNodeId": "canvas-lab-experiment-number-003",
+        "experimentIndexVersion": "v2",
+        "indexRegistry": "docs/validation/WAR-96/canvas-index/experiment-number-registry-v2.json"
+      }
+    },
+    {
+      "type": "update_node",
+      "id": "canvas-lab-experiment-heading-004",
+      "patch": {
+        "title": "004｜WAR-96 · 实验索引",
+        "position": {
+          "x": 4940,
+          "y": -210
+        },
+        "width": 1385,
+        "height": 190
+      },
+      "metadata": {
+        "content": "004 · WAR-96｜A1 Qwen 自由生图\n原始办公室图与盲视觉核对",
+        "fontSize": 32,
+        "role": "experiment-single-heading-v2",
+        "experimentDisplayNo": "004",
+        "experimentSequenceNo": 4,
+        "experimentKey": "WAR-96-A1",
+        "issueId": "WAR-96",
+        "replacesLegacyNumericNodeId": "canvas-lab-experiment-number-004",
+        "experimentIndexVersion": "v2",
+        "indexRegistry": "docs/validation/WAR-96/canvas-index/experiment-number-registry-v2.json"
+      }
+    },
+    {
+      "type": "update_node",
+      "id": "canvas-lab-experiment-heading-005",
+      "patch": {
+        "title": "005｜WAR-96 · 实验索引",
+        "position": {
+          "x": 6500,
+          "y": -210
+        },
+        "width": 2055,
+        "height": 190
+      },
+      "metadata": {
+        "content": "005 · WAR-96｜X1 空间一致性\nCPU 参考体 / 四视图 / 深度",
+        "fontSize": 32,
+        "role": "experiment-single-heading-v2",
+        "experimentDisplayNo": "005",
+        "experimentSequenceNo": 5,
+        "experimentKey": "WAR-96-X1",
+        "issueId": "WAR-96",
+        "replacesLegacyNumericNodeId": "canvas-lab-experiment-number-005",
+        "experimentIndexVersion": "v2",
+        "indexRegistry": "docs/validation/WAR-96/canvas-index/experiment-number-registry-v2.json"
+      }
+    },
+    {
+      "type": "update_node",
+      "id": "canvas-lab-experiment-heading-006",
+      "patch": {
+        "title": "006｜WAR-96 · 实验索引",
+        "position": {
+          "x": 8800,
+          "y": -210
+        },
+        "width": 3745,
+        "height": 190
+      },
+      "metadata": {
+        "content": "006 · WAR-96｜X2 布局受控 Qwen\n双参考控制图 / 真实结果 / A1 对照",
+        "fontSize": 32,
+        "role": "experiment-single-heading-v2",
+        "experimentDisplayNo": "006",
+        "experimentSequenceNo": 6,
+        "experimentKey": "WAR-96-X2",
+        "issueId": "WAR-96",
+        "replacesLegacyNumericNodeId": "canvas-lab-experiment-number-006",
+        "experimentIndexVersion": "v2",
+        "indexRegistry": "docs/validation/WAR-96/canvas-index/experiment-number-registry-v2.json"
+      }
+    },
+    {
+      "type": "delete_node",
+      "id": "canvas-lab-experiment-number-001"
+    },
+    {
+      "type": "delete_node",
+      "id": "canvas-lab-experiment-number-002"
+    },
+    {
+      "type": "delete_node",
+      "id": "canvas-lab-experiment-number-003"
+    },
+    {
+      "type": "delete_node",
+      "id": "canvas-lab-experiment-number-004"
+    },
+    {
+      "type": "delete_node",
+      "id": "canvas-lab-experiment-number-005"
+    },
+    {
+      "type": "delete_node",
+      "id": "canvas-lab-experiment-number-006"
+    }
+  ],
+  "expectedNodeCount": 47,
+  "oldOtherNodesHash": "ba88bd827053777124758b7d2e5e5468cf9daababf8ae67d0d69d49256cadde6"
+}
