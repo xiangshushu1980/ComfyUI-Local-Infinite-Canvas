@@ -37,3 +37,5 @@ S5 首次尝试失败：复用的 resume_014_moved.py 在真正移动前仍保�
 - browser-observation-014.json 保存两份截图 SHA、审核范围和限制。所有浏览器截图只是可见区域；未进行全页滚动、完整用户导演交互或像素级三维几何配准。
 
 不修改生产代码／共享 Agent 配置、不运行 H3。操作手册继续为 **v0.2 研究级候选**；人物真实 full-mesh Blocking、摄影机轨迹与绝对米制恢复仍 UNKNOWN，不能宣称 DIRECTOR_APPROVED。
+
+**跨客户端一致性工程跟进**：Linear WAR-98（Canvas Lab Rebuild），本研究保持原始复现、客户端比对和画面证据；修复与生产代码回归不在 WAR-96 执行。

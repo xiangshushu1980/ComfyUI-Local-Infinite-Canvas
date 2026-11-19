@@ -183,3 +183,5 @@ Blender MCP 已实际导入 GLB，并在独立 `.blend` 中把其参考集合与
 **权威新资料**：experiment-013-living-props/README.md、experiment-014-dining-props/README.md、layered-recovery-lessons.md（L001–L017）；v0.2 的操作规范仍在 docs/agent/scene-layout-layered-recovery-playbook.md。本轮未做新的 Qwen/DA3/H3，也未修改生产代码和共享 Agent/MCP 配置。**SOP 仍为 v0.2 研究候选，不能宣称端到端稳定或 Director Approved。**
 
 **下一关**：解决正式 Origin 的同项目多客户端状态绑定／同步与旧状态覆盖风险，再做真实 mesh／人物与摄影机走位；必要时把 Canvas 工程缺陷另归 Canvas Lab Rebuild。媒体与两版 .blend 仍在 Eric，本地 Git 提交不能视作异机二进制备份。
+
+**跨客户端一致性工程跟进**：Linear WAR-98（Canvas Lab Rebuild），本研究保持原始复现、客户端比对和画面证据；修复与生产代码回归不在 WAR-96 执行。
