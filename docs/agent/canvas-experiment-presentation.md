@@ -41,3 +41,14 @@
 **现行新实验规则**：浏览器 Markdown 节点作为主审阅节点，将序号、标题与正文合一；不再由 ChatGPT→DCR 自动添加独立 TXT 编号或标题。若 Agent API 不能新建插件节点，先明确报告兼容阻塞，不冒充已经发布；可继续执行不依赖新 Markdown 创建的 DA3/Blender 测试。**历史**：001–006 曾改为一张 32px TXT 标题卡，原先两卡证据在 `docs/validation/WAR-96/canvas-index/reflow-v2/`，不自动更改旧实验图片与结果。
 
 所有新实验的 metadata 至少包含 `experimentSequenceNo`、`experimentKey`、`issueId`、`studyOnly` / `formalApproval` 与来源路径；注册表维护旧组的成员 ID。新增多个实验尽量一次 batch `canvas_apply_ops`，写前读取当前项目和编号映射、写后回读确认旧节点/连线未变。状态/证据应以 Eric 本地 Markdown 为权威，Linear 仅保存索引。
+
+## 2026-11-19 新默认规则：完整输入→输出→Agent 修订→时间轴
+
+用户新增确认：后续 Canvas Lab 的新独立实验必须**在实际画布上呈现所有实际输入和输出、每次中间调整，以及每阶段真实时间**，不能只上传最终结果。此规则适用于后续实验；不要求 retroactively 重排 001–007。
+
+- 实验组从左到右可读的**阶段列**：场景/冻结输入 → Qwen 纯文本与参考输入对照（参考图必须连同原始 prompt 可见）→ DA3 原输入/深度/GLB → Blender 初版（共享场景/正反俯视）→ Agent 每次候选修订 before/after → 用户审阅/批准/拒绝与最终场景。每个输入和结果节点都必须带同一 experimentNo、stageId 和可追溯源文件 SHA；输入原图紧贴其使用的输出，不能仅在另一处存在。
+- **过程不是只有最终图**：每次交互修订独立 `revisionId`，保留问题/原因、修订前后可视材料、变更的物体及约束、Agent/用户决定、失败/重试记录；可用连线或有序顺序明确依赖关系，原始冻结证据不覆盖。
+- 各阶段及尝试保存实际 UTC 开始/结束与 `wallDurationMs`，画布摘要至少显示开始、结束、耗时、状态；GPU 推理、排队、Agent/工具、Blender 渲染用时仅在有可核验证据时单列，UNKNOWN/null 不估算为真值。任务总时长需区分用户审批等待。
+- **分阶段发布**：每个阶段完成即追加并回读；发现问题/失败也发表，可视化来源、版本与时间记录同步到 Eric 本地 Markdown/JSON。Canvas 是审阅界面，Eric 是权威证据存储。
+- **展示预检先于生成**：实验开始先核实正式 Canvas Agent 对 Markdown 主节点（编号、标题、正文合一）、节点联线/更新和 stage 时间字段的实际能力；浏览器能手工添加插件不能等于 Agent 可自动创建。能力不具备则记录明确阻塞并提出可审阅的替代方案，不能静默丢失输入或为编号额外添加 TXT 节点，更不能宣称未验证功能已通过。
+- 参考示范执行计划：`docs/validation/WAR-96/experiment-008-plan.md`。现有 WAR-96 007 的二进制及原始绘制不重做，新独立实验沿当前 registry 顺序使用 008，启动后再记录编号分配。
