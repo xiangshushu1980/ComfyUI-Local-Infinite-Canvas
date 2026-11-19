@@ -19,7 +19,13 @@
 | **导演 Beat 总览** | 真实 Director Plan / Beat 结构化审阅 | 不冒充普通 X1/X2 布局审查的正式 Director Plan |
 | **文本（原生）** | 已通过 Canvas Agent 创建和更新，远程测试稳定，作为尚无插件节点写入 API 时的兼容入口 | 字号按整块统一，不支持 Markdown 层级 |
 
-## 编号与标题：单卡优先
+## 已确认的新默认方案（2026-11-19）
+
+用户进一步确认：**后续不再额外创建实验编号/标题节点；在实验的主 Markdown 节点正文中用 Markdown 层级直接展示固定 ID、实验标题、正文与审阅状态**。例如首行 `# 007 · WAR-96 / X3`，下面用 `##`、段落和检查清单组织内容。图片、深度或 3D 可仍以独立媒体节点展示，但不为编号或标题额外创建 TXT。新编号继续从 v2 registry 递增，ID 是实验组稳定身份，不随主节点编辑而变化。
+
+**执行边界**：浏览器中 Markdown 插件可用，但当前正式 Canvas Agent API 尚未证明可创建 `markdown:doc`。新测试优先尝试已验证的 Markdown 主节点编辑/内容更新方式；如确需改写 Agent API 才能自动建插件节点，作为明确的独立兼容性阻塞记录，不为了测试偷偷改生产代码，不退回每实验另建编号 TXT。可以先完成 DA3/Blender 本身，再单独验证插件节点自动化。**001–006 的当前单卡 TXT 为历史效果，不在此决策下自动转换/删除。**
+
+## 编号与标题：历史 v2 及新实验索引
 
 当前编号总账：`docs/validation/WAR-96/canvas-index/experiment-number-registry-v2.json`（v1 只保留初次发表的历史记录）。本画布 `001–006` 已分配，并在 2026-11-19 由两张 TXT 改为每组一张**32px 合并标题卡**，画布 53→47；`007` 为下一个**独立实验**。编号是整个实验组的引用，不是每次生图或每张图片独有号码。不得回收、重排或删除历史输出。
 
@@ -32,6 +38,6 @@
 - 参考：006 X2（不可当作几何真值）
 ```
 
-浏览器已经具备 Markdown 节点时，可以手动使用以上 Markdown 单卡。**ChatGPT→DCR 直接创建**新实验时，现有正式 Canvas Agent 接口优先一次 `canvas_apply_ops` 添加**一张原生 TXT 标题卡**，例如 `007 · WAR-96 / X3\n布局与比例复核`，字号约 28–32，避免旧式“编号卡 + 标题卡”各一张；其它图片/审阅仍为独立数据节点。001–006 的真实展示已在用户授权下合并成一张 32px TXT 卡；此前两卡的完整数据和操作证据保存在 `docs/validation/WAR-96/canvas-index/reflow-v2/`。未来 Agent 验证支持 Markdown 后再升级单卡类型，不随意修改图片/实验结果。
+**现行新实验规则**：浏览器 Markdown 节点作为主审阅节点，将序号、标题与正文合一；不再由 ChatGPT→DCR 自动添加独立 TXT 编号或标题。若 Agent API 不能新建插件节点，先明确报告兼容阻塞，不冒充已经发布；可继续执行不依赖新 Markdown 创建的 DA3/Blender 测试。**历史**：001–006 曾改为一张 32px TXT 标题卡，原先两卡证据在 `docs/validation/WAR-96/canvas-index/reflow-v2/`，不自动更改旧实验图片与结果。
 
 所有新实验的 metadata 至少包含 `experimentSequenceNo`、`experimentKey`、`issueId`、`studyOnly` / `formalApproval` 与来源路径；注册表维护旧组的成员 ID。新增多个实验尽量一次 batch `canvas_apply_ops`，写前读取当前项目和编号映射、写后回读确认旧节点/连线未变。状态/证据应以 Eric 本地 Markdown 为权威，Linear 仅保存索引。
