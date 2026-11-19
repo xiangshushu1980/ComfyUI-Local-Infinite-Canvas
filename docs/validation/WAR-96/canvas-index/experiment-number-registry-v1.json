@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "assignmentPolicy": "monotonically increasing project-local experiment numbers; permanent, never reuse; additions within an existing experiment retain the same number",
+  "numericScope": "experiment group, not each image/node, not a global number across canvas projects",
+  "firstSequence": 1,
+  "lastAllocated": 6,
+  "nextSequence": 7,
+  "existingNodesBefore": 41,
+  "groups": [
+    {
+      "no": 1,
+      "key": "WAR-37-DIRECTOR-PREVIEW",
+      "issue": "WAR-37",
+      "name": "导演预览 · Story / Beat / Shot",
+      "sub": "初版节点与导演可读性审阅",
+      "prefixes": [
+        "war37-normal-"
+      ],
+      "x": -185,
+      "y": -900,
+      "titleWidth": 1120,
+      "existingMemberIds": [
+        "war37-normal-BjDW-xgN-beat",
+        "war37-normal-BjDW-xgN-shot01",
+        "war37-normal-BjDW-xgN-shot02",
+        "war37-normal-BjDW-xgN-shot03",
+        "war37-normal-BjDW-xgN-shot04",
+        "war37-normal-BjDW-xgN-story"
+      ],
+      "memberCount": 6,
+      "idNodeId": "canvas-lab-experiment-number-001",
+      "titleNodeId": "canvas-lab-experiment-heading-001"
+    },
+    {
+      "no": 2,
+      "key": "WAR-42-BLENDER-R2",
+      "issue": "WAR-42",
+      "name": "Blender / Shot R2 白模验证",
+      "sub": "链路烟测与四镜视觉复核",
+      "prefixes": [
+        "war42-"
+      ],
+      "x": 1300,
+      "y": -900,
+      "titleWidth": 1250,
+      "existingMemberIds": [
+        "war42-blender-link-smoke-20261118",
+        "war42-r2-failed-preview-shot02-f18",
+        "war42-r2-failed-preview-shot02-f35",
+        "war42-r2-failed-preview-shot03-f41",
+        "war42-r2-failed-preview-shot03-f61",
+        "war42-r2-provisional-review-failed-20261118"
+      ],
+      "memberCount": 6,
+      "idNodeId": "canvas-lab-experiment-number-002",
+      "titleNodeId": "canvas-lab-experiment-heading-002"
+    },
+    {
+      "no": 3,
+      "key": "WAR-96-B1",
+      "issue": "WAR-96",
+      "name": "B1 · 结构化 Scene Layout",
+      "sub": "Blender 三视 / 遮罩 / 轮廓",
+      "prefixes": [
+        "war96-b1-review-"
+      ],
+      "x": 3180,
+      "y": -210,
+      "titleWidth": 1380,
+      "existingMemberIds": [
+        "war96-b1-review-20261118-limits",
+        "war96-b1-review-20261118-outline-main",
+        "war96-b1-review-20261118-outline-reverse",
+        "war96-b1-review-20261118-outline-top",
+        "war96-b1-review-20261118-rgb-main",
+        "war96-b1-review-20261118-rgb-reverse",
+        "war96-b1-review-20261118-rgb-top",
+        "war96-b1-review-20261118-semantic_color_mask-main",
+        "war96-b1-review-20261118-semantic_color_mask-reverse",
+        "war96-b1-review-20261118-semantic_color_mask-top",
+        "war96-b1-review-20261118-summary"
+      ],
+      "memberCount": 11,
+      "idNodeId": "canvas-lab-experiment-number-003",
+      "titleNodeId": "canvas-lab-experiment-heading-003"
+    },
+    {
+      "no": 4,
+      "key": "WAR-96-A1",
+      "issue": "WAR-96",
+      "name": "A1 · Qwen 自由生图",
+      "sub": "办公室图像与盲视觉关系检查",
+      "prefixes": [
+        "war96-a1-review-"
+      ],
+      "x": 4940,
+      "y": -210,
+      "titleWidth": 1130,
+      "existingMemberIds": [
+        "war96-a1-review-20261118-concept",
+        "war96-a1-review-20261118-observations",
+        "war96-a1-review-20261118-review"
+      ],
+      "memberCount": 3,
+      "idNodeId": "canvas-lab-experiment-number-004",
+      "titleNodeId": "canvas-lab-experiment-heading-004"
+    },
+    {
+      "no": 5,
+      "key": "WAR-96-X1",
+      "issue": "WAR-96",
+      "name": "X1 · 空间一致性参考体",
+      "sub": "CPU 参考体 / 四视 / 深度（非 DA3）",
+      "prefixes": [
+        "war96-x1-consistency-"
+      ],
+      "x": 6500,
+      "y": -210,
+      "titleWidth": 1800,
+      "existingMemberIds": [
+        "war96-x1-consistency-20261118-fused-comparison",
+        "war96-x1-consistency-20261118-fused-front-depth",
+        "war96-x1-consistency-20261118-fused-top",
+        "war96-x1-consistency-20261118-image-comparison",
+        "war96-x1-consistency-20261118-notes"
+      ],
+      "memberCount": 5,
+      "idNodeId": "canvas-lab-experiment-number-005",
+      "titleNodeId": "canvas-lab-experiment-heading-005"
+    },
+    {
+      "no": 6,
+      "key": "WAR-96-X2",
+      "issue": "WAR-96",
+      "name": "X2 · 布局受控 Qwen 场景",
+      "sub": "北桌东门 · 双图参考 · 单图对照",
+      "prefixes": [
+        "war96-x2-controlled-",
+        "war96-x2-result-"
+      ],
+      "x": 8800,
+      "y": -210,
+      "titleWidth": 3490,
+      "existingMemberIds": [
+        "war96-x2-controlled-20261119-comparison",
+        "war96-x2-controlled-20261119-notes",
+        "war96-x2-controlled-20261119-perspective-input",
+        "war96-x2-controlled-20261119-perspective-review",
+        "war96-x2-controlled-20261119-topdown-input",
+        "war96-x2-controlled-20261119-topdown-review",
+        "war96-x2-result-20261119-comparison",
+        "war96-x2-result-20261119-method",
+        "war96-x2-result-20261119-output",
+        "war96-x2-result-20261119-summary"
+      ],
+      "memberCount": 10,
+      "idNodeId": "canvas-lab-experiment-number-006",
+      "titleNodeId": "canvas-lab-experiment-heading-006"
+    }
+  ],
+  "publicationStatus": "PUBLISHED_AND_READBACK_VERIFIED",
+  "createdAtUtc": "2026-11-19T05:46:00.617349+00:00",
+  "newNodesAfter": 53,
+  "newNodeIds": [
+    "canvas-lab-experiment-number-001",
+    "canvas-lab-experiment-heading-001",
+    "canvas-lab-experiment-number-002",
+    "canvas-lab-experiment-heading-002",
+    "canvas-lab-experiment-number-003",
+    "canvas-lab-experiment-heading-003",
+    "canvas-lab-experiment-number-004",
+    "canvas-lab-experiment-heading-004",
+    "canvas-lab-experiment-number-005",
+    "canvas-lab-experiment-heading-005",
+    "canvas-lab-experiment-number-006",
+    "canvas-lab-experiment-heading-006"
+  ],
+  "existingNodesAndConnectionsPreserved": true,
+  "actualViewport": {
+    "x": -5890.767087803305,
+    "y": 90.65779984311257,
+    "k": 0.9293692787433842
+  },
+  "independentBrowserVisualPixelCheck": false,
+  "readbackAtUtc": "2026-11-19T05:46:00.640699+00:00"
+}
