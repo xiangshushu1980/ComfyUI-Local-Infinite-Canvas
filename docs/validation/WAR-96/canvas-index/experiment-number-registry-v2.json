@@ -2,8 +2,8 @@
   "schemaVersion": "2.0",
   "projectId": "BjDW-xgNb_3E5WpH1QZj3",
   "sourceRegistry": "experiment-number-registry-v1.json",
-  "lastAllocated": 13,
-  "nextSequence": 14,
+  "lastAllocated": 14,
+  "nextSequence": 15,
   "assignmentPolicy": "monotonically increasing project-local experiment numbers; permanent, never reuse; additions within an existing experiment retain the same number",
   "currentPresentation": "001–006 native text; 007 six images, Markdown blocked; 008 Markdown via public add(text)->update(type), browser pixel UNKNOWN",
   "pre": "reflow-v2/pre-title-nodes.json",
@@ -330,6 +330,35 @@
       "evidencePath": "../experiment-013-living-props/README.md",
       "latestStage": "review",
       "createdAtUtc": "2026-11-19T14:59:45.872646+00:00"
+    },
+    {
+      "no": 14,
+      "key": "WAR-96-014-DINING-PROPS",
+      "issue": "WAR-96",
+      "title": "014 · 餐厅·S3 语义独立阶段发布与跨会话 Blender 复测（012 素材复用）",
+      "headingNodeId": "war96-014-main-markdown",
+      "memberNodeIds": [
+        "war96-014-main-markdown",
+        "war96-014-prompt",
+        "war96-014-qwen",
+        "war96-014-semantic",
+        "war96-014-da3-depth",
+        "war96-014-da3-confidence",
+        "war96-014-s3-proposal",
+        "war96-014-initial-main",
+        "war96-014-initial-top",
+        "war96-014-initial-reverse",
+        "war96-014-initial-detail",
+        "war96-014-moved-main",
+        "war96-014-moved-top",
+        "war96-014-moved-reverse",
+        "war96-014-moved-detail",
+        "war96-014-comparison"
+      ],
+      "formalApproval": false,
+      "evidencePath": "../experiment-014-dining-props/README.md",
+      "latestStage": "review",
+      "createdAtUtc": "2026-11-19T16:24:56.399051+00:00"
     }
   ]
 }

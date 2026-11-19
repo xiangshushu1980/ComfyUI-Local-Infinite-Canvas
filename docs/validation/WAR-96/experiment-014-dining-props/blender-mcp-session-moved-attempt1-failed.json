@@ -1,0 +1,20 @@
+{
+  "phase": "moved",
+  "experimentNo": 14,
+  "tool": "Blender MCP isolated pool",
+  "startedAtUtc": "2026-11-19T16:25:58.677773+00:00",
+  "buildScript": "docs/validation/WAR-96/scripts/blender_build_layered_from_proposal.py",
+  "configMutated": false,
+  "status": "CLIENT_FAILED",
+  "errors": [
+    "ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)"
+  ],
+  "preflight": {
+    "isError": false,
+    "summary": "[TextContent(type='text', text=\"Scene 'Scene' | 1 camera, 1 light, 1 mesh | active Cube | selected Cube | mode OBJECT\\n\\nShowing 3 of 3 (name | type | location | size | hidden | children):\\nCube | mesh | at (0.0, 0.0, 0.0) | size 2.0x2.0x2.0\\nLight | light | at (4.08, 1.01, 5.9)\\nCamera | camera | at (7.36, -6.93, 4.96)\", annotations=None, meta=None)]"
+  },
+  "result": {
+    "isError": false,
+    "sample": "[TextContent(type='text', text='Error executing code: Communication error with Blender: {\"exception_type\": \"AssertionError\", \"message\": \"\", \"traceback\": \"Traceback (most recent call last):\\\\n  File \\\\\"C:\\\\\\\\Users\\\\\\\\xiang\\\\\\\\AppData\\\\\\\\Roaming\\\\\\\\Blender Foundation\\\\\\\\Blender\\\\\\\\5.2\\\\\\\\scripts\\\\\\\\addons\\\\\\\\blender_mcp.py\\\\\", line 2296, in execute_code\\\\n    exec(code, namespace)\\\\n    ~~~~^^^^^^^^^^^^^^^^^\\\\n  File \\\\\"<string>\\\\\", line 5, in <module>\\\\n  File \\\\\"\\\\\\\\\\\\\\\\wsl.localhost\\\\\\\\udev\\\\\\\\home\\\\\\\\sean\\\\\\\\projects\\\\\\\\canvas-lab\\\\\\\\docs\\\\\\\\validation\\\\\\\\WAR-96\\\\\\\\experiment-014-dining-props\\\\\\\\resume_014_moved.py\\\\\", line 21, in <module>\\\\n    assert sc[\\'experimentNo\\']==13\\\\n           ^^^^^^^^^^^^^^^^^^^^^^\\\\nAssertionError\\\\n\"}', annotations=None, meta=None)]"
+  }
+}

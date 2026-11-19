@@ -38,3 +38,16 @@
 ### 下一步优先级
 
 补浏览器真正像素审阅、S3 单独实时发布，以及真实人物/摄影机路径验证；以上未完成前不将 v0.2 升格为稳定操作手册。
+
+## 014｜S3 独立发布和多窗口真实显示回归（2026-11-20）
+
+| 编号 | 来源/阶段 | 实际证据 | 经验及应对 | 回归状态 |
+| --- | --- | --- | --- | --- |
+| L014 | 014 / S3–S4–S7 | experiment-014-dining-props/s3-freeze.json、canvas-s3-intent/receipt.json、stage-events.jsonl | 在独立建模前将三椅 O+A、第四椅 C+A 和图像椅数缺口冻结并当场发到 Canvas；不再等 S4 完成后补发 S3。源 012 的人工观察仅为复用，不冒充 014 新视觉识别。 | **S3 先发布 PASS**：16:25:07 UTC 发布完成，S4 从 16:25:31 UTC 才开始 |
+| L015 | 014 / S5 | blender-mcp-session-moved-attempt1-failed.json、stage-events.jsonl、resume_014_moved.py | 复用独立 Blender 脚本时除了文件路径／对象名前缀，还必须检查文件内部 scene experimentNo；旧值 013 的断言造成一次失败。失败发生在修改前，保留回执后仅修复该断言，再运行成功。建议未来由 experimentNo 单一来源自动派生、增加运行前静态预检。 | **首次 FAIL，修复后 PASS**；失败保留，不算首轮成功 |
+| L016 | 014 / S7／客户端 | canvas-multiclient-divergence.json、browser-observation-014.json、browser-014/after014-window-1.png 和 canonical-pwa-after014.png | 同一个 canvas.localhost 项目在两个已连接 Agent 客户端出现 **178 vs 162** 个节点（83 vs 75 连线）；发布器仅绑定被激活的客户端，其他窗口没有自动同步。**不能仅检查 projectId 保证写入的窗口是用户正在看的窗口**；要求前置确认 clientId／Origin／项目，记录会话绑定及响应，做跨窗口同步或单客户端排他。冻结旧状态窗口，不盲目刷新覆盖。 | **正确 PWA 像素 PASS，跨客户端一致性 FAIL / 未修复** |
+| L017 | 013/014 / 浏览器 | experiment-013-living-props/browser-pixel-013-verification.json、experiment-014-dining-props/browser-observation-014.json | canvas.localhost 是唯一规范 Origin；localhost:3000、127.0.0.1:3000 的独立浏览器数据库不能作为本项目像素验收。先核浏览器地址、Canvas projectId、实验编号与真实截图，再标像素可见。 | **013 162 节点画面，014 正确 PWA 178 节点画面均经像素查看**；尚未验证完整交互 |
+
+### 版本候选要求
+
+v0.2 继续维持研究级。v0.3 应加入：同 Origin 多客户端排他／同步机制与防止旧版本覆盖、可审计的 Canvas clientId 绑定、阶段发布前后浏览器一致性检查、统一实验编号从冻结输入到脚本断言的单一来源，以及实测人物／摄影机 mesh 级路径。以上未闭环不能把分层恢复工作流宣称为生产稳定。

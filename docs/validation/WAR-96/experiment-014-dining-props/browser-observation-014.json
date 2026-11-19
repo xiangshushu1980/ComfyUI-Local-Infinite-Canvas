@@ -1,0 +1,24 @@
+{
+  "experimentNo": 14,
+  "recordedAtUtc": "2026-11-19T16:34:07.516718+00:00",
+  "canonicalOrigin": "http://canvas.localhost",
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "status": "PIXEL_VISIBLE_IN_178_NODE_STANDALONE_APP_WITH_STALE_SECOND_CLIENT",
+  "targetStandalone": {
+    "screenshotPath": "docs/validation/WAR-96/experiment-014-dining-props/browser-014/canonical-pwa-after014.png",
+    "screenshotSha256": "7e66e0dee0c73352f3635cb5b0f28fc3d3a180082302408be37909a2ca4c9438",
+    "observedNodeCount": 178,
+    "observedExperiment014": true,
+    "observedS3ProvenanceNode": true,
+    "observedQwenAndBlenderPreview": true
+  },
+  "staleBrowser": {
+    "screenshotPath": "docs/validation/WAR-96/experiment-014-dining-props/browser-014/after014-window-1.png",
+    "screenshotSha256": "00906ca6d14b9d7392c2e1ae7f9d4746cc5cbc3263a5cb392812f825a7d200f3",
+    "observedNodeCount": 162,
+    "observedExperiment014": false
+  },
+  "clientDivergenceSource": "canvas-multiclient-divergence.json",
+  "pixelScope": "Viewed visible area; no full-page scrolling, zoom interactions, director approval, or image content correctness acceptance",
+  "nextAction": "Bind / synchronize active clients; do not refresh older 162-node window until state persistence is safeguarded"
+}

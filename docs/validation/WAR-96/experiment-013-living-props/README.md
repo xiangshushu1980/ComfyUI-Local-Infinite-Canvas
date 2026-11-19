@@ -28,3 +28,9 @@ S4 初始 Blender 将在新进程生成和保存后立即发布；S5 在独立 B
 - 操作手册继续保留 v0.2 研究候选，先收集本次经验再确定 v0.3。原始图片、GLB 与 .blend 仍只保存在 Eric，Git 文本提交不等于异机媒体备份。
 
 下一轮应优先完成真实浏览器像素、S3 单独当场发布，以及人物/摄影机可行路径测试。
+
+## 2026-11-20｜规范 Origin 的独立浏览器画面补验
+
+之前的 S7 Pixel UNKNOWN 已有补证：使用 Windows Chrome 的正式 canvas.localhost 项目地址，在 014 发布前真实截图并检查到 **162 节点**，013 主 Markdown、Qwen 原图、DA3 相对深度及 Blender 初始/移动画面均可见。冻结截图位于 browser-013/canvas-canonical-013-actual.png，SHA-256 1a7676235d3ea7f28a13b82767d2d3252f4ccbe30e74c87328946434b250ccb4；审核摘要见 browser-pixel-013-verification.json。
+
+仅将 **013 可见区域浏览器像素展示**从 UNKNOWN 更新为 PASS；不代表全画布滚动、完整交互、场景几何准确性或导演批准。014 后另发现同项目多客户端状态可能分叉，见 014/browser-observation-014.json 和 lessons L016；不要用旧浏览器窗口证明当前最新状态。

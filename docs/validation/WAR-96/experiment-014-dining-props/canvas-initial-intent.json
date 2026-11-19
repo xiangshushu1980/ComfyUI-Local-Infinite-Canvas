@@ -1,0 +1,14 @@
+{
+  "experimentNo": 14,
+  "stage": "initial",
+  "startedAtUtc": "2026-11-19T16:25:46.458963+00:00",
+  "nodeIds": [
+    "war96-014-initial-main",
+    "war96-014-initial-top",
+    "war96-014-initial-reverse",
+    "war96-014-initial-detail"
+  ],
+  "oldNodeCount": 169,
+  "oldEdgeCount": 79,
+  "opsCount": 6
+}

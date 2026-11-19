@@ -1,0 +1,50 @@
+{
+  "experimentNo": 14,
+  "sourceExperimentNo": 12,
+  "reusePolicy": "immutable bytes for Qwen/DA3, new Blender/Canvas sessions",
+  "newImageInference": false,
+  "newDepthInference": false,
+  "startedAtUtc": "2026-11-19T15:57:47.033089+00:00",
+  "files": {
+    "request-frozen.json": {
+      "sourceSha256": "1bf995060152b4ba41ef2f252a8a53511941742539fa78ac013a3be84f6b2249",
+      "014Sha256": "d9ef1b8150ae084f375fb70b8bb1a4a4a077d4d512fda7fc7f1034d142d24bfe",
+      "byteIdentical": false
+    },
+    "semantic-observations.json": {
+      "sourceSha256": "270da92ae76a7b16b96550c2366e0548d03df0483241f4c6286fdf8322a8c9c5",
+      "014Sha256": "bc95f1f98e11259fb9fdfc072d1bb85959620c94041bd2c35167184e8076eb99",
+      "byteIdentical": false
+    },
+    "scene-proposal.json": {
+      "sourceSha256": "77ed53bc758b1cb20ca4decdb4e69016f0639b29bb86c101e41ca2b2464495f1",
+      "014Sha256": "c315afa04d0cc0f4570d37876e9fd863646bdfea6f9b11a84074dbdf8b4116bb",
+      "byteIdentical": false
+    },
+    "scene-proposal-v1-support-corrected.json": {
+      "sourceSha256": "3855a6e0a382ea034d7c4b6ec17fd015ab15e3269c2f0f718954f2bde4e7368c",
+      "014Sha256": "6515689c6383b5d848f7dd3df90d289663b75e27293afae5bd1f2576e27977d2",
+      "byteIdentical": false
+    },
+    "qwen_source.png": {
+      "sourceSha256": "88ebcc6388fd08253058fb8f31d772df36a14914857b39addc4fe55b11f6fb28",
+      "014Sha256": "88ebcc6388fd08253058fb8f31d772df36a14914857b39addc4fe55b11f6fb28",
+      "byteIdentical": true
+    },
+    "da3_run_01/depth.png": {
+      "sourceSha256": "be55ee4a5a56be3d40f5a47186850b1818195e0322108c092902fc00b449bca0",
+      "014Sha256": "be55ee4a5a56be3d40f5a47186850b1818195e0322108c092902fc00b449bca0",
+      "byteIdentical": true
+    },
+    "da3_run_01/confidence.png": {
+      "sourceSha256": "c9d96b103158c3ced501c8c54a8bb3fd2a8a737b3ea21a18e5b2ae61c9590c6d",
+      "014Sha256": "c9d96b103158c3ced501c8c54a8bb3fd2a8a737b3ea21a18e5b2ae61c9590c6d",
+      "byteIdentical": true
+    },
+    "da3_run_01/surface.glb": {
+      "sourceSha256": "950970dc5e27f797bc253af55aff35be4140602fb1751a2e6eb98831eed280b0",
+      "014Sha256": "950970dc5e27f797bc253af55aff35be4140602fb1751a2e6eb98831eed280b0",
+      "byteIdentical": true
+    }
+  }
+}

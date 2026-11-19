@@ -1,0 +1,14 @@
+{
+  "status": "PASS_OFFICIAL_API_READBACK",
+  "experimentNo": 14,
+  "stage": "s3",
+  "completedAtUtc": "2026-11-19T16:25:07.302469+00:00",
+  "wallDurationMs": 42,
+  "newNodeCount": 169,
+  "oldNodesUnchangedExceptOwnMain": true,
+  "oldConnectionsUnchanged": true,
+  "publishedNodeIds": [
+    "war96-014-s3-proposal"
+  ],
+  "browserPixelVerified": false
+}

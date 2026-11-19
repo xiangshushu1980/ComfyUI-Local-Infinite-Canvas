@@ -1,0 +1,32 @@
+{
+  "experimentSequenceNo": 14,
+  "issueId": "WAR-96",
+  "scene": "dining",
+  "title": "餐厅·S3 语义独立阶段发布与跨会话 Blender 复测（012 素材复用）",
+  "createdAtUtc": "2026-11-19T15:57:47.033187+00:00",
+  "prompt": "A single photorealistic wide interior photograph of a welcoming compact dining room without people. One rectangular wooden dining table is centered, EXACTLY FOUR chairs placed as TWO on the left long side and TWO on the right long side, each chair oriented inward toward the table with the chair back outward. There is a single visibly OPEN doorway on the right wall with an unblocked route around the dining table and enough space for people to pull out chairs. Three-quarter slightly elevated room-corner camera shows the entire table surface, doorway and floor path, believable room scale and good interior composition. On the table place exactly ONE distinctly RED folded cloth napkin next to ONE plain white dinner plate on the near half, exactly ONE transparent empty drinking glass near the upper-right edge of that plate, and exactly ONE dark silver fork to the left of the plate. All four small objects are separate, legible, naturally scaled, and NOT overlapping. The napkin can later be moved independently but the plate, glass and fork should remain in place. Subtle decor, realistic light and photo materials. No extra place settings, no other forks, no extra glasses, no duplicated plates, no people, no text or labels, no diagrams, no CGI mockup, no dollhouse cutaway.",
+  "promptSha256": "d84749be5ae00438b4b5f02fdd395b56b5d6c12fe8c24b62ac7d666f8d7bc4d7",
+  "model": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+  "width": 1024,
+  "height": 576,
+  "cfg": 1,
+  "steps": 8,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "seeds": [
+    96111942
+  ],
+  "groups": {
+    "P": []
+  },
+  "references": [],
+  "sourceKind": "C input constraints, not O observation",
+  "studyOnly": true,
+  "formalApproval": false,
+  "reusedFrozenInputsFrom": {
+    "experimentNo": 12,
+    "sourcePath": "docs/validation/WAR-96/experiment-012-dining-props",
+    "newQwenRun": false,
+    "newDa3Run": false
+  }
+}

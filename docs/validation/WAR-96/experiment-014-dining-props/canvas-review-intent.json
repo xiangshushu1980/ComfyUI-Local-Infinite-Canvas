@@ -1,0 +1,11 @@
+{
+  "experimentNo": 14,
+  "stage": "review",
+  "startedAtUtc": "2026-11-19T16:27:23.088822+00:00",
+  "nodeIds": [
+    "war96-014-comparison"
+  ],
+  "oldNodeCount": 177,
+  "oldEdgeCount": 81,
+  "opsCount": 4
+}

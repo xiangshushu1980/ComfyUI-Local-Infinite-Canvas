@@ -1,0 +1,16 @@
+{
+  "experimentNo": 13,
+  "recordedAtUtc": "2026-11-19T16:34:07.519711+00:00",
+  "canonicalOrigin": "http://canvas.localhost",
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "screenshotPath": "docs/validation/WAR-96/experiment-013-living-props/browser-013/canvas-canonical-013-actual.png",
+  "screenshotSha256": "1a7676235d3ea7f28a13b82767d2d3252f4ccbe30e74c87328946434b250ccb4",
+  "visuallyObserved": "013 main Markdown, Qwen image, depth and Blender view nodes visible in canonical Chrome, 162-node state prior to 014",
+  "status": "BROWSER_VISIBLE_AREA_PASS_ONLY",
+  "notVerified": [
+    "full scroll",
+    "user editorial approval",
+    "actual multiBeat playback",
+    "real mesh blocking"
+  ]
+}

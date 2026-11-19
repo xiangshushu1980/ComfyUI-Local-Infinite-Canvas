@@ -1,0 +1,24 @@
+{
+  "experimentNo": 14,
+  "startedAtUtc": "2026-11-19T16:27:53.239580+00:00",
+  "endedAtUtc": "2026-11-19T16:27:53.281719+00:00",
+  "wallMs": 42,
+  "priorViewport": {
+    "x": -29558.453266335695,
+    "y": -278.7557040494096,
+    "k": 0.3942861121680223
+  },
+  "newViewport": {
+    "x": -17428.82,
+    "y": 72,
+    "k": 0.22
+  },
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "nodeCount": 178,
+  "experimentNodeCount": 16,
+  "nodesAndEdgesUnchanged": true,
+  "browserPixelVerified": false,
+  "metadataCorrection": "Only the original JSON experimentNo field was 13; viewport and node checks are correctly for war96-014",
+  "priorReceiptSha256": "48dd97e0968ea941c244598d972cc5e69c84da4932fc54d150502e33c219aed1",
+  "correctedAtUtc": "2026-11-19T16:28:15.021271+00:00"
+}

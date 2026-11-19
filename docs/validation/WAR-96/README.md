@@ -171,3 +171,15 @@ Blender MCP 已实际导入 GLB，并在独立 `.blend` 中把其参考集合与
 **本阶段已确认**：两个新场景通过同一套 S4/S5/S6/S7 研究脚本复用；小道具稳定独立编辑与受控状态变化的功能性测试有限通过，真实多机位及 Canvas Agent API 发布回读通过。**没有通过的**：011 遥控器被杂志遮挡次序与 Prompt 相反，012 第四椅不能从像素确定（由 C+A 补建）；早期 009 椅子分组、010 关门偏差也已记录；公制几何恢复、真正 mesh/person Blocking、导演视觉批准及用户浏览器像素均未验证。011/012 的阶段发布为事后补齐，不是实时同步。当前 Canvas 实测 **146 节点、69 连接**，Hive 0 租约、ComfyUI 0 排队；无 H3 或生产代码修改。
 
 **下一步优先**：013 验证边运行边发布、真实浏览器显示/互动审阅、关键道具遮挡标记与真实人物/摄影机 Blocking。当前研究文件及媒体仅 Eric 本地，Git/远端备份不得假定已完成；WAR-96 仍 In Progress。
+
+## 十三、2026-11-20 · 013/014 分阶段实测与多窗口分叉风险（覆盖 §十二的旧状态快照）
+
+**实际已完成**：013 客厅复用 011 的 Qwen/DA3 冻结媒体，S4/S5 分别建模、保存、发布；不同 Blender MCP 会话重开初始 .blend 并移动遥控器，静止物件矩阵不变。014 餐厅复用 012 冻结媒体，**S3 语义提案在 S4 Blender 运行前独立发布**，明确仅三把椅子 O+A，第四椅 chair_right_far 为剧情约束 C + Agent 假设 A；后续初始/移动版 Blender 与 S6 代理审核通过。014 的 S5 首次因脚本残留 013 编号断言失败，保留失败证据后修复，再独立重开成功。
+
+**最新实验登记**：注册表已分配 014，下一号 **015**；WAR-96 共用 Canvas 项目 BjDW-xgNb_3E5WpH1QZj3。**014 在正式 Canvas Agent API 被激活的目标客户端中有 178 节点（本例 16 个）／83 连线**，browser-014/canonical-pwa-after014.png 的 Windows 独立窗口真实像素显示了 014 的 Markdown、Qwen、DA3、S3 来源与 Blender 视图；013 的正式域名画面也已补验。
+
+**新发现的阻塞**：同一个 canvas.localhost 项目的另一 Chrome 客户端仍只有 **162 节点／75 连线**，看不到 014。两端独立状态由 experiment-014-dining-props/canvas-multiclient-divergence.json 证实，浏览器画面对照及 SHA 见 browser-observation-014.json。**这属于多客户端一致性未解决，不可将目标端发布成功等同于所有窗口同步；不得在未备份／比对时刷新或编辑 162 节点旧窗口。**
+
+**权威新资料**：experiment-013-living-props/README.md、experiment-014-dining-props/README.md、layered-recovery-lessons.md（L001–L017）；v0.2 的操作规范仍在 docs/agent/scene-layout-layered-recovery-playbook.md。本轮未做新的 Qwen/DA3/H3，也未修改生产代码和共享 Agent/MCP 配置。**SOP 仍为 v0.2 研究候选，不能宣称端到端稳定或 Director Approved。**
+
+**下一关**：解决正式 Origin 的同项目多客户端状态绑定／同步与旧状态覆盖风险，再做真实 mesh／人物与摄影机走位；必要时把 Canvas 工程缺陷另归 Canvas Lab Rebuild。媒体与两版 .blend 仍在 Eric，本地 Git 提交不能视作异机二进制备份。

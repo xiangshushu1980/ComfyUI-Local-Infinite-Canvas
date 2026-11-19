@@ -1,0 +1,103 @@
+{
+  "experimentNo": 14,
+  "stageId": "S6_proxy_review",
+  "utc": "2026-11-19T16:27:22.701629+00:00",
+  "status": "LIMITED_PROXY_PASS_WITH_IMAGE_CONFLICT",
+  "pixelSourceStatus": "PARTIAL_IMAGE_PASS_WITH_GAPS",
+  "imagePromptFailures": [
+    "exactly four chairs not independently supported by pixels: three visible; one possibly off-frame/occluded"
+  ],
+  "metricRecoveryClaim": false,
+  "tableSupportChecks": [
+    {
+      "id": "napkin",
+      "initialContactDeltaM": 0.0,
+      "contactSource": "ASSUMED_TABLE"
+    },
+    {
+      "id": "plate",
+      "initialContactDeltaM": 0.0,
+      "contactSource": "ASSUMED_TABLE"
+    },
+    {
+      "id": "glass",
+      "initialContactDeltaM": 0.0,
+      "contactSource": "ASSUMED_TABLE"
+    },
+    {
+      "id": "fork",
+      "initialContactDeltaM": -0.001,
+      "contactSource": "ASSUMED_TABLE"
+    }
+  ],
+  "supportOrRouteIssues": [],
+  "assumedPersonRadiusMeters": 0.27,
+  "assumedDoorWidthM": 0.92,
+  "assumedRoute": [
+    [
+      2.58,
+      1.15
+    ],
+    [
+      2.1,
+      1.15
+    ],
+    [
+      2.1,
+      -1.42
+    ],
+    [
+      1.6,
+      -1.42
+    ]
+  ],
+  "proxyRouteSamples": 146,
+  "simplifiedObstacles": [
+    [
+      "table",
+      0,
+      0,
+      0.835,
+      0.71
+    ],
+    [
+      "chair_left_far",
+      -1.23,
+      0.42,
+      0.28,
+      0.28
+    ],
+    [
+      "chair_left_near",
+      -1.23,
+      -0.43,
+      0.28,
+      0.28
+    ],
+    [
+      "chair_right_near",
+      1.25,
+      -0.43,
+      0.28,
+      0.28
+    ],
+    [
+      "chair_right_far",
+      1.25,
+      0.42,
+      0.28,
+      0.28
+    ]
+  ],
+  "actionId": "napkin",
+  "otherPropMatricesUnchanged": true,
+  "fullMeshCollision": null,
+  "directorReviewApproved": false,
+  "browserPixelReview": null,
+  "limits": [
+    "Simplified 2D AABB not Blender mesh contact",
+    "All metric dimensions Agent assumptions",
+    "No physical human rig or camera feasibility check",
+    "Partial Qwen prompt compliance failure remains recorded"
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "experimentNo": 14,
+  "scene": "dining",
+  "sourceImageSha256": "88ebcc6388fd08253058fb8f31d772df36a14914857b39addc4fe55b11f6fb28",
+  "proposalRevision": "S3-candidate-v1-support-adjusted",
+  "status": "AGENT_ASSUMPTION_NOT_AUTONOMOUS_METRIC_RECOVERY",
+  "sourceKind": "O+C+A",
+  "roomDimensionsAssumed": [
+    5.3,
+    4.6,
+    2.78
+  ],
+  "door": {
+    "stateObserved": "open",
+    "wallAssumed": "east",
+    "centerYAssumed": 1.15,
+    "clearWidthAssumed": 0.92
+  },
+  "table": {
+    "id": "dining_table",
+    "centerAssumed": [
+      0,
+      0
+    ],
+    "sizeAssumed": [
+      1.67,
+      1.42,
+      0.75
+    ]
+  },
+  "furniture": [],
+  "chairs": [
+    {
+      "id": "chair_left_far",
+      "centerAssumed": [
+        -1.23,
+        0.42
+      ],
+      "headingDegAssumed": -90,
+      "sourceKind": "O+A",
+      "note": "visible but approximate"
+    },
+    {
+      "id": "chair_left_near",
+      "centerAssumed": [
+        -1.23,
+        -0.43
+      ],
+      "headingDegAssumed": -90,
+      "sourceKind": "O+A",
+      "note": "visible but approximate"
+    },
+    {
+      "id": "chair_right_near",
+      "centerAssumed": [
+        1.25,
+        -0.43
+      ],
+      "headingDegAssumed": 90,
+      "sourceKind": "O+A",
+      "note": "visible but approximate"
+    },
+    {
+      "id": "chair_right_far",
+      "centerAssumed": [
+        1.25,
+        0.42
+      ],
+      "headingDegAssumed": 90,
+      "sourceKind": "C+A",
+      "note": "fourth chair story/Prompt requested, NOT pixel-confirmed"
+    }
+  ],
+  "props": [
+    {
+      "id": "napkin",
+      "shape": "box",
+      "sizeAssumed": [
+        0.32,
+        0.2,
+        0.018
+      ],
+      "initialPoseAssumed": [
+        -0.46,
+        0.12,
+        0.759
+      ],
+      "color": "red",
+      "sourceKind": "O+A",
+      "observedRelation": "left of plate on tabletop",
+      "narrativeCritical": true
+    },
+    {
+      "id": "plate",
+      "shape": "cylinder",
+      "sizeAssumed": [
+        0.25,
+        0.25,
+        0.025
+      ],
+      "initialPoseAssumed": [
+        0.12,
+        -0.02,
+        0.7625
+      ],
+      "color": "white",
+      "sourceKind": "O+A",
+      "observedRelation": "table center",
+      "narrativeCritical": false
+    },
+    {
+      "id": "glass",
+      "shape": "cylinder",
+      "sizeAssumed": [
+        0.095,
+        0.095,
+        0.19
+      ],
+      "initialPoseAssumed": [
+        0.37,
+        0.32,
+        0.845
+      ],
+      "color": "glass",
+      "sourceKind": "O+A",
+      "observedRelation": "behind/right of plate",
+      "narrativeCritical": false
+    },
+    {
+      "id": "fork",
+      "shape": "cylinder",
+      "sizeAssumed": [
+        0.022,
+        0.022,
+        0.23
+      ],
+      "initialPoseAssumed": [
+        -0.16,
+        -0.27,
+        0.76
+      ],
+      "color": "black",
+      "sourceKind": "O+A",
+      "observedRelation": "left/forward of plate",
+      "narrativeCritical": false
+    }
+  ],
+  "action": {
+    "moveId": "napkin",
+    "targetPositionAssumed": [
+      -0.56,
+      -0.27,
+      0.759
+    ],
+    "stationaryIds": [
+      "plate",
+      "glass",
+      "fork"
+    ],
+    "story": "napkin slides toward near left edge"
+  },
+  "views": [
+    "main",
+    "top",
+    "reverse",
+    "detail"
+  ],
+  "routeAssumed": [
+    [
+      2.58,
+      1.15
+    ],
+    [
+      2.1,
+      1.15
+    ],
+    [
+      2.1,
+      -1.42
+    ],
+    [
+      1.6,
+      -1.42
+    ]
+  ],
+  "personRadiusAssumed": 0.27,
+  "unresolvedPromptMismatch": [
+    "exactly four chairs not independently supported by pixels: three visible; one possibly off-frame/occluded"
+  ],
+  "unknowns": [
+    "fourth chair physical existence",
+    "door true clear width",
+    "absolute table length"
+  ],
+  "note": "Object IDs/visual relationships are manually interpreted from generated image; all metric poses and geometry are explicit Agent assumptions.",
+  "revisionReason": "S3 support-surface sanity: align proxy props to assumed tabletop surface; never claim DA3 metric",
+  "reusedFrozenSourceExperimentNo": 12
+}

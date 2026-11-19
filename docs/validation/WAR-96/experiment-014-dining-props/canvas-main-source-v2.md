@@ -1,0 +1,13 @@
+# 014 · WAR-96 / 餐厅·S3 语义独立阶段发布与跨会话 Blender 复测（012 素材复用）
+
+## S0–S1 · 冻结 Prompt 与真实 Qwen 图
+- 模型: Qwen Image 2.1 Turbo INT8，seed 96111942，1024×576 / 8 steps，纯文本无参考图。
+- 原图 SHA256: 88ebcc6388fd08253058fb8f31d772df36a14914857b39addc4fe55b11f6fb28。
+- **014 复用 012 冻结图片，未运行新 Qwen**。原 012 Qwen UTC: 2026-11-19T13:49:52.664450+00:00 → 2026-11-19T13:49:56.063936+00:00，总墙钟 3400 ms（非 GPU-only）。
+- **图像合规：部分通过，但存在冲突**；图像关键身份可辨，失败不抹去。
+- exactly four chairs not independently supported by pixels: three visible; one possibly off-frame/occluded
+- 初步白模尺寸为 Agent 假设，既非 Qwen 像素真值也非 DA3 米制重建；导演视觉批准待审。
+
+## S2 · DA3 真深度 / 可见 2.5D GLB
+- **014 复用 012 DA3，未运行新 DA3**。原 012 UTC 2026-11-19T13:55:14.714089+00:00 → 2026-11-19T13:55:18.262974+00:00，原 012 墙钟 3549 ms。
+- GLB SHA256 950970dc5e27f797bc253af55aff35be4140602fb1751a2e6eb98831eed280b0；保留为独立未米制配准参考，不可恢复遮挡小道具/隐藏面。
