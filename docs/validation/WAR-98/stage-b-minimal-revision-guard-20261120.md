@@ -1,6 +1,6 @@
 # WAR-98 · 阶段 B：单用户画布 v2 持久化保护与回归（2026-11-20）
 
-> 状态：**代码已实现，隔离浏览器与模拟 Agent 回归通过；正式 canvas.localhost 服务尚未部署/重启**。本报告仅描述已验证事实，不将模拟 Agent 消息视为真实 Agent 服务联调。
+> 状态：**阶段 B 已完成：正式 Windows Chrome v2 迁移、真实 Canvas Agent 读写联调、旧版本拒绝保护均验证通过（2026-11-20）**。隔离/模拟与正式测试的证据分别标识，不将其混为一谈。
 
 ## 1. 目标与范围
 
@@ -69,15 +69,15 @@
 - Web `npx vite build --outDir /tmp/war98-stageb-web-dist --emptyOutDir`：PASS（只写 /tmp；生产 dist 未重新部署）。现有非致命 bundle size/dynamic import 警告不是本阶段失败。
 - `git diff --check`：PASS。
 - Eric 事先存在大量未提交变更，特别是 `web/src/pages/canvas/project.tsx` 的 V 快捷键等并行修改。须**选择性提交 WAR-98 增量**，不可将先前无关修改卷入提交。
-- 实际 `canvas-lab-web.service`、`canvas-lab-agent.service`、`canvas-lab-gateway.service` 均 inactive；没有重启，正式旧窗口未刷新。
+- 本阶段早期测试时三个服务均 inactive；收尾时已启动 canvas-lab-web.service 与 canvas-lab-agent.service（均 active），Gateway 按执行约束保持 inactive。通过 Caddy 的 canvas.localhost 返回 HTTP 200；原始旧窗口未强制刷新。
 
 ## 6. 结论与剩余事项
 
 **已验证：** v2 不受旧 v1 覆盖、存储 CAS 在并发条件下拒绝过期、viewport 不写整个集合、刷新能加载已提交的最新版、Agent 页面处理链路仅在数据库提交成功后回执。
 
-**未验证：** 正式 Chrome profile 的实际迁移/恢复；运行中的正式 Agent 服务端到端联调；不同 Origin 跨库迁移；完整媒体解码；冲突草稿跨刷新保存。无需为这些后续验证扩展为实时多窗口协作。
+**正式验收已补齐：** Windows Chrome Default profile 成功在原 Origin 自动迁移 v1 → v2（178/83，revision 1）；实际 Canvas Agent 写入、提交与回执，并删除临时节点恢复 178/83（revision 4）；正式 Chrome 数据只读克隆复核 v2 保存成功。未验证且不属于本轮范围：不同 Origin 跨库迁移、全部媒体逐像素解码、冲突草稿跨刷新保留，以及多窗口实时同步。
 
-**推荐收尾顺序：** 在不影响并行改动前提下冻结 Git commit → 回读 Linear 索引 → 待正式部署/联调时只读检查 v1 最新内容与 v2 是否已存在，避免复制错误的版本。当前 WAR-98 仍保持 In Progress，直到正式服务验收。
+**收口：** 生产代码已通过选择性 Git commit 8471e992f7d2ea7eee721174ba7c9115f2ab3176 冻结（project.tsx 的并行 V 快捷键修改未混入提交）。正式部署/读写验收见下文第 8 节，符合单用户最小数据安全范围。
 
 ## 7. 阶段 B 收尾补充核查（同日）
 
@@ -88,3 +88,14 @@
 - 测试 Chromium 默认设置下，canvas.localhost 到 127.0.0.1 的 SSE 受到本地网络访问权限限制；真实 Agent 联调使用仅对临时 Chromium profile 启用的网络权限测试例外。正式 Windows Chrome 对该连接的兼容性仍需单独验证。
 - Windows Chrome Default profile 当前 IndexedDB 独立只读副本核验：v1 178 节点/83 连线，另一项目 5/0；v1 JSON SHA-256 123420e1293d144685adc95b5dff7f1e8689055509f89205761e914b5bd49eeb，与阶段 A 完全一致，尚无 v2。脚本 scripts/read-live-v1-clone.cjs；证据 stage-b-live-v1-preflight-20261120.json。在线复制不是严格原子，但对读取的完整项目记录进行了校验。
 - 仍未刷新或覆盖正式 Chrome 旧窗口，未修改 WAR-96 原始数据，未运行 GPU/Qwen/DA3/H3。
+
+## 8. 正式 Windows Chrome + Agent 验收与部署（最终）
+
+- Eric 启动 canvas-lab-web.service、canvas-lab-agent.service，均 active；Caddy 对 http://canvas.localhost/canvas 返回 HTTP 200。canvas-lab-gateway.service 按本轮不运行 GPU 的边界仍 inactive。
+- 通过 Windows PowerShell 在**现有 Chrome Default profile 新开独立标签页**访问 http://canvas.localhost/canvas/BjDW-xgNb_3E5WpH1QZj3，并以临时 URL fragment 注入 Agent 连接凭据。脚本未打印 token，原旧窗口未强制刷新。
+- 实际 Chrome IndexedDB（复制副本只读核验）原 v1 SHA-256 保持 123420e1293d144685adc95b5dff7f1e8689055509f89205761e914b5bd49eeb；新建 v2 初始 revision 1，项目 178 节点/83 连线，另一个项目 5/0。应用前端及 Agent 已实际连接：/health 有 1 个 Canvas 客户端，真实 canvas_get_state 回读 178/83。
+- **正式 Agent 写入测试**：实际 canvas_create_text_node 成功，将画布增至 179 节点，回执 persistedRevision 3；随即 canvas_delete_nodes 删除唯一新增节点，回执 persistedRevision 4，恢复原来的 178 节点/83 连线、全部原始节点 ID。命令直接调用本机真实 Agent，操作的是正式 Chrome profile；原始 WAR-96 证据文件没有修改。
+- 再次只读复制正式 Chrome IndexedDB 并读取 v2：revision 4、目标项目 178/83、原 v1 未变化，确认**正式写入确实持久化**，不是只相信 Agent 内存回执。
+- 正式操作原始记录：docs/validation/WAR-98/stage-b-production-agent-smoke-20261120.json；最后读库校验：stage-b-live-v1-preflight-20261120.json（已更新为最新只读副本结果），可重复只读核验脚本 scripts/read-live-v1-clone.cjs。
+- 跨窗口的旧版 v1 JS 仍可以继续写 v1 键，但是 v2 使用独立键和原子版本 CAS，不受旧版 v1 写入影响。正式两个历史旧窗口尚未强制刷新；旧客户端新修改不自动合入 v2，这是已接受的单用户简化方案。
+- **验收结论：PASS。** 未启用实时同步、多人协作锁或数据自动合并；冲突时阻止写入，用户需刷新，Agent 接收工具错误。

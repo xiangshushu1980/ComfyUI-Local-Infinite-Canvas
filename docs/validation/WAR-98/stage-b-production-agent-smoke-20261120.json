@@ -1,0 +1,21 @@
+{
+  "timeUtc": "2026-11-20T06:44:59.915138+00:00",
+  "target": "Windows Chrome Default profile / actual canvas.localhost (not isolated)",
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "before": {
+    "nodes": 178,
+    "edges": 83
+  },
+  "created": {
+    "newNodeCount": 1,
+    "nodesAfter": 179,
+    "persistedRevision": 3
+  },
+  "deleted": {
+    "nodesAfter": 178,
+    "edgesAfter": 83,
+    "persistedRevision": 4
+  },
+  "originalNodeIdsRestored": true,
+  "passed": true
+}

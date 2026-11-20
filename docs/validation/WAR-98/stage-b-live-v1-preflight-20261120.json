@@ -2,7 +2,7 @@
   "source": "COPY OF CURRENT WINDOWS CHROME, not an atomic live snapshot; no production writes",
   "origin": "http://canvas.localhost",
   "v1Present": true,
-  "v2Present": false,
+  "v2Present": true,
   "v1Sha256": "123420e1293d144685adc95b5dff7f1e8689055509f89205761e914b5bd49eeb",
   "v1Projects": [
     {
@@ -10,6 +10,21 @@
       "nodes": 178,
       "edges": 83,
       "updatedAt": "2026-11-19T16:27:54.064Z"
+    },
+    {
+      "id": "2FwEbySI5PYe7d6BL4pES",
+      "nodes": 5,
+      "edges": 0,
+      "updatedAt": "2026-11-19T05:26:55.969Z"
+    }
+  ],
+  "v2Revision": 4,
+  "v2Projects": [
+    {
+      "id": "BjDW-xgNb_3E5WpH1QZj3",
+      "nodes": 178,
+      "edges": 83,
+      "updatedAt": "2026-11-20T06:44:59.833Z"
     },
     {
       "id": "2FwEbySI5PYe7d6BL4pES",
