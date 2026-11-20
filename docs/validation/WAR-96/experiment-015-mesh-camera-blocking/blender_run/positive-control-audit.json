@@ -1,0 +1,82 @@
+{
+  "experimentNo": 15,
+  "timestampUtc": "2026-11-20T06:54:23.882998+00:00",
+  "status": "POSITIVE_CONTROLS_PASS",
+  "sourceBlendSha256": "e2e12fba2c415edd7db2c0c5ddad4ccdfb2b6d8fda24fb1f16363873d88e9848",
+  "meshOverlapPositiveAndNegativeControls": [
+    {
+      "name": "forced_table_overlap",
+      "pose": [
+        0,
+        0,
+        0
+      ],
+      "expectedObstacle": "dining_table_top",
+      "detectedObstacles": [
+        "dining_table_top",
+        "plate"
+      ],
+      "pass": true
+    },
+    {
+      "name": "forced_chair_overlap",
+      "pose": [
+        1.25,
+        -0.43,
+        0
+      ],
+      "expectedObstacle": "chair_right_near",
+      "detectedObstacles": [
+        "chair_right_near_back",
+        "chair_right_near_leg_-0.16_-0.18",
+        "chair_right_near_leg_-0.16_0.18",
+        "chair_right_near_seat"
+      ],
+      "pass": true
+    },
+    {
+      "name": "forced_wall_overlap",
+      "pose": [
+        2.6,
+        0,
+        0
+      ],
+      "expectedObstacle": "east_wall_south",
+      "detectedObstacles": [
+        "east_wall_south"
+      ],
+      "pass": true
+    },
+    {
+      "name": "clear_door_center",
+      "pose": [
+        2.1,
+        1.15,
+        0
+      ],
+      "expectedObstacle": null,
+      "detectedObstacles": [],
+      "pass": true
+    }
+  ],
+  "blockedLineOfSightControl": {
+    "cameraAssumed": [
+      0,
+      3.0,
+      1.6
+    ],
+    "targetObject": "napkin",
+    "expectedBlocker": "north_wall",
+    "detectedBlockers": [
+      {
+        "object": "north_wall",
+        "distance": 0.7377
+      }
+    ],
+    "pass": true
+  },
+  "limitations": [
+    "This verifies BVH triangle intersections on deliberately overlapping proxies only",
+    "These tests do not replace continuous dynamics or real performer rig validation"
+  ]
+}

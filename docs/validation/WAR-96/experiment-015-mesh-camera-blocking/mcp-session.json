@@ -1,0 +1,12 @@
+{
+  "experimentNo": 15,
+  "mode": "isolated-Blender-MCP",
+  "startedAtUtc": "2026-11-20T06:47:07.207716+00:00",
+  "status": "SUCCESS",
+  "toolName": "execute_blender_code",
+  "toolResult": {
+    "isError": false,
+    "summary": "[TextContent(type='text', text='Code executed successfully: Info: Saved as \"15_blocking_camera.blend\"\\nWAR96_015_MESH_CAMERA MESH_CLEARANCE_SAMPLE_PASS PERSON 0 / 75 CAMERA 0 / 68 SHOTS [(1, 9), (2, 9), (3, 9), (4, 9), (5, 9)]\\n', annotations=None, meta=None)]"
+  },
+  "endedAtUtc": "2026-11-20T06:47:18.603587+00:00"
+}

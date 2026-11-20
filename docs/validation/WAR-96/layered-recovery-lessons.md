@@ -51,3 +51,12 @@
 ### 版本候选要求
 
 v0.2 继续维持研究级。v0.3 应加入：同 Origin 多客户端排他／同步机制与防止旧版本覆盖、可审计的 Canvas clientId 绑定、阶段发布前后浏览器一致性检查、统一实验编号从冻结输入到脚本断言的单一来源，以及实测人物／摄影机 mesh 级路径。以上未闭环不能把分层恢复工作流宣称为生产稳定。
+
+## 015｜人形网格路径/摄影机遮挡的有限验证（2026-11-20）
+
+| 编号 | 来源/阶段 | 实际证据 | 经验及应对 | 回归状态 |
+| --- | --- | --- | --- | --- |
+| L018 | 015 / S6 | experiment-015-mesh-camera-blocking/blender_run/mesh-camera-audit.json 和 15_blocking_camera.blend | 在已有可编辑 Blender 场景中，BVH 实际网格相交 + 摄影机球体路径 + 光线遮挡可替代此前仅 2D AABB 的一部分验证；使用假设比例的人形网格，不是动画角色或米制场景真值。 | 38 障碍 Mesh；人物 75/75、摄影机 68/68 采样无相交；5 机位餐巾 9/9 可见，**LIMITED PASS** |
+| L019 | 015 / S6 自检 | positive-control-audit.json、mcp-positive-session.json、mcp-positive-session-retry1.json | 任何零碰撞结论须有故意桌/椅/墙重叠的阳性对照及自由点阴性对照；MCP 初始化超时不能记成实验失败或成功，首错留存后再试独立会话。 | 首次 MCP initialize 超时，无检测结果；重试 **4/4 网格碰撞/自由点 + 1/1 北墙遮挡对照 PASS** |
+
+WAR-98 真实多窗口旧版本写回仍未修复，015 只存 Eric 本地离线成果，**尚未发布 Canvas**。v0.2 SOP 不升级，真实角色 Rig、连续动作/导演批准仍待补证。

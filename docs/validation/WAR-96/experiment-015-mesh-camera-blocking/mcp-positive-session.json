@@ -1,0 +1,7 @@
+{
+  "experimentNo": 15,
+  "mode": "isolated-Blender-MCP",
+  "startedAtUtc": "2026-11-20T06:50:31.147380+00:00",
+  "status": "CLIENT_FAILED",
+  "error": "ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)"
+}

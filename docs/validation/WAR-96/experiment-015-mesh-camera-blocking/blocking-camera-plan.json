@@ -1,0 +1,61 @@
+{
+  "experimentNo": 15,
+  "sourceExperimentNo": 14,
+  "scene": "dining",
+  "goal": "Mesh obstacle collision and in-room camera line-of-sight and travel feasibility in editable Blender scene",
+  "scope": "CPU isolated Blender MCP; frozen 014 initial scene; no GPU/Canvas/H3/production changes",
+  "personType": "procedural 3D multi-part humanoid mesh clearance envelope, NOT real rig/person scan",
+  "bodyHeightAssumedM": 1.78,
+  "routeXYAssumed": [
+    [
+      2.58,
+      1.15
+    ],
+    [
+      2.1,
+      1.15
+    ],
+    [
+      2.1,
+      -1.42
+    ],
+    [
+      1.6,
+      -1.42
+    ]
+  ],
+  "routeSampleStepAssumedM": 0.05,
+  "cameraRadiusAssumedM": 0.13,
+  "cameraCandidatePositionsAssumed": [
+    [
+      2.18,
+      1.15,
+      1.6
+    ],
+    [
+      2.0,
+      -1.45,
+      1.7
+    ],
+    [
+      -1.7,
+      -1.5,
+      1.7
+    ],
+    [
+      1.5,
+      -1.45,
+      2.1
+    ],
+    [
+      0,
+      -1.75,
+      1.65
+    ]
+  ],
+  "targetObjectId": "napkin",
+  "visibilitySamples": "napkin top surface grid 3x3",
+  "provenance": "C storyboard intention + A assumed dimensions/positions; not image metric",
+  "hardGate": "mesh-collision PASS only if continuous sampled poses, door crossing and camera path checks pass; mark LIMITATIONS if actual performer rig/metric calibration missing",
+  "sourceBlenderSha256": "209558924e7b380ec2e99b36dd1c152588b145d1268fe47f4f1e87ca9c9258ef"
+}

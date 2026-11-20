@@ -185,3 +185,15 @@ Blender MCP 已实际导入 GLB，并在独立 `.blend` 中把其参考集合与
 **下一关**：解决正式 Origin 的同项目多客户端状态绑定／同步与旧状态覆盖风险，再做真实 mesh／人物与摄影机走位；必要时把 Canvas 工程缺陷另归 Canvas Lab Rebuild。媒体与两版 .blend 仍在 Eric，本地 Git 提交不能视作异机二进制备份。
 
 **跨客户端一致性工程跟进**：Linear WAR-98（Canvas Lab Rebuild），本研究保持原始复现、客户端比对和画面证据；修复与生产代码回归不在 WAR-96 执行。
+
+## 十四、2026-11-20 · 015 离线人物网格/摄影机检查（不覆盖 013/014）
+
+**014 的真正源输入不变**：015 重用 014 的 14_initial.blend，新增独立研究目录 experiment-015-mesh-camera-blocking/；不运行 Qwen、DA3、H3，不写共享 Canvas，不修改生产代码。WAR-98 已在隔离浏览器证实旧页仅缩放就可能覆盖 178 节点的新数据，故 015 Canvas 发布延迟，不能将“文件产出”当作画布可见。
+
+**实测结果**：隔离 Blender MCP 5.2.3 执行，38 个可编辑白模网格进入 BVH；程序人形 mesh 沿东门至餐桌 75 个离散姿态、摄影机小碰撞球沿单独路径 68 个姿态均未检测到网格表面相交；5 个 35mm 机位的餐巾顶部各 9 个 raycast 样本可见。已保存新 15_blocking_camera.blend、两张实际 Workbench 画面、逐项坐标和 SHA。**阳性对照另行通过**：故意撞桌/椅/东墙 3 次能检出，相应自由点能避让，北墙外看餐巾能检测遮挡。阳性对照 MCP 第一次初始化超时而未运行，原失败回执保留；重新建独立 MCP 会话后成功。
+
+**有限结论**：证明 014 的白模可做真实三角网格的离散碰撞/遮挡检查，但人形是多椭球代理（非真实角色 Rig/走路动画），室内尺寸依然 A 假设，缺少连续时间碰撞、DA3 米制配准和导演视觉批准。014 第四椅的 C+A 证据缺口继续存在。SOP v0.2 研究版不升级；新增经验 L018/L019。
+
+**权威来源**：experiment-015-mesh-camera-blocking/README.md、blocking-camera-plan.json、source-manifest.json、blender_run/mesh-camera-audit.json、blender_run/positive-control-audit.json、两次 MCP 回执和独立 .blend。015 为离线已执行编号，**尚未登记为 Canvas 已发布节点**；Canvas 注册表 nextSequence 暂停在 015，等 WAR-98 安全发布时从该离线编号接续，**不得再将 015 分配给另一案例**。
+
+**下一步**：先完成 WAR-98 旧快照持久化保护及回归，再安全发布 015；随后用真实角色 mesh/动画、真实机位路径和用户导演审阅验证，使研究 SOP 有升级依据。

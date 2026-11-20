@@ -1,0 +1,148 @@
+{
+  "experimentNo": 15,
+  "sourceExperimentNo": 14,
+  "startedAtUtc": "2026-11-20T06:47:16.833449+00:00",
+  "endedAtUtc": "2026-11-20T06:47:18.194156+00:00",
+  "wallDurationMs": 1361,
+  "sourceBlendSha256": "209558924e7b380ec2e99b36dd1c152588b145d1268fe47f4f1e87ca9c9258ef",
+  "newBlendSha256": "e2e12fba2c415edd7db2c0c5ddad4ccdfb2b6d8fda24fb1f16363873d88e9848",
+  "personMeshType": "PROCEDURAL_DISCONNECTED_ELLIPSOID_PARTS",
+  "actualCharacterMeshOrRig": false,
+  "absoluteMetricValidated": false,
+  "obstacleMeshCount": 38,
+  "personTrajectory": [
+    [
+      2.58,
+      1.15
+    ],
+    [
+      2.1,
+      1.15
+    ],
+    [
+      2.1,
+      -1.42
+    ],
+    [
+      1.6,
+      -1.42
+    ]
+  ],
+  "personSampleCount": 75,
+  "personIntersectingSampleCount": 0,
+  "personHitDetails": [],
+  "personHitDetailsTruncated": false,
+  "finalPersonHits": [],
+  "cameraDollyTrajectory": [
+    [
+      2.38,
+      1.15,
+      1.65
+    ],
+    [
+      2.1,
+      1.15,
+      1.65
+    ],
+    [
+      2.1,
+      -1.35,
+      1.65
+    ],
+    [
+      1.7,
+      -1.45,
+      1.65
+    ]
+  ],
+  "cameraSampleCount": 68,
+  "cameraIntersectingSampleCount": 0,
+  "cameraHitDetails": [],
+  "cameraHitDetailsTruncated": false,
+  "cameraShotAudits": [
+    {
+      "shot": 1,
+      "positionAssumed": [
+        2.18,
+        1.15,
+        1.6
+      ],
+      "inFrameNapkinSamples": 9,
+      "visibleNapkinSamples": 9,
+      "rayBlockerCounts": {},
+      "cameraMeshCollisions": [],
+      "lensMm": 35,
+      "actualRaysCast": 9
+    },
+    {
+      "shot": 2,
+      "positionAssumed": [
+        2.0,
+        -1.45,
+        1.7
+      ],
+      "inFrameNapkinSamples": 9,
+      "visibleNapkinSamples": 9,
+      "rayBlockerCounts": {},
+      "cameraMeshCollisions": [],
+      "lensMm": 35,
+      "actualRaysCast": 9
+    },
+    {
+      "shot": 3,
+      "positionAssumed": [
+        -1.7,
+        -1.5,
+        1.7
+      ],
+      "inFrameNapkinSamples": 9,
+      "visibleNapkinSamples": 9,
+      "rayBlockerCounts": {},
+      "cameraMeshCollisions": [],
+      "lensMm": 35,
+      "actualRaysCast": 9
+    },
+    {
+      "shot": 4,
+      "positionAssumed": [
+        1.5,
+        -1.45,
+        2.1
+      ],
+      "inFrameNapkinSamples": 9,
+      "visibleNapkinSamples": 9,
+      "rayBlockerCounts": {},
+      "cameraMeshCollisions": [],
+      "lensMm": 35,
+      "actualRaysCast": 9
+    },
+    {
+      "shot": 5,
+      "positionAssumed": [
+        0,
+        -1.75,
+        1.65
+      ],
+      "inFrameNapkinSamples": 9,
+      "visibleNapkinSamples": 9,
+      "rayBlockerCounts": {},
+      "cameraMeshCollisions": [],
+      "lensMm": 35,
+      "actualRaysCast": 9
+    }
+  ],
+  "geometricLimitations": [
+    "Anatomical proxy geometry, NOT real actor imported rig or animated gait",
+    "All world dimensions are assumed, not DA3-to-meters registered",
+    "Discrete <=0.05m samples rather than continuous collision solver",
+    "BVH surface intersections; full-containment and dynamic contact not verified",
+    "Obstacle-only camera clearances; camera and actor not simulated together",
+    "Single center-focused 35mm camera, no professional director approval",
+    "South side is open in graybox for camera access, not proven as real architectural wall"
+  ],
+  "imageSourceMismatchStillOpen": [
+    "014 fourth chair is C+A not observed in Qwen pixels"
+  ],
+  "canvasPublication": "DEFERRED_WAR98_NO_CANVAS_MUTATION",
+  "status": "MESH_CLEARANCE_SAMPLE_PASS"
+}

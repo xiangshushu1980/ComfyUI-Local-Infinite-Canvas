@@ -1,0 +1,33 @@
+{
+  "experimentNo": 15,
+  "sourceExperimentNo": 14,
+  "sourceKind": "REUSE_FROZEN_NO_NEW_QWEN_DA3",
+  "assets": {
+    "blender_run/14_initial.blend": {
+      "path": "docs/validation/WAR-96/experiment-014-dining-props/blender_run/14_initial.blend",
+      "sha256": "209558924e7b380ec2e99b36dd1c152588b145d1268fe47f4f1e87ca9c9258ef"
+    },
+    "blender_run/14_moved.blend": {
+      "path": "docs/validation/WAR-96/experiment-014-dining-props/blender_run/14_moved.blend",
+      "sha256": "000dbe3c9ec5bb0ce9760b4cae8a89f8948a22c24e00bc0278b721166f44a199"
+    },
+    "scene-proposal-v1-support-corrected.json": {
+      "path": "docs/validation/WAR-96/experiment-014-dining-props/scene-proposal-v1-support-corrected.json",
+      "sha256": "6515689c6383b5d848f7dd3df90d289663b75e27293afae5bd1f2576e27977d2"
+    },
+    "source-manifest.json": {
+      "path": "docs/validation/WAR-96/experiment-014-dining-props/source-manifest.json",
+      "sha256": "983798066177cbad509ca8dd996e659fa0761d6896fc8fff7c132d36cd92dd47"
+    },
+    "semantic-observations.json": {
+      "path": "docs/validation/WAR-96/experiment-014-dining-props/semantic-observations.json",
+      "sha256": "bc95f1f98e11259fb9fdfc072d1bb85959620c94041bd2c35167184e8076eb99"
+    },
+    "blender_run/initial-audit.json": {
+      "path": "docs/validation/WAR-96/experiment-014-dining-props/blender_run/initial-audit.json",
+      "sha256": "a0c64e45df084ec3da6856e3190b144c244806d9d737f1094ad9f00e0912f2bd"
+    }
+  },
+  "metricRecovered": false,
+  "canvasPublication": "DEFERRED_UNTIL_WAR98_SAFE"
+}
