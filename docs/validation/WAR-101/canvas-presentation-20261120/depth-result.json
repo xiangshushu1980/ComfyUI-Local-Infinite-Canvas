@@ -1,0 +1,14 @@
+{
+  "status": "PASS_OFFICIAL_API_READBACK",
+  "canvasProjectId": "coD6mFizSohl4Bl0sx_mm",
+  "atUtc": "2026-11-20T10:37:29.192755+00:00",
+  "durationSec": 0.42,
+  "nodes": 12,
+  "connections": 8,
+  "updatedSummarySha256": "5ba1fae79cb1493b00a553088aa07539c07b3cfd7f60fb713aea7250e9e28df6",
+  "viewport": {
+    "x": 65,
+    "y": 75,
+    "k": 0.68
+  }
+}

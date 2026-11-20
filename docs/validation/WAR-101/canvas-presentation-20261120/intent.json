@@ -1,0 +1,19 @@
+{
+  "createdUtc": "2026-11-20T10:30:26.535751+00:00",
+  "projectId": "coD6mFizSohl4Bl0sx_mm",
+  "originalTitle": "无限画布 3",
+  "nodeIds": [
+    "war101-20261120-main",
+    "war101-20261120-source",
+    "war101-20261120-depth",
+    "war101-20261120-confidence",
+    "war101-20261120-multi",
+    "war101-20261120-refined",
+    "war101-20261120-A",
+    "war101-20261120-B",
+    "war101-20261120-seat",
+    "war101-20261120-grabcut",
+    "war101-20261120-conclusion"
+  ],
+  "status": "BEFORE_WRITE"
+}

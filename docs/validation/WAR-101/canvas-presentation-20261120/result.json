@@ -1,0 +1,10 @@
+{
+  "status": "PUBLISHED_AND_READ_BACK",
+  "projectId": "coD6mFizSohl4Bl0sx_mm",
+  "title": "无限画布 3",
+  "nodeCount": 11,
+  "connectionCount": 7,
+  "url": "http://canvas.localhost/canvas/coD6mFizSohl4Bl0sx_mm",
+  "finishedUtc": "2026-11-20T10:30:27.889122+00:00",
+  "notes": "Pixel-level browser render not independently screenshot tested; project persistence not independently refresh tested"
+}

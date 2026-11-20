@@ -1,0 +1,50 @@
+{
+  "task": "WAR-101",
+  "frozenUtc": "2026-11-20T10:41:44.179738+00:00",
+  "evidence": {
+    "README.md": {
+      "sha256": "6b60bc140d766736f4f068c78e1dc7b15259f0be0ddb7a65a6f670351226d803",
+      "bytes": 3961
+    },
+    "depth-intent.json": {
+      "sha256": "b992c44b4dce1464ec9584edee85cadca540c1cdb82d63b902222da5bba4f333",
+      "bytes": 341
+    },
+    "depth-result.json": {
+      "sha256": "3272b938d272aa70af54d8116f9f5659bf93e1f368f64731557631654996af8e",
+      "bytes": 351
+    },
+    "intent.json": {
+      "sha256": "9f3c925645b884206d481f3e39b118a08ce1fad3af97bce80e410c5c3a5257ec",
+      "bytes": 503
+    },
+    "publish.py": {
+      "sha256": "d7cad66c522f1d1cace433bffd790963369e8ee4b8496d754ad4d56fce8e882f",
+      "bytes": 8992
+    },
+    "publish_depth_guided.py": {
+      "sha256": "f7cf5a3678a152f9572c7a2a74e1237679773573e646a86e8968af3f110f9eb4",
+      "bytes": 3057
+    },
+    "result.json": {
+      "sha256": "1496d2d6e32518fd92f9e7b9813299413a061460db7514c140d33666b89aa62b",
+      "bytes": 403
+    },
+    "stage-1.json": {
+      "sha256": "bef6f579a7e5732f083f501c070855e425aa8dbcfdb13f1cfe7f13dcf5764da9",
+      "bytes": 115
+    },
+    "stage-2.json": {
+      "sha256": "188445277e255c6f794898671769643f112afa1313293a0d24c23da93d673791",
+      "bytes": 115
+    },
+    "stage-3.json": {
+      "sha256": "5e0a43315e28eeb16c5236cdaf31e1a7ad2a9c8c2919693e60fab8407fb8d5d7",
+      "bytes": 116
+    },
+    "stage-4.json": {
+      "sha256": "98ef0246497d8ed0d8b16927f89438888ec248e162be0bb717b28bc0ab5fd3af",
+      "bytes": 116
+    }
+  }
+}

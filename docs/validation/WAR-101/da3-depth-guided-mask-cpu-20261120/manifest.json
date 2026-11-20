@@ -1,0 +1,30 @@
+{
+  "task": "WAR-101",
+  "frozenUtc": "2026-11-20T10:41:44.174614+00:00",
+  "evidence": {
+    "README.md": {
+      "sha256": "078e898e1d899bea1cc609de5e67a3f32e94106e7c6cc99085a147a04d7cede0",
+      "bytes": 4470
+    },
+    "balanced-depth-continuity-overlay.png": {
+      "sha256": "bf491661f532dc783dc9200c035dd24dd97b803803796c9b25cba2660a590d14",
+      "bytes": 719915
+    },
+    "loose-depth-continuity-overlay.png": {
+      "sha256": "12c6e6b326d6e72ece245c56b66bceb87dcdd74ad697190b6e1384271a60978f",
+      "bytes": 719265
+    },
+    "result.json": {
+      "sha256": "5a34fe839ca5db6b45e95e109d447e0f7bdd8a330c545142d31d2e282c78dce5",
+      "bytes": 2135
+    },
+    "run.py": {
+      "sha256": "80de2b48a9c5d039942642fdca0b5f1936a98a59edd5a6d2c23a3b49e897b73b",
+      "bytes": 5798
+    },
+    "strict-depth-continuity-overlay.png": {
+      "sha256": "01e5f3952b27dc848182e8fc0b39bd5dd4b277dc7083ef6370532cad0eb9e98c",
+      "bytes": 720918
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "status": "CPU_3D_CONTINUITY_DIAGNOSTIC_NOT_SEMANTIC_INSTANCE_MASK",
+  "sourceSha256": "88ebcc6388fd08253058fb8f31d772df36a14914857b39addc4fe55b11f6fb28",
+  "glbSha256": "950970dc5e27f797bc253af55aff35be4140602fb1751a2e6eb98831eed280b0",
+  "candidateSource": "fourth round GrabCut foreground + third round six manually labeled visible chair parts",
+  "samplingGrid": [
+    512,
+    288
+  ],
+  "validGLBVertices": 132307,
+  "seedCellCount": 3364,
+  "grabcutCandidateCellCount": 13296,
+  "variants": {
+    "strict": {
+      "distance3DThresholdDA3": 0.009,
+      "maxGridDistanceFromSeed": 8,
+      "gridCells": 6601,
+      "expandedCellsBeyondSeed": 3237,
+      "mappedGLBPoints": 6601,
+      "seatPlane": {
+        "count": 1236,
+        "planeVsFloorNormalAbsDot": 0.769462348691836,
+        "heightSliceFraction": 0.2605177993527508,
+        "pcaPlaneRmsDA3": 0.014074447147541115
+      }
+    },
+    "balanced": {
+      "distance3DThresholdDA3": 0.015,
+      "maxGridDistanceFromSeed": 12,
+      "gridCells": 7525,
+      "expandedCellsBeyondSeed": 4161,
+      "mappedGLBPoints": 7525,
+      "seatPlane": {
+        "count": 1236,
+        "planeVsFloorNormalAbsDot": 0.769462348691836,
+        "heightSliceFraction": 0.2605177993527508,
+        "pcaPlaneRmsDA3": 0.014074447147541115
+      }
+    },
+    "loose": {
+      "distance3DThresholdDA3": 0.025,
+      "maxGridDistanceFromSeed": 18,
+      "gridCells": 8401,
+      "expandedCellsBeyondSeed": 5037,
+      "mappedGLBPoints": 8401,
+      "seatPlane": {
+        "count": 1236,
+        "planeVsFloorNormalAbsDot": 0.769462348691836,
+        "heightSliceFraction": 0.2605177993527508,
+        "pcaPlaneRmsDA3": 0.014074447147541115
+      }
+    }
+  },
+  "limitations": [
+    "Distance-to-manual-seed cap is a conservative human prior, not a learned instance mask",
+    "3D continuity is based on DA3 estimated depth and can split genuine chair parts / join close table pixels",
+    "Outputs must be judged visually, not by point count as semantic segmentation accuracy",
+    "No physical metric, hidden geometry, Blender or full chair pose optimization"
+  ],
+  "wallSeconds": 0.8
+}
