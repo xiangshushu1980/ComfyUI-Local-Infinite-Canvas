@@ -10,6 +10,8 @@
 
 ## Development agent workflow
 
+- **Canvas Lab 服务启动（ChatGPT/DCR 与 Eric Codex）**：操作或打开画布前按 [Canvas Agent 远程操作与服务启动约定](docs/agent/canvas-agent-remote-control.md) 检查 Eric 上的 Web、Canvas Agent、Gateway。日常默认复用 `canvas-lab.target` 并仅补启动缺失服务，逐项验证 HTTP 健康；明确隔离测试时遵守测试约束，不擅自启动其它服务。不要因前端 HMR/单项修复重启整组服务；不要自行 `enable` 自启动。ChatGPT 直连 Canvas Agent HTTP API 不要求另外启动 Codex App Server/MCP；启动 Gateway 不代表可以启动 ComfyUI 或提交 GPU 任务。
+
 - **独立审阅协作**：遇到方案、代码或导演产物审阅，按 `docs/agent/review-agent-collaboration.md` 发起一个主审阅 Agent 和 1–3 个隔离 Reviewer；普通审阅优先轻量模型，复杂架构才升级。审阅 Agent 不得代替用户 A/B 批准。
 
 - **项目文档**：按需使用用户级 `project-docs` 维护项目文档和证据；Hindsight 插件按当前环境说明运行，不重复建立记忆操作流程。
