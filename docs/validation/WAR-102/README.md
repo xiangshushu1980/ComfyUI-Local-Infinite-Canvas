@@ -76,3 +76,16 @@ Qwen 负责可感知的场景视觉设计、自然比例感、材质和局部视
 **阶段判断**：这三次生成证明 Qwen 2.1 Turbo 当前参考编辑 workflow 可用，且会改动指定图像；**不证明** 能可靠执行离散的遮挡顺序修正或在单视角中准确补齐椅子且保持空间。对 WAR-96 的意义是：剧情硬约束应始终由 Scene Proposal / Blender Agent 作为几何真值；Qwen 生图追求视觉合理，但不能直接将单图导入为准确场景事实。
 
 **下一步**：优先设计「Blender 先改确定性几何/可见遮挡 → 渲染同机位参考 → Qwen仅负责视觉自然化」路线与目前「Qwen局部编辑硬纠错」对照；如引入专门 inpaint 模块，先严格确认模型/ComfyUI实现与影像非目标区的保护策略。后续执行前明确 GPU 新一轮上限与可检验标准，停止无门槛多 seed 抽卡。WAR-96 016 保持独立。
+
+## 2026-11-20｜C1 四椅 Blender 结构参考 → Qwen 自然化（真实运行）
+
+用户确认“试试”，按最小单样本对照执行，未创建新 Linear Issue、不占 WAR-96 的 016 Canvas 编号；**全程复用已冻结的 014 四椅 Blender .blend / 014 主机位白模图，不重新运行 Blender，不移动/添加任何网格、不覆盖 014**。视觉风格参考为 012 的原始三椅照片；参考图的机位与白模机位并不完全一致，要求 Qwen 优先保留白模空间、仅借用照片材质/自然光。此次测试的是 **Blender 已修正结构 → Qwen 合成自然视觉**，不是已证明 Blender 基于原图自动恢复成功或像素几何配准。
+
+- 结构白模：`docs/validation/WAR-96/experiment-014-dining-props/blender_run/initial_main.png`，SHA `309b9832942ebbba821be3607e3fef2dea777f23641d9096c7b3d6b9381f2f3b`（注意 SHA 以 `experiment-c1-blender-guided/review.json` 的自动核算为准）。源 014 .blend SHA `209558924e7b380ec2e99b36dd1c152588b145d1268fe47f4f1e87ca9c9258ef`。白模为四把 chair 的程序化代理，尺寸来自 Assumption，不是图像真实公制。
+- 视觉参考：`docs/validation/WAR-96/experiment-012-dining-props/qwen_source.png`，SHA `88ebcc6388fd08253058fb8f31d772df36a14914857b39addc4fe55b11f6fb28`（原图仅三把可确认椅子）。
+- 输入与条件：Qwen Image 2.1 Turbo INT8 / Qwen3-VL 8B encoder，`TextEncodeQwenImage21.images.image_1`=Blender 白模结构，`images.image_2`=Qwen 012 自然照片，prompt 明确严格沿用 image1 的四椅/摄影机/门/桌，image2 仅材质/装修/生活化参考。seed `10202001`、8steps、1024×576；完整源输入 SHA、实际 prompt、workflow、upload、history 均存 `experiment-c1-blender-guided/`。
+- **ComfyUI /prompt 成功一次**：prompt ID `3cca4b2b-fa77-4553-ab59-3d17870c83ef`，/history `success`，节点无校验错误，执行时间戳差 **10233ms**（不等于整轮墙钟），本轮仅一次 Qwen 调用；结果 `result-9-0.png`，SHA `9b415cfde109abfadb249c29d406af0e966ea32ca203751400bc43e7325b084d`。
+- 视觉人工观察：新图具有自然木家具、木地板、白墙、光影与桌面餐具；**清晰能辨认四把椅子**，左右各两把，大致面向餐桌，较上一轮纯文本在三椅照片上尝试“新增第四把”失败是不同结果。右后方门洞仍在，但相对尺寸和位置有变动；桌椅形状、局部比例/物件投影并非逐像素固定。分级为 **FOUR_CHAIR_VISUAL_PASS + PHOTOREALISM_PASS / CAMERA_GEOMETRY_PARTIAL / METRIC_FIDELITY_UNKNOWN**。未进行三维投影几何量化、隐藏面和功能通路核对，不能宣称 L2 全面通过。
+- 静态三联对照 `experiment-c1-blender-guided/structural-style-result-triptych.jpg`：左 014 Blender 结构，中 012 自然照片，右 C1 Qwen 输出。另有 `review.json` 和保存的实际 workflow、request、history、脚本。
+- 资源：Hive inspect eligible、queue empty，gpu:0 真实 lease `d8f93692-decb-4658-97fe-f8181a7f1681`；任务完成后检查 queue running/pending 均空，release 成功，最终 occupancy 空。未安装模型、未修改生产服务、未运行 DA3/H3、未调用收费云模型。未写入正式共享 Canvas（待统一编号与 WAR-96 016 协调），本地原始结果未做异机备份。
+- 限制：单 seed、单机位与不同构图双参考，不能推出稳定性或“几何精准传递”能力。下轮最有价值的门控为 (A) 白模单参考与双参考同 seed 比较，(B) 由 Blender 导出对象实例/方向的原视角 ID/语义轮廓，与输出图逐物体比较，(C) 必须精确保形时后期复合或可执行局部 mask，而不依赖纯图像模型自发保持；仅在有新证据时扩样本。
