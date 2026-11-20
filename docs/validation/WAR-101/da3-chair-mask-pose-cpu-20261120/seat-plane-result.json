@@ -1,0 +1,27 @@
+{
+  "status": "SEAT_PLANE_INCONSISTENT_CANDIDATE",
+  "candidatePoints": 1182,
+  "floorParallelModalHeightDA3": 0.21800000000000003,
+  "floorParallelSliceCounts": {
+    "0.003": 192,
+    "0.006": 304,
+    "0.01": 370,
+    "0.015": 563
+  },
+  "sliceFractionAt006": 0.2571912013536379,
+  "unrestrictedPlaneBestInliers006": 672,
+  "unrestrictedPlaneNormalVsFloorAbsDot": 0.14468640669274363,
+  "unrestrictedPlaneInlierFraction": 0.5685279187817259,
+  "floorParallelHeightQ05Q50Q95": [
+    0.2137589956442004,
+    0.23395287916547391,
+    0.2986514400450145
+  ],
+  "method": "Use exact refined seat ROI wood candidates; compare floor-parallel modal band to arbitrary RANSAC plane; source-relative DA3 only.",
+  "limits": [
+    "Not a new chair segmentation model",
+    "RANSAC best plane may be tilted because DA3 seat is warped or ROI mixes other wood/occlusion",
+    "No physical scale or trustworthy full-seat contact derived"
+  ],
+  "wallSeconds": 0.28
+}

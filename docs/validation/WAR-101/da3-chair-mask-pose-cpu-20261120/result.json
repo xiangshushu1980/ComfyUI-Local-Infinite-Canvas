@@ -1,0 +1,537 @@
+{
+  "status": "HUMAN_GUIDED_VISIBLE_PART_MASK_DIAGNOSTIC_NO_FULL_CHAIR_POSE",
+  "sourceSha256": "88ebcc6388fd08253058fb8f31d772df36a14914857b39addc4fe55b11f6fb28",
+  "glbSha256": "950970dc5e27f797bc253af55aff35be4140602fb1751a2e6eb98831eed280b0",
+  "imageSize": [
+    1024,
+    576
+  ],
+  "floorPlane": {
+    "normalDA3": [
+      -0.022963214395548097,
+      0.8809756745704854,
+      0.4726040114088136
+    ],
+    "offset": 0.7588830619277479,
+    "inliers": 4714,
+    "total": 4797,
+    "rmsDA3": 0.001732680299473013
+  },
+  "parts": {
+    "near_rail": {
+      "rawMaskPoints": 188,
+      "refinedPoints": 179,
+      "removedByLocal3DOutlierGate": 9,
+      "corePolygon": [
+        [
+          125,
+          288
+        ],
+        [
+          142,
+          285
+        ],
+        [
+          248,
+          346
+        ],
+        [
+          255,
+          355
+        ],
+        [
+          252,
+          369
+        ],
+        [
+          235,
+          358
+        ],
+        [
+          141,
+          311
+        ],
+        [
+          132,
+          302
+        ]
+      ],
+      "floorRelativeHeightQ05Q50Q95DA3": [
+        0.4197805680326983,
+        0.4339856532957441,
+        0.4379056794942471
+      ],
+      "plane": {
+        "rmsDA3": 0.002816549787248268,
+        "normalVsFloorAbsDot": 0.8196893881055507,
+        "normalDA3": [
+          0.34442628111902057,
+          0.9388127032012874,
+          0.0011158774185623388
+        ]
+      },
+      "lineDirectionDA3": [
+        0.813987247909178,
+        -0.2992228156476425,
+        0.4978859978319728
+      ],
+      "lineVsFloorNormalAbsDot": 0.046996865751372296,
+      "medianDA3": [
+        -0.2619743347167969,
+        -0.04531681165099144,
+        -0.6195707321166992
+      ]
+    },
+    "near_slat_left": {
+      "rawMaskPoints": 170,
+      "refinedPoints": 145,
+      "removedByLocal3DOutlierGate": 25,
+      "corePolygon": [
+        [
+          156,
+          331
+        ],
+        [
+          174,
+          339
+        ],
+        [
+          225,
+          461
+        ],
+        [
+          212,
+          459
+        ],
+        [
+          199,
+          426
+        ]
+      ],
+      "floorRelativeHeightQ05Q50Q95DA3": [
+        0.2914457243149342,
+        0.40910014934191663,
+        0.42646121527044456
+      ],
+      "plane": {
+        "rmsDA3": 0.0012682653274270258,
+        "normalVsFloorAbsDot": 0.10148111105666208,
+        "normalDA3": [
+          -0.6670166677351779,
+          -0.45079645767384036,
+          0.5931874229214374
+        ]
+      },
+      "lineDirectionDA3": [
+        0.02312528927151975,
+        0.7832685272300127,
+        0.6212532778561696
+      ],
+      "lineVsFloorNormalAbsDot": 0.98311627938649,
+      "medianDA3": [
+        -0.3054099678993225,
+        -0.059123340994119644,
+        -0.6457546949386597
+      ]
+    },
+    "near_slat_right": {
+      "rawMaskPoints": 368,
+      "refinedPoints": 364,
+      "removedByLocal3DOutlierGate": 4,
+      "corePolygon": [
+        [
+          219,
+          365
+        ],
+        [
+          234,
+          373
+        ],
+        [
+          287,
+          501
+        ],
+        [
+          270,
+          501
+        ],
+        [
+          258,
+          472
+        ]
+      ],
+      "floorRelativeHeightQ05Q50Q95DA3": [
+        0.29967281175085825,
+        0.34323235049543505,
+        0.4147788138291878
+      ],
+      "plane": {
+        "rmsDA3": 0.0027840949648054634,
+        "normalVsFloorAbsDot": 0.05570164463138444,
+        "normalDA3": [
+          0.817778814190709,
+          0.33543181975422814,
+          -0.4676786347025109
+        ]
+      },
+      "lineDirectionDA3": [
+        0.29328946713209897,
+        -0.942055947962788,
+        -0.16282468909014464
+      ],
+      "lineVsFloorNormalAbsDot": 0.913614844373761,
+      "medianDA3": [
+        -0.2229934185743332,
+        -0.13973184674978256,
+        -0.6307168304920197
+      ]
+    },
+    "near_post_left": {
+      "rawMaskPoints": 732,
+      "refinedPoints": 696,
+      "removedByLocal3DOutlierGate": 36,
+      "corePolygon": [
+        [
+          126,
+          289
+        ],
+        [
+          145,
+          305
+        ],
+        [
+          202,
+          482
+        ],
+        [
+          216,
+          529
+        ],
+        [
+          201,
+          523
+        ],
+        [
+          162,
+          408
+        ]
+      ],
+      "floorRelativeHeightQ05Q50Q95DA3": [
+        0.2165232570949382,
+        0.3098343937286833,
+        0.43360075984031154
+      ],
+      "plane": {
+        "rmsDA3": 0.0031005752364391104,
+        "normalVsFloorAbsDot": 0.021487970137977985,
+        "normalDA3": [
+          -0.7439350113208695,
+          -0.31201240011675463,
+          0.5909390502449472
+        ]
+      },
+      "lineDirectionDA3": [
+        0.1037521273251314,
+        -0.927511588564617,
+        -0.3591068770628744
+      ],
+      "lineVsFloorNormalAbsDot": 0.9892129803758233,
+      "medianDA3": [
+        -0.3340171128511429,
+        -0.1328594982624054,
+        -0.719728410243988
+      ]
+    },
+    "near_post_right": {
+      "rawMaskPoints": 569,
+      "refinedPoints": 547,
+      "removedByLocal3DOutlierGate": 22,
+      "corePolygon": [
+        [
+          239,
+          373
+        ],
+        [
+          256,
+          380
+        ],
+        [
+          307,
+          517
+        ],
+        [
+          299,
+          527
+        ],
+        [
+          279,
+          499
+        ]
+      ],
+      "floorRelativeHeightQ05Q50Q95DA3": [
+        0.2323652255729435,
+        0.3458928567151816,
+        0.4006894871769027
+      ],
+      "plane": {
+        "rmsDA3": 0.003114143292424006,
+        "normalVsFloorAbsDot": 0.09274303288180705,
+        "normalDA3": [
+          0.9330258989966878,
+          0.2619303241473564,
+          -0.2466884210770413
+        ]
+      },
+      "lineDirectionDA3": [
+        -0.08426751828217491,
+        0.8256135134024001,
+        0.5579079779407252
+      ],
+      "lineVsFloorNormalAbsDot": 0.9929500233648488,
+      "medianDA3": [
+        -0.21369978785514832,
+        -0.13963180780410767,
+        -0.6274217367172241
+      ]
+    },
+    "near_seat": {
+      "rawMaskPoints": 1182,
+      "refinedPoints": 1182,
+      "removedByLocal3DOutlierGate": 0,
+      "corePolygon": [
+        [
+          212,
+          521
+        ],
+        [
+          239,
+          503
+        ],
+        [
+          282,
+          482
+        ],
+        [
+          303,
+          488
+        ],
+        [
+          322,
+          516
+        ],
+        [
+          295,
+          547
+        ],
+        [
+          255,
+          554
+        ],
+        [
+          218,
+          540
+        ]
+      ],
+      "floorRelativeHeightQ05Q50Q95DA3": [
+        0.2137589956442002,
+        0.23395287916547375,
+        0.29865144004501426
+      ],
+      "plane": {
+        "rmsDA3": 0.013848474407941295,
+        "normalVsFloorAbsDot": 0.7590364676047543,
+        "normalDA3": [
+          -0.24193122186912172,
+          0.9530303803234774,
+          -0.1822151971307603
+        ]
+      },
+      "lineDirectionDA3": [
+        -0.6553977023098787,
+        -0.29898628487905776,
+        -0.6935856495496071
+      ],
+      "lineVsFloorNormalAbsDot": 0.5761409662888918,
+      "medianDA3": [
+        -0.22146522253751755,
+        -0.22436600178480148,
+        -0.6950464844703674
+      ]
+    },
+    "far_rail": {
+      "rawMaskPoints": 928,
+      "refinedPoints": 878,
+      "removedByLocal3DOutlierGate": 50,
+      "corePolygon": [
+        [
+          230,
+          178
+        ],
+        [
+          355,
+          146
+        ],
+        [
+          363,
+          155
+        ],
+        [
+          367,
+          181
+        ],
+        [
+          244,
+          212
+        ],
+        [
+          237,
+          197
+        ]
+      ],
+      "floorRelativeHeightQ05Q50Q95DA3": [
+        0.4366644555359721,
+        0.4527884280288682,
+        0.466536415944916
+      ],
+      "plane": {
+        "rmsDA3": 0.003355749832745114,
+        "normalVsFloorAbsDot": 0.5133042739949331,
+        "normalDA3": [
+          -0.4917174999285653,
+          -0.1339068205306292,
+          -0.8603969221698664
+        ]
+      },
+      "lineDirectionDA3": [
+        -0.7973365998984554,
+        -0.3278755495632738,
+        0.5067069867891618
+      ],
+      "lineVsFloorNormalAbsDot": 0.03106921759735759
+    },
+    "far_slat_left": {
+      "rawMaskPoints": 70,
+      "refinedPoints": 67,
+      "removedByLocal3DOutlierGate": 3,
+      "corePolygon": [
+        [
+          252,
+          196
+        ],
+        [
+          271,
+          189
+        ],
+        [
+          290,
+          246
+        ],
+        [
+          274,
+          251
+        ]
+      ],
+      "floorRelativeHeightQ05Q50Q95DA3": [
+        0.39408377929825766,
+        0.41872471525705124,
+        0.44510080640746735
+      ],
+      "plane": {
+        "rmsDA3": 0.005036539879390268,
+        "normalVsFloorAbsDot": 0.3740948521545071,
+        "normalDA3": [
+          0.8735036165823932,
+          0.4824217959882623,
+          -0.06527359782438351
+        ]
+      },
+      "lineDirectionDA3": [
+        0.47839623568579925,
+        -0.8258099657799125,
+        0.29862173748780785
+      ],
+      "lineVsFloorNormalAbsDot": 0.5973741759654565
+    },
+    "far_slat_right": {
+      "rawMaskPoints": 288,
+      "refinedPoints": 282,
+      "removedByLocal3DOutlierGate": 6,
+      "corePolygon": [
+        [
+          304,
+          178
+        ],
+        [
+          325,
+          172
+        ],
+        [
+          339,
+          238
+        ],
+        [
+          323,
+          244
+        ]
+      ],
+      "floorRelativeHeightQ05Q50Q95DA3": [
+        0.39256211127315,
+        0.4154392814866713,
+        0.44697890491853115
+      ],
+      "plane": {
+        "rmsDA3": 0.006456257872102491,
+        "normalVsFloorAbsDot": 0.17341936103843825,
+        "normalDA3": [
+          0.9487261633368617,
+          0.28957403948899835,
+          -0.1267499217125671
+        ]
+      },
+      "lineDirectionDA3": [
+        -0.3108319882610053,
+        0.7817376373891356,
+        -0.5406197752237349
+      ],
+      "lineVsFloorNormalAbsDot": 0.4403304696057949
+    }
+  },
+  "nearUnion": {
+    "uniqueVisiblePoints": 2807,
+    "floorHeightQ05Q50Q95DA3": [
+      0.21538937183484538,
+      0.2926235787132455,
+      0.4316537115383643
+    ]
+  },
+  "farUnion": {
+    "uniqueVisiblePoints": 1118,
+    "floorHeightQ05Q50Q95DA3": [
+      0.39753662762597525,
+      0.44828350272876283,
+      0.46601475142062226
+    ]
+  },
+  "da3SelfCameraFit": {
+    "fx": 718.2027166604291,
+    "fy": 719.2975429562201,
+    "cx": 512.5009714787352,
+    "cy": 288.50174150443723,
+    "internalReprojectionRMSPx": [
+      2.2152669097842925e-05,
+      1.2422411154922712e-05
+    ],
+    "claim": "GLB consistency only; not source physical camera ground truth"
+  },
+  "oldNearCandidateCount": 2960,
+  "oldFarCandidateCount": 1428,
+  "limits": [
+    "Manual visible-part core masks are NOT automatic semantic segmentation or whole-chair instance masks.",
+    "Original broad 2960/1428 points were NOT ground-truth labels; smaller count is not measured accuracy gain.",
+    "Planar ground is internally consistent; floor is DA3-relative, not metric.",
+    "No source camera intrinsics verified against real-world photo.",
+    "No Agent Blender-room registration, final 6D pose, or original 014 A/B claim.",
+    "Invisible chair backs/legs are not reconstructed from this input."
+  ],
+  "wallSeconds": 0.313
+}

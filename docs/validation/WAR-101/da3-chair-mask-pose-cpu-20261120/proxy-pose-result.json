@@ -1,0 +1,127 @@
+{
+  "status": "CONDITIONAL_DA3_PROXY_ANCHOR_FIT_NOT_ORIGINAL_AGENT_AB",
+  "inputResultSha256": "4f334946e873f5c09fb409f9df74a60717543efdb1e55650c015ab850a492173",
+  "method": "Fixed source DA3 camera; 014 chair-proxy dimensions; floor-hard-constraint; fit 3 visible local anchors by yaw, scale, XY translation; seat patch held out.",
+  "original014AgentBaselineComparable": false,
+  "whyNot": "Original 014 camera is a different manually positioned Blender camera, Agent room <-> DA3 source room similarity/calibration is unproven; do not call this superior to Agent.",
+  "anchorNames": [
+    "near_rail",
+    "near_post_left",
+    "near_post_right"
+  ],
+  "observedAnchorDA3FloorFrame": [
+    [
+      -0.2695479266231354,
+      0.5245481544744675,
+      0.43216421267851723
+    ],
+    [
+      -0.3444304150446378,
+      0.5714239683180059,
+      0.30936064859091467
+    ],
+    [
+      -0.22327983356683997,
+      0.48688112063393757,
+      0.3442560402831839
+    ]
+  ],
+  "proxyAnchorLocalMeterAssumptions": [
+    [
+      0.0,
+      -0.29,
+      1.02
+    ],
+    [
+      -0.2,
+      -0.29,
+      0.78
+    ],
+    [
+      0.2,
+      -0.29,
+      0.78
+    ]
+  ],
+  "A": {
+    "pose": {
+      "rootDA3FloorFrame": [
+        -0.19923311697429202,
+        0.6253098428823604,
+        0.0
+      ],
+      "yawDegInDA3FloorFrame": -34.908598227377496,
+      "uniformScaleInDA3RelativeUnitsPerProxyMeter": 0.4236904045867816
+    },
+    "anchorRMSEDA3": 0.02100766332710402,
+    "anchorErrorPerPartDA3": [
+      0.0,
+      0.021855196176195493,
+      0.029091513461744538
+    ],
+    "heldOutSeatPatch": {
+      "DA3CenterDistance": 0.1296393535203856,
+      "XYDistanceDA3": 0.12373091446678658,
+      "heightErrorDA3": 0.038691378708909596,
+      "projectedCenterDistancePx": 85.23234836247534,
+      "predictedProxySeatCameraXYZ": [
+        -0.18632695485724926,
+        -0.20155454407827456,
+        -0.8177302304309333
+      ]
+    }
+  },
+  "B": {
+    "pose": {
+      "rootDA3FloorFrame": [
+        -0.20803218199043005,
+        0.6270067676364108,
+        0.0
+      ],
+      "yawDegInDA3FloorFrame": -35.0,
+      "uniformScaleInDA3RelativeUnitsPerProxyMeter": 0.42000000000000004
+    },
+    "anchorRMSEDA3": 0.018119819118537186,
+    "anchorErrorPerPartDA3": [
+      0.009541320266189977,
+      0.01880852724691333,
+      0.02324190278453183
+    ],
+    "heldOutSeatPatch": {
+      "DA3CenterDistance": 0.1297093238954419,
+      "XYDistanceDA3": 0.12324876401792834,
+      "heightErrorDA3": 0.0404258688646969,
+      "projectedCenterDistancePx": 79.68239254252398,
+      "predictedProxySeatCameraXYZ": [
+        -0.19508387018412943,
+        -0.20245845506855442,
+        -0.8201408182760778
+      ]
+    }
+  },
+  "mirrorAlternative": {
+    "pose": {
+      "rootDA3FloorFrame": [
+        -0.3394095365706929,
+        0.42477543548006824,
+        0.0
+      ],
+      "yawDegInDA3FloorFrame": 145.0,
+      "uniformScaleInDA3RelativeUnitsPerProxyMeter": 0.42000000000000004
+    },
+    "anchorRMSEDA3": 0.13028123825353308
+  },
+  "meshComponents": 6,
+  "meshVerticesEachExport": 48,
+  "sourceCameraIsDA3SelfFitNotRealMetric": true,
+  "floorIsDA3RelativeNotMetric": true,
+  "limitations": [
+    "No original 014 comparison due missing camera/world registration",
+    "Solid proxy back differs from reference slatted chair, so silhouette IoU is not an isolated pose metric",
+    "Three anchors are visible partial surfaces, not independent 3D geometry truth",
+    "Seat patch is not full seat center; its holdout error is diagnostic only",
+    "DA3 depth can warp, hidden legs and true physical scale unresolved",
+    "OBJ is composed of separate named components, but Blender re-import/edit not yet tested"
+  ],
+  "wallSeconds": 0.45
+}
