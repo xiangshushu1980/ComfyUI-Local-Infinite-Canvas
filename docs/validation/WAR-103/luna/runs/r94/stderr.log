@@ -1,0 +1,4 @@
+2026-11-20T12:21:06.796355Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-11-20T12:21:06.812518Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-11-20T12:21:06.829251Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-11-20T12:21:51.952109Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at AbsolutePathBuf("/home/sean/.codex/shell_snapshots/01a1f8e7-393e-7be0-92c3-a29b87a23fd3.1795177266777102634.sh"): Os { code: 2, kind: NotFound, message: "No such file or directory" }

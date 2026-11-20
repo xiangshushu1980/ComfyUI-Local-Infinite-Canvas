@@ -1,0 +1,22 @@
+Reading additional input from stdin...
+2026-11-20T12:20:15.253974Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-11-20T12:20:15.269409Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-11-20T12:20:15.284799Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+OpenAI Codex v0.169.0
+--------
+workdir: /tmp/tmp.knRU3tZPKF
+model: gpt-6-luna
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a1f8e6-74a3-73b0-a801-210f742a4e84
+--------
+user
+只回复 READY。
+codex
+READY
+tokens used
+6,068
+READY
