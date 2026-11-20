@@ -1,0 +1,22 @@
+Reading additional input from stdin...
+2026-11-20T12:13:54.979681Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+OpenAI Codex v0.169.0
+--------
+workdir: /tmp/director-config.oljUVV
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a1f8e0-a786-7153-b37d-2c4c473a0f0c
+--------
+user
+只回复 READY。
+2026-11-20T12:13:55.076466Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-11-20T12:13:55.092267Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+codex
+READY
+tokens used
+16,081
+READY

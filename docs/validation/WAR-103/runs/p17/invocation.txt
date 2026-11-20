@@ -1,0 +1,3 @@
+codex-cli 0.169.0
+codex exec codex --ignore-user-config codex --ignore-rules codex --ephemeral codex --skip-git-repo-check codex --json codex -s codex read-only codex -m codex gpt-6.2-astra codex -c codex model_reasoning_effort=\"high\" codex -c codex web_search=\"disabled\" codex -o codex /home/sean/projects/canvas-lab/docs/validation/WAR-103/runs/p17/answer.md codex - 
+c642ac643ecf2999ad9222a11bab6d55a245821ecc4fe8631ea854b59932f07d  /home/sean/projects/canvas-lab/docs/validation/WAR-103/inputs/p17.prompt.md

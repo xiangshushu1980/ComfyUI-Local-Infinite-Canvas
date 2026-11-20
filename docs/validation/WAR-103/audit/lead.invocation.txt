@@ -1,0 +1,3 @@
+codex-cli 0.169.0
+codex exec codex --ignore-user-config codex --ignore-rules codex --ephemeral codex --skip-git-repo-check codex --json codex -s codex read-only codex -m codex gpt-6.2-sol codex -c codex model_reasoning_effort=\"medium\" codex -c codex web_search=\"disabled\" codex -o codex /home/sean/projects/canvas-lab/docs/validation/WAR-103/audit/lead.answer.md codex - 
+49dce2711fdf6b5b0f5760d1123191d92a355387cb1c0ed702e45f6f21aae06e  /home/sean/projects/canvas-lab/docs/validation/WAR-103/audit/lead.prompt.md

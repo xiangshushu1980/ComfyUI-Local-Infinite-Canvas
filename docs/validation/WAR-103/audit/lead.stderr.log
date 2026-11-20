@@ -1,0 +1,4 @@
+2026-11-20T12:15:27.792328Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-11-20T12:15:27.806826Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-11-20T12:15:27.822649Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-11-20T12:16:08.016154Z  WARN codex_file_watcher: failed to unwatch /home/sean/.codex/skills: Invalid argument (os error 22) about ["/home/sean/.codex/skills/.system/review-agent"]
