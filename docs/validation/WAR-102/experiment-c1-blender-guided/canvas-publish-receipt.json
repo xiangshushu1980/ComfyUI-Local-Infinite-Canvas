@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "at": "2026-11-20T09:15:49.921252+00:00",
+  "project": "BjDW-xgNb_3E5WpH1QZj3",
+  "beforeNodes": 184,
+  "afterNodes": 189,
+  "beforeEdges": 90,
+  "afterEdges": 95,
+  "addedNodes": [
+    "war102-c1-main-markdown",
+    "war102-c1-blender-014-reference",
+    "war102-c1-qwen-012-style",
+    "war102-c1-qwen-generated",
+    "war102-c1-side-by-side"
+  ],
+  "originalNodesIdentical": true,
+  "originalEdgesUnchanged": true,
+  "registryUnchanged": true,
+  "markdownType": "markdown:doc",
+  "viewportMoved": false,
+  "browserPixelVerified": false
+}

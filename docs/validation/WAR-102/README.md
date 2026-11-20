@@ -89,3 +89,7 @@ Qwen 负责可感知的场景视觉设计、自然比例感、材质和局部视
 - 静态三联对照 `experiment-c1-blender-guided/structural-style-result-triptych.jpg`：左 014 Blender 结构，中 012 自然照片，右 C1 Qwen 输出。另有 `review.json` 和保存的实际 workflow、request、history、脚本。
 - 资源：Hive inspect eligible、queue empty，gpu:0 真实 lease `d8f93692-decb-4658-97fe-f8181a7f1681`；任务完成后检查 queue running/pending 均空，release 成功，最终 occupancy 空。未安装模型、未修改生产服务、未运行 DA3/H3、未调用收费云模型。未写入正式共享 Canvas（待统一编号与 WAR-96 016 协调），本地原始结果未做异机备份。
 - 限制：单 seed、单机位与不同构图双参考，不能推出稳定性或“几何精准传递”能力。下轮最有价值的门控为 (A) 白模单参考与双参考同 seed 比较，(B) 由 Blender 导出对象实例/方向的原视角 ID/语义轮廓，与输出图逐物体比较，(C) 必须精确保形时后期复合或可执行局部 mask，而不依赖纯图像模型自发保持；仅在有新证据时扩样本。
+
+## 2026-11-20｜C1 正式 Canvas 补发（用户要求观看）
+
+已经在项目 `BjDW-xgNb_3E5WpH1QZj3` 通过 Canvas Agent API 发布 5 节点和 5 连线：研究主 Markdown、014 四椅白模、012 真实感参考照片、Qwen 生成图和 A/B/C 三联对照。作为 `014` 的 WAR-102 补充资料，不新分配实验号、不会占用预留给 WAR-96 的 `016`。Canvas API 回读 184/90 → 189/95，旧节点逐条相等，旧连线子集完整，主节点类型 `markdown:doc`，编号 registry 文件未变化。已设置视口到新区域并回读目标坐标；独立浏览器像素核验仍未进行。原始发布意图、回执、视口回执见本目录 `canvas-publish-*` / `canvas-focus-receipt.json`；未运行新 GPU 或其他生成。

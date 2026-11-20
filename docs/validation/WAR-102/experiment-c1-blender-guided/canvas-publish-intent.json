@@ -1,0 +1,36 @@
+{
+  "at": "2026-11-20T09:15:49.209326+00:00",
+  "project": "BjDW-xgNb_3E5WpH1QZj3",
+  "before_nodes": 184,
+  "before_edges": 90,
+  "nodes": [
+    "war102-c1-main-markdown",
+    "war102-c1-blender-014-reference",
+    "war102-c1-qwen-012-style",
+    "war102-c1-qwen-generated",
+    "war102-c1-side-by-side"
+  ],
+  "links": [
+    [
+      "war96-014-main-markdown",
+      "war102-c1-main-markdown"
+    ],
+    [
+      "war102-c1-main-markdown",
+      "war102-c1-blender-014-reference"
+    ],
+    [
+      "war102-c1-blender-014-reference",
+      "war102-c1-qwen-012-style"
+    ],
+    [
+      "war102-c1-qwen-012-style",
+      "war102-c1-qwen-generated"
+    ],
+    [
+      "war102-c1-qwen-generated",
+      "war102-c1-side-by-side"
+    ]
+  ],
+  "type": "WAR-102 supplementary to 014, no new sequence"
+}
