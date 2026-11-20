@@ -1,0 +1,30 @@
+{
+  "task": "WAR-101",
+  "dateUtc": "2026-11-20T10:15:51.525736+00:00",
+  "evidence": {
+    "README.md": {
+      "sha256": "1b75155dde866538c6f553ba2ff023a97b0c342b6456955c33d9dc7cecf649d2",
+      "bytes": 4195
+    },
+    "grabcut-chair-overlay.png": {
+      "sha256": "cc33fb7670387d9ae17c7cc1eee950e1c2769f91303a82aa7eb08eb3944c515f",
+      "bytes": 710342
+    },
+    "grabcut-result.json": {
+      "sha256": "8a03e86b9ecce565a2e77e44e5e0b9467663551f15e3fd5b432735339a523221",
+      "bytes": 2227
+    },
+    "grabcut-visible-mask.png": {
+      "sha256": "0108241f636f8d849c6947949280e1c7a32bdba70505818172f54744f227b114",
+      "bytes": 2472
+    },
+    "grabcut-visible-points.ply": {
+      "sha256": "6132212587af4f20d16ca939a7eb4d98730755f3edab9337ce07c2a32621cffb",
+      "bytes": 407332
+    },
+    "grabcut_test.py": {
+      "sha256": "b12d20fb7e3a1ec9a636550171f2596398f4757f3d43685c7a9fcf3fd2167ea7",
+      "bytes": 7003
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "status": "CPU_GUIDED_GRABCUT_INSTANCE_MASK_DIAGNOSTIC_NOT_AUTO_FULL_OBJECT",
+  "inputImageSha256": "88ebcc6388fd08253058fb8f31d772df36a14914857b39addc4fe55b11f6fb28",
+  "inputGlbSha256": "950970dc5e27f797bc253af55aff35be4140602fb1751a2e6eb98831eed280b0",
+  "cv2Version": "5.0.0",
+  "opencvThreads": 1,
+  "iterations": 7,
+  "manualGuides": {
+    "nearPartPolygons": 6,
+    "nearVisibleCorePixels": 16886,
+    "hardCorePixels": 12639,
+    "tableExclusionPolygon": [
+      [
+        193,
+        270
+      ],
+      [
+        515,
+        182
+      ],
+      [
+        807,
+        255
+      ],
+      [
+        484,
+        445
+      ]
+    ],
+    "bbox": [
+      109,
+      274,
+      385,
+      576
+    ]
+  },
+  "pixelResults": {
+    "rawGrabCutPixels": 53223,
+    "keptChairedPixels": 53213,
+    "gainedPixelsBeyondCore": 36523,
+    "removedConnectedNoisePixels": 10,
+    "keptComponents": 1,
+    "overlapHardTableInteriorPixels": 0
+  },
+  "pointResults": {
+    "selectedVisibleGlbPoints": 11312,
+    "seatOldWoodCore": {
+      "count": 1201,
+      "planeNormalVsFloorAbsDot": 0.7563297330891651,
+      "planeRMSDa3": 0.014091794842217512,
+      "maxFloorParallel006": 311,
+      "maxFloorParallel006Fraction": 0.2589508742714405,
+      "floorHeightQ05Q50Q95Da3": [
+        0.21368692594503447,
+        0.23392720979266113,
+        0.2996978575914565
+      ]
+    },
+    "seatGrabCut": {
+      "count": 1212,
+      "planeNormalVsFloorAbsDot": 0.756281590289027,
+      "planeRMSDa3": 0.014095841620641012,
+      "maxFloorParallel006": 314,
+      "maxFloorParallel006Fraction": 0.2590759075907591,
+      "floorHeightQ05Q50Q95Da3": [
+        0.21363871824634087,
+        0.2339595966550735,
+        0.29968165145930487
+      ]
+    }
+  },
+  "limitations": [
+    "This is user-guided foreground seeds + explicit table exclusion, NOT independent learned semantic instance segmentation.",
+    "Table overlap is zero by construction; not validation of segmentation precision.",
+    "A single-view depth mesh only covers visible surfaces; missing seat/legs cannot be solved by GrabCut.",
+    "Judge seat normal and source overlay before any further full chair optimization; no original Agent comparison."
+  ],
+  "wallSeconds": 2.015
+}
