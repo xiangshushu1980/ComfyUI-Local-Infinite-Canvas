@@ -51,7 +51,7 @@ import type { InsertAssetPayload } from "@/components/canvas/asset-picker-modal"
 import { CanvasSidePanel } from "@/components/canvas/canvas-side-panel";
 import { CanvasZoomControls } from "@/components/canvas/canvas-zoom-controls";
 import { useAgentStore } from "@/stores/use-agent-store";
-import { useCanvasStore } from "@/stores/canvas/use-canvas-store";
+import { loadCanvasViewport, saveCanvasViewport, useCanvasStore } from "@/stores/canvas/use-canvas-store";
 import { useAgentBridge } from "@/pages/canvas/hooks/use-agent-bridge";
 import { usePluginHost } from "@/pages/canvas/hooks/use-plugin-host";
 import { buildNodeMentionReferences, getGroupResourceNodes, isCanvasReferenceNode, resolveCanvasBaseImage, type CanvasBaseImage, type CanvasResourceReference } from "@/lib/canvas/canvas-resource-references";
@@ -203,6 +203,7 @@ function InfiniteCanvasPage() {
     const lastHistoryRef = useRef<CanvasHistoryEntry | null>(null);
     const historyCommitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const viewportSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const skipInitialContentSaveRef = useRef<string | null>(null);
     const applyingHistoryRef = useRef(false);
     const historyPausedRef = useRef(false);
     const rafRef = useRef<number | null>(null);
@@ -231,6 +232,7 @@ function InfiniteCanvasPage() {
     const addAsset = useAssetStore((state) => state.addAsset);
     const cleanupAssetImages = useAssetStore((state) => state.cleanupImages);
     const hydrated = useCanvasStore((state) => state.hydrated);
+    const persistenceError = useCanvasStore((state) => state.persistenceError);
     const createProject = useCanvasStore((state) => state.createProject);
     const openProject = useCanvasStore((state) => state.openProject);
     const updateProject = useCanvasStore((state) => state.updateProject);
@@ -593,7 +595,7 @@ function InfiniteCanvasPage() {
                 setActiveChatId(project.activeChatId || null);
                 setBackgroundMode(project.backgroundMode);
                 setShowImageInfo(project.showImageInfo || false);
-                setViewport(project.viewport);
+                setViewport(loadCanvasViewport(projectId, project.viewport));
                 historyRef.current = { past: [], future: [] };
                 if (historyCommitTimerRef.current) {
                     clearTimeout(historyCommitTimerRef.current);
@@ -608,6 +610,7 @@ function InfiniteCanvasPage() {
                     showImageInfo: project.showImageInfo || false,
                 };
                 setHistoryState({ canUndo: false, canRedo: false });
+                skipInitialContentSaveRef.current = projectId;
                 setLoadedProjectId(projectId);
             } catch {
                 if (isCurrent()) setProjectLoadFailed(true);
@@ -674,7 +677,11 @@ function InfiniteCanvasPage() {
     }, [activeChatId, backgroundMode, chatSessions, connections, createHistoryEntry, nodes, projectLoaded, showImageInfo]);
 
     useEffect(() => {
-        if (loadedProjectId !== projectId || historyPausedRef.current) return;
+        if (loadedProjectId !== projectId || historyPausedRef.current || persistenceError) return;
+        if (skipInitialContentSaveRef.current === projectId) {
+            skipInitialContentSaveRef.current = null;
+            return;
+        }
         updateProject(projectId, { nodes, connections, chatSessions, activeChatId, backgroundMode, showImageInfo });
     }, [activeChatId, backgroundMode, chatSessions, connections, loadedProjectId, nodes, projectId, showImageInfo, updateProject]);
 
@@ -688,7 +695,7 @@ function InfiniteCanvasPage() {
         if (viewportSaveTimerRef.current) clearTimeout(viewportSaveTimerRef.current);
         viewportSaveTimerRef.current = setTimeout(() => {
             if (projectEpochRef.current !== epoch) return;
-            updateProject(projectId, { viewport: viewportRef.current });
+            saveCanvasViewport(projectId, viewportRef.current);
             viewportSaveTimerRef.current = null;
         }, 500);
         return () => {
@@ -3996,6 +4003,13 @@ function InfiniteCanvasPage() {
     }
     const retainedPreview = retainedPreviewRef.current;
 
+    if (persistenceError) {
+        return <main role="alert" className="flex h-full flex-col items-center justify-center gap-4 p-8 text-red-700 dark:text-red-400">
+            <h1 className="text-xl font-semibold">Canvas 持久化已暂停，禁止继续写入</h1>
+            <p>{persistenceError}</p>
+            <p>请先核验数据与备份；若为多窗口冲突，请重新加载页面。</p>
+        </main>;
+    }
     if (projectLoadFailed && !projectLoaded) {
         return (
             <main className="flex h-full flex-col items-center justify-center gap-4" style={{ background: theme.canvas.background, color: theme.node.text }}>

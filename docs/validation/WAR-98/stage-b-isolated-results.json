@@ -1,0 +1,68 @@
+{
+  "profile": "/tmp/war98-stageb-Sj8U9M",
+  "mode": "ISOLATED Chromium profile, v2 build intercepted from /tmp; all real windows untouched",
+  "originalSha": "123420e1293d144685adc95b5dff7f1e8689055509f89205761e914b5bd49eeb",
+  "errors": [
+    "Failed to fetch dynamically imported module: https://esm.sh/marked@14",
+    "Failed to fetch dynamically imported module: https://esm.sh/marked@14",
+    "Failed to fetch dynamically imported module: https://esm.sh/marked@14"
+  ],
+  "missing": [],
+  "initial": {
+    "revision": 1,
+    "nodes": 178,
+    "edges": 83,
+    "imageRefs": 118
+  },
+  "uiA": "画布\n资产\n自由卡片\n提示词库\n画布元素\n178\n选择\n全部\n014｜Blender 初始/移动 6 视对照\n图片\n014｜moved｜detail\n图片\n014｜moved｜reverse\n图片\n014｜moved｜top\n图片\n014｜moved｜main\n图片\n014｜initial｜detail\n图片\n014｜initial｜reverse\n图片\n014｜initial｜top\n图片\n014｜initial｜main\n图片\n014｜S3 独立发布：三把 O+A ／第四 C+A\n先于 014 Blender 构建独立发布 S3；沿用并再次核验 012 已冻结的人工视觉观察。 图像证据 O：三把椅子可见（O+A 为概略位置/尺寸）；第四把 chair_right_far 由剧情 C + Agent 假设 A 补足。 **不允许将第四把椅子写为图像重建。** 原图 Prompt mismatch：exactly four chairs not i",
+  "uiB": "画布\n资产\n自由卡片\n提示词库\n画布元素\n178\n选择\n全部\n014｜Blender 初始/移动 6 视对照\n图片\n014｜moved｜detail\n图片\n014｜moved｜reverse\n图片\n014｜moved｜top\n图片\n014｜moved｜main\n图片\n014｜initial｜detail\n图片\n014｜initial｜reverse\n图片\n014｜initial｜top\n图片\n014｜initial｜main\n图片\n014｜S3 独立发布：三把 O+A ／第四 C+A\n先于 014 Blender 构建独立发布 S3；沿用并再次核验 012 已冻结的人工视觉观察。 图像证据 O：三把椅子可见（O+A 为概略位置/尺寸）；第四把 chair_right_far 由剧情 C + Agent 假设 A 补足。 **不允许将第四把椅子写为图像重建。** 原图 Prompt mismatch：exactly four chairs not i",
+  "v1Unchanged": true,
+  "afterLegacyWrite": {
+    "revision": 1,
+    "nodes": 178,
+    "edges": 83,
+    "imageRefs": 118
+  },
+  "concurrent": {
+    "a": {
+      "ok": true,
+      "rev": 2
+    },
+    "b": {
+      "ok": false,
+      "error": "CanvasRevisionConflict: Canvas 保存冲突（本窗口版本 1，最新版本 2）。请重新加载画布；当前更改未保存。",
+      "name": "CanvasRevisionConflict"
+    }
+  },
+  "afterConcurrent": {
+    "revision": 2,
+    "nodes": 179,
+    "edges": 83,
+    "imageRefs": 118
+  },
+  "afterStaleViewport": {
+    "revision": 2,
+    "nodes": 179,
+    "edges": 83,
+    "imageRefs": 118
+  },
+  "afterReload": {
+    "revision": 2,
+    "nodes": 179,
+    "edges": 83,
+    "imageRefs": 118
+  },
+  "reloadUi": "画布\n资产\n自由卡片\n提示词库\n画布元素\n179\n选择\n全部\nWAR-98 A\nv2 CAS test\n014｜Blender 初始/移动 6 视对照\n图片\n014｜moved｜detail\n图片\n014｜moved｜reverse\n图片\n014｜moved｜top\n图片\n014｜moved｜main\n图片\n014｜initial｜detail\n图片\n014｜initial｜reverse\n图片\n014｜initial｜top\n图片\n014｜initial｜main\n图片\n014｜S3 独立发布：三把 O+A ／第四 C+A\n先于 014 Blender 构建独立发布 S3；沿用并再次核验 012 已冻结的人工视觉观察。 图像证据 O：三把椅子可见（O+A 为概略位置/尺寸）；第四把 chair_right_far 由剧情 C + Agent 假设 A 补足。 **不允许将第四把椅子写为图像重建。** 原图 Prompt mismatch：exactly four chairs not independently supported by pixels: three visible; one possibly off-frame/occluded 四椅来源清单： - chair_left_far / O+A: visible but approximate - chair_left_near / O+A: visible but approximate - chair_right_near / O+A: visible but approximate - chair_right",
+  "legacyNodes": 162,
+  "reopened": {
+    "revision": 2,
+    "nodes": 179,
+    "edges": 83,
+    "imageRefs": 118
+  },
+  "mediaKeysPreserved": {
+    "total": 118,
+    "found": 118
+  },
+  "passed": true
+}

@@ -825,18 +825,23 @@ export function LocalAgentPanel({ embedded, headless, autoConnect }: { embedded?
             addEventLog(toolName(payload.name), payload, payload);
             let result: unknown;
             let appliedOps = input.ops || [];
+            const requireTarget = (context: AgentCanvasContext | null) => {
+                if (!context) throw new Error(rt("openCanvasFirst"));
+                if (!payload.targetClientId || payload.targetClientId !== clientIdRef.current) throw new Error("Agent 目标客户端不匹配，已拒绝操作");
+                if (!payload.expectedProjectId || payload.expectedProjectId !== context.snapshot.projectId) throw new Error("Agent 目标项目已切换，已拒绝操作");
+                return context;
+            };
             if (payload.name === "site_navigate") {
                 const path = input.path || "/";
                 navigate(path);
                 result = { ok: true, path };
             } else if (payload.name === "canvas_apply_ops") {
-                const context = canvasContextRef.current;
-                if (!context) throw new Error(rt("openCanvasFirst"));
-                result = context.applyOps(appliedOps);
-                void postState(endpoint, token, clientIdRef.current, result as CanvasAgentSnapshot);
+                const context = requireTarget(canvasContextRef.current);
+                const committed = await context.commitOps(appliedOps);
+                result = { ...committed.snapshot, persistedRevision: committed.persistedRevision };
+                await postState(endpoint, token, clientIdRef.current, committed.snapshot);
             } else if (payload.name === "pose_atlas_insert") {
-                const context = canvasContextRef.current;
-                if (!context) throw new Error(rt("openCanvasFirst"));
+                const context = requireTarget(canvasContextRef.current);
                 const index = Number(payload.input?.index);
                 if (!Number.isSafeInteger(index) || index < 0) throw new Error("PoseAtlas 索引无效");
                 const render: "depth" | "line" = payload.input?.render === "depth" ? "depth" : "line";
@@ -881,17 +886,17 @@ export function LocalAgentPanel({ embedded, headless, autoConnect }: { embedded?
                     appliedOps = [{ type: "add_node", id: `image-${createId()}`, nodeType: "image",
                         title: item.label, x, y, ...size, metadata }];
                 }
-                result = context.applyOps(appliedOps);
-                await postState(endpoint, token, clientIdRef.current, result as CanvasAgentSnapshot);
+                const committed = await context.commitOps(appliedOps);
+                await postState(endpoint, token, clientIdRef.current, committed.snapshot);
                 result = { ok: true, index, id: item.id, label: item.label, render,
                     nodeId: replaceNodeId || (appliedOps[0] as { id?: string }).id,
-                    projectId: context.snapshot.projectId };
+                    projectId: context.snapshot.projectId, persistedRevision: committed.persistedRevision };
             } else if (payload.name === "canvas_create_attachment_nodes") {
-                const context = canvasContextRef.current;
-                if (!context) throw new Error(rt("openCanvasFirst"));
+                const context = requireTarget(canvasContextRef.current);
                 appliedOps = await attachmentNodeOps(endpoint, token, clientIdRef.current, payload.input?.nodes);
-                result = context.applyOps(appliedOps);
-                await postState(endpoint, token, clientIdRef.current, result as CanvasAgentSnapshot);
+                const committed = await context.commitOps(appliedOps);
+                result = { ...committed.snapshot, persistedRevision: committed.persistedRevision };
+                await postState(endpoint, token, clientIdRef.current, committed.snapshot);
             } else {
                 const snapshot = canvasContextRef.current?.snapshot;
                 if (!snapshot) throw new Error(rt("openCanvasFirst"));

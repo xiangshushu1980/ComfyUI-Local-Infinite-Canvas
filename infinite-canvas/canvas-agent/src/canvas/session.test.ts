@@ -58,8 +58,18 @@ test("画布写操作只发送给当前激活网页", async (t) => {
     const call = second.event("tool_call");
     assert.equal(first.event("tool_call"), undefined);
     assert.equal(field(call, "name"), "canvas_apply_ops");
+    assert.equal(field(call, "targetClientId"), "second");
+    assert.equal(field(call, "expectedProjectId"), "canvas-second");
     session.resolveResult("second", { requestId: String(field(call, "requestId")), result: { ok: true } });
     assert.deepEqual(await result, { ok: true });
+});
+
+test("项目快照未就绪时拒绝写入而非猜测目标", async (t) => {
+    const session = new CanvasSession();
+    const first = connect(session, "first");
+    t.after(() => first.close());
+    await assert.rejects(session.callTool("canvas_create_text_node", { text: "unbound" }), /画布未就绪/);
+    assert.equal(first.event("tool_call"), undefined);
 });
 
 test("PoseAtlas 查询是只读站点工具，插图只路由到当前目标画布", async (t) => {
@@ -90,6 +100,7 @@ test("当前 turn 的图片附件可在发起标签页画布创建图片节点",
     const first = connect(session, "first");
     t.after(() => first.close());
     const dataUrl = "data:image/png;base64,aW1hZ2U=";
+    session.updateState(snapshot("attachment-test"), "first");
     session.setTurnAttachments("first", [{ id: "attachment-1", name: "商品.png", type: "image/png", size: 5, width: 1200, height: 600, dataUrl }]);
     session.bindClient("first");
 
@@ -140,6 +151,7 @@ test("tool result is accepted only from the request client", async (t) => {
         first.close();
         second.close();
     });
+    session.updateState(snapshot("first-canvas"), "first");
     session.activateClient("first");
 
     const result = session.callTool("canvas_create_text_node", { text: "first only" });
@@ -208,6 +220,7 @@ test("closing the active client falls back to the most recently focused client",
 test("closing a client rejects its pending tool requests", async () => {
     const session = new CanvasSession();
     const first = connect(session, "first");
+    session.updateState(snapshot("closing-test"), "first");
     const result = session.callTool("canvas_create_text_node", { text: "pending" });
     const call = first.event("tool_call");
     const requestId = String(field(call, "requestId"));

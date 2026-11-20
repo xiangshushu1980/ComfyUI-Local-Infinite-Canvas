@@ -498,7 +498,11 @@ export class CanvasSession {
         const clientId = this.targetClientId;
         const client = this.clients.get(clientId);
         if (!client) throw new Error("当前没有已连接画布");
-        sendEvent(client, "tool_call", { requestId, name, input });
+        const expectedProjectId = this.canvasStates.get(clientId)?.projectId;
+        if (name === "canvas_apply_ops" || name === "pose_atlas_insert" || name === "canvas_create_attachment_nodes") {
+            if (!expectedProjectId) throw new Error("目标画布未就绪，无法绑定项目，请重新连接");
+        }
+        sendEvent(client, "tool_call", { requestId, name, input, targetClientId: clientId, expectedProjectId });
         logger.debug("Canvas tool request sent", { requestId, name, input, clientId });
         return await new Promise((resolve, reject) => {
             const timer = setTimeout(() => {

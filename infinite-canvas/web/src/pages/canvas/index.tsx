@@ -23,6 +23,7 @@ export default function CanvasPage() {
     const inputRef = useRef<HTMLInputElement>(null);
     const autoOpenRef = useRef(false);
     const hydrated = useCanvasStore((state) => state.hydrated);
+    const persistenceError = useCanvasStore((state) => state.persistenceError);
     const projects = useCanvasStore((state) => state.projects);
     const createProject = useCanvasStore((state) => state.createProject);
     const importProject = useCanvasStore((state) => state.importProject);
@@ -56,6 +57,11 @@ export default function CanvasPage() {
         autoOpenRef.current = true;
         enterProject(mode === "new" ? createProject(t("canvas.defaultTitle", { count: projects.length + 1 })) : projects[0]?.id || createProject(t("canvas.defaultTitle", { count: projects.length + 1 })));
     }, [createProject, hydrated, mode, projects, t]);
+
+    if (persistenceError) return <main role="alert" className="flex h-full flex-col items-center justify-center gap-4 p-8 text-red-700 dark:text-red-400">
+        <h1 className="text-xl font-semibold">Canvas 持久化已暂停，禁止继续写入</h1>
+        <p>{persistenceError}</p><p>请先核验备份和 v2 数据，再重新加载。</p>
+    </main>;
 
     if (hydrated && (mode === "new" || mode === "recent")) return <main className="flex h-full items-center justify-center bg-background text-sm text-stone-500">{t("canvas.opening")}</main>;
 

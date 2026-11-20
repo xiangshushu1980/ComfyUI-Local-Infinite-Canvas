@@ -1,0 +1,129 @@
+{
+  "mode": "ISOLATED Chromium profile + local fake SSE Agent, no GPU or real services",
+  "errors": [
+    "REQUESTFAILED http://127.0.0.1:8190/api/session/open {\"errorText\":\"net::ERR_FAILED\"}",
+    "CONSOLE Failed to load resource: net::ERR_FAILED",
+    "REQUESTFAILED http://127.0.0.1:8190/api/resources/status {\"errorText\":\"net::ERR_FAILED\"}",
+    "CONSOLE Failed to load resource: net::ERR_FAILED",
+    "REQUESTFAILED http://127.0.0.1:8190/v1/models {\"errorText\":\"net::ERR_FAILED\"}",
+    "CONSOLE Failed to load resource: net::ERR_FAILED",
+    "REQUESTFAILED http://127.0.0.1:8190/api/skin-unlocks {\"errorText\":\"net::ERR_FAILED\"}",
+    "CONSOLE Failed to load resource: net::ERR_FAILED",
+    "REQUESTFAILED http://127.0.0.1:8190/api/models/events {\"errorText\":\"net::ERR_FAILED\"}",
+    "CONSOLE Failed to load resource: net::ERR_FAILED"
+  ],
+  "clientId": "9c_RxiCPtJhCK2x-bHRtI",
+  "events": [],
+  "port": "ephemeral-local",
+  "responses": [
+    {
+      "url": "http://127.0.0.1:44948/events",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44948/canvas/state",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44948/canvas/activate",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44948/agent/codex/threads",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44948/agent/codex/skills",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44948/agent/codex/models",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44948/agent/codex/threads/war98-thread",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44948/events",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44948/canvas/state",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44948/agent/codex/threads",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44948/agent/codex/skills",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:44948/agent/codex/models",
+      "status": 200
+    }
+  ],
+  "requests": [
+    "http://127.0.0.1:44948/events?token=war98-test&clientId=9c_RxiCPtJhCK2x-bHRtI",
+    "http://127.0.0.1:44948/canvas/state?token=war98-test&clientId=9c_RxiCPtJhCK2x-bHRtI",
+    "http://127.0.0.1:44948/canvas/activate?token=war98-test&clientId=9c_RxiCPtJhCK2x-bHRtI",
+    "http://127.0.0.1:44948/agent/codex/threads?token=war98-test",
+    "http://127.0.0.1:44948/agent/codex/skills?token=war98-test",
+    "http://127.0.0.1:44948/agent/codex/models?token=war98-test",
+    "http://127.0.0.1:44948/agent/codex/threads/war98-thread?token=war98-test"
+  ],
+  "debug": {
+    "url": "http://canvas.localhost/canvas/BjDW-xgNb_3E5WpH1QZj3",
+    "body": "\ncodex plugin remove infinite-canvas\n移除手动 MCP\ncodex mcp remove infinite-canvas\n方式二：直接运行 Agent\n不使用 Codex 插件时，在终端运行下面命令，再回到网页里连接或手动填入 Local URL 和 Connect token。\nnpx -y @basketikun/canvas-agent@latest\n网页连接\n连接中\n默认自动读取 Local URL 和 Connect token，失败时再手动填写。\n断开\n本地地址\nLocal URL\n连接 Token\nConnect token\n本地网关连接断开，正在自动重连…\n本地 Agent 已连接\n本地 Agent 连接失败或已断开\n本地 Agent 已连接\n本地 Agent 连接失败或已断开\n本地 Agent 已连接\n本地 Agent 连接失败或已断开",
+    "requests": []
+  },
+  "initial": {
+    "revision": 1,
+    "nodes": 178
+  },
+  "successReceipt": {
+    "requestId": "war98-agent-success",
+    "result": {
+      "persistedRevision": 3,
+      "nodes": 179
+    }
+  },
+  "afterSuccess": {
+    "revision": 3,
+    "nodes": 179
+  },
+  "wrongProject": {
+    "requestId": "war98-agent-wrong-project",
+    "error": "Agent 目标项目已切换，已拒绝操作"
+  },
+  "afterWrongProject": {
+    "revision": 3,
+    "nodes": 179
+  },
+  "wrongClient": {
+    "requestId": "war98-agent-wrong-client",
+    "error": "Agent 目标客户端不匹配，已拒绝操作"
+  },
+  "externalWrite": {
+    "revision": 4,
+    "nodes": 180
+  },
+  "staleReceipt": {
+    "requestId": "war98-agent-stale",
+    "error": "Canvas 保存冲突（本窗口版本 3，最新版本 4）。请重新加载画布；当前更改未保存。"
+  },
+  "afterStale": {
+    "revision": 4,
+    "nodes": 180
+  },
+  "passed": true,
+  "streamCalls": 7,
+  "delivered": [
+    "war98-agent-success",
+    "war98-agent-wrong-project",
+    "war98-agent-wrong-client",
+    "war98-agent-stale"
+  ]
+}

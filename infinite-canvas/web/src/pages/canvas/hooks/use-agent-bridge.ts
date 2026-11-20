@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useMemo, useState, type Dispatch, type MutableRefObject, type SetStateAction } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type Dispatch, type MutableRefObject, type SetStateAction } from "react";
 
 import i18n from "@/i18n";
 import { useAgentStore } from "@/stores/use-agent-store";
+import { useCanvasStore, assertCanvasPersistenceCurrent, flushCanvasPersistence, getCanvasPersistenceRevision, saveCanvasViewport } from "@/stores/canvas/use-canvas-store";
 import { applyCanvasAgentOps, type CanvasAgentOp, type CanvasAgentSnapshot } from "@/lib/canvas/canvas-agent-ops";
 import type { CanvasNodeGenerationMode } from "@/components/canvas/canvas-node-prompt-panel";
 import type { CanvasConnection, CanvasNodeData, ContextMenuState, ViewportTransform } from "@/types/canvas";
@@ -37,6 +38,7 @@ export function useAgentBridge(params: AgentBridgeParams) {
         params;
     const setAgentCanvasContext = useAgentStore((state) => state.setCanvasContext);
     const [agentUndoSnapshot, setAgentUndoSnapshot] = useState<CanvasAgentSnapshot | null>(null);
+    const commitQueueRef = useRef<Promise<unknown>>(Promise.resolve());
     const projectTitle = title || i18n.t("canvas.project.untitled");
 
     const agentSnapshot = useMemo<CanvasAgentSnapshot>(() => ({ projectId, title: projectTitle, nodes, connections, selectedNodeIds: Array.from(selectedNodeIds), viewport }), [connections, projectTitle, nodes, projectId, selectedNodeIds, viewport]);
@@ -73,6 +75,27 @@ export function useAgentBridge(params: AgentBridgeParams) {
         },
         [projectTitle, projectId],
     );
+    const commitAgentOps = useCallback((ops?: CanvasAgentOp[]) => {
+        // Multiple Agents sharing this canvas page use one ordered commit queue.
+        // A rejected commit does not poison subsequent error handling; persistence
+        // conflicts are still terminal and rejected by assertCanvasPersistenceCurrent.
+        const commit = commitQueueRef.current.catch(() => undefined).then(async () => {
+        await assertCanvasPersistenceCurrent();
+        const beforeNodes = nodesRef.current;
+        const beforeConnections = connectionsRef.current;
+        const beforeViewport = viewportRef.current;
+        const snapshot = applyAgentOps(ops);
+        if (snapshot.nodes !== beforeNodes || snapshot.connections !== beforeConnections) {
+            useCanvasStore.getState().updateProject(projectId, { nodes: snapshot.nodes, connections: snapshot.connections });
+            const persistedRevision = await flushCanvasPersistence();
+            return { snapshot, persistedRevision };
+        }
+        if (snapshot.viewport !== beforeViewport) saveCanvasViewport(projectId, snapshot.viewport);
+        return { snapshot, persistedRevision: getCanvasPersistenceRevision() };
+        });
+        commitQueueRef.current = commit;
+        return commit;
+    }, [applyAgentOps, connectionsRef, nodesRef, projectId, viewportRef]);
     const undoAgentOps = useCallback(() => {
         if (!agentUndoSnapshot) return null;
         if (agentUndoSnapshot.projectId !== projectId) {
@@ -98,9 +121,9 @@ export function useAgentBridge(params: AgentBridgeParams) {
     }, [projectId]);
 
     useEffect(() => {
-        setAgentCanvasContext({ snapshot: agentSnapshot, applyOps: applyAgentOps, undoOps: undoAgentOps, canUndo: agentUndoSnapshot?.projectId === projectId });
+        setAgentCanvasContext({ snapshot: agentSnapshot, applyOps: applyAgentOps, commitOps: commitAgentOps, undoOps: undoAgentOps, canUndo: agentUndoSnapshot?.projectId === projectId });
         return () => setAgentCanvasContext(null);
-    }, [agentSnapshot, applyAgentOps, agentUndoSnapshot, projectId, setAgentCanvasContext, undoAgentOps]);
+    }, [agentSnapshot, applyAgentOps, commitAgentOps, agentUndoSnapshot, projectId, setAgentCanvasContext, undoAgentOps]);
 
     return { applyAgentOps };
 }
