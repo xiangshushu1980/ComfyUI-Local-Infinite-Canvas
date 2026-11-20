@@ -1,0 +1,511 @@
+{
+  "status": "CPU_MULTI_ROI_PARTIAL_VISIBLE_GEOMETRY_NOT_FULL_CHAIR_POSE",
+  "sourceSha256": "88ebcc6388fd08253058fb8f31d772df36a14914857b39addc4fe55b11f6fb28",
+  "glbSha256": "950970dc5e27f797bc253af55aff35be4140602fb1751a2e6eb98831eed280b0",
+  "originalRailPoints": 980,
+  "cameraCoordinateUnits": "DA3-relative unknown scale, NOT metric room coordinates",
+  "regions": {
+    "far_left_backrail": {
+      "selectedVisiblePointCount": 980,
+      "roiPolygon": [
+        [
+          226,
+          174
+        ],
+        [
+          353,
+          143
+        ],
+        [
+          363,
+          151
+        ],
+        [
+          369,
+          181
+        ],
+        [
+          240,
+          213
+        ],
+        [
+          229,
+          188
+        ]
+      ],
+      "pixelBoundsOfSelected": [
+        228,
+        149,
+        363,
+        213
+      ],
+      "medianDa3XYZ": [
+        -0.28437639772892,
+        0.14348821341991425,
+        -0.9362885355949402
+      ],
+      "da3XYZRangeP05P95": [
+        [
+          -0.3389639794826508,
+          0.11157836355268955,
+          -0.9700948596000671
+        ],
+        [
+          -0.21309762820601463,
+          0.17770929038524624,
+          -0.888602340221405
+        ]
+      ]
+    },
+    "far_left_vertical_A": {
+      "selectedVisiblePointCount": 150,
+      "roiPolygon": [
+        [
+          251,
+          192
+        ],
+        [
+          272,
+          185
+        ],
+        [
+          293,
+          248
+        ],
+        [
+          271,
+          258
+        ]
+      ],
+      "pixelBoundsOfSelected": [
+        252,
+        187,
+        293,
+        257
+      ],
+      "medianDa3XYZ": [
+        -0.2975939214229584,
+        0.09239522740244865,
+        -0.9084998071193695
+      ],
+      "da3XYZRangeP05P95": [
+        [
+          -0.3241691902279854,
+          0.04104651659727097,
+          -0.9215151339769363
+        ],
+        [
+          -0.26766376495361327,
+          0.12604281380772592,
+          -0.8287925988435746
+        ]
+      ]
+    },
+    "far_left_vertical_B": {
+      "selectedVisiblePointCount": 354,
+      "roiPolygon": [
+        [
+          304,
+          176
+        ],
+        [
+          326,
+          169
+        ],
+        [
+          342,
+          239
+        ],
+        [
+          319,
+          247
+        ]
+      ],
+      "pixelBoundsOfSelected": [
+        305,
+        171,
+        341,
+        247
+      ],
+      "medianDa3XYZ": [
+        -0.2460326850414276,
+        0.10867598280310631,
+        -0.9433999359607697
+      ],
+      "da3XYZRangeP05P95": [
+        [
+          -0.26532311737537384,
+          0.05753307230770588,
+          -0.9519940882921218
+        ],
+        [
+          -0.2189331039786339,
+          0.14955589547753334,
+          -0.8682042837142945
+        ]
+      ]
+    },
+    "far_left_side_post": {
+      "selectedVisiblePointCount": 214,
+      "roiPolygon": [
+        [
+          347,
+          152
+        ],
+        [
+          366,
+          145
+        ],
+        [
+          376,
+          220
+        ],
+        [
+          357,
+          229
+        ]
+      ],
+      "pixelBoundsOfSelected": [
+        347,
+        149,
+        369,
+        229
+      ],
+      "medianDa3XYZ": [
+        -0.2077484428882599,
+        0.13460611552000046,
+        -0.9673485457897186
+      ],
+      "da3XYZRangeP05P95": [
+        [
+          -0.2197898082435131,
+          0.08497904837131501,
+          -0.974000734090805
+        ],
+        [
+          -0.19185530468821527,
+          0.18013653308153152,
+          -0.9299690574407578
+        ]
+      ]
+    },
+    "near_left_backrail": {
+      "selectedVisiblePointCount": 380,
+      "roiPolygon": [
+        [
+          124,
+          285
+        ],
+        [
+          142,
+          282
+        ],
+        [
+          248,
+          345
+        ],
+        [
+          260,
+          376
+        ],
+        [
+          237,
+          371
+        ],
+        [
+          133,
+          306
+        ]
+      ],
+      "pixelBoundsOfSelected": [
+        128,
+        289,
+        252,
+        373
+      ],
+      "medianDa3XYZ": [
+        -0.25449253618717194,
+        -0.05087550915777683,
+        -0.6120375990867615
+      ],
+      "da3XYZRangeP05P95": [
+        [
+          -0.36133437156677245,
+          -0.06744005456566811,
+          -0.6877167731523514
+        ],
+        [
+          -0.22713859677314757,
+          -0.006234797951765359,
+          -0.597028574347496
+        ]
+      ]
+    },
+    "near_left_back_slat_A": {
+      "selectedVisiblePointCount": 736,
+      "roiPolygon": [
+        [
+          151,
+          319
+        ],
+        [
+          172,
+          324
+        ],
+        [
+          246,
+          489
+        ],
+        [
+          218,
+          491
+        ]
+      ],
+      "pixelBoundsOfSelected": [
+        152,
+        321,
+        244,
+        490
+      ],
+      "medianDa3XYZ": [
+        -0.29679228365421295,
+        -0.1302601546049118,
+        -0.6889565885066986
+      ],
+      "da3XYZRangeP05P95": [
+        [
+          -0.3337199538946152,
+          -0.19516564160585403,
+          -0.7377786189317703
+        ],
+        [
+          -0.26992444694042206,
+          -0.036201625131070614,
+          -0.6303796172142029
+        ]
+      ]
+    },
+    "near_left_back_slat_B": {
+      "selectedVisiblePointCount": 692,
+      "roiPolygon": [
+        [
+          217,
+          355
+        ],
+        [
+          238,
+          361
+        ],
+        [
+          294,
+          516
+        ],
+        [
+          269,
+          518
+        ]
+      ],
+      "pixelBoundsOfSelected": [
+        218,
+        357,
+        293,
+        518
+      ],
+      "medianDa3XYZ": [
+        -0.22306258231401443,
+        -0.1364479511976242,
+        -0.6292287707328796
+      ],
+      "da3XYZRangeP05P95": [
+        [
+          -0.24485875219106673,
+          -0.20308093056082727,
+          -0.6546344846487046
+        ],
+        [
+          -0.2035999782383442,
+          -0.0639548670500517,
+          -0.6001360684633255
+        ]
+      ]
+    },
+    "near_left_seat_candidate": {
+      "selectedVisiblePointCount": 1365,
+      "roiPolygon": [
+        [
+          212,
+          518
+        ],
+        [
+          332,
+          466
+        ],
+        [
+          370,
+          522
+        ],
+        [
+          274,
+          563
+        ]
+      ],
+      "pixelBoundsOfSelected": [
+        212,
+        482,
+        351,
+        562
+      ],
+      "medianDa3XYZ": [
+        -0.2103576958179474,
+        -0.2269345372915268,
+        -0.6930103302001953
+      ],
+      "da3XYZRangeP05P95": [
+        [
+          -0.28013728857040404,
+          -0.2446514517068863,
+          -0.7293599843978882
+        ],
+        [
+          -0.18001437783241273,
+          -0.19107163548469544,
+          -0.6407787442207337
+        ]
+      ]
+    }
+  },
+  "limitations": [
+    "Human-drawn broad part polygons with a brown-color filter; these are NOT validated instance masks and may mix table or wall samples.",
+    "No claim of full chair segmentation, recovering unseen legs/seat/backs, complete mesh orientation, or metric depth.",
+    "All coordinates are DA3 camera-relative and NOT calibrated against WAR-96 Blender room or independent source camera.",
+    "No final chair pose optimization or comparison against Agent baseline; no Blender/GPU/Comfy/UI/production changes.",
+    "UV→pixel correspondence alone proves only DA3 GLB internal mapping, not reconstruction accuracy."
+  ],
+  "far_leftUnion": {
+    "uniqueVisiblePoints": 1428,
+    "roiCount": 4,
+    "cameraRelativeBoundingP05P95": [
+      [
+        -0.33663955628871917,
+        0.062260281108319764,
+        -0.9703669011592865
+      ],
+      [
+        -0.20326253920793538,
+        0.1745860293507576,
+        -0.88095041513443
+      ]
+    ]
+  },
+  "near_leftUnion": {
+    "uniqueVisiblePoints": 2960,
+    "roiCount": 4,
+    "cameraRelativeBoundingP05P95": [
+      [
+        -0.3286394402384758,
+        -0.2413472481071949,
+        -0.7307027786970138
+      ],
+      [
+        -0.18958257362246517,
+        -0.03877832870930435,
+        -0.6045540153980256
+      ]
+    ]
+  },
+  "localProxyAxisDiagnostic": {
+    "candidateWidthDirectionDa3Camera": [
+      0.8792397945920324,
+      0.10400817046698288,
+      0.4648867432847185
+    ],
+    "candidateSeatNormalDa3Camera": [
+      0.010643479417007832,
+      -0.9799202453576721,
+      0.19910557270970553
+    ],
+    "candidateForwardDa3Camera": [
+      -0.4762605378904077,
+      0.1701135303680197,
+      0.8626918840664194
+    ],
+    "absRailVsSeatNormalDot": 0.4192611094045249,
+    "absSlatAVsSeatNormalDot": 0.7320000347788002,
+    "absSlatBVsSeatNormalDot": 0.13478124565850302,
+    "pointOnlyHypothesis": "orientation axes are undirected and based on ROIs; NOT a rigid chair registration or reliable physical heading",
+    "perPartPCA": {
+      "far_left_backrail": {
+        "pcaSingularValues": [
+          1.5708230986118263,
+          0.6032973899752242,
+          0.3310472825438121
+        ],
+        "planeFitRmsDa3Units": 0.010574917536207762,
+        "lineFitRmsDa3Units": 0.02198236872416304
+      },
+      "far_left_vertical_A": {
+        "pcaSingularValues": [
+          0.5416332432600364,
+          0.2769468571060799,
+          0.0907513831715673
+        ],
+        "planeFitRmsDa3Units": 0.007409819407404667,
+        "lineFitRmsDa3Units": 0.023795710426949935
+      },
+      "far_left_vertical_B": {
+        "pcaSingularValues": [
+          0.75243678050324,
+          0.258838017623446,
+          0.13755910957681333
+        ],
+        "planeFitRmsDa3Units": 0.007311184186037383,
+        "lineFitRmsDa3Units": 0.01557917884693015
+      },
+      "far_left_side_post": {
+        "pcaSingularValues": [
+          0.47099972177374977,
+          0.1557446717165167,
+          0.06385833129489366
+        ],
+        "planeFitRmsDa3Units": 0.004365265659646795,
+        "lineFitRmsDa3Units": 0.011506659844006544
+      },
+      "near_left_backrail": {
+        "pcaSingularValues": [
+          1.1466681707803148,
+          0.23739697032282217,
+          0.06862472201016513
+        ],
+        "planeFitRmsDa3Units": 0.0035203739600145516,
+        "lineFitRmsDa3Units": 0.012676820329104131
+      },
+      "near_left_back_slat_A": {
+        "pcaSingularValues": [
+          1.7507632815191925,
+          0.6720539317179351,
+          0.09982294137426584
+        ],
+        "planeFitRmsDa3Units": 0.003679522436339343,
+        "lineFitRmsDa3Units": 0.02504401307118003
+      },
+      "near_left_back_slat_B": {
+        "pcaSingularValues": [
+          2.1466753484016077,
+          1.1605123329790765,
+          0.10878889370569383
+        ],
+        "planeFitRmsDa3Units": 0.004135533213747275,
+        "lineFitRmsDa3Units": 0.04430947227099285
+      },
+      "near_left_seat_candidate": {
+        "pcaSingularValues": [
+          1.3125377367536866,
+          0.9006032019222723,
+          0.5451351387976248
+        ],
+        "planeFitRmsDa3Units": 0.014754953710953655,
+        "lineFitRmsDa3Units": 0.02849405113499874
+      }
+    }
+  }
+}

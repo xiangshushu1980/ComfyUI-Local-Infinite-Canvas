@@ -1,0 +1,19 @@
+{
+  "status": "FLOOR_ANCHOR_DIAGNOSTIC_ONLY_NOT_POSE",
+  "floorSampleCount": 4797,
+  "ransacInlierCount": 4714,
+  "floorRansacInlierFraction": 0.9826975192828852,
+  "floorPlaneNormalDa3Camera": [
+    -0.022963214395548097,
+    0.8809756745704854,
+    0.4726040114088136
+  ],
+  "floorPCAPlaneRMS": 0.001732680299473013,
+  "seatVsFloorNormalAbsDot": 0.7694322153225621,
+  "seatCandidateCount": 1365,
+  "caveats": [
+    "hand-picked floor polygon, possible mixed geometry; fitted plane is not independently calibrated",
+    "DA3 units are not meter coordinates; floor/seat fit does not establish a complete chair pose",
+    "one frame and hand-drawn regions; no automatic instance segmentation or Blender model fit"
+  ]
+}
