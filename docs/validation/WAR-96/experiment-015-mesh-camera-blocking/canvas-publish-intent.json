@@ -1,0 +1,18 @@
+{
+  "experimentNo": 15,
+  "startedAtUtc": "2026-11-20T07:07:23.931641+00:00",
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "beforeNodes": 178,
+  "beforeEdges": 83,
+  "newNodeIds": [
+    "war96-015-main-markdown",
+    "war96-015-source014",
+    "war96-015-plan",
+    "war96-015-shot01",
+    "war96-015-shot05",
+    "war96-015-audit"
+  ],
+  "edgesPlanned": 7,
+  "sourceBlendSha256": "209558924e7b380ec2e99b36dd1c152588b145d1268fe47f4f1e87ca9c9258ef",
+  "publicationType": "OFFICIAL_CANVAS_AGENT_API_AFTER_WAR98"
+}

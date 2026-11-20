@@ -40,6 +40,13 @@
 - 已单独执行阳性对照：把人物网格故意放入桌/椅/东墙分别检测相交；东门安全点检测无相交；从北墙外对餐巾射线检测北墙遮挡，5 类检查全部符合预期。首轮 MCP initialize 超时（run_positive_mcp.py，mcp-positive-session.json），没有执行碰撞代码；保留失败后由 run_positive_mcp_retry1.py 成功（mcp-positive-session-retry1.json），原 015 网格路径首轮结果未覆盖。
 - 正式 Canvas 发布等 WAR-98 最小持久化版本保护通过后再做，先读取真实版本和客户端绑定；不利用 015 恢复历史画布或清理旧窗口。
 
+## WAR-98 后正式 Canvas 补发（2026-11-20）
+
+- 015 已通过正式 Canvas Agent API 补发到规范项目 `BjDW-xgNb_3E5WpH1QZj3`，不是仅在内存中展示。原画布 178 节点/83 连线，发布后 **184 节点/90 连线**；新增 015 专属 6 节点及 7 条连接，旧节点/连接全量比对不变，主卡已转成 `markdown:doc`。
+- 主节点 `war96-015-main-markdown`；同组还包含 014 冻结 Blender 初版输入预览、冻结 Blocking 计划、015 两张真实 Workbench 机位图、网格/视线/阳性对照报告。将 014 初版机位连接至 015，**不把复用 014/012 的 Qwen/DA3 宣称为 015 新生图**。
+- 权威发布证据 `canvas-publish-intent.json`、`canvas-publish-receipt.json`、`canvas-main-source-v1.md`、`publish_015.py`，发布回读状态 `PASS_OFFICIAL_API_READBACK`；实验序号总账已更新至 015，下一个 016。正式浏览器逐像素视觉审阅**尚未完成**。
+- 015 本身只完成程序人形离散网格和摄影机采样，以及阳性自检；没有完成真实 Rig、绝对米制重建或导演批准。原文上方“暂不写入 Canvas”为本轮补发前的历史状态，不再是当前阻塞。
+
 ## 文件入口
 
 - 冻结请求：blocking-camera-plan.json、source-manifest.json

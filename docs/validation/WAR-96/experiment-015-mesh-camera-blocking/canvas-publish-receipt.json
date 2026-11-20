@@ -1,0 +1,25 @@
+{
+  "status": "PASS_OFFICIAL_API_READBACK",
+  "experimentNo": 15,
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "publishedAtUtc": "2026-11-20T07:07:24.291044+00:00",
+  "publishAndVerifyWallMs": 359,
+  "oldNodes": 178,
+  "newNodes": 184,
+  "oldEdges": 83,
+  "newEdges": 90,
+  "publishedNodeIds": [
+    "war96-015-main-markdown",
+    "war96-015-source014",
+    "war96-015-plan",
+    "war96-015-shot01",
+    "war96-015-shot05",
+    "war96-015-audit"
+  ],
+  "oldNodesUnchanged": true,
+  "oldEdgesUnchanged": true,
+  "markdownConverted": true,
+  "browserPixelVerified": false,
+  "sourceBlendSha256": "209558924e7b380ec2e99b36dd1c152588b145d1268fe47f4f1e87ca9c9258ef",
+  "newBlendSha256": "e2e12fba2c415edd7db2c0c5ddad4ccdfb2b6d8fda24fb1f16363873d88e9848"
+}

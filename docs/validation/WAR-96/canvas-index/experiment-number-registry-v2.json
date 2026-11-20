@@ -2,8 +2,8 @@
   "schemaVersion": "2.0",
   "projectId": "BjDW-xgNb_3E5WpH1QZj3",
   "sourceRegistry": "experiment-number-registry-v1.json",
-  "lastAllocated": 14,
-  "nextSequence": 15,
+  "lastAllocated": 15,
+  "nextSequence": 16,
   "assignmentPolicy": "monotonically increasing project-local experiment numbers; permanent, never reuse; additions within an existing experiment retain the same number",
   "currentPresentation": "001–006 native text; 007 six images, Markdown blocked; 008 Markdown via public add(text)->update(type), browser pixel UNKNOWN",
   "pre": "reflow-v2/pre-title-nodes.json",
@@ -359,6 +359,26 @@
       "evidencePath": "../experiment-014-dining-props/README.md",
       "latestStage": "review",
       "createdAtUtc": "2026-11-19T16:24:56.399051+00:00"
+    },
+    {
+      "no": 15,
+      "key": "WAR-96-015-MESH-CAMERA",
+      "issue": "WAR-96",
+      "title": "015 · 人物网格与摄影机通路验证（复用 014 Blender）",
+      "headingNodeId": "war96-015-main-markdown",
+      "memberNodeIds": [
+        "war96-015-main-markdown",
+        "war96-015-source014",
+        "war96-015-plan",
+        "war96-015-shot01",
+        "war96-015-shot05",
+        "war96-015-audit"
+      ],
+      "formalApproval": false,
+      "evidencePath": "../experiment-015-mesh-camera-blocking/README.md",
+      "latestStage": "mesh-camera-review",
+      "sourceExperimentNo": 14,
+      "createdAtUtc": "2026-11-20T07:07:24.289665+00:00"
     }
   ]
 }
