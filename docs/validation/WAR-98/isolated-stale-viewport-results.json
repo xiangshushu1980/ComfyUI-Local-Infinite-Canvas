@@ -1,0 +1,74 @@
+{
+  "testMode": "ISOLATED CHROME PROFILE; static build served from disk via request interception, no real windows modified",
+  "derivedStale": {
+    "nodes": 162,
+    "edges": 75
+  },
+  "seeded": {
+    "nodes": 162,
+    "edges": 75,
+    "updatedAt": "2026-11-19T16:27:54.064Z",
+    "viewport": {
+      "x": -17428.82,
+      "y": 72,
+      "k": 0.22
+    }
+  },
+  "before": {
+    "url": "http://canvas.localhost/canvas/BjDW-xgNb_3E5WpH1QZj3",
+    "title": "无界工作台",
+    "domText": "画布\n资产\n自由卡片\n提示词库\n画布元素\n162\n选择\n全部\n013｜Blender 初始/移动 6 视对照\n图片\n013｜moved｜detail\n图片\n013｜moved｜reverse\n图片\n013｜moved｜top\n图片\n013｜moved｜main\n图片\n013｜initial｜detail\n图片\n013｜initial｜reverse\n图片\n013｜initial｜top\n图片\n013｜initial｜main\n图片\n013｜S3 Agent 对象拓扑（含来源）\n对象位置与尺寸是 Agent 假设，不是 DA3 米制恢复。 关键道具: - tv_remote / O+A: ON magazine (opposite of prompt); contact pose assumed - magazine / O+A: UNDER remote in image - bowl / O+A: on coffee table C/A 增补椅子:\n013｜DA3 Base 置信图\n图片\n013｜DA3 Base 相对深度\n图片\n013｜图像观察 VS 假设/冲突\n图像可见性（不能以 Prompt 当观察）: - sofa: visible / back wall sofa - armchair: visible / left front armchair - coffee_table: visible / central table - door: visible_open ",
+    "stored": {
+      "nodes": 162,
+      "edges": 75,
+      "updatedAt": "2026-11-20T04:36:49.288Z",
+      "viewport": {
+        "x": -17428.82,
+        "y": 72,
+        "k": 0.22
+      }
+    }
+  },
+  "afterOtherWriter": {
+    "nodes": 178,
+    "edges": 83,
+    "updatedAt": "2026-11-19T16:27:54.064Z",
+    "viewport": {
+      "x": -17428.82,
+      "y": 72,
+      "k": 0.22
+    }
+  },
+  "afterWait": {
+    "nodes": 178,
+    "edges": 83,
+    "updatedAt": "2026-11-19T16:27:54.064Z",
+    "viewport": {
+      "x": -17428.82,
+      "y": 72,
+      "k": 0.22
+    }
+  },
+  "afterViewport": {
+    "nodes": 162,
+    "edges": 75,
+    "updatedAt": "2026-11-20T04:36:52.882Z",
+    "viewport": {
+      "x": -25911.55626200001,
+      "y": -156.8013000000003,
+      "k": 0.3221020000000001
+    }
+  },
+  "errors": [],
+  "interception": {
+    "served": 13,
+    "blocked": 21,
+    "missing": [
+      "/war98-probe"
+    ]
+  },
+  "screenshots": [
+    "screenshots/isolated-stale-viewport.png"
+  ],
+  "timeUtc": "2026-11-20T04:36:54.338Z"
+}
