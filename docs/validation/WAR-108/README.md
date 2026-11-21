@@ -432,3 +432,14 @@ https://github.com/mark9009/ComfyUI-H3-LongTake
 - 若 G2 的改善伴随桥/道路/围栏重排或演员路线回退，停止 G4，先报告 G2 失败和 Picture3/Video1 双源缺陷风险；若 G4 导致明显形变，则回退到 G2 成果。**官方格式不保证物理或逐帧执行精度，所有效果结论等待真实审片。**
 
 **本轮边界：**仅研究并写方案；不运行 ComfyUI、H3/GPU，不创建/修改冻结的 G1/C12 媒体、工作流、Prompt，不发布新的实验成片到画布。新生成必须另获用户明确授权；在现有 WAR-108 画布独立区追加对照，不覆盖旧节点。
+
+## 17. G2｜通用背景再诠释真生成（2026-11-21，v1.0；待用户视觉验收）
+
+- **授权与边界**：用户于本对话明确“好的，开始吧”，授权 G2 单条 H3。检验是否可用**无需逐物体诊断**的通用场景再诠释语言改善同一庭院的真实感；暂不做风动 G3/G4。绝不覆盖已认可的 G1/C12。
+- **严格 Prompt 最小差异**：直接复制冻结 G1 Prompt，**仅替换** `retention_analysis` 中 `<Subject 3> ... partially_preserved` 的一行。新语义：`Use the environment and background from <Picture 3> and <Video 1> as references for the same location. Preserve the recognizable scene, its major landmarks, and its spatial relationships, while naturally reinterpreting and completing its visual appearance as a coherent, realistic live-action environment.` 其他五个段落、演员/路线、摄像机弱参考、声音保持 G1 原文。该实验**没有**加入逐物体缺陷描述或环境风动。
+- **输入与模型冻结**：G1/C2 三张 Picture、一条 Blender Video1、seed=34001、8 steps、141 帧、24fps、1024×576、各工作流节点与 G1 一致。仅变化 Node5 Prompt、Node15 唯一输出前缀。G1 Prompt SHA256 `9f3861abe06a6749eefb7e0dce95e96cd2b18b161ebd9bcb297449c3c9b635be`，G2 Prompt SHA256 `8a0b74142a6f1098aa6d3fd03736b32a9cac8acfc6f1b182eb79537e719d9b00`。
+- **运行事实**：Hive preflight eligible/idle，独立真实 gpu:0 租约已获取；ComfyUI `prompt_id=a3c66aa3-a022-4d98-b49c-da2c90ac5487`，22:50:41 单次提交，22:55:41 History Success、SaveVideo 输出；记录耗时 299.6 秒。队列归零、租约已释放。
+- **视频证据**：`/home/sean/projects/ComfyUI/output/WAR-108/G2-generic-reinterpretation/G2_generic_seed34001_00001_.mp4`；G2 SHA256 `df1e1398350affd26207c4ae556883e288df5f81688cee55b17b77fae4f6bca3`。G1 SHA256 `69a9f9505a6b6e4c37ed4950b2a915b914f1a1cf6b87a69ea19cdaec2de3a189` 未修改。
+- **保存目录**：`docs/validation/WAR-108/run_G2_generic_reinterpretation_20261121/` 包含完整 G2 Prompt、G1→G2 diff、原生 Workflow、request、before-submit、history、outcome、Hive lease receipt、日志、逐视频接触表及 `G1_vs_G2_comparison.mp4`。比对视频 SHA256 `3d023e14f88a648dfb56290e4e9ca0302ef1f80d7865b6afb86a1242179402c7`。
+- **Canvas**：`http://canvas.localhost/canvas/xLMUasAgHWezkFDYIm0_2` 已在独立 G2 区追加标题、G1 原片、G2 成片、同步并排对照共 4 个节点；回读 PASS（10→14），原节点不动。
+- **结论状态**：**已完成一次受控生成，不等于修复成功。** 尚未获得用户对 G2 的正式视觉验收；应重点审阅石路、桥、竹篱、植物与背景是否更完整，布局、演员路线、构图是否退化，以及连续帧是否稳定。**G3/G4 未运行**，后续只在用户审阅结果后决定。

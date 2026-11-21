@@ -1,0 +1,11 @@
+--- G1/prompt.txt
++++ G2/prompt.txt
+@@ -10,7 +10,7 @@
+ retention_analysis:
+ <Subject 1> (visible in [Shot 1] throughout): attribute_transfer - Use the woman's face, hairstyle and clothing from <Picture 1> on the shorter leading stand-in's positions, orientation, apparent size and continuous walking path from <Video 1>; show one natural human woman at that stand-in's location over time.
+ <Subject 2> (visible in [Shot 1] throughout): attribute_transfer - Use the man's face, hairstyle and clothing from <Picture 2> on the taller following stand-in's positions, orientation, apparent size and continuous walking path from <Video 1>; show one natural human man at that stand-in's location over time.
+-<Subject 3> (visible in [Shot 1] throughout): partially_preserved - Recreate the same Japanese garden space from <Video 1>, drawing its realistic textures and environment appearance from <Picture 3>. Keep the stone path, bridge, bamboo fence, pink flowering shrubs, greenery and their relative layout coherent as the people move.
++<Subject 3> (visible in [Shot 1] throughout): partially_preserved - Use the environment and background from <Picture 3> and <Video 1> as references for the same location. Preserve the recognizable scene, its major landmarks, and its spatial relationships, while naturally reinterpreting and completing its visual appearance as a coherent, realistic live-action environment.
+ <Video 1> (continuous [Shot 1]): partially_preserved - Follow the timing and spatial progression of the two reference stand-ins, including each one's changing position, facing, distance to the garden landmarks and relative ordering. Use the camera shot in <Video 1> as a weak reference.
+ 
+ detailed_description:
