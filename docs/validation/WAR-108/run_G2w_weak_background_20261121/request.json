@@ -1,0 +1,227 @@
+{
+  "client_id": "89356d7a-94ae-46dd-b555-cc22466c7ec4",
+  "prompt": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    "2": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    "3": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+      }
+    },
+    "4": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    "5": {
+      "class_type": "MiniMaxH3ReferenceToVideo",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ],
+        "audio_vae": [
+          "4",
+          0
+        ],
+        "prompt": "subject_definitions:\n<Subject 1> is the adult woman with short curly dark hair, a green cardigan, and a muted purple top from <Picture 1>. Her on-screen placement, body facing, apparent size, and forward walking movement throughout <Video 1> are represented by the SHORTER LEADING grey human-shaped stand-in on the garden path.\n<Subject 2> is the adult man with close-cropped dark hair, a navy overshirt, and a pale T-shirt from <Picture 2>. His on-screen placement, body facing, apparent size, and forward walking movement throughout <Video 1> are represented by the TALLER FOLLOWING grey human-shaped stand-in on the garden path.\n<Subject 3> is the outdoor Japanese-style garden courtyard shown in <Picture 3> and <Video 1>: stepping-stone walkway, small arched stone bridge, bamboo fence, shaped trees, grass, rocks, and bright pink flowering shrubs. <Picture 3> serves as a loose visual reference for the garden's identity, general atmosphere and broad appearance, rather than an exact source for its surfaces and fine details. <Video 1> anchors the garden's object placement, relative sizes, distances, and walkable spatial layout.\n<Video 1> is a continuous moving reference shot within this same garden, showing two grey stand-ins on distinct paths through <Subject 3>. It provides their time-varying positions, scale, facing, spacing and walking directions relative to the garden features, with a reference for the shot's camera composition and temporal progression.\n\nsummary:\n[reference generation] Generate one continuous realistic live-action shot in <Subject 3>, with exactly two adults, <Subject 1> and <Subject 2>, naturally walking forward away from the camera through the garden. Transfer each person's face, body and clothing appearance from their corresponding picture onto one moving grey stand-in in <Video 1>, one for one. The shorter leading stand-in becomes the woman and the taller following stand-in becomes the man. Their movement paths, orientation and progress through the garden follow their respective stand-ins throughout <Video 1>. Use the camera shot in <Video 1> as a weak reference. Use the courtyard references as a loose guide to environmental appearance while generating new, naturally detailed photorealistic live-action garden surfaces. Keep the existing objects in their respective positions and at their relative scales.\n\nretention_analysis:\n<Subject 1> (visible in [Shot 1] throughout): attribute_transfer - Use the woman's face, hairstyle and clothing from <Picture 1> on the shorter leading stand-in's positions, orientation, apparent size and continuous walking path from <Video 1>; show one natural human woman at that stand-in's location over time.\n<Subject 2> (visible in [Shot 1] throughout): attribute_transfer - Use the man's face, hairstyle and clothing from <Picture 2> on the taller following stand-in's positions, orientation, apparent size and continuous walking path from <Video 1>; show one natural human man at that stand-in's location over time.\n<Subject 3> (visible in [Shot 1] throughout): partially_preserved - Preserve the garden objects' placement, relative sizes, proportions, distances and spatial relationships from <Video 1>, including the stepping-stone path, arched bridge, bamboo fence, trees and flowering shrubs. Treat the visual appearance of the background in <Picture 3> as a weak reference for the recognizable place and overall atmosphere. Freely reinterpret and generate the fine environmental details, natural material surfaces, vegetation and lighting as if filming a genuine outdoor garden, while retaining the established object arrangement and scale.\n<Video 1> (continuous [Shot 1]): partially_preserved - Follow the timing and spatial progression of the two reference stand-ins, including each one's changing position, facing, distance to the garden landmarks and relative ordering. Use the camera shot in <Video 1> as a weak reference.\n\ndetailed_description:\nA realistic outdoor daytime shot in the Japanese courtyard of <Subject 3>. The video reference is a moving spatial guide to the placement and travel of two people through the same recognizable garden layout; the source grey stand-ins are rendered as their corresponding realistic humans. The environment's arrangement, object sizes and paths come from the references; its visual surfaces and fine detail are freshly generated as a natural photorealistic outdoor garden. The garden has a curved stepping-stone path bordered by plants, stones and flowering bushes, a small arched bridge toward the left side, and a bamboo fence beyond the garden.\n\n[Shot 1] Begin with one continuous elevated view of the stone garden, informed by the camera shot in <Video 1>. The shorter grey stand-in farther along the path is now <Subject 1>, a realistic woman from <Picture 1> in a green cardigan. The taller grey stand-in following the same journey is now <Subject 2>, a realistic man from <Picture 2> in navy. There are exactly two people, one realistic person at each corresponding proxy position. Their initial locations and their apparent heights relative to the stone path, bridge, garden shrubs and fence follow the respective stand-ins in the source video.\n\nOver the opening and middle of the shot, the woman and man walk along their own routes from <Video 1>, progressing forward through the same garden. Each follows the screen-space displacement, body-facing direction and relative path position of their corresponding stand-in, rather than exchanging tracks. Their bodies have natural footfalls, soft arm movements, and relaxed weight transfers. The distance between the two people and the order in which they pass nearby path stones, greenery and flowers follow the evolving reference scene. The elevated camera composition and its movement use <Video 1> as a weak reference.\n\nFrom the middle to the final frame, both people continue progressing along the distinct paths depicted for them in <Video 1>, walking away from the camera. The stone bridge, flowering shrubs, bamboo fence and garden objects retain their positions and relative proportions as the people advance, while their realistic material details and natural appearance are rendered coherently throughout the shot. The woman retains her green clothing and the man his navy clothing. Maintain coherent natural human walking while transferring the timing, placement, facing and visible travel pattern of the source stand-ins. The action is a single uninterrupted shot.\n\noverall_soundscape:\nQuiet garden ambience and soft natural footsteps on stepping stones.\n\nnon_diegetic_music:\nN/A\n",
+        "width": 1024,
+        "height": 576,
+        "length": 141,
+        "ref_image_size": "match",
+        "ref_images.ref_image_0": [
+          "16",
+          0
+        ],
+        "ref_images.ref_image_1": [
+          "17",
+          0
+        ],
+        "ref_images.ref_image_2": [
+          "18",
+          0
+        ],
+        "ref_videos.ref_video_0": [
+          "20",
+          0
+        ]
+      }
+    },
+    "6": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": [
+          "1",
+          0
+        ],
+        "lora_name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+        "strength_model": 1.0
+      }
+    },
+    "7": {
+      "class_type": "BasicGuider",
+      "inputs": {
+        "model": [
+          "6",
+          0
+        ],
+        "conditioning": [
+          "5",
+          0
+        ]
+      }
+    },
+    "8": {
+      "class_type": "RandomNoise",
+      "inputs": {
+        "noise_seed": 34001
+      }
+    },
+    "9": {
+      "class_type": "KSamplerSelect",
+      "inputs": {
+        "sampler_name": "res_multistep"
+      }
+    },
+    "10": {
+      "class_type": "BasicScheduler",
+      "inputs": {
+        "model": [
+          "6",
+          0
+        ],
+        "scheduler": "simple",
+        "steps": 8,
+        "denoise": 1.0
+      }
+    },
+    "11": {
+      "class_type": "SamplerCustomAdvanced",
+      "inputs": {
+        "noise": [
+          "8",
+          0
+        ],
+        "guider": [
+          "7",
+          0
+        ],
+        "sampler": [
+          "9",
+          0
+        ],
+        "sigmas": [
+          "10",
+          0
+        ],
+        "latent_image": [
+          "5",
+          1
+        ]
+      }
+    },
+    "12": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "11",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      }
+    },
+    "13": {
+      "class_type": "VAEDecodeAudio",
+      "inputs": {
+        "samples": [
+          "11",
+          0
+        ],
+        "vae": [
+          "4",
+          0
+        ]
+      }
+    },
+    "14": {
+      "class_type": "CreateVideo",
+      "inputs": {
+        "images": [
+          "12",
+          0
+        ],
+        "audio": [
+          "13",
+          0
+        ],
+        "fps": 24
+      }
+    },
+    "15": {
+      "class_type": "SaveVideo",
+      "inputs": {
+        "video": [
+          "14",
+          0
+        ],
+        "filename_prefix": "WAR-108/G2w-weak-background/G2w_weakbg_seed34001",
+        "format": "auto"
+      }
+    },
+    "16": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "WAR105_S6_20261121_picture1_woman_lead.png"
+      }
+    },
+    "17": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "WAR105_S6_20261121_picture2_man_follow.png"
+      }
+    },
+    "18": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "WAR105_S6_20261121_picture3_courtyard_cleanplate.png"
+      }
+    },
+    "19": {
+      "class_type": "LoadVideo",
+      "inputs": {
+        "file": "WAR105_S6_C2_video1_neutral_141f_24fps.mp4"
+      }
+    },
+    "20": {
+      "class_type": "GetVideoComponents",
+      "inputs": {
+        "video": [
+          "19",
+          0
+        ]
+      }
+    }
+  }
+}

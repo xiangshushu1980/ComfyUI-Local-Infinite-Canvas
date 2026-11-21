@@ -1,0 +1,38 @@
+{
+  "baseline": "WAR-108 G1 Golden Baseline (same G1/C2 inputs)",
+  "baselineWorkflowSha256": "bbff99b637541b58b4d500909be2aea82d4e773c98bea14737545837bc56e4e3",
+  "promptSha256": "c0b33efea2ec26caf9918cf76904d611017af1c022a6f887104ad96392180b1e",
+  "workflowSha256": "d142c35e66ebd95f7f6ab106f85748b46927cd13589725ef1656d0ba18d04911",
+  "refPaths": [
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture1_woman_lead.png",
+      "sha256": "0db06fb77dee17283b43addd4b1a22da179560be096d1711e2970995d3ad5957",
+      "role": "identity-and-clothes-only"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture2_man_follow.png",
+      "sha256": "d9ea2cfa7691f3c0352555e5635c8963e49031271a7bfa6787a4efb0d151d6e8",
+      "role": "identity-and-clothes-only"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture3_courtyard_cleanplate.png",
+      "sha256": "71c80efaf9737115dfea9af6572d2b1b78c0d5ac7ce717b8867ddbe6fca195c6",
+      "role": "environment-and-style"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_C2_video1_neutral_141f_24fps.mp4",
+      "sha256": "4ae444886c9d8c36e23bebb56c5ef6cb2e5d76739c4d77ff3a6b41cc96a21dc5",
+      "role": "weak-only-person-scene-scale-facing-front-back-speed-path-camera"
+    }
+  ],
+  "seed": 34001,
+  "steps": 8,
+  "frames": 141,
+  "fps": 24,
+  "resolution": [
+    1024,
+    576
+  ],
+  "change": "Only environment reference roles in the six-part prompt and unique SaveVideo prefix changed. C2 3 images plus video unchanged",
+  "approval": "User explicitly authorized G2w one H3 generation in current conversation (2026-11-21)."
+}

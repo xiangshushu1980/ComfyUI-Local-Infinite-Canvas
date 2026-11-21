@@ -1,0 +1,14 @@
+{
+  "G1": {
+    "path": "/home/sean/projects/ComfyUI/output/WAR-108/gaussian-official-six-part/G1_gaussian_official_seed34001_00001_.mp4",
+    "sha256": "69a9f9505a6b6e4c37ed4950b2a915b914f1a1cf6b87a69ea19cdaec2de3a189"
+  },
+  "G2w": {
+    "path": "/home/sean/projects/ComfyUI/output/WAR-108/G2w-weak-background/G2w_weakbg_seed34001_00001_.mp4",
+    "sha256": "056fb81a9b2a993bbd5574b57e261594c65ba02515a72901703d1cb4557ece67"
+  },
+  "comparison": {
+    "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-108/run_G2w_weak_background_20261121/G1_vs_G2w_comparison.mp4",
+    "sha256": "f6eedb747c78fc7f7c3faadc90c89cba2e22185eb23fb75119aa73a7de695442"
+  }
+}

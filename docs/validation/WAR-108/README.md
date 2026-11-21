@@ -476,3 +476,15 @@ MiniMax 官方 Ref2VA 六段式：https://huggingface.co/MiniMaxAI/MiniMax-H3/bl
 6. 若 G2w 背景仍不变，则优先尝试“将 Picture3 替换为非高斯瑕疵的独立真实化风格/场景图”或明确区分布局控制与视觉外观参考；这是**输入方案变化**，须另提实验并授权。若空间明显漂移，说明弱背景与布局约束有冲突，应改走结构控制/上游处理，不继续盲目堆形容词。
 
 **当前状态：** G1 Golden Baseline 仍冻结；G2 用户视觉验收失败；G2w、G3、G4 均未执行 GPU。先与用户讨论方向。
+
+## 19. G2w｜背景弱参考、布局/尺度保持 H3 真生成（2026-11-21；待用户视觉验收）
+
+- **授权**：用户在本对话确认“好的.继续执行.”，授权 G2w 一次 H3 Ref2VA。沿用 G1 三 Subject、人物图片、Video1 代理路径与弱摄影、原工作流及参考素材；未改 G1/C12/G2 历史输入或视频，未做 G3/G4 风/流水。
+- **目的**：不逐个标注高斯缺陷，不使用 repair/GS/noise。Picture3 仅作园林类型、氛围、宽松背景外观参考；Video1 负责地标位置、物体相对比例/尺度及人物路径；H3 自行重生真实植被、材质和细节。
+- **Prompt 边界**：Subject3 仍使用 partially_preserved，因为布局/尺度需保留；明确 Picture3 的背景外观为 weak reference，避免整个庭院 weak_reference 导致布局也放松。subject_definitions、summary、retention_analysis、detailed_description 同步修改背景职责，其余人物/镜头/音频与 G1 一致。Diff 另存。
+- **冻结输入与参数**：G1 Prompt SHA256 9f3861abe06a6749eefb7e0dce95e96cd2b18b161ebd9bcb297449c3c9b635be；G2w Prompt SHA256 c0b33efea2ec26caf9918cf76904d611017af1c022a6f887104ad96392180b1e。Picture1/2/3、Video1 未改，seed=34001、8steps、141f、24fps、1024×576，只变 Node5 Prompt 与 Node15 唯一输出前缀。
+- **一次真实生成**：Hive readiness eligible，ComfyUI 队列空闲，真实 GPU lease 通过占用核验。23:11:26 唯一一次 ComfyUI POST，prompt_id=4c24476b-f4bb-4d37-b2f8-4f660fec376b，23:16:31 H3 History Success 和 SaveVideo 存盘，耗时 305.6s，23:16:32 释放租约；结束后 queue running=0/pending=0。
+- **新片**：/home/sean/projects/ComfyUI/output/WAR-108/G2w-weak-background/G2w_weakbg_seed34001_00001_.mp4，SHA256 056fb81a9b2a993bbd5574b57e261594c65ba02515a72901703d1cb4557ece67。G1 原视频 SHA256 69a9f9505a6b6e4c37ed4950b2a915b914f1a1cf6b87a69ea19cdaec2de3a189 未变。
+- **对照**：docs/validation/WAR-108/run_G2w_weak_background_20261121/G1_vs_G2w_comparison.mp4，SHA256 f6eedb747c78fc7f7c3faadc90c89cba2e22185eb23fb75119aa73a7de695442。实验同目录保存 Prompt/diff、workflow/request、submit/history、outcome、日志、lease receipt、接触表、Canvas receipt。
+- **Canvas**：http://canvas.localhost/canvas/xLMUasAgHWezkFDYIm0_2 独立 G2w 区新增标题、G1、G2w、同步对照四节点，读回 14→18 成功；原节点不动。
+- **待验收**：运行成功不代表弱参考成功。需要用户判断瑕疵减少、布局/尺度保持、人物路径与镜头以及跨帧背景稳定性。G3/G4 未运行；不自动重复 GPU。
