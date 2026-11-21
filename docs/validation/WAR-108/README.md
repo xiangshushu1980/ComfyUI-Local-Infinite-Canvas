@@ -393,3 +393,42 @@ https://github.com/mark9009/ComfyUI-H3-LongTake
 - **授权**：截至本节只是研究计划/任务目标调整，**尚未申请或执行 R1/R2 GPU 生成**。每条新 H3 需得到当次明确授权。
 
 **当前决策：** 保持 WAR-108 为主任务，不为紧邻的 H3 Ref2VA 场景 Prompt 验证重复新开 Issue。建议当前对话先更新权威 Markdown 和 Linear，再在新对话从 §15 的 R0→R1 开始，按结果决定 R2。原 §14.3 的转弯/摄影机/复杂 Blocking 测试改为**后续阶段候选**，不再是近期首选。
+
+## 16. G2/G3/G4 Prompt 研究与实验推荐（2026-11-21，v0.9；仅方案，未授权 GPU）
+
+### 16.1 基线与官方规范复核
+- 当前权威版本为 v0.8/Git `5b22058`，用户提示所附 v0.7 是先前版本。G1 的原始 Prompt：`run_gaussian_official_six_part_20261121/prompt.txt`，读取时 SHA256 `9f3861abe06a6749eefb7e0dce95e96cd2b18b161ebd9bcb297449c3c9b635be`，不得改动。C12/G1 视频和工作流均不得覆盖。
+- 官方：https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md 。官方六节次序不变。官方 `fully_preserved` 表示**已定义引用职责**整体保留，并非像素锁；`partially_preserved` 表示引用中允许明确的变化；`attribute_transfer` 用于人物特征迁移；`weak_reference` 表示广义相似。当前 G1 的 <Subject 3> 使用 `partially_preserved` 合理，不要机械改成整座庭院 `fully_preserved`。
+- G1 已明确 Picture 1/2→演员外观、Video 1 两个代理→演员空间/时间、Picture 3→庭院外观、Video 1→弱摄影参考；尚未指定 GS 伪影可重建，也未指定环境风动。应沿用这套已经成功的职责，不改动作/相机/音频。
+- 如果强调强保留的项目，只在 `partially_preserved` 同一行内写具体的稳定结构锚点（桥、路径、篱笆、植被分布及其遮挡关系）；许可变化是材质完整性、局部纹理、叶片视觉自然化。不要为 `<Subject 3>` 拆成互相冲突的两个关系标记。
+
+### 16.2 最小候选语义（以下是新增/替换句候选，不是独立完整 Prompt）
+**G2 / R1：仅修复（优先）**
+- Subject 3 定义补充：`The courtyard's spatial layout and recognizable landmarks are defined by <Video 1>; <Picture 3> guides the intended natural appearance, while imperfect rendered surfaces may be reconstructed as coherent live-action materials.`
+- Summary 在原有演员/路线/弱镜头语义后补一句：`Render this same garden as a natural, visually complete live-action environment, preserving the placement and relationships of its existing landmarks.`
+- Subject 3 retention 替换建议：`<Subject 3> (visible in [Shot 1] throughout): partially_preserved - Preserve the existing stone path, arched bridge, bamboo fence, shaped trees, flowering shrubs, their relative locations, scale, occlusions, and the walkable route seen in <Video 1>. Reconstruct imperfect Gaussian-rendered surfaces into coherent natural stone, foliage, soil, and wood materials, using <Picture 3> for the garden's identity, colors, and atmosphere.`
+- Detailed description 可在原场景导入段追加：`The garden looks like a continuous real outdoor location: stone surfaces have physically plausible texture and edges, leaves and flowers form coherent natural clusters, and partially incomplete background surfaces are filled consistently with the existing courtyard. As the shot progresses, the same bridge, path stones, fence, plants, and their relative placements remain visually recognizable and temporally stable.`
+- 不加入任何 breeze、流水或额外镜头运动。保留原六节及原演员位置/行走文字的原文作为其余部分。
+
+**G3 / 纯动态诊断候选（不作为默认第二次真生成）**
+- 从冻结 G1 直接增加有限的风动语义，不添加修复语义，用于严格单变量识别环境动态能力。示例：`A gentle breeze moves the existing leaves, bamboo foliage, flower stems, and small grasses with subtle, continuous, locally coherent motion while the rooted plants and fixed courtyard landmarks retain their locations.`
+- G3 可以区分「风是否由 Prompt 引入」，但如果 G2 成功，为减少 GPU 成本可以先跳过单独 G3，用 G4 直接测试组合。此时 G4 相对 G2 是“新增风动”的单变量，不可对 G3 的独立效果作结论。
+
+**G4 / R2：G2 成功后组合**
+- 以 G2 Prompt 完整原文为基线，只在场景环境描述增加：`A light, intermittent breeze gives the existing tree branches, bamboo leaves, blossoms, and low grasses subtle, organic movement. The motion stays anchored to the same plants and flows smoothly through time as the two people walk along their reference paths.`
+- 水流必须在 R0 画面证据确认有水面后才加入。否则水相关短语不出现；不能假设桥下必有河流或溪水。
+
+### 16.3 推荐运行顺序与判定
+1. **R0 / CPU**：用 Video1、Picture3、G1 的 0/中/末段同位置抽帧建立缺陷/稳定地标 ROI 清单。分别标 GS 白洞、漂浮点、轮廓破碎、模糊材质、真实可见植被和水体；标注“输入缺陷是否已经被 G1 自发改善”，避免没有基线的主观评价。检查水体实际可见性。
+2. **G2 / R1**：仅 Prompt 的场景修复语义变化，冻结 G1 三张 Picture、Video1、模型、seed=34001、8 steps、141 帧、24fps、1024×576、所有人物/摄影语义及 workflow 其他参数；新输出目录保存完整 Prompt/diff/history/SHA/耗时。检查瑕疵减少与布局失真是否同时发生。用户审阅通过才进入 G4。
+3. **G4 / R2**：以通过的 G2 为基线，只加现有植被的轻微自然风动；观察 0/中/末及连续播放的植被真实性、时序连贯、固定结构稳定和演员路线保持。水面未确认则不测试。
+4. **G3（可选）**：仅在 G2 未通过、需要独立回答“纯 Prompt 微风能否生效”，或 G4 失败需要进一步区分修复+动态耦合问题时执行。G3 与 G1 比是纯动态对照，不拿来替代成功 G2 的组合对照。
+
+**审阅维度（人工分项，记证据 ROI、等级和时间）：**
+- 背景：高斯破洞/浮点/破边在相同 ROI 的明显减少或保留；是否补出不属于同一庭院的大物体；路径、桥、竹篱的屏幕位置与拓扑一致；细节是否跨帧闪烁/纹理游动。
+- 动态：至少识别 2 个画面已有植被 ROI；枝叶细小且连续风动，根/主干固定；石桥/石板/地面不随风扭曲。水仅在确定存在时评估。
+- 基线回退：两名真人、身份服装、人数、各自运动方向/大体屏幕轨迹/相互遮挡、相机构图不明显回退，不能把照片级美化代替角色/结构一致性。
+- 区分 **可改善的像素观感**（纹理衔接、局部边缘、少量小空洞、植被细节）与 **上游必须处理**（大面积缺失的几何/新视角遮挡、错误物体布局、严重视差/深度漂移、持续显露的错误遮挡关系）；H3 不会修复源 3DGS 几何。
+- 若 G2 的改善伴随桥/道路/围栏重排或演员路线回退，停止 G4，先报告 G2 失败和 Picture3/Video1 双源缺陷风险；若 G4 导致明显形变，则回退到 G2 成果。**官方格式不保证物理或逐帧执行精度，所有效果结论等待真实审片。**
+
+**本轮边界：**仅研究并写方案；不运行 ComfyUI、H3/GPU，不创建/修改冻结的 G1/C12 媒体、工作流、Prompt，不发布新的实验成片到画布。新生成必须另获用户明确授权；在现有 WAR-108 画布独立区追加对照，不覆盖旧节点。
