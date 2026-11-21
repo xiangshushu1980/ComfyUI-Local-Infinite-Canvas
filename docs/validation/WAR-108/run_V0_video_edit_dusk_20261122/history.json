@@ -1,0 +1,323 @@
+{
+  "prompt": [
+    17,
+    "54f4e2ba-cc5c-49fc-9ef6-8abd9232069c",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "type": "minimax",
+          "device": "default"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "5": {
+        "class_type": "MiniMaxH3ReferenceToVideo",
+        "inputs": {
+          "clip": [
+            "2",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "audio_vae": [
+            "4",
+            0
+          ],
+          "prompt": "subject_definitions:\n<Subject 1> is the woman in a green cardigan walking away from the camera in <Video 1>.\n<Subject 2> is the man in navy clothing following her in <Video 1>.\n<Subject 3> is the Japanese garden courtyard visible throughout <Video 1>, including the existing stepping-stone path, arched stone bridge, bamboo fence, trees, grasses, and pink flowering shrubs.\n<Video 1> is the source video to be edited. It defines the single shot, camera framing and motion, the timing and paths of both people, and the relative placement and scale of the existing garden landmarks.\n\nsummary:\n[video editing] The target video is an edited version of <Video 1>. Change only the garden shot's clear daytime lighting into a clearly visible cinematic blue-hour dusk with cooler sky ambience and soft residual warm light on the same surfaces. Keep <Subject 1>, <Subject 2>, their clothing, movement, pacing, apparent size and spacing, and <Subject 3>'s landmark locations, proportions, and shot composition as in <Video 1>.\n\nretention_analysis:\n<Subject 1> (throughout [Shot 1]): fully_preserved - Keep the same woman, clothing, apparent size, location, facing, and walking rhythm throughout the video.\n<Subject 2> (throughout [Shot 1]): fully_preserved - Keep the same man, clothing, apparent size, location, facing, and walking rhythm throughout the video.\n<Subject 3> (throughout [Shot 1]): partially_preserved - Preserve the geometry, recognizable objects, apparent proportions, landmark placement and occlusion ordering of the source courtyard; change its overall lighting and color appearance from daylight to blue-hour dusk.\n<Video 1> (source editing, [Shot 1]): fully_preserved - Preserve the continuous shot duration, camera composition and motion, people trajectories, relative landmark positions and temporal progression as the structural foundation for a lighting-only edit.\n\ndetailed_description:\nThe target video has a cinematic, realistic blue-hour dusk color and lighting style, visibly distinct from the daylight source, while depicting the same courtyard and the same two walking people.\n[Shot 1] The opening frame retains the elevated view, the stone path, arched bridge, bamboo fence, and flowering shrubs in their original positions. The woman in green and the man in navy occupy their source-video positions and continue their original walk away from the camera. The blue dusk illumination falls coherently across stone, leaves, fence, clothing, and ground. Across the middle and end of the same unbroken shot, keep the identical garden landmark arrangement, perspective, people scale, walking timing and camera movement. Only the overall time-of-day lighting and color rendering is transformed; the visual treatment remains consistent from frame to frame.\n\noverall_soundscape:\nQuiet, natural garden ambience with unobtrusive footsteps.\n\nnon_diegetic_music:\nN/A\n",
+          "width": 1024,
+          "height": 576,
+          "length": 141,
+          "ref_image_size": "match",
+          "ref_videos.ref_video_0": [
+            "20",
+            0
+          ]
+        }
+      },
+      "6": {
+        "class_type": "LoraLoaderModelOnly",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "lora_name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+          "strength_model": 1.0
+        }
+      },
+      "7": {
+        "class_type": "BasicGuider",
+        "inputs": {
+          "model": [
+            "6",
+            0
+          ],
+          "conditioning": [
+            "5",
+            0
+          ]
+        }
+      },
+      "8": {
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 34001
+        }
+      },
+      "9": {
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "res_multistep"
+        }
+      },
+      "10": {
+        "class_type": "BasicScheduler",
+        "inputs": {
+          "model": [
+            "6",
+            0
+          ],
+          "scheduler": "simple",
+          "steps": 8,
+          "denoise": 1.0
+        }
+      },
+      "11": {
+        "class_type": "SamplerCustomAdvanced",
+        "inputs": {
+          "noise": [
+            "8",
+            0
+          ],
+          "guider": [
+            "7",
+            0
+          ],
+          "sampler": [
+            "9",
+            0
+          ],
+          "sigmas": [
+            "10",
+            0
+          ],
+          "latent_image": [
+            "5",
+            1
+          ]
+        }
+      },
+      "12": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "11",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "13": {
+        "class_type": "VAEDecodeAudio",
+        "inputs": {
+          "samples": [
+            "11",
+            0
+          ],
+          "vae": [
+            "4",
+            0
+          ]
+        }
+      },
+      "14": {
+        "class_type": "CreateVideo",
+        "inputs": {
+          "images": [
+            "12",
+            0
+          ],
+          "audio": [
+            "13",
+            0
+          ],
+          "fps": 24.0
+        }
+      },
+      "15": {
+        "class_type": "SaveVideo",
+        "inputs": {
+          "video": [
+            "14",
+            0
+          ],
+          "filename_prefix": "WAR-108/V0-video-edit-dusk/V0_G1_to_dusk_seed34001",
+          "format": "auto"
+        }
+      },
+      "16": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "WAR105_S6_20261121_picture1_woman_lead.png"
+        }
+      },
+      "17": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "WAR105_S6_20261121_picture2_man_follow.png"
+        }
+      },
+      "18": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "WAR105_S6_20261121_picture3_courtyard_cleanplate.png"
+        }
+      },
+      "19": {
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "WAR108_V0_source_G1_20261122.mp4"
+        }
+      },
+      "20": {
+        "class_type": "GetVideoComponents",
+        "inputs": {
+          "video": [
+            "19",
+            0
+          ]
+        }
+      }
+    },
+    {
+      "client_id": "0dc1ade9-d437-4ef3-a4af-be557393b9d4",
+      "create_time": 1795278666553
+    },
+    [
+      "15"
+    ]
+  ],
+  "outputs": {
+    "19": {
+      "images": [
+        {
+          "filename": "WAR108_V0_source_G1_20261122.mp4",
+          "subfolder": "",
+          "type": "input",
+          "metadata": {
+            "kind": "video",
+            "width": 1024,
+            "height": 576,
+            "duration": 5.875,
+            "fps": 24.0,
+            "frame_count": 141
+          },
+          "id": "65402690-e6b9-4b85-b243-cce00ccc33c8"
+        }
+      ],
+      "animated": [
+        true
+      ]
+    },
+    "15": {
+      "images": [
+        {
+          "filename": "V0_G1_to_dusk_seed34001_00001_.mp4",
+          "subfolder": "WAR-108/V0-video-edit-dusk",
+          "type": "output",
+          "metadata": {
+            "kind": "video",
+            "width": 1024,
+            "height": 576,
+            "duration": 5.875,
+            "fps": 24.0,
+            "frame_count": 141
+          },
+          "id": "697286c5-b8a0-455e-8401-32a898931712"
+        }
+      ],
+      "animated": [
+        true
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "54f4e2ba-cc5c-49fc-9ef6-8abd9232069c",
+          "timestamp": 1795278666604
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6",
+            "8",
+            "9",
+            "10",
+            "16",
+            "17",
+            "18"
+          ],
+          "prompt_id": "54f4e2ba-cc5c-49fc-9ef6-8abd9232069c",
+          "timestamp": 1795278666762
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "54f4e2ba-cc5c-49fc-9ef6-8abd9232069c",
+          "timestamp": 1795278935769
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "19": {
+      "node_id": "19",
+      "display_node": "19",
+      "parent_node": null,
+      "real_node_id": "19"
+    },
+    "15": {
+      "node_id": "15",
+      "display_node": "15",
+      "parent_node": null,
+      "real_node_id": "15"
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "reference": {
+    "path": "/home/sean/projects/ComfyUI/output/WAR-108/gaussian-official-six-part/G1_gaussian_official_seed34001_00001_.mp4",
+    "sha256": "69a9f9505a6b6e4c37ed4950b2a915b914f1a1cf6b87a69ea19cdaec2de3a189",
+    "samples": [
+      {
+        "time": 0.5,
+        "meanBGR": [
+          80.67,
+          103.31,
+          113.35
+        ],
+        "meanValue": 115.41,
+        "medianValue": 112.0,
+        "blueRedRatio": 0.714
+      },
+      {
+        "time": 1.5,
+        "meanBGR": [
+          82.19,
+          105.1,
+          115.52
+        ],
+        "meanValue": 117.5,
+        "medianValue": 114.0,
+        "blueRedRatio": 0.714
+      },
+      {
+        "time": 2.5,
+        "meanBGR": [
+          82.6,
+          105.67,
+          115.85
+        ],
+        "meanValue": 117.88,
+        "medianValue": 114.0,
+        "blueRedRatio": 0.715
+      },
+      {
+        "time": 3.5,
+        "meanBGR": [
+          84.03,
+          107.32,
+          117.05
+        ],
+        "meanValue": 119.05,
+        "medianValue": 115.0,
+        "blueRedRatio": 0.72
+      },
+      {
+        "time": 4.5,
+        "meanBGR": [
+          85.46,
+          109.29,
+          118.82
+        ],
+        "meanValue": 120.61,
+        "medianValue": 116.0,
+        "blueRedRatio": 0.722
+      },
+      {
+        "time": 5.5,
+        "meanBGR": [
+          86.26,
+          110.18,
+          119.43
+        ],
+        "meanValue": 121.22,
+        "medianValue": 116.0,
+        "blueRedRatio": 0.725
+      }
+    ]
+  },
+  "edited": {
+    "path": "/home/sean/projects/ComfyUI/output/WAR-108/V3-image-guided-white-flowers/V3_image_guide_white_flowers_seed34001_00001_.mp4",
+    "sha256": "797492d7f8a776cfb629c8c30420be7fd2586c3360074dcb8d8a91d8e6a95db0",
+    "samples": [
+      {
+        "time": 0.5,
+        "meanBGR": [
+          77.92,
+          103.24,
+          109.03
+        ],
+        "meanValue": 111.06,
+        "medianValue": 105.0,
+        "blueRedRatio": 0.717
+      },
+      {
+        "time": 1.5,
+        "meanBGR": [
+          79.8,
+          105.39,
+          111.5
+        ],
+        "meanValue": 113.46,
+        "medianValue": 108.0,
+        "blueRedRatio": 0.718
+      },
+      {
+        "time": 2.5,
+        "meanBGR": [
+          80.03,
+          105.71,
+          111.67
+        ],
+        "meanValue": 113.7,
+        "medianValue": 108.0,
+        "blueRedRatio": 0.719
+      },
+      {
+        "time": 3.5,
+        "meanBGR": [
+          80.86,
+          106.57,
+          112.64
+        ],
+        "meanValue": 114.64,
+        "medianValue": 108.0,
+        "blueRedRatio": 0.72
+      },
+      {
+        "time": 4.5,
+        "meanBGR": [
+          82.06,
+          107.75,
+          114.18
+        ],
+        "meanValue": 116.0,
+        "medianValue": 109.0,
+        "blueRedRatio": 0.721
+      },
+      {
+        "time": 5.5,
+        "meanBGR": [
+          82.51,
+          108.27,
+          114.58
+        ],
+        "meanValue": 116.46,
+        "medianValue": 109.0,
+        "blueRedRatio": 0.723
+      }
+    ]
+  },
+  "comparison": {
+    "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-108/run_V3_image_guided_white_flowers_20261122/G1_vs_V3.mp4",
+    "sha256": "1cb57ae46bf0a64c16d3a7849e3c1237c73617354a0df2fb32b4a468209cffec"
+  },
+  "note": "Luminance/hue summaries are diagnostics only; human review required for spatial preservation and motion quality."
+}

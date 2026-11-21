@@ -1,0 +1,151 @@
+{
+  "reference": {
+    "path": "/home/sean/projects/ComfyUI/output/WAR-108/gaussian-official-six-part/G1_gaussian_official_seed34001_00001_.mp4",
+    "sha256": "69a9f9505a6b6e4c37ed4950b2a915b914f1a1cf6b87a69ea19cdaec2de3a189",
+    "samples": [
+      {
+        "time": 0.5,
+        "meanBGR": [
+          80.67,
+          103.31,
+          113.35
+        ],
+        "meanValue": 115.41,
+        "medianValue": 112.0,
+        "blueRedRatio": 0.714
+      },
+      {
+        "time": 1.5,
+        "meanBGR": [
+          82.19,
+          105.1,
+          115.52
+        ],
+        "meanValue": 117.5,
+        "medianValue": 114.0,
+        "blueRedRatio": 0.714
+      },
+      {
+        "time": 2.5,
+        "meanBGR": [
+          82.6,
+          105.67,
+          115.85
+        ],
+        "meanValue": 117.88,
+        "medianValue": 114.0,
+        "blueRedRatio": 0.715
+      },
+      {
+        "time": 3.5,
+        "meanBGR": [
+          84.03,
+          107.32,
+          117.05
+        ],
+        "meanValue": 119.05,
+        "medianValue": 115.0,
+        "blueRedRatio": 0.72
+      },
+      {
+        "time": 4.5,
+        "meanBGR": [
+          85.46,
+          109.29,
+          118.82
+        ],
+        "meanValue": 120.61,
+        "medianValue": 116.0,
+        "blueRedRatio": 0.722
+      },
+      {
+        "time": 5.5,
+        "meanBGR": [
+          86.26,
+          110.18,
+          119.43
+        ],
+        "meanValue": 121.22,
+        "medianValue": 116.0,
+        "blueRedRatio": 0.725
+      }
+    ]
+  },
+  "edited": {
+    "path": "/home/sean/projects/ComfyUI/output/WAR-108/V2-flowering-shrub-edit/V2_white_hydrangea_seed34001_00001_.mp4",
+    "sha256": "f837491d09bc9202a57e5b4ec48809a7492bc73f0648ca73e08ac734e38e0680",
+    "samples": [
+      {
+        "time": 0.5,
+        "meanBGR": [
+          77.23,
+          103.13,
+          108.58
+        ],
+        "meanValue": 110.78,
+        "medianValue": 105.0,
+        "blueRedRatio": 0.714
+      },
+      {
+        "time": 1.5,
+        "meanBGR": [
+          79.11,
+          105.09,
+          110.93
+        ],
+        "meanValue": 113.06,
+        "medianValue": 107.0,
+        "blueRedRatio": 0.716
+      },
+      {
+        "time": 2.5,
+        "meanBGR": [
+          79.39,
+          105.34,
+          111.06
+        ],
+        "meanValue": 113.26,
+        "medianValue": 107.0,
+        "blueRedRatio": 0.717
+      },
+      {
+        "time": 3.5,
+        "meanBGR": [
+          80.3,
+          106.16,
+          112.08
+        ],
+        "meanValue": 114.21,
+        "medianValue": 108.0,
+        "blueRedRatio": 0.719
+      },
+      {
+        "time": 4.5,
+        "meanBGR": [
+          81.58,
+          107.35,
+          113.68
+        ],
+        "meanValue": 115.6,
+        "medianValue": 109.0,
+        "blueRedRatio": 0.72
+      },
+      {
+        "time": 5.5,
+        "meanBGR": [
+          82.17,
+          107.92,
+          114.16
+        ],
+        "meanValue": 116.11,
+        "medianValue": 109.0,
+        "blueRedRatio": 0.722
+      }
+    ]
+  },
+  "comparison": {
+    "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-108/run_V2_flowering_shrub_swap_20261122/G1_vs_V2.mp4",
+    "sha256": "2b0f122c6cea6612455fa7cede223accde77a741daa374cea4fc2318e0fc111c"
+  },
+  "note": "Luminance/hue summaries are diagnostics only; human review required for spatial preservation and motion quality."
+}

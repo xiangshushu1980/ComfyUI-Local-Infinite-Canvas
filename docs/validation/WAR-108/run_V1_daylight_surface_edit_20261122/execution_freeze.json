@@ -1,0 +1,23 @@
+{
+  "approval": "User authorized continuous video generation for WAR-108 without further confirmation",
+  "baseline": "G1 user accepted finished video as Video1 source (not Blender gray stand-ins)",
+  "sourceVideo": "/home/sean/projects/ComfyUI/output/WAR-108/gaussian-official-six-part/G1_gaussian_official_seed34001_00001_.mp4",
+  "sourceSha256": "69a9f9505a6b6e4c37ed4950b2a915b914f1a1cf6b87a69ea19cdaec2de3a189",
+  "comfyInputCopy": "/home/sean/projects/ComfyUI/input/WAR108_V0_source_G1_20261122.mp4",
+  "comfyInputSha256": "69a9f9505a6b6e4c37ed4950b2a915b914f1a1cf6b87a69ea19cdaec2de3a189",
+  "promptSha256": "7b43f4c9221d6041f547cb37afd316d4030adac7be8eefb99d1e21dfb49f22b7",
+  "workflowSha256": "9af322abe692491966230a5c12b082f870f47f31278d9dd03a2a3a9cf3622050",
+  "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+  "samplerSteps": 8,
+  "seed": 34001,
+  "frames": 141,
+  "fps": 24,
+  "resolution": [
+    1024,
+    576
+  ],
+  "refImages": 0,
+  "refVideos": 1,
+  "target": "V1: visibly regenerate natural daylight garden surface detail while preserving source spatial layout and actor/camera motion",
+  "changeFromV0": "Only editing goal and output prefix; same original G1 Video1, same zero reference images, all H3 model parameters retained"
+}

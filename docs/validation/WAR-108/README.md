@@ -1,6 +1,6 @@
-# WAR-108｜H3 Ref2VA × Blender 白模视频参考：证据索引与根因排查 v0.8
+# WAR-108｜H3 Ref2VA × Blender 白模视频参考：证据索引与视频编辑验证 v1.2
 
-更新：2026-11-21｜机器：Eric｜状态：§12 白地板和 §13 高斯庭院各一次六段式 Ref2VA 真生成均获用户视觉认可；§14 冻结成功基线。用户最新调整：§15 优先验证高斯视觉瑕疵修复和植被/必要时已有水面的自然动态，暂缓复杂运动轨迹与运镜。R0/R1/R2 是候选方案，本轮未新增 H3/GPU。
+更新：2026-11-22｜机器：Eric｜状态：§22 新增连续 Video Editing V0–V3 四条真实 H3 实验：V0 蓝调黄昏明显生效，V1 泛化材质重绘未见明显改善，V2 指定粉花替白花明显生效但出现对象范围漂移，V3 加静态目标图仍未观察到范围精度改善。全部历史原片冻结、租约已释放。详细状态以 §22 与各实验 README 为准。历史（2026-11-21）：§12 白地板和 §13 高斯庭院各一次六段式 Ref2VA 真生成均获用户视觉认可；§14 冻结成功基线。用户最新调整：§15 优先验证高斯视觉瑕疵修复和植被/必要时已有水面的自然动态，暂缓复杂运动轨迹与运镜。R0/R1/R2 是候选方案，本轮未新增 H3/GPU。
 父任务：WAR-105（3DGS 场景与 S6 H3 验证）；相关任务：WAR-33（H3 官方 Skill/Prompt/Reference 复用研究）。此文为 WAR-108 唯一研究正文；冻结视频、Prompt、JSON 与 Blend 仍留原目录，不复制或覆盖。
 
 ## 1. 问题与任务边界
@@ -640,3 +640,67 @@ MiniMax 官方 Ref2VA 六段式：https://huggingface.co/MiniMaxAI/MiniMax-H3/bl
 - V0 若通过，优先 V1；若 V1 静态材质仍不改，再考虑 V2 的干净外观参考。避免反复修改 `weak_reference` 词句。原始 3DGS 几何不会因 H3 视频编辑修复。
 - **未证**：强空间保持的跨帧稳定性、视频原音频复用、同 seed 稳定成功率、复杂摄像机/人物运动时的编辑保真率、无图情况下 GS 破洞自动补全能力、以及 H3 相关第三方示范的可复现性。
 - **状态**：研究/计划完成，实验 V0/V1/V2 均未执行。需先更新 WAR-108 下一步与资料索引；无需新 Issue、不动 WAR-105、WAR-33、不自动进入 GPU。
+
+
+## 22. 实际 Video Editing 连续 GPU 验证（2026-11-22；用户本轮授权，Agent 直接视觉验收）
+
+### 22.1 本轮授权与设计
+
+用户本轮明确授权在当前会话中**连续进行 H3 视频真生成，由 Agent 直接查看图片/视频判定结果，无须逐条再确认**。此授权覆盖本轮 WAR-108 视频编辑验证，不代表其它任务或未来不受限 GPU 自动运行。旧 G1/G2/G2w 的历史输入和已认可视频、生产工作流均不可覆盖。实验在 Eric 使用 DCR+真实 Hive `gpu:0` lease+原生 ComfyUI HTTP 单次提交；每条独立 preflight/lease/request/history/outcome/SHA/原视频对照，单任务结束释放租约，不能并发。
+
+从冻结 G1 真人成片作为共同的待编辑 Video1（SHA256 `69a9f9505a6b6e4c37ed4950b2a915b914f1a1cf6b87a69ea19cdaec2de3a189`），参考图片 0 张，H3 Ref2VA INT8 / turbo 8step v1.1 / seed34001 / 141f / 1024x576 / 24fps。与 G2/G2w 的“灰模 Video1+三图 reference generation”不是只换任务类型的单变量对照；本轮比较分别以**相同 G1 源片**评估实际视频编辑效果。
+
+### 22.2 V0 · 改为蓝调黄昏：完整生成且通过初步视觉验证
+
+- 独立证据：`docs/validation/WAR-108/run_V0_video_edit_dusk_20261122/`，正式 Prompt、workflow、request、History、SHA、Lease receipt、六帧与十二帧接触表、G1/V0 同步视频、Agent QC。
+- ComfyUI prompt `54f4e2ba-cc5c-49fc-9ef6-8abd9232069c` History SUCCESS；视频 `/home/sean/projects/ComfyUI/output/WAR-108/V0-video-edit-dusk/V0_G1_to_dusk_seed34001_00001_.mp4` SHA256 `a6ff2a2fc6d99f25961649061b055a130ee634412f91b8d7444d9d7b549aeb42`；约 287.9s，租约已释放。
+- Agent 观测：全段从明亮白天变为冷蓝黄昏，石灯显现暖光；六帧 HSV 亮度均值 G1 约 115–121 vs V0 约 59–64，B/R 通道比 G1约0.71 vs V0约1.17–1.20。演员持续两人并背向行走，桥/石板路/竹篱/大花丛与主要景物位置/比例大致保持，12 帧采样不见额外人物或灰代理。
+- **判定：EDIT_PASS_AND_LAYOUT_PASS（定性）**：证明在本地 H3 Video Editing 下可改变源片整体视觉光色；**不证明**逐帧像素级结构和精确运动坐标保留，也不证明 GS 瑕疵修复。更详细风险/时间点见 V0 README。
+
+### 22.3 V1 · 保持白天但重建真实材质：完整生成，修复目标未通过
+
+- 证据：`docs/validation/WAR-108/run_V1_daylight_surface_edit_20261122/`。ComfyUI prompt `e29649df-93d6-4c3c-a367-66092e3ff3b4` History SUCCESS；视频 `/home/sean/projects/ComfyUI/output/WAR-108/V1-daylight-surface-edit/V1_daylight_surface_seed34001_00001_.mp4` SHA256 `fed13dde3474f6d32e1e79fb97a255716ff519f70d838088c279ea42949cea02`；约265.5s，租约释放。
+- Prompt 明确 [video editing] 原视频、保持白天光照、人物/空间/镜头不变，并要求园林石材/植物/竹篱/草地明显重绘为自然细致表面。独立四类 ROI：桥与石头、石板路/花丛、右侧竹叶、松树与竹篱；在 1.5s、4.5s 左右 G1/V1 并排检查。**景物总体仍和 G1 很接近，未看到明显瑕疵修复**；只有局部微小亮度/色彩差异；演员、场景结构保持大致一致。
+- **判定：EXECUTION_SUCCESS / SURFACE_REWRITE_NOT_OBSERVED**。表明抽象“重建园林材质”即使加 video editing，仍不足以产生显著变化。不能推导模型完全无法改特定物体；后续需可观察替换目标或额外干净风格图，不继续堆同义形容词。
+
+### 22.4 画布发布限制（与生成独立）
+
+尝试发布 V0 到原 WAR-108 画布前，Canvas Agent `/health` 显示 `hasCanvas=false, clients=0`，原因是用户浏览器 SSE 页面已断开，`canvas_get_state` 返回 HTTP 500「当前没有已连接画布」。为了避免创建错误画布/多个窗口/覆盖，**未发布新节点、未重启任何基础服务**。新视频、对照与 QC 已完整在 Eric 原目录；浏览器重新连接目标 `xLMUasAgHWezkFDYIm0_2` 后可幂等发布各组。
+
+### 22.5 V2 · 明确花丛物件替换：完整生成并生效，但对象编辑范围存在漂移
+
+- 证据：`docs/validation/WAR-108/run_V2_flowering_shrub_swap_20261122/`。ComfyUI `2e2f83b0-5893-4beb-a6c6-891210ef0024` History SUCCESS，输出 `/home/sean/projects/ComfyUI/output/WAR-108/V2-flowering-shrub-edit/V2_white_hydrangea_seed34001_00001_.mp4` SHA256 `f837491d09bc9202a57e5b4ec48809a7492bc73f0648ca73e08ac734e38e0680`；约263.4s，租约正常释放。
+- Video1 仍为同一 G1 真人成片，未添加图片；六段式 `[video editing]` 明确将石板路边粉红花灌木替换为同位置同规模的奶白绣球花。实际六时点粉红簇基本变成白花，目标色彩与种类变化清晰；HSV 选定花丛区域高饱和洋红近似比例 G1 0.057–0.110 → V2 0.000，证实显著色彩变化。
+- 视觉 QC：演员双人、石桥、园路、竹篱和镜头总体保持；**部分原深棕红色大灌木被错误重诠释成白花区**，目标植物体积/边缘也未精准复现。判定 `CONTENT_EDIT_PASS / OBJECT_SCOPE_DRIFT`，不能把软条件冒充图像掩膜锁定。
+
+### 22.6 V3 · Video Editing + 图片外观参考：完整生成，但未改善选择性
+
+- 证据：`docs/validation/WAR-108/run_V3_image_guided_white_flowers_20261122/`。图参考是由 G1 第0.5秒帧仅将粉色花朵改为浅奶白的 CPU/OpenCV 版本 `target_white_flower_style_v2.png`，SHA256 `c9566815a4af1335df4eef4699732bdff8531fc2e63c5c18fa4e32cce8acd377`。它未重建材料或增加 3D 信息，目的仅是检验局部外观分工。
+- 官方格式 `[video editing + reference generation]`：Video1 控制空间布局、时间、动作、镜头；Picture1 作为目标白花外观参考。其它模型/seed/长度/步数同 V2。预提交脚本字符串检查出现过一次 AssertionError，**发生在租约/GPU POST 前**；修订检查后真正只有一次提交。
+- ComfyUI `20cab5ca-df2c-405e-a180-d5f12b5d87a1` History SUCCESS；视频 `/home/sean/projects/ComfyUI/output/WAR-108/V3-image-guided-white-flowers/V3_image_guide_white_flowers_seed34001_00001_.mp4` SHA256 `797492d7f8a776cfb629c8c30420be7fd2586c3360074dcb8d8a91d8e6a95db0`；约270.5s，租约已释放。
+- `G1_V2_V3_six_times.jpg` 在0.5/1.5/2.5/3.5/4.5/5.5秒三联对照：V3 与 V2 的白花变换都明显、两真人/镜头/空间大体保持；**原深棕灌木仍被大面积改写成白花，图片没有带来肉眼可辨的范围选择性改善**。局部颜色统计近似与 V2 一致。判定 `CONTENT_EDIT_PASS / IMAGE_GUIDANCE_PRECISION_GAIN_NOT_OBSERVED`。该组同时改变任务组合标记和参考图输入/职责，不能归因到单一图片因素。
+
+### 22.7 本轮四组实测矩阵与可复用方法
+
+| 阶段 | Video1 / Picture | 明确编辑目标 | Agent 观察 | 结论 |
+| --- | --- | --- | --- | --- |
+| V0 | G1成片 / 无图 | 明亮白天→蓝调黄昏 | 冷色变暗、石灯暖光；两人和大布局近似保持 | **光照/全局视觉编辑 PASS** |
+| V1 | G1成片 / 无图 | 保持白天，但重绘完整真实石材/植物/竹篱 | 四个 ROI 与原片几乎相同，未见明确 GS 缺陷修复 | **泛化材质重建 FAIL** |
+| V2 | G1成片 / 无图 | 粉红花丛→白色绣球花 | 白花明确出现，原深色灌木也被改动 | **指定对象编辑 PASS、范围漂移** |
+| V3 | G1成片 / CPU改色关键帧一张 | 同 V2，Picture1 指导白花位置/外观 | 效果与 V2 接近，编辑范围漂移依旧 | **图片额外控制收益未证** |
+
+四条 H3 GPU History 均 SUCCESS（每条提交一次）且独立 lease 正常释放，ComfyUI 队列归零。单次 H3 观察耗时约 **263–288秒**，四条总推理时间约 **1087秒（18分钟）**，不含资料准备、CPU 视频对照和 Agent QC。原 G1/G2/G2w 均未改，原有 Web/Canvas Agent/Gateway 不重启。所有运行源 SHA、Prompt、Workflow、History、同步片与 QC 按运行目录分存。
+
+**可复用 Video Editing 提示方法（来自本机实测而非保证）：**
+
+1. **`[video editing]` + 编辑版源视频的定义**：`The target video is an edited version of <Video 1>.` 后紧跟可观测的变化目标；不是单写“更漂亮/更真实”。
+2. 对人、镜头和结构写保留契约，目标外观与保留几何分开引用；本地 `MiniMaxH3ReferenceToVideo` 在所有任务下仍是同一个条件生成节点，既有引用 marker 不是像素硬约束。
+3. 全局光照风格改变和高对比物件置换容易验证；自动 GS 补洞/纹理修复与精准局部选择仍不能据本轮通过。静态改色图不能代替真正的高质量新场景外观，也不是 SAM/mask。
+4. V2/V3 花朵对照表明**图片增加不必然解决对象局部漂移**。若需要保持布局/尺度可靠，需独立控制结构，必要时引入局部 mask、可编辑区域或上游确定性修复；不能从一条成功的外观更换推断所有场景重绘稳定。
+
+### 22.8 下一步建议、未验证事项与发布状态
+
+- **优先路线 A（更贴近可规模化 GS 修复）**：先对 G1/Gaussian 输入定义几处真实异常 ROI 并制作**一张新的、高质量干净目标庭院外观图**（不是仅对原图改色），之后在相同 Video1 上尝试 Video Editing + Picture-style-reference，观察能否既重绘高斯破损表面又保持布局和人物。此时照片可能引入新的布局/道具；需分项 QC、冻结 Prompt 与输入，避免再次泛化形容词。若要准确选定局部物体，转到独立 mask/时序区域控制路线，不把 `weak_reference` 当作强度旋钮。
+- **路线 B（对象选择精度）**：若编辑范围漂移不可接受，先研究现有 ComfyUI H3 与 SAM/Mask 或控制视频节点能否锁定原未编辑区域，再使用 V2/V3 相同花丛作为验证；避免第一轮就把整座庭院所有植物逐项人工圈选，优先找可扩展机制。
+- 本次**不再继续无边界 GPU 抽卡**；复杂人物运动/运镜、风吹/水流仍暂停，别把编辑范围实验当成动态能力测试。
+- **Canvas 发布阻塞**：Canvas Agent `hasCanvas=false, clients=0`，用户页面断开；因此本轮四条新片只存 Eric，未对用户的旧 18 节点画布发布。只读确认服务 active，不重启或擅开第二个浏览器。已准备幂等发布脚本 `docs/validation/WAR-108/publish_video_edit_series_20261122.py`，待同一目标画布连接后可运行，脚本会验证 `xLMUasAgHWezkFDYIm0_2` 并只添加不存在的节点。

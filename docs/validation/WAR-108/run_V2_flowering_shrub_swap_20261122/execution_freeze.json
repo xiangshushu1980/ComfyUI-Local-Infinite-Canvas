@@ -1,0 +1,23 @@
+{
+  "approval": "User authorized consecutive WAR-108 video H3 validation without per-run reconfirmation",
+  "baseline": "G1 user accepted finished video as Video1 source (not Blender gray stand-ins)",
+  "sourceVideo": "/home/sean/projects/ComfyUI/output/WAR-108/gaussian-official-six-part/G1_gaussian_official_seed34001_00001_.mp4",
+  "sourceSha256": "69a9f9505a6b6e4c37ed4950b2a915b914f1a1cf6b87a69ea19cdaec2de3a189",
+  "comfyInputCopy": "/home/sean/projects/ComfyUI/input/WAR108_V0_source_G1_20261122.mp4",
+  "comfyInputSha256": "69a9f9505a6b6e4c37ed4950b2a915b914f1a1cf6b87a69ea19cdaec2de3a189",
+  "promptSha256": "edde3fc3f6251c39f706568da558910bc443ec2fefc96effcd037b4a9560f66a",
+  "workflowSha256": "71edcd4f08ff7d7f5d9943fc46654e8c91f44bbb9a98f82ea4a4477c24ab0e76",
+  "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+  "samplerSteps": 8,
+  "seed": 34001,
+  "frames": 141,
+  "fps": 24,
+  "resolution": [
+    1024,
+    576
+  ],
+  "refImages": 0,
+  "refVideos": 1,
+  "target": "V2 targeted object editing: replace pink azaleas by equally scaled white hydrangeas, preserve all other objects/actors/camera",
+  "changeFromV0": "New specific object edit goal and unique output prefix. Input video G1/seed/steps/size otherwise identical."
+}

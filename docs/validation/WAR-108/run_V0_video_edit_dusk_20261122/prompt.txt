@@ -1,0 +1,24 @@
+subject_definitions:
+<Subject 1> is the woman in a green cardigan walking away from the camera in <Video 1>.
+<Subject 2> is the man in navy clothing following her in <Video 1>.
+<Subject 3> is the Japanese garden courtyard visible throughout <Video 1>, including the existing stepping-stone path, arched stone bridge, bamboo fence, trees, grasses, and pink flowering shrubs.
+<Video 1> is the source video to be edited. It defines the single shot, camera framing and motion, the timing and paths of both people, and the relative placement and scale of the existing garden landmarks.
+
+summary:
+[video editing] The target video is an edited version of <Video 1>. Change only the garden shot's clear daytime lighting into a clearly visible cinematic blue-hour dusk with cooler sky ambience and soft residual warm light on the same surfaces. Keep <Subject 1>, <Subject 2>, their clothing, movement, pacing, apparent size and spacing, and <Subject 3>'s landmark locations, proportions, and shot composition as in <Video 1>.
+
+retention_analysis:
+<Subject 1> (throughout [Shot 1]): fully_preserved - Keep the same woman, clothing, apparent size, location, facing, and walking rhythm throughout the video.
+<Subject 2> (throughout [Shot 1]): fully_preserved - Keep the same man, clothing, apparent size, location, facing, and walking rhythm throughout the video.
+<Subject 3> (throughout [Shot 1]): partially_preserved - Preserve the geometry, recognizable objects, apparent proportions, landmark placement and occlusion ordering of the source courtyard; change its overall lighting and color appearance from daylight to blue-hour dusk.
+<Video 1> (source editing, [Shot 1]): fully_preserved - Preserve the continuous shot duration, camera composition and motion, people trajectories, relative landmark positions and temporal progression as the structural foundation for a lighting-only edit.
+
+detailed_description:
+The target video has a cinematic, realistic blue-hour dusk color and lighting style, visibly distinct from the daylight source, while depicting the same courtyard and the same two walking people.
+[Shot 1] The opening frame retains the elevated view, the stone path, arched bridge, bamboo fence, and flowering shrubs in their original positions. The woman in green and the man in navy occupy their source-video positions and continue their original walk away from the camera. The blue dusk illumination falls coherently across stone, leaves, fence, clothing, and ground. Across the middle and end of the same unbroken shot, keep the identical garden landmark arrangement, perspective, people scale, walking timing and camera movement. Only the overall time-of-day lighting and color rendering is transformed; the visual treatment remains consistent from frame to frame.
+
+overall_soundscape:
+Quiet, natural garden ambience with unobtrusive footsteps.
+
+non_diegetic_music:
+N/A

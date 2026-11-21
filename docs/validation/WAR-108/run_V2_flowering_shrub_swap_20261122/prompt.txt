@@ -1,0 +1,26 @@
+subject_definitions:
+<Subject 1> is the same green-cardigan woman walking away from the camera in <Video 1>.
+<Subject 2> is the same navy-clothed man walking away from the camera in <Video 1>.
+<Subject 3> is the same outdoor Japanese garden courtyard from <Video 1>, including the little arched stone bridge, stepping-stone pathway, bamboo fence, shaped trees, rocks, grass, and the prominent flowering bushes.
+<Subject 4> is the set of large, vivid pink flowering shrubs along both sides of the stone path in <Video 1>, especially the large pink flower masses in the foreground right and near the bridge. Their exact footprints, volumes and positions are the objects to edit.
+<Video 1> is the source video for the targeted garden object edit. It defines the camera movement and timing, both actors, the layout and sizes of all existing landscape elements, and the spatial footprints of <Subject 4>.
+
+summary:
+[video editing] The target video is an edited version of <Video 1>. Replace the prominent vivid pink flowering shrubs of <Subject 4> with thick clusters of naturally blooming creamy white hydrangea flowers, maintaining each original shrub's size, shape, footprint and position in the Japanese garden. The white hydrangeas are visibly different in color, blossoms and botanical texture from the vivid pink flowers in the source. Preserve both people's appearances, motion and timing; maintain the original daytime light, camera movement, garden pathways, bridge, trees, fence, relative sizes and spatial layout.
+
+retention_analysis:
+<Subject 1> (throughout [Shot 1]): fully_preserved - Preserve the woman in green and her placement, scale, body facing, movement and walking timing.
+<Subject 2> (throughout [Shot 1]): fully_preserved - Preserve the man in navy and his placement, scale, body facing, movement and walking timing.
+<Subject 3> (throughout [Shot 1]): partially_preserved - Keep the same authentic daylight garden, its paths, bridge, bamboo fence, trees, grass, stones and their positions, while allowing only the specified flower shrubs to be restyled and replaced.
+<Subject 4> (throughout [Shot 1]): partially_preserved - Retain every pink flowering shrub's original placement and approximate volume, but visibly change its blossoms into full clusters of soft white hydrangeas with detailed petals and naturally varied foliage.
+<Video 1> (source, [Shot 1]): fully_preserved - Preserve the continuous camera shot, spatial layout, movement tracks, framing and shot duration.
+
+detailed_description:
+A realistic garden filmed in natural bright daylight, precisely following the source video's shot and people moving along the stepping-stone path. The visually prominent bright pink flower bushes near the foreground right and the bridge are edited into lush blooming clusters of creamy-white hydrangeas of the same size and location, with plausible rounded flower heads and living green leaves. This replacement is clear from the opening frame onward, and remains consistent across all frames.
+[Shot 1] The left-hand arched bridge, stones, bamboo fence, pine tree, existing grasses, shaped shrubs, and path have the same layout, scale and perspective as in <Video 1>. The same green woman and navy man continue their walking movements naturally on their original paths, maintaining apparent size, orientation, spacing, and camera framing. From middle through final frame, preserve the white hydrangeas' stable locations and consistent appearance as the camera and people progress. The edit specifically replaces the flowering shrub variety and blossom color, while preserving the original environment, day lighting, human movement and camera composition.
+
+overall_soundscape:
+Quiet daylight garden ambience and soft footsteps.
+
+non_diegetic_music:
+N/A

@@ -1,0 +1,28 @@
+subject_definitions:
+<Subject 1> is the same woman wearing a green cardigan walking through the courtyard in <Video 1>.
+<Subject 2> is the same man in dark navy clothing walking ahead in <Video 1>.
+<Subject 3> is the Japanese garden courtyard visible in <Video 1>: the arched stone bridge at the left, stepping-stone path, bamboo fence, shaped trees, rocks, grasses, and the flowering shrubs lining the walkway.
+<Subject 4> is the existing group of large flowering bushes that are vivid pink in <Video 1>. Their exact spatial locations, footprints and shrub shapes are defined by <Video 1>, while the desired new pale-cream/white flower appearance is shown in <Picture 1>.
+<Video 1> is the source video being edited and the authoritative source for shot timing, actors, camera movement, object positions, scale, perspective and spatial layout.
+<Picture 1> is the target visual appearance guide for the same garden. It shows the identical source scene at one time point with its pink flowers changed to delicate white and pale-cream blossoms. Use only its altered flower appearance as a new look, and use <Video 1> for the whole shot's geometry and movement.
+
+summary:
+[video editing + reference generation] The target video is an edited version of <Video 1>. Make a visibly clear, consistent garden object edit: replace the bright-pink flowers in the original prominent shrubs with white and pale-cream hydrangea-like blossoms, using the new flowering appearance in <Picture 1> as an explicit visual target. Preserve the same position, physical volume and foliage footprint of each shrub as seen in the source video. Keep the same garden layout, stone path, arched bridge, bamboo fence, the two original people and all of their walking movements, framing, camera motion, and daytime color/light.
+
+retention_analysis:
+<Subject 1> (throughout [Shot 1]): fully_preserved - Same woman, clothes, screen size, facing and walking trajectory as the source Video1.
+<Subject 2> (throughout [Shot 1]): fully_preserved - Same man, clothes, screen size, facing and walking trajectory as the source Video1.
+<Subject 3> (throughout [Shot 1]): partially_preserved - Preserve exact garden architecture, paths, bridge, bamboo fence, trees, rocks, vegetation locations and object sizes, allowing the specified blossom appearance change only.
+<Subject 4> (throughout [Shot 1]): attribute_transfer - Transfer the white flowering visual attributes from <Picture 1> onto the corresponding pink shrubs' spatial positions and shapes from <Video 1> throughout the video.
+<Video 1> (editing source, [Shot 1]): fully_preserved - Preserve the shot time structure, camera movement, actor movement and layout as the source for this targeted edit.
+<Picture 1> (flower look reference, [Shot 1]): partially_preserved - Use the white/cream blossom appearance as the editing goal while using source Video1 for spatial placements, the other original subjects and timing.
+
+detailed_description:
+A realistic bright-daylight Japanese garden with exactly the same spatial layout and two people walking at the same rhythm as <Video 1>. The original prominent bright-pink flower bushes along the stone path and near the bridge now have abundant delicate white and creamy hydrangea blossoms, with the new flower palette and realistic petal details visually guided by <Picture 1>. The transformation is visibly present throughout the complete shot and remains stable as the camera and people move.
+[Shot 1] Start with the same elevated camera perspective and original stone bridge, bamboo fence, rocks, moss, grasses and plants in the same locations. The woman in green and man in navy follow the source video movement, original sizes, spacing and direction. Maintain the physical shape and footprints of the original flowering bushes while transferring the white flower appearance from <Picture 1>. Across the middle and ending, the flowers stay consistent, the path and garden structures remain fixed in their familiar positions and scale, and the shot continues without cutting.
+
+overall_soundscape:
+Quiet daylight garden ambience and soft footsteps.
+
+non_diegetic_music:
+N/A

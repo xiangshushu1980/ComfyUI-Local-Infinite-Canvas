@@ -1,0 +1,22 @@
+{
+  "approval": "User authorized consecutive GPU H3 validation experiments without per-run reconfirmation",
+  "baseline": "G1 user accepted finished video as Video1 source (not Blender gray stand-ins)",
+  "sourceVideo": "/home/sean/projects/ComfyUI/output/WAR-108/gaussian-official-six-part/G1_gaussian_official_seed34001_00001_.mp4",
+  "sourceSha256": "69a9f9505a6b6e4c37ed4950b2a915b914f1a1cf6b87a69ea19cdaec2de3a189",
+  "comfyInputCopy": "/home/sean/projects/ComfyUI/input/WAR108_V0_source_G1_20261122.mp4",
+  "comfyInputSha256": "69a9f9505a6b6e4c37ed4950b2a915b914f1a1cf6b87a69ea19cdaec2de3a189",
+  "promptSha256": "a60fcdbaa90b9ecdde16b9b87d55aacdeb24fe019ffb97a8579c7c8b54bed6d6",
+  "workflowSha256": "0e708ec917e330f5699a3a3af7068a16f974adb7328f7e113f64bd50a1927c0c",
+  "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+  "samplerSteps": 8,
+  "seed": 34001,
+  "frames": 141,
+  "fps": 24,
+  "resolution": [
+    1024,
+    576
+  ],
+  "refImages": 0,
+  "refVideos": 1,
+  "target": "daylight to cinematic blue hour, with static geometry and actor paths preserved"
+}

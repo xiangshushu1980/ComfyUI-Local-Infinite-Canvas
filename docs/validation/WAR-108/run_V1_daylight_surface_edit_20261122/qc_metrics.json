@@ -1,0 +1,151 @@
+{
+  "reference": {
+    "path": "/home/sean/projects/ComfyUI/output/WAR-108/gaussian-official-six-part/G1_gaussian_official_seed34001_00001_.mp4",
+    "sha256": "69a9f9505a6b6e4c37ed4950b2a915b914f1a1cf6b87a69ea19cdaec2de3a189",
+    "samples": [
+      {
+        "time": 0.5,
+        "meanBGR": [
+          80.67,
+          103.31,
+          113.35
+        ],
+        "meanValue": 115.41,
+        "medianValue": 112.0,
+        "blueRedRatio": 0.714
+      },
+      {
+        "time": 1.5,
+        "meanBGR": [
+          82.19,
+          105.1,
+          115.52
+        ],
+        "meanValue": 117.5,
+        "medianValue": 114.0,
+        "blueRedRatio": 0.714
+      },
+      {
+        "time": 2.5,
+        "meanBGR": [
+          82.6,
+          105.67,
+          115.85
+        ],
+        "meanValue": 117.88,
+        "medianValue": 114.0,
+        "blueRedRatio": 0.715
+      },
+      {
+        "time": 3.5,
+        "meanBGR": [
+          84.03,
+          107.32,
+          117.05
+        ],
+        "meanValue": 119.05,
+        "medianValue": 115.0,
+        "blueRedRatio": 0.72
+      },
+      {
+        "time": 4.5,
+        "meanBGR": [
+          85.46,
+          109.29,
+          118.82
+        ],
+        "meanValue": 120.61,
+        "medianValue": 116.0,
+        "blueRedRatio": 0.722
+      },
+      {
+        "time": 5.5,
+        "meanBGR": [
+          86.26,
+          110.18,
+          119.43
+        ],
+        "meanValue": 121.22,
+        "medianValue": 116.0,
+        "blueRedRatio": 0.725
+      }
+    ]
+  },
+  "edited": {
+    "path": "/home/sean/projects/ComfyUI/output/WAR-108/V1-daylight-surface-edit/V1_daylight_surface_seed34001_00001_.mp4",
+    "sha256": "fed13dde3474f6d32e1e79fb97a255716ff519f70d838088c279ea42949cea02",
+    "samples": [
+      {
+        "time": 0.5,
+        "meanBGR": [
+          75.55,
+          97.89,
+          108.86
+        ],
+        "meanValue": 110.85,
+        "medianValue": 107.0,
+        "blueRedRatio": 0.697
+      },
+      {
+        "time": 1.5,
+        "meanBGR": [
+          77.35,
+          99.75,
+          111.27
+        ],
+        "meanValue": 113.16,
+        "medianValue": 110.0,
+        "blueRedRatio": 0.698
+      },
+      {
+        "time": 2.5,
+        "meanBGR": [
+          77.82,
+          100.15,
+          111.49
+        ],
+        "meanValue": 113.4,
+        "medianValue": 110.0,
+        "blueRedRatio": 0.701
+      },
+      {
+        "time": 3.5,
+        "meanBGR": [
+          79.0,
+          101.62,
+          112.56
+        ],
+        "meanValue": 114.44,
+        "medianValue": 110.0,
+        "blueRedRatio": 0.704
+      },
+      {
+        "time": 4.5,
+        "meanBGR": [
+          80.44,
+          103.43,
+          114.24
+        ],
+        "meanValue": 115.95,
+        "medianValue": 111.0,
+        "blueRedRatio": 0.707
+      },
+      {
+        "time": 5.5,
+        "meanBGR": [
+          81.04,
+          104.12,
+          114.63
+        ],
+        "meanValue": 116.35,
+        "medianValue": 111.0,
+        "blueRedRatio": 0.71
+      }
+    ]
+  },
+  "comparison": {
+    "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-108/run_V1_daylight_surface_edit_20261122/G1_vs_V1.mp4",
+    "sha256": "ef37ff35085c0ac5e9f0664770a33e12e1b2d9dc185386203f360742c0070a65"
+  },
+  "note": "Luminance/hue summaries are diagnostics only; human review required for spatial preservation and motion quality."
+}

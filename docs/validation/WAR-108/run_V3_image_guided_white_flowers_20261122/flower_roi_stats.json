@@ -1,0 +1,71 @@
+{
+  "samples": [
+    {
+      "t": 0.5,
+      "source": {
+        "magentaFraction": 0.1097,
+        "paleFraction": 0.1107
+      },
+      "V3": {
+        "magentaFraction": 0.0,
+        "paleFraction": 0.2094
+      }
+    },
+    {
+      "t": 1.5,
+      "source": {
+        "magentaFraction": 0.1089,
+        "paleFraction": 0.0895
+      },
+      "V3": {
+        "magentaFraction": 0.0,
+        "paleFraction": 0.193
+      }
+    },
+    {
+      "t": 2.5,
+      "source": {
+        "magentaFraction": 0.1014,
+        "paleFraction": 0.0719
+      },
+      "V3": {
+        "magentaFraction": 0.0,
+        "paleFraction": 0.1647
+      }
+    },
+    {
+      "t": 3.5,
+      "source": {
+        "magentaFraction": 0.0826,
+        "paleFraction": 0.0617
+      },
+      "V3": {
+        "magentaFraction": 0.0,
+        "paleFraction": 0.1409
+      }
+    },
+    {
+      "t": 4.5,
+      "source": {
+        "magentaFraction": 0.0644,
+        "paleFraction": 0.0523
+      },
+      "V3": {
+        "magentaFraction": 0.0,
+        "paleFraction": 0.1185
+      }
+    },
+    {
+      "t": 5.5,
+      "source": {
+        "magentaFraction": 0.057,
+        "paleFraction": 0.0497
+      },
+      "V3": {
+        "magentaFraction": 0.0,
+        "paleFraction": 0.1068
+      }
+    }
+  ],
+  "note": "Color-region proxy only; do not infer replacement success without visual review."
+}

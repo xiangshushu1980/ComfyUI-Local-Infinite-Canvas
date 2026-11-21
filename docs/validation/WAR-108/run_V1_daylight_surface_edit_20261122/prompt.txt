@@ -1,0 +1,24 @@
+subject_definitions:
+<Subject 1> is the same adult woman in a green cardigan, walking on the garden path throughout <Video 1>.
+<Subject 2> is the same adult man in navy clothing, walking ahead on the garden path throughout <Video 1>.
+<Subject 3> is the complete Japanese garden courtyard visible in <Video 1>, including the stepping-stone path, little arched stone bridge, bamboo fence, mature shaped trees, stones, gravel, grass, bamboo leaves and bright pink flowering shrubs.
+<Video 1> is the exact source video for editing. It defines the continuously moving camera, existing architecture, relative object placement and scale, the two people's movement tracks, screen-space positions and shot timing.
+
+summary:
+[video editing] The target video is an edited version of <Video 1>. Transform the existing courtyard's visual surface quality into a professionally filmed, highly detailed, visually complete live-action Japanese garden in bright natural daylight. Visibly renew the garden's stone textures, foliage, bamboo, grass, soil and flowers into coherent photographic materials, while preserving their exact structural locations and relationships. Keep the same woman and man, their clothing, body sizes, timing, walking, spacing, and the source camera shot and composition.
+
+retention_analysis:
+<Subject 1> (throughout [Shot 1]): fully_preserved - Keep this woman's appearance, clothing, natural walking action, apparent size, facing, screen position, and timing as seen in the source video.
+<Subject 2> (throughout [Shot 1]): fully_preserved - Keep this man's appearance, clothing, walking timing, apparent size, facing and evolving screen position as seen in the source video.
+<Subject 3> (throughout [Shot 1]): partially_preserved - Preserve the courtyard's fixed bridge, stepping stones, bamboo fence, rocks, tree trunks, shrub and plant locations, perspective, and their relative sizes and occlusion ordering. Reconstruct the appearance of the same existing surfaces into continuous lifelike, naturally varied and detailed stone, living leaf structures, grass, blossoms, wood and soil. Maintain the same daylight brightness and color palette as the source garden.
+<Video 1> (source video, [Shot 1]): fully_preserved - Retain the shot's duration, framing, camera movement, people movement and progression, and all established spatial relationships. Use the source as the temporal and geometric foundation for a surface-appearance edit.
+
+detailed_description:
+The edited video presents the same sunny Japanese courtyard as the original, now with visibly renewed photographic surface detail from the opening through the final frame. The garden looks like one continuous professionally photographed real outdoor location. Stone bridge edges, stepping stones, irregular stone textures and the gravel boundaries read as coherent, physically plausible solid surfaces. The same rooted shrubs and trees have naturally detailed foliage and distinct blossoms, and the same bamboo fence, leaves and branches have continuous, credible material definition.
+[Shot 1] Maintain the original elevated moving camera view at the start. The same garden objects retain the original positions and proportions. The green-cardigan woman and navy-clothed man remain the same people at their exact reference-video scale and approximate screen positions, walking along their original routes with natural pacing. The bridge, stone path, fence, rocks, grasses and vivid pink flowers retain the original arrangement throughout the middle and end. The environment's renewed natural textures remain visually consistent and temporally stable across the entire uninterrupted daylight shot. This is a visible garden-material reconstruction rather than merely a shift in overall exposure or color temperature.
+
+overall_soundscape:
+Quiet realistic daytime garden ambience and gentle footsteps.
+
+non_diegetic_music:
+N/A

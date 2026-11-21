@@ -1,0 +1,24 @@
+{
+  "approval": "User continuous validation in current WAR-108 conversation",
+  "baseline": "G1 user accepted finished video as Video1 source (not Blender gray stand-ins)",
+  "sourceVideo": "/home/sean/projects/ComfyUI/output/WAR-108/gaussian-official-six-part/G1_gaussian_official_seed34001_00001_.mp4",
+  "sourceSha256": "69a9f9505a6b6e4c37ed4950b2a915b914f1a1cf6b87a69ea19cdaec2de3a189",
+  "comfyInputCopy": "/home/sean/projects/ComfyUI/input/WAR108_V0_source_G1_20261122.mp4",
+  "comfyInputSha256": "69a9f9505a6b6e4c37ed4950b2a915b914f1a1cf6b87a69ea19cdaec2de3a189",
+  "promptSha256": "7185747efbdbdf1dd21fdd575f9a423a18f99b14aa3cc48052a542e72f894ecf",
+  "workflowSha256": "0dac0543ac3783c146644dbe99ca02045b449bfd592161600840871325434ef0",
+  "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+  "samplerSteps": 8,
+  "seed": 34001,
+  "frames": 141,
+  "fps": 24,
+  "resolution": [
+    1024,
+    576
+  ],
+  "refImages": 1,
+  "refVideos": 1,
+  "target": "V3 same pink-to-white object edit as V2, but add an edited still target appearance reference under [video editing + reference generation]",
+  "styleImage": "/home/sean/projects/ComfyUI/input/WAR108_V3_target_whiteflowers_style_20261122.png",
+  "styleImageSha256": "c9566815a4af1335df4eef4699732bdff8531fc2e63c5c18fa4e32cce8acd377"
+}

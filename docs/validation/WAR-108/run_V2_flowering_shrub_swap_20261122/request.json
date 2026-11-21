@@ -1,0 +1,215 @@
+{
+  "client_id": "b451e397-469e-4937-b15e-d5292b3ce943",
+  "prompt": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    "2": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    "3": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+      }
+    },
+    "4": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    "5": {
+      "class_type": "MiniMaxH3ReferenceToVideo",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ],
+        "audio_vae": [
+          "4",
+          0
+        ],
+        "prompt": "subject_definitions:\n<Subject 1> is the same green-cardigan woman walking away from the camera in <Video 1>.\n<Subject 2> is the same navy-clothed man walking away from the camera in <Video 1>.\n<Subject 3> is the same outdoor Japanese garden courtyard from <Video 1>, including the little arched stone bridge, stepping-stone pathway, bamboo fence, shaped trees, rocks, grass, and the prominent flowering bushes.\n<Subject 4> is the set of large, vivid pink flowering shrubs along both sides of the stone path in <Video 1>, especially the large pink flower masses in the foreground right and near the bridge. Their exact footprints, volumes and positions are the objects to edit.\n<Video 1> is the source video for the targeted garden object edit. It defines the camera movement and timing, both actors, the layout and sizes of all existing landscape elements, and the spatial footprints of <Subject 4>.\n\nsummary:\n[video editing] The target video is an edited version of <Video 1>. Replace the prominent vivid pink flowering shrubs of <Subject 4> with thick clusters of naturally blooming creamy white hydrangea flowers, maintaining each original shrub's size, shape, footprint and position in the Japanese garden. The white hydrangeas are visibly different in color, blossoms and botanical texture from the vivid pink flowers in the source. Preserve both people's appearances, motion and timing; maintain the original daytime light, camera movement, garden pathways, bridge, trees, fence, relative sizes and spatial layout.\n\nretention_analysis:\n<Subject 1> (throughout [Shot 1]): fully_preserved - Preserve the woman in green and her placement, scale, body facing, movement and walking timing.\n<Subject 2> (throughout [Shot 1]): fully_preserved - Preserve the man in navy and his placement, scale, body facing, movement and walking timing.\n<Subject 3> (throughout [Shot 1]): partially_preserved - Keep the same authentic daylight garden, its paths, bridge, bamboo fence, trees, grass, stones and their positions, while allowing only the specified flower shrubs to be restyled and replaced.\n<Subject 4> (throughout [Shot 1]): partially_preserved - Retain every pink flowering shrub's original placement and approximate volume, but visibly change its blossoms into full clusters of soft white hydrangeas with detailed petals and naturally varied foliage.\n<Video 1> (source, [Shot 1]): fully_preserved - Preserve the continuous camera shot, spatial layout, movement tracks, framing and shot duration.\n\ndetailed_description:\nA realistic garden filmed in natural bright daylight, precisely following the source video's shot and people moving along the stepping-stone path. The visually prominent bright pink flower bushes near the foreground right and the bridge are edited into lush blooming clusters of creamy-white hydrangeas of the same size and location, with plausible rounded flower heads and living green leaves. This replacement is clear from the opening frame onward, and remains consistent across all frames.\n[Shot 1] The left-hand arched bridge, stones, bamboo fence, pine tree, existing grasses, shaped shrubs, and path have the same layout, scale and perspective as in <Video 1>. The same green woman and navy man continue their walking movements naturally on their original paths, maintaining apparent size, orientation, spacing, and camera framing. From middle through final frame, preserve the white hydrangeas' stable locations and consistent appearance as the camera and people progress. The edit specifically replaces the flowering shrub variety and blossom color, while preserving the original environment, day lighting, human movement and camera composition.\n\noverall_soundscape:\nQuiet daylight garden ambience and soft footsteps.\n\nnon_diegetic_music:\nN/A\n",
+        "width": 1024,
+        "height": 576,
+        "length": 141,
+        "ref_image_size": "match",
+        "ref_videos.ref_video_0": [
+          "20",
+          0
+        ]
+      }
+    },
+    "6": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": [
+          "1",
+          0
+        ],
+        "lora_name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+        "strength_model": 1.0
+      }
+    },
+    "7": {
+      "class_type": "BasicGuider",
+      "inputs": {
+        "model": [
+          "6",
+          0
+        ],
+        "conditioning": [
+          "5",
+          0
+        ]
+      }
+    },
+    "8": {
+      "class_type": "RandomNoise",
+      "inputs": {
+        "noise_seed": 34001
+      }
+    },
+    "9": {
+      "class_type": "KSamplerSelect",
+      "inputs": {
+        "sampler_name": "res_multistep"
+      }
+    },
+    "10": {
+      "class_type": "BasicScheduler",
+      "inputs": {
+        "model": [
+          "6",
+          0
+        ],
+        "scheduler": "simple",
+        "steps": 8,
+        "denoise": 1.0
+      }
+    },
+    "11": {
+      "class_type": "SamplerCustomAdvanced",
+      "inputs": {
+        "noise": [
+          "8",
+          0
+        ],
+        "guider": [
+          "7",
+          0
+        ],
+        "sampler": [
+          "9",
+          0
+        ],
+        "sigmas": [
+          "10",
+          0
+        ],
+        "latent_image": [
+          "5",
+          1
+        ]
+      }
+    },
+    "12": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "11",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      }
+    },
+    "13": {
+      "class_type": "VAEDecodeAudio",
+      "inputs": {
+        "samples": [
+          "11",
+          0
+        ],
+        "vae": [
+          "4",
+          0
+        ]
+      }
+    },
+    "14": {
+      "class_type": "CreateVideo",
+      "inputs": {
+        "images": [
+          "12",
+          0
+        ],
+        "audio": [
+          "13",
+          0
+        ],
+        "fps": 24
+      }
+    },
+    "15": {
+      "class_type": "SaveVideo",
+      "inputs": {
+        "video": [
+          "14",
+          0
+        ],
+        "filename_prefix": "WAR-108/V2-flowering-shrub-edit/V2_white_hydrangea_seed34001",
+        "format": "auto"
+      }
+    },
+    "16": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "WAR105_S6_20261121_picture1_woman_lead.png"
+      }
+    },
+    "17": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "WAR105_S6_20261121_picture2_man_follow.png"
+      }
+    },
+    "18": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "WAR105_S6_20261121_picture3_courtyard_cleanplate.png"
+      }
+    },
+    "19": {
+      "class_type": "LoadVideo",
+      "inputs": {
+        "file": "WAR108_V0_source_G1_20261122.mp4"
+      }
+    },
+    "20": {
+      "class_type": "GetVideoComponents",
+      "inputs": {
+        "video": [
+          "19",
+          0
+        ]
+      }
+    }
+  }
+}

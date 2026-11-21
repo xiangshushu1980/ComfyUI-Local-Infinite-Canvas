@@ -1,0 +1,219 @@
+{
+  "client_id": "e398210c-5715-43fb-b817-f39f75f92aff",
+  "prompt": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    "2": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    "3": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+      }
+    },
+    "4": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    "5": {
+      "class_type": "MiniMaxH3ReferenceToVideo",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ],
+        "audio_vae": [
+          "4",
+          0
+        ],
+        "prompt": "subject_definitions:\n<Subject 1> is the same woman wearing a green cardigan walking through the courtyard in <Video 1>.\n<Subject 2> is the same man in dark navy clothing walking ahead in <Video 1>.\n<Subject 3> is the Japanese garden courtyard visible in <Video 1>: the arched stone bridge at the left, stepping-stone path, bamboo fence, shaped trees, rocks, grasses, and the flowering shrubs lining the walkway.\n<Subject 4> is the existing group of large flowering bushes that are vivid pink in <Video 1>. Their exact spatial locations, footprints and shrub shapes are defined by <Video 1>, while the desired new pale-cream/white flower appearance is shown in <Picture 1>.\n<Video 1> is the source video being edited and the authoritative source for shot timing, actors, camera movement, object positions, scale, perspective and spatial layout.\n<Picture 1> is the target visual appearance guide for the same garden. It shows the identical source scene at one time point with its pink flowers changed to delicate white and pale-cream blossoms. Use only its altered flower appearance as a new look, and use <Video 1> for the whole shot's geometry and movement.\n\nsummary:\n[video editing + reference generation] The target video is an edited version of <Video 1>. Make a visibly clear, consistent garden object edit: replace the bright-pink flowers in the original prominent shrubs with white and pale-cream hydrangea-like blossoms, using the new flowering appearance in <Picture 1> as an explicit visual target. Preserve the same position, physical volume and foliage footprint of each shrub as seen in the source video. Keep the same garden layout, stone path, arched bridge, bamboo fence, the two original people and all of their walking movements, framing, camera motion, and daytime color/light.\n\nretention_analysis:\n<Subject 1> (throughout [Shot 1]): fully_preserved - Same woman, clothes, screen size, facing and walking trajectory as the source Video1.\n<Subject 2> (throughout [Shot 1]): fully_preserved - Same man, clothes, screen size, facing and walking trajectory as the source Video1.\n<Subject 3> (throughout [Shot 1]): partially_preserved - Preserve exact garden architecture, paths, bridge, bamboo fence, trees, rocks, vegetation locations and object sizes, allowing the specified blossom appearance change only.\n<Subject 4> (throughout [Shot 1]): attribute_transfer - Transfer the white flowering visual attributes from <Picture 1> onto the corresponding pink shrubs' spatial positions and shapes from <Video 1> throughout the video.\n<Video 1> (editing source, [Shot 1]): fully_preserved - Preserve the shot time structure, camera movement, actor movement and layout as the source for this targeted edit.\n<Picture 1> (flower look reference, [Shot 1]): partially_preserved - Use the white/cream blossom appearance as the editing goal while using source Video1 for spatial placements, the other original subjects and timing.\n\ndetailed_description:\nA realistic bright-daylight Japanese garden with exactly the same spatial layout and two people walking at the same rhythm as <Video 1>. The original prominent bright-pink flower bushes along the stone path and near the bridge now have abundant delicate white and creamy hydrangea blossoms, with the new flower palette and realistic petal details visually guided by <Picture 1>. The transformation is visibly present throughout the complete shot and remains stable as the camera and people move.\n[Shot 1] Start with the same elevated camera perspective and original stone bridge, bamboo fence, rocks, moss, grasses and plants in the same locations. The woman in green and man in navy follow the source video movement, original sizes, spacing and direction. Maintain the physical shape and footprints of the original flowering bushes while transferring the white flower appearance from <Picture 1>. Across the middle and ending, the flowers stay consistent, the path and garden structures remain fixed in their familiar positions and scale, and the shot continues without cutting.\n\noverall_soundscape:\nQuiet daylight garden ambience and soft footsteps.\n\nnon_diegetic_music:\nN/A\n",
+        "width": 1024,
+        "height": 576,
+        "length": 141,
+        "ref_image_size": "match",
+        "ref_videos.ref_video_0": [
+          "20",
+          0
+        ],
+        "ref_images.ref_image_0": [
+          "16",
+          0
+        ]
+      }
+    },
+    "6": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": [
+          "1",
+          0
+        ],
+        "lora_name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+        "strength_model": 1.0
+      }
+    },
+    "7": {
+      "class_type": "BasicGuider",
+      "inputs": {
+        "model": [
+          "6",
+          0
+        ],
+        "conditioning": [
+          "5",
+          0
+        ]
+      }
+    },
+    "8": {
+      "class_type": "RandomNoise",
+      "inputs": {
+        "noise_seed": 34001
+      }
+    },
+    "9": {
+      "class_type": "KSamplerSelect",
+      "inputs": {
+        "sampler_name": "res_multistep"
+      }
+    },
+    "10": {
+      "class_type": "BasicScheduler",
+      "inputs": {
+        "model": [
+          "6",
+          0
+        ],
+        "scheduler": "simple",
+        "steps": 8,
+        "denoise": 1.0
+      }
+    },
+    "11": {
+      "class_type": "SamplerCustomAdvanced",
+      "inputs": {
+        "noise": [
+          "8",
+          0
+        ],
+        "guider": [
+          "7",
+          0
+        ],
+        "sampler": [
+          "9",
+          0
+        ],
+        "sigmas": [
+          "10",
+          0
+        ],
+        "latent_image": [
+          "5",
+          1
+        ]
+      }
+    },
+    "12": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "11",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      }
+    },
+    "13": {
+      "class_type": "VAEDecodeAudio",
+      "inputs": {
+        "samples": [
+          "11",
+          0
+        ],
+        "vae": [
+          "4",
+          0
+        ]
+      }
+    },
+    "14": {
+      "class_type": "CreateVideo",
+      "inputs": {
+        "images": [
+          "12",
+          0
+        ],
+        "audio": [
+          "13",
+          0
+        ],
+        "fps": 24
+      }
+    },
+    "15": {
+      "class_type": "SaveVideo",
+      "inputs": {
+        "video": [
+          "14",
+          0
+        ],
+        "filename_prefix": "WAR-108/V3-image-guided-white-flowers/V3_image_guide_white_flowers_seed34001",
+        "format": "auto"
+      }
+    },
+    "16": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "WAR108_V3_target_whiteflowers_style_20261122.png"
+      }
+    },
+    "17": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "WAR105_S6_20261121_picture2_man_follow.png"
+      }
+    },
+    "18": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "WAR105_S6_20261121_picture3_courtyard_cleanplate.png"
+      }
+    },
+    "19": {
+      "class_type": "LoadVideo",
+      "inputs": {
+        "file": "WAR108_V0_source_G1_20261122.mp4"
+      }
+    },
+    "20": {
+      "class_type": "GetVideoComponents",
+      "inputs": {
+        "video": [
+          "19",
+          0
+        ]
+      }
+    }
+  }
+}
