@@ -443,3 +443,8 @@ https://github.com/mark9009/ComfyUI-H3-LongTake
 - **保存目录**：`docs/validation/WAR-108/run_G2_generic_reinterpretation_20261121/` 包含完整 G2 Prompt、G1→G2 diff、原生 Workflow、request、before-submit、history、outcome、Hive lease receipt、日志、逐视频接触表及 `G1_vs_G2_comparison.mp4`。比对视频 SHA256 `3d023e14f88a648dfb56290e4e9ca0302ef1f80d7865b6afb86a1242179402c7`。
 - **Canvas**：`http://canvas.localhost/canvas/xLMUasAgHWezkFDYIm0_2` 已在独立 G2 区追加标题、G1 原片、G2 成片、同步并排对照共 4 个节点；回读 PASS（10→14），原节点不动。
 - **结论状态**：**已完成一次受控生成，不等于修复成功。** 尚未获得用户对 G2 的正式视觉验收；应重点审阅石路、桥、竹篱、植物与背景是否更完整，布局、演员路线、构图是否退化，以及连续帧是否稳定。**G3/G4 未运行**，后续只在用户审阅结果后决定。
+
+### 17.1 G2 用户视觉审阅（2026-11-21）
+- **用户直接观察**："至少我看到视觉上有问题的部分它都没有修，实际上两个看起来没有区别。"（G1/G2 并排审阅后）。
+- **结论**：G2 通用场景再诠释 Prompt **未观察到可辨认的瑕疵修复收益，按本轮视觉修复目标未通过验收**。这是针对 G2 这次输入/Seed/Prompt 的实测反馈，不代表 H3 无法通过更具体的指令修复，也不代表其它种类场景无效。未逐 ROI 定量或全帧确认，故不声称像素完全一致。
+- **执行决策**：暂停沿 G2 Prompt 继续叠加 G4 风动，也不重复跑仅替换同义形容词的 GPU 实验。保留 G1/G2 冻结证据。下一步先离线核实用户指出的具体瑕疵与其是否出现在 Picture3 / Video1 中，再准备 **G2b：极少量、明确可视对象和修复目标的局部语义**，与 G1 固定输入对照；必要时判断应由上游 3DGS / Blender 修复。任何新 H3 生成仍需用户单独授权。
