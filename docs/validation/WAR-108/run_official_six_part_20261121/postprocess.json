@@ -1,0 +1,34 @@
+{
+  "h3": "/home/sean/projects/ComfyUI/output/WAR-108/official-six-part/C12_official_six_part_seed34001_00001_.mp4",
+  "comparison": "/home/sean/projects/ComfyUI/output/WAR-108/official-six-part/C12_official_vs_Blender.mp4",
+  "h3Url": "http://127.0.0.1:8188/view?filename=C12_official_six_part_seed34001_00001_.mp4&subfolder=WAR-108%2Fofficial-six-part&type=output",
+  "comparisonUrl": "http://127.0.0.1:8188/view?filename=C12_official_vs_Blender.mp4&subfolder=WAR-108%2Fofficial-six-part&type=output",
+  "h3VideoInfo": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 1024,
+        "height": 576,
+        "r_frame_rate": "24/1",
+        "duration": "5.875000",
+        "nb_frames": "141"
+      }
+    ]
+  },
+  "referenceVideoInfo": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 960,
+        "height": 540,
+        "r_frame_rate": "24/1",
+        "duration": "5.875000",
+        "nb_frames": "141"
+      }
+    ]
+  },
+  "h3Sha256": "bc5a4f42910c81cd3a012c77a63d134bc0a5b91caefead2371774be5b345438e",
+  "comparisonSha256": "615b0d3fd3c6c560eaa195eccb0c6643ae7a409e74c42cc9e69a8c411e5c1156"
+}

@@ -1,6 +1,6 @@
-# WAR-108｜H3 Ref2VA × Blender 白模视频参考：证据索引与根因排查 v0.4
+# WAR-108｜H3 Ref2VA × Blender 白模视频参考：证据索引与根因排查 v0.5
 
-更新：2026-11-21｜机器：Eric｜状态：已核验官方与 GitHub/社区原始资料，补充含 H3 Max 的白模实测、Eric 旧测试与 WAR-105 对照，研究结论见 §10；根因仍待判断，**未新增 H3/GPU 运行**。
+更新：2026-11-21｜机器：Eric｜状态：官方与历史研究见 §10–§11；用户已授权一次新 H3 对照，生成成功、归档与初步视觉判断见 §12，精确运动与前后角色关系仍待审阅。
 父任务：WAR-105（3DGS 场景与 S6 H3 验证）；相关任务：WAR-33（H3 官方 Skill/Prompt/Reference 复用研究）。此文为 WAR-108 唯一研究正文；冻结视频、Prompt、JSON 与 Blend 仍留原目录，不复制或覆盖。
 
 ## 1. 问题与任务边界
@@ -264,3 +264,29 @@ https://github.com/mark9009/ComfyUI-H3-LongTake
 4. **停止条件：**若代理依旧残留，停止继续改写同类语义句，回到条件/参考造型研究；若代理消失但路径仍偏离，视为“身份替换通过、运动条件未通过”，转而评审参考视频轨迹可读性或更强 Guide 类条件（需另立授权），不靠无穷 Prompt 重抽；若本次通过，也只能证明一个 seed 的结果，不推断稳定可靠。
 
 **执行边界：**本轮仅研究、记录与 Linear 维护，没有调用 GPU、ComfyUI 推理、重制 Blender 视频或修改任何冻结输入；下一次生成必须等用户明确批准。
+
+## 12. 官方六段式 Prompt 实测（2026-11-21，v0.5）
+
+**授权及边界。** 用户在本对话明确授权直接进行一次 H3 生成、不需要 Prompt 审阅。本次在 `docs/validation/WAR-108/run_official_six_part_20261121/` 创建独立输出，保留 WAR-105 C11 及未执行的旧 C12 冻结文件，未重制人物图或 Blender 视频，未改 ComfyUI 生产工作流。
+
+### 12.1 方案及输入
+
+- 官方规范：https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md 。采用六段顺序 `subject_definitions / summary / retention_analysis / detailed_description / overall_soundscape / non_diegetic_music`，在 retention_analysis 采用 `attribute_transfer / fully_preserved / partially_preserved` 固定关系标记。
+- 任务类型是 `[reference generation]`：视频作为两个人形代理的动作及位置、时序和摄影参考，并非在像素层对原视频直接编辑。人物分别来自 `<Picture 1>`、`<Picture 2>` 的外观；灰色代理提供各自运动；红黄柱提供空间参照。摄影保持用户此前指定的弱参考。
+- 复制 C11 工作流，仅更换 Node5 Prompt 和 Node15 独立输出前缀；seed `34001`、8 steps、141f、24fps、1024×576 及两图片一视频参考均不变。完整 Prompt 在 `run_official_six_part_20261121/prompt.txt`；工作流及输入证据在同目录 `workflow_execution.json`、`execution_freeze.json`、`request.json`。输入三件文件 SHA 与 C11 `execution_freeze.json` 全部一致，人物图片依旧带室内背景。
+
+### 12.2 确认执行
+
+- 唯一 ComfyUI Prompt ID：`54ea5191-03b7-4942-8a9f-487679372051`；`history.json` 显示 success，SaveVideo Node15 正常输出；执行后 ComfyUI 队列为零，独立 Hive GPU 租约已释放。
+- 真成片：`/home/sean/projects/ComfyUI/output/WAR-108/official-six-part/C12_official_six_part_seed34001_00001_.mp4`，SHA256 `bc5a4f42910c81cd3a012c77a63d134bc0a5b91caefead2371774be5b345438e`。ffprobe：1024×576、24 fps、141 帧、5.875 秒。运行用时约 298.6 秒。
+- 同步对照视频：`/home/sean/projects/ComfyUI/output/WAR-108/official-six-part/C12_official_vs_Blender.mp4`，SHA256 `615b0d3fd3c6c560eaa195eccb0c6643ae7a409e74c42cc9e69a8c411e5c1156`，左侧 Blender，右侧 H3；本机已验证 HTTP 200 video/mp4，直达 http://127.0.0.1:8188/view?filename=C12_official_vs_Blender.mp4&subfolder=WAR-108%2Fofficial-six-part&type=output 。资料目录含抽帧对照图、日志及冻结清单。上述 localhost 仅为 Eric 本地服务入口。
+
+### 12.3 初步视觉研判（抽样帧，不等于全帧验收）
+
+1. **代理一对一替换显著改善**：C11 旧片两名真人之外仍有灰模；新版在 0–5 秒抽样帧可见两名真人、未见额外灰模。
+2. **行进方向显著改善**：C11 旧片人物面向镜头走，新片人物背向镜头、朝场景远处行走；保留白色地板、左侧红柱、右侧黄柱及整体高位画面。
+3. **屏幕空间与参考视频更接近**：白模与成片并排抽样中，角色大体位于左后/右前两个轨迹附近，红黄柱空间关系得到保留。**尚未计算每帧脚点误差**，不可声明精确路径跟随。
+4. **角色前后语义有待核实**：画面里蓝衣男主要在左侧较远处，绿衣女在右侧较近处，与白模抽帧屏幕分布接近，但未直接证明符合文字中的女前男后。必须回读原 Blender Root/Camera 与朝向，区分沿世界路线领先、相机远近和代理高矮三个概念。
+5. **单次结果不能代表稳定率**。输入、采样器不变时，完整 Prompt 改写与输出改善相关；无法据此归因某句、某 marker，也不能排除普通 Ref2VA 的精细运动控制边界。
+
+**下一步建议：** 用户先观看 Blender/H3 同步视频；如仍有顺序或轨迹偏差，优先离线核查冻结 Blender 两人 Root 与镜头投影、辨认运动方向，再决定是否有必要下一次 H3。没有授权第二条生成。

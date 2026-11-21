@@ -1,0 +1,21 @@
+{
+  "at": 1795269360.2213702,
+  "lease": "2dcfd288-7f14-4cf1-b6a7-53b9920b5577",
+  "promptSha256": "0ab9daf37b5d74eb605a3cb4abebe4d78ba3d0e9eaf1a36dadbe569bb9fd1520",
+  "workflowSha256": "29202ef157fd1141355254619b8b639d919844d50d34f092cd8690e17c4b898c",
+  "refPaths": [
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture1_woman_lead.png",
+      "sha256": "0db06fb77dee17283b43addd4b1a22da179560be096d1711e2970995d3ad5957"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture2_man_follow.png",
+      "sha256": "d9ea2cfa7691f3c0352555e5635c8963e49031271a7bfa6787a4efb0d151d6e8"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_C11_video1_white_floor_two_landmarks_141f_24fps.mp4",
+      "sha256": "19a182bbb8d033e9c93b785cd7d1cb1b93494d48c8e9f783f6820aea1fcd4e16"
+    }
+  ],
+  "intent": "one POST only"
+}

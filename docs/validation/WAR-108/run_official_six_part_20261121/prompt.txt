@@ -1,0 +1,29 @@
+subject_definitions:
+<Subject 1> is the adult woman with short curly dark hair and a green cardigan from <Picture 1>. Her on-screen position, body orientation, apparent scale, and walking movement throughout <Video 1> come from the SHORTER LEADING grey human-shaped stand-in, the one farther along the route.
+<Subject 2> is the adult man with short dark hair and a navy jacket from <Picture 2>. His on-screen position, body orientation, apparent scale, and walking movement throughout <Video 1> come from the TALLER TRAILING grey human-shaped stand-in, the one following the woman.
+<Subject 3> is the simple test environment visible in <Video 1>: an open plain white floor, one fixed red rectangular column on the left side of the image, and one fixed yellow rectangular column on the right side. The two columns are stationary spatial landmarks.
+<Video 1> provides the continuous shot's temporal progression, the two separately tracked moving stand-ins, their changing positions relative to the two fixed columns, and a reference for the camera shot.
+
+summary:
+[reference generation] Generate one continuous realistic shot of exactly two adults, <Subject 1> and <Subject 2>, walking through <Subject 3>. Transfer each person's appearance from their own picture onto their corresponding moving grey stand-in in <Video 1>, one for one. The woman's motion follows the shorter leading stand-in; the man's motion follows the taller trailing stand-in. The reference stand-ins become the two real people in the resulting shot. Use the camera shot in <Video 1> as a weak reference.
+
+retention_analysis:
+<Subject 1> (appears throughout [Shot 1]): attribute_transfer - Transfer the face, hairstyle, clothing and human appearance from <Picture 1> onto the shorter leading stand-in's continuous on-screen path, orientation and apparent scale from <Video 1>, yielding one realistic woman.
+<Subject 2> (appears throughout [Shot 1]): attribute_transfer - Transfer the face, hairstyle, clothing and human appearance from <Picture 2> onto the taller trailing stand-in's continuous on-screen path, orientation and apparent scale from <Video 1>, yielding one realistic man.
+<Subject 3> (appears throughout [Shot 1]): fully_preserved - Keep the plain white floor and the two fixed red and yellow landmark columns as the simple spatial setting. Their positions in relation to the moving people follow <Video 1>.
+<Video 1> (continuous shot, temporal order and camera reference in [Shot 1]): partially_preserved - Follow the source shot's timeline and the two stand-ins' distinct displacement, facing and progression through the space. Use the camera shot in <Video 1> as a weak reference.
+
+detailed_description:
+The target is a naturalistic live-action rendering of a minimal white-floor motion-reference scene. There is a single continuous shot with clear full-body visibility, soft neutral illumination, and recognizable red and yellow fixed columns. Each person's source appearance is rendered as a realistic adult, while the source video's moving grey human-shaped stand-ins function as motion and placement guides.
+
+[Shot 1] The view is informed by the camera shot in <Video 1>, looking slightly down on the open white floor of <Subject 3>. The red fixed rectangular column is on the left side and the yellow fixed rectangular column is on the right side, as in the reference. At the beginning, <Subject 1>, the short-curly-haired woman in the green cardigan from <Picture 1>, occupies the position of the shorter grey stand-in that is leading farther along the path. <Subject 2>, the dark-haired man in the navy jacket from <Picture 2>, occupies the position of the taller grey stand-in that is following her. There are exactly two people, with one real person rendered at each corresponding stand-in.
+
+From the opening through the middle of the shot, <Subject 1> and <Subject 2> walk continuously in the same forward directions indicated by their own stand-ins in <Video 1>. Their screen-space positions, facing directions, changing sizes, spacing, and occlusion order progress with their two separate reference tracks. The woman's movement is taken from the leading shorter stand-in throughout; the man's from the trailing taller stand-in throughout. As they advance, their relative locations to the red and yellow columns change in the same temporal order as the reference. The columns remain stationary landmarks.
+
+Through the latter half and up to the last frame, both people continue the paths assigned to their respective stand-ins, maintaining the motion progression, relative positions, and orientation visible at those moments of <Video 1>. Their feet take relaxed natural walking steps and their arms swing gently, while the placement and travel of their bodies come from the source motion. The action remains within this one continuous shot. Use the camera shot in <Video 1> as a weak reference.
+
+overall_soundscape:
+Soft natural footsteps in the open, quiet scene.
+
+non_diegetic_music:
+N/A
