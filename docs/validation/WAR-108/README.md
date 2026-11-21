@@ -1,6 +1,6 @@
-# WAR-108｜H3 Ref2VA × Blender 白模视频参考：证据索引与根因排查 v0.2
+# WAR-108｜H3 Ref2VA × Blender 白模视频参考：证据索引与根因排查 v0.3
 
-更新：2026-11-21｜机器：Eric｜状态：v0.2 已开展官方／社区／GitHub 及 2026-10 Eric 历史资料考证，详见 §9；根因仍待判断，**未新增 H3/GPU 运行**。
+更新：2026-11-21｜机器：Eric｜状态：已核验官方与 GitHub/社区原始资料，补充含 H3 Max 的白模实测、Eric 旧测试与 WAR-105 对照，研究结论见 §10；根因仍待判断，**未新增 H3/GPU 运行**。
 父任务：WAR-105（3DGS 场景与 S6 H3 验证）；相关任务：WAR-33（H3 官方 Skill/Prompt/Reference 复用研究）。此文为 WAR-108 唯一研究正文；冻结视频、Prompt、JSON 与 Blend 仍留原目录，不复制或覆盖。
 
 ## 1. 问题与任务边界
@@ -113,7 +113,7 @@ C12 候选新增或强化：one for one 对应替换、stand-ins are abstract gu
 | [WanGP H3 handler](https://github.com/deepbeepmeep/WanGP/blob/main/models/minimax_h3/minimax_h3_handler.py) | 区分 Reference Video、in-context control、aligned guide、denoise control、ControlNet；普通 reference 并非逐帧硬控制 | 不同模式对应不同条件通道、训练或 LoRA，不是换个 Prompt 标签就能切换 |
 | [InvokeAI H3 guide](https://invoke-ai.github.io/InvokeAI-7/users-guide/video-generation/minimax-h3/) | 记录早期 4-step Ref2V Turbo LoRA v0.1 使用参考视频时持续右移的异常，提示版本是不可忽视的变量 | 当前 8-step/v1.1 是否存在同样偏差未知，不能当原因 |
 
-### 9.3 GitHub 白模／参考视频资料（其他模型的经验，不当作 H3 实测）
+### 9.3 GitHub 白模／参考视频初始线索（跨模型方法；Scenario 的 H3 Max 实测另见 §10.2）
 | 项目 | 方法与有用工件 | 限制 |
 | --- | --- | --- |
 | [scenario-labs Blender blockout Skill](https://github.com/scenario-labs/skills/blob/main/skills/dcc/blender/scenario-blender-blockout/SKILL.md) | 不同代理形式（彩色胶囊／有特征简模／有肢体人偶），尺寸身份、相机、镜头、遮挡和 handoff；提醒肢体散件可能被误识为额外人物 | 针对其它视频模型；其默认胶囊方案不能直接迁移 H3 |
@@ -143,3 +143,97 @@ C12 候选新增或强化：one for one 对应替换、stand-ins are abstract gu
 3. 与 C2、C9、C10、C11 建立输入／模型版本／Prompt／预期／实测差异表，区分角色代理泄漏、脚点轨迹、摄影、背景污染，不虚构单因果结论。
 4. 对新对话交付“现有证据能证明／不能证明／可检验假说／可能的最小单变量实验”，而不是直接生成 C12。
 5. 当前对话仅授权研究、更新本研究 Markdown 与 Linear。**不启动新 H3/GPU、不制作新视频、不替换冻结素材、不改生产代码或工作流。**
+
+## 10. 第二轮研究复核：官方格式、H3 白模实测及控制边界（2026-11-21，v0.3）
+
+**本节是公开文献及 Eric 已有实验的只读研究；没有运行 H3/GPU、安装项目、生成视频或修改既有参考资产。** 社区结果只按作者原始报告记载，并未对社区视频独立逐帧核验。
+
+### 10.1 MiniMax 官方规范：参考语义与物理控制能力不同
+
+原始来源：https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md
+
+| 官方明确规定 | 对当前任务的意义 |
+| --- | --- |
+| Subject 是要复用的可见内容，可同时来自多份素材。官方举例：人物外观来自 Picture 1，walking motion 来自 Video 1 | 两个真人要分别明确绑定“身份外观”和“哪一个代理的运动”；Video 标记不能代替 Subject 定义 |
+| Picture 仅当它独立承担首帧、关键帧、末帧、构图锚点时才独立作为 Picture 条目；只提供人物身份时在 Subject 定义里引用即可 | 不能误把人物图当已批准的首帧或路线锚点；人物图也可能带来姿势、背景、取景混杂 |
+| Video 适于来源视频整体的相机、切镜、节奏、时间结构；视频里要进入新片的人、动作、场景仍应归在 Subject | 代理本体不应成为额外演员；替换关系需要具体清楚 |
+| [reference generation] 是从资产获取生成指导；[video editing] 是直接修改既有视频 | 仅引用 Blender 视频并不自动获得逐帧锁定和视频编辑能力 |
+| fully_preserved、partially_preserved、attribute_transfer、weak_reference 是关系标记的固定值 | 不是已证明能够连续调节运动控制强度的隐藏参数；格式合规和实际轨迹服从应分别判断 |
+
+原有 §9.1 对 Picture 的概括较粗，本次按官方原文补充了“身份来源 vs 独立关键帧锚点”的区别。官方没有保证普通 Ref2VA 按 Blender 世界坐标或逐帧像素精确跟踪。
+
+### 10.2 最有价值的外部 H3 直接实测
+
+**A. ai-muninn：本地 H3 Ref2VA 双人白模（优先）**
+
+https://ai-muninn.com/en/blog/blender-blocking-h3-ref2va-rtx5090
+
+作者提供 Blender 建模脚本、ComfyUI API 工作流、六段英文 Prompt 和参考/成片对照。两位角色：红色高胶囊女性移动并从蓝色矮方块男性面前经过，后者基本站立。约 5.2 秒，124f/24fps、864×480、14 steps res_multistep/simple、RTX5090、NVFP4、Spectrum。作者报告抽查 5 个时点左右顺序与前后遮挡符合参考，代理没有保留；但两人向画面中心漂移、身高差被缩小，男性的小幅转身完全没有被继承。只一个 seed。
+
+**价值：**最直接证明“某些 H3 配置下：人物照片 + 彩色抽象代理 + 明确替换/运动来源 Prompt，可以保留宏观移动和遮挡”的案例；同一案例同时说明**细节动作和相对距离不是必然准确**。它不是“双人同时持续行走”的证明，也不能因该案例成功便推断 WAR-105 的 Prompt 是唯一问题。
+
+**B. Scenario Blender Blockout：包含 H3 Max 的多人物代理造型实测**
+
+https://github.com/scenario-labs/skills/blob/main/skills/dcc/blender/scenario-blender-blockout/references/cast.md
+https://github.com/scenario-labs/skills/blob/main/skills/dcc/blender/scenario-blender-blockout/references/examples.md
+
+作者在五名孩子奔跑、桥梁、跟拍/近景的样本中，比较 jointed 关节简模、capsule 胶囊、featured 胶囊等样式。H3 Max 3D-to-Video（768p）约 6 秒样本多数将代理转为儿童，宽景中前后顺序有成功例；近景出现过身份次序差异、部分镜头变得更紧、另有一次胶囊主体被渲染成圆柱的失败例。样本每条件仅一条，作者也不把结果当统计测量。步态方面，关节模型可能把僵硬的预演肢体节奏传给模型；无肢体胶囊则让模型自行生成步态。
+
+**价值：**白模“是否有肢体/身份特征/明显色彩”和 Prompt 的人物身份一对一映射，都是重要变量。**限制：托管 H3 Max 的 3D-to-Video 与 Eric 本地 H3 Ref2VA 并非同一配置，不能直接把该仓库的控制效果当作本地模型能力。**
+
+**C. ComfyUI-H3-LongTake：普通 Reference 与更强 Guide 是不同条件通道**
+
+https://github.com/mark9009/ComfyUI-H3-LongTake/blob/main/docs/PROMPTING.md
+https://github.com/mark9009/ComfyUI-H3-LongTake
+
+作者称其插件的 reference 路线可以保留人物外观，但动作只松散跟随参考（作者自报相关性约 0.6、滞后可达约 0.5 秒）；人物图片取景与来源视频差异过大时，约 1–2 秒后构图可能偏向图片。作者另有 guide / guide+reference 模式，使用自有 latent 锚定及其他 LoRA/节点条件，报告更高的视频动作保留。
+
+**关键区别：**source_role 等字段属于 LongTake 插件接口，并不是官方 H3 六段式 Prompt 的关键词。不能通过把 reference 改写为 guide 就在当前 Ref2VA 节点获得 Guide 控制；本项目当前也没有授权引入 Add Guide。数值属于作者自述，未经本地复核。
+
+**D. H3 社区与原生参考节点资料**
+
+- https://github.com/fblissjr/ComfyUI-h3-explorations/blob/main/docs/wiki/h3_uses.md：分列 camera/cuts weak reference、Video→Picture motion transfer、character swap、edit、continue 和不同 ComfyUI 节点路径。仓库里标示 shipped 是其工程已提供，不是 WAR-105 已验收。
+- https://github.com/Comfy-Org/ComfyUI/issues/16516：一位用户发现其 inpainting 路线虽然输入视频 latent，却漏连 MiniMax H3 Reference to Video 的参考条件时保真度下降；恢复 reference conditioning 后主观改善。提醒“视频存在于工作流中”不等于进入了正确的 positive conditioning。**此问题是其他人的遮罩流程，WAR-105 的 Ref2VA 连线已有记录，不能擅自断言我们丢线。**
+- https://www.reddit.com/r/comfyui/comments/1wqybjk/i_used_a_blender_mannequin_clip_to_guide_minimax/：Blender MCP 人偶 5s + 摄影机动画、人物图和环境图、H3 无 Turbo 的 20 steps，作者提供素材/Prompt/工作流链接，但未给出完整轨迹误差报告。
+- https://www.reddit.com/r/comfyui/comments/1xqm7ma/3d_blockout_to_ai_video_blender_minimaxh3_ref2vid/：作者采用 Blender 预演、ComfyUI H3 每镜头分段生成、CapCut 拼接；是生产流程示范，没有双人持续轨迹控制的定量结论。
+
+**非 H3 的工程资料：**https://github.com/dj-kim-flora/blender-previs-with-flora 、https://github.com/friscodanconia/greybox-director 、https://github.com/Pluviobyte/previsforge 、https://github.com/phantomfjh/camsketch 。项目网址均已核验，提供 playblast、相机、颜色代理、数据打包和 QC 思路；不作为 H3 效果证据，也不需要安装。
+
+### 10.3 Eric 2026-10 与 WAR-105 对照：哪些是真的观察、哪些不是因果
+
+| 案例 | 已有真实证据及观察 | 对当前问题的解释力 |
+| --- | --- | --- |
+| 2026-10 递茶 Prompt 弱/强 | /home/sean/projects/3d/docs/research/blender-h3-action-transfer-prompt-comparison-2026-10-20.md：相同人图和 Blender 视频下，两个配对 seed 的简短/强化普通递茶指令均未产生用户可见明显差异；后续明确“把杯举高”则被用户确认明显生效 | **不能说 Prompt 无用**；普通已自然完成的动作，重复写细节未必改变成片；明显可见、与基线不同的动作更容易观察 |
+| 2026-10 茶杯路径文字强弱 | /home/sean/projects/3d/.production-runs/blender-h3-cup-trajectory-comparison-2026-10-20/generation-report.md：弱/强轨迹提示均没有复制 Blender 杯子悬在桌上方直至结束的奇特运动，而是正常完成递杯 | **模型可能更偏向熟悉的叙事动作，而不是硬复现异常轨迹**；但受 PDD6 预览等条件限制 |
+| 2026-10 motion pattern 单条 | .production-runs/blender-h3-cup-motion-rule-single-2026-10-20/rule/prompt-en.txt；用户看过成片，觉得杯子路线“更直”，交接动作保持 | 有“某些运动规律可通过语义部分迁移”的单条正向观察；不是同期配对、没有毫米级轨迹保真证据 |
+| 2026-10 r001–r007 预演镜头研究 | .production-runs/blender-to-h3-skill-trial-20261018/README.md：即使把 Video 定义为镜头结构权威，实际生成也不总保留所有镜头顺序/末镜；部分归档 workflow 采样器信息与实际执行口述冲突 | Prompt 的职责分配不是物理强锁；不应直接用此旧工作流与 2026-11 的 8step 实验做性能对比 |
+| 2026-10 H01 64 条 | .production-runs/blender-h3-handoff-factorial-2026-10-19/h01-v003-eight-seed-extension/：8 seeds × 2 种参考视频 × 4 Prompt 组合，64 条生成已完成；盲审表仍未填完 | 有价值的历史实验样本库，但目前**不能据此判定某种 Prompt/代理更好** |
+| WAR-105 C2 | 全身灰代理 + 3DGS 庭院与 Picture3；前段外观/镜头/前后关系较好，约 2.5s 后靠近、遮挡或超越；C2 同时改几何、动画和 Prompt | 证实“可以部分借鉴视频”，但中后段仍偏；不能单独归咎高斯或 Prompt |
+| WAR-105 C9 | 恢复 C2 冻结输入，只加后程继续走的一句，后半段问题未明显改善 | **单句持续行走提示不够**，不代表全部文字修改无效 |
+| WAR-105 C10 | C2 类文案加 C8 双色锥柱，无肢体动画；场景/俯视镜头有所恢复，但巨大蓝色代理残留 | 镜头/场景表现与“代理被替换掉”属于两个独立成功条件 |
+| WAR-105 C11 | 从 C2 轨迹与相机复制，白地板/固定红黄柱、两张人图，移除 3DGS 与庭院 Picture3；仍有真人与灰代理同时出现、相对柱位置和方向显著偏离 | **复杂高斯场景不是唯一必要原因**。C11 同时换环境、Reference 和 Prompt，不能倒推出单项根因 |
+| WAR-105 C12 | 已写候选 Prompt，但从未生成 | 只有假设，没有成片，没有性能结论 |
+
+重要历史配置差异：2026-10 多为 PDD6 + LightVAE、1344×768、124f；WAR-105 C2–C11 主要 8-step、1024×576、141f；外部 ai-muninn 为 14-step NVFP4；Scenario 还采用 H3 Max 托管接口。任何单例好坏都不能跨条件当结论。
+
+### 10.4 对“为何双人走路失控”的暂定解释与研究结论
+
+**假说 H1：Prompt 身份/替换语义有缺口（可修但未证）。** C11 写了“灰代理代表某真人”，但没有像 ai-muninn 案例一样将“代理应消失、终片只有其对应真人”写成清楚的变换。新增一对一替换语义可能减少残留；即便成功，也不能证明相机与路径精确跟踪。
+
+**假说 H2：参考输入之间互相竞争（外部有线索、本地未定因）。** 人物图可能带来自身半身取景、背景和姿态；Video 又包含灰代理、固定柱、原始环境与摄像机。LongTake 作者报告画幅不一致导致 1–2s 后构图向图片漂移。应在现有图片和 Video1 上做离线构图核查，不能仅凭其报告断定 WAR-105 是同一原因。
+
+**假说 H3：普通 Ref2VA 对运动信息并非硬条件（最一致的跨来源线索）。** ai-muninn 保留宏观遮挡却丢掉小转身和精确距离；十月未复现杯子长时间悬停；C2/C9 后段移动偏离，C11 白地板仍偏。这些均符合“语义迁移优于逐帧复制”的可能性，但**不能推出两人持续走路在 H3 上必定做不到**。
+
+**假说 H4：条件链、帧长、缩放、工作流不同（可排除性核查，不是现有定因）。** 要离线看真正的 RefVideo 节点连线、positive conditioning、141f 有效帧、尺寸裁剪、采样器与 LoRA；不要因为 workflow 里有 LoadVideo 就假定 H3 收到了正确的参考条件。当前 C11 已有连接与执行记录，不足以断言连接丢失。
+
+**假说 H5：环境复杂度会放大偏差，但不是唯一原因。** C11 白地板失败不支持“只有高斯花花绿绿才造成失控”；也未证明复杂度完全无关。
+
+**本阶段判断：** 两种简单定论均不成立——“Prompt 一定无效”和“Prompt 写好就能精确跟踪 Blender”。过去研究确实有 Prompt 对显著动作生效的正向样本，也有参考视频在简单位置与遮挡关系上生效的外部 H3 例子；控制上限、输入冲突、代理语义和采样设置尚有待排查。
+
+### 10.5 新对话以前的交付界限
+
+- 本对话到此完成**初轮公开证据分类、原始来源核验与 Eric 历史/当前实验差异的理论研判**；没有新的 GPU 生成，没有取得新的轨迹对照数据。
+- 如果要进入下一轮，先由用户审阅本结论，离线核验人物图/Video1/Prompt 一对一绑定和有效帧/连线，然后决定唯一可检验问题；**不能直接把 C12 当作最佳 Prompt 执行**。
+- 若后续授权新实验，推荐把“灰代理是否一对一转换为两名真人”“人物与固定柱的相对位置/运动方向”“摄影机”分项 QC，而非一条片整体主观好坏；不要同时改 Prompt、几何、人物图片与相机。
+- LongTake 的 guide/guide+reference 和 Scenario H3 Max 属于不同技术通道；只能作为备选研究路线信息，不能在当前项目未经批准切换。
+- 仍有缺口：用户口述的更早“落体/控制词”实验尚未找到确证原件；H01 的 64 条盲审未完成；外部案例未独立逐帧复现，且绝无可直接迁移到 WAR-105 的“精确遵循率”。
