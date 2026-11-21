@@ -713,3 +713,29 @@ MiniMax 官方 Ref2VA 六段式：https://huggingface.co/MiniMaxAI/MiniMax-H3/bl
 - **逐组写入回读**：V0 18→22、V1 22→26、V2 26→30、V3 30→34，四组均 `PASS_READBACK`，各自 `run_V*/canvas_receipt.json` 存储新增节点 ID、画布 ID 与时间。再次 `canvas_get_state` 确认 34 节点，全部 `war108-V0..V3-{title,g1,edit,compare}` 16 个新增 ID 存在，旧的 G2/G2w 全部 ID 仍存在。
 - 验收后使用 Canvas Agent API 将 viewport 调整到 V0 实验段（x=120，y=5380，zoom=0.65），供用户自 V0 向下审阅 V1–V3。
 - **画布入口**：`http://canvas.localhost/canvas/xLMUasAgHWezkFDYIm0_2`。本轮仅媒体节点增量发布，视频原文件、旧实验、模型参数均未改。§22.4 / §22.8 记述的是**当时浏览器尚未连接的历史阻塞状态**，不再是当前状态。
+
+
+## 23. 用户补充：3DGS 瑕疵的真正暴露条件（2026-11-22；先做缺陷定位，未运行新 GPU）
+
+### 23.1 纠正前一轮“修复失败”的验收归因
+
+- 用户审阅 V0–V3 后反馈：“**编辑都成功了**”，但“瑕疵和细节”可能无法确认。重点不是任意物体看起来粗糙，而是**相机靠近场景边缘或实体物体时，高斯渲染出现明显的光斑**。
+- 这一区分非常重要：V0–V3 的 V1 用的是经过 H3 再生成、从较远处俯视的 G1 成片。用户指明的“靠近物体/场景边缘才出现的光斑”在 V1 测试画面中未被明确标注并证明存在，所以 **V1 只能认定“抽象材质重绘未产生明显可见变化”，不能得出“H3 无法修复真正光斑瑕疵”的结论**。早先 §22 把 V1 的修复目标判 FAIL，是就当时的宽泛 Prompt 目标而言；针对用户新定义的缺陷，应改为 **NOT_TESTED / 缺陷输入条件不足**。
+- V0 的明显照明修改和 V2/V3 的花朵替换仍是能力实证；但它们测试的不是 GS 边缘伪影，不能借此宣称 GS 修复成功或失败。
+
+### 23.2 现有 Eric 实证定位（仅 CPU 抽帧 + Agent 图像审阅）
+
+- WAR-105/S0 原始 3DGS 素材 A/B/C 机位联系图 `docs/validation/WAR-105/s0-gaussian-hybrid-yard-20261120/contact_A_B_C.jpg`，**B mid（底排中图）** 左侧前景屋檐与场景空白/灌木交界处，有大块不自然的发白、半透明、拉伸模糊区域。这是目前找到的**很符合用户“靠近边缘出现光斑”描述的候选瑕疵**，未证明是特定 GS 渲染机理；也不应视为现实的正常镜头光晕。已另存从既有拼图裁出的证据 `roi-artifact-audit-20261122/S0_B_mid_existing_edge_ghost.jpg` 及近景 2× `S0_B_mid_bright_boundary_roi_2x.jpg`。
+- WAR-105/S4 原生 3DGS 四条已存在的相机镜头（6s/144f/24fps），`A_push`（推进）、`B_pull`（拉远）、`C_pan`（摇）、`D_truck`（平移），现已从原有 Canvas 800×450 压缩预览 CPU 抽帧，`roi-artifact-audit-20261122/{A_push,B_pull,C_pan,D_truck}_filmstrip_6s.jpg`。左侧屋顶—天空交界与边缘植被确有不完整/发白迹象，但普通镜头距离较远，**没有稳定呈现 S0 B mid 那样足够明显的大块光斑**。因而它们尚不是理想的“有清晰待修复 ROI”输入视频，不能直接用来重复 H3 以测试光斑清理。
+- 两种素材都应保留同一相机运动中的原始帧作为完整证据；不能仅用 CPU 放大的压缩图推断像素级缺陷面积、空间外延或已完成实际 H3 修复。
+
+### 23.3 新的目标定义与更有效的最小验证
+
+**目标不是“把整个庭院变漂亮”，而是消除随相机接近而暴露的非真实 GS splat 光斑、白色半透明片、拖影/漂浮区域，同时保留未损坏的屋檐、石桥、竹篱、植物和相机视差。**
+
+1. **R0-close / 先见缺陷，再提交生成**：优先复用 S0 B mid 这一局部**作为已知瑕疵方位线索**；从原生 Blend/PLY 只读核查机位，设计独立、干净的 5–6 秒 Blender GS-only 测试镜头。可从较远的可辨布局逐步靠近屋檐/树叶/石桥等，确保出现持续至少一段时间且足以肉眼定位的白斑，再离开。只做新镜头和新输出，绝不覆盖 S0/S4/G1/G2/V0–V3；在新 GPU 或 Blender 渲染前先遵循 Hive 当前资源规则。单独保存相机 XYZ/FOV、原始帧、视频、SHA、明确 ROI 的时点与范围；若当前已有完整原始 GS 视频足够呈现瑕疵，优先直接复用而不重渲。
+2. **V4 / 一次 H3 明确视频编辑**：在上述源片具备真实缺陷后，才将原始 GS 缺陷视频（而非已被 H3 修过一次的 G1）作为唯一 `<Video 1>`，六段式 `[video editing]` 明确编辑**可见的光斑/边缘涂抹状漂浮物**：`remove unnatural bright semi-transparent gaussian splat blobs/smears at the roof–foliage boundary as the camera approaches; reconstruct visually coherent roof edges and surrounding vegetation; preserve the existing geometry, framing, camera trajectory, natural daylight and timing`。原有模型参数优先沿用已验证基线，单条新 Seed/Workflow/输出隔离。
+3. **严格 QC**：同时间点对比原始 GS 与 H3，在“光斑出现前/光斑最明显/离开后”至少三点逐帧或连播审阅。分别标 **defect removed / defect persisted / environment drift / hallucinated geometry / temporal flicker**；不能用整帧平均亮度下降代替修复成功，也不能用看起来更美丽或改变色调冒充填补真实屋檐、树叶或遮挡边界。
+4. **条件分叉**：若 V4 光斑能去除且背景稳定，才继续更复杂近物镜头；若光斑只是变暗、变成另一块漂浮斑或空间失控，则先采用干净目标外观图、局部掩膜/时序跟踪或上游 GS 清理，不反复堆“真实、漂亮”同义词。运动/运镜新测试只用于**暴露缺陷**，不扩张原来后置的双人 Blocking 和复杂摄影控制研究。
+
+**阶段状态**：本轮仅完成历史实证核对、CPU 抽帧和候选 ROI，**没有新 Blender GPU 渲染、没有 H3 ComfyUI 推理，也未新增画布节点**。V0–V3 仍保留，不改变历史结果。后续首先要确认源视频确实包含清晰、可复现的光斑，之后才有资格判断 H3 是否能修复。
