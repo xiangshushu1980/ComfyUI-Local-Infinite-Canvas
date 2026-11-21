@@ -488,3 +488,53 @@ MiniMax 官方 Ref2VA 六段式：https://huggingface.co/MiniMaxAI/MiniMax-H3/bl
 - **对照**：docs/validation/WAR-108/run_G2w_weak_background_20261121/G1_vs_G2w_comparison.mp4，SHA256 f6eedb747c78fc7f7c3faadc90c89cba2e22185eb23fb75119aa73a7de695442。实验同目录保存 Prompt/diff、workflow/request、submit/history、outcome、日志、lease receipt、接触表、Canvas receipt。
 - **Canvas**：http://canvas.localhost/canvas/xLMUasAgHWezkFDYIm0_2 独立 G2w 区新增标题、G1、G2w、同步对照四节点，读回 14→18 成功；原节点不动。
 - **待验收**：运行成功不代表弱参考成功。需要用户判断瑕疵减少、布局/尺度保持、人物路径与镜头以及跨帧背景稳定性。G3/G4 未运行；不自动重复 GPU。
+
+## 20. H3 参考视频编辑玩法｜官方优先、社区次之的独立调研（2026-11-21；研究阶段，不运行 GPU）
+
+### 20.1 研究目标与结论边界
+
+用户正式反馈 **G2w 不起作用**，和 G2 一样未看到高斯瑕疵改善。暂不试具体树木或逐点修复、不要立刻换模型或输入图；先深入研究 H3 如何将 **已有视频作为被编辑对象**，改变画面风格、替换物体、修改背景。此时的目标是弄清可行的编辑手段和语义，不是验证复杂运动/运镜、场景 GS 原始几何或新的 GPU 方案。
+
+**核心发现：** G1/G2/G2w 的 summary 都以 [reference generation] 开头，把 Video1 描述成动作/空间/摄影视觉指导。而 H3 官方区分 [reference generation] 与 [video editing]：当参考视频是**直接修改的源素材**，summary 应为 [video editing]（可与 [reference generation] 组合），并明确写 The target video is an edited version of <Video 1>. 如果 Video1 只提供运动、节奏或构图，则仍是 reference generation。此区别是**官方提示词/任务意图定义**，不能推断两者在本地使用不同扩散网络或保证视频编辑成功：两者可能都通过同一个 Ref2VA 节点。官方文档：https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md （summary task type、retention_analysis 和 Video 引用规则）。
+
+### 20.2 官方已证的能力与可核对的案例
+
+1. **MiniMax 原厂模型研究博客（官方）** https://www.minimax.io/blog/minimax-h3 ：明确采用 generalized reference and editing，引用关系通过自然语言表达，包括视频编辑、视频动作参考、人物/场景多模态组合。该内容属于能力说明，不能代替当前庭院实测。
+2. **MiniMax Code 官方产品文档** https://code.minimax.io/tools/minimax-h3-video ：官方写明可通过输入已有视频更换背景，须说明「替换成什么」以及「人物运动、光线方向、构图等哪些内容保留」，而不只写变漂亮；同时可编辑服装、道具、背景。
+3. **MiniMax 官方六段式规范** https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md ：
+   - summary 需先标明 [video editing] 或 [video editing + reference generation]；编辑原片的开头应直述 The target video is an edited version of <Video 1>.
+   - subject_definitions 对场景、物体等可见内容用 Subject；Video1 说明是直接编辑的源片，不用 Video 标签代替场景对象。
+   - retention_analysis 指定可见内容的 fully_preserved/partially_preserved/attribute_transfer/weak_reference，明确哪些对象保留哪些变化。weak_reference 是宽泛相似，而非参数化的修改强度。
+   - detailed_description 开头可明确目标视觉风格，逐镜头说明改变发生的位置、时间和保留状态。
+4. **原厂 GitHub/HF README** https://huggingface.co/MiniMaxAI/MiniMax-H3 ：公开的 Ref2VA 案例是一段男子抱羊视频的台词/嘴型编辑，六段式使用 [video editing + audio reference + audio reuse] 且 Video1 作为编辑源。该案例证明官方正视视频编辑任务，但**不是背景改写的直接实测**。
+5. **官方案例的第三方索引（来源为官方宣传，二次整理并非原厂站点）** https://minimaxh3.app/showcase/video-editing 和 https://github.com/ecomimagelab/awesome-minimax-h3-prompts ：列出猫→狗、日变夜、绿幕换场景、窗外景物换 Image1、同时替换报纸/沙发/眼镜等案例。**官方营销内容经第三方转录，不等同有工作流、输入/输出 SHA 的可复现实测**。对本任务最有价值的是「日变夜（整体视觉变化）」「窗外风景替换（图片外观）」「绿幕环境替换（有明确待替换区域）」；但不能将绿幕方案直接推广到有丰富纹理的 3DGS 庭院。
+
+### 20.3 社区可复核案例：按证据等级排列
+
+- **H3 真实社区操作：Reddit 作者提供完整 six-part、默认 ComfyUI 与演示视频** https://www.reddit.com/r/StableDiffusion/comments/1vp9nvj/pushing_minimax_h3_v2v_to_the_absolute_limit/ ：输入参考影片+恐龙图+夜间房屋图。作者定义房间 Subject 的**布局/门位置来自 Video1**，但**灯光/夜间色板来自 Picture2**；Summary 为 [video editing + reference generation]，detailed_description 明确白天变夜间、人物变恐龙。比单纯 weak reference 更像明确的有目标外观的编辑。其 Prompt 有个非官方 marker「reference」用于 Subject3，不能盲目照抄，须按官方固定 marker 规范重新实现。
+- **ComfyUI 社区示例与工作流说明** https://comfyui.nomadoor.net/en/basic-workflows/minimax-h3/ ：专设 Video Editing，写明 ref2va 可把输入视频当待编辑源，Prompt 直接说 remove person、change visual style；也提供 mask/SAM3.1 的局部物件替换方案。其输出图和示例有参考价值，但不是经本项目复测。
+- **Reddit 独立创作者角色+背景改变** https://www.reddit.com/r/comfyui/comments/1xcxdz5/i_tried_ai_character_swapping_with_minimax_h3_in/ ：表示在保留动作的同时改环境，提供教程/工作流素材，属于自述实测；未从该帖子独立量化几何保持。
+- **Runware H3 供应商示例** https://runware.ai/docs/models/minimax-h3/guides/editing-video ：提供源视频 + Prompt 的白天→夜间重光照、咖啡杯换冰抹茶例子；形式为清楚的「replace X with Y / keep motion, camera, rest unchanged」；供应商文档是示例与设计原则，并非 Eric 本地实测。
+- **局部可控替换** https://www.youtube.com/watch?v=L5mreKEfyTw ：社区展示 Ref2VA + SAM3 跟踪 mask 的对象替换。说明有必要时可使用空间局部编辑，但已超出本轮「不逐项列举、先全局改变画面」的目标。
+- **另一社区工作流** https://github.com/LarryQian/ComfyUI-MiniMaxH3-Contex-Loop/blob/main/example_workflows/README.md ：视频参考驱动现有演奏者动作同时删除源卡片/水印的实验；属于项目描述的实验性范例，不宣称跨场景已验证。
+- **非官方实务指南** https://github.com/ethanfel/ComfyUI-MiniMax-H3-Guide/blob/main/REFERENCE_MEDIA_PRACTICAL_GUIDE.md ：建议白模可以只传递构图与运动，忽略未完成的纹理/造型，适合背景草稿思路，但不证明能让高度细致的 3DGS 背景自动重绘。
+
+### 20.4 可迁移方法分类（暂不批准方案或 GPU）
+
+**I｜全帧视频编辑 + 明确目标变化**：将 Video1 定义为 source video for target edit；summary 标注 [video editing + reference generation]，明确整体目标，例如把庭院场景的光照/视觉风格转换到某个*确定的新表现*，并锁定桥/石路/围栏/演员位置/尺度/镜头。适合首先回答「H3 对这个 Video1 的背景是否能够改变」，而非要求模型自主识别所有 GS 错误。
+
+**II｜视频编辑 + 新外观图片**：Video1 是空间/时间结构源，另一张可靠且足够清晰的目标风格图明确提供希望得到的新外观，人物图仍为身份来源。最贴近社区房间变夜景案例；会改变输入变量，需要后续单独授权，且目标图片有可能引入结构漂移。
+
+**III｜明确对象替换/添加/删除**：Prompt 清楚说 replace / remove 某个物体，强调其它内容保持；官方/社区案例较多。可作为视频编辑机制的简单能力验证，**不是目前海量 GS 场景主要自动修复手段**。
+
+**IV｜Mask 区域编辑**：SAM3.1 或人工区域掩膜配合 Ref2VA，保留未编辑区域。仅在必须修某类较大、可稳定分割对象时考虑，工作量、遮挡、时序代价较高，不能提前作为大规模 GS 默认方案。
+
+### 20.5 下一轮研究前先确认的风险与开放问题
+
+- **最重要**：G1 已成功白模代理→真人，G2/G2w 背景未改，可能是 [reference generation] 任务语义、双重同源背景输入、复杂背景缺乏明确目标、或模型偏向保护已有外观的组合；现不能分别证明哪个单独造成失败。
+- **不应夸大官方标签**：[video editing] 是官方建议的意图声明，**不是证据证明切换某个独立编辑模型/原生 mask 或可调参考权重**；下一步须核对当前 Eric MiniMaxH3ReferenceToVideo 节点如何处理 Video1 与 image 条件，避免把语言标记误当工作流开关。
+- **能改变 ≠ 自动识别并修复瑕疵**：日夜、对象替换有明确“新目标”，GS 破纹理修复是一组没有明确定义的跨帧缺陷，属于更难任务；可能仍需要目标风格图、3DGS 专用算法或前处理。
+- **可扩展性判断**：最希望的是一个视频级「场景统一视觉编辑」Prompt，不依赖逐个手工圈瑕疵；如果不能驱动，则考虑与目标风格图结合；只有必要时才过渡到局部对象编辑。
+- **保持目前边界**：用户要求先独立研究官方/社区参考视频玩法，**不形成即刻执行的 H3 提交**。G3/G4、复杂运动/运镜继续暂停。G1/C12/G2/G2w 的实验和证明均原位保留。
+
+**建议后续继续研究问题**：「在 H3 Ref2VA 同一视频输入下，哪些 prompt 任务定义和明确改动目标能改变全帧风格，同时锁住空间？」先核对官方案例源、社区正反证据和 Eric ComfyUI 节点实际条件处理，不直接跑更多 GPU。
