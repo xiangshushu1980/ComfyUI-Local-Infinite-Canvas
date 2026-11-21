@@ -1,0 +1,14 @@
+{
+  "group": "gaussian",
+  "projectId": "xLMUasAgHWezkFDYIm0_2",
+  "before": 6,
+  "after": 10,
+  "nodes": [
+    "war108-showcase-gaussian-title",
+    "war108-showcase-gaussian-blender",
+    "war108-showcase-gaussian-h3",
+    "war108-showcase-gaussian-compare"
+  ],
+  "status": "PASS_READBACK",
+  "at": 1795270434.6261835
+}

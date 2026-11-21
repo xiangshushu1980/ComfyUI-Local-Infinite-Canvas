@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-21T14:13:30.294309+00:00",
+  "leaseAbsentAfterRelease": true,
+  "lease_id": "a88da405-1158-45dd-b2a7-e853213a80c2",
+  "owner": "canvas-lab-chatgpt-dcr-WAR-108-GAUSSIAN-OFFICIAL-SIX-PART",
+  "queue": {
+    "pending": 0,
+    "running": 0
+  },
+  "releaseOutput": "租约 a88da405-1158-45dd-b2a7-e853213a80c2 已释放（2026-11-21T14:13:30.101218977Z）\n"
+}

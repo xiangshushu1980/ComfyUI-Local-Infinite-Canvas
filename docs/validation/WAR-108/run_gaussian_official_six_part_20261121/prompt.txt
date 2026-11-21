@@ -1,0 +1,29 @@
+subject_definitions:
+<Subject 1> is the adult woman with short curly dark hair, a green cardigan, and a muted purple top from <Picture 1>. Her on-screen placement, body facing, apparent size, and forward walking movement throughout <Video 1> are represented by the SHORTER LEADING grey human-shaped stand-in on the garden path.
+<Subject 2> is the adult man with close-cropped dark hair, a navy overshirt, and a pale T-shirt from <Picture 2>. His on-screen placement, body facing, apparent size, and forward walking movement throughout <Video 1> are represented by the TALLER FOLLOWING grey human-shaped stand-in on the garden path.
+<Subject 3> is the outdoor Japanese-style garden courtyard shown in <Picture 3> and <Video 1>: stepping-stone walkway, small arched stone bridge, bamboo fence, shaped trees, grass, rocks, and bright pink flowering shrubs. <Picture 3> provides its realistic surfaces, vegetation, colors, and visual appearance.
+<Video 1> is a continuous moving reference shot within this same garden, showing two grey stand-ins on distinct paths through <Subject 3>. It provides their time-varying positions, scale, facing, spacing and walking directions relative to the garden features, with a reference for the shot's camera composition and temporal progression.
+
+summary:
+[reference generation] Generate one continuous realistic live-action shot in <Subject 3>, with exactly two adults, <Subject 1> and <Subject 2>, naturally walking forward away from the camera through the garden. Transfer each person's face, body and clothing appearance from their corresponding picture onto one moving grey stand-in in <Video 1>, one for one. The shorter leading stand-in becomes the woman and the taller following stand-in becomes the man. Their movement paths, orientation and progress through the garden follow their respective stand-ins throughout <Video 1>. Use the camera shot in <Video 1> as a weak reference.
+
+retention_analysis:
+<Subject 1> (visible in [Shot 1] throughout): attribute_transfer - Use the woman's face, hairstyle and clothing from <Picture 1> on the shorter leading stand-in's positions, orientation, apparent size and continuous walking path from <Video 1>; show one natural human woman at that stand-in's location over time.
+<Subject 2> (visible in [Shot 1] throughout): attribute_transfer - Use the man's face, hairstyle and clothing from <Picture 2> on the taller following stand-in's positions, orientation, apparent size and continuous walking path from <Video 1>; show one natural human man at that stand-in's location over time.
+<Subject 3> (visible in [Shot 1] throughout): partially_preserved - Recreate the same Japanese garden space from <Video 1>, drawing its realistic textures and environment appearance from <Picture 3>. Keep the stone path, bridge, bamboo fence, pink flowering shrubs, greenery and their relative layout coherent as the people move.
+<Video 1> (continuous [Shot 1]): partially_preserved - Follow the timing and spatial progression of the two reference stand-ins, including each one's changing position, facing, distance to the garden landmarks and relative ordering. Use the camera shot in <Video 1> as a weak reference.
+
+detailed_description:
+A realistic outdoor daytime shot in the Japanese courtyard of <Subject 3>. The video reference is a moving spatial guide to the placement and travel of two people in this exact garden; the source grey stand-ins are rendered as their corresponding realistic humans. The garden has a curved stepping-stone path bordered by plants, stones and flowering bushes, a small arched bridge toward the left side, and a bamboo fence beyond the garden.
+
+[Shot 1] Begin with one continuous elevated view of the stone garden, informed by the camera shot in <Video 1>. The shorter grey stand-in farther along the path is now <Subject 1>, a realistic woman from <Picture 1> in a green cardigan. The taller grey stand-in following the same journey is now <Subject 2>, a realistic man from <Picture 2> in navy. There are exactly two people, one realistic person at each corresponding proxy position. Their initial locations and their apparent heights relative to the stone path, bridge, garden shrubs and fence follow the respective stand-ins in the source video.
+
+Over the opening and middle of the shot, the woman and man walk along their own routes from <Video 1>, progressing forward through the same garden. Each follows the screen-space displacement, body-facing direction and relative path position of their corresponding stand-in, rather than exchanging tracks. Their bodies have natural footfalls, soft arm movements, and relaxed weight transfers. The distance between the two people and the order in which they pass nearby path stones, greenery and flowers follow the evolving reference scene. The elevated camera composition and its movement use <Video 1> as a weak reference.
+
+From the middle to the final frame, both people continue progressing along the distinct paths depicted for them in <Video 1>, walking away from the camera. The same stone bridge, pink blossoms, bamboo fence, and garden layout remain consistent as the people advance. The woman retains her green clothing and the man his navy clothing. Maintain coherent natural human walking while transferring the timing, placement, facing and visible travel pattern of the source stand-ins. The action is a single uninterrupted shot.
+
+overall_soundscape:
+Quiet garden ambience and soft natural footsteps on stepping stones.
+
+non_diegetic_music:
+N/A

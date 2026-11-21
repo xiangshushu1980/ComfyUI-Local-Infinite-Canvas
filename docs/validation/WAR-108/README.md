@@ -1,6 +1,6 @@
-# WAR-108｜H3 Ref2VA × Blender 白模视频参考：证据索引与根因排查 v0.5
+# WAR-108｜H3 Ref2VA × Blender 白模视频参考：证据索引与根因排查 v0.6
 
-更新：2026-11-21｜机器：Eric｜状态：官方与历史研究见 §10–§11；用户已授权一次新 H3 对照，生成成功、归档与初步视觉判断见 §12，精确运动与前后角色关系仍待审阅。
+更新：2026-11-21｜机器：Eric｜状态：官方与历史研究见 §10–§11；白地板六段式成功对照见 §12；用户随后授权在高斯 3DGS 庭院按相同方法生成一条并新建画布，H3 成功、两组视频已发布至独立新画布，具体证据及初步限制见 §13。
 父任务：WAR-105（3DGS 场景与 S6 H3 验证）；相关任务：WAR-33（H3 官方 Skill/Prompt/Reference 复用研究）。此文为 WAR-108 唯一研究正文；冻结视频、Prompt、JSON 与 Blend 仍留原目录，不复制或覆盖。
 
 ## 1. 问题与任务边界
@@ -290,3 +290,35 @@ https://github.com/mark9009/ComfyUI-H3-LongTake
 5. **单次结果不能代表稳定率**。输入、采样器不变时，完整 Prompt 改写与输出改善相关；无法据此归因某句、某 marker，也不能排除普通 Ref2VA 的精细运动控制边界。
 
 **下一步建议：** 用户先观看 Blender/H3 同步视频；如仍有顺序或轨迹偏差，优先离线核查冻结 Blender 两人 Root 与镜头投影、辨认运动方向，再决定是否有必要下一次 H3。没有授权第二条生成。
+
+## 13. G1｜按成功六段式复跑 3DGS 高斯庭院并建立独立画布（2026-11-21，v0.6）
+
+**用户决策与授权：**用户确认 §12 白地板 H3 结果“非常好，这就是我们想要的”，随后明确要求按同样方式使用此前高斯庭院渲染参考再生成一条，并将参考与结果放到一个新的 Canvas Lab 画布。本节为新一轮独立授权；未自动追加其他 H3 生成，也未修改旧 C2/C11 或既有 Prompt、图片、视频。
+
+### 13.1 输入与方案
+
+- **底本**：WAR-105 S6-C2 的真实庭院 3DGS Blender 预演，`/home/sean/projects/ComfyUI/input/WAR105_S6_C2_video1_neutral_141f_24fps.mp4`，SHA256 `4ae444886c9d8c36e23bebb56c5ef6cb2e5d76739c4d77ff3a6b41cc96a21dc5`。
+- Picture1 绿衣女 `0db06fb77dee17283b43addd4b1a22da179560be096d1711e2970995d3ad5957`；Picture2 蓝衣男 `d9ea2cfa7691f3c0352555e5635c8963e49031271a7bfa6787a4efb0d151d6e8`；Picture3 无人物庭院 `71c80efaf9737115dfea9af6572d2b1b78c0d5ac7ce717b8867ddbe6fca195c6`。均与 C2 冻结清单一致。
+- **Prompt**：使用 §12 成功经验，完整六段式的 `[reference generation]`、主体外观与各自灰模运动一对一关系、`attribute_transfer/partially_preserved` 关系标记、完整开中末运动描述，且场景外观主要来自 Picture3；镜头仍为 Video1 弱参考。正文在 `run_gaussian_official_six_part_20261121/prompt.txt`，本轮没有使用 Add Guide。
+- **工作流**：克隆 WAR-105 C2 `h3_run_C2/workflow.json`，只更改 Node5 Prompt 和 Node15 新输出路径；两个人物图、庭院图、141f Video1 的文件名与 SHA 不变。1024×576、24fps、141f、8 steps、seed 34001。已冻结 `execution_freeze.json`、`workflow_execution.json`、`request.json` 与其它运行记录。
+
+### 13.2 GPU 运行与成片证据
+
+- 单次真实 ComfyUI Prompt ID：`c35e6364-2e5c-4884-9488-3fea755d7448`；`history.json` 为 success，SaveVideo 节点 15 真输出。独立 Hive gpu:0 租约已获取、续期且在运行终态后释放；提交后 ComfyUI 队列已回零。
+- **H3 新片**：`/home/sean/projects/ComfyUI/output/WAR-108/gaussian-official-six-part/G1_gaussian_official_seed34001_00001_.mp4`，SHA256 `69a9f9505a6b6e4c37ed4950b2a915b914f1a1cf6b87a69ea19cdaec2de3a189`；ffprobe 1024×576、24fps、141f、5.875秒。
+- **同步对照视频**：`/home/sean/projects/ComfyUI/output/WAR-108/gaussian-official-six-part/G1_gaussian_vs_Blender.mp4`（左 Blender、右 H3），SHA256 `7b95668c0f5a9c38559c881847ddc948af18e4032020ff7809278c7c3471392d`。运行证据与抽帧图片、画布回读 receipt 存在 `docs/validation/WAR-108/run_gaussian_official_six_part_20261121/`，所有原片留存于 ComfyUI input/output 并保持不动。
+
+### 13.3 抽样观察及限制
+
+- **两名真人替换可见成功**：0–5 秒的抽样图中两人均以真人外观出现，灰色代理未见残留；没有证据称所有 141 帧已人工逐帧验收。
+- **高斯场景及方向保留**：桥、石板路、粉色花木、竹篱笆等空间结构基本维持，整体仍是高位单镜头，两人向画面远处行进。和 C2 老版相比，不再把重点局限于人物外貌，而是有明显的一对一视频空间参考表现。
+- **两条屏幕轨迹大体接近**：在对照抽样时点，真人与左右两条灰模轨迹相对路径和植被位置的关联基本一致，前后遮挡和人物间距也有近似表现；但**尚未量化脚点像素误差**，不能称逐帧精确锁定，更不能凭单 seed 声明可靠成功率。
+- **角色领先关系待独立确认**：新片常见蓝衣男位于左侧偏远、绿衣女位于右侧偏近，这接近灰模的画面分布，但和文字“女性领先、男性跟随”的世界路径定义未做 Root/Camera 几何核对。须将屏幕前后与沿路径真实领先分开判断。
+
+### 13.4 新画布
+
+- 用户要求**新建独立项目**，已由现有 Canvas Agent `site_navigate('/canvas?mode=new')` 在 Eric 当前连接的用户浏览器新建，实际项目 ID `xLMUasAgHWezkFDYIm0_2`，界面名称“无限画布 4”；入口 `http://canvas.localhost/canvas/xLMUasAgHWezkFDYIm0_2`。
+- 使用正式 Canvas Agent `canvas_apply_ops` 发布，并回读确认 `projectId` 一致，**10 个节点**：白地板标题与三个视频（Blender / 新 H3 / 同步对照），高斯庭院标题与三个视频（Blender / 新 H3 / 同步对照），另加旧 C2 真成片及 Picture3 庭院原图。正式内容是本机视频缩略编码供画布播放，metadata 保留真实原片 SHA；`canvas_white_receipt.json`、`canvas_gaussian_receipt.json`、`canvas_old_c2_receipt.json`、`canvas_picture3_receipt.json` 可回读。
+- Web/Canvas Agent/Gateway 三项基础服务均 active，ComfyUI 已无运行或待运行任务；没有为了发布重启服务，也没有操作旧画布节点。
+
+**后续：** 用户直接在独立画布观看两组可播放完整视频。若要对高斯版按成功标准进行“路线完整度”最终验收，建议先离线核对 Blender Root/Camera 每帧脚点投影和各自人物角色路线，必要时再讨论授权下一条视频；本轮没有获得自动批量生成授权。
