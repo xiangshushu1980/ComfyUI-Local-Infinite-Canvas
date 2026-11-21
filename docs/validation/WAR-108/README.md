@@ -448,3 +448,31 @@ https://github.com/mark9009/ComfyUI-H3-LongTake
 - **用户直接观察**："至少我看到视觉上有问题的部分它都没有修，实际上两个看起来没有区别。"（G1/G2 并排审阅后）。
 - **结论**：G2 通用场景再诠释 Prompt **未观察到可辨认的瑕疵修复收益，按本轮视觉修复目标未通过验收**。这是针对 G2 这次输入/Seed/Prompt 的实测反馈，不代表 H3 无法通过更具体的指令修复，也不代表其它种类场景无效。未逐 ROI 定量或全帧确认，故不声称像素完全一致。
 - **执行决策**：暂停沿 G2 Prompt 继续叠加 G4 风动，也不重复跑仅替换同义形容词的 GPU 实验。保留 G1/G2 冻结证据。下一步先离线核实用户指出的具体瑕疵与其是否出现在 Picture3 / Video1 中，再准备 **G2b：极少量、明确可视对象和修复目标的局部语义**，与 G1 固定输入对照；必要时判断应由上游 3DGS / Blender 修复。任何新 H3 生成仍需用户单独授权。
+
+## 18. 在线检索：背景弱参考与视觉重生成方案（2026-11-21；只研究，未运行 GPU）
+
+### 18.1 对 G2 的归因限制
+G2 真正只将 `retention_analysis` 的 Subject 3 改成「naturally reinterpreting and completing」，但 `subject_definitions` 仍把 Picture3 的高斯图像作为 realistic surfaces、vegetation、visual appearance 来源，`detailed_description` 仍强调 exact/same garden、具体石桥/花木/围栏；这可能让模型继续强烈依赖输入高斯外观。G2 未见改善只能否定这一条单句策略，**并未充分测试一致的「背景弱参考、重生成外观」语义组合**。这个机制是待检验假说，不是 H3 内部权重已知事实。
+
+### 18.2 官方依据
+MiniMax 官方 Ref2VA 六段式：https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md
+- `weak_reference` 意为只保留 broad similarity in style/category/composition/atmosphere；`partially_preserved` 是部分特征改变。
+- `[reference generation]` 适用于参考图/视频作为人物、场景、动作、镜头生成指导，而非直接像素编辑。
+- 同一引用 Label 在所有六段中语义应一致。官方 marker **不是可测的图像条件强度滑块**，弱参考也可能损失空间忠实度。
+
+### 18.3 外部技术参考与边界
+- NVIDIA GenAI Creator Toolkit 07 Playblast to Video: https://github.com/NVIDIA/NVIDIA-GenAI-Creator-Toolkit/blob/main/workflows/07-video-to-video/README.md ；3D render→Depth+Canny→独立 Style Image→Wan2.2 Vid2Vid，分离结构和外观；官方全量环境推荐 32/48GB 以上 VRAM，不应直接假定 4090 可在当前环境高效复现。
+- Wan VACE 文档：https://huggingface.co/docs/diffusers/api/pipelines/wan ；支持 depth/pose/sketch 等 control-to-video 与 inpainting、video-to-video；属于替代路线，不代表 MiniMax H3 同样支持这些精细条件。
+- 3DGS 专项：ArtifactWorld https://fyting.github.io/ArtifactWorld/ ；GSFixer https://proceedings.mlr.press/v306/yin26m.html ；研究使用空间/视频扩散先验修复 Gaussian 缺陷，说明无像素标注的可扩展修复方向存在，但与当前 H3 Prompt-only 能力不同。
+- 结构与外观控制的研究：https://openaccess.thecvf.com/content/ICCV2023/papers/Esser_Structure_and_Content-Guided_Video_Synthesis_with_Diffusion_Models_ICCV_2023_paper.pdf 。结构约束强弱与外观重绘存在权衡；不能假定「弱化背景」无成本。
+
+### 18.4 建议下一候选（只方案，待用户授权）
+**G2w｜Weak-background reinterpretation**：
+1. 继续三个 Subject，不拆桥、树、草等非拍摄主体。
+2. Picture1/2 人物外观与 Video1 的代理/运动/时间/镜头弱参考保留成功 G1 原文。
+3. 同时调整 `subject_definitions`、`summary`、`retention_analysis`、`detailed_description` 的**同一组背景职责语义**：Picture3 仅作为庭院类别/场景识别/大致外观的 weak reference；Video1 保留地标相对布局和演员路径的空间指导；H3 生成真实户外照片式场景材质/植被细节，不强调 repair/GS/noise/具体缺陷。
+4. 重点验证弱化外观是否给 H3 留下重绘空间，是否造成桥/路径/篱笆/演员相对关系偏移。
+5. G2w 是**一项背景职责重定义**而非单句细项微调；不能归因于单一 marker。暂不添加自然风、水流、额外场景图或改其他采样参数。
+6. 若 G2w 背景仍不变，则优先尝试“将 Picture3 替换为非高斯瑕疵的独立真实化风格/场景图”或明确区分布局控制与视觉外观参考；这是**输入方案变化**，须另提实验并授权。若空间明显漂移，说明弱背景与布局约束有冲突，应改走结构控制/上游处理，不继续盲目堆形容词。
+
+**当前状态：** G1 Golden Baseline 仍冻结；G2 用户视觉验收失败；G2w、G3、G4 均未执行 GPU。先与用户讨论方向。
