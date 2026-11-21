@@ -538,3 +538,105 @@ MiniMax 官方 Ref2VA 六段式：https://huggingface.co/MiniMaxAI/MiniMax-H3/bl
 - **保持目前边界**：用户要求先独立研究官方/社区参考视频玩法，**不形成即刻执行的 H3 提交**。G3/G4、复杂运动/运镜继续暂停。G1/C12/G2/G2w 的实验和证明均原位保留。
 
 **建议后续继续研究问题**：「在 H3 Ref2VA 同一视频输入下，哪些 prompt 任务定义和明确改动目标能改变全帧风格，同时锁住空间？」先核对官方案例源、社区正反证据和 Eric ComfyUI 节点实际条件处理，不直接跑更多 GPU。
+
+
+## 21. H3 Video Editing 深入核查｜官方语义、社区方法、Eric Ref2VA 源码与最小验证（2026-11-21；纯研究）
+
+### 21.1 本轮范围与证据结论
+
+- 用户指定仅研究，**无 GPU、无 ComfyUI 提交、无 Canvas 发布、无 G1/G2/G2w 冻结实验改动**。本节是 §20 的核验与实验方案深化，不覆盖 §12–§19。
+- **官方明确**：`reference generation` 表示视频只提供人物/场景/运动/镜头指导，不是源片编辑；`video editing` 表示直接修改现有 Video1。官方要求编辑任务 summary 以 "The target video is an edited version of <Video 1>." 开始；组合图参考可用 "[video editing + reference generation]"。这是一套任务意图与提示词格式，不代表本地 ComfyUI 自动切到独立的 video edit 模型。
+- **本地源码明确**：`MiniMaxH3ReferenceToVideo` 同一节点接收图片/视频/文本，没有 "editing mode"、编辑强度或区域锁定开关。输入视频编码成**参考条件**，生成端建立空 AV latent；不是原视频 latent 原位去噪，也不是逐帧 pixel-locked 视频处理。所以视频编辑能力是模型的**条件生成服从性**，需单独实测；`fully_preserved` 也不是像素钉死。
+- **既有实测**：G1 六段式成功实现白模代理→真人、场景构图参考，但 G2 与 G2w 的场景变漂亮/弱外观参考指令用户均认为没有明显改变；三者都以 "[reference generation]" 为任务类型，**没有检验编辑 G1 成片本身的能力**。
+- **研究判断**：优先区分 "明确的、容易验证的整体外观编辑" 与 "自动识别并修复 GS 瑕疵" 两个难度不同的问题。若前者通过，后者仍可能需要独立的干净目标外观图片/更强空间条件/3DGS 专项恢复。不得将广告示范等同稳定精度证据。
+
+### 21.2 官方一手资料（2026-11-21 在线核查）
+
+1. MiniMaxAI 官方英文规范：[VIDEO_PROMPT_WRITING_GUIDE_ref_en](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md)。`subject_definitions` 将人物/环境/道具抽象为 Subject，`Video 1` 负责编辑源片或整段时间结构；summary 任务类型需按真实输入职责选取；`retention_analysis` 的固定可见内容 marker 是 "fully_preserved / partially_preserved / attribute_transfer / weak_reference"。同一标签跨章节含义一致。视频编辑详细描述可根据编辑复杂度伸缩，不必机械遵守生成类 350–500 词建议。
+2. 官方 [H3 模型卡（case-Ref2VA）](https://huggingface.co/MiniMaxAI/MiniMax-H3)：粉衣男抱羊视频作为 "<Video 1> source video for editing"，summary 明确 "[video editing + audio reference + audio reuse]"，改变口型/对白并保持人物、布景、镜头；有原厂 Prompt/输出示例，**不是高斯/大场景重绘实证**。
+3. 官方 [MiniMax H3 研究博客](https://www.minimax.io/blog/minimax-h3)：架构主张将视频编辑、参考生成等任务合并到多模态上下文；可参考动作、摄影机与人物外观来源。属于能力/设计主张，不能推导对像素和轨迹的硬约束。
+4. 官方 [MiniMax Code H3 页面](https://code.minimax.io/tools/minimax-h3-video)：可描述要替换的人物、衣着、道具、背景，同时规定要保留的动作、方向、光照与构图。**强调同时写出 "改变什么" 和 "保留什么"。**
+5. [MiniMaxH3.app 非官方整理](https://minimaxh3.app/showcase/video-editing) 标注独立第三方，并称案例源自官方宣传（猫→狗、日转夜、绿幕更换背景、窗外背景替换、多元素变更）；属于**二次展示**，非本项目可复现的源码/输入 SHA 证据，不能将绿幕轻量背景替换外推到复杂 GS 纹理修复。
+
+### 21.3 社区案例与可迁移性
+
+| 来源/级别 | 实际任务及可核查内容 | 对 WAR-108 的价值 | 限制 |
+| --- | --- | --- | --- |
+| [Reddit 创作者本机实测（2026，源码 Prompt）](https://www.reddit.com/r/StableDiffusion/comments/1vp9nvj/pushing_minimax_h3_v2v_to_the_absolute_limit/) | 默认 ComfyUI Ref2VA，源视频 + 恐龙图 + 夜间房间图；`[video editing + reference generation]`；房间**布局/门位置取 Video1**，夜间色调/灯光取 Picture2，人物替换恐龙，明确原先开门时间 | **最佳可借鉴：空间/运动与外观来源分离**，不是通用 "weak_reference" 一词 | 作者自述与展示，非逐帧量化；Prompt 使用非官方 "reference" marker，应改用正式 marker |
+| [ComfyUI 社区 Video Editing 文档](https://comfyui.nomadoor.net/en/basic-workflows/minimax-h3/) | "Video Editing" 与 "Reference Generation" 都用 ref2va，工作流基本相同；源视频 + "remove the person / change the visual style"；另有 SAM3.1+mask inpainting | 与 Eric 同节点编辑意图吻合；支持先文字编辑，必要时才 mask | 非官方本地案例，mask 是**额外工作流**，不是 Eric 当前节点输入 |
+| [Reddit ComfyUI 角色/背景替换实测](https://www.reddit.com/r/comfyui/comments/1xcxdz5/i_tried_ai_character_swapping_with_minimax_h3_in/) | 本地运行作者称可保持源动作并替换角色/背景，提供教程/素材 | 进一步支持换内容、留运动的任务方向 | 作者同时报告快动作拖影、远景面部不清；未验证几何相对坐标 |
+| [Runware H3 供应商示范](https://runware.ai/docs/models/minimax-h3/guides/editing-video) | 源视频 + 明确修改：公园日转夜、咖啡杯换冰抹茶、添加道具；强调保留镜头和其它对象 | 推荐采用 "In Video1, change X to Y; keep A/B/C" 类正向目标描述 | 供应商示范/说明，不能视为 Eric 的服从率数据 |
+| [SAM3 区域跟踪与 H3 视频替换](https://www.youtube.com/watch?v=L5mreKEfyTw) | 社区展示车/物体跟踪 mask+替换 | 若全局编辑失败，局部替换可作为独立路线 | 比本轮更复杂，不作为首测 |
+| [NVIDIA Playblast→Video](https://github.com/NVIDIA/NVIDIA-GenAI-Creator-Toolkit/blob/main/workflows/07-video-to-video/README.md) | 其它模型用深度/Canny 保结构、独立 Style Image 定外观 | 解释为什么视觉外观与几何约束最好解耦 | **跨模型**，不证明 H3 当前节点已有相同控制接口 |
+
+**证据分层**：官方文档＝任务规范/示例；Reddit＝单人真实操作自述；供应商/第三方＝宣传或示例；Eric G1/G2/G2w＝本机冻结观察。不能据营销 "保留完全一致" 推断像素或 3D 运动百分百一致。
+
+### 21.4 Eric 现有 ComfyUI 工作流的静态检查（无执行）
+
+核查文件：
+- 输入证据：`docs/validation/WAR-108/run_gaussian_official_six_part_20261121/workflow_execution.json`、`run_G2w_weak_background_20261121/workflow_execution.json` 和各自 `prompt.txt`；源码 `/home/sean/projects/ComfyUI/comfy_extras/nodes_minimax_h3.py` 的 `MiniMaxH3ReferenceToVideo.execute()`（静态只读核验）。没有启动 ComfyUI。
+- G1/G2w 的 Node5 是同一个 `MiniMaxH3ReferenceToVideo`；Node1 模型均为 `minimax_h3_ref2va_pruned_int8_convrot.safetensors`；Node2 Qwen3-VL 32B 文字/图像理解；Node3 视频 VAE；Node4 音频 VAE；Node6 `minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors`；Node8 seed 34001；Node10 8 steps；Node5 1024x576、141f；Node14 24fps；Node15 输出视频。原工作流 Node16/17 人物图片、Node18 庭院 Picture3、Node19 LoadVideo → Node20 GetVideoComponents → Node5 `ref_videos.ref_video_0`；Node5 里没有连接输入视频音轨，不能无依据宣称原音频已被复制。
+- 源码路径：参考图片通过 `ref_items` 供 Qwen/CLIP，并在有 VAE 时写入 `ref_blocks`；参考视频做适配尺寸、限制帧数与 17k+5 网格，Qwen 端采用约 2fps 带时间戳的视频摘要帧，视频 VAE 端编码完整输入帧后作为 `minimax_refs` 每步参考条件；主输出 latent 用 `_empty_av_latent` 构建，**不是把 Video1 复制到输出 latent 作为硬底图**。
+- **可执行性判断**：本地具备将 Video1 当 edit source 并填入官方完整六段式 Prompt 的技术输入通路；不必改节点或换模型。由于 `summary` 类型和 `retention_analysis` 只作为文本交给 `clip.tokenize(prompt, minimax_ref_items=...)`，源码里不存在独立 Video Editing Mode 开关、strength 参数或局部 mask 入参；实际编辑保真力未知。
+- **关键输入歧义**：现有 Node19 Video1 是 `WAR105_S6_C2_video1_neutral_141f_24fps.mp4`，里面是**灰色代理人物 + 3DGS 庭院**。若声明“直接编辑 Video1”并同时要求“完整保留人物运动、灰模换真人、背景整体换画质”，就同时做**人物置换 + 场景重绘**，不是简洁的 scene-only edit 测试；原 gray proxy 还可能被模型当作要保留的源内容。
+- 冻结的 G1 最终成片可用作另一种 Video1（**只读引用，不覆盖**）：`/home/sean/projects/ComfyUI/output/WAR-108/gaussian-official-six-part/G1_gaussian_official_seed34001_00001_.mp4`，SHA256 `69a9f9505a6b6e4c37ed4950b2a915b914f1a1cf6b87a69ea19cdaec2de3a189`。此视频已经是两名真人，保留用户认可的 Blocking；首先只编辑其背景/光色有助于把“代理→真人”的干扰移除。**但源视频从 Blender 换成 G1，本身是输入方案变化，不能拿新输出对旧 G2/G2w 作只有标签变化的单变量归因**。
+
+### 21.5 可复用 Prompt 设计：先编辑目标，再定义保留项
+
+1. **Source first**：用 `<Video 1> is the source video for the target video edit.` 定义源片，不再把它描述为 merely weak camera/motion reference。
+2. **One observable change**：`[video editing] The target video is an edited version of <Video 1>.`，明确“原来的 X → 目标 Y”；初次选择**明显日→蓝调黄昏**而不是“更自然/更专业/弱参考”这类不易判定指令。真正检验 GS 瑕疵时，第二轮才改为对画面的材质/植物/石板连续性重建。
+3. **Preservation contract**：在 Subject 中保留女/男演员身份衣着、两人位置/动作时间、路径相对地标次序、石板路/桥/篱/花木相对布局和画幅；改变项独立归给场景 Subject 3 的光照/视觉表现。不得在另一段又写“源高斯所有材质必须忠实复刻”，避免同一资产承担冲突职责。
+4. **Fixed markers**：Subject1/2 可选 `fully_preserved`（只谈身份/运动职责），Subject3 为 `partially_preserved`（结构保持、光色改变），Video1 仅保留其完整 shot/time/movement role，按角色可使用 `fully_preserved`；不要把整段视频原始像素都要求 fully preserved，也不要使用社区非官方 marker `reference`。
+5. **Reference image only when needed**：先不喂原有带 GS 瑕疵的 Picture3；如果无图编辑能改变日夜但难以自动修复画质，再准备**独立、无 GS 伪影的目标外观图**，用 `[video editing + reference generation]`，Video1 控制空间/时序，Picture1 定目标光色/材质。这是下一轮另一次输入变量实验。
+6. **Audio responsibility**：若只传视频帧，不写 `audio reuse`；`overall_soundscape` 只描述重新生成的庭院自然环境声。需要原声逐段复制时，需另行明确接入配对音轨并以真实输出核验。
+
+**候选 A：Video1＝冻结 G1 真人成片；仅改整片“日光→蓝调黄昏”（完整六段式，待授权，未提交）。**
+
+    subject_definitions:
+    <Subject 1> is the woman in a green cardigan walking away from the camera in <Video 1>.
+    <Subject 2> is the man in navy clothing following her in <Video 1>.
+    <Subject 3> is the Japanese garden courtyard visible throughout <Video 1>, including the existing stepping-stone path, arched stone bridge, bamboo fence, trees, grasses, and pink flowering shrubs.
+    <Video 1> is the source video to be edited. It defines the single shot, camera framing and motion, the timing and paths of both people, and the relative placement and scale of the existing garden landmarks.
+
+    summary:
+    [video editing] The target video is an edited version of <Video 1>. Change only the garden shot's clear daytime lighting into a clearly visible cinematic blue-hour dusk with cooler sky ambience and soft residual warm light on the same surfaces. Keep <Subject 1>, <Subject 2>, their clothing, movement, pacing, apparent size and spacing, and <Subject 3>'s landmark locations, proportions, and shot composition as in <Video 1>.
+
+    retention_analysis:
+    <Subject 1> (throughout [Shot 1]): fully_preserved - Keep the same woman, clothing, apparent size, location, facing, and walking rhythm throughout the video.
+    <Subject 2> (throughout [Shot 1]): fully_preserved - Keep the same man, clothing, apparent size, location, facing, and walking rhythm throughout the video.
+    <Subject 3> (throughout [Shot 1]): partially_preserved - Preserve the geometry, recognizable objects, apparent proportions, landmark placement and occlusion ordering of the source courtyard; change its overall lighting and color appearance from daylight to blue-hour dusk.
+    <Video 1> (source editing, [Shot 1]): fully_preserved - Preserve the continuous shot duration, camera composition and motion, people trajectories, relative landmark positions and temporal progression as the structural foundation for a lighting-only edit.
+
+    detailed_description:
+    The target video has a cinematic, realistic blue-hour dusk color and lighting style, visibly distinct from the daylight source, while depicting the same courtyard and the same two walking people.
+    [Shot 1] The opening frame retains the elevated view, the stone path, arched bridge, bamboo fence, and flowering shrubs in their original positions. The woman in green and the man in navy occupy their source-video positions and continue their original walk away from the camera. The blue dusk illumination falls coherently across stone, leaves, fence, clothing, and ground. Across the middle and end of the same unbroken shot, keep the identical garden landmark arrangement, perspective, people scale, walking timing and camera movement. Only the overall time-of-day lighting and color rendering is transformed; the visual treatment remains consistent from frame to frame.
+
+    overall_soundscape:
+    Quiet, natural garden ambience with unobtrusive footsteps.
+
+    non_diegetic_music:
+    N/A
+
+**候选 B（随后才研究，非本轮执行）**：若 A 的全帧外观明显改变且空间保持可接受，再用同一 G1 视频源、相同模型/seed/采样参数，把唯一明确修改目标从“日转黄昏”改为“仍是白天，但石材、泥土、竹木、植物表面真实自然且连续；原高斯破损纹理、孔洞、飘点在时间上被合理重建”；预先选择 3–5 个可见异常 ROI，优先盲审。B 与 A 改变的是编辑目标语义，不证明标签本身影响；**A 能改变 ≠ B 能修复**。
+
+### 21.6 推荐的后续最小验证顺序（全部等待新的 GPU 明确授权）
+
+- **V0｜一次醒目视觉改变（优先；单条 H3）**：使用 G1 认可成片作为 Video1，先只接一个视频、不接三张 Picture（让 G1 自己承担人物和背景来源），官方六段式 `[video editing]`，目标是 daylight→blue-hour dusk，保持原镜头、空间、两个真人运动；沿用已验证 Ref2VA weights、LoRA、seed=34001、8 steps、141f、1024×576、24fps。全新 workflow 快照/输出路径，**不修改 G1/G2/G2w 文件或其工作流 JSON**。它检验“整片视频可否按明确指令改变外观”，而不是 GS 自动修复成功率。
+- **V1｜白天局部画质重绘（V0 通过后才考虑）**：同一 G1 源片，编辑目标改为自然真实的白天庭院材质和植物细节统一，空间与运动不变。要求先对照 G1 标定具体 GS 瑕疵 ROI；如果改变细节但地标漂移，判失败。若 V0 没动，**不建议立即 V1 重跑同义词**。
+- **V2｜目标风格图作为单独参考（若 V1 不动/需要更明确外观）**：另取干净、无 GS 瑕疵、具有期待风格的庭院图作为 `Picture 1`，任务 `[video editing + reference generation]`；Video1 决定空间/运动，Picture1 只决定新材质/色彩/氛围。谨防图片中的新物件误污染源布局；只在必要时考虑遮罩/结构控制。此方案改变输入，不与 V0/V1 视为同一条件。
+- **Blender 视频直接编辑（后置专项）**：原来的灰模+3DGS Video1 若需直接作为待编辑对象，应单独建“代理逐一换真人 + 明确场景整体改造”的流程，含额外演员映射消歧；不要与 V0 场景-only 实验混为一谈。
+- **G3/G4**：环境风吹、流水、复杂演员运动、复杂运镜继续暂停；水体存在性未确认不加入水。
+
+**V0 QC（预注册，不制造虚假的定量精度）**：
+- 修改生效：同一画幅至少多个连续时点出现明确蓝调黄昏色温/天空/表面光线变化，而非只是轻微饱和度波动；若几乎与 G1 一样，标记 FAIL。
+- 布局/尺度：桥、石板路、竹篱及两处稳定植被地标相对位置、遮挡顺序、尺寸关系没有明显重排；两演员无新增、无消失、不交换身份。
+- 动态/镜头：0s、约1.5s、3s、4.5s、结尾，以及完整连续播放，比较人物脚点在地标附近的相对移动、行动方向、主体屏幕比例、镜头高度/视角和背景纹理闪烁。若有明显回退，不能以改色成功代替总体验收。
+- 分离两个问题：A 改色成功而场景乱动，结论是“可改画面、不满足可控编辑”；A 完全不改，检查任务语义、参考条件、视频时长/原工作流连接，不直接判 H3 没有编辑能力；A 与后续 B 都改但 GS ROI 不改善，说明“外观风格转化 ≠ 自动 GS 修复”。
+- 保存：独立 request/workflow/Prompt、输入真实 SHA、输出 SaveVideo/history/SHA、两视频同步比较、用户视觉审阅、Hive lease 与耗时记录。任何提交都需用户本次独立授权。
+
+### 21.7 阶段决策与未证问题
+
+- **推荐先 V0 一条**，原因是可观察、单目标、最小额外媒资、能快速区分“尚未尝试 video editing”与“明确编辑仍不响应”；V0 不会破坏 G1 Golden Baseline。
+- V0 若通过，优先 V1；若 V1 静态材质仍不改，再考虑 V2 的干净外观参考。避免反复修改 `weak_reference` 词句。原始 3DGS 几何不会因 H3 视频编辑修复。
+- **未证**：强空间保持的跨帧稳定性、视频原音频复用、同 seed 稳定成功率、复杂摄像机/人物运动时的编辑保真率、无图情况下 GS 破洞自动补全能力、以及 H3 相关第三方示范的可复现性。
+- **状态**：研究/计划完成，实验 V0/V1/V2 均未执行。需先更新 WAR-108 下一步与资料索引；无需新 Issue、不动 WAR-105、WAR-33、不自动进入 GPU。
