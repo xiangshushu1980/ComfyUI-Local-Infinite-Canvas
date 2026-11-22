@@ -50,3 +50,7 @@
 2. 若仍优先 H3，下一轮选一张真正去掉白色高斯覆盖、具备合理屋顶、瓦片、叶片的干净目标关键帧（可由 Qwen 图像编辑或确定性局部修补制作），输入 Reference Picture，明确图片只提供视觉目标，Video1 继续控制空间/时间，再观察“白色覆盖是否消除且边缘跨帧稳定”。注意新增图片可能导致整体屋顶/树木布局变化。
 3. 更精确可控的路线是先研究局部/时序 Mask、对象分割和保护非编辑区域，或在 3DGS 上游清理浮点/覆盖异常；Eric 当前原生 H3 Video Editing 没有像素级遮罩强约束接口。以上尚未运行与验证。
 4. 当前 ComfyUI queue idle、Hive occupancy 无 active lease；用户画布原项目浏览器未连接（Canvas Agent hasCanvas=false, clients=0），因此此次不能安全发布新 V4 节点。已经准备可回读、幂等的 publish_canvas.py，仅当目标画布 projectId=xLMUasAgHWezkFDYIm0_2 且有 connected client 时执行。原有34节点和历史视频没有改动。
+
+## V4 画布实际发布（2026-11-22）
+
+DCR 经本会话实测在线可用，Canvas Agent /health hasCanvas=true、clients=1；发布前项目 xLMUasAgHWezkFDYIm0_2、34节点。使用 publish_canvas.py 幂等追加 6 节点（title/source/A/B/triptych/roi），V4_CANVAS_OK/PASS_READBACK；回读项目与全部 ID，节点由34变40，原节点未删除/覆盖。回执 canvas_receipt.json。发布过程仅调用画布 API，没有 GPU 生成。

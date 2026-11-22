@@ -776,3 +776,10 @@ MiniMax 官方 Ref2VA 六段式：https://huggingface.co/MiniMaxAI/MiniMax-H3/bl
 - 下一步更有信息增益的是**一张确实已经修好屋檐/树木的干净目标关键帧**（可能需要局部 Qwen Edit 或受控绘制），Video1 保持时间/空间、Picture1 提供具体新外观，再做一次受控的 video editing + reference generation；或研究局部/时间 Mask、SAM 跟踪/上游清理以避免未经控制的全画幅重绘。此阶段不再反复堆“真实、自然、补全”同义词，也不恢复复杂人物/风水动态实验。
 - 发布：2026-11-22 当前 Canvas Agent 报告 hasCanvas=false / clients=0，未在未连接的项目上尝试写入。待目标画布 xLMUasAgHWezkFDYIm0_2 重新连接时，执行独立幂等发布脚本 run_V4_close_splat_20261122/publish_canvas.py；四视频+三联+ROI 均已在 Eric 备妥，不能声称画布节点已添加。若用户随后打开，按脚本先校验 projectId 并只加缺失节点。
 - 实验权威明细与可复现输入：docs/validation/WAR-108/run_V4_close_splat_20261122/README.md 及 A_generic、B_explicit 子目录的 Prompt/Workflow/Request/History/Outcome/SHA、Hive 租约回执；原始大视频放在 Eric 的 I 盘及 ComfyUI/output，不提交二进制模型或原帧到 Git。
+
+### 24.5 V4 画布发布与 DCR 连接排查（2026-11-22）
+
+- 用户已重新打开原项目画布，并要求将 V4 结果发布。此前 assistant 误称当前会话不能操作 Eric/Canvas；**本轮实际 DCR 排查证实该说法不正确**：当前 Remote Desktop Commander（hotmail 连接）可调用 Eric，设备 Online，远端命令执行正常，Canvas Agent /health HTTP 200，hasCanvas=true、clients=1，canvas_get_state HTTP 200，且目标 projectId=xLMUasAgHWezkFDYIm0_2。故并非服务、设备或远程连接故障。上轮错误没有真实失败的 DCR 调用证据，不能将其归因于账号配置。
+- 在确认正确项目且已有 34 节点后，复用本任务独立幂等脚本 run_V4_close_splat_20261122/publish_canvas.py 直接执行画布追加。成功输出 V4_CANVAS_OK / PASS_READBACK，新增 6 个节点：war108-V4-{title,source,A-generic,B-explicit,triptych,roi}。发布后回读画布总节点数 40，6 个新 ID 全部存在。
+- 本轮追加 GS 原生光斑源视频、A 通用编辑、B 指定屋檐编辑、三条同步视频、0.2s 局部 ROI 与说明文字；用户可从 V4 区域查看“B 瓦面变清晰但白斑仍存在”的实际视觉结果。画布入口 http://canvas.localhost/canvas/xLMUasAgHWezkFDYIm0_2。
+- 发布回执保存在 run_V4_close_splat_20261122/canvas_receipt.json；源视频、Prompt、工作流、原始历史 SHA 和旧 34 节点不作修改。本轮没有新 GPU 生成，也没有重启 Canvas/ComfyUI 服务。§24.4 记述的是发布前的历史浏览器断连，已由本节更新。

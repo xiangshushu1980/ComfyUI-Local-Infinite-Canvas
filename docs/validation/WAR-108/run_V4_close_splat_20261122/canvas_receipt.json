@@ -1,0 +1,23 @@
+{
+  "canvasId": "xLMUasAgHWezkFDYIm0_2",
+  "newNodes": [
+    "war108-V4-title",
+    "war108-V4-source",
+    "war108-V4-A-generic",
+    "war108-V4-B-explicit",
+    "war108-V4-triptych",
+    "war108-V4-roi"
+  ],
+  "expectedNodeIds": [
+    "war108-V4-title",
+    "war108-V4-source",
+    "war108-V4-A-generic",
+    "war108-V4-B-explicit",
+    "war108-V4-triptych",
+    "war108-V4-roi"
+  ],
+  "nodeCountBefore": 34,
+  "nodeCountAfter": 40,
+  "result": "PASS_READBACK",
+  "at": 1795308741.8852217
+}
