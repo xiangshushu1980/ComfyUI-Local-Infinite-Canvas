@@ -1,0 +1,315 @@
+{
+  "meta": {
+    "15": {
+      "display_node": "15",
+      "node_id": "15",
+      "parent_node": null,
+      "real_node_id": "15"
+    },
+    "19": {
+      "display_node": "19",
+      "node_id": "19",
+      "parent_node": null,
+      "real_node_id": "19"
+    }
+  },
+  "outputs": {
+    "15": {
+      "animated": [
+        true
+      ],
+      "images": [
+        {
+          "filename": "V5_H3_qwen_clean_target_seed34001_00001_.mp4",
+          "id": "640869a1-c3e4-4635-a2b2-0a8960e9d796",
+          "metadata": {
+            "duration": 5.875,
+            "fps": 24.0,
+            "frame_count": 141,
+            "height": 576,
+            "kind": "video",
+            "width": 1024
+          },
+          "subfolder": "WAR-108/V5-H3-qwen-guided",
+          "type": "output"
+        }
+      ]
+    },
+    "19": {
+      "animated": [
+        true
+      ],
+      "images": [
+        {
+          "filename": "WAR108_R0_GSonly_roof_approach_141f_24fps.mp4",
+          "id": "45f3812c-6bbd-417a-b1a3-c9b2c6f4d59c",
+          "metadata": {
+            "duration": 5.875,
+            "fps": 24.0,
+            "frame_count": 141,
+            "height": 540,
+            "kind": "video",
+            "width": 960
+          },
+          "subfolder": "",
+          "type": "input"
+        }
+      ]
+    }
+  },
+  "prompt": [
+    3,
+    "039a549c-4f04-4740-89b8-4bb50b918dd4",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "10": {
+        "class_type": "BasicScheduler",
+        "inputs": {
+          "denoise": 1.0,
+          "model": [
+            "6",
+            0
+          ],
+          "scheduler": "simple",
+          "steps": 8
+        }
+      },
+      "11": {
+        "class_type": "SamplerCustomAdvanced",
+        "inputs": {
+          "guider": [
+            "7",
+            0
+          ],
+          "latent_image": [
+            "5",
+            1
+          ],
+          "noise": [
+            "8",
+            0
+          ],
+          "sampler": [
+            "9",
+            0
+          ],
+          "sigmas": [
+            "10",
+            0
+          ]
+        }
+      },
+      "12": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "11",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "13": {
+        "class_type": "VAEDecodeAudio",
+        "inputs": {
+          "samples": [
+            "11",
+            0
+          ],
+          "vae": [
+            "4",
+            0
+          ]
+        }
+      },
+      "14": {
+        "class_type": "CreateVideo",
+        "inputs": {
+          "audio": [
+            "13",
+            0
+          ],
+          "fps": 24.0,
+          "images": [
+            "12",
+            0
+          ]
+        }
+      },
+      "15": {
+        "class_type": "SaveVideo",
+        "inputs": {
+          "filename_prefix": "WAR-108/V5-H3-qwen-guided/V5_H3_qwen_clean_target_seed34001",
+          "format": "auto",
+          "video": [
+            "14",
+            0
+          ]
+        }
+      },
+      "16": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "WAR108_V5_qwen_clean_target_ffa692175cb6.png"
+        }
+      },
+      "17": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "WAR105_S6_20261121_picture2_man_follow.png"
+        }
+      },
+      "18": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "WAR105_S6_20261121_picture3_courtyard_cleanplate.png"
+        }
+      },
+      "19": {
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "WAR108_R0_GSonly_roof_approach_141f_24fps.mp4"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "device": "default",
+          "type": "minimax"
+        }
+      },
+      "20": {
+        "class_type": "GetVideoComponents",
+        "inputs": {
+          "video": [
+            "19",
+            0
+          ]
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "5": {
+        "class_type": "MiniMaxH3ReferenceToVideo",
+        "inputs": {
+          "audio_vae": [
+            "4",
+            0
+          ],
+          "clip": [
+            "2",
+            0
+          ],
+          "height": 576,
+          "length": 141,
+          "prompt": "subject_definitions:\n<Subject 1> is the fixed Japanese garden courtyard visible throughout <Video 1>, with the dark gray-tiled house roof on the LEFT foreground, roof eaves, wood wall, stone bridge, rock garden, clipped shrubs, pink flowers, sculpted pine tree, stepping stones, bamboo fence and tall bamboo.\n<Video 1> is the ORIGINAL GS-only moving source video for editing. It supplies all 141 frames of the uninterrupted 5.875-second camera motion, spatial relationships, object sizes, perspective and the timing of the foreground roof as the camera moves. It contains no people.\n<Picture 1> is a CLEAN, repaired target appearance of the EXACT SAME garden from near the beginning of <Video 1>. In <Picture 1> the large opaque white Gaussian-splat smear below the left dark tiled roof has already been replaced with a coherent dark tile roof, sloping roof eave, wooden wall and realistic garden foliage. Use THIS restored appearance as the intended visual result for that damaged left region across the moving video.\n\nsummary:\n[video editing + reference generation] The target video is an edited version of <Video 1>. Repair the original large opaque white semi-transparent Gaussian-splat smear along and BELOW THE LEFT FOREGROUND ROOF by transferring the clean roof edge, solid gray roof tiles, wooden wall and natural foliage appearance shown in <Picture 1> into the corresponding damaged area. When the camera moves, that formerly white region must show believable solid roof/wall/vegetation with temporally coherent occlusion and perspective, rather than any white blob, cloudy sheet or drifting smear. Preserve <Video 1> camera motion, single-shot continuity, existing garden layout, colors, daylight, relative landmark sizes and duration. Do not introduce people or change the overall scene.\n\nretention_analysis:\n<Subject 1> (throughout [Shot 1]): partially_preserved - Keep the visible bridge, fence, rocks, plants, garden objects, light and relative positions as defined by <Video 1>; only reconstruct the defective left foreground roof/foliage appearance into the clean visual target seen in <Picture 1>.\n<Video 1> ([Shot 1]): fully_preserved - Use the same temporal structure, camera motion, uninterrupted shot, frame timing and garden spatial progression. The white splat defect is NOT content to preserve.\n<Picture 1> ([Shot 1]): attribute_transfer - Transfer the clean roof tiles, sharp eaves, natural wooden wall and detailed foliage of the repaired Picture 1 to the corresponding damaged region of <Video 1>. Keep <Video 1> as the authority for viewpoint and temporal movement; do not freeze the image or copy its still-camera position.\n\ndetailed_description:\nThe same Japanese courtyard is filmed in one uninterrupted moving shot. In the source the camera starts close to the left foreground roof with a large white artificial Gaussian rendering streak covering what should be physical roof/wall and plants. This is a rendering error, not sunlit fog, glare, smoke, sky or a new object. In the output, from the first frames onward, that region looks like a naturally photographed tiled roof with coherent dark tile rows and an intact eave, neighboring wooden facade and real visible green foliage, like <Picture 1>. As the camera moves through the entire 5.875 seconds, the corrected roof edge and garden objects change perspective and occlusion normally; the large white smear never remains or reappears. Other structures (arched bridge, trimmed shrubs, pink flowering clusters, stones, bamboo perimeter fence, tall bamboo and weeping willow) retain <Video 1> locations, apparent sizes and daylight. No cuts, no added people.\n\noverall_soundscape:\nQuiet natural garden ambience.\n\nnon_diegetic_music:\nN/A\n",
+          "ref_image_size": "match",
+          "ref_images.ref_image_0": [
+            "16",
+            0
+          ],
+          "ref_videos.ref_video_0": [
+            "20",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "width": 1024
+        }
+      },
+      "6": {
+        "class_type": "LoraLoaderModelOnly",
+        "inputs": {
+          "lora_name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+          "model": [
+            "1",
+            0
+          ],
+          "strength_model": 1.0
+        }
+      },
+      "7": {
+        "class_type": "BasicGuider",
+        "inputs": {
+          "conditioning": [
+            "5",
+            0
+          ],
+          "model": [
+            "6",
+            0
+          ]
+        }
+      },
+      "8": {
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 34001
+        }
+      },
+      "9": {
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "res_multistep"
+        }
+      }
+    },
+    {
+      "client_id": "war108-v5-h3-7edb897f52514e2fb098f597e53b57c3",
+      "create_time": 1795311649879
+    },
+    [
+      "15"
+    ]
+  ],
+  "status": {
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "039a549c-4f04-4740-89b8-4bb50b918dd4",
+          "timestamp": 1795311649880
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [],
+          "prompt_id": "039a549c-4f04-4740-89b8-4bb50b918dd4",
+          "timestamp": 1795311649925
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "039a549c-4f04-4740-89b8-4bb50b918dd4",
+          "timestamp": 1795311927082
+        }
+      ]
+    ],
+    "status_str": "success"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-22T01:38:32.658564+00:00",
+  "clientId": "war108-v5-qwen-dde3c888941948a5815dfe30ef13cc34",
+  "lease": "e6bc5df6-f796-4ccd-be0d-f6595c091a85",
+  "queue": [
+    0,
+    0
+  ],
+  "submitIntent": "EXACTLY_ONE_POST",
+  "workflowSHA": "a115a331f2f85bddcd82b291428b2a39adf1e6f50a7e4e2218f7820320e0aab1"
+}

@@ -1,0 +1,10 @@
+{
+  "acquire": {
+    "code": 0,
+    "stderr": "",
+    "stdout": "租约 3b2e2390-5700-4f87-8007-e801396934c1 已授予（canvas-lab-chatgpt-dcr-WAR108-V5-H3）\n  资源: gpu:0 · ttl 900000ms\n  到期: 2026-11-22T01:55:49.733851284Z\n  心跳: hive-resource lease heartbeat 3b2e2390-5700-4f87-8007-e801396934c1 --ttl 900000\n  释放: hive-resource lease release 3b2e2390-5700-4f87-8007-e801396934c1"
+  },
+  "at": "2026-11-22T01:40:49.810249+00:00",
+  "leaseId": "3b2e2390-5700-4f87-8007-e801396934c1",
+  "owner": "canvas-lab-chatgpt-dcr-WAR108-V5-H3"
+}

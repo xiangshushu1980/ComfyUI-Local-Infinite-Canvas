@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-22T01:40:49.668736+00:00",
+  "pictureSHA": "ffa692175cb67dac9ba243bea63314f03e80538f6ba4ecf8135f49341abd9a02",
+  "queue": [
+    0,
+    0
+  ],
+  "ready": {
+    "capturedAt": "2026-11-22T01:40:49.526Z",
+    "error": null,
+    "reasons": [],
+    "reservation": "snapshot-only",
+    "source": "readiness-policy-v1",
+    "status": "eligible"
+  },
+  "videoSHA": "0f40c4267a97d3cb135ab09554f60ea179a3fa28ec90404c8e0fa72708d3901f"
+}

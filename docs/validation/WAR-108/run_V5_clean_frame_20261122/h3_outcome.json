@@ -1,0 +1,36 @@
+{
+  "at": "2026-11-22T01:45:32.808913+00:00",
+  "bytes": 4883400,
+  "comfyRef": {
+    "filename": "V5_H3_qwen_clean_target_seed34001_00001_.mp4",
+    "id": "640869a1-c3e4-4635-a2b2-0a8960e9d796",
+    "metadata": {
+      "duration": 5.875,
+      "fps": 24.0,
+      "frame_count": 141,
+      "height": 576,
+      "kind": "video",
+      "width": 1024
+    },
+    "subfolder": "WAR-108/V5-H3-qwen-guided",
+    "type": "output"
+  },
+  "elapsedSeconds": 282.93,
+  "output": "/home/sean/projects/canvas-lab/docs/validation/WAR-108/run_V5_clean_frame_20261122/h3_v5_output.mp4",
+  "outputSHA256": "c57cac98f1395b83557ff1580ecb77cc2d427b0d72c5727f74cb5e21779f9057",
+  "parameters": {
+    "fps": 24,
+    "frames": 141,
+    "resolution": [
+      1024,
+      576
+    ],
+    "seed": 34001,
+    "steps": 8
+  },
+  "pictureSHA256": "ffa692175cb67dac9ba243bea63314f03e80538f6ba4ecf8135f49341abd9a02",
+  "promptId": "039a549c-4f04-4740-89b8-4bb50b918dd4",
+  "promptSHA256": "61c49fbfaf2ff02ad2cab11158ceeddaa0799fbbaaea266903536e56cb808820",
+  "status": "SUCCESS",
+  "videoSourceSHA256": "0f40c4267a97d3cb135ab09554f60ea179a3fa28ec90404c8e0fa72708d3901f"
+}

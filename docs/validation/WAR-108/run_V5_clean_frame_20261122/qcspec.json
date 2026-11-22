@@ -1,0 +1,23 @@
+{
+  "GS": {
+    "width": 960,
+    "height": 540,
+    "r_frame_rate": "24/1",
+    "duration": "5.875000",
+    "nb_frames": "141"
+  },
+  "V4B": {
+    "width": 1024,
+    "height": 576,
+    "r_frame_rate": "24/1",
+    "duration": "5.875000",
+    "nb_frames": "141"
+  },
+  "V5": {
+    "width": 1024,
+    "height": 576,
+    "r_frame_rate": "24/1",
+    "duration": "5.875000",
+    "nb_frames": "141"
+  }
+}

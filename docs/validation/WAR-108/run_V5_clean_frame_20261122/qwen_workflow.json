@@ -1,0 +1,128 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "device": "default",
+      "type": "qwen_image"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "QwenImage21Cache",
+    "inputs": {
+      "device": "auto",
+      "dtype": "default",
+      "model": [
+        "1",
+        0
+      ]
+    }
+  },
+  "5": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "images.image_1": [
+        "ref_0",
+        0
+      ],
+      "images.image_2": [
+        "ref_1",
+        0
+      ],
+      "negative_prompt": "duplicate doors, back-wall door, doorway behind desk, same-wall table and door, second table, extra keys, no visible key, missing key, people, mannequin, character, prop crowding, cluttered entry, impossible scale, stylized 3D blocks, CAD, grey boxes, white model, flat-shaded surfaces, blueprints, labels, arrows, annotations, text, floor plan, bird's eye, split screen, collage, floating objects, fisheye, watermark",
+      "prompt": "Perform an exact-view photographic IMAGE RESTORATION, NOT a new composition. Image 1 shows the Japanese courtyard at the desired target viewpoint at the start of the source video. Image 2 is a later frame of THIS SAME courtyard from a slightly moved camera, useful for the authentic intact dark-gray tiled roof, wood-and-bamboo boundary wall, rocks, garden shrubs, bridge, and foliage. In Image 1 the huge white semi-transparent blown-out streak across the LEFT FOREGROUND below the gray roof (roughly x=0..320, y=200..390) is a corrupted Gaussian-splat rendering artifact, NOT genuine white sky, cloud, fog, sunshine, or a physical object. Make this defective region look like a normally photographed real garden: natural coherent dark-gray tiled sloping roof and eaves as appropriate above, and behind/below its real edge, visible believable green leaves, stone/ground, fence and natural shrubs with correct perspective and occlusion. Completely eliminate the unnatural white blob and its blurred streaks. Continue existing roof tiles and edge naturally and keep realistic textures, NOT smooth invented geometry. Very strictly preserve Image 1 camera framing, original other scene elements, image topology, exact positions and apparent dimensions of the arched bridge, pink flowering bushes, sculpted pine, bamboo fence, stone path, sky, willow and tall bamboo, and their daylight appearance. Use Image 2 only as factual structural / material evidence, do not switch to Image 2 viewpoint, zoom in, relocate any object or invent people. Output exactly ONE clean realistic full-screen Japanese courtyard frame, without split panels, explanatory marks or captions.",
+      "resolution": 1024,
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "batch_size": 1,
+      "height": 576,
+      "width": 1024
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "cfg": 1.0,
+      "denoise": 1.0,
+      "latent_image": [
+        "6",
+        0
+      ],
+      "model": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        1
+      ],
+      "positive": [
+        "5",
+        0
+      ],
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "seed": 1085001,
+      "steps": 8
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "WAR-108/V5-Qwen-target/390854492c",
+      "images": [
+        "8",
+        0
+      ]
+    }
+  },
+  "ref_0": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "WAR108_V5_QWEN_0_b1312c605674ae34.png"
+    }
+  },
+  "ref_1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "WAR108_V5_QWEN_1_99706030677a4390.png"
+    }
+  }
+}

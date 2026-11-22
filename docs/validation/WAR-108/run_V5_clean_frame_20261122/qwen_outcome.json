@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-22T01:39:35.003628+00:00",
+  "elapsedSeconds": 61.99,
+  "promptId": "8075cd85-2305-4f63-8e12-58ae78940784",
+  "rawImage": "/home/sean/projects/canvas-lab/docs/validation/WAR-108/run_V5_clean_frame_20261122/qwen_raw_target.png",
+  "rawSha256": "ffa692175cb67dac9ba243bea63314f03e80538f6ba4ecf8135f49341abd9a02",
+  "size": [
+    1024,
+    576
+  ],
+  "status": "SUCCESS"
+}

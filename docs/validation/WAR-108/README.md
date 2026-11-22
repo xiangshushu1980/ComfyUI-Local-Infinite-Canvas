@@ -783,3 +783,44 @@ MiniMax 官方 Ref2VA 六段式：https://huggingface.co/MiniMaxAI/MiniMax-H3/bl
 - 在确认正确项目且已有 34 节点后，复用本任务独立幂等脚本 run_V4_close_splat_20261122/publish_canvas.py 直接执行画布追加。成功输出 V4_CANVAS_OK / PASS_READBACK，新增 6 个节点：war108-V4-{title,source,A-generic,B-explicit,triptych,roi}。发布后回读画布总节点数 40，6 个新 ID 全部存在。
 - 本轮追加 GS 原生光斑源视频、A 通用编辑、B 指定屋檐编辑、三条同步视频、0.2s 局部 ROI 与说明文字；用户可从 V4 区域查看“B 瓦面变清晰但白斑仍存在”的实际视觉结果。画布入口 http://canvas.localhost/canvas/xLMUasAgHWezkFDYIm0_2。
 - 发布回执保存在 run_V4_close_splat_20261122/canvas_receipt.json；源视频、Prompt、工作流、原始历史 SHA 和旧 34 节点不作修改。本轮没有新 GPU 生成，也没有重启 Canvas/ComfyUI 服务。§24.4 记述的是发布前的历史浏览器断连，已由本节更新。
+
+## 25. V5｜有缺陷 GS 视频 + Qwen 清洁参考帧 + H3 编辑（2026-11-22）
+
+### 25.1 目标与冻结输入
+
+用户授权本轮一轮实验：探究当输入的参考视频存在明显 GS 光斑，能否先恢复单帧正常外观，再以 Video 1（带缺陷原片）+ Picture 1（无缺陷目标帧）让 H3 恢复整段。与“让庭院更美观”不同，本轮严格以白斑本体是否消失、跨帧时序一致性、原构图/位置关系是否保留为验收；不覆盖 V0–V4、R0 或生产工作流。
+
+- R0 原始 GS-only Video 1：141帧、24fps、5.875s、960×540；SHA256 0f40c4267a97d3cb135ab09554f60ea179a3fa28ec90404c8e0fa72708d3901f。
+- CPU 帧提取：源第5帧（0.208s，有明显屋檐白斑）、第130帧（5.417s，相同庭院后续视角，较完整瓦面）；第50帧（2.083s）保留用于跨帧 QC。独立工作目录 docs/validation/WAR-108/run_V5_clean_frame_20261122/。
+- H3 参考视频和模型、旧 A/B 输出均只读；所有新证据新路径，原始媒体 SHA 冻结。
+
+### 25.2 先执行的 Qwen Image 2.1 静态修复
+
+- Eric 本地共享 ComfyUI qwen-image-v1/general 同类工作流，Qwen Image 2.1 Turbo INT8 ConvRot + Qwen3VL-8B INT8 + BF16 Qwen VAE；按序接入上述 0.2s 源图片与 5.4s 同庭院参考图；1024×576、8steps、CFG1、seed1085001。
+- Prompt 精确要求将左前景屋檐下的巨大白色半透明高斯抹影恢复为连续瓦片、檐口、木墙、真实植被；其余地标从早期帧保持，后期帧仅提供真实屋瓦和场景参考。
+- 唯一一条 Qwen /prompt：8075cd85-2305-4f63-8e12-58ae78940784，真实 History SUCCESS，实测约 61.99 秒；输出 qwen_raw_target.png，SHA256 ffa692175cb67dac9ba243bea63314f03e80538f6ba4ecf8135f49341abd9a02。Hive 单独 GPU lease 已正常释放，队列归零；实际 request/workflow/history、模型/参考/时间与哈希证据见该目录 qwen_* 文件。
+- Agent 审片：原白色大块在 Qwen 完整图中消失，出现连续的灰瓦屋顶、檐口、木墙、绿色植被，视觉修复目标单帧达成（QWEN_CLEAN_FRAME_VISUAL_PASS）。但左侧屋顶扩大重塑且植物/边缘形态有改变，**不表示忠实还原被遮挡的真实 3D 几何**。
+- 还尝试 CPU 粗掩膜拼回原帧，保存 qwen_local_composite_target.png 和 qwen_target_selection.jpg；粗局部拼接留有残余模糊和边界痕迹，没有达到完整图的干净程度。**V5 Picture 1 选择 Qwen 完整图**，并明确记录其全画面结构漂移风险。
+
+### 25.3 H3 真生成：输入和执行规格（最终结果见 §25.5)
+
+- Video 1 使用原 R0 GS-only（不是已经 H3 修过的 G1）；Picture 1 使用完整的 Qwen 修复 PNG；官方组合格式 [video editing + reference generation]。Video 1 负责单镜头时序、相机/空间与园林地标；Picture 1 提供修复后的屋瓦、木墙、自然植被目标外观。
+- V4 模型、Turbo LoRA、seed34001、8steps、141f、24fps、1024×576 保持不变；新增 H3 Prompt 图像职责与目标图两个组合变化，故不能归因为严格单变量试验。
+- 唯一一次 H3 /prompt 已被 ComfyUI 确认：039a549c-4f04-4740-89b8-4bb50b918dd4。h3_prompt.txt、h3_workflow.json、before-submit、GPU lease 及后续 history/outcome 全部独立保存；**生成成功并不等于光斑修复成功，必须下列视觉 QC 审阅后才能判定。**
+
+### 25.4 预注册 QC
+
+对齐 R0原片 / V4-B 文字编辑 / V5-Qwen+H3 三者在 0.2、2.1、5.4 秒连续视频及左屋檐 ROI；主要观察白色大斑是否真正被替换，瓦面/檐口/植物有无恢复，桥/篱笆/花丛与原相机运动有无漂移；不能把纯色调或瓦片细节改变当作缺陷移除，也不能将 Qwen 单帧成功外推至全段 H3。后续结论、同步视频与 Canvas 发布另补 §25.5。
+
+
+### 25.5 H3 真生成、视觉 QC 与 Canvas 结果（2026-11-22；V5 阶段收口）
+
+- H3 真实 /prompt：039a549c-4f04-4740-89b8-4bb50b918dd4，History SUCCESS，SaveVideo 1024×576 / 141f / 24fps / 5.875s，实测生成约 **282.93秒**。独立输出 h3_v5_output.mp4，SHA256 c57cac98f1395b83557ff1580ecb77cc2d427b0d72c5727f74cb5e21779f9057。Hive 独立 H3 lease 在完成后释放；Qwen与H3的推理合计约 **344.92秒（5.75分钟）**，不包括准备、QC、Canvas 发布。ComfyUI 最终队列 0。
+- 真实对照证据：V5_contact_three_times.jpg（R0/V4B/V5 全图的 0.2、2.1、5.4秒）、V5_ROI_three_times.jpg（左屋檐局部对应时间点）、V5_triple_synced.mp4（三视频同步回放）、V5_H3_dense_12frame.jpg（每 0.5s 共12帧）及 V5_roof_transition_2p75_to4p25.jpg（2.75–4.25s 密集局部观察）。原视频和 V4 B 均只读且 SHA 校验通过，V5 不覆盖历史。
+- Agent 视觉观察：0.2s 和 2.1s 的大块白色半透明 GS 光斑在 V4 B 仍可见、在 V5 则**明显消失**；V5 相应位置出现完整暗灰瓦面、檐口、木墙及植被/地面视觉内容。相比 V4 B 只改动可见瓦片纹理，V5 确实去掉了**白斑本体**。5.4s 的 V5 画面中也未见同样大块白斑；密集12帧未见白斑重新出现。
+- 但 V5 **明显重新解释左侧屋顶的形状和尺寸**，并将原白斑附近部分未知内容生成深色地面/屋旁植物；Qwen 单帧本来就有这些改动。主桥、围栏、松树、花丛等大地标基本保留，相机整体平移/推进趋势延续，但没有像素、真值三维、光流或细小相对位置误差保证。约3.5–5.5s 左屋顶从深色较清晰的瓦面逐渐退到较灰、较软的边缘，不能以12帧抽样断言全段材质完全一致或无闪烁。
+- 分离验收：**QWEN_CLEAN_KEYFRAME_VISUAL_PASS**；**H3_ARTIFACT_REMOVED_AT_SAMPLED_TIMES / MAJOR_LANDMARKS_QUALITATIVE_PRESERVED / LOCAL_GEOMETRY_REINTERPRETED / PIXEL_GEOMETRY_EXACT_UNKNOWN / FULL_TEMPORAL_QC_LIMITED**。因此总体应写作 **视频级视觉修复阶段性成功（带局部空间漂移及边缘稳定性限制）**，不能写成修复原始 3DGS 数据、忠实还原屋檐真实几何或跨 seed 稳定成功率。单次成功也不保证所有 GS 瑕疵均可这样修复。
+- Canvas Agent 远程 API 实测目标 projectId xLMUasAgHWezkFDYIm0_2、已有连接客户端；V5 publish_canvas.py 仅追加6个节点：war108-V5-{title,source-frame,clean-picture,h3-output,sync-triptych,roi}，节点 **40→46**，全部 PASS_READBACK，原V0–V4节点不变。回执 run_V5_clean_frame_20261122/canvas_receipt.json；入口 http://canvas.localhost/canvas/xLMUasAgHWezkFDYIm0_2。
+- **方法结论：** 对本次确实有白斑的 GS 源视频，先通过两张同场景时点让 Qwen 生成完整正常外观图，再作为 Picture 1 与原 Video 1 组合，引导 H3 重新解释受损区域，明显优于 V4 的单纯文字描述。由于本次既增加图片又调整 Prompt 引用职责，不能严格证明“仅靠加图片”的因果量。更严格的验证可固定 Prompt/图片组合对照，或在其他 GS 缺陷与另一个 seed 上复核，但不应忽略明显的屋顶结构漂移。
+- **后续推荐：** 影片画面只需视觉自然、允许局部补创的情境可优先尝试这一两阶段候选路线；若需要高保真位置/轮廓、精确透视与跨帧稳定，应进一步研究视频级时序掩膜跟踪 + 局部视频 Inpainting，或在上游修整 3DGS splat 浮点和光斑后再出 Video 1。保留 V5 Golden candidate 与失真清单，复杂人物路径和风/水动态仍暂缓。用户在 Canvas 的全片主观审阅可作为下一步独立确认，不由 Agent 三联抽帧替代。
+

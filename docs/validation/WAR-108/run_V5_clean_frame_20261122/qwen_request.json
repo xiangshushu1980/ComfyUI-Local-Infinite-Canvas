@@ -1,0 +1,20 @@
+{
+  "model": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+  "prompt": "Perform an exact-view photographic IMAGE RESTORATION, NOT a new composition. Image 1 shows the Japanese courtyard at the desired target viewpoint at the start of the source video. Image 2 is a later frame of THIS SAME courtyard from a slightly moved camera, useful for the authentic intact dark-gray tiled roof, wood-and-bamboo boundary wall, rocks, garden shrubs, bridge, and foliage. In Image 1 the huge white semi-transparent blown-out streak across the LEFT FOREGROUND below the gray roof (roughly x=0..320, y=200..390) is a corrupted Gaussian-splat rendering artifact, NOT genuine white sky, cloud, fog, sunshine, or a physical object. Make this defective region look like a normally photographed real garden: natural coherent dark-gray tiled sloping roof and eaves as appropriate above, and behind/below its real edge, visible believable green leaves, stone/ground, fence and natural shrubs with correct perspective and occlusion. Completely eliminate the unnatural white blob and its blurred streaks. Continue existing roof tiles and edge naturally and keep realistic textures, NOT smooth invented geometry. Very strictly preserve Image 1 camera framing, original other scene elements, image topology, exact positions and apparent dimensions of the arched bridge, pink flowering bushes, sculpted pine, bamboo fence, stone path, sky, willow and tall bamboo, and their daylight appearance. Use Image 2 only as factual structural / material evidence, do not switch to Image 2 viewpoint, zoom in, relocate any object or invent people. Output exactly ONE clean realistic full-screen Japanese courtyard frame, without split panels, explanatory marks or captions.",
+  "references": [
+    {
+      "role": "source frame exact viewpoint",
+      "sha256": "b1312c605674ae34b44de79917e07748a93771d3ef4258b2e4c623b8aaf6824c"
+    },
+    {
+      "role": "later same-garden roof details",
+      "sha256": "99706030677a4390241f9c9cdd9a5021155829ec5dff9b9461a7f22781dc3e85"
+    }
+  ],
+  "seed": 1085001,
+  "size": [
+    1024,
+    576
+  ],
+  "steps": 8
+}

@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-22T01:40:49.842345+00:00",
+  "clientId": "war108-v5-h3-7edb897f52514e2fb098f597e53b57c3",
+  "lease": "3b2e2390-5700-4f87-8007-e801396934c1",
+  "pictureSHA": "ffa692175cb67dac9ba243bea63314f03e80538f6ba4ecf8135f49341abd9a02",
+  "promptSHA": "61c49fbfaf2ff02ad2cab11158ceeddaa0799fbbaaea266903536e56cb808820",
+  "queue": [
+    0,
+    0
+  ],
+  "sourceVideoSHA": "0f40c4267a97d3cb135ab09554f60ea179a3fa28ec90404c8e0fa72708d3901f",
+  "submitIntent": "ONE_POST",
+  "workflowSHA": "25119eef8ef99842a7eb7a134b28ddd0f18db320a3f144122d06f43c813fc3cd"
+}

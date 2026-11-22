@@ -1,0 +1,14 @@
+[
+  {
+    "index": 0,
+    "name": "WAR108_V5_QWEN_0_b1312c605674ae34.png",
+    "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-108/run_V5_clean_frame_20261122/gs_t0p2.png",
+    "sha256": "b1312c605674ae34b44de79917e07748a93771d3ef4258b2e4c623b8aaf6824c"
+  },
+  {
+    "index": 1,
+    "name": "WAR108_V5_QWEN_1_99706030677a4390.png",
+    "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-108/run_V5_clean_frame_20261122/gs_t5p4.png",
+    "sha256": "99706030677a4390241f9c9cdd9a5021155829ec5dff9b9461a7f22781dc3e85"
+  }
+]

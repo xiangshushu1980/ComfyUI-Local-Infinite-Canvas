@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-22T01:38:30.880823+00:00",
+  "inputs": {
+    "gs_t0p2.png": "b1312c605674ae34b44de79917e07748a93771d3ef4258b2e4c623b8aaf6824c",
+    "gs_t5p4.png": "99706030677a4390241f9c9cdd9a5021155829ec5dff9b9461a7f22781dc3e85"
+  },
+  "queue": [
+    0,
+    0
+  ],
+  "ready": {
+    "capturedAt": "2026-11-22T01:38:30.639Z",
+    "error": null,
+    "reasons": [],
+    "reservation": "snapshot-only",
+    "source": "readiness-policy-v1",
+    "status": "eligible"
+  }
+}

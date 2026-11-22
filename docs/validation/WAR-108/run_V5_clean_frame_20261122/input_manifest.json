@@ -1,0 +1,26 @@
+{
+  "stage": "WAR108-V5-QWEN",
+  "sourceVideo": "/mnt/i/BlenderAssets/Incoming/WAR108-r0-close-20261122/roof_approach/R0_roof_approach_GSonly_141f_24fps.mp4",
+  "sourceVideoSha256": "0f40c4267a97d3cb135ab09554f60ea179a3fa28ec90404c8e0fa72708d3901f",
+  "frameIndices": {
+    "t0p2": 5,
+    "t2p1": 50,
+    "t5p4": 130
+  },
+  "roiApprox": [
+    0,
+    175,
+    408,
+    440
+  ],
+  "resolution": [
+    960,
+    540
+  ],
+  "files": {
+    "gs_t5p4.png": "99706030677a4390241f9c9cdd9a5021155829ec5dff9b9461a7f22781dc3e85",
+    "gs_t0p2.png": "b1312c605674ae34b44de79917e07748a93771d3ef4258b2e4c623b8aaf6824c",
+    "gs_t2p1.png": "d44a9ceb80cdbfca77b3cb5fe8fd557d3dd042e85daec500280bba0e85554689",
+    "roi_t0p2_guide.png": "59f4fa9ae128aba9ea5fb3ec73db1a50c77e7ff8c424c5dbbc86f3e888a15be2"
+  }
+}
