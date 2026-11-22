@@ -1,0 +1,204 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "MiniMaxH3SigmaShift",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "shift_video": 12,
+      "shift_audio": 3
+    }
+  },
+  "6": {
+    "class_type": "MiniMaxH3PDDAccApply",
+    "inputs": {
+      "model": [
+        "5",
+        0
+      ],
+      "pdd_file": "minimax_h3_ref2va_pdd_acc_8step_comfyui.safetensors",
+      "nfe": "8",
+      "lora_strength": 1.0,
+      "head_strength": 1.0,
+      "on_off_grid": "error",
+      "partition": "",
+      "enabled": true,
+      "partition_check": "error"
+    }
+  },
+  "7": {
+    "class_type": "PathchSageAttentionKJ",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "sage_attention": "auto",
+      "allow_compile": false
+    }
+  },
+  "9": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the red fox in <Picture 1>, with a russet coat, pale cheeks and throat, dark lower legs, pointed ears, and a bushy tail.\n<Subject 2> is the forest creek in <Picture 1>, with a moss-covered stepping stone, wooded banks, and warm low sunlight against shaded water.\n<Picture 1> is the spatial reference for [Shot 1], placing the fox on the left near bank, the mossy stone directly ahead of it, and the creek beyond. It guides relative placement throughout the shot.\n\nsummary:\n[reference generation] In one continuous 8-second shot at 24 fps, 192 frames, <Subject 1> reaches toward a stepping stone in <Subject 2>, pauses at a rustle from the far bank, then draws its paw back and stays on the near bank. <Picture 1> guides the fox's appearance, the creek's light and color, and their spatial relationship.\n\nretention_analysis:\n<Subject 1> (appears throughout [Shot 1]): fully_preserved - retain the red fox's coloring, markings, proportions, ears, and tail.\n<Subject 2> (appears throughout [Shot 1]): fully_preserved - retain the wooded creek, mossy stone, and warm sunlight over shaded water.\n<Picture 1> (spatial reference for [Shot 1]): fully_preserved - retain the left near bank, the stone ahead of the fox, and the creek beyond as spatial relationships. The opening pose develops independently.\n\ndetailed_description:\nThe video has the look of a natural-history observation in warm late-day light. The fox's movements are small and physically grounded, and the creek keeps flowing downstream from the distant channel toward the foreground throughout.\n\n[Shot 1] Hold a fixed, low medium-wide view from the near bank, looking diagonally upstream. Use <Picture 1> to arrange <Subject 1> on the left and the mossy stepping stone of <Subject 2> in the lower middle of the frame. A narrow strip of moving water separates the stone from the shore. Frame the fox in three-quarter profile with its ears, near forepaw, and the ground beneath it readable together. Keep the far-bank source of the rustle beyond the right edge of the frame. Warm light grazes the fox's russet back and the moss while patches of sky reflect in the shaded current.\n\nThe fox starts with all four paws on the near bank. It leans toward the stone, extends its neck slightly, and lifts the forepaw nearest the camera. The other three paws support its weight on shore. The lifted paw moves across the gap and reaches just above the near edge of the moss. Let the viewer see both the paw and the place it seems about to land. The creek is already audible and continues under the entire action.\n\nAt 00:02.250, a short, irregular rustle of dry leaves comes from off-screen on the far bank to the right, audible above the water. The fox arrests its forward motion with the lifted paw still in the air. Its ears swivel toward the rustle while its head and body remain directed toward the stone. Hold the original framing so the ear movement and suspended paw can be read together.\n\nAt 00:04.250, the rustle dies away. The fox holds its reach for another moment over the steady sound of the creek. At about 00:05.250, it shifts its weight back and draws the lifted paw along the same path to the near bank. Show the paw land on damp earth by about 00:06.750. Hold on the fox standing at the bank with all four paws on shore through the final frame at the end of the 8-second clip. The current continues past the stone.\n\noverall_soundscape:\nContinuous downstream creek flow with a localized off-screen leaf rustle from the far bank between 00:02.250 and 00:04.250. A soft touch of paw on damp earth as the fox settles.\n\nnon_diegetic_music:\nN/A",
+      "width": 1024,
+      "height": 576,
+      "length": 192,
+      "ref_image_size": "match",
+      "ref_images.ref_image_0": [
+        "ref_0",
+        0
+      ]
+    }
+  },
+  "10": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "7",
+        0
+      ],
+      "conditioning": [
+        "9",
+        0
+      ]
+    }
+  },
+  "11": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler"
+    }
+  },
+  "12": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 12201
+    }
+  },
+  "14": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "12",
+        0
+      ],
+      "guider": [
+        "10",
+        0
+      ],
+      "sampler": [
+        "11",
+        0
+      ],
+      "sigmas": [
+        "6",
+        1
+      ],
+      "latent_image": [
+        "9",
+        1
+      ]
+    }
+  },
+  "15": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "14",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "16": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "15",
+        0
+      ],
+      "fps": 24.0,
+      "codec": "none",
+      "bit_depth": 8,
+      "audio": [
+        "18",
+        0
+      ]
+    }
+  },
+  "17": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "16",
+        0
+      ],
+      "filename_prefix": "workflow_71cdb4918f1d46af9aa20bb5c28950db/preview",
+      "format": "mp4",
+      "codec": "auto"
+    }
+  },
+  "18": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "14",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    }
+  },
+  "ref_0": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "XIA55_ref3_fox-creek-spatial.png"
+    }
+  }
+}

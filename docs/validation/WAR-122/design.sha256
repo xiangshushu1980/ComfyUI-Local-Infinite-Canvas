@@ -1,0 +1,10 @@
+5a64c5556c25008ca6c960228b8aae60c3f8a0bdffe405d212383fd6ed4f4e56  .agents/skills/canvas-video-director/SKILL.md
+bc95c7b058fa379c6cf18ecf756bdd3619bda230a11739983015921d52f39110  .agents/skills/canvas-video-director/scripts/draft_packet.py
+8a1c3818f85c6808c46449d8e0ddad54826e8c9278e9c72fda62924e41534383  docs/validation/WAR-122/protocol.md
+8f49bf09cd1b4bf912c72795d820e8ef395f92231e7150951783a3de65a915dc  docs/validation/WAR-122/cases/cake.brief
+cf0d6609f2ab53842a2a39184eca43d6cb759f2eb71465816b6056aa9bcf9445  docs/validation/WAR-122/cases/cake.txt
+eb4ded8033e8cd2a1a2b312cf2c2cc2ed3b557bde74199b7a2994f87f343cbc5  docs/validation/WAR-122/cases/creek.brief
+8fc08ba83c4f889b0bc725c32395c13ccd04581749a9deb6f360301e127bb507  docs/validation/WAR-122/cases/creek.txt
+1be7d17a5d16fc78e167f8c5390a06c3d9aec86f0eba25e52661786fdd5f40f5  docs/validation/WAR-122/cases/station.brief
+ba56afb91c117d06ced4089456f5e713435e99cfbf287fd3ee5a5b88ee50153d  docs/validation/WAR-122/cases/station.txt
+289fc5493477c2669a3c9c6808362d7da94f85a011dbeda0f9b4c8e321e2f19f  docs/validation/WAR-122/run_text.py

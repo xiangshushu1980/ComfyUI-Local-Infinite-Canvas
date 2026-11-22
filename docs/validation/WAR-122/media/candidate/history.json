@@ -1,0 +1,287 @@
+{
+  "prompt": [
+    1,
+    "a42c81e3-4bac-42fa-afcc-d51dd6abbf9d",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "type": "minimax",
+          "device": "default"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "5": {
+        "class_type": "MiniMaxH3SigmaShift",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "shift_video": 12.0,
+          "shift_audio": 3.0
+        }
+      },
+      "6": {
+        "class_type": "MiniMaxH3PDDAccApply",
+        "inputs": {
+          "model": [
+            "5",
+            0
+          ],
+          "pdd_file": "minimax_h3_ref2va_pdd_acc_8step_comfyui.safetensors",
+          "nfe": "8",
+          "lora_strength": 1.0,
+          "head_strength": 1.0,
+          "on_off_grid": "error",
+          "partition": "",
+          "enabled": true,
+          "partition_check": "error"
+        }
+      },
+      "7": {
+        "class_type": "PathchSageAttentionKJ",
+        "inputs": {
+          "model": [
+            "6",
+            0
+          ],
+          "sage_attention": "auto",
+          "allow_compile": false
+        }
+      },
+      "9": {
+        "class_type": "MiniMaxH3ReferenceToVideo",
+        "inputs": {
+          "clip": [
+            "2",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "audio_vae": [
+            "4",
+            0
+          ],
+          "prompt": "subject_definitions:\n<Subject 1> is the red fox in <Picture 1>, with a russet coat, a pale muzzle and throat, dark lower legs, upright pointed ears, and a bushy tail.\n<Subject 2> is the forest creek setting in <Picture 1>, with warm low-angle light in the conifers, the fox's wooded bank on the left, a broad moss-topped stone just off that bank, and a shrub-lined opposite bank.\n\nsummary:\n[reference generation] In one continuous eight-second shot, <Subject 1> reaches toward the mossy stone in <Subject 2>, stops at a rustle across the creek, then withdraws its paw and stays on its bank.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - retain the fox's coat colors, markings, proportions, and tail.\n<Subject 2> (appears in [Shot 1]): fully_preserved - retain the creek's warm forest light and the relative positions of the left bank, the mossy stone, and the far bank.\n\ndetailed_description:\nNaturalistic wildlife observation in warm, low forest light. A single locked shot holds for eight seconds.\n\n[Shot 1] From a low position on the fox's side of the creek, a medium-wide three-quarter side view holds <Subject 1> on the left bank of <Subject 2>. The moss-topped stone sits just beyond the bank edge, with a visible strip of moving water beside it. The opposite bank falls into soft background detail. Keep the fox's ears, extended paw, the edge of the bank, and the near edge of the stone legible in the same composition. Current runs from the background into the foreground, breaking into small ripples around the stone.\n\nOver the opening two and a half seconds, the fox leans out from the wooded bank and slowly extends one front paw toward the top of the stone. Its other three paws stay on the bank. The shoulders travel forward, and the extended paw comes just above the stone's near edge. At about 2.5 seconds a brief dry rustle comes from the shrubs across the creek, beyond the right edge of the frame. The fox arrests its reach with the paw still in the air. Its ears swivel toward the sound and its muzzle lifts slightly, while the body stays low. The framing holds on the fox and the stone.\n\nBy about 3.5 seconds the rustle has died away, leaving the steady sound of water. The fox holds the suspended paw through the quiet that follows. Around 5 seconds it eases its weight back, draws the paw away from the stone, and sets it down on the same bank with a faint scrape against the soil. By about 6.5 seconds all four paws are settled on the left bank. Hold that position through the end at 8 seconds as water continues downstream around the stone.\n\noverall_soundscape:\nSteady creek flow throughout, a brief off-screen shrub rustle across the water, and a faint scrape as the fox sets its paw back on the bank.\n\nnon_diegetic_music:\nN/A",
+          "width": 1024,
+          "height": 576,
+          "length": 192,
+          "ref_image_size": "match",
+          "ref_images.ref_image_0": [
+            "ref_0",
+            0
+          ]
+        }
+      },
+      "10": {
+        "class_type": "BasicGuider",
+        "inputs": {
+          "model": [
+            "7",
+            0
+          ],
+          "conditioning": [
+            "9",
+            0
+          ]
+        }
+      },
+      "11": {
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "euler"
+        }
+      },
+      "12": {
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 12201
+        }
+      },
+      "14": {
+        "class_type": "SamplerCustomAdvanced",
+        "inputs": {
+          "noise": [
+            "12",
+            0
+          ],
+          "guider": [
+            "10",
+            0
+          ],
+          "sampler": [
+            "11",
+            0
+          ],
+          "sigmas": [
+            "6",
+            1
+          ],
+          "latent_image": [
+            "9",
+            1
+          ]
+        }
+      },
+      "15": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "14",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "16": {
+        "class_type": "CreateVideo",
+        "inputs": {
+          "images": [
+            "15",
+            0
+          ],
+          "fps": 24.0,
+          "codec": "none",
+          "bit_depth": 8,
+          "audio": [
+            "18",
+            0
+          ]
+        }
+      },
+      "17": {
+        "class_type": "SaveVideo",
+        "inputs": {
+          "video": [
+            "16",
+            0
+          ],
+          "filename_prefix": "workflow_7a7bff17acf241eb95c6bc1594f7e278/preview",
+          "format": "mp4",
+          "codec": "auto"
+        }
+      },
+      "18": {
+        "class_type": "VAEDecodeAudio",
+        "inputs": {
+          "samples": [
+            "14",
+            0
+          ],
+          "vae": [
+            "4",
+            0
+          ]
+        }
+      },
+      "ref_0": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "XIA55_ref3_fox-creek-spatial.png"
+        }
+      }
+    },
+    {
+      "client_id": "workflow-7a7bff17acf241eb95c6bc1594f7e278",
+      "create_time": 1795368300514
+    },
+    [
+      "17"
+    ]
+  ],
+  "outputs": {
+    "17": {
+      "images": [
+        {
+          "filename": "preview_00001_.mp4",
+          "subfolder": "workflow_7a7bff17acf241eb95c6bc1594f7e278",
+          "type": "output",
+          "metadata": {
+            "kind": "video",
+            "width": 1024,
+            "height": 576,
+            "duration": 8.0,
+            "fps": 24.0,
+            "frame_count": 192
+          },
+          "id": "aad58135-b9e2-435e-8915-45087582e328"
+        }
+      ],
+      "animated": [
+        true
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "a42c81e3-4bac-42fa-afcc-d51dd6abbf9d",
+          "timestamp": 1795368300515
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "11",
+            "12",
+            "ref_0"
+          ],
+          "prompt_id": "a42c81e3-4bac-42fa-afcc-d51dd6abbf9d",
+          "timestamp": 1795368300525
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "a42c81e3-4bac-42fa-afcc-d51dd6abbf9d",
+          "timestamp": 1795368371141
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "17": {
+      "node_id": "17",
+      "display_node": "17",
+      "parent_node": null,
+      "real_node_id": "17"
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "status": "checked",
+  "created_at": "2026-11-22T17:22:33.824053+00:00",
+  "token": "9c578a781849491197b9f64756c8cb5e",
+  "client_id": "workflow-9c578a781849491197b9f64756c8cb5e",
+  "prefix": "workflow_9c578a781849491197b9f64756c8cb5e/preview",
+  "endpoint": "http://127.0.0.1:8188",
+  "request": {
+    "workflow": "h3-fast-v1",
+    "parameters": {
+      "prompt": "subject_definitions:\n<Subject 1> is the red fox in <Picture 1>, with a russet coat, a pale muzzle and throat, dark lower legs, upright pointed ears, and a bushy tail.\n<Subject 2> is the forest creek setting in <Picture 1>, with warm low-angle light in the conifers, the fox's wooded bank on the left, a broad moss-topped stone just off that bank, and a shrub-lined opposite bank.\n\nsummary:\n[reference generation] In one continuous eight-second shot, <Subject 1> reaches toward the mossy stone in <Subject 2>, stops at a rustle across the creek, then withdraws its paw and stays on its bank.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - retain the fox's coat colors, markings, proportions, and tail.\n<Subject 2> (appears in [Shot 1]): fully_preserved - retain the creek's warm forest light and the relative positions of the left bank, the mossy stone, and the far bank.\n\ndetailed_description:\nNaturalistic wildlife observation in warm, low forest light. A single locked shot holds for eight seconds.\n\n[Shot 1] From a low position on the fox's side of the creek, a medium-wide three-quarter side view holds <Subject 1> on the left bank of <Subject 2>. The moss-topped stone sits just beyond the bank edge, with a visible strip of moving water beside it. The opposite bank falls into soft background detail. Keep the fox's ears, extended paw, the edge of the bank, and the near edge of the stone legible in the same composition. Current runs from the background into the foreground, breaking into small ripples around the stone.\n\nOver the opening two and a half seconds, the fox leans out from the wooded bank and slowly extends one front paw toward the top of the stone. Its other three paws stay on the bank. The shoulders travel forward, and the extended paw comes just above the stone's near edge. At about 2.5 seconds a brief dry rustle comes from the shrubs across the creek, beyond the right edge of the frame. The fox arrests its reach with the paw still in the air. Its ears swivel toward the sound and its muzzle lifts slightly, while the body stays low. The framing holds on the fox and the stone.\n\nBy about 3.5 seconds the rustle has died away, leaving the steady sound of water. The fox holds the suspended paw through the quiet that follows. Around 5 seconds it eases its weight back, draws the paw away from the stone, and sets it down on the same bank with a faint scrape against the soil. By about 6.5 seconds all four paws are settled on the left bank. Hold that position through the end at 8 seconds as water continues downstream around the stone.\n\noverall_soundscape:\nSteady creek flow throughout, a brief off-screen shrub rustle across the water, and a faint scrape as the fox sets its paw back on the bank.\n\nnon_diegetic_music:\nN/A",
+      "seed": 12201,
+      "width": 1024,
+      "height": 576,
+      "length": 192
+    },
+    "references": [
+      {
+        "comfy_input": "XIA55_ref3_fox-creek-spatial.png",
+        "role": "<Picture 1> fox appearance, creek light and spatial layout"
+      }
+    ]
+  },
+  "definition_sha256": "9751e1e0c23797b263fad2a403788ef1ea334b8ce593093c515b5c7882f182fb",
+  "template_sha256": "62af878fde9e4e3637ddd7f9b788c00bbbfb9f765cf45ff1e027adbf92288108",
+  "outputs": [],
+  "preflight": {
+    "nodes": [
+      "BasicGuider",
+      "CLIPLoader",
+      "CreateVideo",
+      "KSamplerSelect",
+      "LoadImage",
+      "MiniMaxH3PDDAccApply",
+      "MiniMaxH3ReferenceToVideo",
+      "MiniMaxH3SigmaShift",
+      "PathchSageAttentionKJ",
+      "RandomNoise",
+      "SamplerCustomAdvanced",
+      "SaveVideo",
+      "UNETLoader",
+      "VAEDecode",
+      "VAEDecodeAudio",
+      "VAELoader"
+    ],
+    "queue": {
+      "queue_running": [],
+      "queue_pending": []
+    },
+    "system": {
+      "system": {
+        "os": "linux",
+        "ram_total": 56853438464,
+        "ram_free": 54196363264,
+        "comfyui_version": "0.46.2",
+        "required_frontend_version": "1.59.6",
+        "installed_templates_version": "0.11.114",
+        "required_templates_version": "0.11.114",
+        "comfy_package_versions": [
+          {
+            "name": "comfyui-frontend-package",
+            "installed": "1.59.6",
+            "required": "1.59.6"
+          },
+          {
+            "name": "comfyui-workflow-templates",
+            "installed": "0.11.114",
+            "required": "0.11.114"
+          },
+          {
+            "name": "comfyui-embedded-docs",
+            "installed": "0.5.17",
+            "required": "0.5.17"
+          },
+          {
+            "name": "comfy-aimdo",
+            "installed": "0.6.0",
+            "required": "0.6.0"
+          },
+          {
+            "name": "comfy-kitchen",
+            "installed": "0.2.41",
+            "required": "0.2.41"
+          }
+        ],
+        "python_version": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:19:41) [GCC 14.3.0]",
+        "pytorch_version": "2.13.0+cu130",
+        "embedded_python": false,
+        "deploy_environment": "local-git",
+        "argv": [
+          "main.py",
+          "--enable-assets",
+          "--enable-cors-header",
+          "--fast",
+          "fp16_accumulation"
+        ]
+      },
+      "devices": [
+        {
+          "name": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync",
+          "type": "cuda",
+          "index": 0,
+          "vram_total": 25756696576,
+          "vram_free": 24064688128,
+          "torch_vram_total": 33554432,
+          "torch_vram_free": 25034752
+        }
+      ]
+    }
+  },
+  "reference_access": [
+    [
+      "XIA55_ref3_fox-creek-spatial.png",
+      "23d8a4fe56a3a249c1d81fa6d54dd70632c9820b63b7620b9fa82da46a21bffa"
+    ]
+  ]
+}

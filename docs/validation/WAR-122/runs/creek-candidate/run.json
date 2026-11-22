@@ -1,0 +1,27 @@
+{
+  "command": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ignore-rules",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "-s",
+    "read-only",
+    "-m",
+    "gpt-6.2-sol",
+    "-c",
+    "model_reasoning_effort=\"medium\"",
+    "-c",
+    "web_search=\"disabled\"",
+    "--json",
+    "-o",
+    "/home/sean/projects/canvas-lab/docs/validation/WAR-122/runs/creek-candidate/answer.md",
+    "-i",
+    "/home/sean/projects/ComfyUI/input/XIA55_ref3_fox-creek-spatial.png",
+    "-"
+  ],
+  "cli": "codex-cli 0.171.0",
+  "exit": 0,
+  "image_sha256": "23d8a4fe56a3a249c1d81fa6d54dd70632c9820b63b7620b9fa82da46a21bffa"
+}

@@ -1,0 +1,26 @@
+{
+  "stationX": [
+    "candidate",
+    "793f18760ac1e5192651fcac1cf4ac9fffd6482b59f77182b910ac412c1f5eb9"
+  ],
+  "stationY": [
+    "baseline",
+    "7382c983b7a8d0acd1fac5d3195eaf88c338caf998fd24144eeb188f4efed194"
+  ],
+  "cakeX": [
+    "candidate",
+    "384ff036bb752f32847c3ac35cd89a43d8fd0304783b912d18d0c702daa12496"
+  ],
+  "cakeY": [
+    "baseline",
+    "ca741039f90b90328be5a213a2dad6d19300e278d5b5412646b1b67f8e7dae7f"
+  ],
+  "creekX": [
+    "baseline",
+    "8b498ca0e8a93a330ecc4ffd2754f90594d770bea305686f701d46e81572b559"
+  ],
+  "creekY": [
+    "candidate",
+    "b232d95ef1bb989154d9a7f3d5970c95c7a775de7ee9984985a764301b5a8932"
+  ]
+}

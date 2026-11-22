@@ -1,0 +1,18 @@
+{
+  "ensembleL": [
+    "candidate",
+    "017dbe2bdb3be21486fe8a3b992fe1dc0e4329fc04410dbcc3750ed102356de5"
+  ],
+  "newcomerL": [
+    "candidate",
+    "c1f8ee73d9f94ea289dba19f7e29c58897b2742d975c6e284f2ff92cbfcbf864"
+  ],
+  "ensembleM": [
+    "baseline",
+    "7b875c655551a496a033f78dceadf995d964b55dc92089b293b89844aba6a895"
+  ],
+  "newcomerM": [
+    "baseline",
+    "d25001e6dd196fabacf85644a64dbed35ebb1c7df72f2e8e5daf8223cc5b2a25"
+  ]
+}

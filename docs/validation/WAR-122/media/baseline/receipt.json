@@ -1,0 +1,74 @@
+{
+  "status": "completed",
+  "created_at": "2026-11-22T17:22:56.308535+00:00",
+  "token": "a05b63cb629d42649c63789931937ee6",
+  "client_id": "workflow-a05b63cb629d42649c63789931937ee6",
+  "prefix": "workflow_a05b63cb629d42649c63789931937ee6/preview",
+  "endpoint": "http://127.0.0.1:8188",
+  "request": {
+    "workflow": "h3-fast-v1",
+    "parameters": {
+      "prompt": "subject_definitions:\n<Subject 1> is the red fox in <Picture 1>, with a russet coat, pale cheeks and throat, dark lower legs, pointed ears, and a bushy tail.\n<Subject 2> is the forest creek in <Picture 1>, with a moss-covered stepping stone, wooded banks, and warm low sunlight against shaded water.\n<Picture 1> is the spatial reference for [Shot 1], placing the fox on the left near bank, the mossy stone directly ahead of it, and the creek beyond. It guides relative placement throughout the shot.\n\nsummary:\n[reference generation] In one continuous 8-second shot at 24 fps, 192 frames, <Subject 1> reaches toward a stepping stone in <Subject 2>, pauses at a rustle from the far bank, then draws its paw back and stays on the near bank. <Picture 1> guides the fox's appearance, the creek's light and color, and their spatial relationship.\n\nretention_analysis:\n<Subject 1> (appears throughout [Shot 1]): fully_preserved - retain the red fox's coloring, markings, proportions, ears, and tail.\n<Subject 2> (appears throughout [Shot 1]): fully_preserved - retain the wooded creek, mossy stone, and warm sunlight over shaded water.\n<Picture 1> (spatial reference for [Shot 1]): fully_preserved - retain the left near bank, the stone ahead of the fox, and the creek beyond as spatial relationships. The opening pose develops independently.\n\ndetailed_description:\nThe video has the look of a natural-history observation in warm late-day light. The fox's movements are small and physically grounded, and the creek keeps flowing downstream from the distant channel toward the foreground throughout.\n\n[Shot 1] Hold a fixed, low medium-wide view from the near bank, looking diagonally upstream. Use <Picture 1> to arrange <Subject 1> on the left and the mossy stepping stone of <Subject 2> in the lower middle of the frame. A narrow strip of moving water separates the stone from the shore. Frame the fox in three-quarter profile with its ears, near forepaw, and the ground beneath it readable together. Keep the far-bank source of the rustle beyond the right edge of the frame. Warm light grazes the fox's russet back and the moss while patches of sky reflect in the shaded current.\n\nThe fox starts with all four paws on the near bank. It leans toward the stone, extends its neck slightly, and lifts the forepaw nearest the camera. The other three paws support its weight on shore. The lifted paw moves across the gap and reaches just above the near edge of the moss. Let the viewer see both the paw and the place it seems about to land. The creek is already audible and continues under the entire action.\n\nAt 00:02.250, a short, irregular rustle of dry leaves comes from off-screen on the far bank to the right, audible above the water. The fox arrests its forward motion with the lifted paw still in the air. Its ears swivel toward the rustle while its head and body remain directed toward the stone. Hold the original framing so the ear movement and suspended paw can be read together.\n\nAt 00:04.250, the rustle dies away. The fox holds its reach for another moment over the steady sound of the creek. At about 00:05.250, it shifts its weight back and draws the lifted paw along the same path to the near bank. Show the paw land on damp earth by about 00:06.750. Hold on the fox standing at the bank with all four paws on shore through the final frame at the end of the 8-second clip. The current continues past the stone.\n\noverall_soundscape:\nContinuous downstream creek flow with a localized off-screen leaf rustle from the far bank between 00:02.250 and 00:04.250. A soft touch of paw on damp earth as the fox settles.\n\nnon_diegetic_music:\nN/A",
+      "seed": 12201,
+      "width": 1024,
+      "height": 576,
+      "length": 192
+    },
+    "references": [
+      {
+        "comfy_input": "XIA55_ref3_fox-creek-spatial.png",
+        "role": "<Picture 1> fox appearance, creek light and spatial layout"
+      }
+    ]
+  },
+  "definition_sha256": "9751e1e0c23797b263fad2a403788ef1ea334b8ce593093c515b5c7882f182fb",
+  "template_sha256": "62af878fde9e4e3637ddd7f9b788c00bbbfb9f765cf45ff1e027adbf92288108",
+  "outputs": [
+    {
+      "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-122/media/baseline/output-00.mp4",
+      "sha256": "1f5bdb61e685bb21fb231d53c66a2231211919fe45987fced0f7211160f52a9d",
+      "bytes": 4501417,
+      "comfyui": {
+        "filename": "preview_00001_.mp4",
+        "subfolder": "workflow_a05b63cb629d42649c63789931937ee6",
+        "type": "output",
+        "metadata": {
+          "kind": "video",
+          "width": 1024,
+          "height": 576,
+          "duration": 8.0,
+          "fps": 24.0,
+          "frame_count": 192
+        },
+        "id": "ed7912d0-6004-47c8-9a9e-49e8d4f6baab"
+      }
+    }
+  ],
+  "resource_identity": {
+    "conversation_id": "01a20442-90da-75a0-b72c-a373f732065f",
+    "source": "CODEX_THREAD_ID",
+    "host_ids": {
+      "CODEX_THREAD_ID": "01a20442-90da-75a0-b72c-a373f732065f"
+    }
+  },
+  "lease_id": "3e876883-559e-41df-a9ef-d0a8d11d717b",
+  "lease_released": false,
+  "lease_reused": true,
+  "uploaded_references": [
+    {
+      "name": "XIA55_ref3_fox-creek-spatial.png",
+      "sha256": "23d8a4fe56a3a249c1d81fa6d54dd70632c9820b63b7620b9fa82da46a21bffa",
+      "role": "<Picture 1> fox appearance, creek light and spatial layout"
+    }
+  ],
+  "workflow_sha256": "14079c5cb0191b3e5f3e9dac76de550e0ab1e21a2a32ebec0edd1e8d24eecd61",
+  "submission_attempted": true,
+  "submitted_at": "2026-11-22T17:22:56.457296+00:00",
+  "prompt_id": "e829f63f-98c4-487e-b858-f9df5adcc1f4",
+  "last_tracking_started_at": "2026-11-22T17:22:56.565448+00:00",
+  "computation_terminal": true,
+  "finished_at": "2026-11-22T17:24:58.296077+00:00",
+  "tracking_elapsed_seconds": 121.987,
+  "elapsed_seconds": 121.987,
+  "lease_retained": true
+}
