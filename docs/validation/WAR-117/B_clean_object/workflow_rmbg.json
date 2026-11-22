@@ -1,0 +1,54 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "WAR117_B_picture_equipment.jpg"
+    }
+  },
+  "2": {
+    "class_type": "RMBG",
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "model": "RMBG-2.0",
+      "process_res": 1024,
+      "sensitivity": 1.0,
+      "mask_blur": 0,
+      "mask_offset": 0,
+      "invert_output": false,
+      "refine_foreground": false,
+      "background": "Alpha"
+    }
+  },
+  "3": {
+    "class_type": "MaskToImage",
+    "inputs": {
+      "mask": [
+        "2",
+        1
+      ]
+    }
+  },
+  "4": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "3",
+        0
+      ],
+      "filename_prefix": "WAR-117/B-clean-object/B_rmbg2_mask"
+    }
+  },
+  "5": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "2",
+        0
+      ],
+      "filename_prefix": "WAR-117/B-clean-object/B_rmbg2_cutout"
+    }
+  }
+}

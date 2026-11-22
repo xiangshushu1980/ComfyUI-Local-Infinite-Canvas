@@ -1,0 +1,12 @@
+{
+  "status": "H3_HISTORY_SUCCESS",
+  "at": "2026-11-22T18:24:24+0800",
+  "variant": "B_clean_object",
+  "promptId": "90575254-4aff-4429-9549-776c00ce2c52",
+  "elapsedSeconds": 294.1,
+  "video": "/home/sean/projects/canvas-lab/docs/validation/WAR-117/B_clean_object/B_clean_object_H3.mp4",
+  "videoSHA256": "5c544e5f318a5bf6deaca62e950377bbb4bf86eed72fd28b7855409b85e9dc8f",
+  "comfyOriginal": "/home/sean/projects/ComfyUI/output/WAR-117/B-clean-object/B_clean_object_H3_seed34001_00001_.mp4",
+  "sourceSHA256": "b440f6d74a4c19251bb2c24fa09feb7af89037bff44a15a26ee05599d081e6f2",
+  "pictureSHA256": "cb7a19a3c00e06fb00064bb1f653c9732e1205ba770d04400c0a82784e8b6475"
+}

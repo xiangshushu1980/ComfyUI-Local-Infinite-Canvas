@@ -54,7 +54,7 @@
 ## 发布与视觉验收
 
 - 目标是 WAR-105 Studio11 原独立画布 `rfhwTAgLAH4xwzA71ryEU`：http://canvas.localhost/canvas/rfhwTAgLAH4xwzA71ryEU；**不做 HTML**。
-- **发布阻塞（真实检查）**：2026-11-22 17:40 +08 Canvas Agent 当前仅有 1 个连接客户端，活跃的是 Unity `U9Eo7EWito0VsM0xKkhBR`（最新读数 38 节点，之前 34，显然可能正在被其他任务修改），**不是目标 Studio11 项目**。不得将 WAR-117 的媒体误写入 Unity；现有会话没有可复用的正确 Studio11 客户端/可安全操作的宿主浏览器窗口，故本次**尚未发布 Canvas**。`publish_canvas.py` 已准备并有严格 projectId+clientId 核验，目标 Studio11 URL 由用户打开并连入后才运行，发布后须回读收据。
+- **Canvas 已发布且回读 PASS（2026-11-22 18:14:28 +08）**：用户重新打开 Studio11 项目后，Canvas Agent 目标 `rfhwTAgLAH4xwzA71ryEU` 已正确连接（开始9节点）。`publish_canvas.py` 只在 projectId/clientId 正确时执行，新增 9 个稳定 ID 的标题、A/B Picture、A/B H3、A/B五时点QC和A/B说明节点；最终**18节点**，`canvas_receipt.json` `PASS_READBACK`。原9节点全部保留，没有操作 Unity。
 - 对比时点：0.2 / 1.4 / 2.6 / 3.8 / 5.4 秒；每组图同时观察原 Blender、旧 Prompt-only、新 Picture+Video、输入 Picture。
 - 质检维度：A 材质/配色/陶瓷/木材是否朝 Picture 靠近，以及门洞和侧移+推进视差的改变；B 磨豆机料斗、主机面板、机体比例与位置是否更像 Picture，左边客厅是否保持、原桌椅是否回弹、是否复制橙色墙/品牌文字；两组均特别审阅尾帧回弹、主体漂移、分区拓扑和闪烁。
 - 不将单次成功上升为泛化成功率，也不将同图片新 Prompt 的结果归因于“图片单变量”。
@@ -66,5 +66,38 @@
 3. **B（局部物件）部分受控但有明确泄漏**：设备更多/外观更复杂，但未严格复制参考的机器结构；橙色背景与菜单视觉也转移至右侧咖啡吧台。结论：无需额外控制时，单张整幅物件照片**不能可靠限定参考范围**。
 4. **视频作为运镜/空间来源继续表现出可用的弱控制**：两个新视频五点样本的横移前推趋势与客厅/餐区拓扑大体保留；尚未验证逐像素锁定与每一帧无时序瑕疵。新增 Picture 对 Video 的运动提示不等于硬轨迹约束。
 5. **因果边界**：均为单次、同 seed/同 Video1/同模型/同采样的增量对照，添加 Picture 时必须新增 Subject 绑定说明，因此无法拆开“图像内容本身”和“解释图像的少量 Prompt”影响，不宣称成功率或普遍性。
-6. **推荐下一步**：若要提升 B 的局部精度，优先在保持同一 Video1/Prompt/模型/seed/步数/时长的情况下，把 **同一咖啡设备参考照片做主体去背景（RMBG、透明或纯色底）**，只更换 Picture，做一次极小消融，对比橙墙/菜单污染是否降低。若去背景仍失控，再研究遮罩、分区分镜或对象合成，不要在此任务无限抽卡。本轮不再启动 GPU。若要严格分离图片和文本贡献，可另增加“同新 Prompt、无 Picture”的补充控制，但需明确成本与目标。
-7. **Canvas 展示待收口**：Studio11 项目 `rfhwTAgLAH4xwzA71ryEU` 当前没有连接到 Agent（活跃的是另一个 Unity 项目），故未发布，不影响两条 H3 生成与本地 QC 的真实性。`publish_canvas.py` 只在目标 projectId 精确匹配后执行。
+6. **下一步已获用户“然后进行下一步”指示并推进**：B 的同一设备照片已通过 Eric 本地 RMBG-2.0 去背景，换成中性底后以**同一 Prompt/Video1/模型/seed/采样**做一次图像单变量消融；详情见本文件末尾新章节。若仍失控，再研究遮罩/分区分镜/对象合成，不无限抽卡。
+7. **Canvas A/B 已发布**：原 Studio11 项目目标正确连接后，新9节点追加并回读18节点，详情 `canvas_receipt.json`。追加的 B 去背景消融新结果待真实生成完成再发布。
+
+## 2026-11-22｜B 去背景 Picture 单变量消融（第二轮，用户继续授权）
+
+### 目的与前轮已有问题
+
+B_picture_equipment 原参考照片包含真实咖啡机、磨豆机、橙色墙面与菜单；首轮 Video+Picture 结果把部分橙墙和菜单视觉带入新吧台。此轮只改变 **Picture1 视觉输入本身**：用同一张设备照片做背景移除、以中性浅灰色替换，其他 H3 生成条件原样冻结。与首轮不同，**Prompt 字节完全相同**，可以更准确归因于图片内容差异。
+
+### 实际源、工具、输入冻结
+
+- 原 Picture 文件：`docs/validation/WAR-117/inputs/B_coffee_equipment_crop.jpg`，1800×1685、SHA256 `52f206a1b5e575ba7e24aba2afe8d3d20e6e56d93278ce7e827f65da0e60f3e5`，版权/作者仍是 Caroline Badran、Unsplash 免费授权，已在前面来源表中记录。
+- Eric ComfyUI 原生扩展 `ComfyUI-RMBG` v3.1 插件有缓存 RMBG-2.0 权重，无需下载新模型。2026-11-22 18:16:43 +08 单次提交抠图，promptId `9f3e9412-4a33-4810-b973-ed7776cc50ce`，ComfyUI History SUCCESS，执行约 46.6 秒。Hive 租约和 release 回执位于 `B_clean_object/lease_rmbg/`，已释放；服务未重启。
+- 去背景输出：`B_clean_object/B_rmbg2_mask.png`（SHA256 `1d7c1f3d9d3fd8150fa36690efc874f1778a1ee8a8cdddb0f718b8efabe5c07a`）、`B_rmbg2_cutout.png`（RGBA，SHA256 `d253f7d94b05bba43dd5751064f4b0c126e408d50d7c786d55808bb58df3c9eb`）。
+- 人工视觉检查：意式咖啡机、磨豆机、透明料斗与主要器具完整，原图的整片橙墙/菜单已被删去；**仍残留前景上的商标、包装及少量橙色电源小物**，不会伪称“没有一丝橙色”。工具生成过程 shell 的初始 tee 日志路径不存在而最终 shell code=1，但 ComfyUI History/输出 SHA/租约释放证据均真实成功；未重复提交。
+- 将 cutout 透明背景合成为**统一 RGB(244,243,239)**，得到 `B_clean_object/B_clean_object_neutral.png`，1800×1685、SHA256 `cb7a19a3c00e06fb00064bb1f653c9732e1205ba770d04400c0a82784e8b6475`。明确展平为 RGB，因为 H3 ComfyUI LoadImage 图像条件可能不传 alpha；本实验不假设 alpha 直接给 H3 可以生效。
+- `prepare_clean_object.py` 对比前轮 `B_picture_equipment/workflow_execution.json`，确认**仅 node21 LoadImage 文件名、node15 SaveVideo 输出路径**改变；`prompt.txt` 内容及 SHA 完全一致，均为 `867e39f38801a53f906d35310918bc666d04ad4430abc633eef48006eaa1effb`；Video1、H3 模型/LoRA、seed34001、8steps、141f/24fps、1024×576、`ref_image_size=match` 等全部保持。
+- 新工作流 SHA256 `ede56c08edf2213dce4e13f69a50d8c19b6c2c89c88e6e113dc1595f84ef9bdc`；所有冻结参数存于 `B_clean_object/execution_freeze.json`。
+- **2026-11-22 18:19:30 +08** H3 新图片唯一真实 POST `90575254-4aff-4429-9549-776c00ce2c52`，Hive lease `c79b8ed6-7473-4ac9-8c7e-deef72a25931`。ComfyUI History **success/completed**，执行 294.1 秒，18:24:24 +08 成功输出 `B_clean_object/B_clean_object_H3.mp4`，1024×576 / 141帧 / 24fps，SHA256 `5c544e5f318a5bf6deaca62e950377bbb4bf86eed72fd28b7855409b85e9dc8f`。18:24:25 租约 release 已回读，最终 Hive occupancy leases/occupied 均空、ComfyUI queue 为零，未提交第二次。
+
+### B2 真输出与五时点观察
+
+- **真实媒体验收通过**：H3 完整视频、History 成功、帧数/帧率/SHA、RMBG 与 H3 各自 Hive 真实租约释放、最终 occupancy 空、queue 空均已核验。第二轮额外推理仅一次 RMBG 与一次 H3，没有旧基线重跑。
+- **六列同步对比** `B_clean_object/B_clean_qc_6cols_5times.jpg`（SHA256 `e953b099a24b1ac586e73be144ab8c357aeaa5c2523e41c025e5df7a904d90ce`）：原 Blender Video、旧 Prompt-only B、原橙墙 Picture B、RMBG 中性底 Picture B、两张对应的源参考图；0.2 / 1.4 / 2.6 / 3.8 / 5.4 秒。
+- **核心观察**：原图 Picture B 在右侧吧台的后墙出现大面积橙棕色，去背景版 B2 仍出现同类咖啡机、黑磨豆机、杯架与三张吧椅，但后墙重回偏白/中性浅色；对比五时点均成立，末段没有明显橙墙回弹。左客厅/门洞及摄像机横移+向前趋势大体保留，不能宣称像素级路径锁定。
+- **菜单板仍存在**，且靠近片尾依然相当显著。原 B Prompt 本来明确写有 `subtle hanging menu board`，因此菜单不消失**不能用于证明**背景剔除失效；很可能有 Prompt/咖啡吧台场景先验的共同贡献。设备造型仍非原图特定型号的精确复制，去背景也不提供物体硬几何控制。
+- **暖橙色像素占比量化辅助**：复现脚本 `measure_orange_proxy.py`，报告 `B_clean_object/orange_proxy_5times.json`（SHA `91de694eb068430e3b474c835f1021aeb7f850782c7aa9ad7de81d12e15d521b`）。在固定输出画面区域 x=[620,1000), y=[80,290) ，采用 PIL HSV 暖色阈值 H∈[4,31]、S≥42、V≥55，五时间点平均：原图 Picture B **0.480694**、RMBG B2 **0.217404**，相对降低 **54.773%**。这是包含木架和设备的**像素颜色代理指标，并非墙面分割面积或风格质量分数**。可证明定向的暖色大幅减少，不证明无瑕疵或对所有图有效。
+- **因果推断范围**：相比 B_picture_equipment 的 Prompt 和其他 H3 参数完全相同，Picture1 原图→去背景+浅灰底是唯一真正改变的生成条件，效果支持“原图背景是橙墙泄漏的主要贡献源”假说。但照片的颜色、物件剪影、边缘和透明填充均随抠图改变，不是单独控制“橙墙像素”的实验；因此仍不能进一步归因到模型内部具体注意力机制。
+- **后续建议**：风格/材质图片可作为整体引导；指定物件图应优先背景隔离、少字与少商标，并保留 Video1 的摄影机/空间源。当前已证明清洁物件图减少背景污染，但**不意味着精确产品复制**；如以后需要严格替换某个物件，需另测明确目标边界/分区 Mask/逐帧几何约束，不靠重复换 Prompt 抽卡。
+
+### Canvas 发布与任务停点
+
+- 旧 A/B 在 Studio11 目标画布 `rfhwTAgLAH4xwzA71ryEU` 已真实发布、节点 9→18（`docs/validation/WAR-117/canvas_receipt.json`，PASS_READBACK）。
+- **B2 目前未发布**：2026-11-22 18:25 +08 回查 Canvas Agent 活跃项目已切回 **Unity** `U9Eo7EWito0VsM0xKkhBR`（51 节点），不满足 projectId 安全边界。已编写 `publish_clean_canvas.py`，只有再次连接正确 Studio11 客户端且项目精确匹配才允许添加 B2 的遮罩、净化 Picture、新 H3、五时点 QC 和说明。**不能误写 Unity 项目**，也没有自行打开第二浏览器。
+- 本阶段不再授权或启动更多 GPU；视频、原始 mask、生成数据和脚本在 Eric 冻结，待 Studio11 画布再次连接后增量发布并回读，再由用户审阅后决定完成状态。

@@ -1,0 +1,49 @@
+{
+  "definition": "ROI orange / warm pixels. Visual proxy only; ROI includes shelves/furniture/objects and does not isolate wall or causality.",
+  "ROI": {
+    "x_min": 620,
+    "x_max": 1000,
+    "y_min": 80,
+    "y_max": 290
+  },
+  "PIL_HSV_range": {
+    "H_min": 4,
+    "H_max": 31,
+    "S_min": 42,
+    "V_min": 55
+  },
+  "cases": {
+    "with_background": "dd088d87be579c7c08fef883dc4842dcae8240ba0ba1e25793daa9c10a372031",
+    "rmbg_neutral": "5c544e5f318a5bf6deaca62e950377bbb4bf86eed72fd28b7855409b85e9dc8f"
+  },
+  "samples": [
+    {
+      "timestampSeconds": 0.2,
+      "with_background_warm_pixel_fraction": 0.298108,
+      "rmbg_neutral_warm_pixel_fraction": 0.196942
+    },
+    {
+      "timestampSeconds": 1.4,
+      "with_background_warm_pixel_fraction": 0.232456,
+      "rmbg_neutral_warm_pixel_fraction": 0.09495
+    },
+    {
+      "timestampSeconds": 2.6,
+      "with_background_warm_pixel_fraction": 0.437757,
+      "rmbg_neutral_warm_pixel_fraction": 0.199449
+    },
+    {
+      "timestampSeconds": 3.8,
+      "with_background_warm_pixel_fraction": 0.718496,
+      "rmbg_neutral_warm_pixel_fraction": 0.29881
+    },
+    {
+      "timestampSeconds": 5.4,
+      "with_background_warm_pixel_fraction": 0.716654,
+      "rmbg_neutral_warm_pixel_fraction": 0.296867
+    }
+  ],
+  "meanBackgroundFraction": 0.480694,
+  "meanRmbgFraction": 0.217404,
+  "relativeReduction": 0.54773
+}

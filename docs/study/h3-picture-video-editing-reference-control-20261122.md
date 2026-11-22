@@ -79,3 +79,13 @@
 - **结论**：Picture 有视觉引导增益，但全局材质/色彩比严格局部物件替换更可靠；“物件写真包含背景”会污染局部输出，是有实际证据的下一步单变量研究入口。图片加入同时新增少量 Prompt 绑定文字，不能做严格图像独立因果归因。单 seed 单次实验不能外推成功率。
 - **仍待收口**：Canvas Agent 当前目标客户端不是 Studio11，而是正在使用的 Unity 项目 `U9Eo7EWito0VsM0xKkhBR`，所以实验输出**已保存但尚未发布至 Studio11 画布**； `docs/validation/WAR-117/publish_canvas.py` 严格校验 Studio11 projectId `rfhwTAgLAH4xwzA71ryEU`，待该项目浏览器客户端实际连入后发布并回读。任务保持 In Progress，未因生成成功而标记 Done。
 - **建议后续最小消融**：B 的**同一物件照片**先去背景/做主体抠图后，以保持其它参数及 Prompt 不变的方式替换 Picture，验证橙墙/菜单视觉是否消失；如仍不行，再讨论区域遮罩/更强空间控制。此轮不自动增加 GPU。
+
+## 2026-11-22｜WAR-117 B2：RMBG 物件隔离单变量对照的最新结果
+
+- **已完成**：原 Studio11 WAR-105 画布在 18:14:28 +08 已由 Canvas Agent 正式增量发布 WAR-117 A/B 9 个节点（旧9→18，新旧内容保留）。B2 真视频仍未发布，因为 18:25 +08 目标 Agent 已切回 Unity 51 节点；禁止误写他项目。
+- 基于首轮 B 的“设备照片附带橙墙/菜单造成背景渗入”现象，将同一源照片由 Eric 已有 ComfyUI-RMBG 插件（RMBG-2.0）一次抠出咖啡机和磨豆机，橙墙/顶部长菜单移除，前景保留；RGBA 在输入 H3 前合成 RGB(244,243,239) 中性背景。未经授权**没有安装新模型**，实际读取本地现成权重。源图、mask、前景、最终参考及 SHA 全存在 `docs/validation/WAR-117/B_clean_object/`。
+- 与前轮 `B_picture_equipment` 相比，H3 **Prompt 字节完全一样**（SHA `867e39f38801a53f906d35310918bc666d04ad4430abc633eef48006eaa1effb`），Video1、seed34001、8steps、模型/LoRA、尺寸/帧数全部相同。工作流只换第21节点图片文件名和第15节点输出前缀。消融更接近严格的“图片像素”单变量。
+- RMBG 推理一次 ~46.6s；H3 推理一次 **294.1s**，History success/completed，输出 `B_clean_object_H3.mp4`（SHA `5c544e5f318a5bf6deaca62e950377bbb4bf86eed72fd28b7855409b85e9dc8f`）。两份 Hive lease 均释放、最终 ComfyUI queue 空，无重复抽样。
+- 五时点（0.2/1.4/2.6/3.8/5.4s）六栏真视频抽帧：橙棕后墙**显著减轻/恢复中性浅色**，吧台咖啡机、磨豆机及高脚椅仍保留、镜头横移推进的大趋势保持。量化辅助固定上右咖啡区域暖橙色像素占比从 48.07% 降到 21.74%，**相对下降 54.77%**；这不是墙面精确分割，只是受家具和设备干扰的颜色代理。菜单板依然存在，且 Prompt 明确要求 menu board，因此其出现不应全归为照片泄漏。
+- **结论/产品启发**：Picture 可以有效定向物件视觉，但整图背景会泄漏；指定物件宜先做目标主体抠图/中性背景，保持 Video1 提供空间摄影参考。清洁图只改进视觉作用范围，不代表严谨产品外形/逐帧构图控制。下一阶段若需精确物件边界，研究遮罩或分区域合成，不再简单追加整图或靠负面词硬限制。
+- 权威实证：`docs/validation/WAR-117/README.md`、`B_clean_object/history.json`、`outcome.json`、`B_clean_qc_6cols_5times.jpg`、`orange_proxy_5times.json`。后续只需连回目标 Studio11 项目，用 `publish_clean_canvas.py` 增量发布 B2 的输入/对照/视频、回读验收。原 Canvas 已发布的 A/B 保留。

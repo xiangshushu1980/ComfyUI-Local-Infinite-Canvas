@@ -1,0 +1,19 @@
+{
+  "readiness": {
+    "backend": "comfyui",
+    "at": "2026-11-22T10:16:42.885313+00:00",
+    "readiness": "eligible",
+    "reasons": [],
+    "service": "running",
+    "queue": "idle",
+    "hiveLeases": "known",
+    "queueCounts": {
+      "running": 0,
+      "pending": 0
+    },
+    "note": "read-only; eligibility is not model inference success"
+  },
+  "originalSHA": "52f206a1b5e575ba7e24aba2afe8d3d20e6e56d93278ce7e827f65da0e60f3e5",
+  "model": "RMBG-2.0",
+  "intent": "one output mask"
+}

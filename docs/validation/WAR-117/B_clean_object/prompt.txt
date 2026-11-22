@@ -1,0 +1,21 @@
+subject_definitions:
+<Subject 1> is the empty Studio 11 apartment represented in <Video 1>: sofa and branches on the LEFT, doorway to the dining zone on the RIGHT, windows, wall artwork, dining furniture.
+<Subject 2> is the realistic ESPRESSO MACHINE AND GRINDER equipment appearance from <Picture 1>: an industrial brushed-metal espresso unit, recognizable groupheads/portafilters, adjacent black conical grinder with a clear hopper, practical controls and bar tools. Reference the equipment shapes ONLY, NOT its orange wall, brand logos, text/menu, original camera viewpoint or the rest of that cafe.
+<Video 1> is the 141-frame, 24fps, 5.875-second Blender native Gaussian-splatting VIDEO of this SAME room, filmed with a substantial sideways truck combined with forward dolly, revealing strong changing parallax between foreground sofa and the dining-room furniture. The source camera trajectory and spatial structure are the video-editing reference.
+
+summary:
+[video editing] The target video is an edited version of <Video 1>. Replace the entire original dining nook on the RIGHT of the frame with a realistic premium espresso coffee bar, including different furniture and working equipment, while preserving the left lounge and continuous source camera movement.
+
+retention_analysis:
+<Video 1> (throughout [Shot 1]): fully_preserved - Follow the source one-take camera translation and perspective change, without cutting or freezing the opening frame.
+<Subject 1> (throughout [Shot 1]): partially_preserved - Retain the left foreground sofa, architectural doorway dimensions, left wall artwork, windows and camera trajectory. Completely replace the dining table and dining chairs inside the right room with an espresso bar; keep the bar geographically anchored in the original dining zone across the whole camera move.
+<Subject 2> (throughout [Shot 1]): attribute_transfer - Transfer coffee equipment identity and geometry only to the new RIGHT-side bar, not reference image background, wall colour, typography or viewpoint.
+
+detailed_description:
+[Shot 1] Within the RIGHT-hand dining nook beyond the central opening, the original wooden dining table and ALL original dining chairs are gone. In their place stands a beautifully designed specialty COFFEE BAR: long light travertine counter at waist height with warm oak cabinetry, a realistic stainless dual-group espresso machine, two coffee grinders, a shelf of ceramic cups and stacked takeaway cups, small pastry display, three elegant tall bar stools facing the counter, subtle hanging menu board. Keep bar equipment in correct perspective and consistent position while the camera tracks sideways and forward revealing the counter. The sofa at LEFT and existing door opening remain recognizably in place. Daytime daylight is retained. Cinematic photorealistic interior conversion with a clear functional replacement, not merely a material swap. For the espresso machine and grinder ONLY, transfer the equipment forms and realistic industrial details of <Subject 2> into the new RIGHT-hand coffee bar, with the counter placement determined by <Video 1>.
+
+overall_soundscape:
+Quiet room tone; no dialogues.
+
+non_diegetic_music:
+N/A

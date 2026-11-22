@@ -1,0 +1,37 @@
+{
+  "variant": "B_clean_object",
+  "baselinePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-117/B_picture_equipment",
+  "sourceSha256": "b440f6d74a4c19251bb2c24fa09feb7af89037bff44a15a26ee05599d081e6f2",
+  "comfyInput": "/home/sean/projects/ComfyUI/input/WAR105_Studio11_STRONG_141f_24fps.mp4",
+  "pictureInput": "/home/sean/projects/ComfyUI/input/WAR117_B_clean_object_neutral.png",
+  "pictureSHA256": "cb7a19a3c00e06fb00064bb1f653c9732e1205ba770d04400c0a82784e8b6475",
+  "pictureCutoutSHA256": "d253f7d94b05bba43dd5751064f4b0c126e408d50d7c786d55808bb58df3c9eb",
+  "pictureMaskSHA256": "1d7c1f3d9d3fd8150fa36690efc874f1778a1ee8a8cdddb0f718b8efabe5c07a",
+  "originalPictureSHA256": "52f206a1b5e575ba7e24aba2afe8d3d20e6e56d93278ce7e827f65da0e60f3e5",
+  "promptSha256": "867e39f38801a53f906d35310918bc666d04ad4430abc633eef48006eaa1effb",
+  "workflowSha256": "ede56c08edf2213dce4e13f69a50d8c19b6c2c89c88e6e113dc1595f84ef9bdc",
+  "baselinePromptSHA256": "867e39f38801a53f906d35310918bc666d04ad4430abc633eef48006eaa1effb",
+  "baselineWorkflowSHA256": "aa0e2c3953a2d044e1d2ce490c1e7d967606aefcff2b7dc4f04e34e60d76dd25",
+  "parameters": {
+    "seed": 34001,
+    "steps": 8,
+    "frames": 141,
+    "fps": 24,
+    "width": 1024,
+    "height": 576,
+    "ref_image_size": "match",
+    "refImages": 1,
+    "refVideos": 1
+  },
+  "changeFromPrevious": "ONLY node21 LoadImage filename and SaveVideo output prefix; Prompt and all H3 settings byte identical",
+  "newPictureSize": [
+    1800,
+    1685
+  ],
+  "neutralBgRGB": [
+    244,
+    243,
+    239
+  ],
+  "backgroundRemovalModel": "RMBG-2.0"
+}

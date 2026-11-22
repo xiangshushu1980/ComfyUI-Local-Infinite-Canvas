@@ -1,0 +1,37 @@
+{
+  "status": "B2_EVIDENCE_VERIFIED",
+  "backgroundRemoval": {
+    "model": "RMBG-2.0",
+    "promptId": "9f3e9412-4a33-4810-b973-ed7776cc50ce",
+    "outputMaskSHA": "1d7c1f3d9d3fd8150fa36690efc874f1778a1ee8a8cdddb0f718b8efabe5c07a",
+    "outputRGBA_SHA": "d253f7d94b05bba43dd5751064f4b0c126e408d50d7c786d55808bb58df3c9eb",
+    "leaseReleased": true
+  },
+  "H3": {
+    "promptId": "90575254-4aff-4429-9549-776c00ce2c52",
+    "durationSeconds": 294.1,
+    "videoSHA": "5c544e5f318a5bf6deaca62e950377bbb4bf86eed72fd28b7855409b85e9dc8f",
+    "videoStream": {
+      "width": 1024,
+      "height": 576,
+      "r_frame_rate": "24/1",
+      "nb_frames": "141"
+    },
+    "leaseReleased": true,
+    "workflowSHA": "ede56c08edf2213dce4e13f69a50d8c19b6c2c89c88e6e113dc1595f84ef9bdc",
+    "promptSHA": "867e39f38801a53f906d35310918bc666d04ad4430abc633eef48006eaa1effb"
+  },
+  "comparison": {
+    "previousPictureSHA": "52f206a1b5e575ba7e24aba2afe8d3d20e6e56d93278ce7e827f65da0e60f3e5",
+    "cleanPictureSHA": "cb7a19a3c00e06fb00064bb1f653c9732e1205ba770d04400c0a82784e8b6475",
+    "promptByteIdentical": true,
+    "QC_SHA": "e953b099a24b1ac586e73be144ab8c357aeaa5c2523e41c025e5df7a904d90ce",
+    "colorProxySHA": "91de694eb068430e3b474c835f1021aeb7f850782c7aa9ad7de81d12e15d521b",
+    "metric": 0.54773
+  },
+  "canvas": {
+    "ABAlreadyPublished": true,
+    "B2Published": false,
+    "reason": "Connected project Unity, target Studio11 mismatch"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-22T10:17:32.121000+00:00",
+  "leaseAbsentAfterRelease": true,
+  "lease_id": "08a358bc-ba04-4609-a839-ac037c7db301",
+  "owner": "canvas-lab-chatgpt-dcr-WAR117-RMBG-2-B",
+  "queue": {
+    "pending": 0,
+    "running": 0
+  },
+  "releaseOutput": "租约 08a358bc-ba04-4609-a839-ac037c7db301 已释放（2026-11-22T10:17:31.997744765Z）\n"
+}

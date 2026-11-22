@@ -1,0 +1,29 @@
+{
+  "at": "2026-11-22T18:14:28+0800",
+  "projectId": "rfhwTAgLAH4xwzA71ryEU",
+  "clientId": "EBphj-DZ3RYm4asGW-ikk",
+  "nodeIds": [
+    "war117-title",
+    "war117-A_picture_wabisabi-picture",
+    "war117-A_picture_wabisabi-video",
+    "war117-A_picture_wabisabi-qc",
+    "war117-A_picture_wabisabi-note",
+    "war117-B_picture_equipment-picture",
+    "war117-B_picture_equipment-video",
+    "war117-B_picture_equipment-qc",
+    "war117-B_picture_equipment-note"
+  ],
+  "added": [
+    "war117-title",
+    "war117-A_picture_wabisabi-picture",
+    "war117-A_picture_wabisabi-video",
+    "war117-A_picture_wabisabi-qc",
+    "war117-A_picture_wabisabi-note",
+    "war117-B_picture_equipment-picture",
+    "war117-B_picture_equipment-video",
+    "war117-B_picture_equipment-qc",
+    "war117-B_picture_equipment-note"
+  ],
+  "readbackNodeCount": 18,
+  "status": "PASS_READBACK"
+}

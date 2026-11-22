@@ -1,0 +1,18 @@
+{
+  "status": "SUCCESS",
+  "promptId": "9f3e9412-4a33-4810-b973-ed7776cc50ce",
+  "elapsedSeconds": 46.6,
+  "originalSHA": "52f206a1b5e575ba7e24aba2afe8d3d20e6e56d93278ce7e827f65da0e60f3e5",
+  "artifacts": {
+    "mask": {
+      "localFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-117/B_clean_object/B_rmbg2_mask.png",
+      "SHA256": "1d7c1f3d9d3fd8150fa36690efc874f1778a1ee8a8cdddb0f718b8efabe5c07a",
+      "comfyFile": "/home/sean/projects/ComfyUI/output/WAR-117/B-clean-object/B_rmbg2_mask_00001_.png"
+    },
+    "cutout": {
+      "localFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-117/B_clean_object/B_rmbg2_cutout.png",
+      "SHA256": "d253f7d94b05bba43dd5751064f4b0c126e408d50d7c786d55808bb58df3c9eb",
+      "comfyFile": "/home/sean/projects/ComfyUI/output/WAR-117/B-clean-object/B_rmbg2_cutout_00001_.png"
+    }
+  }
+}
