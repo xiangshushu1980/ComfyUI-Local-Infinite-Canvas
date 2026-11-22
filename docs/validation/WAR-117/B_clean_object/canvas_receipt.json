@@ -1,0 +1,23 @@
+{
+  "projectId": "rfhwTAgLAH4xwzA71ryEU",
+  "at": "2026-11-22T20:19:02+0800",
+  "nodeIds": [
+    "war117-B-clean-title",
+    "war117-B-clean-mask",
+    "war117-B-clean-picture",
+    "war117-B-clean-video",
+    "war117-B-clean-qc",
+    "war117-B-clean-note"
+  ],
+  "added": [
+    "war117-B-clean-title",
+    "war117-B-clean-mask",
+    "war117-B-clean-picture",
+    "war117-B-clean-video",
+    "war117-B-clean-qc",
+    "war117-B-clean-note"
+  ],
+  "nodeCountAfter": 24,
+  "clientId": "kuGq_c1jewIBM-Ggub0YB",
+  "status": "PASS_READBACK"
+}

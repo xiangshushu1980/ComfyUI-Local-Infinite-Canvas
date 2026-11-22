@@ -67,7 +67,7 @@
 4. **视频作为运镜/空间来源继续表现出可用的弱控制**：两个新视频五点样本的横移前推趋势与客厅/餐区拓扑大体保留；尚未验证逐像素锁定与每一帧无时序瑕疵。新增 Picture 对 Video 的运动提示不等于硬轨迹约束。
 5. **因果边界**：均为单次、同 seed/同 Video1/同模型/同采样的增量对照，添加 Picture 时必须新增 Subject 绑定说明，因此无法拆开“图像内容本身”和“解释图像的少量 Prompt”影响，不宣称成功率或普遍性。
 6. **下一步已获用户“然后进行下一步”指示并推进**：B 的同一设备照片已通过 Eric 本地 RMBG-2.0 去背景，换成中性底后以**同一 Prompt/Video1/模型/seed/采样**做一次图像单变量消融；详情见本文件末尾新章节。若仍失控，再研究遮罩/分区分镜/对象合成，不无限抽卡。
-7. **Canvas A/B 已发布**：原 Studio11 项目目标正确连接后，新9节点追加并回读18节点，详情 `canvas_receipt.json`。追加的 B 去背景消融新结果待真实生成完成再发布。
+7. **Canvas 全部已发布（2026-11-22 20:19）**：原 Studio11 A/B 9 个节点已在18:14追加并回读18节点，详情 `canvas_receipt.json`；之后 B2 另追加6节点（遮罩、净化 Picture、H3、六栏五时间点QC、标题与结论），最终**24节点**；B2正式回执 `B_clean_object/canvas_receipt.json` 为 `PASS_READBACK`，原有A/B节点均保留。
 
 ## 2026-11-22｜B 去背景 Picture 单变量消融（第二轮，用户继续授权）
 
@@ -99,5 +99,14 @@ B_picture_equipment 原参考照片包含真实咖啡机、磨豆机、橙色墙
 ### Canvas 发布与任务停点
 
 - 旧 A/B 在 Studio11 目标画布 `rfhwTAgLAH4xwzA71ryEU` 已真实发布、节点 9→18（`docs/validation/WAR-117/canvas_receipt.json`，PASS_READBACK）。
-- **B2 目前未发布**：2026-11-22 18:25 +08 回查 Canvas Agent 活跃项目已切回 **Unity** `U9Eo7EWito0VsM0xKkhBR`（51 节点），不满足 projectId 安全边界。已编写 `publish_clean_canvas.py`，只有再次连接正确 Studio11 客户端且项目精确匹配才允许添加 B2 的遮罩、净化 Picture、新 H3、五时点 QC 和说明。**不能误写 Unity 项目**，也没有自行打开第二浏览器。
-- 本阶段不再授权或启动更多 GPU；视频、原始 mask、生成数据和脚本在 Eric 冻结，待 Studio11 画布再次连接后增量发布并回读，再由用户审阅后决定完成状态。
+- **B2 已发布且回读 PASS**：2026-11-22 20:19:02 +08，用户重新打开 Studio11 后，Canvas Agent 正确连接项目 `rfhwTAgLAH4xwzA71ryEU`，增量执行 `publish_clean_canvas.py`。新增6个节点 `war117-B-clean-title`、`war117-B-clean-mask`、`war117-B-clean-picture`、`war117-B-clean-video`、`war117-B-clean-qc`、`war117-B-clean-note`，画布**18→24节点**，所有稳定节点 ID 回读存在，`B_clean_object/canvas_receipt.json` `PASS_READBACK`。未对 Unity 画布执行写入。
+- 本阶段**已完成收口，不再启动 GPU**：真实视频、mask、工作流、输入输出SHA、历史记录、抽帧、统计与Canvas收据均保存在Eric，后续如果提出 Ref2VA 视频更多参考方式或变化测试，再从本阶段研究文档和WAR-117索引继续，不提前开启新实验。
+
+## 2026-11-22 20:19｜WAR-117 阶段收口（用户决定暂停 Ref 视频扩展）
+
+- 用户指示：**“视频ref进度暂时到这儿. 后续如果需要继续测试ref视频更多的参考和变化测试再回来.”** 本任务按已经完成的范围收口；不把后续可能的更广泛 Ref 视频控制探索误当成当前未完成验收。
+- 画布：Studio11 项目 `rfhwTAgLAH4xwzA71ryEU`，初始9节点→A/B首轮+9→B2+6，**最终24节点**。`canvas_receipt.json` 与 `B_clean_object/canvas_receipt.json` 均为 `PASS_READBACK`；原源视频与 WAR-105 旧节点保留。B2新增内容有RMBG遮罩、RGB中性背景设备图、B2真H3视频、六栏五时点QC、标题/结论，精准定位在同一画布。
+- 结论：A整体材质风格存在可见增益；B整幅设备照片造成橙色墙面泄漏；B2**保持同 Prompt/Video1/seed/模型/采样**而仅替换去背景后的 Picture，暖橙色像素代理指标48.07%→21.74%（相对-54.77%），设备主体保留、菜单仍出现且受Prompt要求影响。以上为**单组一轮真实实验**，不承诺硬约束、精确物体复制或统计泛化。
+- 实际记录：RMBG 46.6秒；B2 H3 294.1秒；此前A 291.4秒、B 245.8秒；全部History success并已释放Hive lease，媒体SHA与冻结证据详见本目录，不覆盖原始证据。
+- **阶段验收**：完整图片来源/许可、Video和Prompt职责、输入与输出SHA、工作流diff、真实推理、画面对比、量化代理、Canvas正式发布与回读均达成，研究任务可置 Done。未证部分仅限超出本轮范围的精确物件几何、通用成功率与更复杂视频参考玩法。
+- **以后接续**：从本文件及 `docs/study/h3-picture-video-editing-reference-control-20261122.md` 找到当前可靠基线；若用户再次要求扩大Ref视频的参考与修改能力，重新定义独立样本、改变因素和GPU授权，再开新阶段/任务。不自动续跑。
