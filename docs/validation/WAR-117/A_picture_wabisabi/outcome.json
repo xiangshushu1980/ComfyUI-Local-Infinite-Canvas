@@ -1,0 +1,12 @@
+{
+  "status": "H3_HISTORY_SUCCESS",
+  "at": "2026-11-22T17:35:20+0800",
+  "variant": "A_picture_wabisabi",
+  "promptId": "76518e4f-bb4d-4766-8f73-0a9a03c6c594",
+  "elapsedSeconds": 291.4,
+  "video": "/home/sean/projects/canvas-lab/docs/validation/WAR-117/A_picture_wabisabi/A_picture_wabisabi_H3.mp4",
+  "videoSHA256": "52ba6b75e6f036a0404047359f77cd8f6d89e1a3c1066ad4b9edabe6eb6fb500",
+  "comfyOriginal": "/home/sean/projects/ComfyUI/output/WAR-117/A_picture_wabisabi/WAR117_A_picture_wabisabi_seed34001_00001_.mp4",
+  "sourceSHA256": "b440f6d74a4c19251bb2c24fa09feb7af89037bff44a15a26ee05599d081e6f2",
+  "pictureSHA256": "ac7e327e162887833cb870f9aaf4824edcf0c48eb937a8c4ecd68249e081a864"
+}

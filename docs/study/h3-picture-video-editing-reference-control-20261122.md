@@ -67,6 +67,15 @@
 - 每组限一条新增 H3；先把入选图片原始文件/许可页面/作者/尺寸/SHA、Prompt diff、Workflow diff 和 ComfyUI node5 连接关系冻结，确认 Hive 租约与用户当轮 GPU 授权后执行。直接发布正确 Canvas，不制作 HTML、不复跑旧 baseline。
 - 审片维度除原订五时间点外增加：参考图中的**指定视觉特征实际出现了哪些**、有无图片带来的原场景视角泄漏、左右编辑区域越界、画面末段目标物回弹/形态跳变、推拉侧移的视差是否连续。
 
-### 5. 当前结论与阻塞
+### 5. 静态研究阶段结论（历史记录，已由下一节实验更新）
 
-**已证：** 官方支持图片用于场景风格/物件引用；Eric 节点具备接入图、视频、潜变量的物理路径；既有 A/B baseline 完整可复用。**未证：** 任意一张 Picture 能提高 Studio11 侘寂风格相似度或咖啡器具准确度；对结构、运镜和闪烁的副作用；单次结果的泛化成功率。**阻塞：** 目标图片尚未视觉确认/落盘冻结、尚无当轮 H3/GPU 授权。此研究阶段未运行推理、未改原工作流、未操作 Canvas。
+当时已确认官方支持图片用于场景风格/物件引用、Eric 节点具备混合输入的物理路径，尚未完成正式 H3/GPU 验证。**该阶段的“没有 GPU 授权、尚未生成”状态已由用户后续的继续指示和以下真实实验记录取代。**
+
+## 2026-11-22｜Studio11 Picture+Video 两条增量 H3 真实对照已完成
+
+- **权威完整实验正文和冻结证据**：`docs/validation/WAR-117/README.md`。两张正式图片、原件/裁图/许可/SHA、完整 Prompt、Workflow、diff、ComfyUI History、Hive 租约与 outputs、五时点 4 栏审片均位于 `docs/validation/WAR-117/`。旧 WAR-105 A/B 基线未重跑、未覆盖；本轮只增加一张 Picture 与必要的 Subject 绑定。原 Prompt 的 summary `[video editing]` **未改成**先前设计阶段建议的复合 tag（降低混杂变量）。
+- **A Picture 风格组**：同 Studio11 5.875 秒原生 Video1、seed34001/8step/141f、图像 “Kam Idris 浅木 Japandi 室内”；ComfyUI History success，291.4 秒，结果 SHA `52ba6b75e6f036a0404047359f77cd8f6d89e1a3c1066ad4b9edabe6eb6fb500`。与旧深色木屋相比，整体更偏浅木/白墙/亚麻，朝参考图转移，五时点亮度平均 +16.01/255；保留了镜头横移推进趋势和主要分区，但没有克隆原参考图构图，也未证逐帧几何锁定。
+- **B Picture 设备组**：同 Video1 和模型参数，图像 “Caroline Badran 橙墙咖啡机/磨豆机照片的设备区域裁图”；History success，245.8 秒，输出 SHA `dd088d87be579c7c08fef883dc4842dcae8240ba0ba1e25793daa9c10a372031`。设备复杂度和黑金属元素有所增加，但原图片的橙色墙面/菜单板也泄漏进右侧吧台，**当前 Subject/Prompt 不能硬性限制图像只影响目标物件**。左侧原客厅/门洞与横移推进大体保留。两条 Hive 租约均已释放，无重试，ComfyUI 队列 0。
+- **结论**：Picture 有视觉引导增益，但全局材质/色彩比严格局部物件替换更可靠；“物件写真包含背景”会污染局部输出，是有实际证据的下一步单变量研究入口。图片加入同时新增少量 Prompt 绑定文字，不能做严格图像独立因果归因。单 seed 单次实验不能外推成功率。
+- **仍待收口**：Canvas Agent 当前目标客户端不是 Studio11，而是正在使用的 Unity 项目 `U9Eo7EWito0VsM0xKkhBR`，所以实验输出**已保存但尚未发布至 Studio11 画布**； `docs/validation/WAR-117/publish_canvas.py` 严格校验 Studio11 projectId `rfhwTAgLAH4xwzA71ryEU`，待该项目浏览器客户端实际连入后发布并回读。任务保持 In Progress，未因生成成功而标记 Done。
+- **建议后续最小消融**：B 的**同一物件照片**先去背景/做主体抠图后，以保持其它参数及 Prompt 不变的方式替换 Picture，验证橙墙/菜单视觉是否消失；如仍不行，再讨论区域遮罩/更强空间控制。此轮不自动增加 GPU。

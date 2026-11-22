@@ -1,0 +1,21 @@
+subject_definitions:
+<Subject 1> is the empty Studio 11 apartment represented in <Video 1>: sofa and branches on the LEFT, doorway to the dining zone on the RIGHT, windows, wall artwork, dining furniture.
+<Subject 2> is the JAPANESE NATURAL-MATERIAL STYLE reference from <Picture 1>: pale clay-plaster surfaces, light raw-oak shelves and furniture, handmade pale ceramic pendant lamps, light linen and restrained organic greenery. Use ONLY as visual palette, material and object-design attributes; do NOT copy its room layout, camera angle, original table/chair count or view.
+<Video 1> is the 141-frame, 24fps, 5.875-second Blender native Gaussian-splatting VIDEO of this SAME room, filmed with a substantial sideways truck combined with forward dolly, revealing strong changing parallax between foreground sofa and the dining-room furniture. The source camera trajectory and spatial structure are the video-editing reference.
+
+summary:
+[video editing] The target video is an edited version of <Video 1>. Transform the entire contemporary apartment into an unmistakable Japanese wabi-sabi interior; strongly replace style, furnishings and material language, while following the moving perspective of Video 1.
+
+retention_analysis:
+<Video 1> (throughout [Shot 1]): fully_preserved - Follow the source one-take camera translation and perspective change, without cutting or freezing the opening frame.
+<Subject 1> (throughout [Shot 1]): partially_preserved - Keep the source camera's continuous lateral move and forward travel, 5.875 seconds, and spatial outline of the room: wide passage into the dining area, existing window positions and depth. Reinterpret the decor and furniture boldly; do not reproduce the modern white showroom look.
+<Subject 2> (throughout [Shot 1]): attribute_transfer - Apply the reference image's pale clay / natural oak / handcrafted-ceramic visual language; it is NOT a keyframe or a new camera/composition reference.
+
+detailed_description:
+[Shot 1] A bold architectural restyling of the SAME room while the camera moves rightward and forward. Replace modern white upholstered sofa with low natural linen floor lounge seating and rough timber, transform brown dining table and modern padded chairs into a low solid oak Japanese dining table with simple wooden chairs, replace white glossy walls with pale warm clay plaster and aged oak slats, replace contemporary framed painting with expressive sumi-e ink art, use woven straw and shoji paper textures, low handmade ceramics and natural branches. Soft diffused overcast daylight. Coherent Japanese wabi-sabi aesthetics across ALL visible surfaces and throughout the moving shot. The room should look significantly different, intentional, serene, tactile and photorealistic. Use the material palette and tactile surface design of <Subject 2> across this room, while taking camera motion and room topology only from <Video 1>.
+
+overall_soundscape:
+Quiet room tone; no dialogues.
+
+non_diegetic_music:
+N/A

@@ -1,0 +1,36 @@
+{
+  "variant": "A_picture_wabisabi",
+  "baselinePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/studio11-strong-edit-20261122/A_wabisabi",
+  "sourceSha256": "b440f6d74a4c19251bb2c24fa09feb7af89037bff44a15a26ee05599d081e6f2",
+  "comfyInput": "/home/sean/projects/ComfyUI/input/WAR105_Studio11_STRONG_141f_24fps.mp4",
+  "pictureInput": "/home/sean/projects/ComfyUI/input/WAR117_A_picture_wabisabi.jpg",
+  "pictureSHA256": "ac7e327e162887833cb870f9aaf4824edcf0c48eb937a8c4ecd68249e081a864",
+  "promptSha256": "0a0f15e2873a1e83ed2c316f08313089d1523e9ee390cdb8cffc2581fdd650c3",
+  "workflowSha256": "981483c421551244726539fa7afdb4255d597e1826ff836802c66cc942f7458b",
+  "baselinePromptSHA256": "d9787a2f11c02a2ea7f962ba79f692b0b374da8153949412b94571e50cf6906c",
+  "baselineWorkflowSHA256": "a8dc73490c20b1792071c74e1bd53d71d3c7bdcdd10f2c417a95f388ebde48e6",
+  "parameters": {
+    "seed": 34001,
+    "steps": 8,
+    "frames": 141,
+    "fps": 24,
+    "width": 1024,
+    "height": 576,
+    "ref_image_size": "match",
+    "refImages": 1,
+    "refVideos": 1
+  },
+  "changedWorkflowNodesAndKeys": {
+    "5": [
+      "prompt",
+      "ref_images.ref_image_0"
+    ],
+    "15": [
+      "filename_prefix"
+    ],
+    "21": [
+      "image"
+    ]
+  },
+  "note": "A/B picture + minimal necessary subject role bindings (not strict image-only causal contrast). GPU submission requires separate run step with Hive lease."
+}

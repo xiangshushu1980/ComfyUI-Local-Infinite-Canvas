@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-22T17:35:37+0800",
+  "lease": "6791e728-4de0-4239-843a-e39aef0d6b53",
+  "clientId": "WAR117-Studio11-B_picture_equipment-9d6245b80a504adbb22b86bbc784c50c",
+  "sourceSHA": "b440f6d74a4c19251bb2c24fa09feb7af89037bff44a15a26ee05599d081e6f2",
+  "workflowSHA": "aa0e2c3953a2d044e1d2ce490c1e7d967606aefcff2b7dc4f04e34e60d76dd25",
+  "promptSHA": "867e39f38801a53f906d35310918bc666d04ad4430abc633eef48006eaa1effb",
+  "intent": "ONE_POST"
+}

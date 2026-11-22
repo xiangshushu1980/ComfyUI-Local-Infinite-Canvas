@@ -1,0 +1,21 @@
+{
+  "case": "B_picture_equipment",
+  "baseline": "B_coffee_bar",
+  "sourceVideoSha256": "b440f6d74a4c19251bb2c24fa09feb7af89037bff44a15a26ee05599d081e6f2",
+  "refImage": "/home/sean/projects/canvas-lab/docs/validation/WAR-117/inputs/B_coffee_equipment_crop.jpg",
+  "comfyInput": "/home/sean/projects/ComfyUI/input/WAR117_B_picture_equipment.jpg",
+  "imageSha256": "52f206a1b5e575ba7e24aba2afe8d3d20e6e56d93278ce7e827f65da0e60f3e5",
+  "imagePixels": [
+    1800,
+    1685
+  ],
+  "attribution": {
+    "author": "Caroline Badran",
+    "source": "https://unsplash.com/photos/coffee-shop-counter-with-menu-and-espresso-machine-EIjG0XSRPHg",
+    "license": "Unsplash License, free photo",
+    "note": "Photo crop from y=965..2650 focuses espresso machine and grinder; excludes most upper-wall signage. Do not copy visible logo/text or orange wall."
+  },
+  "sourceOriginal": "/home/sean/projects/canvas-lab/docs/validation/WAR-117/inputs/B_coffee_bar_caroline_badran.jpg",
+  "sourceOriginalSha256": "de80c37462d041364d19353074c5d1b343886ae015271fa9d3d52208e451e46d",
+  "referencePurpose": "object-only"
+}

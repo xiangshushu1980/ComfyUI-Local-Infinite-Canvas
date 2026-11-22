@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-22T17:30:28+0800",
+  "lease": "3ea79458-3cf3-4199-b5fe-b813929af32c",
+  "clientId": "WAR117-Studio11-A_picture_wabisabi-8cadf178bb21463e915df5e789be3818",
+  "sourceSHA": "b440f6d74a4c19251bb2c24fa09feb7af89037bff44a15a26ee05599d081e6f2",
+  "workflowSHA": "981483c421551244726539fa7afdb4255d597e1826ff836802c66cc942f7458b",
+  "promptSHA": "0a0f15e2873a1e83ed2c316f08313089d1523e9ee390cdb8cffc2581fdd650c3",
+  "intent": "ONE_POST"
+}

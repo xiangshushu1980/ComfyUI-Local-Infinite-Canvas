@@ -1,0 +1,36 @@
+{
+  "variant": "B_picture_equipment",
+  "baselinePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/studio11-strong-edit-20261122/B_coffee_bar",
+  "sourceSha256": "b440f6d74a4c19251bb2c24fa09feb7af89037bff44a15a26ee05599d081e6f2",
+  "comfyInput": "/home/sean/projects/ComfyUI/input/WAR105_Studio11_STRONG_141f_24fps.mp4",
+  "pictureInput": "/home/sean/projects/ComfyUI/input/WAR117_B_picture_equipment.jpg",
+  "pictureSHA256": "52f206a1b5e575ba7e24aba2afe8d3d20e6e56d93278ce7e827f65da0e60f3e5",
+  "promptSha256": "867e39f38801a53f906d35310918bc666d04ad4430abc633eef48006eaa1effb",
+  "workflowSha256": "aa0e2c3953a2d044e1d2ce490c1e7d967606aefcff2b7dc4f04e34e60d76dd25",
+  "baselinePromptSHA256": "d93b0e677f31b71cf4ddf2b74c750b9ba543110ecb2a8ff95f4a3e2413cfeceb",
+  "baselineWorkflowSHA256": "2f05bba6ff7fe786017c565d2db0550f54d786b95d5a78802a1641c94332864a",
+  "parameters": {
+    "seed": 34001,
+    "steps": 8,
+    "frames": 141,
+    "fps": 24,
+    "width": 1024,
+    "height": 576,
+    "ref_image_size": "match",
+    "refImages": 1,
+    "refVideos": 1
+  },
+  "changedWorkflowNodesAndKeys": {
+    "5": [
+      "prompt",
+      "ref_images.ref_image_0"
+    ],
+    "15": [
+      "filename_prefix"
+    ],
+    "21": [
+      "image"
+    ]
+  },
+  "note": "A/B picture + minimal necessary subject role bindings (not strict image-only causal contrast). GPU submission requires separate run step with Hive lease."
+}

@@ -1,0 +1,38 @@
+{
+  "cases": {
+    "A_picture_wabisabi": {
+      "promptId": "76518e4f-bb4d-4766-8f73-0a9a03c6c594",
+      "status": "HISTORY_SUCCESS",
+      "runtimeSeconds": 291.4,
+      "outputSha256": "52ba6b75e6f036a0404047359f77cd8f6d89e1a3c1066ad4b9edabe6eb6fb500",
+      "qcSha256": "b4745894f98ab27da4f0a2f544d689e772938ff57c80fc4e32e6c153c1f8daa4",
+      "inputPictureSha256": "ac7e327e162887833cb870f9aaf4824edcf0c48eb937a8c4ecd68249e081a864",
+      "video": {
+        "width": 1024,
+        "height": 576,
+        "r_frame_rate": "24/1",
+        "nb_frames": "141"
+      },
+      "leaseReleased": true,
+      "sourceSHA": "b440f6d74a4c19251bb2c24fa09feb7af89037bff44a15a26ee05599d081e6f2",
+      "baseline": "A_wabisabi"
+    },
+    "B_picture_equipment": {
+      "promptId": "176da30c-baa6-4470-8add-1217ae6900fd",
+      "status": "HISTORY_SUCCESS",
+      "runtimeSeconds": 245.8,
+      "outputSha256": "dd088d87be579c7c08fef883dc4842dcae8240ba0ba1e25793daa9c10a372031",
+      "qcSha256": "9986d4ed6d1ea8b0ca5575f8df610e441d791a23f5ff33af235b6273aa3df8e1",
+      "inputPictureSha256": "52f206a1b5e575ba7e24aba2afe8d3d20e6e56d93278ce7e827f65da0e60f3e5",
+      "video": {
+        "width": 1024,
+        "height": 576,
+        "r_frame_rate": "24/1",
+        "nb_frames": "141"
+      },
+      "leaseReleased": true,
+      "sourceSHA": "b440f6d74a4c19251bb2c24fa09feb7af89037bff44a15a26ee05599d081e6f2",
+      "baseline": "B_coffee_bar"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "case": "A_picture_wabisabi",
+  "baseline": "A_wabisabi",
+  "sourceVideoSha256": "b440f6d74a4c19251bb2c24fa09feb7af89037bff44a15a26ee05599d081e6f2",
+  "refImage": "/home/sean/projects/canvas-lab/docs/validation/WAR-117/inputs/A_wabisabi_kam_idris.jpg",
+  "comfyInput": "/home/sean/projects/ComfyUI/input/WAR117_A_picture_wabisabi.jpg",
+  "imageSha256": "ac7e327e162887833cb870f9aaf4824edcf0c48eb937a8c4ecd68249e081a864",
+  "imagePixels": [
+    1800,
+    1320
+  ],
+  "attribution": {
+    "author": "Kam Idris",
+    "source": "https://unsplash.com/photos/a-room-with-a-table-chairs-shelves-and-a-potted-plant--2yf0F1cXYA",
+    "license": "Unsplash License, free photo",
+    "note": "3D render, light Japandi / natural material reference, intentionally contrasted with darker baseline"
+  },
+  "sourceOriginal": "/home/sean/projects/canvas-lab/docs/validation/WAR-117/inputs/A_wabisabi_kam_idris.jpg",
+  "sourceOriginalSha256": "ac7e327e162887833cb870f9aaf4824edcf0c48eb937a8c4ecd68249e081a864",
+  "referencePurpose": "style-only"
+}
