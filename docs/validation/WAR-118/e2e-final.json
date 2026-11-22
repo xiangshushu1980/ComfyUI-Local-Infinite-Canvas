@@ -1,0 +1,200 @@
+{
+  "checks": [
+    {
+      "case": "authenticated discovery",
+      "unauthorizedStatus": 401,
+      "canvases": [
+        {
+          "projectId": "war118-A",
+          "clientId": "D0sP-uJsJUDIt5FIzEhbm"
+        },
+        {
+          "projectId": "war118-B",
+          "clientId": "IUwXWwmdgYnYZEtSLtK0C"
+        }
+      ]
+    },
+    {
+      "case": "parallel POST and durable readback, two storage contexts",
+      "before": [
+        {
+          "storageRevision": 1,
+          "projects": {
+            "war118-A": [],
+            "war118-B": []
+          }
+        },
+        {
+          "storageRevision": 1,
+          "projects": {
+            "war118-A": [],
+            "war118-B": []
+          }
+        }
+      ],
+      "focusOrder": [
+        "D0sP-uJsJUDIt5FIzEhbm",
+        "IUwXWwmdgYnYZEtSLtK0C",
+        "D0sP-uJsJUDIt5FIzEhbm"
+      ],
+      "received": [
+        {
+          "target": {
+            "projectId": "war118-A",
+            "clientId": "D0sP-uJsJUDIt5FIzEhbm"
+          },
+          "status": 200,
+          "projectId": "war118-A",
+          "revision": 3,
+          "id": "text-1795346954854-0"
+        },
+        {
+          "target": {
+            "projectId": "war118-B",
+            "clientId": "IUwXWwmdgYnYZEtSLtK0C"
+          },
+          "status": 200,
+          "projectId": "war118-B",
+          "revision": 3,
+          "id": "text-1795346954920-0"
+        }
+      ],
+      "after": [
+        {
+          "storageRevision": 3,
+          "projects": {
+            "war118-A": [
+              "text-1795346954854-0"
+            ],
+            "war118-B": []
+          }
+        },
+        {
+          "storageRevision": 3,
+          "projects": {
+            "war118-A": [],
+            "war118-B": [
+              "text-1795346954920-0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "pinned target forbids navigation before side effect",
+      "response": {
+        "status": 400,
+        "ok": false,
+        "error": "固定项目请求不支持导航或站点级修改"
+      }
+    },
+    {
+      "case": "target rejection",
+      "target": {
+        "projectId": "war118-B"
+      },
+      "response": {
+        "status": 409,
+        "ok": false,
+        "error": "项目有多个客户端，请指定 clientId"
+      }
+    },
+    {
+      "case": "target rejection",
+      "target": {
+        "projectId": "war118-A",
+        "clientId": "IUwXWwmdgYnYZEtSLtK0C"
+      },
+      "response": {
+        "status": 409,
+        "ok": false,
+        "error": "目标未连接或项目不匹配，请重新发现目标"
+      }
+    },
+    {
+      "case": "target rejection",
+      "target": {
+        "projectId": "absent"
+      },
+      "response": {
+        "status": 409,
+        "ok": false,
+        "error": "目标未连接或项目不匹配，请重新发现目标"
+      }
+    },
+    {
+      "case": "shared IndexedDB CAS",
+      "responses": [
+        {
+          "status": 200,
+          "ok": true,
+          "revision": 4
+        },
+        {
+          "status": 500,
+          "ok": false,
+          "error": "Canvas 保存冲突（本窗口版本 3，最新版本 4）。请重新加载画布；当前更改未保存。"
+        }
+      ],
+      "final": {
+        "storageRevision": 4,
+        "projects": {
+          "war118-A": [],
+          "war118-B": [
+            "text-1795346954920-0",
+            "text-1795346956442-0"
+          ]
+        }
+      }
+    },
+    {
+      "case": "disconnected pinned client",
+      "response": {
+        "status": 409,
+        "ok": false,
+        "error": "请求页面已断开"
+      }
+    },
+    {
+      "case": "new tab reopens durable project",
+      "newTarget": {
+        "projectId": "war118-B",
+        "clientId": "y1owH74FI1jLwsL7xSZGe"
+      },
+      "ids": [
+        "text-1795346954920-0",
+        "text-1795346956442-0"
+      ]
+    },
+    {
+      "case": "shared-profile distinct projects CAS conflict then fresh-tab retry",
+      "winner": "war118-A",
+      "rejected": {
+        "projectId": "war118-B",
+        "error": "Canvas 保存冲突（本窗口版本 1，最新版本 3）。请重新加载画布；当前更改未保存。"
+      },
+      "durable": {
+        "storageRevision": 3,
+        "projects": {
+          "war118-A": [
+            "text-1795346961064-0"
+          ],
+          "war118-B": []
+        }
+      },
+      "recovered": {
+        "storageRevision": 5,
+        "projects": {
+          "war118-A": [
+            "text-1795346961064-0"
+          ],
+          "war118-B": [
+            "text-1795346962839-0"
+          ]
+        }
+      }
+    }
+  ],
+  "passed": true,
+  "elapsedMs": 12696
+}

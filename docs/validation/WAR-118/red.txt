@@ -1,0 +1,56 @@
+2026-11-22 19:25:30 INFO SSE client connected clientId='a' statusOnly=false
+2026-11-22 19:25:30 INFO SSE client connected clientId='b' statusOnly=false
+2026-11-22 19:25:30 INFO MCP tool called name='canvas_create_text_node' input={ text: 'A' } targetClientId='b'
+2026-11-22 19:25:30 INFO MCP tool called name='canvas_create_text_node' input={ text: 'B' } targetClientId='b'
+2026-11-22 19:25:30 INFO SSE client disconnected clientId='a' statusOnly=false
+2026-11-22 19:25:30 INFO SSE client disconnected clientId='b' statusOnly=false
+2026-11-22 19:25:30 INFO SSE client connected clientId='a' statusOnly=false
+2026-11-22 19:25:30 INFO SSE client connected clientId='b' statusOnly=false
+2026-11-22 19:25:30 INFO MCP tool called name='canvas_get_state' input={} targetClientId='a'
+2026-11-22 19:25:30 INFO SSE client disconnected clientId='a' statusOnly=false
+2026-11-22 19:25:30 INFO SSE client disconnected clientId='b' statusOnly=false
+✖ explicit writes stay pinned across focus and turn binding changes (13.234035ms)
+✖ explicit targets reject ambiguous, disconnected, malformed and mismatched selectors (1.70631ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 378.868013
+
+✖ failing tests:
+
+test at src/canvas/session.test.ts:2:154
+✖ explicit writes stay pinned across focus and turn binding changes (13.234035ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 'A'
+  
+      at TestContext.<anonymous> (/home/sean/projects/canvas-lab/infinite-canvas/canvas-agent/src/canvas/session.test.ts:644:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.start (node:internal/test_runner/test:1191:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'A',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/canvas/session.test.ts:2:1045
+✖ explicit targets reject ambiguous, disconnected, malformed and mismatched selectors (1.70631ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (/home/sean/projects/canvas-lab/infinite-canvas/canvas-agent/src/canvas/session.test.ts:658:9)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }

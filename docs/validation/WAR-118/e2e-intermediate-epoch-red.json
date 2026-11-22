@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "case": "authenticated discovery",
+      "unauthorizedStatus": 401,
+      "canvases": [
+        {
+          "projectId": "war118-A",
+          "clientId": "-D6yvOg1GkCFvvrWkzyNU"
+        },
+        {
+          "projectId": "war118-B",
+          "clientId": "39aBkjqobd8givRkZyWKV"
+        }
+      ]
+    }
+  ],
+  "passed": false,
+  "error": "请求已过期或连接已改变，请重新读取目标画布\n\nfalse !== true\n",
+  "elapsedMs": 3783
+}

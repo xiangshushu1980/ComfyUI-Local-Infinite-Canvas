@@ -1,0 +1,6 @@
+{
+  "checks": [],
+  "passed": false,
+  "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'war118-B'\n- 'war118-A'\n          ^\n",
+  "elapsedMs": 6164
+}

@@ -1,0 +1,8 @@
+✔ explicit writes stay pinned across focus and turn binding changes (1.69585ms)
+✔ explicit targets reject ambiguous, disconnected, malformed and mismatched selectors (1.41115ms)
+✔ live explicit read verifies the browser snapshot and ignores a late replaced stream (3.609277ms)
+✔ redactAgentLog masks explicit api-key/token/authorization assignments (0.197678ms)
+ℹ tests 136
+ℹ pass 136
+ℹ fail 0
+ℹ duration_ms 783.678376

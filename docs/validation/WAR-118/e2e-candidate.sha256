@@ -1,0 +1,7 @@
+73e83d67bd22be2bd4525e75a73d57265a26f7ecb3e51f4715feb2300e3a94ce  infinite-canvas/canvas-agent/src/canvas/session.test.ts
+f90229b0d2d2c9193181e7bb6ea926475aaf70243f26e2b9b8165604753ee0d5  infinite-canvas/canvas-agent/src/canvas/session.ts
+d40e8b270610896c7af0dfcc83882d1ac76af6f51fe77d660ba05d3b21cc5137  infinite-canvas/canvas-agent/src/server/http.ts
+aaacc81638ff58cabc0860aa1fae861f26d4fe31e5c88fb728c514ac2447df7c  infinite-canvas/web/src/components/agent/local-agent-panel.tsx
+609cc3f23f4ecc06e8f4dfccccf8ed730c2ca54a334e96cecee67195d99fb7cc  infinite-canvas/web/src/pages/canvas/hooks/use-agent-bridge.ts
+3913b4c1b891961b9f7a2507b0c504ffe66e5e572e94b720ba0096e99e3acbab  infinite-canvas/web/src/services/api/canvas-agent.ts
+57c488992fd1c30fc70c9d334730131e26f1bec499d4b7e68923cf328eca861d  infinite-canvas/web/src/stores/use-agent-store.ts
