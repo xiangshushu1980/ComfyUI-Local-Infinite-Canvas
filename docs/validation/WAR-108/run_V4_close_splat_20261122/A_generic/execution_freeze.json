@@ -1,0 +1,24 @@
+{
+  "stage": "A_generic",
+  "sourceSha256": "0f40c4267a97d3cb135ab09554f60ea179a3fa28ec90404c8e0fa72708d3901f",
+  "sourceVideo": "/mnt/i/BlenderAssets/Incoming/WAR108-r0-close-20261122/roof_approach/R0_roof_approach_GSonly_141f_24fps.mp4",
+  "ComfyVideoCopy": "/home/sean/projects/ComfyUI/input/WAR108_R0_GSonly_roof_approach_141f_24fps.mp4",
+  "promptSha256": "52bc70ead6134418203063e44318c9319f2a771ed5880ed84e7ca3d43e08c4f7",
+  "workflowSha256": "b2b22cf3ad41650d272bcbf7f7d8f74b66f50884c005b4f828c1a1957e8b78b7",
+  "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+  "seed": 34001,
+  "steps": 8,
+  "frames": 141,
+  "fps": 24,
+  "resolution": [
+    1024,
+    576
+  ],
+  "refImages": 0,
+  "refVideos": 1,
+  "sourceRender": [
+    960,
+    540
+  ],
+  "consent": "User approved next WAR-108 A/B round (generic vs explicit repair) and prior continuous GPU testing"
+}

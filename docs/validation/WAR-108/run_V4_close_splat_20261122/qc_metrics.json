@@ -1,0 +1,114 @@
+{
+  "sourceSha256": "0f40c4267a97d3cb135ab09554f60ea179a3fa28ec90404c8e0fa72708d3901f",
+  "samples": [
+    {
+      "sec": 0.2,
+      "GS original": {
+        "meanValue": 175.98,
+        "brightLowSatFraction": 0.4269,
+        "meanSaturation": 34.99
+      },
+      "A generic": {
+        "meanValue": 167.12,
+        "brightLowSatFraction": 0.4115,
+        "meanSaturation": 38.66
+      },
+      "B targeted": {
+        "meanValue": 165.77,
+        "brightLowSatFraction": 0.4087,
+        "meanSaturation": 38.47
+      }
+    },
+    {
+      "sec": 1.1,
+      "GS original": {
+        "meanValue": 172.81,
+        "brightLowSatFraction": 0.4057,
+        "meanSaturation": 35.81
+      },
+      "A generic": {
+        "meanValue": 163.99,
+        "brightLowSatFraction": 0.3897,
+        "meanSaturation": 38.98
+      },
+      "B targeted": {
+        "meanValue": 162.55,
+        "brightLowSatFraction": 0.3864,
+        "meanSaturation": 38.39
+      }
+    },
+    {
+      "sec": 2.1,
+      "GS original": {
+        "meanValue": 164.33,
+        "brightLowSatFraction": 0.3271,
+        "meanSaturation": 41.6
+      },
+      "A generic": {
+        "meanValue": 155.29,
+        "brightLowSatFraction": 0.3111,
+        "meanSaturation": 44.71
+      },
+      "B targeted": {
+        "meanValue": 153.22,
+        "brightLowSatFraction": 0.309,
+        "meanSaturation": 43.88
+      }
+    },
+    {
+      "sec": 3.1,
+      "GS original": {
+        "meanValue": 147.91,
+        "brightLowSatFraction": 0.1743,
+        "meanSaturation": 53.71
+      },
+      "A generic": {
+        "meanValue": 135.75,
+        "brightLowSatFraction": 0.1452,
+        "meanSaturation": 59.9
+      },
+      "B targeted": {
+        "meanValue": 133.11,
+        "brightLowSatFraction": 0.1424,
+        "meanSaturation": 58.61
+      }
+    },
+    {
+      "sec": 4.1,
+      "GS original": {
+        "meanValue": 131.33,
+        "brightLowSatFraction": 0.0561,
+        "meanSaturation": 65.15
+      },
+      "A generic": {
+        "meanValue": 119.61,
+        "brightLowSatFraction": 0.0368,
+        "meanSaturation": 71.28
+      },
+      "B targeted": {
+        "meanValue": 117.41,
+        "brightLowSatFraction": 0.0357,
+        "meanSaturation": 70.74
+      }
+    },
+    {
+      "sec": 5.4,
+      "GS original": {
+        "meanValue": 123.48,
+        "brightLowSatFraction": 0.0074,
+        "meanSaturation": 76.51
+      },
+      "A generic": {
+        "meanValue": 112.75,
+        "brightLowSatFraction": 0.0041,
+        "meanSaturation": 81.39
+      },
+      "B targeted": {
+        "meanValue": 111.7,
+        "brightLowSatFraction": 0.0041,
+        "meanSaturation": 80.95
+      }
+    }
+  ],
+  "warning": "Color-based proxy only. Visual QC required for actual removal, roof geometry and temporal stability."
+}

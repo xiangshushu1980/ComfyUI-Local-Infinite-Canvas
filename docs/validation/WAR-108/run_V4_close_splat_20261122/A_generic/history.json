@@ -1,0 +1,311 @@
+{
+  "prompt": [
+    0,
+    "a0010cbe-695e-49b7-88b8-0c0801772326",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "type": "minimax",
+          "device": "default"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "5": {
+        "class_type": "MiniMaxH3ReferenceToVideo",
+        "inputs": {
+          "clip": [
+            "2",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "audio_vae": [
+            "4",
+            0
+          ],
+          "prompt": "subject_definitions:\n<Subject 1> is the existing Japanese-style courtyard in <Video 1>: a small arched stone bridge, stepping-stone path, pink flowering shrubs, sculpted pine, bamboo fence, trees, rocks, garden structures, and the dark tiled roof of a house at the far-left foreground.\n<Video 1> is the original unedited 3D Gaussian Splatting render of that courtyard. It is the source video for editing, defining the uninterrupted camera motion and duration, garden geometry, fixed landmark relationships, foreground occlusion, daylight and apparent object sizes. The garden contains no people.\n\nsummary:\n[video editing] The target video is an edited version of <Video 1>. Produce a naturally coherent, professional live-action garden video from the source footage. Make the scene visually clean, believable and complete, with realistic outdoor surfaces and convincing natural material transitions. Preserve the original garden and the original uninterrupted camera shot.\n\nretention_analysis:\n<Subject 1> (throughout [Shot 1]): partially_preserved - Preserve the recognizable courtyard architecture, the left roof and adjacent wall, the arched bridge, shrubs, stones, pathways, trees and bamboo fence, including each object's location, proportion, orientation and occlusion sequence. Allow realistic reconstruction of visual surfaces and material appearances to meet the edit goal.\n<Video 1> (the source for [Shot 1]): fully_preserved - Maintain the same shot duration, continuous moving camera, original framing evolution, daytime environment, perspective, landmark layout and absence of actors or new objects. Use the source video's spatial and temporal progression as the structural foundation for the edit.\n\ndetailed_description:\nThe edited result depicts the same genuine Japanese garden in even daylight, photographed in one uninterrupted moving camera shot. Make all visible outdoor materials, plant surfaces, architecture and the transitions between them look naturally coherent, clean and convincing as live-action photography. The stone bridge, stepping stones, left house roof, bamboo fence, pine tree, taller bamboo, trees, bushes, rock edging and water feature remain in their original positions. Across the beginning, middle and end of the shot, keep the changing foreground perspective, object scale relationships and original camera trajectory. Reinterpret only the visual presentation where required to achieve a professional, natural-looking image; preserve the same buildings, plants and paths. Keep the garden unoccupied, as in the source.\n\noverall_soundscape:\nQuiet natural daylight garden ambience, subdued leaf rustle, no voices.\n\nnon_diegetic_music:\nN/A\n",
+          "width": 1024,
+          "height": 576,
+          "length": 141,
+          "ref_image_size": "match",
+          "ref_videos.ref_video_0": [
+            "20",
+            0
+          ]
+        }
+      },
+      "6": {
+        "class_type": "LoraLoaderModelOnly",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "lora_name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+          "strength_model": 1.0
+        }
+      },
+      "7": {
+        "class_type": "BasicGuider",
+        "inputs": {
+          "model": [
+            "6",
+            0
+          ],
+          "conditioning": [
+            "5",
+            0
+          ]
+        }
+      },
+      "8": {
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 34001
+        }
+      },
+      "9": {
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "res_multistep"
+        }
+      },
+      "10": {
+        "class_type": "BasicScheduler",
+        "inputs": {
+          "model": [
+            "6",
+            0
+          ],
+          "scheduler": "simple",
+          "steps": 8,
+          "denoise": 1.0
+        }
+      },
+      "11": {
+        "class_type": "SamplerCustomAdvanced",
+        "inputs": {
+          "noise": [
+            "8",
+            0
+          ],
+          "guider": [
+            "7",
+            0
+          ],
+          "sampler": [
+            "9",
+            0
+          ],
+          "sigmas": [
+            "10",
+            0
+          ],
+          "latent_image": [
+            "5",
+            1
+          ]
+        }
+      },
+      "12": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "11",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "13": {
+        "class_type": "VAEDecodeAudio",
+        "inputs": {
+          "samples": [
+            "11",
+            0
+          ],
+          "vae": [
+            "4",
+            0
+          ]
+        }
+      },
+      "14": {
+        "class_type": "CreateVideo",
+        "inputs": {
+          "images": [
+            "12",
+            0
+          ],
+          "audio": [
+            "13",
+            0
+          ],
+          "fps": 24.0
+        }
+      },
+      "15": {
+        "class_type": "SaveVideo",
+        "inputs": {
+          "video": [
+            "14",
+            0
+          ],
+          "filename_prefix": "WAR-108/V4-close-GS-A_generic/V4_A_generic_seed34001",
+          "format": "auto"
+        }
+      },
+      "16": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "WAR105_S6_20261121_picture1_woman_lead.png"
+        }
+      },
+      "17": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "WAR105_S6_20261121_picture2_man_follow.png"
+        }
+      },
+      "18": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "WAR105_S6_20261121_picture3_courtyard_cleanplate.png"
+        }
+      },
+      "19": {
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "WAR108_R0_GSonly_roof_approach_141f_24fps.mp4"
+        }
+      },
+      "20": {
+        "class_type": "GetVideoComponents",
+        "inputs": {
+          "video": [
+            "19",
+            0
+          ]
+        }
+      }
+    },
+    {
+      "client_id": "0dabf82d-311a-4937-ab95-7c246d30e15b",
+      "create_time": 1795305881391
+    },
+    [
+      "15"
+    ]
+  ],
+  "outputs": {
+    "19": {
+      "images": [
+        {
+          "filename": "WAR108_R0_GSonly_roof_approach_141f_24fps.mp4",
+          "subfolder": "",
+          "type": "input",
+          "metadata": {
+            "kind": "video",
+            "width": 960,
+            "height": 540,
+            "duration": 5.875,
+            "fps": 24.0,
+            "frame_count": 141
+          },
+          "id": "82217aab-277d-44c9-b1fa-0b06ff415fa7"
+        }
+      ],
+      "animated": [
+        true
+      ]
+    },
+    "15": {
+      "images": [
+        {
+          "filename": "V4_A_generic_seed34001_00001_.mp4",
+          "subfolder": "WAR-108/V4-close-GS-A_generic",
+          "type": "output",
+          "metadata": {
+            "kind": "video",
+            "width": 1024,
+            "height": 576,
+            "duration": 5.875,
+            "fps": 24.0,
+            "frame_count": 141
+          },
+          "id": "6c4ef233-ea7d-4d51-86c6-451cf1f6e43c"
+        }
+      ],
+      "animated": [
+        true
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "a0010cbe-695e-49b7-88b8-0c0801772326",
+          "timestamp": 1795305881392
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [],
+          "prompt_id": "a0010cbe-695e-49b7-88b8-0c0801772326",
+          "timestamp": 1795305881433
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "a0010cbe-695e-49b7-88b8-0c0801772326",
+          "timestamp": 1795306128062
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "19": {
+      "node_id": "19",
+      "display_node": "19",
+      "parent_node": null,
+      "real_node_id": "19"
+    },
+    "15": {
+      "node_id": "15",
+      "display_node": "15",
+      "parent_node": null,
+      "real_node_id": "15"
+    }
+  }
+}

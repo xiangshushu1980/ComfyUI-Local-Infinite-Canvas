@@ -1,0 +1,19 @@
+subject_definitions:
+<Subject 1> is the existing Japanese-style courtyard in <Video 1>: a small arched stone bridge, stepping-stone path, pink flowering shrubs, sculpted pine, bamboo fence, trees, rocks, garden structures, and the dark tiled roof of a house at the far-left foreground.
+<Video 1> is the original unedited 3D Gaussian Splatting render of that courtyard. It is the source video for editing, defining the uninterrupted camera motion and duration, garden geometry, fixed landmark relationships, foreground occlusion, daylight and apparent object sizes. The garden contains no people.
+
+summary:
+[video editing] The target video is an edited version of <Video 1>. As the camera moves past the house roof in the LEFT foreground, repair the visibly unnatural, bright-white semi-transparent Gaussian-splat blob and smeared sheet that stretches across the LOWER EDGE OF THE LEFT ROOF and covers nearby plants. Reconstruct continuous real roof eaves, coherent roof tiles, the adjacent wall and surrounding natural foliage in that exact region. Preserve everything else: garden layout, object sizes, the bridge, fence, vegetation, lighting and camera movement.
+
+retention_analysis:
+<Subject 1> (throughout [Shot 1]): partially_preserved - Preserve the recognizable courtyard architecture, the left roof and adjacent wall, the arched bridge, shrubs, stones, pathways, trees and bamboo fence, including each object's location, proportion, orientation and occlusion sequence. Allow realistic reconstruction of visual surfaces and material appearances to meet the edit goal.
+<Video 1> (the source for [Shot 1]): fully_preserved - Maintain the same shot duration, continuous moving camera, original framing evolution, daytime environment, perspective, landmark layout and absence of actors or new objects. Use the source video's spatial and temporal progression as the structural foundation for the edit.
+
+detailed_description:
+The edited video preserves the same Japanese garden and the exact uninterrupted source camera trajectory. At the opening, a large opaque-looking white translucent smear occupies the LEFT FOREGROUND near the lower edge of the dark tiled house roof, spilling into the surrounding leaves and garden. This is an unintended 3D Gaussian splatting reconstruction artifact, not genuine sunlight, atmospheric fog, lens flare or a physical object. Replace that region with credible continuous roof tiles, a stable roof edge and eave, the existing wooden wall where visible, and natural vegetation with reasonable detail and occlusion. The reconstructed surfaces must remain solid and temporally consistent as the camera changes viewpoint and the affected region moves toward the left edge of the frame. Keep the stone bridge at lower center, path, bamboo fence, sculpted pine, pink flowers and tall bamboo in their original relative positions, proportions and perspective. Preserve the same daytime lighting, the originally empty courtyard, scene timing and camera movement.
+
+overall_soundscape:
+Quiet natural daylight garden ambience, subdued leaf rustle, no voices.
+
+non_diegetic_music:
+N/A

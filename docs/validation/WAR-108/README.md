@@ -1,4 +1,4 @@
-# WAR-108｜H3 Ref2VA × Blender 白模视频参考：证据索引与视频编辑验证 v1.2
+# WAR-108｜H3 Ref2VA × Blender 白模视频参考：证据索引与视频编辑验证 v1.3
 
 更新：2026-11-22｜机器：Eric｜最新发布：用户重新打开目标画布后，V0–V3 四组视频及并排对照已成功追加，画布节点18→34（新增16个），原节点保留；已回读确认，见 §22.9。历史阶段：§22 新增连续 Video Editing V0–V3 四条真实 H3 实验：V0 蓝调黄昏明显生效，V1 泛化材质重绘未见明显改善，V2 指定粉花替白花明显生效但出现对象范围漂移，V3 加静态目标图仍未观察到范围精度改善。全部历史原片冻结、租约已释放。详细状态以 §22 与各实验 README 为准。历史（2026-11-21）：§12 白地板和 §13 高斯庭院各一次六段式 Ref2VA 真生成均获用户视觉认可；§14 冻结成功基线。用户最新调整：§15 优先验证高斯视觉瑕疵修复和植被/必要时已有水面的自然动态，暂缓复杂运动轨迹与运镜。R0/R1/R2 是候选方案，本轮未新增 H3/GPU。
 父任务：WAR-105（3DGS 场景与 S6 H3 验证）；相关任务：WAR-33（H3 官方 Skill/Prompt/Reference 复用研究）。此文为 WAR-108 唯一研究正文；冻结视频、Prompt、JSON 与 Blend 仍留原目录，不复制或覆盖。
@@ -739,3 +739,40 @@ MiniMax 官方 Ref2VA 六段式：https://huggingface.co/MiniMaxAI/MiniMax-H3/bl
 4. **条件分叉**：若 V4 光斑能去除且背景稳定，才继续更复杂近物镜头；若光斑只是变暗、变成另一块漂浮斑或空间失控，则先采用干净目标外观图、局部掩膜/时序跟踪或上游 GS 清理，不反复堆“真实、漂亮”同义词。运动/运镜新测试只用于**暴露缺陷**，不扩张原来后置的双人 Blocking 和复杂摄影控制研究。
 
 **阶段状态**：本轮仅完成历史实证核对、CPU 抽帧和候选 ROI，**没有新 Blender GPU 渲染、没有 H3 ComfyUI 推理，也未新增画布节点**。V0–V3 仍保留，不改变历史结果。后续首先要确认源视频确实包含清晰、可复现的光斑，之后才有资格判断 H3 是否能修复。
+
+
+## 24. R0-close 原生高斯光斑 Video Editing 双提示词验证（2026-11-22）
+
+### 24.1 目标与冻结输入
+
+用户批准继续做两个 Video Editing H3 真生成：A 是通用自然化（让 H3 自主判断哪里应该修复），B 则明确指出高斯白斑以及应恢复的屋顶、墙壁、植被。源片必须真正包含用户提出的“相机靠近物体/场景边缘后出现大块高斯光斑”，不能再用上轮已被 H3 真人化的 G1 远景作为错误输入。原 G1/G2/G2w/V0–V3 均冻结不覆盖。
+
+本轮复用 WAR-105/S0 的原生 1,801,850-splat 场景；源 Blend SHA256 c3a7f69a0953cc17d34dbfe945070a26730a598ee9f125aac74be1c34ab43480。Blender5.3 使用独立 R0-close 新镜头，预检 roof_approach/roof_lateral 两条 6 帧，选择 roof_approach。左侧屋檐与植被边界的大块半透明白色抹影非常明显，并随着相机位移逐步退场。完整生成 141 帧 / 960×540 / 24fps / 5.875s 的 **GS-only、无人、无遮罩的原始视频**，视频 SHA256 0f40c4267a97d3cb135ab09554f60ea179a3fa28ec90404c8e0fa72708d3901f。原 PNG、镜头轨迹和独立 Blend 保存在 I:/BlenderAssets/Incoming/WAR108-r0-close-20261122/roof_approach，原 WAR-105 工程不改。渲染耗时约 52秒，GPU lease 正常释放。缺陷区域和近景证据见 run_V4_close_splat_20261122/R0_defect_ROI_annotated.jpg、R0_GSonly_6frame_contact.jpg。
+
+### 24.2 实际 H3 A/B：相同视频与模型，不同编辑目标
+
+- A_generic：H3 Ref2VA、[video editing]、通用画面自然/完整/真实清理，不指出局部白斑；Prompt SHA256 52bc70ead6134418203063e44318c9319f2a771ed5880ed84e7ca3d43e08c4f7。ComfyUI prompt_id a0010cbe-695e-49b7-88b8-0c0801772326，History SUCCESS；输出 V4_A_generic_seed34001_00001_.mp4，SHA256 5f31d18155d880e066e7139554f50fddaeb7511984737cc7d6a80d220d3a4e02；约254.1秒。
+- B_explicit：仅在编辑目标段点名**左侧屋檐下的亮白半透明高斯斑块/拖影**，要求恢复连续瓦面、屋檐、邻近木墙与植被；其余共用同样 141f Video1、0 张 Picture、seed34001、8steps、1024×576、相同模型与源布局/镜头保留契约；Prompt SHA256 f3aa88a3bf3a8e996792d049d18c41b4d9d709c1174a1ddc67560349362e3610。ComfyUI prompt_id 0fa55dba-9f2a-43b4-b431-d5fc0d900659，History SUCCESS；输出 V4_B_explicit_seed34001_00001_.mp4，SHA256 aa1b3354ac6ed9f869eac0b3b35a7e7385dcdc6071adb5277d629382ad823301；约245.2秒。
+- 两次提交独立 Hive GPU lease，顺序执行、没有并发；均以 /history 成功结束后释放租约。总 H3 推理约499.3秒，不含准备/审片。最后 Hive occupancy 为空、ComfyUI queue idle；不修改生产模型/服务和之前的测试文件。
+
+### 24.3 Agent 视觉 QC（光斑为主要验收目标）
+
+已检查 GS/A/B 的 0.2、1.1、2.1、3.1、4.1、5.4秒三联图 GS_A_B_six_times.jpg，同步视频 GS_A_B_synced.mp4，以及放大屋檐局部 ROI_left_roof_t0_2.jpg / ROI_left_roof_t2_1.jpg / ROI_left_roof_t5_4.jpg。结果：
+
+| 项目 | A 通用 | B 明确 |
+| --- | --- | --- |
+| History/输出视频 | SUCCESS | SUCCESS |
+| 局部屋顶纹理变化 | 很小 | **明显新增规整瓦片纹理** |
+| 左侧大块白色半透明光斑 | **仍存在** | **仍存在** |
+| 大园林结构/镜头趋势 | 基本保持（定性） | 基本保持（定性） |
+| 修复验收 | **FAIL** | **FAIL：部分相关对象外观改变≠消除光斑** |
+
+近似诊断仅用于辅助：固定左侧屋檐 ROI 的高亮低饱和像素比例，0.2秒原GS 0.4269、A 0.4115、B 0.4087；2.1秒原GS 0.3271、A 0.3111、B 0.3090。比例下降可能来自全局亮度和颜色微调、窗外天空混入或瓦片外观改变，不是高斯白斑面积分割/修复百分比。Agent 看图可清楚发现大白斑没有被替换为瓦片/绿植，B 改的是*原本已经可见的瓦片区域*。未严格验证逐帧相机真值和所有植物小细节；不能声称像素级结构保护或跨 seed 稳定率。
+
+### 24.4 方法结论、后续分叉与已知边界
+
+- V0 改黄昏、V2 换花表明 H3 确实能进行较明确的视频语义编辑；V4 B 进一步表明明确对象改动比泛泛真实化更容易触发**屋顶可见表面外观变化**，但**即使明确指出并说明目标，也未能修复这块巨大的高斯透明白斑**。因此不能简单说“只要指出瑕疵位置便可修复”。
+- 单靠提示词和当前 Ref2VA 视频条件，在这个实际输入上尚未证明能补出被高斯光斑遮住的真实材质和遮挡边界。不能用 V4 A/B 一次同 seed 失败推导所有 H3 编辑都无法修复此类问题，更不能认为本机 GS 原始几何已被修改。
+- 下一步更有信息增益的是**一张确实已经修好屋檐/树木的干净目标关键帧**（可能需要局部 Qwen Edit 或受控绘制），Video1 保持时间/空间、Picture1 提供具体新外观，再做一次受控的 video editing + reference generation；或研究局部/时间 Mask、SAM 跟踪/上游清理以避免未经控制的全画幅重绘。此阶段不再反复堆“真实、自然、补全”同义词，也不恢复复杂人物/风水动态实验。
+- 发布：2026-11-22 当前 Canvas Agent 报告 hasCanvas=false / clients=0，未在未连接的项目上尝试写入。待目标画布 xLMUasAgHWezkFDYIm0_2 重新连接时，执行独立幂等发布脚本 run_V4_close_splat_20261122/publish_canvas.py；四视频+三联+ROI 均已在 Eric 备妥，不能声称画布节点已添加。若用户随后打开，按脚本先校验 projectId 并只加缺失节点。
+- 实验权威明细与可复现输入：docs/validation/WAR-108/run_V4_close_splat_20261122/README.md 及 A_generic、B_explicit 子目录的 Prompt/Workflow/Request/History/Outcome/SHA、Hive 租约回执；原始大视频放在 Eric 的 I 盘及 ComfyUI/output，不提交二进制模型或原帧到 Git。

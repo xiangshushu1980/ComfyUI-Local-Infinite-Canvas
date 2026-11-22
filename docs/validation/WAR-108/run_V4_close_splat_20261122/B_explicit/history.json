@@ -1,0 +1,322 @@
+{
+  "prompt": [
+    1,
+    "0fa55dba-9f2a-43b4-b431-d5fc0d900659",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "type": "minimax",
+          "device": "default"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "5": {
+        "class_type": "MiniMaxH3ReferenceToVideo",
+        "inputs": {
+          "clip": [
+            "2",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "audio_vae": [
+            "4",
+            0
+          ],
+          "prompt": "subject_definitions:\n<Subject 1> is the existing Japanese-style courtyard in <Video 1>: a small arched stone bridge, stepping-stone path, pink flowering shrubs, sculpted pine, bamboo fence, trees, rocks, garden structures, and the dark tiled roof of a house at the far-left foreground.\n<Video 1> is the original unedited 3D Gaussian Splatting render of that courtyard. It is the source video for editing, defining the uninterrupted camera motion and duration, garden geometry, fixed landmark relationships, foreground occlusion, daylight and apparent object sizes. The garden contains no people.\n\nsummary:\n[video editing] The target video is an edited version of <Video 1>. As the camera moves past the house roof in the LEFT foreground, repair the visibly unnatural, bright-white semi-transparent Gaussian-splat blob and smeared sheet that stretches across the LOWER EDGE OF THE LEFT ROOF and covers nearby plants. Reconstruct continuous real roof eaves, coherent roof tiles, the adjacent wall and surrounding natural foliage in that exact region. Preserve everything else: garden layout, object sizes, the bridge, fence, vegetation, lighting and camera movement.\n\nretention_analysis:\n<Subject 1> (throughout [Shot 1]): partially_preserved - Preserve the recognizable courtyard architecture, the left roof and adjacent wall, the arched bridge, shrubs, stones, pathways, trees and bamboo fence, including each object's location, proportion, orientation and occlusion sequence. Allow realistic reconstruction of visual surfaces and material appearances to meet the edit goal.\n<Video 1> (the source for [Shot 1]): fully_preserved - Maintain the same shot duration, continuous moving camera, original framing evolution, daytime environment, perspective, landmark layout and absence of actors or new objects. Use the source video's spatial and temporal progression as the structural foundation for the edit.\n\ndetailed_description:\nThe edited video preserves the same Japanese garden and the exact uninterrupted source camera trajectory. At the opening, a large opaque-looking white translucent smear occupies the LEFT FOREGROUND near the lower edge of the dark tiled house roof, spilling into the surrounding leaves and garden. This is an unintended 3D Gaussian splatting reconstruction artifact, not genuine sunlight, atmospheric fog, lens flare or a physical object. Replace that region with credible continuous roof tiles, a stable roof edge and eave, the existing wooden wall where visible, and natural vegetation with reasonable detail and occlusion. The reconstructed surfaces must remain solid and temporally consistent as the camera changes viewpoint and the affected region moves toward the left edge of the frame. Keep the stone bridge at lower center, path, bamboo fence, sculpted pine, pink flowers and tall bamboo in their original relative positions, proportions and perspective. Preserve the same daytime lighting, the originally empty courtyard, scene timing and camera movement.\n\noverall_soundscape:\nQuiet natural daylight garden ambience, subdued leaf rustle, no voices.\n\nnon_diegetic_music:\nN/A\n",
+          "width": 1024,
+          "height": 576,
+          "length": 141,
+          "ref_image_size": "match",
+          "ref_videos.ref_video_0": [
+            "20",
+            0
+          ]
+        }
+      },
+      "6": {
+        "class_type": "LoraLoaderModelOnly",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "lora_name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+          "strength_model": 1.0
+        }
+      },
+      "7": {
+        "class_type": "BasicGuider",
+        "inputs": {
+          "model": [
+            "6",
+            0
+          ],
+          "conditioning": [
+            "5",
+            0
+          ]
+        }
+      },
+      "8": {
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 34001
+        }
+      },
+      "9": {
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "res_multistep"
+        }
+      },
+      "10": {
+        "class_type": "BasicScheduler",
+        "inputs": {
+          "model": [
+            "6",
+            0
+          ],
+          "scheduler": "simple",
+          "steps": 8,
+          "denoise": 1.0
+        }
+      },
+      "11": {
+        "class_type": "SamplerCustomAdvanced",
+        "inputs": {
+          "noise": [
+            "8",
+            0
+          ],
+          "guider": [
+            "7",
+            0
+          ],
+          "sampler": [
+            "9",
+            0
+          ],
+          "sigmas": [
+            "10",
+            0
+          ],
+          "latent_image": [
+            "5",
+            1
+          ]
+        }
+      },
+      "12": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "11",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "13": {
+        "class_type": "VAEDecodeAudio",
+        "inputs": {
+          "samples": [
+            "11",
+            0
+          ],
+          "vae": [
+            "4",
+            0
+          ]
+        }
+      },
+      "14": {
+        "class_type": "CreateVideo",
+        "inputs": {
+          "images": [
+            "12",
+            0
+          ],
+          "audio": [
+            "13",
+            0
+          ],
+          "fps": 24.0
+        }
+      },
+      "15": {
+        "class_type": "SaveVideo",
+        "inputs": {
+          "video": [
+            "14",
+            0
+          ],
+          "filename_prefix": "WAR-108/V4-close-GS-B_explicit/V4_B_explicit_seed34001",
+          "format": "auto"
+        }
+      },
+      "16": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "WAR105_S6_20261121_picture1_woman_lead.png"
+        }
+      },
+      "17": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "WAR105_S6_20261121_picture2_man_follow.png"
+        }
+      },
+      "18": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "WAR105_S6_20261121_picture3_courtyard_cleanplate.png"
+        }
+      },
+      "19": {
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "WAR108_R0_GSonly_roof_approach_141f_24fps.mp4"
+        }
+      },
+      "20": {
+        "class_type": "GetVideoComponents",
+        "inputs": {
+          "video": [
+            "19",
+            0
+          ]
+        }
+      }
+    },
+    {
+      "client_id": "1fe9b7a4-4d52-41c1-a86d-75a46e043247",
+      "create_time": 1795306146919
+    },
+    [
+      "15"
+    ]
+  ],
+  "outputs": {
+    "15": {
+      "images": [
+        {
+          "filename": "V4_B_explicit_seed34001_00001_.mp4",
+          "subfolder": "WAR-108/V4-close-GS-B_explicit",
+          "type": "output",
+          "metadata": {
+            "kind": "video",
+            "width": 1024,
+            "height": 576,
+            "duration": 5.875,
+            "fps": 24.0,
+            "frame_count": 141
+          },
+          "id": "21b7bfb6-5e0f-4747-8bdf-67445cc99bb6"
+        }
+      ],
+      "animated": [
+        true
+      ]
+    },
+    "19": {
+      "images": [
+        {
+          "filename": "WAR108_R0_GSonly_roof_approach_141f_24fps.mp4",
+          "subfolder": "",
+          "type": "input",
+          "metadata": {
+            "kind": "video",
+            "width": 960,
+            "height": 540,
+            "duration": 5.875,
+            "fps": 24.0,
+            "frame_count": 141
+          },
+          "id": "aa8fcd9d-8e6d-413f-9468-2626309dd455"
+        }
+      ],
+      "animated": [
+        true
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "0fa55dba-9f2a-43b4-b431-d5fc0d900659",
+          "timestamp": 1795306146921
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6",
+            "8",
+            "9",
+            "10",
+            "19",
+            "20"
+          ],
+          "prompt_id": "0fa55dba-9f2a-43b4-b431-d5fc0d900659",
+          "timestamp": 1795306146951
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "0fa55dba-9f2a-43b4-b431-d5fc0d900659",
+          "timestamp": 1795306386420
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "15": {
+      "node_id": "15",
+      "display_node": "15",
+      "parent_node": null,
+      "real_node_id": "15"
+    },
+    "19": {
+      "node_id": "19",
+      "display_node": "19",
+      "parent_node": null,
+      "real_node_id": "19"
+    }
+  }
+}

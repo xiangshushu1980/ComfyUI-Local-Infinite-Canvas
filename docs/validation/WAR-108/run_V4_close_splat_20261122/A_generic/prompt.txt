@@ -1,0 +1,19 @@
+subject_definitions:
+<Subject 1> is the existing Japanese-style courtyard in <Video 1>: a small arched stone bridge, stepping-stone path, pink flowering shrubs, sculpted pine, bamboo fence, trees, rocks, garden structures, and the dark tiled roof of a house at the far-left foreground.
+<Video 1> is the original unedited 3D Gaussian Splatting render of that courtyard. It is the source video for editing, defining the uninterrupted camera motion and duration, garden geometry, fixed landmark relationships, foreground occlusion, daylight and apparent object sizes. The garden contains no people.
+
+summary:
+[video editing] The target video is an edited version of <Video 1>. Produce a naturally coherent, professional live-action garden video from the source footage. Make the scene visually clean, believable and complete, with realistic outdoor surfaces and convincing natural material transitions. Preserve the original garden and the original uninterrupted camera shot.
+
+retention_analysis:
+<Subject 1> (throughout [Shot 1]): partially_preserved - Preserve the recognizable courtyard architecture, the left roof and adjacent wall, the arched bridge, shrubs, stones, pathways, trees and bamboo fence, including each object's location, proportion, orientation and occlusion sequence. Allow realistic reconstruction of visual surfaces and material appearances to meet the edit goal.
+<Video 1> (the source for [Shot 1]): fully_preserved - Maintain the same shot duration, continuous moving camera, original framing evolution, daytime environment, perspective, landmark layout and absence of actors or new objects. Use the source video's spatial and temporal progression as the structural foundation for the edit.
+
+detailed_description:
+The edited result depicts the same genuine Japanese garden in even daylight, photographed in one uninterrupted moving camera shot. Make all visible outdoor materials, plant surfaces, architecture and the transitions between them look naturally coherent, clean and convincing as live-action photography. The stone bridge, stepping stones, left house roof, bamboo fence, pine tree, taller bamboo, trees, bushes, rock edging and water feature remain in their original positions. Across the beginning, middle and end of the shot, keep the changing foreground perspective, object scale relationships and original camera trajectory. Reinterpret only the visual presentation where required to achieve a professional, natural-looking image; preserve the same buildings, plants and paths. Keep the garden unoccupied, as in the source.
+
+overall_soundscape:
+Quiet natural daylight garden ambience, subdued leaf rustle, no voices.
+
+non_diegetic_music:
+N/A

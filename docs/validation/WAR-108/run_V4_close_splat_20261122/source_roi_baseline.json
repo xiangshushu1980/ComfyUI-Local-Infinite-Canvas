@@ -1,0 +1,42 @@
+{
+  "source": "/mnt/i/BlenderAssets/Incoming/WAR108-r0-close-20261122/roof_approach/R0_roof_approach_GSonly_141f_24fps.mp4",
+  "approximateBbox": [
+    0,
+    205,
+    310,
+    435
+  ],
+  "samples": [
+    {
+      "s": 0.2,
+      "brightLowSat": 0.4281,
+      "vMean": 176.27
+    },
+    {
+      "s": 1.1,
+      "brightLowSat": 0.4062,
+      "vMean": 173.17
+    },
+    {
+      "s": 2.1,
+      "brightLowSat": 0.3277,
+      "vMean": 164.73
+    },
+    {
+      "s": 3.1,
+      "brightLowSat": 0.1742,
+      "vMean": 148.21
+    },
+    {
+      "s": 4.1,
+      "brightLowSat": 0.0563,
+      "vMean": 131.64
+    },
+    {
+      "s": 5.4,
+      "brightLowSat": 0.008,
+      "vMean": 124.0
+    }
+  ],
+  "caution": "ROI includes background and roof; whiteness proxy is not artifact segmentation."
+}
