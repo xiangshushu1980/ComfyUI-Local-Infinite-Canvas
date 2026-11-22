@@ -185,6 +185,7 @@ export function LocalAgentPanel({ embedded, headless, autoConnect }: { embedded?
     const connectedRef = useRef(false);
     const errorLoggedRef = useRef(false);
     const attachmentUrlsRef = useRef(new Set<string>());
+    const connectionEpoch = useRef(0);
     const clientIdRef = useRef("");
     const [clientReady, setClientReady] = useState(false);
     const loadThreadsSequenceRef = useRef(0);
@@ -324,6 +325,7 @@ export function LocalAgentPanel({ embedded, headless, autoConnect }: { embedded?
         let timer: ReturnType<typeof setTimeout> | null = null;
         const unsubscribe = useAgentStore.subscribe((state) => {
             if (state.canvasContext === canvasContextRef.current) return;
+            if (state.canvasContext?.snapshot.projectId !== canvasContextRef.current?.snapshot.projectId) connectionEpoch.current++;
             canvasContextRef.current = state.canvasContext;
             if (!useAgentStore.getState().connected) return;
             if (timer) clearTimeout(timer);
@@ -358,7 +360,7 @@ export function LocalAgentPanel({ embedded, headless, autoConnect }: { embedded?
                 if (isCurrentConnection()) addEventLog(rt("conversationSyncFailed"), error);
             });
         };
-        const source = new EventSource(`${endpoint}/events?token=${encodeURIComponent(token)}&clientId=${encodeURIComponent(clientId)}`);
+        const source = new EventSource(`${endpoint}/events?targetRouting=1&token=${encodeURIComponent(token)}&clientId=${encodeURIComponent(clientId)}`);
         source.addEventListener("hello", (event) => {
             if (!isCurrentConnection()) return;
             const hello = parseEventData<AgentHelloEvent>(event);
@@ -373,6 +375,7 @@ export function LocalAgentPanel({ embedded, headless, autoConnect }: { embedded?
                 if (!headless) message.error(text);
                 return;
             }
+            connectionEpoch.current++;
             const codex = hello?.codex;
             const busy = Boolean(codex?.busy);
             const nextThreadId = hello?.conversation?.threadId ?? hello?.workspace?.activeThreadId ?? useAgentStore.getState().activeThreadId;
@@ -439,7 +442,7 @@ export function LocalAgentPanel({ embedded, headless, autoConnect }: { embedded?
         source.addEventListener("tool_call", (event) => {
             if (!isCurrentConnection()) return;
             const data = parseEventData<AgentPendingToolCall>(event);
-            if (data) void handleToolCall(endpoint, token, data);
+            if (data) void handleToolCall(endpoint, token, { ...data, connectionEpoch: connectionEpoch.current });
         });
         source.addEventListener("codex_approval", (event) => {
             if (!isCurrentConnection()) return;
@@ -808,40 +811,42 @@ export function LocalAgentPanel({ embedded, headless, autoConnect }: { embedded?
     };
 
     const runToolCall = async (endpoint: string, token: string, payload: AgentPendingToolCall) => {
-        if (isSiteTool(payload.name)) {
-            try {
-                addEventLog(toolName(payload.name), payload, payload);
-                const result = await runSiteTool(payload.name, payload.input || {}, navigate, { canvasSnapshot: canvasContextRef.current?.snapshot || null });
-                await postToolResult(endpoint, token, clientIdRef.current, { requestId: payload.requestId, result });
-                addEventLog(rt("toolCompleted", { tool: toolName(payload.name) }), result, result);
-            } catch (error) {
-                const message = error instanceof Error ? error.message : rt("toolExecutionFailed");
-                await postToolResult(endpoint, token, clientIdRef.current, { requestId: payload.requestId, error: message });
+        const checkConnection = () => {
+            if (!connectedRef.current || payload.connectionEpoch !== connectionEpoch.current ||
+                (payload.expiresAt !== undefined && Date.now() >= payload.expiresAt)) {
+                throw new Error("请求已过期或连接已改变，请重新读取目标画布");
             }
-            return;
-        }
+        };
+        const requireTarget = () => {
+            checkConnection();
+            const context = canvasContextRef.current;
+            if (!context) throw new Error(rt("openCanvasFirst"));
+            if (payload.targetClientId !== clientIdRef.current || !payload.expectedProjectId ||
+                payload.expectedProjectId !== context.snapshot.projectId ||
+                decodeURIComponent(window.location.pathname.replace(/\/$/, "")) !== `/canvas/${payload.expectedProjectId}`) {
+                throw new Error("Agent 目标已切换，已拒绝操作");
+            }
+            return context;
+        };
         try {
+            if (payload.explicitTarget) requireTarget();
             const input: { ops?: CanvasAgentOp[]; path?: string } = payload.input || {};
             addEventLog(toolName(payload.name), payload, payload);
             let result: unknown;
             let appliedOps = input.ops || [];
-            const requireTarget = (context: AgentCanvasContext | null) => {
-                if (!context) throw new Error(rt("openCanvasFirst"));
-                if (!payload.targetClientId || payload.targetClientId !== clientIdRef.current) throw new Error("Agent 目标客户端不匹配，已拒绝操作");
-                if (!payload.expectedProjectId || payload.expectedProjectId !== context.snapshot.projectId) throw new Error("Agent 目标项目已切换，已拒绝操作");
-                return context;
-            };
-            if (payload.name === "site_navigate") {
+            if (isSiteTool(payload.name)) {
+                result = await runSiteTool(payload.name, input, navigate, { canvasSnapshot: canvasContextRef.current?.snapshot || null });
+            } else if (payload.name === "site_navigate") {
                 const path = input.path || "/";
                 navigate(path);
                 result = { ok: true, path };
             } else if (payload.name === "canvas_apply_ops") {
-                const context = requireTarget(canvasContextRef.current);
-                const committed = await context.commitOps(appliedOps);
+                const context = requireTarget();
+                const committed = await context.commitOps(appliedOps, requireTarget);
                 result = { ...committed.snapshot, persistedRevision: committed.persistedRevision };
                 await postState(endpoint, token, clientIdRef.current, committed.snapshot);
             } else if (payload.name === "pose_atlas_insert") {
-                const context = requireTarget(canvasContextRef.current);
+                const context = requireTarget();
                 const index = Number(payload.input?.index);
                 if (!Number.isSafeInteger(index) || index < 0) throw new Error("PoseAtlas 索引无效");
                 const render: "depth" | "line" = payload.input?.render === "depth" ? "depth" : "line";
@@ -886,15 +891,15 @@ export function LocalAgentPanel({ embedded, headless, autoConnect }: { embedded?
                     appliedOps = [{ type: "add_node", id: `image-${createId()}`, nodeType: "image",
                         title: item.label, x, y, ...size, metadata }];
                 }
-                const committed = await context.commitOps(appliedOps);
+                const committed = await context.commitOps(appliedOps, requireTarget);
                 await postState(endpoint, token, clientIdRef.current, committed.snapshot);
                 result = { ok: true, index, id: item.id, label: item.label, render,
                     nodeId: replaceNodeId || (appliedOps[0] as { id?: string }).id,
                     projectId: context.snapshot.projectId, persistedRevision: committed.persistedRevision };
             } else if (payload.name === "canvas_create_attachment_nodes") {
-                const context = requireTarget(canvasContextRef.current);
+                const context = requireTarget();
                 appliedOps = await attachmentNodeOps(endpoint, token, clientIdRef.current, payload.input?.nodes);
-                const committed = await context.commitOps(appliedOps);
+                const committed = await context.commitOps(appliedOps, requireTarget);
                 result = { ...committed.snapshot, persistedRevision: committed.persistedRevision };
                 await postState(endpoint, token, clientIdRef.current, committed.snapshot);
             } else {
@@ -902,7 +907,8 @@ export function LocalAgentPanel({ embedded, headless, autoConnect }: { embedded?
                 if (!snapshot) throw new Error(rt("openCanvasFirst"));
                 result = snapshot;
             }
-            await postToolResult(endpoint, token, clientIdRef.current, { requestId: payload.requestId, result });
+            if (payload.explicitTarget) requireTarget();
+            await postToolResult(endpoint, token, clientIdRef.current, { requestId: payload.requestId, projectId: payload.expectedProjectId, result });
             addEventLog(rt("toolCompleted", { tool: toolName(payload.name) }), result, result);
         } catch (error) {
             const message = error instanceof Error ? error.message : rt("canvasOperationFailed");

@@ -578,7 +578,7 @@ test("切换活动线程会清除上一线程的实时快照", (t) => {
 /** 创建用于测试的画布 SSE 连接。 */
 function connect(session: CanvasSession, clientId: string, activeThreadId = "") {
     const response = new FakeSseResponse();
-    session.openEvents(new URL(`http://127.0.0.1/events?clientId=${clientId}`), response as unknown as ServerResponse, activeThreadId);
+    session.openEvents(new URL(`http://127.0.0.1/events?targetRouting=1&clientId=${clientId}`), response as unknown as ServerResponse, activeThreadId);
     return response;
 }
 
@@ -626,3 +626,71 @@ class FakeSseResponse extends EventEmitter {
         this.emit("close");
     }
 }
+
+test("explicit writes stay pinned across focus and turn binding changes", async (t) => {
+    const session = new CanvasSession();
+    const a = connect(session, "a");
+    const b = connect(session, "b");
+    t.after(() => { a.close(); b.close(); });
+    session.updateState(snapshot("A"), "a");
+    session.updateState(snapshot("B"), "b");
+    session.bindClient("b");
+    const write = (projectId: string) => session.callTool("canvas_create_text_node", { text: projectId }, { projectId });
+    const requests = Promise.allSettled([write("A"), write("B")]);
+    session.activateClient("b");
+    session.releaseClient("b");
+    for (const [client, project, stream] of [["b", "B", b], ["a", "A", a]] as const) {
+        const call = stream.event("tool_call");
+        assert.equal(field(call, "expectedProjectId"), project);
+        session.resolveResult(client, { requestId: String(field(call, "requestId")), projectId: project, result: { projectId: project } });
+    }
+    assert.deepEqual(await requests, ["A", "B"].map(projectId => ({ status: "fulfilled", value: { projectId } })));
+});
+
+test("explicit targets reject ambiguous, disconnected, malformed and mismatched selectors", async (t) => {
+    const session = new CanvasSession();
+    const a = connect(session, "a");
+    const b = connect(session, "b");
+    t.after(() => { a.close(); b.close(); });
+    session.updateState(snapshot("A"), "a");
+    session.updateState(snapshot("A"), "b");
+    for (const target of [{projectId:"A"}, {projectId:"B",clientId:"b"}, {}, null, {projectId:"A",clientId:""}]) {
+        await assert.rejects(session.callTool("canvas_get_state", {}, target));
+    }
+    const pending = session.callTool("canvas_create_text_node", {text:"x"}, {projectId:"A",clientId:"a"});
+    session.updateState(snapshot("B"), "a");
+    await assert.rejects(pending);
+    b.close();
+    await assert.rejects(session.callTool("canvas_get_state", {}, {projectId:"A", clientId:"b"}));
+});
+
+test("live explicit read verifies the browser snapshot and ignores a late replaced stream", async (t) => {
+    const session = new CanvasSession();
+    const original = connect(session, "a");
+    t.after(() => original.close());
+    session.updateState(snapshot("A"), "a");
+    const target = { projectId: "A", clientId: "a" };
+    const read = () => session.callTool("canvas_get_state", {}, target);
+    const stale = read();
+    const oldId = String(field(original.event("tool_call"), "requestId"));
+    const replacement = connect(session, "a");
+    t.after(() => replacement.close());
+    await assert.rejects(stale, /重新连接/);
+    assert.deepEqual(session.listCanvases(), []);
+    assert.equal(session.resolveResult("a", { requestId: oldId, projectId: "A", result: snapshot("A") }), false);
+    original.close();
+    session.updateState(snapshot("A"), "a");
+    const wrong = read();
+    const reply = (i: number, projectId: string) => session.resolveResult("a", {
+        requestId: String(field(replacement.events("tool_call")[i], "requestId")), projectId: "A", result: snapshot(projectId),
+    });
+    reply(0, "B");
+    await assert.rejects(wrong, /项目/);
+    const right = read();
+    reply(1, "A");
+    assert.equal(field(await right, "clientId"), "a");
+    for (const name of ["site_navigate", "workbench_image_generate", "workbench_video_generate", "assets_add"]) {
+        await assert.rejects(session.callTool(name, {}, target));
+    }
+    assert.equal(replacement.events("tool_call").length, 2);
+});

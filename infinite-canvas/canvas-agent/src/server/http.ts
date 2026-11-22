@@ -8,7 +8,7 @@ import { archiveCodexThread, CodexSkillLookupError, configureCodexSkill, generat
 import type { CodexReasoningEffort, CodexSkillSelector } from "../agent/codex-protocol.js";
 import { messageMetadataStore } from "../agent/message-metadata.js";
 import type { AgentAttachment, AgentPermissionMode } from "../agent/types.js";
-import { AGENT_PROTOCOL_VERSION, CanvasSession } from "../canvas/session.js";
+import { AGENT_PROTOCOL_VERSION, CanvasRouteError, CanvasSession } from "../canvas/session.js";
 import { DEFAULT_PORT, ensureSiteWorkspace, loadConfig, saveConfig, updateSiteWorkspace, type CanvasAgentConfig } from "../config.js";
 import { logger } from "../utils/logger.js";
 import { checkVersions } from "../version-check.js";
@@ -169,7 +169,14 @@ export function startHttpServer() {
         res.setHeader("Cache-Control", "no-store");
         res.type(path.extname(filePath)).send(await readFile(filePath));
     }));
-    app.post("/api/tools", route(async (req, res) => res.json({ ok: true, result: await session.callTool(req.body?.name, req.body?.input || {}) })));
+    app.get("/api/canvases", (_req, res) => res.json({ ok: true, canvases: session.listCanvases() }));
+    app.post("/api/tools", route(async (req, res) => {
+        const body = req.body || {};
+        if (Object.keys(body).some(key => !["name", "input", "target"].includes(key))) {
+            throw new CanvasRouteError("请求只接受 name、input 和可选 target", 400);
+        }
+        res.json({ ok: true, result: await session.callTool(body.name, body.input || {}, body.target) });
+    }));
     app.get("/agent/codex/workspace", (_req, res) => {
         const workspace = ensureSiteWorkspace(config);
         res.json({ ok: true, workspace, conversation: session.conversationStateSnapshot });
@@ -448,7 +455,7 @@ export function startHttpServer() {
     app.use((_req, res) => res.status(404).json({ ok: false, error: "not found" }));
     app.use((error: Error, req: Request, res: Response, _next: NextFunction) => {
         logger.error("HTTP request failed", { method: req.method, path: req.path, error });
-        if (error instanceof SkillStoreError || error instanceof CodexSkillLookupError) return void res.status(error.statusCode).json({ ok: false, error: error.message });
+        if (error instanceof CanvasRouteError || error instanceof SkillStoreError || error instanceof CodexSkillLookupError) return void res.status(error.statusCode).json({ ok: false, error: error.message });
         res.status(500).json({ ok: false, error: error.message });
     });
 

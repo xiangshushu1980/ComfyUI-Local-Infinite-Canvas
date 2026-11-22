@@ -62,7 +62,7 @@ export async function activateAgentClient(endpoint: string, token: string, clien
     } catch {}
 }
 
-export async function postToolResult(endpoint: string, token: string, clientId: string, body: { requestId: string; result?: unknown; error?: string }) {
+export async function postToolResult(endpoint: string, token: string, clientId: string, body: { requestId: string; projectId?: string; result?: unknown; error?: string }) {
     await fetchAgentJson(endpoint, token, `/canvas/result?clientId=${encodeURIComponent(clientId)}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 }
 

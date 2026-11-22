@@ -8,7 +8,12 @@ import type { ToolName } from "./schemas.js";
 import { compactCanvasState, compactNode, isToolName, nextCanvasX, parseToolInput } from "./tools.js";
 import type { CanvasSnapshot } from "./types.js";
 
-type PendingRequest = { clientId: string; resolve: (value: unknown) => void; reject: (error: Error) => void };
+export class CanvasRouteError extends Error {
+    constructor(message: string, readonly statusCode = 409) { super(message); }
+}
+
+type Route = { clientId: string; projectId?: string; explicit: boolean };
+type PendingRequest = { clientId: string; projectId?: string; resolve: (value: unknown) => void; reject: (error: Error) => void };
 type TurnAttachment = { clientId: string; id: string; name: string; type: string; size: number; width: number; height: number; dataUrl: string };
 type ReplayEvent = { type: string; payload: Record<string, unknown> };
 export type CodexState = { busy: boolean; threadId: string; turnId: string };
@@ -43,6 +48,7 @@ const SITE_TOOLS = new Set<ToolName>([
 /** 管理网页画布连接、状态、附件和工具请求。 */
 export class CanvasSession {
     private clients = new Map<string, ServerResponse>();
+    private routingClients = new Set<string>();
     private clientFocusOrder = new Map<string, number>();
     private pending = new Map<string, PendingRequest>();
     private pendingApprovals = new Map<string, Record<string, unknown>>();
@@ -275,6 +281,12 @@ export class CanvasSession {
         logger.info("SSE client connected", { clientId, statusOnly });
         res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache", Connection: "keep-alive" });
         if (!statusOnly) {
+            if (this.clients.has(clientId)) {
+                this.invalidateClient(clientId, "客户端重新连接，请重新发现目标");
+                this.canvasStates.delete(clientId);
+            }
+            if (url.searchParams.get("targetRouting") === "1") this.routingClients.add(clientId);
+            else this.routingClients.delete(clientId);
             this.clients.set(clientId, res);
             if (!this.clientFocusOrder.has(clientId)) this.clientFocusOrder.set(clientId, 0);
             if (!this.activeClientId) {
@@ -292,11 +304,8 @@ export class CanvasSession {
             this.clients.delete(clientId);
             this.clientFocusOrder.delete(clientId);
             this.canvasStates.delete(clientId);
-            this.pending.forEach((item, requestId) => {
-                if (item.clientId !== clientId) return;
-                this.pending.delete(requestId);
-                item.reject(new Error("请求页面已断开"));
-            });
+            this.routingClients.delete(clientId);
+            this.invalidateClient(clientId, "请求页面已断开");
             if (this.activeClientId === clientId) this.activeClientId = [...this.clients.keys()].sort((a, b) => (this.clientFocusOrder.get(b) || 0) - (this.clientFocusOrder.get(a) || 0))[0] || "";
         });
     }
@@ -308,11 +317,46 @@ export class CanvasSession {
         return snapshot;
     }
 
+    private invalidateClient(clientId: string, message: string, currentProject?: string) {
+        for (const [id, item] of this.pending) {
+            if (item.clientId !== clientId || (currentProject !== undefined && (!item.projectId || item.projectId === currentProject))) continue;
+            this.pending.delete(id);
+            item.reject(new CanvasRouteError(message));
+        }
+    }
+
+    listCanvases() {
+        return [...this.canvasStates].flatMap(([clientId, state]) =>
+            this.routingClients.has(clientId) && state.projectId ? [{ projectId: state.projectId, clientId }] : []);
+    }
+
+    private resolveRoute(target: unknown): Route {
+        if (target === undefined) {
+            const clientId = this.targetClientId;
+            return { clientId, projectId: this.canvasStates.get(clientId)?.projectId, explicit: false };
+        }
+        const selector = recordValue(target);
+        const { projectId, clientId } = selector;
+        if (typeof projectId !== "string" || !projectId.trim() ||
+            (clientId !== undefined && (typeof clientId !== "string" || !clientId.trim())) ||
+            Object.keys(selector).some(key => key !== "projectId" && key !== "clientId")) {
+            throw new CanvasRouteError("target 需要 projectId 和可选的 clientId", 400);
+        }
+        const matches = [...this.canvasStates].filter(([id, state]) =>
+            state.projectId === projectId && (clientId === undefined || clientId === id));
+        if (matches.length !== 1) throw new CanvasRouteError(matches.length ? "项目有多个客户端，请指定 clientId" : "目标未连接或项目不匹配，请重新发现目标");
+        const [id] = matches[0];
+        if (!this.routingClients.has(id)) throw new CanvasRouteError("目标网页需要刷新或升级以支持显式路由");
+        return { clientId: id, projectId, explicit: true };
+    }
+
     /** 保存指定网页上报的最新画布快照。 */
     updateState(body: unknown, clientId?: string) {
+        if (!clientId && this.clients.size > 1) throw new CanvasRouteError("多个客户端连接时需要 clientId");
         const targetClientId = clientId || this.activeClientId;
         if (!targetClientId || !this.clients.has(targetClientId)) return;
         const state = { ...((body && typeof body === "object" && !Array.isArray(body) ? body : {}) as Record<string, unknown>), clientId: targetClientId } as CanvasSnapshot;
+        this.invalidateClient(targetClientId, "目标项目已切换，请重新发现目标", state.projectId || "");
         this.canvasStates.set(targetClientId, state);
         logger.debug("Canvas state updated", { clientId: targetClientId, nodes: state.nodes?.length || 0, connections: state.connections?.length || 0 });
     }
@@ -375,11 +419,15 @@ export class CanvasSession {
     }
 
     /** 接收网页返回的工具调用结果。 */
-    resolveResult(clientId: string, body: { requestId?: string; error?: string; result?: unknown }) {
+    resolveResult(clientId: string, body: { requestId?: string; projectId?: string; error?: string; result?: unknown }) {
         const item = body.requestId ? this.pending.get(body.requestId) : null;
         if (!item || !body.requestId || item.clientId !== clientId) return false;
         this.pending.delete(body.requestId);
         logger.debug("Canvas tool result received", { clientId, requestId: body.requestId, error: body.error, result: body.result });
+        if (item.projectId && !body.error && body.projectId !== item.projectId) {
+            item.reject(new CanvasRouteError("回执目标项目不匹配，请重新发现目标"));
+            return false;
+        }
         body.error ? item.reject(new Error(body.error)) : item.resolve(body.result);
         return true;
     }
@@ -440,37 +488,47 @@ export class CanvasSession {
     }
 
     /** 校验工具参数并将调用分派到当前目标网页。 */
-    async callTool(name: unknown, rawInput: unknown) {
+    async callTool(name: unknown, rawInput: unknown, target?: unknown) {
         if (!isToolName(name)) throw new Error(`未知工具：${String(name)}`);
-        logger.info("MCP tool called", { name, input: rawInput, targetClientId: this.targetClientId });
+        const route = this.resolveRoute(target);
+        let state = this.canvasStateForClient(route.clientId);
+        logger.info("MCP tool called", { name, input: rawInput, targetClientId: route.clientId });
         const input = parseToolInput(name, rawInput) as Record<string, unknown>;
+        if (route.explicit && ["site_navigate", "workbench_image_generate", "workbench_video_generate", "assets_add"].includes(name)) {
+            throw new CanvasRouteError("固定项目请求不支持导航或站点级修改", 400);
+        }
         if (SITE_TOOLS.has(name)) {
             if (!this.clients.size) throw new Error("当前没有已连接网页");
-            return await this.requestCanvasTool(name, input);
+            return await this.requestCanvasTool(route, name, input);
         }
         const readTool = ["canvas_get_state", "canvas_get_selection", "canvas_export_snapshot"].includes(name);
-        if (readTool && (!this.clients.size || !this.canvasState)) throw new Error("当前没有已连接画布");
-        if (name === "canvas_get_state" || name === "canvas_export_snapshot") return compactCanvasState(this.canvasState);
+        if (readTool && route.explicit) {
+            const snapshot = await this.requestCanvasTool(route, "canvas_get_state", {}) as CanvasSnapshot;
+            if (snapshot?.projectId !== route.projectId) throw new CanvasRouteError("画布快照项目与请求不匹配");
+            state = { ...snapshot, clientId: route.clientId };
+        }
+        if (readTool && (!this.clients.size || !state)) throw new Error("当前没有已连接画布");
+        if (name === "canvas_get_state" || name === "canvas_export_snapshot") return compactCanvasState(state);
         if (name === "canvas_get_selection") {
-            const ids = new Set(this.canvasState?.selectedNodeIds || []);
-            return { nodes: (this.canvasState?.nodes || []).filter((node) => ids.has(node.id)).map(compactNode) };
+            const ids = new Set(state?.selectedNodeIds || []);
+            return { nodes: (state?.nodes || []).filter((node) => ids.has(node.id)).map(compactNode) };
         }
         if (name === "pose_atlas_insert") {
-            if (!this.clients.size || !this.canvasState) throw new Error("请先打开并连接目标画布");
-            return await this.requestCanvasTool(name, input);
+            if (!this.clients.size || !state) throw new Error("请先打开并连接目标画布");
+            return await this.requestCanvasTool(route, name, input);
         }
-        if (name === "canvas_create_attachment_nodes") return await this.createAttachmentNodes(input as { attachmentIds: string[]; x?: number; y?: number; gap?: number; direction?: "row" | "column" });
+        if (name === "canvas_create_attachment_nodes") return await this.createAttachmentNodes(route, input as { attachmentIds: string[]; x?: number; y?: number; gap?: number; direction?: "row" | "column" });
         if (!this.clients.size) throw new Error("当前没有已连接画布");
-        const request = buildCanvasToolRequest(name, input, this.canvasState);
-        return await this.requestCanvasTool(request.name, request.input);
+        const request = buildCanvasToolRequest(name, input, state);
+        return await this.requestCanvasTool(route, request.name, request.input);
     }
 
     /** 将当前 turn 的附件转换为画布图片节点。 */
-    private async createAttachmentNodes(input: { attachmentIds: string[]; x?: number; y?: number; gap?: number; direction?: "row" | "column" }) {
-        const clientId = this.targetClientId;
+    private async createAttachmentNodes(route: Route, input: { attachmentIds: string[]; x?: number; y?: number; gap?: number; direction?: "row" | "column" }) {
+        const { clientId } = route;
         if (!this.clients.has(clientId)) throw new Error("当前没有已连接画布");
         const attachments = input.attachmentIds.map((id) => this.getTurnAttachment(clientId, id));
-        const x = Number(input.x ?? nextCanvasX(this.canvasState));
+        const x = Number(input.x ?? nextCanvasX(this.canvasStateForClient(clientId)));
         const y = Number(input.y ?? 0);
         const gap = Number(input.gap ?? 40);
         const direction = input.direction || "row";
@@ -488,29 +546,28 @@ export class CanvasSession {
             offset += (direction === "row" ? size.width : size.height) + gap;
             return node;
         });
-        await this.requestCanvasTool("canvas_create_attachment_nodes", { nodes });
+        await this.requestCanvasTool(route, "canvas_create_attachment_nodes", { nodes });
         return { nodes: nodes.map(({ id, attachmentId, title }) => ({ id, attachmentId, title })) };
     }
 
     /** 向目标网页发送工具请求并等待调用结果。 */
-    private async requestCanvasTool(name: ToolName, input: Record<string, unknown>) {
+    private async requestCanvasTool(route: Route, name: ToolName, input: Record<string, unknown>) {
         const requestId = crypto.randomUUID();
-        const clientId = this.targetClientId;
+        const { clientId, projectId: expectedProjectId } = route;
         const client = this.clients.get(clientId);
         if (!client) throw new Error("当前没有已连接画布");
-        const expectedProjectId = this.canvasStates.get(clientId)?.projectId;
         if (name === "canvas_apply_ops" || name === "pose_atlas_insert" || name === "canvas_create_attachment_nodes") {
             if (!expectedProjectId) throw new Error("目标画布未就绪，无法绑定项目，请重新连接");
         }
-        sendEvent(client, "tool_call", { requestId, name, input, targetClientId: clientId, expectedProjectId });
+        sendEvent(client, "tool_call", { requestId, name, input, targetClientId: clientId, expectedProjectId, explicitTarget: route.explicit, expiresAt: Date.now() + 30000 });
         logger.debug("Canvas tool request sent", { requestId, name, input, clientId });
         return await new Promise((resolve, reject) => {
             const timer = setTimeout(() => {
                 this.pending.delete(requestId);
                 logger.warn("Canvas tool request timed out", { requestId, name, clientId });
-                reject(new Error("画布操作超时"));
+                reject(new CanvasRouteError("画布操作超时，请回读项目确认结果后再试", 504));
             }, 30000);
-            this.pending.set(requestId, { clientId, resolve: (value) => (clearTimeout(timer), resolve(value)), reject: (error) => (clearTimeout(timer), reject(error)) });
+            this.pending.set(requestId, { clientId, projectId: route.explicit ? expectedProjectId : undefined, resolve: (value) => (clearTimeout(timer), resolve(value)), reject: (error) => (clearTimeout(timer), reject(error)) });
         });
     }
 }

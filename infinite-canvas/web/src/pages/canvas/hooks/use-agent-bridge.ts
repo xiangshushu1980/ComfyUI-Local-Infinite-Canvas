@@ -75,12 +75,13 @@ export function useAgentBridge(params: AgentBridgeParams) {
         },
         [projectTitle, projectId],
     );
-    const commitAgentOps = useCallback((ops?: CanvasAgentOp[]) => {
+    const commitAgentOps = useCallback((ops?: CanvasAgentOp[], checkTarget?: () => void) => {
         // Multiple Agents sharing this canvas page use one ordered commit queue.
         // A rejected commit does not poison subsequent error handling; persistence
         // conflicts are still terminal and rejected by assertCanvasPersistenceCurrent.
         const commit = commitQueueRef.current.catch(() => undefined).then(async () => {
         await assertCanvasPersistenceCurrent();
+        checkTarget?.();
         const beforeNodes = nodesRef.current;
         const beforeConnections = connectionsRef.current;
         const beforeViewport = viewportRef.current;
@@ -122,8 +123,9 @@ export function useAgentBridge(params: AgentBridgeParams) {
 
     useEffect(() => {
         setAgentCanvasContext({ snapshot: agentSnapshot, applyOps: applyAgentOps, commitOps: commitAgentOps, undoOps: undoAgentOps, canUndo: agentUndoSnapshot?.projectId === projectId });
-        return () => setAgentCanvasContext(null);
     }, [agentSnapshot, applyAgentOps, commitAgentOps, agentUndoSnapshot, projectId, setAgentCanvasContext, undoAgentOps]);
+
+    useEffect(() => () => setAgentCanvasContext(null), [projectId, setAgentCanvasContext]);
 
     return { applyAgentOps };
 }
