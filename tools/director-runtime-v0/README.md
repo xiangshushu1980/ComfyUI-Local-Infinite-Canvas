@@ -2,6 +2,10 @@
 
 Python 3 标准库 CLI，面向 WSL/Linux。语义依据为 WAR-89 B-flex §12 和只读七文件 Skill。所有运行状态均标记 `war90-pilot-only-v0`，正式 WAR-35 approval 恒为 false。
 
+## 整场剧本到 H3 草案
+
+从剧本起草整场镜头和 H3 正文，使用[项目 Director Skill](../../.agents/skills/canvas-video-director/SKILL.md)。已有分阶段候选需要反馈或 A/B 审阅时，使用下方运行壳。一次从文本到结果的命令及可复制样例见 [WAR-122](../../docs/validation/WAR-122/README.md)。
+
 ## 快速上手
 
 从 `/home/sean/projects/canvas-lab` 运行。此次已创建 `pilot-D`，重复 init 会明确报错。

@@ -9,7 +9,7 @@ H3 = ROOT / "comfyui-gateway/prompts/skills/h3-prompt-writing"
 MODES = ("T2VA", "I2VA", "FL2VA", "L2VA", "Ref2VA")
 
 
-def build_packet(script, brief, mode, entry=SKILL / "SKILL.md"):
+def build_packet(script, brief, mode, entry=None):
     if not script.strip():
         raise ValueError("The screenplay is empty.")
     if mode != "T2VA" and not brief.strip():

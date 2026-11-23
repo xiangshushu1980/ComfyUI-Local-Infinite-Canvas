@@ -1,0 +1,1 @@
+使用项目 Skill $canvas-video-director（.agents/skills/canvas-video-director/SKILL.md），按 scene.txt 和 direction.txt 完成一份整场导演草案与各段可复制的 H3 提示词。T2VA，无素材。直接返回结果。
