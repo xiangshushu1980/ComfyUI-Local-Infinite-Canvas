@@ -1,0 +1,37 @@
+{
+  "issue": {
+    "id": "WAR-67",
+    "description": "## 目标与验收\n\n将 <issue id=\"6ef12d52-b547-466e-ad01-23818f825f30\" label=\"WAR-61\" href=\"https://linear.app/xiangshushu/issue/WAR-61/研究toonflow-多剧本-script-director-plan-storyboard只读观察\" /> Toonflow C/D/E 研究的两份旧 Linear Document 和原始 Resources 证据迁移至 Eric 项目仓库，完成全文与哈希核验，并按最新版 linear-task-collab 规范改为本地 Markdown 唯一权威正文。\n\n## 执行范围\n\n* **仅在 Eric 本机 Codex 执行**。先读 `/home/sean/.pi/agent/skills/linear-task-collab/SKILL.md`，按需读 `references/operations.md`。\n* 父任务：<issue id=\"6ef12d52-b547-466e-ad01-23818f825f30\" label=\"WAR-61\" href=\"https://linear.app/xiangshushu/issue/WAR-61/研究toonflow-多剧本-script-director-plan-storyboard只读观察\" />。项目根目录：`/home/sean/projects/canvas-lab`；目标目录：`docs/validation/WAR-61/`。先检查现有文件，避免重复。\n* 完整读取并导出下列旧 Linear Document，记录 ID/标题/内容 SHA，并对源文完整性回读核验：\n  * `efb20567-b60f-43da-92b8-1dd5e30892fc`：C/D/E 原始剧本、Director、Storyboard；\n  * `adba3a13-f8f3-492f-b968-bcfbc0820520`：历史研究进度与判断。\n* 迁移 Resources 原始证据包（<issue id=\"6ef12d52-b547-466e-ad01-23818f825f30\" label=\"WAR-61\" href=\"https://linear.app/xiangshushu/issue/WAR-61/研究toonflow-多剧本-script-director-plan-storyboard只读观察\" /> 现登记 65 项，SHA256 `c484936a3ab3ad00f4217c752f16602516e97d740493c683d4a297b416749d2e`），验证包 SHA、成员与对应冻结文本、版本；如受签名 URL 过期影响，应重新取得附件 URL。不得覆盖原始实验输出。\n* 建立清晰 `README.md`、迁移 manifest、必要的研究正文/原始证据索引，说明 C/D/E 结果、原始规则、模型、限制、已知未完成的跨样本综合评审。普通文档纳入 Git 并记录 commit；大型证据按项目规则存放并列明备份状态。\n* **迁移完成且逐项校验成功后**，局部更新 <issue id=\"6ef12d52-b547-466e-ad01-23818f825f30\" label=\"WAR-61\" href=\"https://linear.app/xiangshushu/issue/WAR-61/研究toonflow-多剧本-script-director-plan-storyboard只读观察\" /> Issue 的“当前状态/执行边界/资料入口/下一步”，明确 Eric 本地权威，旧 Linear Document 仅作历史来源。保留真实研究进度与待决事项，不伪称已完成综合评审。\n* 旧 Linear Document 与 Resources 删除属于另外授权的清理；**本任务不得删除或清空它们**。如无删除能力，报告待清理项。\n* 在 <issue id=\"6ef12d52-b547-466e-ad01-23818f825f30\" label=\"WAR-61\" href=\"https://linear.app/xiangshushu/issue/WAR-61/研究toonflow-多剧本-script-director-plan-storyboard只读观察\" /> 留下简短收口进度，验证 Issue 回读；本子任务完成不等于 <issue id=\"6ef12d52-b547-466e-ad01-23818f825f30\" label=\"WAR-61\" href=\"https://linear.app/xiangshushu/issue/WAR-61/研究toonflow-多剧本-script-director-plan-storyboard只读观察\" /> 研究完成。\n\n## 执行边界\n\n不修改 Toonflow、剧本、原始输出、冻结参数；不运行 GPU/图片/视频/H3，不重跑实验。优先用 Eric 本机文件系统完成文档工作。",
+    "status": "Done",
+    "team": "Synapse Flux",
+    "project": "Canvas Lab · AI Video Director",
+    "updatedAt": "2026-11-14T06:40:22.773Z",
+    "relations": {
+      "blocks": [],
+      "blockedBy": [],
+      "relatedTo": [],
+      "duplicateOf": null
+    },
+    "parentId": "WAR-61"
+  },
+  "comments": {
+    "comments": [
+      {
+        "id": "eb474eb3-3e88-4dd5-b010-052a3eea1626",
+        "body": "清理更新：Terry `/home/ubuntu/research/xia-59/toonflow-20261107/` 原始目录与 Eric 迁移副本逐文件比较（58 个文件，SHA-256 与字节数一致）后已删除；WAR-61 的 Resources 关联已移除。Linear 上传对象仍留在服务端存储；两份旧 Document 因当前 Linear connector 不提供删除/归档操作而仍可访问。WAR-67 保持 Done，但当前 connector 无法将 Issue 设为 Archived。",
+        "attachments": [],
+        "createdAt": "2026-11-11T11:43:01.212Z",
+        "updatedAt": "2026-11-11T11:43:01.123Z",
+        "parentId": null,
+        "resolvedAt": null,
+        "quotedText": null,
+        "author": {
+          "id": "143302bb-09e8-4eb9-a3b7-5b2a1e64479f",
+          "name": "xiang shushu"
+        },
+        "onBehalfOf": null
+      }
+    ],
+    "hasNextPage": false
+  }
+}
