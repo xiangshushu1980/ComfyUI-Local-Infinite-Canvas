@@ -6,6 +6,7 @@ import { Input } from '@infinite-canvas/plugin-sdk/ui/input';
 import { Textarea } from '@infinite-canvas/plugin-sdk/ui/textarea';
 import { familyLoras, type Schema, type Value, type Parameter } from '../api/client';
 import { useCatalog } from '../components/use-catalog';
+import { ExecutionPanel, ResultContent } from '../components/execution-panel';
 
 import type { WorkflowConfig as Config } from '../api/request-plan';
 const empty: Config = { modelId: '', workflowId: '', variant: '', params: {}, loras: [] };
@@ -28,7 +29,7 @@ function Panel({ ctx, onClose }: CanvasNodePanelProps) {
     }, [client, model]);
     const schema = loaded?.modelId === config.modelId ? loaded.schema : null;
     const change = (key: string, value: Value) => setConfig(c => ({ ...c, params: { ...c.params, [key]: value } }));
-    const params: Parameter[] = schema ? [
+    const rawParams: Parameter[] = schema ? [
         ...model!.metadata.parameters,
         ...schema.fields.filter(f => !['image','video','audio','params.frameMode'].includes(f.from ?? '') && !model!.metadata.parameters.some(p => p.key === f.key)).map(f => ({
             key: f.key, label: f.key === 'length' && f.from === 'seconds' ? '工作流帧长度（执行映射待验）' : f.key,
@@ -36,9 +37,17 @@ function Panel({ ctx, onClose }: CanvasNodePanelProps) {
         })),
         ...(schema.id === 'video-h3-frames' ? [{ key: 'frameMode', label: '首尾帧模式', type: 'select', options: ['first', 'last', 'both'] }] : []),
     ] : [];
+    const params:Parameter[] = rawParams.filter(p=>!(schema?.id.startsWith('video-h3-')&&['length','task_type'].includes(p.key))).map(p=>{
+        if(schema?.id==='image-z-image-turbo'&&p.key==='steps')return {...p,label:'步数（原 Gateway 预设）',options:[6,8,10,12,16],default:10};
+        if(schema?.id==='image-z-image-turbo'&&p.key==='cfg')return {...p,options:[1],default:1};
+        return p;
+    });
+    if(schema?.id.startsWith('video-h3-'))params.push({key:'seconds',label:'时长（秒）',type:'number',default:5,min:0.1,max:15});
+    if(schema?.id==='image-qwen21'&&config.variant==='outpaint')for(const key of ['left','top','right','bottom','feathering','megapixels','outpaintWidth','outpaintHeight'])if(!params.some(p=>p.key===key))params.push({key,type:'number',default:({feathering:40,megapixels:1.5,outpaintWidth:1024,outpaintHeight:1024} as Record<string,number>)[key]??0,min:0});
+    const normalized={...config,params:Object.fromEntries(params.map(p=>[p.key,config.params[p.key]??(p.key==='seconds'&&typeof config.params.length==='number'?config.params.length/24:p.default)]).filter(([,v])=>v!==undefined&&v!==''))} as Config;
     const invalid = params.filter(p => {
-        const value = config.params[p.key] ?? p.default;
-        if (value === undefined || value === '') return p.key === 'frameMode' || Boolean(schema?.fields.find(f => f.key === p.key)?.required);
+        const value = normalized.params[p.key];
+        if (value === undefined || value === '') return ['frameMode','prompt'].includes(p.key) || Boolean(schema?.fields.find(f => f.key === p.key)?.required);
         if (p.options?.length && !p.options.includes(value)) return true;
         if (p.type !== 'number') return false;
         if (typeof value !== 'number' || !Number.isFinite(value) || (p.min !== undefined && value < p.min) || (p.max !== undefined && value > p.max)) return true;
@@ -68,7 +77,7 @@ function Panel({ ctx, onClose }: CanvasNodePanelProps) {
             {!variantValid && config.variant && <p role="alert">{workflow?.availability.variants?.[config.variant]?.problems.map(p => p.message).join('；') || '模式不可用'}</p>}
             {schema.id === 'video-h3-frames' && <p>首帧/尾帧需要 1 张图，首尾帧需要 2 张图；实际媒体绑定在执行阶段验收。</p>}
             {params.map(p => {
-                const v = config.params[p.key] ?? p.default ?? '';
+                const v = normalized.params[p.key] ?? '';
                 return <label key={p.key} className="block">{p.label || p.key}
                     {p.options?.length ? <select aria-label={p.key} className={selectClass} value={String(v)} onChange={e => change(p.key, p.options!.find(o => String(o) === e.target.value) ?? e.target.value)}>
                         <option value="">未设置</option>{p.options.map(o => <option key={String(o)} value={String(o)}>{String(o)}</option>)}
@@ -85,16 +94,16 @@ function Panel({ ctx, onClose }: CanvasNodePanelProps) {
         <p role="status">{message}</p>{invalid.length > 0 && <p role="alert">请检查参数：{invalid.map(p => p.label || p.key).join("、")}</p>}
         <Button disabled={!available || saving || invalid.length > 0 || config.loras.some(l => !loras.includes(l.name) || !Number.isFinite(l.strength))} onClick={() => {
             setSaving(true); setMessage('');
-            void ctx.updateMetadata({ gatewayConfig: { ...config, params: Object.fromEntries(params.map(p => [p.key, config.params[p.key] ?? p.default]).filter(([,v]) => v !== undefined && v !== '')) } }).then(async () => { await ctx.plugin.canvas().flush(); setMessage('已保存配置'); }).catch(e => setMessage(String(e))).finally(() => setSaving(false));
+            void ctx.updateMetadata({ gatewayConfig: normalized }).then(async () => { await ctx.plugin.canvas().flush(); setMessage('已保存配置'); }).catch(e => setMessage(String(e))).finally(() => setSaving(false));
         }}>保存工作流配置</Button>
         <Button variant="ghost" onClick={onClose}>关闭</Button>
-        <p className="text-muted-foreground">仅配置，不执行生成。</p>
+        <ExecutionPanel ctx={ctx} config={normalized} disabled={!available||saving||invalid.length>0||config.loras.some(l=>!loras.includes(l.name)||!Number.isFinite(l.strength))}/>
     </div>;
 }
 export const workflowNode: CanvasNodeDefinition = {
     type: 'canvas-lab-gateway:workflow', title: 'Gateway 工作流', icon: <Workflow size={16} />,
     description: '配置本地 ComfyUI 工作流', defaultSize: { width: 260, height: 120 },
     defaultMetadata: { gatewayConfig: empty },
-    Content: ({ ctx }) => <div style={{ color: ctx.theme.node.text }}><p>Gateway 工作流</p><p>{(ctx.node.metadata?.gatewayConfig as Config | undefined)?.modelId || '尚未配置'}</p></div>,
+    Content: ResultContent,
     Panel, onDoubleClick: ctx => { ctx.openPanel(); return true; },
 };

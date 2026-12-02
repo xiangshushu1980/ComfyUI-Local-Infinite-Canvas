@@ -5,6 +5,7 @@ import { Button } from '@infinite-canvas/plugin-sdk/ui/button';
 import { Input } from '@infinite-canvas/plugin-sdk/ui/input';
 import { Textarea } from '@infinite-canvas/plugin-sdk/ui/textarea';
 import { useCatalog } from '../components/use-catalog';
+import { ExecutionPanel, ResultContent } from '../components/execution-panel';
 
 import type { FreeConfig } from '../api/request-plan';
 const empty: FreeConfig = {id:'',revision:'',texts:[]};
@@ -54,12 +55,12 @@ function Panel({ctx,onClose}: CanvasNodePanelProps) {
             void ctx.updateMetadata({gatewayFreeConfig:config}).then(async()=>{await ctx.plugin.canvas().flush();setMessage('已保存自由工作流配置');}).catch(e=>setMessage(String(e))).finally(()=>setBusy(false));
         }}>保存自由工作流配置</Button>
         <Button variant="ghost" onClick={onClose}>关闭</Button>
-        <p>仅绑定配置，图片上传及执行留待下一阶段。</p>
+        <ExecutionPanel ctx={ctx} config={config} disabled={busy||!entry?.outputType||invalid||stale}/>
     </div>;
 }
 export const freeWorkflowNode: CanvasNodeDefinition = {
     type:'canvas-lab-gateway:free-workflow',title:'Gateway 自由工作流',icon:<Workflow size={16}/>,
     defaultSize:{width:260,height:120},defaultMetadata:{gatewayFreeConfig:empty},
-    Content:({ctx})=><div style={{color:ctx.theme.node.text}}><p>Gateway 自由工作流</p><p>{(ctx.node.metadata?.gatewayFreeConfig as FreeConfig | undefined)?.id || '尚未绑定'}</p></div>,
+    Content:ResultContent,
     Panel,onDoubleClick:ctx=>{ctx.openPanel();return true;},
 };
