@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { CanvasNodeContext, CanvasNodeContentProps } from '@infinite-canvas/plugin-sdk';
 import { Button } from '@infinite-canvas/plugin-sdk/ui/button';
-import { executeMock, isRunLocked, runOf, sourceOf, type SourceRef } from '../api/execution';
+import { executeMock, resumeMock, cancelMock, ownsRun, isRunLocked, runOf, sourceOf, type SourceRef } from '../api/execution';
 import type { WorkflowConfig,FreeConfig } from '../api/request-plan';
 
 export function ResultContent({ctx}:CanvasNodeContentProps) {
@@ -30,6 +30,7 @@ export function ExecutionPanel({ctx,config,disabled}:{ctx:CanvasNodeContext;conf
     const [selection,setSelection]=useState('');
     const [message,setMessage]=useState('');
     const [busy,setBusy]=useState(false);
+    const [cancelling,setCancelling]=useState(false);
     const inFlight=useRef(false);
     const available=snap.nodes.map(sourceOf).filter((r):r is SourceRef=>!!r&&!refs.some(x=>x.nodeId===r.nodeId));
     return <section className="space-y-2 border-t pt-2" data-canvas-no-zoom>
@@ -40,14 +41,18 @@ export function ExecutionPanel({ctx,config,disabled}:{ctx:CanvasNodeContext;conf
         </select>
         <Button size="sm" variant="outline" disabled={!selection||busy||!!isRunLocked(run)} onClick={()=>{const r=available.find(r=>r.nodeId===selection);if(r)setRefs(rs=>[...rs,r]);setSelection('');}}>添加参考素材</Button>
         {refs.map((r,i)=><div key={r.nodeId} className="flex items-center gap-1"><span className="flex-1 truncate">{i+1}. {r.title} · {r.kind}</span><Button size="sm" variant="ghost" disabled={busy||!!isRunLocked(run)} onClick={()=>setRefs(rs=>rs.filter(x=>x.nodeId!==r.nodeId))}>移除 {i+1}</Button></div>)}
-        {run&&<p>任务状态：{run.phase}{run.taskId?' · '+run.taskId:''}</p>}
+        {run&&<p>任务状态：{run.phase}{run.taskId?' · '+run.taskId:''}{run.progress!==undefined?' · '+Math.round(run.progress*100)+'%':''}</p>}
         {run?.phase==='completed'&&<p>已保存 {run.outputs?.length} 个结果</p>}
         {run?.error&&<p role="alert">{run.error}</p>}
         <p role="status">{message}</p>
-        <Button disabled={disabled||busy||!!isRunLocked(run)} onClick={()=>{
+        <Button disabled={disabled||busy||!!isRunLocked(run)||!!(run&&!ownsRun(ctx,run))} onClick={()=>{
             if(inFlight.current)return;inFlight.current=true;setBusy(true);setMessage('');
             void executeMock(ctx,config,refs,setMessage).catch(e=>setMessage(String(e))).finally(()=>{inFlight.current=false;setBusy(false);});
-        }}>执行隔离模拟</Button>
-        {isRunLocked(run)&&<p>未解决任务禁止重复提交；后续任务恢复门再处理。</p>}
+        }}>{run?.phase==='failed'||run?.phase==='cancelled'?'显式重试':'执行隔离模拟'}</Button>
+        {run?.phase==='queued'&&run.taskId&&ownsRun(ctx,run)&&<>
+            <Button disabled={busy} onClick={()=>{if(inFlight.current)return;inFlight.current=true;setBusy(true);void resumeMock(ctx,setMessage).catch(e=>setMessage(String(e))).finally(()=>{inFlight.current=false;setBusy(false);});}}>查询并恢复原任务</Button>
+            <Button variant="outline" disabled={cancelling} onClick={()=>{setCancelling(true);void cancelMock(ctx,setMessage).then(()=>{if(!inFlight.current){inFlight.current=true;setBusy(true);return resumeMock(ctx,setMessage).finally(()=>{inFlight.current=false;setBusy(false);});}}).catch(e=>setMessage(String(e))).finally(()=>setCancelling(false));}}>取消本任务</Button>
+        </>}
+        {isRunLocked(run)&&<p>未解决任务禁止重复提交。无回执的未知提交不可自动恢复。</p>}
     </section>;
 }

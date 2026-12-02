@@ -5,6 +5,7 @@ import { Button } from '@infinite-canvas/plugin-sdk/ui/button';
 import { Input } from '@infinite-canvas/plugin-sdk/ui/input';
 import { Textarea } from '@infinite-canvas/plugin-sdk/ui/textarea';
 import { useCatalog } from '../components/use-catalog';
+import { isRunLocked, runOf } from '../api/execution';
 import { ExecutionPanel, ResultContent } from '../components/execution-panel';
 
 import type { FreeConfig } from '../api/request-plan';
@@ -50,7 +51,7 @@ function Panel({ctx,onClose}: CanvasNodePanelProps) {
             </label>)}
         </>}
         <p role="status">{message}</p>
-        <Button disabled={busy || !entry?.outputType || invalid || stale || config.texts.some(t=>!entry?.textInputs.some(x=>x.node===t.node && x.input===t.input))} onClick={()=>{
+        <Button disabled={!!isRunLocked(runOf(ctx.node)) || busy || !entry?.outputType || invalid || stale || config.texts.some(t=>!entry?.textInputs.some(x=>x.node===t.node && x.input===t.input))} onClick={()=>{
             setBusy(true);setMessage('');
             void ctx.updateMetadata({gatewayFreeConfig:config}).then(async()=>{await ctx.plugin.canvas().flush();setMessage('已保存自由工作流配置');}).catch(e=>setMessage(String(e))).finally(()=>setBusy(false));
         }}>保存自由工作流配置</Button>

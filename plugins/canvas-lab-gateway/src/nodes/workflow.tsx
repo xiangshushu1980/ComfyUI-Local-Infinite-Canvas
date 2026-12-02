@@ -6,6 +6,7 @@ import { Input } from '@infinite-canvas/plugin-sdk/ui/input';
 import { Textarea } from '@infinite-canvas/plugin-sdk/ui/textarea';
 import { familyLoras, type Schema, type Value, type Parameter } from '../api/client';
 import { useCatalog } from '../components/use-catalog';
+import { isRunLocked, runOf } from '../api/execution';
 import { ExecutionPanel, ResultContent } from '../components/execution-panel';
 
 import type { WorkflowConfig as Config } from '../api/request-plan';
@@ -92,7 +93,7 @@ function Panel({ ctx, onClose }: CanvasNodePanelProps) {
             </label>)}</fieldset>}
         </>}
         <p role="status">{message}</p>{invalid.length > 0 && <p role="alert">请检查参数：{invalid.map(p => p.label || p.key).join("、")}</p>}
-        <Button disabled={!available || saving || invalid.length > 0 || config.loras.some(l => !loras.includes(l.name) || !Number.isFinite(l.strength))} onClick={() => {
+        <Button disabled={!!isRunLocked(runOf(ctx.node)) || !available || saving || invalid.length > 0 || config.loras.some(l => !loras.includes(l.name) || !Number.isFinite(l.strength))} onClick={() => {
             setSaving(true); setMessage('');
             void ctx.updateMetadata({ gatewayConfig: normalized }).then(async () => { await ctx.plugin.canvas().flush(); setMessage('已保存配置'); }).catch(e => setMessage(String(e))).finally(() => setSaving(false));
         }}>保存工作流配置</Button>

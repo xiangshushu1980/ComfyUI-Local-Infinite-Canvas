@@ -4,7 +4,7 @@ import { planWorkflow, planFree, type WorkflowConfig, type FreeConfig, type Medi
 
 export type SourceRef = { nodeId:string; kind:Media['kind']; storageKey:string; title:string };
 export type Output = { slot:string; kind:'image'|'video'; mime:string; bytes:number; sha256:string };
-export type Run = { projectId:string; nodeId:string; runId:string; endpoint:string; phase:'submitting'|'queued'|'completed'|'failed'|'unknown'; taskId?:string; error?:string; outputs?:Output[] };
+export type Run = { projectId:string; nodeId:string; runId:string; endpoint:string; phase:'submitting'|'queued'|'completed'|'failed'|'cancelled'|'unknown'; taskId?:string; progress?:number; error?:string; outputs?:Output[] };
 export const runOf=(node:ReadonlyCanvasNode|null)=>node?.metadata?.gatewayRun as Run|undefined;
 export function sourceOf(n:ReadonlyCanvasNode):SourceRef|null {
     if(n.type!=='image'&&n.type!=='video'&&n.type!=='audio')return null;
@@ -16,23 +16,94 @@ const sleep=(ms:number)=>new Promise<void>(r=>setTimeout(r,ms));
 function sameSource(a:SourceRef,b:SourceRef|null){return !!b&&a.nodeId===b.nodeId&&a.storageKey===b.storageKey&&a.kind===b.kind;}
 const locked=(r:Run|undefined)=>r&&['submitting','queued','unknown'].includes(r.phase);
 export const isRunLocked=locked;
-export async function executeMock(ctx:CanvasNodeContext,config:WorkflowConfig|FreeConfig,refs:SourceRef[],report:(message:string)=>void) {
-    const signal=ctx.plugin.signal;
-    const projectId=ctx.getSnapshot().projectId,nodeId=ctx.node.id;
-    const current=()=>ctx.getNode(nodeId);
-    const node=current();
-    if(!node||node.type!==ctx.node.type||locked(runOf(node)))throw Error('节点不存在或已有未解决任务');
-    // This stage is deliberately NOT a production execution path.
+type Request = (route:string,init?:RequestInit)=>Promise<Response>;
+const active=new Set<string>();
+export function ownsRun(ctx:CanvasNodeContext,r:Run){return r.projectId===ctx.getSnapshot().projectId&&r.nodeId===ctx.node.id;}
+async function connection(ctx:CanvasNodeContext){
+    const signal=AbortSignal.any([ctx.plugin.signal,ctx.scope.signal]);
     if(location.origin!=='http://127.0.0.1:17379')throw Error('本阶段仅允许隔离 CLI 模拟执行');
     const base=localEndpoint(await ctx.storage.get<string>(endpointKey)??'');
     if(base!=='http://127.0.0.1:18199')throw Error('本阶段禁止连接非隔离 Gateway');
-    const get=async(route:string,init?:RequestInit)=>{
+    const get:Request=async(route,init)=>{
         const r=await fetch(base+route,{...init,credentials:'omit',redirect:'error',cache:'no-store',signal});
         if(!r.ok)throw Error('Gateway HTTP '+r.status+' '+(await r.text()).slice(0,400));
         return r;
     };
     const marker=await (await get('/__war169_mock_execution')).json();
     if(marker?.fixture!=='WAR169-P5b-2b'||marker?.synthetic!==true)throw Error('缺少模拟执行许可标记');
+    return {base,get,signal};
+}
+function owner(ctx:CanvasNodeContext,run:Run){
+    ctx.scope.signal.throwIfAborted();
+    const n=ctx.getNode(run.nodeId);
+    if(!ownsRun(ctx,run)||!n||n.type!==ctx.node.type||runOf(n)?.runId!==run.runId)throw Error('任务归属已变化');
+    return n;
+}
+async function persist(ctx:CanvasNodeContext,run:Run){
+    owner(ctx,run);await ctx.updateMetadata({gatewayRun:{...run}});await ctx.plugin.canvas().flush();
+}
+async function saveResults(ctx:CanvasNodeContext,run:Run,get:Request,routes:string[],kind:'image'|'video',report:(m:string)=>void){
+    const files:{key:string;file:Blob}[]=[],outputs:Output[]=[];
+    for(const [i,route] of routes.entries()){
+        owner(ctx,run);const blob=await (await get(route)).blob();
+        if(!blob.size||!blob.type.startsWith(kind+'/'))throw Error('结果类型不匹配');
+        const slot='gateway-'+run.runId+'-'+(i+1);
+        files.push({key:slot,file:blob});outputs.push({slot,kind,mime:blob.type,bytes:blob.size,sha256:await digest(blob)});
+    }
+    const n=owner(ctx,run);const done:Run={...run,phase:'completed',progress:1,outputs};delete done.error;
+    const keys=[...new Set([...(n.metadata?.attachments??[]).map(a=>a.slot),...files.map(f=>f.key)])];
+    const receipt=await ctx.updateMetadata({gatewayRun:done},{keys,files});
+    await ctx.plugin.canvas().flush();
+    if(receipt.projectId!==run.projectId||!receipt.nodes.find(n=>n.id===run.nodeId)?.metadata?.attachments?.some(a=>a.slot===outputs[0].slot))throw Error('结果持久化回执不匹配');
+    report('模拟结果已保存');
+}
+function taskRoute(run:Run){if(!run.taskId||!/^task_[a-zA-Z0-9-]+$/.test(run.taskId))throw Error('无明确任务回执');return '/v1/videos/'+encodeURIComponent(run.taskId);}
+async function poll(ctx:CanvasNodeContext,run:Run,get:Request,report:(m:string)=>void){
+    const route=taskRoute(run);
+    for(let i=0;i<120;i++){
+        owner(ctx,run);const s=await (await get(route)).json();if(s.id!==run.taskId)throw Error('任务回执不匹配');
+        owner(ctx,run);
+        const progress=Number.isFinite(s.progress)?Math.max(0,Math.min(1,s.progress)):0;
+        report('模拟任务 '+s.status+' '+Math.round(progress*100)+'%');
+        if(s.status==='completed'){await saveResults(ctx,run,get,[route+'/content'],'video',report);return;}
+        if(s.status==='failed'||s.status==='cancelled'){
+            run.phase=s.status;run.error=s.error?.message||s.status;run.progress=progress;
+            await persist(ctx,run);report('任务 '+s.status);return;
+        }
+        if(!['queued','running','cancelling'].includes(s.status))throw Error('未知服务端状态');
+        if(run.progress!==progress){run.progress=progress;await persist(ctx,run);}
+        await sleep(200);
+    }
+    throw Error('轮询超时，保留任务回执');
+}
+async function exclusive(ctx:CanvasNodeContext,fn:()=>Promise<void>){
+    const key=ctx.getSnapshot().projectId+':'+ctx.node.id;
+    if(active.has(key))throw Error('该节点已有执行或查询');
+    active.add(key);try{await fn();}finally{active.delete(key);}
+}
+export async function resumeMock(ctx:CanvasNodeContext,report:(m:string)=>void){
+    return exclusive(ctx,async()=>{
+        const r=runOf(ctx.getNode(ctx.node.id));if(!r||r.phase!=='queued'||!r.taskId||!ownsRun(ctx,r))throw Error('无可恢复的本节点任务');
+        const run={...r};const {base,get}=await connection(ctx);if(base!==run.endpoint)throw Error('Gateway 地址已变化');
+        await poll(ctx,run,get,report);
+    });
+}
+export async function cancelMock(ctx:CanvasNodeContext,report:(m:string)=>void){
+    const r=runOf(ctx.getNode(ctx.node.id));if(!r||r.phase!=='queued'||!r.taskId||!ownsRun(ctx,r))throw Error('无可取消的本节点任务');
+    const {base,get}=await connection(ctx);if(base!==r.endpoint)throw Error('Gateway 地址已变化');
+    owner(ctx,r);const result=await (await get(taskRoute(r)+'/cancel',{method:'POST'})).json();
+    if(result.id!==r.taskId)throw Error('取消回执不匹配');
+    report('已请求取消，终态以查询为准');
+}
+export async function executeMock(ctx:CanvasNodeContext,config:WorkflowConfig|FreeConfig,refs:SourceRef[],report:(message:string)=>void) {
+    return exclusive(ctx,()=>submit(ctx,config,refs,report));
+}
+async function submit(ctx:CanvasNodeContext,config:WorkflowConfig|FreeConfig,refs:SourceRef[],report:(message:string)=>void) {
+    const projectId=ctx.getSnapshot().projectId,nodeId=ctx.node.id;
+    const current=()=>ctx.getNode(nodeId);
+    const node=current(),previous=runOf(node);
+    if(!node||node.type!==ctx.node.type||locked(previous)||(previous&&!ownsRun(ctx,previous)))throw Error('节点不存在、归属不符或已有未解决任务');
+    const {base,get,signal}=await connection(ctx);
     const catalog=await new GatewayClient(base,signal).catalog();
     const media:Media[]=[];
     for(const ref of refs){
@@ -47,7 +118,7 @@ export async function executeMock(ctx:CanvasNodeContext,config:WorkflowConfig|Fr
     signal.throwIfAborted();
     if(ctx.getSnapshot().projectId!==projectId||!current()||locked(runOf(current())))throw Error('任务归属已变化');
     const run:Run={projectId,nodeId,runId:crypto.randomUUID(),endpoint:base,phase:'submitting'};
-    const own=()=>{signal.throwIfAborted();const n=current();if(ctx.getSnapshot().projectId!==projectId||!n||n.type!==ctx.node.type||runOf(n)?.runId!==run.runId)throw Error('任务归属已变化');return n;};
+    const own=()=>owner(ctx,run);
     await ctx.updateMetadata({...('modelId'in config?{gatewayConfig:config}:{gatewayFreeConfig:config}),gatewayRefs:refs,gatewayRun:run});
     await ctx.plugin.canvas().flush();
     own();
@@ -62,17 +133,7 @@ export async function executeMock(ctx:CanvasNodeContext,config:WorkflowConfig|Fr
         if(kind==='video'){
             if(typeof response.id!=='string'||!/^task_[a-zA-Z0-9-]+$/.test(response.id))throw Error('视频回执异常');
             run.taskId=response.id;run.phase='queued';await ctx.updateMetadata({gatewayRun:{...run}});await ctx.plugin.canvas().flush();
-            const route='/v1/videos/'+encodeURIComponent(response.id);
-            let complete=false;
-            for(let i=0;i<100;i++){
-                own();const s=await (await get(route)).json();if(s.id!==run.taskId)throw Error('任务回执不匹配');
-                report('模拟任务 '+s.status);
-                if(s.status==='completed'){complete=true;break;}
-                if(s.status==='failed'||s.status==='cancelled'){run.phase='failed';throw Error(s.error?.message||s.status);}
-                await sleep(150);
-            }
-            if(!complete)throw Error('轮询超时，保留任务回执');
-            routes=[route+'/content'];
+            await poll(ctx,run,get,report);return;
         }else{
             if(!Array.isArray(response.data)||!response.data.length)throw Error('图片回执为空');
             routes=response.data.map((d:{url:string})=>{
@@ -81,24 +142,11 @@ export async function executeMock(ctx:CanvasNodeContext,config:WorkflowConfig|Fr
                 return u.pathname;
             });
         }
-        const files:{key:string;file:Blob}[]=[],outputs:Output[]=[];
-        for(const [i,route] of routes.entries()){
-            own();const blob=await (await get(route)).blob();
-            if(!blob.size||!blob.type.startsWith(kind+'/'))throw Error('结果类型不匹配');
-            const slot='gateway-'+run.runId+'-'+(i+1);
-            files.push({key:slot,file:blob});outputs.push({slot,kind,mime:blob.type,bytes:blob.size,sha256:await digest(blob)});
-        }
-        const owner=own();
-        run.phase='completed';run.outputs=outputs;
-        // Keep previous attachment slots; a fresh run has unique slots.
-        const receipt=await ctx.updateMetadata({gatewayRun:{...run}}, {keys:[...(owner.metadata?.attachments??[]).map(a=>a.slot),...files.map(f=>f.key)],files});
-        await ctx.plugin.canvas().flush();
-        if(receipt.projectId!==projectId||!receipt.nodes.find(n=>n.id===nodeId)?.metadata?.attachments?.some(a=>a.slot===outputs[0].slot))throw Error('结果持久化回执不匹配');
-        report('模拟结果已保存');
+        await saveResults(ctx,run,get,routes,'image',report);
     }catch(e){
         // Network uncertainty is NOT safe to retry. Keep owner/run and task ID.
         if(!signal.aborted){
-            try{own();run.phase=run.phase==='failed'?'failed':run.taskId?'queued':'unknown';run.error=String(e);await ctx.updateMetadata({gatewayRun:{...run}});await ctx.plugin.canvas().flush();}catch{}
+            try{const n=own();if(runOf(n)?.phase!=='completed'){run.phase=run.phase==='failed'?'failed':run.taskId?'queued':'unknown';run.error=String(e);await persist(ctx,run);}}catch{}
         }
         throw e;
     }
