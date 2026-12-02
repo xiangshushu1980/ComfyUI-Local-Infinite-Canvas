@@ -17,6 +17,7 @@ function sameSource(a:SourceRef,b:SourceRef|null){return !!b&&a.nodeId===b.nodeI
 const locked=(r:Run|undefined)=>r&&['submitting','queued','unknown'].includes(r.phase);
 export const isRunLocked=locked;
 type Request = (route:string,init?:RequestInit)=>Promise<Response>;
+type Preview = (blob:Blob|null)=>void;
 const active=new Set<string>();
 export function ownsRun(ctx:CanvasNodeContext,r:Run){return r.projectId===ctx.getSnapshot().projectId&&r.nodeId===ctx.node.id;}
 async function connection(ctx:CanvasNodeContext){
@@ -36,7 +37,7 @@ async function connection(ctx:CanvasNodeContext){
 function owner(ctx:CanvasNodeContext,run:Run){
     ctx.scope.signal.throwIfAborted();
     const n=ctx.getNode(run.nodeId);
-    if(!ownsRun(ctx,run)||!n||n.type!==ctx.node.type||runOf(n)?.runId!==run.runId)throw Error('任务归属已变化');
+    if(!ownsRun(ctx,run)||!n||n.type!==ctx.node.type||runOf(n)?.runId!==run.runId||(runOf(n)?.taskId!==undefined&&runOf(n)?.taskId!==run.taskId))throw Error('任务归属已变化');
     return n;
 }
 async function persist(ctx:CanvasNodeContext,run:Run){
@@ -58,16 +59,29 @@ async function saveResults(ctx:CanvasNodeContext,run:Run,get:Request,routes:stri
     report('模拟结果已保存');
 }
 function taskRoute(run:Run){if(!run.taskId||!/^task_[a-zA-Z0-9-]+$/.test(run.taskId))throw Error('无明确任务回执');return '/v1/videos/'+encodeURIComponent(run.taskId);}
-async function poll(ctx:CanvasNodeContext,run:Run,get:Request,report:(m:string)=>void){
-    const route=taskRoute(run);
+async function poll(ctx:CanvasNodeContext,run:Run,get:Request,report:(m:string)=>void,preview?:Preview){
+    const route=taskRoute(run);let lastPreview='';
     for(let i=0;i<120;i++){
         owner(ctx,run);const s=await (await get(route)).json();if(s.id!==run.taskId)throw Error('任务回执不匹配');
         owner(ctx,run);
         const progress=Number.isFinite(s.progress)?Math.max(0,Math.min(1,s.progress)):0;
-        report('模拟任务 '+s.status+' '+Math.round(progress*100)+'%');
-        if(s.status==='completed'){await saveResults(ctx,run,get,[route+'/content'],'video',report);return;}
+        const steps=s.steps&&Number.isFinite(s.steps.step)&&Number.isFinite(s.steps.total)&&s.steps.total>0?' · '+s.steps.step+'/'+s.steps.total+' 步':'';
+        report('模拟任务 '+s.status+' '+Math.round(progress*100)+'%'+steps);
+        // Use only the preview URL bound to this server receipt's prompt.
+        if(preview&&['queued','running','cancelling'].includes(s.status)&&typeof s.prompt_id==='string'&&s.preview?.url){
+            const path='/api/previews/'+encodeURIComponent(s.prompt_id);
+            const candidate=new URL(s.preview.url,run.endpoint);
+            if(candidate.origin===run.endpoint&&candidate.pathname===path&&!candidate.hash&&candidate.href!==lastPreview){
+                try{
+                    const blob=await (await get(candidate.pathname+candidate.search)).blob();
+                    owner(ctx,run);
+                    if(blob.type.startsWith('image/')&&blob.size){preview(blob);lastPreview=candidate.href;}
+                }catch{owner(ctx,run);/* preview is best effort */}
+            }
+        }
+        if(s.status==='completed'){preview?.(null);await saveResults(ctx,run,get,[route+'/content'],'video',report);return;}
         if(s.status==='failed'||s.status==='cancelled'){
-            run.phase=s.status;run.error=s.error?.message||s.status;run.progress=progress;
+            preview?.(null);run.phase=s.status;run.error=s.error?.message||s.status;run.progress=progress;
             await persist(ctx,run);report('任务 '+s.status);return;
         }
         if(!['queued','running','cancelling'].includes(s.status))throw Error('未知服务端状态');
@@ -81,11 +95,11 @@ async function exclusive(ctx:CanvasNodeContext,fn:()=>Promise<void>){
     if(active.has(key))throw Error('该节点已有执行或查询');
     active.add(key);try{await fn();}finally{active.delete(key);}
 }
-export async function resumeMock(ctx:CanvasNodeContext,report:(m:string)=>void){
+export async function resumeMock(ctx:CanvasNodeContext,report:(m:string)=>void,preview?:Preview){
     return exclusive(ctx,async()=>{
         const r=runOf(ctx.getNode(ctx.node.id));if(!r||r.phase!=='queued'||!r.taskId||!ownsRun(ctx,r))throw Error('无可恢复的本节点任务');
         const run={...r};const {base,get}=await connection(ctx);if(base!==run.endpoint)throw Error('Gateway 地址已变化');
-        await poll(ctx,run,get,report);
+        await poll(ctx,run,get,report,preview);
     });
 }
 export async function cancelMock(ctx:CanvasNodeContext,report:(m:string)=>void){
@@ -95,10 +109,10 @@ export async function cancelMock(ctx:CanvasNodeContext,report:(m:string)=>void){
     if(result.id!==r.taskId)throw Error('取消回执不匹配');
     report('已请求取消，终态以查询为准');
 }
-export async function executeMock(ctx:CanvasNodeContext,config:WorkflowConfig|FreeConfig,refs:SourceRef[],report:(message:string)=>void) {
-    return exclusive(ctx,()=>submit(ctx,config,refs,report));
+export async function executeMock(ctx:CanvasNodeContext,config:WorkflowConfig|FreeConfig,refs:SourceRef[],report:(message:string)=>void,preview?:Preview) {
+    return exclusive(ctx,()=>submit(ctx,config,refs,report,preview));
 }
-async function submit(ctx:CanvasNodeContext,config:WorkflowConfig|FreeConfig,refs:SourceRef[],report:(message:string)=>void) {
+async function submit(ctx:CanvasNodeContext,config:WorkflowConfig|FreeConfig,refs:SourceRef[],report:(message:string)=>void,preview?:Preview) {
     const projectId=ctx.getSnapshot().projectId,nodeId=ctx.node.id;
     const current=()=>ctx.getNode(nodeId);
     const node=current(),previous=runOf(node);
@@ -133,7 +147,7 @@ async function submit(ctx:CanvasNodeContext,config:WorkflowConfig|FreeConfig,ref
         if(kind==='video'){
             if(typeof response.id!=='string'||!/^task_[a-zA-Z0-9-]+$/.test(response.id))throw Error('视频回执异常');
             run.taskId=response.id;run.phase='queued';await ctx.updateMetadata({gatewayRun:{...run}});await ctx.plugin.canvas().flush();
-            await poll(ctx,run,get,report);return;
+            await poll(ctx,run,get,report,preview);return;
         }else{
             if(!Array.isArray(response.data)||!response.data.length)throw Error('图片回执为空');
             routes=response.data.map((d:{url:string})=>{
