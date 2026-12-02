@@ -38,11 +38,14 @@ function Panel({ ctx, onClose }: CanvasNodePanelProps) {
         })),
         ...(schema.id === 'video-h3-frames' ? [{ key: 'frameMode', label: '首尾帧模式', type: 'select', options: ['first', 'last', 'both'] }] : []),
     ] : [];
-    const params:Parameter[] = rawParams.filter(p=>!(schema?.id.startsWith('video-h3-')&&['length','task_type'].includes(p.key))).map(p=>{
+    const params:Parameter[] = rawParams.filter(p=>!(schema?.id.startsWith('video-h3-')&&['length','task_type'].includes(p.key))&&!(schema?.id==='image-qwen21'&&['width','height'].includes(p.key))).map(p=>{
         if(schema?.id==='image-z-image-turbo'&&p.key==='steps')return {...p,label:'步数（原 Gateway 预设）',options:[6,8,10,12,16],default:10};
         if(schema?.id==='image-z-image-turbo'&&p.key==='cfg')return {...p,options:[1],default:1};
         return p;
     });
+    if(schema?.id==='image-qwen21'&&['t2i','edit'].includes(config.variant)){
+        for(const key of ['width','height'])params.push({key,label:key==='width'?'输出宽度（可选）':'输出高度（可选）',type:'number',min:1,step:1});
+    }
     if(schema?.id.startsWith('video-h3-'))params.push({key:'seconds',label:'时长（秒）',type:'number',default:5,min:0.1,max:15});
     if(schema?.id==='image-qwen21'&&config.variant==='outpaint')for(const key of ['left','top','right','bottom','feathering','megapixels','outpaintWidth','outpaintHeight'])if(!params.some(p=>p.key===key))params.push({key,type:'number',default:({feathering:40,megapixels:1.5,outpaintWidth:1024,outpaintHeight:1024} as Record<string,number>)[key]??0,min:0});
     const normalized={...config,params:Object.fromEntries(params.map(p=>[p.key,config.params[p.key]??(p.key==='seconds'&&typeof config.params.length==='number'?config.params.length/24:p.default)]).filter(([,v])=>v!==undefined&&v!==''))} as Config;
@@ -54,6 +57,7 @@ function Panel({ ctx, onClose }: CanvasNodePanelProps) {
         if (typeof value !== 'number' || !Number.isFinite(value) || (p.min !== undefined && value < p.min) || (p.max !== undefined && value > p.max)) return true;
         return Boolean(p.step && Math.abs((value - (p.min ?? 0)) / p.step - Math.round((value - (p.min ?? 0)) / p.step)) > 1e-7);
     });
+    const incompleteSize=schema?.id==='image-qwen21'&&['t2i','edit'].includes(config.variant)&&((normalized.params.width===undefined)!==(normalized.params.height===undefined));
     const variants = schema?.variantModes ?? [];
     const variantValid = !variants.length || Boolean(config.variant && workflow?.availability.variants?.[config.variant]?.available);
     const loras = schema && catalog ? familyLoras(schema, catalog.loras) : [];
@@ -76,7 +80,7 @@ function Panel({ ctx, onClose }: CanvasNodePanelProps) {
                 {variants.map(v => <option key={v} value={v} disabled={!workflow?.availability.variants?.[v]?.available}>{schema.variantLabels[v] || v}{workflow?.availability.variants?.[v]?.available ? '' : '（不可用）'}</option>)}
             </select></label>}
             {!variantValid && config.variant && <p role="alert">{workflow?.availability.variants?.[config.variant]?.problems.map(p => p.message).join('；') || '模式不可用'}</p>}
-            {schema.id === 'video-h3-frames' && <p>首帧/尾帧需要 1 张图，首尾帧需要 2 张图；实际媒体绑定在执行阶段验收。</p>}
+            {schema.id === 'video-h3-frames' && <p>首帧/尾帧需要 1 张图；首尾帧按添加顺序绑定 2 张图。</p>}
             {params.map(p => {
                 const v = normalized.params[p.key] ?? '';
                 return <label key={p.key} className="block">{p.label || p.key}
@@ -92,13 +96,13 @@ function Panel({ ctx, onClose }: CanvasNodePanelProps) {
                 {config.loras.some(l => l.name === name) && <Input aria-label={'强度 ' + name} type="number" step="any" value={String(config.loras.find(l => l.name === name)?.strength ?? '')} onChange={e => setConfig(c => ({...c, loras:c.loras.map(l => l.name === name ? {...l, strength:e.target.valueAsNumber} : l)}))} />}
             </label>)}</fieldset>}
         </>}
-        <p role="status">{message}</p>{invalid.length > 0 && <p role="alert">请检查参数：{invalid.map(p => p.label || p.key).join("、")}</p>}
-        <Button disabled={!!isRunLocked(runOf(ctx.node)) || !available || saving || invalid.length > 0 || config.loras.some(l => !loras.includes(l.name) || !Number.isFinite(l.strength))} onClick={() => {
+        <p role="status">{message}</p>{incompleteSize&&<p role="alert">尺寸宽高必须同时填写或同时留空。</p>}{invalid.length > 0 && <p role="alert">请检查参数：{invalid.map(p => p.label || p.key).join("、")}</p>}
+        <Button disabled={!!isRunLocked(runOf(ctx.node)) || !available || saving || incompleteSize || invalid.length > 0 || config.loras.some(l => !loras.includes(l.name) || !Number.isFinite(l.strength))} onClick={() => {
             setSaving(true); setMessage('');
             void ctx.updateMetadata({ gatewayConfig: normalized }).then(async () => { await ctx.plugin.canvas().flush(); setMessage('已保存配置'); }).catch(e => setMessage(String(e))).finally(() => setSaving(false));
         }}>保存工作流配置</Button>
         <Button variant="ghost" onClick={onClose}>关闭</Button>
-        <ExecutionPanel ctx={ctx} config={normalized} disabled={!available||saving||invalid.length>0||config.loras.some(l=>!loras.includes(l.name)||!Number.isFinite(l.strength))}/>
+        <ExecutionPanel ctx={ctx} config={normalized} disabled={!available||saving||incompleteSize||invalid.length>0||config.loras.some(l=>!loras.includes(l.name)||!Number.isFinite(l.strength))}/>
     </div>;
 }
 export const workflowNode: CanvasNodeDefinition = {

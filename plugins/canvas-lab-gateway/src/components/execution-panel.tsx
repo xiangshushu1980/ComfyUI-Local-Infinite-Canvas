@@ -43,7 +43,7 @@ export function ExecutionPanel({ctx,config,disabled}:{ctx:CanvasNodeContext;conf
     const available=snap.nodes.map(sourceOf).filter((r):r is SourceRef=>!!r&&!refs.some(x=>x.nodeId===r.nodeId));
     return <section className="space-y-2 border-t pt-2" data-canvas-no-zoom>
         <p className="font-medium">隔离模拟执行（非生产）</p>
-        <p>按添加顺序绑定当前画布的本地素材，Qwen 编辑第一项为目标图。</p>
+        <p>按添加顺序绑定当前画布的本地素材。Qwen 编辑第一项为目标图；局部重绘依次为原图、蒙版；H3 首尾帧依次为首帧、尾帧。</p>
         <select aria-label="Gateway 参考素材" className="w-full border bg-background" disabled={busy||!!isRunLocked(run)} value={selection} onChange={e=>setSelection(e.target.value)}>
             <option value="">选择画布素材</option>{available.map(r=><option key={r.nodeId} value={r.nodeId}>{r.title} · {r.kind}</option>)}
         </select>
