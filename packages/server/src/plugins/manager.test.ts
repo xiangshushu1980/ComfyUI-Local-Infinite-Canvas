@@ -14,7 +14,7 @@ import { PLUGIN_PACKAGE_MAX_BYTES, createPluginPackage } from "@infinite-canvas/
 import { createCanvasHttpApp } from "../server/http.js";
 import { CanvasSession } from "../canvas/session.js";
 
-const archiveOf = async (files: Record<string, string>) => gzipSync(await packTar(Object.entries(files).map(([name, body]) => ({ header: { name: `package/${name}`, size: Buffer.byteLength(body), type: "file" as const }, body }))));
+const archiveOf = async (files: Record<string, string>) => gzipSync(await packTar(Object.entries(files).map(([name, body]) => ({ header: { name: `package/${name}`, size: Buffer.byteLength(body), type: "file" as const, mtime: new Date(0) }, body }))));
 
 test("目录约定生成插件身份：入口、图标与说明按固定文件名查找，id 取包名", () => {
     const pkg = createPluginPackage({ name: "@acme/canvas-plugin-fixture", version: "1.0.0" }, (file) => ["dist/client.js", "icon.svg", "README.md"].includes(file));
