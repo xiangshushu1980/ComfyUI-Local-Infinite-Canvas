@@ -13,6 +13,7 @@ import { imageInputCapacity } from "./base-models.js";
 import { createComfyBridge } from "./comfy-bridge.js";
 import { createComfyClient } from "./comfy-client.js";
 import { createHiveExecutionGate, createExecutionJournal } from "./hive-execution-gate.js";
+import { standaloneHiveOptions, lockStandaloneHiveJournal } from "./standalone-hive.js";
 import { createLogger, loadConfig } from "./config.js";
 import { describeAutoDirectories, detectComfyLayout, directoryLoadReport, normalizeDirectorySettings, saveDirectorySettings, scanDirectories, validateDirectorySettings, writeManagedExtraPaths } from "./directories.js";
 import { pickFolder } from "./folder-picker.js";
@@ -479,6 +480,10 @@ export async function stopGateway({ tasks, comfy, setup, server, abortActiveRequ
 
 export async function createGatewayApp(overrides = {}) {
   const config = loadConfig(overrides);
+  const isolatedMaintenance = overrides.isolatedMaintenance === true && !overrides.hiveJournalDir;
+  const requireMaintenance = () => {
+    if (!isolatedMaintenance) throw new HttpError("共享服务运维须通过独立授权流程", { status:409,code:"managed_maintenance_required" });
+  };
   const logger = createLogger(overrides.logPrefix || "gateway");
   try {
     const recovery = await recoverWorkflowBackups(config);
@@ -496,7 +501,7 @@ export async function createGatewayApp(overrides = {}) {
   // Provider is an internal dependency, never an HTTP option or environment bypass.
   const executionGate = createHiveExecutionGate({
     provider: overrides.hiveProvider || null,
-    journal: createExecutionJournal(path.join(config.dataDir,"hive-execution")),
+    journal: createExecutionJournal(overrides.hiveJournalDir || path.join(config.dataDir,"hive-execution")),
     baseUrl: config.comfyUrl,
   });
   const comfy = createComfyClient({
@@ -539,7 +544,7 @@ export async function createGatewayApp(overrides = {}) {
   const workflowVisibility = createWorkflowVisibilityStore({ dataDir: config.dataDir, logger });
   await workflowVisibility.load();
   const modelEvents = createModelEventBus({ logger });
-  const comfyBridge = createComfyBridge({ config, logger });
+  const comfyBridge = createComfyBridge({ config, logger, allowInstall:isolatedMaintenance });
   const bridgeStatus = await comfyBridge.ensure();
   if (!bridgeStatus.installed) logger.warn(`ComfyUI 工作流桥接未安装：${bridgeStatus.reason || "未知原因"}`);
   const sessions = createSessionTracker({ staleMs: config.sessionStaleSec * 1000 });
@@ -846,7 +851,7 @@ export async function createGatewayApp(overrides = {}) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 5000);
       try {
-        history = await comfy.history(promptId, { signal: controller.signal });
+        history = await comfy.history(promptId, { signal: controller.signal, observe:false });
       } catch (error) {
         throw new HttpError(`读取 ComfyUI 执行记录失败：${sanitizeDiagnosticText(error?.message || error)}`, { status: 502, code: "comfy_history_failed" });
       } finally {
@@ -944,6 +949,7 @@ export async function createGatewayApp(overrides = {}) {
   });
 
   app.post("/api/resources/install", (req, res) => {
+    requireMaintenance();
     try {
       const ids = Array.isArray(req.body?.ids) ? req.body.ids : [];
       const packs = Array.isArray(req.body?.packs) ? req.body.packs : [];
@@ -1006,7 +1012,7 @@ export async function createGatewayApp(overrides = {}) {
       ...stats,
       comfy: { url: comfy.baseUrl(), reachable: setupStatus.comfyReachable },
       setup: { phase: setupStatus.phase, counts: setupStatus.counts, scannedAt: setupStatus.scannedAt },
-      restartAvailable: Boolean(config.hive0ServiceUrl),
+      restartAvailable: isolatedMaintenance && Boolean(config.hive0ServiceUrl),
       lastOOM: lastOOM || (taskOOM ? { at: taskOOM.completedAt, message: taskOOM.error } : null),
     });
   });
@@ -1071,6 +1077,7 @@ export async function createGatewayApp(overrides = {}) {
   });
 
   app.post("/api/system/restart-comfy", async (_req, res) => {
+    requireMaintenance();
     if (!config.hive0ServiceUrl) {
       throw new HttpError("Hive0 服务接口未配置，无法控制 ComfyUI", { status: 503, code: "hive0_unavailable" });
     }
@@ -1096,6 +1103,7 @@ export async function createGatewayApp(overrides = {}) {
   });
 
   app.post("/api/system/restart-canvas-lab", async (_req, res) => {
+    requireMaintenance();
     if (!config.hive0ServiceUrl) {
       throw new HttpError("Hive0 服务接口未配置，无法重启 Canvas Lab", { status: 503, code: "hive0_unavailable" });
     }
@@ -1126,6 +1134,7 @@ export async function createGatewayApp(overrides = {}) {
   });
 
   app.post("/api/system/shutdown", (req, res) => {
+    if(!executionGate.canShutdown())throw new HttpError("执行或对账尚未结束", {status:409,code:"hive_unresolved_or_busy"});
     if (!isLoopbackPeer(req.socket.remoteAddress)) {
       throw new HttpError("仅允许本机发起关停请求", { status: 403, code: "shutdown_forbidden" });
     }
@@ -1211,6 +1220,7 @@ export async function createGatewayApp(overrides = {}) {
   });
 
   app.post("/api/setup/directories", async (req, res) => {
+    requireMaintenance();
     const body = req.body || {};
     const settings = normalizeDirectorySettings({ ...body, mode: body.mode === "auto" ? "auto" : "manual" });
     const validation = validateDirectorySettings(settings);
@@ -2295,7 +2305,14 @@ export async function createGatewayApp(overrides = {}) {
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
-  const { app, config, logger, tasks, setup, comfy, abortActiveRequests } = await createGatewayApp();
+  const options=standaloneHiveOptions();
+  const unlock=options.hiveJournalDir?lockStandaloneHiveJournal(options.hiveJournalDir):null;
+  if(options.reconcileOnly){
+    const gate=createHiveExecutionGate({provider:options.hiveProvider,journal:createExecutionJournal(options.hiveJournalDir),baseUrl:options.comfyUrl});
+    try{console.log(JSON.stringify(await gate.reconcile()));}finally{unlock?.();}
+    process.exit(0);
+  }
+  const { app, config, logger, tasks, setup, comfy, abortActiveRequests } = await createGatewayApp(options);
   let cleanupTimer = null;
   let stopping = false;
   const cleanup = () =>

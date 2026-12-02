@@ -176,7 +176,7 @@ test("refresh keeps installed VDN workflows in /v1/models and never re-opens dow
             await sparseFile(path.join(comfy, "models", ...resource.target.split("/")), resource.size);
         }
 
-        gateway = await createGatewayApp({
+        gateway = await createGatewayApp({ isolatedMaintenance:true,
             comfyUrl: comfyEndpoint.url,
             comfyDir: comfy,
             workflowDir: workflows,

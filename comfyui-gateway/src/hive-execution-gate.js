@@ -5,8 +5,10 @@ import path from "node:path";
 
 const error = (code, message = code) => Object.assign(new Error(message), { code, status: 409 });
 const idle = q => Array.isArray(q?.queue_running) && Array.isArray(q?.queue_pending) && !q.queue_running.length && !q.queue_pending.length;
-const terminal = h => h?.status?.completed === true || ["success","error"].includes(h?.status?.status_str);
+const terminal = h => (h?.status?.status_str==="success"&&h.status.completed===true)||(h?.status?.status_str==="error"&&h.status.completed===false);
 const delay = ms => new Promise(resolve => setTimeout(resolve,ms));
+const canonical = value => Array.isArray(value) ? value.map(canonical) : value && typeof value === "object" ? Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])])) : value;
+const graphHash = graph => createHash("sha256").update(JSON.stringify(canonical(graph))).digest("hex");
 
 // Durable intent records, never overwritten by a new run. Any unresolved receipt
 // on restart blocks new GPU work until reconciled; TTL is not execution evidence.
@@ -33,13 +35,14 @@ export function createHiveExecutionGate({provider=null,journal,baseUrl,now=Date.
   let active=null, acquiring=false;
   function persist(run){journal.write(structuredClone(run.record));}
   const blocked=()=>error("hive_gate_unavailable","Gateway GPU 执行门未配置或不可用");
-  async function verify(run,base) {
+  async function verify(run,base,{recovery=false}={}) {
     if(!provider||!run?.lease)throw blocked();
-    if(run.fault)throw error("hive_lease_unverified");
+    if(run.fault&&!recovery)throw error("hive_lease_unverified");
     if(base!==baseUrl || run.record.baseUrl!==base)throw error("hive_wrong_instance");
     const current=await provider.lookup(run.lease.id);
     if(!current || current.id!==run.lease.id || current.owner!==run.record.owner || !current.resources?.includes("gpu:0") || !(Date.parse(current.expiresAt)>now())) throw error("hive_invalid_lease");
     if(await provider.instance()!==run.record.instance) throw error("hive_wrong_instance");
+    if(!(Date.parse(current.expiresAt)>now()))throw error("hive_invalid_lease");
     return current;
   }
   async function twoIdle(run,base){
@@ -88,7 +91,7 @@ export function createHiveExecutionGate({provider=null,journal,baseUrl,now=Date.
     }
     try{
       await twoIdle(run,baseUrl);
-      run.record.state="release_intent";persist(run);
+      run.record.state="release_intent";run.record.releaseRequested=true;persist(run);
       run.finished=true;clearInterval(run.timer);
       while(run.beating)await delay(5);
       await verify(run,baseUrl);
@@ -107,7 +110,7 @@ export function createHiveExecutionGate({provider=null,journal,baseUrl,now=Date.
       let succeeded=false;
       try{const result=await fn();succeeded=true;return result;}
       finally{
-        await finish(r);
+        try{await finish(r);}finally{r.closed=true;}
         if(succeeded&&r.lease&&r.record.state!=="released")throw error("hive_terminal_unconfirmed","执行终态未确认，已保留租约和对账记录");
       }
     });
@@ -116,14 +119,15 @@ export function createHiveExecutionGate({provider=null,journal,baseUrl,now=Date.
     const r=context.getStore();
     if(!r)throw error("hive_missing_run");
     if(typeof clientId!=="string"||!clientId)throw error("hive_missing_client_id");
-    if(r.inFlight||r.record.attempts.some(a=>a.state!=="terminal")||r.record.state==="reconcile")throw error("hive_unresolved_submit");
+    if(r.inFlight||r.freeInFlight||r.record.attempts.some(a=>a.state!=="terminal")||r.record.state==="reconcile")throw error("hive_unresolved_submit");
     if(r.record.attempts.length>=r.record.maxPrompts)throw error("hive_prompt_budget");
     r.inFlight=true;
     try{
       await acquire(r);await twoIdle(r,base);await verify(r,base);
-      const attempt={ordinal:r.record.attempts.length+1,state:"intent",clientId,requestId:requestId||null,intentAt:new Date(now()).toISOString(),workflowSha256:createHash("sha256").update(JSON.stringify(workflow)).digest("hex")};
+      const attempt={ordinal:r.record.attempts.length+1,state:"intent",clientId,requestId:requestId||null,intentAt:new Date(now()).toISOString(),workflowSha256:graphHash(workflow),graphHashVersion:2};
       r.record.attempts.push(attempt);persist(r);
       try{
+        await verify(r,base);
         const result=await send();
         if(typeof result?.promptId!=="string"||!result.promptId||prompts.has(result.promptId))throw error("hive_missing_or_duplicate_prompt");
         attempt.promptId=result.promptId;attempt.state="submitted";prompts.set(result.promptId,{r,attempt});persist(r);
@@ -133,9 +137,19 @@ export function createHiveExecutionGate({provider=null,journal,baseUrl,now=Date.
       }
     }finally{r.inFlight=false;}
   }
-  function observeHistory(promptId,history){
+  function matchingHistory(a,id,h){
+    const p=h?.prompt;
+    if(!Array.isArray(p)||p[1]!==id||p[3]?.client_id!==a.clientId||!p[2]||typeof p[2]!=="object")return false;
+    const sha=a.graphHashVersion===2?graphHash(p[2]):createHash("sha256").update(JSON.stringify(p[2])).digest("hex");
+    return sha===a.workflowSha256;
+  }
+  async function observeHistory(promptId,history,{cancel=false}={}){
+
     const found=prompts.get(promptId);
     if(!found||!terminal(history))return;
+    if(!cancel&&context.getStore()!==found.r)return;
+    if(!matchingHistory(found.attempt,promptId,history))throw error("hive_history_identity_mismatch");
+    await verify(found.r,baseUrl);
     found.attempt.state="terminal";
     found.attempt.terminalStatus=history.status;
     found.attempt.historySha256=createHash("sha256").update(JSON.stringify(history)).digest("hex");
@@ -161,32 +175,98 @@ export function createHiveExecutionGate({provider=null,journal,baseUrl,now=Date.
     found.cancelPromise=(async()=>{
       await verify(r,base);
       if(!await provider.canCancelScoped())throw error("hive_scoped_cancel_unverified");
-      await send(()=>verify(r,base));
+      await verify(r,base);
+      if(attempt.cancelIntent)throw error("hive_cancel_unconfirmed");
+      attempt.cancelIntent={state:"intent"};persist(r);
+      try{await verify(r,base);await send(()=>verify(r,base));}
+      catch(e){r.record.state="reconcile";r.record.reason="hive_cancel_unconfirmed";persist(r);throw e;}
+      attempt.cancelIntent.state="sent";persist(r);
       const deadline=Date.now()+cancelConfirmMs;
       do{
         await verify(r,base);
         const h=await readHistory();
-        if(terminal(h)){observeHistory(promptId,h);return;}
+        if(terminal(h)){await observeHistory(promptId,h,{cancel:true});attempt.cancelIntent.state="confirmed";persist(r);return;}
         if(Date.now()>=deadline)break;
         await delay(Math.max(10,idleGapMs));
       }while(true);
       r.record.state="reconcile";r.record.reason="hive_cancel_unconfirmed";persist(r);
       throw error("hive_cancel_unconfirmed","取消已发送，但未确认计算终止");
     })();
-    return found.cancelPromise;
+    // Retain uncertainty after a dispatch; allow a fresh pre-dispatch capability check.
+    const promise=found.cancelPromise;
+    try{return await promise;}finally{if(found.cancelPromise===promise)found.cancelPromise=null;}
   }
   async function free(base,send){
     const r=context.getStore();
     if(!r||!r.record.allowFree)throw error("hive_free_not_authorized");
+    if(typeof provider?.canConfirmFree!=="function")throw error("hive_free_completion_unverified");
     if(r.inFlight||r.record.attempts.some(a=>a.state!=="terminal")||r.record.state==="reconcile")throw error("hive_unresolved_submit");
     if(r.freeInFlight || r.record.freeIntent)throw error("hive_free_budget");
     r.freeInFlight=true;
     try{
-      await acquire(r);await twoIdle(r,base);
+      if(!await provider.canConfirmFree())throw error("hive_free_completion_unverified");
+      await acquire(r);await twoIdle(r,base);await verify(r,base);
       r.record.freeIntent={state:"intent"};persist(r);
-      try{const result=await send();r.record.freeIntent.state="confirmed";persist(r);return result;}
+      try{await verify(r,base);const result=await send();r.record.freeIntent.state="confirmed";persist(r);return result;}
       catch(e){r.record.freeIntent.state="unknown";r.record.state="reconcile";persist(r);throw e;}
     }finally{r.freeInFlight=false;}
   }
-  return {run,submit,observeHistory,observeOutput,cancel,free,hasRun:()=>Boolean(context.getStore()),configured:()=>Boolean(provider&&journal)};
+  // Explicit reconciliation, never a submit/retry path. No missing-history or
+  // expired-lease inference. Only one exact, terminal history record per attempt.
+  async function reconcile(){
+    if(!provider||!journal||typeof provider.historyAll!=="function")throw blocked();
+    if(acquiring || (active&&!active.closed))throw error("hive_unresolved_or_busy");
+    const records=journal.unresolved();
+    if(records.length!==1)throw error("hive_reconcile_ambiguous");
+    const record=records[0];
+    if(record.baseUrl!==baseUrl||!record.instance||record.freeIntent)throw error("hive_reconcile_unproven");
+    const r=active||{record,lease:record.leaseId?{id:record.leaseId}:null,closed:true};
+    if(r.record.id!==record.id)throw error("hive_reconcile_ambiguous");
+    acquiring=true;
+    try{
+      if(await provider.instance()!==record.instance)throw error("hive_wrong_instance");
+      if(!r.lease){
+        if(record.attempts.length||typeof provider.findOwned!=="function")throw error("hive_reconcile_unproven");
+        const leases=await provider.findOwned(record.owner);
+        if(!Array.isArray(leases)||leases.length!==1)throw error("hive_reconcile_unproven");
+        r.lease=leases[0];r.record.leaseId=r.lease.id;persist(r);
+      }
+      const missing=!(await provider.lookup(r.lease.id));
+      if(missing&&!record.releaseRequested)throw error("hive_invalid_lease");
+      if(!missing)await verify(r,baseUrl,{recovery:true});
+      const history=await provider.historyAll();
+      if(!history||typeof history!=="object"||Array.isArray(history))throw error("hive_reconcile_unproven");
+      for(const a of r.record.attempts){
+        const matches=Object.entries(history).filter(([,h])=>h?.prompt?.[3]?.client_id===a.clientId);
+        if(matches.length!==1||!matchingHistory(a,...matches[0])||!terminal(matches[0][1])||(a.promptId&&a.promptId!==matches[0][0]))throw error("hive_reconcile_unproven");
+        const [id,h]=matches[0];
+        a.promptId=id;a.state="terminal";a.terminalStatus=h.status;
+        a.historySha256=createHash("sha256").update(JSON.stringify(h)).digest("hex");
+      }
+      // A durable release intent plus exact terminal evidence and authoritative
+      // absence can settle a lost DELETE response, without issuing a second DELETE.
+      if(missing){
+        r.finished=true;clearInterval(r.timer);
+        while(r.beating)await delay(5);
+        for(let i=0;i<2;i++){
+          if(await provider.instance()!==record.instance||!idle(await provider.queue())||await provider.lookup(r.lease.id))throw error("hive_reconcile_unproven");
+          if(i===0)await delay(idleGapMs);
+        }
+      }else{
+        r.fault=false;
+        await twoIdle(r,baseUrl);
+        r.record.state="release_intent";r.record.releaseRequested=true;persist(r);
+        r.finished=true;clearInterval(r.timer);
+        while(r.beating)await delay(5);
+        await verify(r,baseUrl);
+        await provider.release(r.lease.id);
+        if(await provider.lookup(r.lease.id))throw error("hive_release_unconfirmed");
+      }
+      r.record.state="released";persist(r);active=null;
+      for(const a of r.record.attempts)if(a.promptId)prompts.delete(a.promptId);
+      return {id:r.record.id,state:"released"};
+    }catch(e){r.record.state="reconcile";r.record.reason=e.code||String(e);persist(r);throw e;}
+    finally{acquiring=false;}
+  }
+  return {run,submit,observeHistory,observeOutput,cancel,free,reconcile,canShutdown:()=>!active&&!acquiring&&!journal?.unresolved().length,hasRun:()=>Boolean(context.getStore()),configured:()=>Boolean(provider&&journal)};
 }

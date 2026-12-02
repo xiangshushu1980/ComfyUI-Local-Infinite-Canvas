@@ -43,7 +43,7 @@ before(async () => {
   });
   helper.listen(0, "127.0.0.1");
   await new Promise((resolve) => helper.once("listening", resolve));
-  gateway = await createGatewayApp({
+  gateway = await createGatewayApp({ isolatedMaintenance:true,
     allowRemote: true,
     gatewayToken: token,
     comfyUrl: mock.url,

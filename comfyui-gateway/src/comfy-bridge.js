@@ -61,7 +61,7 @@ async function findFrontendDir(config) {
   return "";
 }
 
-export function createComfyBridge({ config, logger } = {}) {
+export function createComfyBridge({ config, logger, allowInstall=true } = {}) {
   let cached = null;
   let checkedAt = 0;
   let checking = null;
@@ -84,6 +84,7 @@ export function createComfyBridge({ config, logger } = {}) {
       // First install.
     }
     if (current !== source) {
+      if(!allowInstall)return {installed:false,reason:"共享 ComfyUI 前端桥接须独立安装授权"};
       await fsp.mkdir(targetDir, { recursive: true });
       await fsp.writeFile(targetFile, source, "utf8");
       logger?.info?.(`已安装 ComfyUI 工作流桥接扩展：${targetFile}`);

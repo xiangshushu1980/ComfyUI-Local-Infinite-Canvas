@@ -15,14 +15,14 @@ const err=code=>e=>e.code===code;
 async function fixture(t,{withoutProvider=false,queue,heartbeatMs=30000}={}){
  const root=await fs.mkdtemp(path.join(os.tmpdir(),"war169-hive-"));
  let mode="success", count=0;
- const writes=[];
+ const writes=[], submitted=new Map();
  const server=http.createServer(async(req,res)=>{
   const chunks=[];for await(const chunk of req)chunks.push(chunk);
   const body=Buffer.concat(chunks).toString();
   if(req.method==="POST")writes.push({path:req.url,body:req.url==="/upload/image"?"multipart":JSON.parse(body||"{}")});
   res.setHeader("content-type","application/json");
   if(req.url==="/prompt"){
-   count++;
+   count++;submitted.set("p"+count,JSON.parse(body));
    if(mode==="lost"){req.socket.destroy();return;}
    res.end(JSON.stringify({prompt_id:"p"+count,number:count,node_errors:{}}));return;
   }
@@ -34,6 +34,9 @@ async function fixture(t,{withoutProvider=false,queue,heartbeatMs=30000}={}){
    if(mode==="oom")item={status:{status_str:"error",completed:false,messages:[["execution_error","CUDA out of memory"]]},outputs:{}};
    if(mode==="optimizer")item.outputs={"4":{text:["subject_definitions: subject\nsummary: summary\nretention_analysis: retained\ndetailed_description: description\noverall_soundscape: ambience\nnon_diegetic_music: none"]}};
    if(mode==="video")item.outputs={"3":{videos:[{filename:"fixture.mp4",type:"output"}]}};
+   const original=submitted.get(id);if(original)item.prompt=[0,id,original.prompt,{client_id:original.client_id},[]];
+   if(mode==="wrongHistory"&&item.prompt)item.prompt[3].client_id="foreign";
+   if(mode==="badStatus")item.status={status_str:"pending",completed:true};
    res.end(JSON.stringify(mode==="running"?{}:{[id]:item}));return;
   }
   res.end("{}");
@@ -45,7 +48,8 @@ async function fixture(t,{withoutProvider=false,queue,heartbeatMs=30000}={}){
  const make=()=>createHiveExecutionGate({baseUrl:base,provider:withoutProvider?null:provider,journal,idleGapMs:1,cancelConfirmMs:40,heartbeatMs});
  const gate=make(),client=createComfyClient({baseUrl:base,executionGate:gate,retryAttempts:3,retryDelayMs:1,timeoutMs:200});
  t.after(async()=>{server.closeAllConnections();await new Promise(r=>server.close(r));await fs.rm(root,{recursive:true,force:true});});
- return {gate,client,provider,journal,writes,make,base,mode:m=>{mode=m;},count:()=>count};
+ const receipt=(id,overrides={})=>{const q=submitted.get(id);return {prompt:[0,id,q.prompt,{client_id:q.client_id},[]],status:{status_str:"success",completed:true},...overrides};};
+ return {gate,client,provider,journal,writes,make,base,receipt,mode:m=>{mode=m;},count:()=>count};
 }
 test("missing provider, scope and raw write fail before any POST",async t=>{
  const f=await fixture(t,{withoutProvider:true});
@@ -137,7 +141,7 @@ test("heartbeat failure blocks further submits and release",async t=>{
  const f=await fixture(t,{heartbeatMs:5});
  await assert.rejects(f.gate.run({maxPrompts:2},async()=>{
   const a=await f.client.submit(G);f.provider.state.heartbeatFailure=true;
-  await new Promise(r=>setTimeout(r,30));await f.client.history(a.promptId);
+  await new Promise(r=>setTimeout(r,30));await assert.rejects(f.client.history(a.promptId),err("hive_lease_unverified"));
   await assert.rejects(f.client.submit(G),err("hive_unresolved_submit"));
  }),err("hive_terminal_unconfirmed"));
  assert.equal(f.count(),1);assert.ok(f.provider.calls.includes("heartbeat"));assert.ok(f.provider.live());
@@ -169,4 +173,84 @@ test("interpolation submit is gated; output and lease release are confirmed",asy
  const result=await interp.interpolate({comfy:f.client,buffer:Buffer.from("fixture"),multiplier:2,sourceFps:30,requestId:"test"});
  assert.equal(result.mimeType,"video/mp4");assert.equal(f.count(),1);assert.equal(f.provider.live(),null);
  assert.deepEqual(f.writes.map(x=>x.path),["/upload/image","/prompt"]);
+});
+
+
+test("exact history identity is mandatory; diagnostic GET cannot establish terminal",async t=>{
+ const f=await fixture(t);
+ await assert.rejects(f.gate.run({},async()=>{
+  const a=await f.client.submit(G);
+  f.mode("wrongHistory");
+  await assert.rejects(f.client.history(a.promptId),err("hive_history_identity_mismatch"));
+  f.mode("badStatus");await f.client.history(a.promptId);
+  f.mode("success");await f.client.history(a.promptId,{observe:false});
+  assert.equal(f.journal.unresolved()[0].attempts[0].state,"submitted");
+ }),err("hive_terminal_unconfirmed"));
+ assert.ok(f.provider.live());assert.equal(f.provider.calls.includes("release"),false);
+});
+test("lost submit reconciles only exact single terminal history and never resubmits",async t=>{
+ const f=await fixture(t);f.mode("lost");
+ await assert.rejects(f.gate.run({},()=>f.client.submit(G)),err("comfy_unreachable"));
+ const h=f.receipt("p1");
+ f.provider.historyAll=async()=>({});
+ await assert.rejects(f.make().reconcile(),err("hive_reconcile_unproven"));
+ f.provider.historyAll=async()=>({p1:{...h,prompt:[0,"p1",{1:{class_type:"Wrong",inputs:{}}},h.prompt[3],[]]}});
+ await assert.rejects(f.make().reconcile(),err("hive_reconcile_unproven"));
+ f.provider.historyAll=async()=>({p1:h,p2:{...h,prompt:[0,"p2",G,h.prompt[3],[]]}});
+ await assert.rejects(f.make().reconcile(),err("hive_reconcile_unproven"));
+ f.provider.historyAll=async()=>({p1:{...h,status:{status_str:"running",completed:false}}});
+ await assert.rejects(f.make().reconcile(),err("hive_reconcile_unproven"));
+ f.provider.historyAll=async()=>({p1:h});
+ f.provider.state.instance="foreign";
+ await assert.rejects(f.make().reconcile(),err("hive_wrong_instance"));
+ f.provider.state.instance="fake-instance";f.provider.state.expired=true;
+ await assert.rejects(f.make().reconcile(),err("hive_invalid_lease"));
+ f.provider.state.expired=false;
+ assert.equal((await f.make().reconcile()).state,"released");
+ assert.equal(f.journal.unresolved().length,0);assert.equal(f.count(),1);
+ assert.equal(f.provider.calls.filter(x=>x==="release").length,1);
+});
+test("lost acquire response resolves exact owned lease without any prompt",async t=>{
+ const f=await fixture(t);const acquire=f.provider.acquire;
+ f.provider.acquire=async options=>{await acquire(options);throw Error("lost acquire ACK");};
+ await assert.rejects(f.gate.run({},()=>f.client.submit(G)),/lost acquire ACK/);
+ assert.equal(f.count(),0);assert.ok(f.provider.live());
+ f.provider.findOwned=async()=>[];f.provider.historyAll=async()=>({});
+ await assert.rejects(f.make().reconcile(),err("hive_reconcile_unproven"));
+ f.provider.findOwned=async owner=>[f.provider.live()].filter(x=>x.owner===owner);
+ assert.equal((await f.make().reconcile()).state,"released");
+ assert.equal(f.provider.live(),null);assert.equal(f.count(),0);
+});
+test("lost DELETE acknowledgement reconciles exact terminal record without re-delete",async t=>{
+ const f=await fixture(t);const release=f.provider.release;
+ f.provider.release=async id=>{await release(id);throw Error("lost DELETE ACK");};
+ await assert.rejects(f.gate.run({},async()=>{const a=await f.client.submit(G);await f.client.history(a.promptId);}),/lost DELETE ACK/);
+ assert.equal(f.provider.live(),null);assert.equal(f.journal.unresolved()[0].releaseRequested,true);
+ f.provider.historyAll=async()=>({p1:f.receipt("p1")});
+ assert.equal((await f.make().reconcile()).state,"released");
+ assert.equal(f.provider.calls.filter(x=>x==="release").length,1);
+});
+test("lease expiry while awaiting instance verification does not dispatch prompt",async t=>{
+ const f=await fixture(t);
+ const lookup=f.provider.lookup;
+ let current;
+ f.provider.lookup=async id=>{const r=await lookup(id);if(r){current=r;r.expiresAt=new Date(Date.now()+20).toISOString();}return r;};
+ const instance=f.provider.instance;
+ f.provider.instance=async()=>{if(current)await new Promise(r=>setTimeout(r,30));return instance();};
+ await assert.rejects(f.gate.run({},()=>f.client.submit(G)),err("hive_invalid_lease"));
+ assert.equal(f.count(),0);assert.ok(f.provider.live());assert.equal(f.provider.calls.includes("release"),false);
+});
+test("unattested asynchronous free is denied before acquisition and blocks overlapping submission",async t=>{
+ const f=await fixture(t);
+ f.provider.canConfirmFree=async()=>false;
+ await assert.rejects(f.gate.run({maxPrompts:0,allowFree:true},()=>f.client.freeMemory()),err("hive_free_completion_unverified"));
+ assert.equal(f.writes.length,0);assert.equal(f.provider.calls.includes("acquire"),false);
+ let allow;
+ f.provider.canConfirmFree=()=>new Promise(r=>{allow=r;});
+ await f.gate.run({maxPrompts:1,allowFree:true},async()=>{
+  const free=f.client.freeMemory();
+  await assert.rejects(f.client.submit(G),err("hive_unresolved_submit"));
+  allow(true);await free;
+ });
+ assert.deepEqual(f.writes.map(w=>w.path),["/free"]);
 });

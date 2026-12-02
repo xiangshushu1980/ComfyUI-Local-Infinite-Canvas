@@ -57,6 +57,14 @@ export function createHiveServiceProvider({baseUrl,readinessConfig,cliPath,resou
  return {
   instance,eligible,
   queue:()=>json(base,"/queue"),
+  historyAll:()=>json(base,"/history"),
+  async findOwned(owner){
+   const result=await json(resource,"/api/resources/occupancy");
+   if(!result.leases||typeof result.leases!=="object"||Array.isArray(result.leases))throw Error("Invalid Hive occupancy");
+   return Object.values(result.leases).filter(l=>l?.owner===owner&&l.resources?.includes("gpu:0"));
+  },
+  // ComfyUI /free only sets asynchronous flags; queue idle is not a completion ACK.
+  canConfirmFree:async()=>false,
   async lookup(id){
    const result=await json(resource,"/api/resources/occupancy");
    if(!result.leases||typeof result.leases!=="object"||Array.isArray(result.leases))throw Error("Invalid Hive occupancy");

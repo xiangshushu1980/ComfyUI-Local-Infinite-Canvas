@@ -209,10 +209,10 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
     return executionGate ? executionGate.submit(activeBase,workflow,send,{clientId,requestId}) : send();
   }
 
-  async function history(promptId, { signal } = {}) {
+  async function history(promptId, { signal, observe=true } = {}) {
     const data = await request(`/history/${encodeURIComponent(promptId)}`, { signal });
     const result = data?.[promptId] || data?.[String(promptId)] || null;
-    executionGate?.observeHistory(promptId,result);
+    if(observe)await executionGate?.observeHistory(promptId,result);
     return result;
   }
 
@@ -248,7 +248,7 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
         timeout: 5000,
         signal,
       });
-      if (executionGate) await executionGate.cancel(activeBase,promptId,send,()=>history(promptId));
+      if (executionGate) await executionGate.cancel(activeBase,promptId,send,()=>history(promptId,{observe:false}));
       else await send();
     } catch (error) {
       logger?.warn?.(`interrupt failed: ${error.message}`);
@@ -263,7 +263,7 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
         await transport("/queue",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({delete:[promptId]}),timeout:5000,signal});
         await recheck();
         await transport("/interrupt",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({prompt_id:promptId}),timeout:5000,signal});
-      },()=>history(promptId));
+      },()=>history(promptId,{observe:false}));
     }
     const tasks = [
       request("/queue", {
