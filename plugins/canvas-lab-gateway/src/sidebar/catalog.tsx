@@ -25,7 +25,7 @@ function CatalogPanel({ ctx }: { ctx: PluginContext }) {
             {catalog.workflows.map(w => <details key={w.id}>
                 <summary>{w.label} · {w.availability.available ? '可用' : '不可用'}</summary>
                 {w.availability.problems.map((p, i) => <p key={i}>{p.message}</p>)}
-                {Object.entries(w.availability.variants ?? {}).map(([name, v]) => <p key={name}>{name} · {v.available ? '可用' : '不可用'}</p>)}
+                {Object.entries(w.availability.variants ?? {}).map(([name, v]) => <div key={name}><p>{name} · {v.available ? '可用' : '不可用'}</p>{v.problems.map((p,i)=><p key={i}>{p.message}</p>)}</div>)}
             </details>)}
             <h3 className="font-medium">自由工作流来源</h3>
             {catalog.sources.map(s => <div key={s.relative} className="flex items-center justify-between gap-2">

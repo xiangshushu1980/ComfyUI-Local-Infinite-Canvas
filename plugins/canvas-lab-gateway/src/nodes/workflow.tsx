@@ -7,7 +7,7 @@ import { Textarea } from '@infinite-canvas/plugin-sdk/ui/textarea';
 import { familyLoras, type Schema, type Value, type Parameter } from '../api/client';
 import { useCatalog } from '../components/use-catalog';
 
-type Config = { modelId: string; workflowId: string; variant: string; params: Record<string, Value>; loras: string[] };
+type Config = { modelId: string; workflowId: string; variant: string; params: Record<string, Value>; loras: { name: string; strength: number }[] };
 const empty: Config = { modelId: '', workflowId: '', variant: '', params: {}, loras: [] };
 const selectClass = 'w-full rounded-md border bg-background px-2 py-1';
 function Panel({ ctx, onClose }: CanvasNodePanelProps) {
@@ -28,7 +28,22 @@ function Panel({ ctx, onClose }: CanvasNodePanelProps) {
     }, [client, model]);
     const schema = loaded?.modelId === config.modelId ? loaded.schema : null;
     const change = (key: string, value: Value) => setConfig(c => ({ ...c, params: { ...c.params, [key]: value } }));
-    const params: Parameter[] = schema ? [...model!.metadata.parameters, ...schema.fields.filter(f => !model!.metadata.parameters.some(p => p.key === f.key)).map(f => ({ key: f.key, default: f.default, type: f.key === 'prompt' || f.key === 'negative' ? 'textarea' : typeof f.default === 'number' || f.random ? 'number' : 'text' }))] : [];
+    const params: Parameter[] = schema ? [
+        ...model!.metadata.parameters,
+        ...schema.fields.filter(f => !['image','video','audio','params.frameMode'].includes(f.from ?? '') && !model!.metadata.parameters.some(p => p.key === f.key)).map(f => ({
+            key: f.key, label: f.key === 'length' && f.from === 'seconds' ? '工作流帧长度（执行映射待验）' : f.key,
+            default: f.default, type: f.key === 'prompt' || f.key === 'negative' ? 'textarea' : typeof f.default === 'number' || f.random ? 'number' : 'text',
+        })),
+        ...(schema.id === 'video-h3-frames' ? [{ key: 'frameMode', label: '首尾帧模式', type: 'select', options: ['first', 'last', 'both'] }] : []),
+    ] : [];
+    const invalid = params.filter(p => {
+        const value = config.params[p.key] ?? p.default;
+        if (value === undefined || value === '') return p.key === 'frameMode' || Boolean(schema?.fields.find(f => f.key === p.key)?.required);
+        if (p.options?.length && !p.options.includes(value)) return true;
+        if (p.type !== 'number') return false;
+        if (typeof value !== 'number' || !Number.isFinite(value) || (p.min !== undefined && value < p.min) || (p.max !== undefined && value > p.max)) return true;
+        return Boolean(p.step && Math.abs((value - (p.min ?? 0)) / p.step - Math.round((value - (p.min ?? 0)) / p.step)) > 1e-7);
+    });
     const variants = schema?.variantModes ?? [];
     const variantValid = !variants.length || Boolean(config.variant && workflow?.availability.variants?.[config.variant]?.available);
     const loras = schema && catalog ? familyLoras(schema, catalog.loras) : [];
@@ -43,12 +58,15 @@ function Panel({ ctx, onClose }: CanvasNodePanelProps) {
             {config.modelId && !model && <option value={config.modelId}>{config.modelId}（不可用）</option>}
             {catalog?.models.map(m => <option key={m.id} value={m.id}>{m.metadata.label}</option>)}
         </select></label>
+        {config.modelId && !model && catalog && <p role="alert">已选模型不可用：{catalog.workflows.find(w => w.id === config.workflowId)?.availability.problems.map(p => p.message).join('；') || '未出现在可见模型目录'}</p>}
         {schema && <>
             <p>{schema.label} · {workflow?.availability.available ? '可用' : '不可用'}</p>
             {variants.length > 0 && <label>模式<select aria-label="模式" className={selectClass} value={config.variant} onChange={e => setConfig(c => ({...c, variant:e.target.value}))}>
                 <option value="">请选择</option>
                 {variants.map(v => <option key={v} value={v} disabled={!workflow?.availability.variants?.[v]?.available}>{schema.variantLabels[v] || v}{workflow?.availability.variants?.[v]?.available ? '' : '（不可用）'}</option>)}
             </select></label>}
+            {!variantValid && config.variant && <p role="alert">{workflow?.availability.variants?.[config.variant]?.problems.map(p => p.message).join('；') || '模式不可用'}</p>}
+            {schema.id === 'video-h3-frames' && <p>首帧/尾帧需要 1 张图，首尾帧需要 2 张图；实际媒体绑定在执行阶段验收。</p>}
             {params.map(p => {
                 const v = config.params[p.key] ?? p.default ?? '';
                 return <label key={p.key} className="block">{p.label || p.key}
@@ -60,13 +78,14 @@ function Panel({ ctx, onClose }: CanvasNodePanelProps) {
                 </label>;
             })}
             {schema.lora && <fieldset><legend>工作流 LoRA</legend>{loras.map(name => <label key={name} className="block break-all">
-                <input type="checkbox" checked={config.loras.includes(name)} onChange={e => setConfig(c => ({ ...c, loras: e.target.checked ? [...c.loras, name] : c.loras.filter(n => n !== name) }))} /> {name}
+                <input type="checkbox" checked={config.loras.some(l => l.name === name)} onChange={e => setConfig(c => ({ ...c, loras: e.target.checked ? [...c.loras, {name, strength: 1}] : c.loras.filter(l => l.name !== name) }))} /> {name}
+                {config.loras.some(l => l.name === name) && <Input aria-label={'强度 ' + name} type="number" step="any" value={String(config.loras.find(l => l.name === name)?.strength ?? '')} onChange={e => setConfig(c => ({...c, loras:c.loras.map(l => l.name === name ? {...l, strength:e.target.valueAsNumber} : l)}))} />}
             </label>)}</fieldset>}
         </>}
-        <p role="status">{message}</p>
-        <Button disabled={!available || saving || config.loras.some(l => !loras.includes(l))} onClick={() => {
+        <p role="status">{message}</p>{invalid.length > 0 && <p role="alert">请检查参数：{invalid.map(p => p.label || p.key).join("、")}</p>}
+        <Button disabled={!available || saving || invalid.length > 0 || config.loras.some(l => !loras.includes(l.name) || !Number.isFinite(l.strength))} onClick={() => {
             setSaving(true); setMessage('');
-            void ctx.updateMetadata({ gatewayConfig: { ...config, params: Object.fromEntries(params.map(p => [p.key, config.params[p.key] ?? p.default]).filter(([,v]) => v !== undefined)) } }).then(async () => { await ctx.plugin.canvas().flush(); setMessage('已保存配置'); }).catch(e => setMessage(String(e))).finally(() => setSaving(false));
+            void ctx.updateMetadata({ gatewayConfig: { ...config, params: Object.fromEntries(params.map(p => [p.key, config.params[p.key] ?? p.default]).filter(([,v]) => v !== undefined && v !== '')) } }).then(async () => { await ctx.plugin.canvas().flush(); setMessage('已保存配置'); }).catch(e => setMessage(String(e))).finally(() => setSaving(false));
         }}>保存工作流配置</Button>
         <Button variant="ghost" onClick={onClose}>关闭</Button>
         <p className="text-muted-foreground">仅配置，不执行生成。</p>

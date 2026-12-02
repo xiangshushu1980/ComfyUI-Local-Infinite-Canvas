@@ -2,11 +2,11 @@ export type Value = string | number | boolean;
 export type Availability = { available: boolean; problems: { type: string; message: string }[]; variants?: Record<string, Availability> };
 export type Workflow = { id: string; label: string; hidden?: boolean; availability: Availability };
 export type Parameter = { key: string; label?: string; type?: string; default?: Value; options?: Value[]; min?: number; max?: number; step?: number; description?: string };
-export type Field = { key: string; default?: Value; required?: boolean; random?: boolean; from?: string };
+export type Field = { key: string; default?: Value; required?: boolean; random?: boolean; from?: string; transform?: string };
 export type Schema = { id: string; label: string; fields: Field[]; parameters: Parameter[]; variantModes: string[]; variantLabels: Record<string, string>; lora?: { filter?: string } };
 export type Model = { id: string; metadata: { workflowId: string; label: string; baseModel?: string | null; parameters: Parameter[]; availability: Availability } };
 export type Source = { relative: string; name: string; format: string };
-export type FreeWorkflow = { id: string; name: string; sourceRel: string; outputType: string | null; prompt: boolean; textInputs: {node: string; input: string; label: string; default: string; role: string}[]; imageInputs: number; sourceChanged: boolean; sourceMissing: boolean; warnings: string[] };
+export type FreeWorkflow = { id: string; name: string; sourceRel: string; outputType: string | null; prompt: boolean; textInputs: {node: string; input: string; label: string; default: string; role: string}[]; imageInputs: number; size: {width:number;height:number} | null; aspectRatio: string | null; aspectRatios: string[]; count: number | null; hasSeed: boolean; seed: string | null; updatedAt: string; sourceChanged: boolean; sourceMissing: boolean; warnings: string[] };
 export type Catalog = { workflows: Workflow[]; models: Model[]; loras: string[]; sources: Source[]; free: FreeWorkflow[] };
 export const endpointKey = 'gatewayEndpoint';
 

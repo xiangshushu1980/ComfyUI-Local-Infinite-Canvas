@@ -8,9 +8,11 @@ function Connection({ ctx }: { ctx: PluginContext }) {
     const [value, setValue] = useState('');
     const [status, setStatus] = useState('');
     const [busy, setBusy] = useState(false);
+    const [ready, setReady] = useState(false);
     useEffect(() => {
         let active = true;
-        void ctx.storage.get<string>(endpointKey).then(v => { if (active) setValue(v ?? ''); }).catch(e => { if (active) setStatus(String(e)); });
+        setReady(false);
+        void ctx.storage.get<string>(endpointKey).then(v => { if (active) setValue(v ?? ''); }).catch(e => { if (active) setStatus(String(e)); }).finally(() => { if (active) setReady(true); });
         return () => { active = false; };
     }, [ctx]);
     async function save() {
@@ -26,8 +28,8 @@ function Connection({ ctx }: { ctx: PluginContext }) {
     }
     return <div className="space-y-3">
         <label htmlFor="gateway-endpoint">Gateway 地址</label>
-        <Input id="gateway-endpoint" placeholder="http://127.0.0.1:18199" value={value} onChange={e => setValue(e.target.value)} />
-        <Button disabled={busy || !value.trim()} onClick={() => void save()}>连接并保存</Button>
+        <Input id="gateway-endpoint" disabled={!ready || busy} placeholder="http://127.0.0.1:18199" value={value} onChange={e => setValue(e.target.value)} />
+        <Button disabled={!ready || busy || !value.trim()} onClick={() => void save()}>连接并保存</Button>
         <p role="status">{status}</p>
         <p className="text-sm text-muted-foreground">仅连接明确配置的本地服务。本阶段不生成媒体。</p>
     </div>;
