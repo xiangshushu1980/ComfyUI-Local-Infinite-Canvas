@@ -1,0 +1,323 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { spawn, spawnSync, type ChildProcess } from "node:child_process";
+import { mkdtempSync, readFileSync, mkdirSync, writeFileSync, unlinkSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { createServer } from "node:net";
+import { once } from "node:events";
+import { DatabaseSync } from "node:sqlite";
+import { hash } from "../director-domain/store.js";
+import {StoryRegistry} from "../director-domain/story-registry.js";
+import { RevisionStore } from "../director-domain/revision-store.js";
+import { preflightDirector, DirectorRuntime, ServiceStore } from "./runtime.js";
+
+const scope={projectId:"i2-story",canvasId:"i2-canvas",sceneId:"SC-RIVER"};
+const binding={projectId:scope.projectId,canvasId:scope.canvasId};
+const raw=readFileSync("director-contract/war35/cross-shot-once.example.v0.1.0.json","utf8");
+const python=process.env.WAR35_PYTHON||"python3";
+async function port() {
+    const server=createServer();server.listen(0,"127.0.0.1");await once(server,"listening");
+    const n=(server.address() as {port:number}).port;await new Promise<void>(r=>server.close(()=>r()));return n;
+}
+async function wait<T>(fn:()=>Promise<T|undefined>,timeout=15000) {
+    const deadline=Date.now()+timeout;
+    while(Date.now()<deadline){const value=await fn();if(value!==undefined)return value;await new Promise(r=>setTimeout(r,50));}
+    throw new Error("condition timed out");
+}
+test("I2c controlled adapter success, exact byte input, durable session reuse and unknown no resend",async()=>{
+    const root=mkdtempSync(join(tmpdir(),"war42-i2c-controlled-"));
+    const cwd=join(root,"compiler");mkdirSync(cwd);
+    const scope={projectId:"controlled-story",canvasId:"controlled-canvas",sceneId:"SC-RIVER"};
+    let sends=0,fail=false,priorSeen:string|undefined;
+    const runTurn:NonNullable<ConstructorParameters<typeof DirectorRuntime>[3]>["runTurn"]=async o=>{
+        priorSeen=o.threadId;o.onThread("controlled-thread");
+        const prompt=o.beforeSend();if(prompt===null)return null;
+        const payload=JSON.parse(prompt.split("Data:\n")[1]);
+        for(const x of payload.inputs){assert.equal(hash(Buffer.from(x.content)),x.sha256);assert.equal(Buffer.byteLength(x.content),x.bytes);}
+        for(const x of payload.dependencies){assert.equal(hash(Buffer.from(x.content)),x.result.sha256);assert.equal(Buffer.byteLength(x.content),x.result.bytes);}
+        const turnId="controlled-turn-"+(++sends);o.onTurn(turnId);
+        if(fail)throw Error("controlled ambiguous transport loss");
+        return {status:"completed",threadId:"controlled-thread",turnId,output:JSON.stringify({prompt:"test-only prompt",shotSummary:"test-only summary"})};
+    };
+    const options={model:"test-only",effort:"low" as const,cwd,emit:()=>{},clients:()=>0,acquire:()=>true,release:()=>{},runTurn};
+    let service=new DirectorRuntime(join(root,"story"),scope,python,options);
+    try{
+        service.initialize();service.savePlan("plan1",null,raw);
+        const initial=service.snapshot();
+        const shot=(s:string)=>String(initial.objects.find(o=>o.id==="shot-"+hash(JSON.stringify([scope.sceneId,s])).slice(0,40))!.versionId);
+        const cmd={commandId:"first",shot1Version:shot("S01"),shot2Version:shot("S02"),segmentParent:null,takeParent:null};
+        const first=service.start(cmd);
+        const completed=await wait(async()=>{const s=service.snapshot();return s.tasks.find(t=>t.key==="T3"&&t.reason==="gate")?s:undefined;});
+        assert.equal(sends,1);assert.equal(priorSeen,undefined);
+        assert.equal(completed.attempts.length,2);assert.equal(completed.tasks.filter(t=>t.status==="succeeded").length,2);
+        const segment=String(completed.objects.find(o=>o.id==="segment-main")!.versionId);
+        await service.stop();service=new DirectorRuntime(join(root,"story"),scope,python,options);
+        fail=true;
+        service.start({...cmd,commandId:"second",segmentParent:segment});
+        const unknown=await wait(async()=>{const s=service.snapshot();return s.attempts.some(a=>a.state==="unknown")?s:undefined;});
+        assert.equal(sends,2);assert.equal(priorSeen,"controlled-thread");assert.equal(unknown.objects.find(o=>o.id==="segment-main")!.versionId,segment);
+        assert.equal(unknown.attempts.filter(a=>a.state==="unknown").length,1);
+        await service.stop();service=new DirectorRuntime(join(root,"story"),scope,python,options);
+        await new Promise(r=>setTimeout(r,200));
+        const restored=service.snapshot();assert.equal(sends,2);assert.equal(restored.attempts.length,4);
+        assert.equal(restored.attempts.filter(a=>a.state==="unknown").length,1);
+        assert.equal(restored.attempts.filter(a=>restored.tasks.find(t=>t.id===a.taskId)?.key==="T3").length,0);
+        console.log("controlled adapter test: successful receipt, persistent thread reference, unknown recovery; no model invoked");
+    }finally{await service.stop();}
+});
+
+
+test("I2-R1 controlled fault cuts: recover only exact durable completed receipt once; unknown never resends",async()=>{
+    for(const mode of ["before-intent","intent-no-id","bound-no-result","before-receipt","tampered-result","after-receipt"] as const){
+        const root=mkdtempSync(join(tmpdir(),"war42-i2r1-"+mode+"-"));
+        const cwd=join(root,"compiler");mkdirSync(cwd);
+        const scope={projectId:"review-"+mode,canvasId:"canvas-"+mode,sceneId:"SC-RIVER"};
+        let sends=0,cut=true;
+        const runTurn:NonNullable<ConstructorParameters<typeof DirectorRuntime>[3]>["runTurn"]=async o=>{
+            o.onThread("test-thread-"+mode);
+            if(cut&&mode==="before-intent")throw Error("controlled preparation interruption");
+            const prompt=o.beforeSend();if(prompt===null)return null;
+            ++sends;
+            if(cut&&mode==="intent-no-id")throw Error("controlled send uncertainty");
+            o.onTurn("test-turn-"+mode);
+            if(cut&&mode==="bound-no-result")throw Error("controlled bound interruption");
+            return {status:"completed",threadId:"test-thread-"+mode,turnId:"test-turn-"+mode,output:JSON.stringify({prompt:"controlled result",shotSummary:"controlled summary"})};
+        };
+        const options={model:"test-only",effort:"low" as const,cwd,emit:()=>{},clients:()=>0,acquire:()=>true,release:()=>{},runTurn};
+        let service=new DirectorRuntime(join(root,"story"),scope,python,options,{receiptCut:phase=>{
+            if(cut&&((phase==="before-receipt"&&["before-receipt","tampered-result"].includes(mode))||(phase==="after-receipt"&&mode==="after-receipt")))throw Error("controlled receipt boundary");
+        }});
+        try{
+            service.initialize();service.savePlan("plan",null,raw);
+            const objects=service.snapshot().objects;
+            const shot=(name:string)=>String(objects.find(o=>o.shotId===name)!.versionId);
+            service.start({commandId:"flow",shot1Version:shot("S01"),shot2Version:shot("S02"),segmentParent:null,takeParent:null});
+            const stopped=await wait(async()=>{const s=service.snapshot();return s.fault?s:undefined;});
+            const compiler=stopped.attempts.find(a=>a.executor==="codex-compiler")!;
+            assert.equal(compiler.state,mode==="before-intent"?"claimed":mode==="after-receipt"?"success":"unknown");
+            await service.stop();cut=false;
+            if(mode==="tampered-result"){
+                const file=join(root,"story","codex-evidence",compiler.id+".result.json");
+                const data=JSON.parse(readFileSync(file,"utf8"));data.turnId="wrong-turn";writeFileSync(file,JSON.stringify(data));
+            }
+            const expectedSuccess=["before-intent","before-receipt","after-receipt"].includes(mode);
+            service=new DirectorRuntime(join(root,"story"),scope,python,options);
+            if(expectedSuccess)await wait(async()=>{const s=service.snapshot();return s.tasks.some(t=>t.key==="T3"&&t.reason==="gate")?s:undefined;});
+            else await new Promise(r=>setTimeout(r,200));
+            const restored=service.snapshot();
+            assert.equal(sends,1);
+            assert.equal(restored.attempts.length,2);
+            assert.equal(restored.attempts.find(a=>a.id===compiler.id)?.state,expectedSuccess?"success":"unknown");
+            assert.equal(restored.attempts.filter(a=>a.executor==="h3-disabled").length,0);
+            assert.equal(restored.objects.find(o=>o.kind==="segment")?.available,expectedSuccess);
+            if(mode==="before-receipt")assert.equal(restored.recovery[0]?.state,"recorded");
+            if(mode==="tampered-result")assert.equal(restored.recovery[0]?.state,"evidence_unverified");
+            if(mode==="after-receipt")assert.deepEqual(restored.recovery,[]);
+            const published=restored.publications.length;
+            await service.stop();service=new DirectorRuntime(join(root,"story"),scope,python,options);
+            await new Promise(r=>setTimeout(r,100));
+            assert.equal(service.snapshot().publications.length,published);assert.equal(sends,1);
+            console.log("R1 cut",JSON.stringify({mode,root,attempt:compiler.id,sends,publications:published,state:restored.attempts.find(a=>a.id===compiler.id)?.state,recovery:restored.recovery}));
+        }finally{await service.stop();}
+    }
+});
+
+
+test("I2-R1 late completed sidecar is historical after a formal revision; wrong persisted session scope cannot send",async()=>{
+    const root=mkdtempSync(join(tmpdir(),"war42-i2r1-late-"));
+    const cwd=join(root,"compiler");mkdirSync(cwd);
+    const scope={projectId:"late-story",canvasId:"late-canvas",sceneId:"SC-RIVER"};
+    let sends=0;
+    const runTurn:NonNullable<ConstructorParameters<typeof DirectorRuntime>[3]>["runTurn"]=async o=>{
+        o.onThread("test-thread");const prompt=o.beforeSend();if(prompt===null)return null;
+        ++sends;o.onTurn("test-turn-"+sends);
+        return {status:"completed",threadId:"test-thread",turnId:"test-turn-"+sends,output:JSON.stringify({prompt:"old result",shotSummary:"old summary"})};
+    };
+    const options={model:"test-only",effort:"low" as const,cwd,emit:()=>{},clients:()=>0,acquire:()=>true,release:()=>{},runTurn};
+    let service=new DirectorRuntime(join(root,"story"),scope,python,options,{receiptCut:phase=>{if(phase==="before-receipt")throw Error("controlled cut");}});
+    try{
+        service.initialize();const plan=service.savePlan("plan",null,raw);
+        const before=service.snapshot().objects;
+        const shot=(name:string)=>String(before.find(o=>o.shotId===name)!.versionId);
+        const cmd={commandId:"flow",shot1Version:shot("S01"),shot2Version:shot("S02"),segmentParent:null,takeParent:null};
+        service.start(cmd);
+        const cut=await wait(async()=>{const s=service.snapshot();return s.fault?s:undefined;});
+        const old=cut.attempts.find(a=>a.executor==="codex-compiler")!;
+        const revised=JSON.parse(raw);revised.plan.revisionId="R-LATE";revised.plan.shots.find((x:any)=>x.id==="S02").visualDesign.description="New camera, same action.";
+        service.savePlan("revise",plan.versionId,JSON.stringify(revised));
+        const revisedSnapshot=service.snapshot();
+        assert.notEqual(revisedSnapshot.objects.find(o=>o.shotId==="S02")?.versionId,cmd.shot2Version);
+        assert.equal(revisedSnapshot.objects.find(o=>o.shotId==="S01")?.versionId,cmd.shot1Version);
+        await service.stop();service=new DirectorRuntime(join(root,"story"),scope,python,options);
+        const restored=service.snapshot();
+        const late=restored.attempts.find(a=>a.id===old.id)!;
+        assert.equal(late.state,"success");assert.equal(late.applicable,false);
+        assert.equal(restored.objects.find(o=>o.kind==="segment")?.versionId,null);
+        assert.equal(restored.publications.length,revisedSnapshot.publications.length);
+        assert.equal(sends,1);assert.equal(restored.recovery[0]?.state,"recorded");
+        console.log("R1 late result",JSON.stringify({root,old:old.id,state:late.state,applicable:late.applicable,sends,publications:restored.publications.length}));
+    }finally{await service.stop();}
+    const otherRoot=mkdtempSync(join(tmpdir(),"war42-i2r1-wrong-session-"));
+    const fresh=new DirectorRuntime(join(otherRoot,"story"),scope,python,options);
+    try{
+        fresh.initialize();fresh.savePlan("plan",null,raw);
+        const evidence=join(otherRoot,"story","codex-evidence");mkdirSync(evidence);
+        writeFileSync(join(evidence,"compiler-session.json"),JSON.stringify({threadId:"other-thread",role:"compiler",projectId:"wrong-story"}));
+        const o=fresh.snapshot().objects;
+        fresh.start({commandId:"flow",shot1Version:String(o.find(x=>x.shotId==="S01")!.versionId),shot2Version:String(o.find(x=>x.shotId==="S02")!.versionId),segmentParent:null,takeParent:null});
+        const state=await wait(async()=>{const s=fresh.snapshot();return s.fault?s:undefined;});
+        assert.match(state.fault!,/session scope mismatch/);assert.equal(sends,1);
+        assert.equal(state.instances.find(i=>i.role==="compiler")?.sessionState,"invalid");
+        assert.equal(state.attempts.find(a=>a.executor==="codex-compiler")?.state,"claimed");
+        console.log("R1 invalid session",JSON.stringify({root:otherRoot,state:state.fault,sends:0}));
+    }finally{await fresh.stop();}
+});
+
+
+test("WAR162 same workspace runtime requires explicit canonical root, including after shutdown",async()=>{
+    const root=mkdtempSync(join(tmpdir(),"war162-runtime-authority-")),workspace=join(root,"workspace"),a=join(root,"a"),b=join(root,"b");
+    mkdirSync(workspace);mkdirSync(a);mkdirSync(b);
+    const registry=new StoryRegistry(workspace);registry.initialize();registry.register(scope.projectId,scope.canvasId);
+    const opts={storyWorkspace:workspace};
+    assert.throws(()=>new DirectorRuntime(a,scope,python,undefined,opts),/not bound/);
+    registry.bindAuthority(scope.projectId,scope.canvasId,a);
+    let runtime=new DirectorRuntime(a,scope,python,undefined,opts);
+    try{
+        runtime.initialize();
+        assert.throws(()=>new DirectorRuntime(b,scope,python,undefined,opts),/root mismatch/);
+        assert.throws(()=>new DirectorRuntime(a,scope,python,undefined,opts),/EEXIST/);
+        await runtime.stop();
+        assert.throws(()=>new DirectorRuntime(b,scope,python,undefined,opts),/root mismatch/);
+        runtime=new DirectorRuntime(a,scope,python,undefined,opts);
+        assert.equal(runtime.snapshot().storyShortId,"ST01");
+        const isolated=join(root,"isolated");mkdirSync(isolated);
+        const reg2=new StoryRegistry(isolated);reg2.initialize();reg2.register(scope.projectId,scope.canvasId);reg2.bindAuthority(scope.projectId,scope.canvasId,b);
+        const copy=new DirectorRuntime(b,scope,python,undefined,{storyWorkspace:isolated});await copy.stop();
+    }finally{await runtime.stop();}
+});
+
+
+test("I4b2a professional revision choice is current-scoped, held preparation denied, Gate independent",async()=>{
+    const root=mkdtempSync(join(tmpdir(),"war159-choice-"));
+    // No execution: a pinned inert runner suffices for admission/Gate tests.
+    const script=join(root,"runner.py");writeFileSync(script,"raise RuntimeError('runner must not execute')\n");
+    const service=new DirectorRuntime(join(root,"story"),scope,python,undefined,{professional:true,workflowRunner:{script,sha256:hash(readFileSync(script))}});
+    try{
+        service.initialize();
+        const first=service.savePlan("first",null,raw);
+        const changed=JSON.parse(raw);
+        changed.plan.revisionId="R-UI-HOLD";
+        changed.plan.shots[1].visualDesign.description+=" isolated revision test";
+        const v=service.savePlan("held",first.versionId,JSON.stringify(changed),"hold");
+        const snap=service.snapshot();
+        assert.equal(snap.revision?.choice,"hold");
+        const prepared={planVersion:v.versionId,shot1Version:snap.objects.find(o=>o.shotId==="S01")!.versionId!,shot2Version:snap.objects.find(o=>o.shotId==="S02")!.versionId!,frameAttemptIds:[]};
+        const before=service.professionalPreparation(prepared);
+        assert.equal(before.authorityGranted,false);assert.equal(before.operatorReviewReady,false);
+        assert.deepEqual(before.blockers,["revision_held","gate_pending","camera_disabled","handoff_missing"]);
+        assert.throws(()=>service.professionalPreparation({...prepared,planVersion:first.versionId}),/current exact inputs/);
+        assert.equal(service.snapshot().attempts.length,0);
+
+        assert.equal(snap.gate?.wholePlan,false);
+        assert.equal(snap.attempts.length,0);
+        assert.equal(service.savePlan("same",v.versionId,JSON.stringify(changed),"queue").changed,false);
+        assert.equal(service.snapshot().revision?.choice,"hold");
+        assert.throws(()=>service.chooseCurrentRevision("first",first.versionId,"queue"),/current revision required/);
+        const cmd={commandId:"blocked",planVersion:v.versionId,shot1Version:"s1",shot2Version:"s2",segmentParent:null,handoffSha256:"0".repeat(64)};
+        assert.throws(()=>service.startProfessionalCompile(cmd),/revision held/);
+        assert.equal(service.chooseCurrentRevision("held",v.versionId,"queue")?.choice,"queue");
+        assert.equal(service.chooseCurrentRevision("held",v.versionId,"queue")?.choice,"queue");
+        assert.throws(()=>service.chooseCurrentRevision("held",v.versionId,"cancel"),/already committed/);
+        assert.throws(()=>service.startProfessionalCompile(cmd),/Gate/);
+        assert.deepEqual(service.professionalPreparation(prepared).blockers,["gate_pending","camera_disabled","handoff_missing"]);
+        assert.equal(service.snapshot().attempts.length,0);
+    }finally{await service.stop();}
+});
+
+
+test("I4b2c scoped professional admission and late dispute recheck use actual domain transactions",()=>{
+    const root=mkdtempSync(join(tmpdir(),"war159-scoped-blockers-")),user={},reviewer={},resource={};
+    const p=scope.projectId,c=scope.canvasId,scene=scope.sceneId;
+    const s=new ServiceStore(root,{user,reviewer,resource},{python,script:join(process.cwd(),"director-contract/gate_adapter.py")},{bindings:[
+        {role:"frame",executor:"blender-camera-cpu",policy:"local",targetKind:"shot",resultKind:"shot-evidence"},
+        {role:"compiler",executor:"h3-compiler-offline",policy:"local",targetKind:"segment",resultKind:"segment"},
+    ],simulation:false});
+    try{
+        s.initialize(scope);
+        const edit=(commandId:string,expectedParent:string|null,content:Buffer)=>s.revisePlan(user,{...scope,objectId:scene,commandId,expectedParent,content},"queue");
+        const v=edit("initial",null,Buffer.from(raw));
+        const plan={projectId:p,objectId:scene,versionId:v.versionId};
+        const refs=()=>["S01","S02"].map(k=>s.shotRef(p,scene,k)!);
+        const grant=(commandId:string,task:import("../director-domain/task-store.js").TaskSpec)=>{
+            const r=s.startProcess({projectId:p,canvasId:c,commandId,tasks:[task]});
+            const row=s.snapshot(p).processes.find(x=>x.id===r.processId)!;
+            const tid=String(r.tasks[0].id);
+            s.approveWorkflow(user,p,c,r.processId,String(row.digest),[tid],"owner");
+            return tid;
+        };
+        const frame=(cmd:string,pr:typeof plan,sh:typeof plan)=>grant(cmd,{key:"Camera",role:"frame",executor:"blender-camera-cpu",targetId:sh.objectId,expectedParent:sh.versionId,policy:"local",parameters:'{"intent":{"motion":"PAN_TILT"}}',inputs:[pr,sh],dependencies:[],dependencyMode:"exact",resultKind:"shot-evidence"});
+        const [s1,s2]=refs();
+        const old=frame("old-s2",plan,s2),a=s.claim(p,old)!;assert.ok(a);assert.ok(s.beginSend(a));
+        s.recordReview(reviewer,plan,"director",[
+            {id:"C-A",gate:"intentA",member:"intent:I-CROSS",result:"pass"},
+            {id:"C-B1",gate:"shotB",member:"shot:S01",result:"pass"},
+            {id:"C-B2",gate:"shotB",member:"shot:S02",result:"pass"}],[]);
+        s.recordDecision(user,plan,"owner",{id:"D-A",gate:"intentA",verdict:"approved",checkIds:["C-A"]});
+        s.recordDecision(user,plan,"owner",{id:"D-B",gate:"shotB",verdict:"approved",checkIds:["C-B1","C-B2"]});
+        const oc=grant("old-compiler",{key:"Compile",role:"compiler",executor:"h3-compiler-offline",targetId:"segment-main",expectedParent:null,policy:"local",parameters:"{}",inputs:[plan,s1,s2],dependencies:[],dependencyMode:"exact",resultKind:"segment"});
+        const ca=s.claim(p,oc)!;assert.ok(ca);assert.ok(s.beginSend(ca));
+        const pkg=JSON.parse(raw);pkg.plan.revisionId="R-SCOPED";pkg.plan.shots[1].visualDesign.description+=" isolated scoped test";
+        const nv=edit("revision",v.versionId,Buffer.from(JSON.stringify(pkg))),np={...plan,versionId:nv.versionId};
+        const [n1,n2]=refs();assert.equal(n1.versionId,s1.versionId);
+        const rev=s.currentRevision(scope)!;
+        assert.deepEqual(rev.scopedBlockers.S01,[]);
+        assert.deepEqual(rev.scopedBlockers.S02,[old]);
+        assert.deepEqual(rev.scopedBlockers.compile,[old,oc].sort());
+        assert.deepEqual(rev.scopedBlockers.generation,[old,oc].sort());
+        const f1=frame("new-s1",np,n1),f2=frame("new-s2",np,n2);
+        assert.doesNotThrow(()=>s.previewManifest(p,f1));
+        assert.throws(()=>s.previewManifest(p,f2),/conflict_wait/);
+        // Old S02 still occupies the sole camera executor slot; independence
+        // permits preparation, never parallel use of the same executor.
+        assert.equal(s.claim(p,f1),null);
+        assert.equal(s.snapshot(p).tasks.find(t=>t.id===f1)?.reason,"resource");
+        const failed={...a,outcome:"failed" as const,externalId:"old-camera",evidence:"controlled terminal failure"};
+        assert.equal(s.recordAdapterReceipt(resource,failed),"recorded");
+        const independent=s.claim(p,f1)!;assert.ok(independent);assert.ok(s.beginSend(independent));
+        assert.equal(s.recordAdapterReceipt(resource,{...independent,outcome:"failed",externalId:"independent-camera",evidence:"test only, no real worker"}),"recorded");
+        const f2a=s.claim(p,f2)!;assert.ok(f2a);
+        assert.equal(s.recordAdapterReceipt(resource,{...failed,evidence:"contradictory terminal evidence"}),"conflict");
+        assert.equal(s.beginSend(f2a),null);
+        const parked=s.snapshot(p);
+        assert.equal(parked.attempts.find(x=>x.id===f2a.attemptId)?.state,"cancelled");
+        assert.equal(parked.tasks.find(t=>t.id===f2)?.reason,"conflict_wait");
+        assert.equal(parked.tasks.find(t=>t.id===f2)?.status,"waiting");
+        assert.throws(()=>s.previewManifest(p,f2),/conflict_wait/);
+        assert.deepEqual(s.currentRevision(scope)!.scopedBlockers.S01,[]);
+        assert.deepEqual(s.currentRevision(scope)!.scopedBlockers.S02,[old]);
+        assert.equal(s.recordAdapterReceipt(resource,{...ca,outcome:"failed",externalId:"old-compile",evidence:"test terminal"}),"recorded");
+        assert.deepEqual(s.currentRevision(scope)!.scopedBlockers.compile,[old]);
+        console.log("I4b2c actual domain scoped admission: independent S01, serialized slot, dynamic S02 conflict, unsent claim retired; no adapters invoked");
+    }finally{s.close();}
+});
+
+test("explicit runner required before touching storage; missing Python fails closed",()=>{
+    const root=mkdtempSync(join(tmpdir(),"war169-runner-"));
+    const storage=join(root,"story");
+    const incomplete={model:"test-only",effort:"low",cwd:root,emit:()=>{},clients:()=>0,acquire:()=>true,release:()=>{}} as unknown as NonNullable<ConstructorParameters<typeof DirectorRuntime>[3]>;
+    assert.throws(()=>new DirectorRuntime(storage,scope,python,incomplete),/explicitly injected/);
+    assert.equal(existsSync(storage),false);
+    assert.throws(()=>preflightDirector("/nonexistent/war169-python"),/unavailable/);
+    const old=join(root,"old");mkdirSync(old);writeFileSync(join(old,"domain.sqlite"),"old");
+    assert.throws(()=>new DirectorRuntime(old,scope,python),/unmarked/);
+    assert.equal(readFileSync(join(old,"domain.sqlite"),"utf8"),"old");
+});
+
+test("unintegrated historical camera adapter refuses initialization before storage",()=>{
+    const root=mkdtempSync(join(tmpdir(),"war169-camera-"));
+    const storage=join(root,"story");
+    const script=join(root,"runner.py");writeFileSync(script,"raise RuntimeError('must not execute')\n");
+    assert.throws(()=>new DirectorRuntime(storage,scope,python,undefined,{professional:true,workflowRunner:{script,sha256:hash(readFileSync(script))},cameraCPU:"1".repeat(64)}),/camera adapter not integrated/);
+    assert.equal(existsSync(storage),false);
+});
