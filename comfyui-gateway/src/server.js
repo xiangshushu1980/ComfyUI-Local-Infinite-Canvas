@@ -13,7 +13,7 @@ import { imageInputCapacity } from "./base-models.js";
 import { createComfyBridge } from "./comfy-bridge.js";
 import { createComfyClient } from "./comfy-client.js";
 import { createHiveExecutionGate, createExecutionJournal } from "./hive-execution-gate.js";
-import { standaloneHiveOptions, lockStandaloneHiveJournal } from "./standalone-hive.js";
+import { standaloneHiveOptions, lockStandaloneHiveJournal, recoverStandaloneHive } from "./standalone-hive.js";
 import { createLogger, loadConfig } from "./config.js";
 import { describeAutoDirectories, detectComfyLayout, directoryLoadReport, normalizeDirectorySettings, saveDirectorySettings, scanDirectories, validateDirectorySettings, writeManagedExtraPaths } from "./directories.js";
 import { pickFolder } from "./folder-picker.js";
@@ -2307,10 +2307,14 @@ const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv
 if (isMain) {
   const options=standaloneHiveOptions();
   const unlock=options.hiveJournalDir?lockStandaloneHiveJournal(options.hiveJournalDir):null;
-  if(options.reconcileOnly){
-    const gate=createHiveExecutionGate({provider:options.hiveProvider,journal:createExecutionJournal(options.hiveJournalDir),baseUrl:options.comfyUrl});
-    try{console.log(JSON.stringify(await gate.reconcile()));}finally{unlock?.();}
-    process.exit(0);
+  if(options.hiveProvider){
+    // Exclusive flock already acquired. Restore resource custody before
+    // opening HTTP admission; never reconstruct or re-submit a generation.
+    try{
+      const result=await recoverStandaloneHive(options,{onStatus:status=>console.warn(JSON.stringify(status))});
+      console.log(JSON.stringify(result));
+    }catch(e){unlock?.();throw e;}
+    if(options.reconcileOnly){unlock?.();process.exit(0);}
   }
   const { app, config, logger, tasks, setup, comfy, abortActiveRequests } = await createGatewayApp(options);
   let cleanupTimer = null;

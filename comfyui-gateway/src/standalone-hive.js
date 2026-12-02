@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { createHiveServiceProvider } from "./hive-service-provider.js";
+import {createHiveExecutionGate,createExecutionJournal} from "./hive-execution-gate.js";
 
 // Process-level opt-in only. The endpoint and persistent execution journal are
 // shared by all local standalone invocations; neither comes from request/env data.
@@ -29,4 +30,14 @@ export function lockStandaloneHiveJournal(dir){
     execFileSync("/usr/bin/flock",["-n","3"],{stdio:["ignore","ignore","pipe",fd]});
   }catch(e){fs.closeSync(fd);throw Error("Hive execution journal already locked or flock unavailable",{cause:e});}
   return ()=>fs.closeSync(fd);
+}
+
+
+// Caller holds the exclusive flock until recovery and subsequent service life
+// end. No app initialization or HTTP listen before this returns.
+export async function recoverStandaloneHive(options,control={}){
+  if(!options.hiveProvider)return {state:"disabled"};
+  if(!options.hiveJournalDir)throw Error("Missing standalone Hive journal");
+  const gate=createHiveExecutionGate({provider:options.hiveProvider,journal:createExecutionJournal(options.hiveJournalDir),baseUrl:options.comfyUrl});
+  return gate.recoverInFlight(control);
 }

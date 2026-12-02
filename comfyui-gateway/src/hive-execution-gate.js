@@ -268,5 +268,127 @@ export function createHiveExecutionGate({provider=null,journal,baseUrl,now=Date.
     }catch(e){r.record.state="reconcile";r.record.reason=e.code||String(e);persist(r);throw e;}
     finally{acquiring=false;}
   }
-  return {run,submit,observeHistory,observeOutput,cancel,free,reconcile,canShutdown:()=>!active&&!acquiring&&!journal?.unresolved().length,hasRun:()=>Boolean(context.getStore()),configured:()=>Boolean(provider&&journal)};
+  // Fresh process recovery under the standalone journal flock. Keep the
+  // original *valid* lease alive; never acquire, submit, cancel or replay work.
+  // Absence of a prompt in a snapshot is not evidence it was never accepted.
+  async function recoverInFlight({signal,onStatus=()=>{},pollMs=5000}={}){
+    if(!provider||!journal||typeof provider.historyAll!=="function")throw blocked();
+    if(active||acquiring)throw error("hive_unresolved_or_busy");
+    const records=journal.unresolved();
+    if(!records.length)return {state:"clean"};
+    if(records.length!==1)throw error("hive_reconcile_ambiguous");
+    let record=records[0];
+    if(record.baseUrl!==baseUrl||!Array.isArray(record.attempts))throw error("hive_reconcile_unproven");
+    // acquire() durably advances to acquire_intent *before* sending the
+    // request. The exact pre-intent crash cannot have acquired any lease.
+    if(record.state==="acquiring"&&!record.leaseId&&!record.attempts.length&&!record.freeIntent&&!record.releaseRequested){
+      record.state="released";record.reason="pre_acquire_intent_crash";journal.write(record);
+      return {id:record.id,state:"released"};
+    }
+    if(!record.instance||record.freeIntent||record.attempts.some(a=>!a.clientId||!a.workflowSha256))throw error("hive_reconcile_unproven");
+    if(new Set(record.attempts.map(a=>a.clientId)).size!==record.attempts.length)throw error("hive_reconcile_ambiguous");
+    if(!record.leaseId&&record.attempts.length)throw error("hive_reconcile_unproven");
+    const r={record,lease:record.leaseId?{id:record.leaseId}:null,closed:true};
+    acquiring=true;
+    let lastState="";
+    function status(state){
+      if(state!==lastState){lastState=state;onStatus({id:record.id,state});}
+    }
+    const fatal=e=>["hive_invalid_lease","hive_wrong_instance","hive_gate_unavailable","hive_reconcile_ambiguous"].includes(e?.code);
+    async function retryReconcile(){
+      // reconcile owns the same admission flag through its async work. Reload
+      // the authoritative receipt even on failure (notably lost DELETE ACK).
+      acquiring=false;
+      try{return await reconcile();}
+      catch(e){
+        const fresh=journal.unresolved();
+        if(fresh.length!==1||fresh[0].id!==record.id)throw error("hive_reconcile_ambiguous");
+        record=fresh[0];r.record=record;r.lease=record.leaseId?{id:record.leaseId}:null;
+        if(fatal(e)&&!(e.code==="hive_invalid_lease"&&record.releaseRequested))throw e;
+        status("reconciliation_retry");
+        return null;
+      }finally{acquiring=true;}
+    }
+    try{
+      while(true){
+        if(signal?.aborted)throw error("hive_recovery_interrupted");
+        // Verify same identity and validity before *every* heartbeat. The
+        // daemon atomically rejects a lease expiring between verify and renew.
+        let absentAfterRelease=false;
+        try{
+          if(!r.lease){
+            // Lost acquisition response, but no prompt could have been sent.
+            // Recover only a unique lease owned by this durable run identity.
+            if(typeof provider.findOwned!=="function")throw error("hive_reconcile_ambiguous");
+            const owned=await provider.findOwned(record.owner);
+            if(!Array.isArray(owned)||owned.length!==1){
+              status("awaiting_owned_lease_evidence");await delay(pollMs);continue;
+            }
+            r.lease={id:owned[0].id};record.leaseId=r.lease.id;persist(r);
+          }
+          absentAfterRelease=record.releaseRequested===true&&!(await provider.lookup(r.lease.id));
+          if(!absentAfterRelease){
+            await verify(r,baseUrl,{recovery:true});
+            await provider.heartbeat(r.lease.id);
+            await verify(r,baseUrl,{recovery:true});
+          }
+        }catch(e){
+          if(fatal(e))throw e;
+          // A lost heartbeat ACK may have renewed the lease. Keep flock,
+          // re-read occupancy and identity on next pass, never reacquire.
+          status("custody_unverified_retry");await delay(pollMs);continue;
+        }
+        if(absentAfterRelease||!record.attempts.length){
+          const result=await retryReconcile();if(result)return result;
+          await delay(pollMs);continue;
+        }
+        record.recoveryHeartbeatAt=new Date(now()).toISOString();
+        record.state="reconcile";persist(r);
+        let q,h;
+        try{q=await provider.queue();h=await provider.historyAll();}
+        catch(e){status("observation_unavailable");await delay(pollMs);continue;}
+        if(!Array.isArray(q?.queue_running)||!Array.isArray(q?.queue_pending)||!h||typeof h!=="object"||Array.isArray(h)){
+          status("observation_unavailable");await delay(pollMs);continue;
+        }
+        try{await verify(r,baseUrl,{recovery:true});}
+        catch(e){if(fatal(e))throw e;status("custody_unverified_retry");await delay(pollMs);continue;}
+        const queue=[...q.queue_running,...q.queue_pending];
+        let allTerminal=true, uncertain=false;
+        const ownedQueue=new Set();
+        for(const a of record.attempts){
+          const matches=Object.entries(h).filter(([,v])=>v?.prompt?.[3]?.client_id===a.clientId);
+          const pending=queue.filter(p=>p?.[3]?.client_id===a.clientId);
+          // A queue-to-history transition can appear in both snapshots; only
+          // one ID with exact graph and client is admissible in either.
+          if(matches.length>1||pending.length>1){uncertain=true;allTerminal=false;continue;}
+          const ids=new Set([...matches.map(([id])=>id),...pending.map(p=>p[1])]);
+          if(ids.size>1||(a.promptId&&ids.size&&!ids.has(a.promptId))||
+             matches.some(([id,v])=>!matchingHistory(a,id,v))||
+             pending.some(p=>typeof p[1]!=="string"||!p[1]||!matchingHistory(a,p[1],{prompt:p}))){
+            uncertain=true;allTerminal=false;continue;
+          }
+          if(ids.size===1)a.promptId=[...ids][0];
+          if(pending.length)ownedQueue.add(pending[0]);
+          if(matches.length===1&&terminal(matches[0][1])){
+            if(pending.length)allTerminal=false;
+          }else{
+            allTerminal=false;
+            if(!pending.length)uncertain=true;
+            else a.state="submitted";
+          }
+        }
+        if(queue.some(p=>!ownedQueue.has(p)))uncertain=true;
+        persist(r);
+        if(allTerminal&&!uncertain&&idle(q)){
+          // Re-read terminal evidence and double-idle. A transient failure
+          // here returns to custody monitoring instead of losing heartbeat.
+          const result=await retryReconcile();if(result)return result;
+        }else status(uncertain?"awaiting_exact_evidence":"original_execution_in_flight");
+        await delay(pollMs);
+      }
+    }catch(e){
+      record.state="reconcile";record.reason=e.code||String(e);persist(r);throw e;
+    }finally{acquiring=false;}
+  }
+  return {run,submit,observeHistory,observeOutput,cancel,free,reconcile,recoverInFlight,canShutdown:()=>!active&&!acquiring&&!journal?.unresolved().length,hasRun:()=>Boolean(context.getStore()),configured:()=>Boolean(provider&&journal)};
 }
