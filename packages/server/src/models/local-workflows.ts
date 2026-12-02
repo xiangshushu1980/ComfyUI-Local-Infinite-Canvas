@@ -19,15 +19,21 @@ export const localWorkflowSubmissionSchema = z.object({
     request: localWorkflowRequestSchema,
     target: z.object({ page: z.literal("canvas"), projectId: identifier, nodeId: identifier, slotId: identifier }).strict(),
 }).strict();
+export class LocalWorkflowAdmissionError extends ModelExecutionError {
+    readonly admitted = false;
+    constructor(code: ConstructorParameters<typeof ModelExecutionError>[0], detail?: string) { super(code, detail); }
+}
 export type LocalWorkflowRequest = z.infer<typeof localWorkflowRequestSchema>;
-export type LocalWorkflowPlan = { graph: Graph; output: { kind: "image" | "video"; nodeId: string; field: string } };
+export type FrozenWorkflowInput = { source: LocalWorkflowRequest["inputs"][number]; filename: string; sha256: string; mime: string };
+export type LocalWorkflowPlan = { uploads?: FrozenWorkflowInput[]; graph: Graph; output: { kind: "image" | "video"; nodeId: string; field: string } };
 export type LocalWorkflowRun = { runId: string; baseUrl: string; request: LocalWorkflowRequest; plan: LocalWorkflowPlan; graphSha: string };
 /** Process-owned configuration. Never populated from a request or a plugin script.
  * No CLI activation until the real instance receipt verifier is established.
  */
 export type LocalWorkflowConfig = {
     baseUrl: string; journalDirectory: string; provider: Provider;
-    resolve(request: LocalWorkflowRequest): LocalWorkflowPlan;
+    resolve(request: LocalWorkflowRequest, context: { runId: string; storage: FsStorage }): LocalWorkflowPlan | Promise<LocalWorkflowPlan>;
+    catalog?: () => Promise<unknown>;
     pollMs?: number;
 };
 const sha = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
@@ -62,20 +68,26 @@ export class LocalWorkflowExecutor {
         catch (error) { this.close(); throw error; }
     }
     close() { this.unlock?.(); this.unlock = undefined; this.preparedRun = undefined; }
+    async catalog() {
+        if (!this.config.catalog) throw invalid("本地工作流目录未配置");
+        return { executionAvailable: !!this.unlock, catalog: await this.config.catalog() };
+    }
     recoveryPriority() {
         if (!this.unlock) return undefined;
         try { const records = this.journal.unresolved(); return records.length === 1 ? records[0].id : undefined; }
         catch { return undefined; }
     }
     releasePreparation(runId: string) { if (this.preparedRun === runId) this.preparedRun = undefined; }
-    prepare(request: LocalWorkflowRequest): LocalWorkflowRun {
+    async prepare(request: LocalWorkflowRequest): Promise<LocalWorkflowRun> {
         if (!this.unlock) throw invalid(this.disabledReason ?? "本地工作流未启用");
         if (this.busy || this.preparedRun || this.journal.unresolved().length) throw new ModelExecutionError("MODEL_BUSY", "本地工作流正在执行或待对账");
-        const plan = JSON.parse(JSON.stringify(this.config.resolve(request))) as LocalWorkflowPlan;
-        if (!plan?.graph || !Object.keys(plan.graph).length || !["image", "video"].includes(plan.output?.kind) || !plan.graph[plan.output.nodeId] || !plan.output.field) throw invalid("无有效工作流执行计划");
         const runId = randomUUID();
         this.preparedRun = runId;
-        return { runId, baseUrl: this.config.baseUrl, request, plan, graphSha: graphSha(plan.graph) };
+        try {
+            const plan = JSON.parse(JSON.stringify(await this.config.resolve(request, { runId, storage: this.storage }))) as LocalWorkflowPlan;
+            if (!plan?.graph || !Object.keys(plan.graph).length || !["image", "video"].includes(plan.output?.kind) || !plan.graph[plan.output.nodeId] || !plan.output.field) throw invalid("无有效工作流执行计划");
+            return { runId, baseUrl: this.config.baseUrl, request, plan, graphSha: graphSha(plan.graph) };
+        } catch (error) { this.releasePreparation(runId); throw error; }
     }
     private readJournal(run: LocalWorkflowRun): JournalRecord | null {
         if (!/^[0-9a-f-]{36}$/.test(run.runId)) throw invalid("无效执行身份");
@@ -90,7 +102,13 @@ export class LocalWorkflowExecutor {
         this.releasePreparation(run.runId);
         if (run.baseUrl !== this.config.baseUrl || run.graphSha !== graphSha(run.plan.graph) || target?.page !== "canvas" || !target.slotId) throw paused("本地任务原始绑定不可验证");
         this.busy = true;
-        const gate = createHiveExecutionGate({ provider: this.config.provider, journal: this.journal, baseUrl: run.baseUrl, uuid: () => run.runId });
+        let uploadInstance: string | undefined;
+        const provider = { ...this.config.provider, instance: async () => {
+            const current = await this.config.provider.instance();
+            if (uploadInstance && current !== uploadInstance) throw paused("素材上传后执行实例已变化");
+            return current;
+        }};
+        const gate = createHiveExecutionGate({ provider, journal: this.journal, baseUrl: run.baseUrl, uuid: () => run.runId });
         try {
             const comfy = createComfyClient({ baseUrl: run.baseUrl, executionGate: gate, retryAttempts: 1 });
             let captured: { file: ComfyFile; buffer: Buffer; contentType: string } | undefined;
@@ -107,6 +125,26 @@ export class LocalWorkflowExecutor {
             } else {
                 if (this.journal.unresolved().length) throw paused("存在待对账任务");
                 try {
+                    if (run.plan.uploads?.length) {
+                        uploadInstance = await provider.instance();
+                        if (await provider.submissionContractFor(uploadInstance) !== "comfy-receipt-v1") throw invalid("执行实例回执契约未验证");
+                        // Upload only uniquely named, frozen local assets. Never reuse
+                        // a user-supplied ComfyUI input path or silently accept a rename.
+                        for (const input of run.plan.uploads) {
+                            signal.throwIfAborted();
+                            const asset = await this.storage.openAsset(input.source.collection, input.source.key);
+                            if (!asset) throw new ModelExecutionError("MODEL_REFERENCE_MISSING");
+                            let bytes: Buffer;
+                            try {
+                                bytes = await asset.handle.readFile();
+                                if (asset.mime !== input.mime || sha(bytes) !== input.sha256) throw invalid("参考素材在提交前已变化");
+                            } finally { await asset.handle.close(); }
+                            await provider.instance();
+                            const uploaded = await comfy.uploadImage(bytes, input.filename, input.mime);
+                            if (uploaded.name !== input.filename || uploaded.subfolder || uploaded.type !== "input") throw invalid("参考素材上传回执不一致");
+                            await provider.instance();
+                        }
+                    }
                     await gate.run({ maxPrompts: 1 }, async () => {
                         const { promptId } = await comfy.submit(run.plan.graph, { requestId: taskId, signal });
                         while (true) {
@@ -126,8 +164,8 @@ export class LocalWorkflowExecutor {
                     // Same worker transfers the original closed gate's heartbeat
                     // to recovery. Never acquire/submit again for this task.
                     const pending = this.readJournal(run);
-                    if (pending?.state === "released" && !pending.attempts.length) throw new ModelExecutionError("MODEL_TASK_INTERRUPTED", "执行前置校验未通过，未提交工作流");
-                    if (signal.aborted || !pending || pending.state === "released") throw error;
+                    if (!pending || pending.state === "released" && !pending.attempts.length) throw new ModelExecutionError("MODEL_TASK_INTERRUPTED", "执行前置校验未通过，未提交工作流");
+                    if (signal.aborted || pending.state === "released") throw error;
                     this.verifyBinding(pending, run, taskId);
                     await gate.suspendClosedRun();
                     const unresolved = this.journal.unresolved();

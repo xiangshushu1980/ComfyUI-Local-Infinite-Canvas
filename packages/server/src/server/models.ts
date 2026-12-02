@@ -11,7 +11,7 @@ import { findChannelGroup, publicChannels, saveChannels } from "../models/channe
 import { executeModel } from "../models/execute.js";
 import type { FsStorage } from "../storage/fs-storage.js";
 import { ModelTasks, modelErrorInfo } from "../models/tasks.js";
-import { localWorkflowSubmissionSchema } from "../models/local-workflows.js";
+import { localWorkflowSubmissionSchema, LocalWorkflowAdmissionError } from "../models/local-workflows.js";
 
 import { appendFile } from "node:fs/promises";
 import path from "node:path";
@@ -24,13 +24,17 @@ async function logModelFailure(storage: FsStorage, line: string) {
 }
 
 export function mountModels(app: Express, storage: FsStorage, tasks: ModelTasks) {
+    app.get("/api/models/local-workflow/catalog", async (_req, res) => {
+        try { res.json(await tasks.localCatalog()); }
+        catch (error) { res.status(400).json({ error: modelErrorInfo(error) }); }
+    });
     app.post("/api/models/local-workflow/task", async (req, res) => {
         const input = localWorkflowSubmissionSchema.safeParse(req.body);
-        if (!input.success) return void res.status(400).json({ error: { code: "MODEL_CONFIG_MISSING" } });
+        if (!input.success) return void res.status(400).json({ error: { code: "MODEL_CONFIG_MISSING" }, admitted: false });
         try { res.status(202).json(await tasks.submitLocal(input.data.taskId, input.data.request, input.data.target)); }
         catch (error) {
             const info = modelErrorInfo(error);
-            res.status(info.code === "MODEL_TASK_CONFLICT" || info.code === "MODEL_BUSY" ? 409 : 400).json({ error: info });
+            res.status(info.code === "MODEL_TASK_CONFLICT" || info.code === "MODEL_BUSY" ? 409 : 400).json({ error: info, ...(error instanceof LocalWorkflowAdmissionError ? { admitted: false } : {}) });
         }
     });
     app.post("/api/models/task", async (req, res) => {

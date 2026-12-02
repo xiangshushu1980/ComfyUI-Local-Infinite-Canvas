@@ -23,7 +23,22 @@ export function createExecutionJournal(dir: string): Journal;
 export function createHiveExecutionGate(options: { provider: Provider; journal: Journal; baseUrl: string; uuid: () => string; idleGapMs?: number; heartbeatMs?: number }): Gate;
 export function lockStandaloneHiveJournal(dir: string): () => void;
 export function createComfyClient(options: { baseUrl: string; executionGate: Gate; retryAttempts?: number }): {
+    uploadImage(buffer: Buffer, filename: string, mimeType: string): Promise<{ name: string; subfolder: string; type: string }>;
+    objectInfo(): Promise<Record<string, unknown>>;
     submit(graph: Graph, options: { requestId: string; signal: AbortSignal }): Promise<{ promptId: string }>;
     history(id: string, options: { signal: AbortSignal; observe?: boolean }): Promise<ComfyHistory | null>;
     view(file: ComfyFile, options: { signal: AbortSignal }): Promise<{ buffer: Buffer; contentType: string }>;
 };
+export type Binding = { node: string; input: string; from?: string; default?: unknown; random?: boolean; required?: boolean; array?: boolean; imageIndex?: number; min?: number; max?: number };
+export type Parameter = { key: string; label?: string; type?: string; min?: number; max?: number; step?: number; default?: unknown; options?: (string|number|boolean)[]; description?: string };
+export type RegistryEntry = { id: string; name: string; label?: string; type: string; description?: string; hidden?: boolean; workflow: Graph; bindings: Record<string, Binding>; defaults?: Record<string, unknown>; parameters?: Parameter[]; presets?: Record<string, unknown>; lora?: { filter?: string; source?: string; loader?: string }; variants?: Record<string, RegistryEntry>; outputSize?: Record<string, unknown> };
+export function createRegistry(options: { dir: string; logger?: {warn(message: string): void} }): {
+    load(): Promise<void>; list(): { id: string; hidden?: boolean }[]; resolve(id: string): RegistryEntry | null;
+    resolveForMode(entry: RegistryEntry, mode: string): RegistryEntry;
+};
+export function isApiWorkflow(value: unknown): value is Graph;
+export function buildContext(options: Record<string, unknown>): Record<string, unknown>;
+export function applyBindings(graph: Graph, entry: RegistryEntry, context: Record<string, unknown>, options?: {logger?: {warn(message: string): void}}): Graph;
+export function reorderQwenEditFiles<T>(files: T[]): T[];
+export function reorderQwenEditPrompt(prompt: string, count: number): string;
+export function applyLoraChain(graph: Graph, params: Record<string, unknown>, options: { available: string[]; filter?: string; sourceNode?: string; loaderClass?: string }): { workflow: Graph; applied: unknown[] };

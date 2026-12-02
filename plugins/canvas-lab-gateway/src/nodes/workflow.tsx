@@ -7,6 +7,7 @@ import { Textarea } from '@infinite-canvas/plugin-sdk/ui/textarea';
 import { familyLoras, type Schema, type Value, type Parameter } from '../api/client';
 import { useCatalog } from '../components/use-catalog';
 import { isRunLocked, runOf } from '../api/execution';
+import { NativePanel, NativeContent } from './native-workflow';
 import { ExecutionPanel, ResultContent } from '../components/execution-panel';
 
 import type { WorkflowConfig as Config } from '../api/request-plan';
@@ -105,10 +106,15 @@ function Panel({ ctx, onClose }: CanvasNodePanelProps) {
         <ExecutionPanel ctx={ctx} config={normalized} disabled={!available||saving||incompleteSize||invalid.length>0||config.loras.some(l=>!loras.includes(l.name)||!Number.isFinite(l.strength))}/>
     </div>;
 }
+// Preserve existing legacy nodes and their isolated mock receipts. Newly
+// created nodes use the native host path; no automatic gateway fallback.
+function legacy(node:CanvasNodePanelProps['ctx']['node']) {
+    return !!node.metadata?.gatewayRun || !!(node.metadata?.gatewayConfig as Config|undefined)?.modelId;
+}
 export const workflowNode: CanvasNodeDefinition = {
-    type: 'canvas-lab-gateway:workflow', title: 'Gateway 工作流', icon: <Workflow size={16} />,
+    type: 'canvas-lab-gateway:workflow', title: 'ComfyUI 工作流', icon: <Workflow size={16} />,
     description: '配置本地 ComfyUI 工作流', defaultSize: { width: 260, height: 120 },
-    defaultMetadata: { gatewayConfig: empty },
-    Content: ResultContent,
-    Panel, onDoubleClick: ctx => { ctx.openPanel(); return true; },
+    defaultMetadata: { localWorkflowConfig: {workflowId:'',revision:'',parameters:{},refs:[]} },
+    Content: props=>legacy(props.ctx.node)?<ResultContent {...props}/>:<NativeContent {...props}/>,
+    Panel: props=>legacy(props.ctx.node)?<Panel {...props}/>:<NativePanel {...props}/>, onDoubleClick: ctx => { ctx.openPanel(); return true; },
 };
