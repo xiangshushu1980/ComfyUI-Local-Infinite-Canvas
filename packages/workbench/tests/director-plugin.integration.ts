@@ -119,7 +119,8 @@ test("actual built SDK plugin and native agent read only the registered SQLite S
     const before=runtime.snapshot(),dbBefore=readFileSync(join(story,"domain.sqlite"));
     const token=randomBytes(32).toString("hex"),origin="http://canvas.localhost:17379";
     let calls=0;
-    const server=createDirectorReadServer({token,origin,lookup:canvasId=>{calls++;return canvasId===id?runtime:undefined;}});
+    const owner=randomBytes(32).toString("hex"),reviewer=randomBytes(32).toString("hex");
+    const server=createDirectorReadServer({token,origin,lookup:canvasId=>{calls++;return canvasId===id?runtime:undefined;},operator:{owner,reviewer,lookup:canvasId=>canvasId===id?runtime:undefined}});
     server.listen(0,"127.0.0.1");await once(server,"listening");
     const endpoint="http://127.0.0.1:"+(server.address() as {port:number}).port;
     t.after(async()=>{setPluginCanvas(null);await deactivatePlugin(pluginId);await Promise.all([session.close(),unbound.close()]);server.closeAllConnections();await new Promise<void>(r=>server.close(()=>r()));await runtime.stop();rmSync(root,{recursive:true,force:true});});
@@ -198,4 +199,21 @@ test("actual built SDK plugin and native agent read only the registered SQLite S
     assert.deepEqual(runtime.snapshot().attempts,before.attempts);
     assert.deepEqual(runtime.snapshot().publications,before.publications);
     assert.deepEqual(readFileSync(join(story,"domain.sqlite")),dbBefore);
+    // Existing business operations only, in the isolated fixture after all read-only assertions.
+    const attemptId=take.result.identity.attemptId,sha256=take.result.identity.sha256;
+    const takeMedia={canvasId:id,attemptId,sha256};
+    const mediaResponse=await request("/director/operator/take/media",takeMedia);
+    assert.equal(mediaResponse.status,200);assert.equal(mediaResponse.headers.get("content-type"),"video/mp4");
+    assert.equal(hash(Buffer.from(await mediaResponse.arrayBuffer())),sha256);
+    assert.equal((await request("/director/operator/take/media",{...takeMedia,sha256:"0".repeat(64)})).status,409);
+    const reviewBody={...takeMedia,commandId:"controlled-review-take",verdict:"pass",notes:"controlled test only, no real director judgment"};
+    assert.equal((await request("/director/operator/take/director",reviewBody,{"x-director-authority":owner})).status,403);
+    assert.equal((await request("/director/operator/take/director",reviewBody,{"x-director-authority":reviewer})).status,200);
+    assert.equal((await request("/director/operator/take/technical",takeMedia,{"x-director-authority":owner})).status,200);
+    const select={...takeMedia,commandId:"reselect",expectedChoice:"controlled-choice",verdict:"selected"};
+    assert.equal((await request("/director/operator/take/choice",select)).status,403);
+    assert.equal((await request("/director/operator/take/choice",{...select,expectedChoice:null},{"x-director-authority":owner})).status,409);
+    const chosen=await request("/director/operator/take/choice",select,{"x-director-authority":owner});
+    assert.equal(chosen.status,200,await chosen.text());
+    assert.equal(runtime.snapshot().takes.find(x=>x.attemptId===attemptId)?.currentChoice?.commandId,"reselect");
 });

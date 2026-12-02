@@ -1,0 +1,48 @@
+/** Compatibility adapters for existing Director business operations.
+ * No task dispatch, model, resource API, generic RPC or Agent authority. */
+import {z} from "zod";
+import {timingSafeEqual} from "node:crypto";
+import type {DirectorRuntime} from "./runtime.js";
+const identity=z.string().regex(/^[A-Za-z0-9_-]{1,128}$/);
+const digest=z.string().regex(/^[a-f0-9]{64}$/);
+const media=z.object({attemptId:identity,sha256:digest});
+const gate=z.object({versionId:identity});
+const save=z.object({commandId:identity,expectedParent:identity.nullable(),raw:z.string().min(1).max(2_000_000),choice:z.enum(["cancel","queue","hold"]).optional()}).strict();
+const review=gate.extend({assessments:z.array(z.object({id:identity,gate:z.enum(["intentA","shotB"]),member:z.string().min(1).max(256),result:z.enum(["pass","fail"])}).strict()).min(1).max(100),risks:z.array(z.unknown()).max(100)}).strict();
+const decision=gate.extend({decision:z.object({id:identity,gate:z.enum(["intentA","shotB"]),verdict:z.enum(["approved","rejected","conditionally_approved"]),checkIds:z.array(identity).max(100),rationale:z.string().max(4000).optional(),acceptedRisks:z.array(z.unknown()).max(100).optional()}).strict()}).strict();
+const directorReview=media.extend({commandId:identity,verdict:z.enum(["pass","fail"]),notes:z.string().min(1).max(4000)}).strict();
+const choose=media.extend({commandId:identity,expectedChoice:identity.nullable(),verdict:z.enum(["selected","rejected"])}).strict();
+const revision=z.object({editId:identity,versionId:identity,choice:z.enum(["cancel","queue","hold"])}).strict();
+const pause=z.object({processId:identity,paused:z.boolean()}).strict();
+const cancel=z.object({taskId:identity,expectedAttemptId:identity.nullable()}).strict();
+const empty=z.object({}).strict();
+function route<T>(role:"owner"|"reviewer"|"read",schema:z.ZodType<T>,run:(runtime:DirectorRuntime,input:T)=>unknown){
+    return {role,parse:(input:unknown)=>schema.parse(input),run:(runtime:DirectorRuntime,input:unknown)=>run(runtime,schema.parse(input))};
+}
+export const operatorRoutes={
+    "/director/operator/plan/read":route("read",gate.strict(),(r,v)=>{
+        const s=r.snapshot();return {versionId:v.versionId,raw:r.readVersion({projectId:s.projectId,objectId:s.sceneId,versionId:v.versionId}).toString("utf8")};
+    }),
+    "/director/operator/gate/read":route("read",gate.strict(),(r,v)=>r.readGate(v.versionId)),
+    "/director/operator/plan/save":route("owner",save,(r,v)=>r.savePlan(v.commandId,v.expectedParent,v.raw,v.choice)),
+    "/director/operator/revision/choose":route("owner",revision,(r,v)=>r.chooseCurrentRevision(v.editId,v.versionId,v.choice)),
+    "/director/operator/gate/review":route("reviewer",review,(r,v)=>r.reviewPlan(v.versionId,v.assessments,v.risks)),
+    "/director/operator/gate/decision":route("owner",decision,(r,v)=>r.decidePlan(v.versionId,v.decision)),
+    "/director/operator/take/media":route("read",media.strict(),(r,v)=>r.readTakeMedia(v.attemptId,v.sha256)),
+    "/director/operator/take/technical":route("owner",media.strict(),(r,v)=>r.reviewTakeTechnical(v.attemptId,v.sha256)),
+    "/director/operator/take/director":route("reviewer",directorReview,(r,v)=>r.reviewTakeDirector(v.attemptId,v.sha256,v.commandId,v.verdict,v.notes)),
+    "/director/operator/take/choice":route("owner",choose,(r,v)=>r.chooseTake(v.attemptId,v.sha256,v.commandId,v.expectedChoice,v.verdict)),
+    "/director/operator/task/pause":route("owner",pause,(r,v)=>{r.pause(v.processId,v.paused);return null;}),
+    "/director/operator/task/cancel-unsent":route("owner",cancel,(r,v)=>{r.cancelUnsent(v.taskId,v.expectedAttemptId);return null;}),
+    "/director/operator/status":route("read",empty,(r)=>{
+        const s=r.snapshot();return {profile:s.profile,initialized:s.initialized,observation:s.observation,storyShortId:"storyShortId" in s?s.storyShortId:undefined,sceneShortId:"sceneShortId" in s?s.sceneShortId:undefined,revision:"revision" in s?s.revision:null,gate:"gate" in s?s.gate:null,objects:s.objects,processes:s.processes,tasks:s.tasks,attempts:s.attempts.map(a=>({id:a.id,shortId:a.shortId,taskId:a.taskId,state:a.state,disputed:a.disputed,cancelRequested:a.cancelRequested})),takes:s.takes.map(t=>({attemptId:t.attemptId,shortId:t.shortId,sha256:t.sha256,selectable:t.selectable,currentChoice:t.currentChoice}))};
+    })
+} as const;
+export type OperatorConfig={owner:string;reviewer:string;lookup:(canvasId:string)=>DirectorRuntime|undefined};
+export function validateOperatorConfig(config:OperatorConfig,readToken:string){
+    if(![config.owner,config.reviewer].every(t=>/^[A-Za-z0-9_-]{32,128}$/.test(t))||new Set([config.owner,config.reviewer,readToken]).size!==3)throw Error("distinct Director authority credentials required");
+}
+export function operatorAuthorized(config:OperatorConfig,role:"owner"|"reviewer"|"read",header:unknown){
+    if(role==="read")return true;
+    const a=Buffer.from(typeof header==="string"?header:""),b=Buffer.from(config[role]);return a.length===b.length&&timingSafeEqual(a,b);
+}

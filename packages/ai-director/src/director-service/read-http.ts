@@ -1,8 +1,9 @@
-/** Read-only adapter for the official Canvas SDK. The runtime is owned by the caller;
- * incoming requests cannot open a DB, create a story or start an executor. */
+/** Read-first adapter with optional explicitly authorized operator routes for the official Canvas SDK. The runtime is owned by the caller;
+ * incoming requests cannot open a DB, create a story or directly dispatch resources. */
 import { createServer } from "node:http";
 import { timingSafeEqual } from "node:crypto";
 import { z } from "zod";
+import {operatorRoutes,operatorAuthorized,validateOperatorConfig,type OperatorConfig} from "./operator-http.js";
 import type { DirectorRuntime } from "./runtime.js";
 import { businessListInput,businessResolveInput,businessInspectInput } from "./business-query-schemas.js";
 
@@ -13,8 +14,9 @@ const routes={
     "/director/read/resolve":businessResolveInput.omit({projectId:true,sceneId:true}),
     "/director/read/inspect":businessInspectInput.omit({projectId:true,sceneId:true}),
 } as const;
-export function createDirectorReadServer(options:{token:string;origin:string;lookup:(canvasId:string)=>ReadRuntime|undefined}){
-    const {token,origin,lookup}=options;
+export function createDirectorReadServer(options:{token:string;origin:string;lookup:(canvasId:string)=>ReadRuntime|undefined;operator?:OperatorConfig}){
+    const {token,origin,lookup,operator}=options;
+    if(operator)validateOperatorConfig(operator,token);
     if(!/^[A-Za-z0-9_-]{32,128}$/.test(token))throw Error("invalid Director read token");
     const u=new URL(origin);
     if(u.origin!==origin||!["http:","https:"].includes(u.protocol)||!["127.0.0.1","localhost","canvas.localhost","[::1]"].includes(u.hostname))throw Error("invalid local Canvas origin");
@@ -28,20 +30,36 @@ export function createDirectorReadServer(options:{token:string;origin:string;loo
         if(req.headers.origin!==undefined&&req.headers.origin!==origin){reply(403,{ok:false,error:"ORIGIN_DENIED"});return;}
         if(req.headers.origin===origin){
             res.setHeader("access-control-allow-origin",origin);
-            res.setHeader("access-control-allow-headers","content-type,x-director-read-token");
+            res.setHeader("access-control-allow-headers","content-type,x-director-read-token,x-director-authority");
             res.setHeader("access-control-allow-methods","POST,OPTIONS");
         }
         const route=req.url as keyof typeof routes;
-        if(!Object.hasOwn(routes,route)){reply(404,{ok:false,error:"NOT_FOUND"});return;}
+        const op=operator&&Object.hasOwn(operatorRoutes,req.url??"")?operatorRoutes[req.url as keyof typeof operatorRoutes]:undefined;
+        if(!op&&!Object.hasOwn(routes,route)){reply(404,{ok:false,error:"NOT_FOUND"});return;}
         if(req.method==="OPTIONS"){res.writeHead(204);res.end();return;}
         if(req.method!=="POST"){reply(405,{ok:false,error:"METHOD_DENIED"});return;}
         const supplied=Buffer.from(typeof req.headers["x-director-read-token"]==="string"?req.headers["x-director-read-token"]:"");
         if(supplied.length!==secret.length||!timingSafeEqual(supplied,secret)){reply(401,{ok:false,error:"READ_AUTH_REQUIRED"});return;}
+        if(op&&(!operator||!operatorAuthorized(operator,op.role,req.headers["x-director-authority"]))){reply(403,{ok:false,error:"AUTHORITY_REQUIRED"});return;}
         try {
             if(req.headers["content-type"]?.split(";")[0]!=="application/json")throw Error("invalid content type");
             const chunks:Buffer[]=[];let size=0;
-            for await(const chunk of req){size+=chunk.length;if(size>8192){reply(413,{ok:false,error:"INPUT_TOO_LARGE"});return;}chunks.push(Buffer.from(chunk));}
-            const input=routes[route].parse(JSON.parse(Buffer.concat(chunks).toString("utf8")));
+            for await(const chunk of req){size+=chunk.length;if(size>(op?2_100_000:8192)){reply(413,{ok:false,error:"INPUT_TOO_LARGE"});return;}chunks.push(Buffer.from(chunk));}
+            const parsed=JSON.parse(Buffer.concat(chunks).toString("utf8"));
+            if(op&&operator){
+                const {canvasId:id,...input}=z.object({canvasId}).passthrough().parse(parsed);
+                op.parse(input);
+                const runtime=operator.lookup(id);if(!runtime){reply(404,{ok:false,error:"STORY_NOT_BOUND"});return;}
+                const scope=runtime.bindingForCanvas(id);
+                const result=op.run(runtime,input);
+                if(req.url==="/director/operator/take/media"){
+                    if(!Buffer.isBuffer(result))throw Error("invalid media");
+                    res.writeHead(200,{"content-type":"video/mp4","content-length":result.length,"cache-control":"no-store","vary":"Origin"});
+                    res.end(result);
+                }else reply(200,{ok:true,value:{binding:scope,result}});
+                return;
+            }
+            const input=routes[route].parse(parsed);
             const id=canvasId.parse(input.canvasId),runtime=lookup(id);
             if(!runtime){reply(404,{ok:false,error:"STORY_NOT_BOUND"});return;}
             const scope=runtime.bindingForCanvas(id);
