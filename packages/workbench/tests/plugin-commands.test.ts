@@ -200,3 +200,39 @@ test("Agent 发现只绑定原项目和原命令，换代与停用不能交付�
     gate.resolve(); await Promise.all([running, stop]);
     assert.equal(count, 2);
 });
+
+test("WAR-169 P5c native chat tool set uses SDK project commands and caller cancellation", async (t) => {
+    const { agentTools } = await import("@infinite-canvas/plugin-sdk/builtin");
+    const { createCanvasTools } = await import("../src/lib/agent/canvas-tools");
+    const { session } = await fixture();
+    const ctx = await activate("export default {};");
+    t.after(async () => { setPluginCanvas(null); await deactivatePlugin("command-fixture"); await session.close(); });
+    const command = defineCommand({ id: "command-fixture:director_mock", scope: "project", input: z.object({ wait: z.boolean() }).strict(), output: z.object({ result: z.string() }) });
+    let entered = Promise.withResolvers<void>();
+    let release = Promise.withResolvers<void>();
+    let calls = 0;
+    let signal: AbortSignal | undefined;
+    ctx.extensions.contribute(commands, { id: command.id, value: { command, title: "Director mock", run: async (input, context) => {
+        calls++; signal = context.signal;
+        if (input.wait) { entered.resolve(); await release.promise; }
+        return { result: "ST1" };
+    } } });
+    ctx.extensions.contribute(agentTools, { id: command.id, value: { command, description: "Read test story", readOnly: true } });
+    const name = "plugin_read_command-fixture_director_mock";
+    const tools = await createCanvasTools(session.projectId);
+    assert.ok(tools.canvas_get_state);
+    assert.ok(tools[name]?.execute);
+    assert.equal((await createCanvasTools("different-project"))[name], undefined);
+    const invoke = (wait: boolean, abortSignal?: AbortSignal) => tools[name].execute!({ wait }, { toolCallId: "offline", messages: [], abortSignal });
+    assert.deepEqual(await invoke(false), { ok: true, result: { result: "ST1" } });
+    const controller = new AbortController();
+    const pending = invoke(true, controller.signal);
+    await entered.promise;
+    controller.abort();
+    assert.equal(signal?.aborted, true);
+    release.resolve();
+    assert.equal((await pending as { ok: boolean }).ok, false);
+    setPluginCanvas(null);
+    assert.equal((await invoke(false) as { ok: boolean }).ok, false);
+    assert.equal(calls, 2);
+});
