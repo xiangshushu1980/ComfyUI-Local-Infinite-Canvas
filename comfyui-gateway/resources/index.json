@@ -1353,7 +1353,7 @@
       "type": "node",
       "label": "Qwen Image 2.1 PE 本地改写节点",
       "target": "custom_nodes/ComfyUI-Qwen-Image-2.1-Prompt-Enhancer",
-      "autoInstall": true,
+      "autoInstall": false,
       "bundleDir": "resources/nodes/unpacked/ComfyUI-Qwen-Image-2.1-Prompt-Enhancer",
       "size": 48439,
       "license": "MIT",

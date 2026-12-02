@@ -423,32 +423,28 @@ test("local caption applies explicit model aliases before submitting", async () 
     assert.equal(submitted["2"].inputs.mmproj, "mmproj-Custom-BF16.gguf");
 });
 
-test("local image optimize applies aliases for the Qwen PE loader inputs", async () => {
-    let submitted = null;
+test("local image optimize applies aliases for current Qwen PE T2I and I2I CLIPLoader inputs", async () => {
+    const submitted = [];
     const optimizer = createPromptOptimizer({
         config: { rootDir },
         comfy: {
-            submit: async (workflow) => {
-                submitted = workflow;
-                return { promptId: "image-alias" };
-            },
-            history: async () => ({ status: { completed: true }, outputs: { "2": { text: ["a quiet bookstore at night, warm light"] } } }),
+            submit: async (workflow) => { submitted.push(workflow); return { promptId: "image-alias" }; },
+            history: async () => ({ status: { completed: true }, outputs: { "4": { text: ["a quiet bookstore at night, warm light"] } } }),
         },
         logger: { info() {} },
-        loaderSpecs: [
-            { classType: "TE_Qwen_Image_2_1_Prompt_Enhancer", input: "主模型" },
-            { classType: "TE_Qwen_Image_2_1_Prompt_Enhancer", input: "mmproj" },
-        ],
-        modelAliasFor: (classType, input, value) => {
-            if (classType !== "TE_Qwen_Image_2_1_Prompt_Enhancer") return "";
-            if (input === "主模型" && value === "Qwen3.5-9B-Q4_K_M.gguf") return "Qwen3.5-9B-Q6_K.gguf";
-            if (input === "mmproj" && value === "mmproj-BF16.gguf") return "mmproj-Custom-BF16.gguf";
-            return "";
-        },
+        loaderSpecs: [{ classType: "CLIPLoader", input: "clip_name" }],
+        modelAliasFor: (classType, input, value) =>
+            classType === "CLIPLoader" && input === "clip_name" ? "local/" + value : "",
     });
-    await optimizer.optimizeImage({ prompt: "a bookstore", engine: "local" });
-    assert.equal(submitted["1"].inputs["主模型"], "Qwen3.5-9B-Q6_K.gguf");
-    assert.equal(submitted["1"].inputs.mmproj, "mmproj-Custom-BF16.gguf");
+    await optimizer.optimizeImage({ prompt: "a bookstore", mode: "text" });
+    await optimizer.optimizeImage({ prompt: "a bookstore", mode: "image", uploadedImages: [{ name: "ref.png" }] });
+    assert.equal(submitted[0]["1"].inputs.clip_name, "local/qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors");
+    assert.equal(submitted[1]["1"].inputs.clip_name, "local/qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors");
+    assert.equal(submitted[0]["2"].class_type, "QwenImage21_T2IPromptRewrite");
+    assert.equal(submitted[1]["3"].class_type, "QwenImage21_EditPromptRewrite");
+    assert.deepEqual(submitted[0]["4"].inputs.source, ["2", 0]);
+    assert.deepEqual(submitted[1]["4"].inputs.source, ["3", 0]);
+    assert.deepEqual(submitted[1]["3"].inputs.image_1, ["9101", 0]);
 });
 
 test("templates stay untouched when no alias function is provided", async () => {

@@ -14,7 +14,7 @@ const leaseId=id=>{
 
 // Only a protocol adapter to the existing Hive policy/daemon.
 // Not enabled in the standalone Gateway entrypoint in this stage.
-export function createHiveServiceProvider({baseUrl,readinessConfig,cliPath,resourceBase="http://127.0.0.1:3190",hive0Base="http://127.0.0.1:3198",ttlMs=300000,request=fetch,execute=exec,readText=file=>fs.readFile(file,"utf8"),verifyScopedCancel=async()=>false}={}){
+export function createHiveServiceProvider({baseUrl,readinessConfig,cliPath,resourceBase="http://127.0.0.1:3190",hive0Base="http://127.0.0.1:3198",ttlMs=300000,request=fetch,execute=exec,readText=file=>fs.readFile(file,"utf8"),verifyScopedCancel=async()=>false,verifyReceiptContract=async()=>false,verifyExclusivePromptIds=async()=>false}={}){
  const base=loopback(baseUrl), resource=loopback(resourceBase), hive=loopback(hive0Base);
  if(!readinessConfig?.startsWith("/")||!cliPath?.startsWith("/")||!Number.isInteger(ttlMs)||ttlMs<60000||ttlMs>3600000)throw Error("Invalid explicit Hive configuration");
  async function checkConfig(){
@@ -56,6 +56,13 @@ export function createHiveServiceProvider({baseUrl,readinessConfig,cliPath,resou
  }
  return {
   instance,eligible,
+  // A configured deployment must attest this precise invocation before any
+  // acquire/submit. No version guess, default flag, or environment override.
+  async submissionContractFor(expectedInstance){
+   if(!expectedInstance||await instance()!==expectedInstance)return null;
+   if(!await verifyReceiptContract(expectedInstance))return null;
+   return await instance()===expectedInstance?"comfy-receipt-v1":null;
+  },
   queue:()=>json(base,"/queue"),
   historyAll:()=>json(base,"/history"),
   async findOwned(owner){
@@ -80,6 +87,12 @@ export function createHiveServiceProvider({baseUrl,readinessConfig,cliPath,resou
   release:id=>json(resource,"/api/leases/"+leaseId(id),{method:"DELETE"}),
   // A production verifier must attest the exact installed backend implementation;
   // default denies scoped interrupt. No env flag can assert this capability.
-  canCancelScoped:async()=>Boolean(await verifyScopedCancel(await instance())),
+  async canCancelScoped(expectedInstance){
+   if(!expectedInstance||await instance()!==expectedInstance)return false;
+   // Atomic by ID alone does not prove ID non-reuse by other writers.
+   if(!await verifyReceiptContract(expectedInstance)||!await verifyScopedCancel(expectedInstance)||
+      !await verifyExclusivePromptIds(expectedInstance))return false;
+   return await instance()===expectedInstance;
+  },
  };
 }

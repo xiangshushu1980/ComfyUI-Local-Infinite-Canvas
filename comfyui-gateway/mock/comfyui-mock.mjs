@@ -422,6 +422,7 @@ export function createMockComfyServer(options = {}) {
 
   function historyEntry(id, run) {
     const video = run.isVideo;
+    if(run.cancelled)return {prompt:[run.number,id,run.graph,{...run.extraData,client_id:run.clientId??'mock-client'},[]],outputs:{},status:{status_str:'error',completed:false,messages:[['execution_interrupted',{prompt_id:id}]]}};
     const outputNodeId = video ? '12' : '9';
     const outputs = video
       ? {
@@ -445,7 +446,7 @@ export function createMockComfyServer(options = {}) {
         run.number,
         id,
         run.graph,
-        { client_id: run.clientId ?? 'mock-client' },
+        { ...run.extraData, client_id: run.clientId ?? 'mock-client' },
         Object.keys(outputs),
       ],
       outputs,
@@ -466,7 +467,7 @@ export function createMockComfyServer(options = {}) {
       const body = await readJsonBody(req);
       const graph = extractGraph(body);
 
-      const promptId = crypto.randomUUID();
+      const promptId = body?.prompt_id ?? crypto.randomUUID();
       promptCounter += 1;
       const now = Date.now();
 
@@ -474,6 +475,7 @@ export function createMockComfyServer(options = {}) {
         number: promptCounter,
         graph,
         clientId: body?.client_id,
+        extraData: body?.extra_data || {},
         isVideo: isVideoGraph(graph),
         createdAt: now,
         completeAt: now + Math.max(0, Number(delayMs) || 0),
@@ -596,6 +598,16 @@ export function createMockComfyServer(options = {}) {
 
       if (method === 'POST' && (pathname === '/upload/image' || pathname === '/upload/mask')) {
         await handleUploadImage(req, res);
+        return;
+      }
+
+      const scopedCancelMatch = pathname.match(/^\/api\/jobs\/([^/]+)\/cancel$/);
+      if (method === 'POST' && scopedCancelMatch) {
+        const promptId = decodeURIComponent(scopedCancelMatch[1]);
+        cancelRequests.push({ type: 'scoped', body: { prompt_id: promptId } });
+        const run=runs.get(promptId),cancelled=Boolean(run&&!isComplete(run));
+        if(cancelled){run.cancelled=true;run.completed=true;}
+        json(res, 200, { cancelled });
         return;
       }
 

@@ -816,7 +816,9 @@ test("krea2 and four-view packs keep the base workflow and standalone resource e
     ]);
     assert.equal(index.resources.some((item) => item.id === "krea2_darkbrush_lora"), false);
     assert.equal(index.resources.some((item) => item.id === "krea2_retroanime_lora"), false);
-    assert.equal(index.resources.length, 73);
+    assert.equal(index.resources.length, 76);
+    assert.equal(new Set(index.resources.map((item) => item.id)).size, 76);
+    for (const id of ["image_pe_node", "image_pe_t2i", "image_pe_i2i"]) assert.ok(index.resources.some((item) => item.id === id));
 });
 
 test("moss pack no longer ships Balanced workflows or the local bake resource", () => {
@@ -1451,6 +1453,22 @@ test("packs declare weights and only sha-pinned third-party nodes", () => {
         const optional = new Set(pack.optionalResources || []);
         for (const id of pack.resources || []) {
             const resource = byId.get(id);
+            // Explicit local bundled exception; not a remote third-party install.
+            // The independent payload inventory pins all seven source files.
+            if (pack.id === "prompt-local" && id === "image_pe_node") {
+                assert.ok(optional.has(id));
+                assert.equal(resource.type, "node");
+                assert.equal(resource.autoInstall, false);
+                assert.equal(resource.license, "MIT");
+                assert.equal(resource.bundleDir, "resources/nodes/unpacked/ComfyUI-Qwen-Image-2.1-Prompt-Enhancer");
+                assert.deepEqual(resource.sources, []);
+                const manifest = fs.readFileSync(new URL("../resources/payload.sha256", import.meta.url), "utf8");
+                const lines = manifest.split("\n").filter(line => line.includes(resource.bundleDir + "/"));
+                assert.equal(lines.length, 7);
+                assert.ok(lines.every(line => /^[0-9a-f]{64}  /.test(line)));
+                assert.ok(lines.some(line => line.endsWith("/LICENSE")));
+                continue;
+            }
             assert.notEqual(resource?.type, "node", `${pack.id} lists node ${id}`);
             if (!optional.has(id)) {
                 assert.equal(resource?.type, "pip", `${pack.id} declares ${id} as required; only runtime pip resources may be required`);

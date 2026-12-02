@@ -185,15 +185,20 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
   }
 
   async function submit(workflow, { clientId = randomId("canvas-"), signal, requestId } = {}) {
-    if (executionGate) clientId = randomId("gateway-");
+    if (executionGate) {
+      clientId = randomId("gateway-");
+      // Hash and send the same JSON value even if the caller later mutates
+      // its object while Hive readiness or preview attachment is pending.
+      workflow = JSON.parse(JSON.stringify(workflow));
+    }
     if (previewHub) {
       await previewHub.ensure(clientId).catch(() => false);
     }
-    const send = async () => {
+    const send = async (identity = {}) => {
     const data = await transport("/prompt", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ prompt: workflow, client_id: clientId }),
+      body: JSON.stringify({ prompt: workflow, client_id: clientId, ...identity }),
       signal,
     });
     const nodeErrors = formatNodeErrors(data?.node_errors);
@@ -203,6 +208,7 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
     if (!data?.prompt_id) {
       throw new ComfyUIError(`ComfyUI 未返回 prompt_id：${truncate(JSON.stringify(data), 500)}`, { status: 502, code: "no_prompt_id", details: data });
     }
+    if(identity.prompt_id&&data.prompt_id!==identity.prompt_id)throw new ComfyUIError("ComfyUI returned unexpected prompt ID",{status:502,code:"hive_prompt_identity_mismatch"});
     previewHub?.bindPrompt(clientId, data.prompt_id, { requestId, plan: estimateStepPlan(workflow) });
     return { promptId: data.prompt_id, number: data.number, raw: data };
     };
@@ -248,7 +254,7 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
         timeout: 5000,
         signal,
       });
-      if (executionGate) await executionGate.cancel(activeBase,promptId,send,()=>history(promptId,{observe:false}));
+      if (executionGate) await cancel(promptId,{signal});
       else await send();
     } catch (error) {
       logger?.warn?.(`interrupt failed: ${error.message}`);
@@ -260,9 +266,9 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
   async function cancel(promptId, { signal } = {}) {
     if (executionGate) {
       return executionGate.cancel(activeBase,promptId,async recheck => {
-        await transport("/queue",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({delete:[promptId]}),timeout:5000,signal});
         await recheck();
-        await transport("/interrupt",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({prompt_id:promptId}),timeout:5000,signal});
+        const result=await transport("/api/jobs/"+encodeURIComponent(promptId)+"/cancel",{method:"POST",headers:{"content-type":"application/json"},body:"{}",timeout:5000,signal});
+        if(typeof result?.cancelled!=="boolean")throw new ComfyUIError("Invalid scoped cancel acknowledgement",{status:502,code:"hive_cancel_unconfirmed"});
       },()=>history(promptId,{observe:false}));
     }
     const tasks = [

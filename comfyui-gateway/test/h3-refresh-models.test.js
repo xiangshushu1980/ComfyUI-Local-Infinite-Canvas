@@ -145,6 +145,7 @@ test("refresh keeps installed VDN workflows in /v1/models and never re-opens dow
     const comfy = path.join(temp, "ComfyUI");
     const data = path.join(temp, "data");
     let indexServer;
+    let remoteHits = 0;
     let comfyServer;
     let gateway;
     let server;
@@ -152,11 +153,12 @@ test("refresh keeps installed VDN workflows in /v1/models and never re-opens dow
         await fsp.cp(path.join(root, "workflows"), workflows, { recursive: true });
         await fsp.mkdir(path.join(comfy, "models"), { recursive: true });
         const legacy = legacyIndexForGateway();
-        const byId = new Map(legacy.resources.map((item) => [item.id, item]));
+        const local = readIndex();
+        const byId = new Map(local.resources.map((item) => [item.id, item]));
         const h3Files = ["h3-ref2va-drama-vdn.json", "h3-character-swap-vdn.json", "h3-ref2va-drama.json"].map((file) => path.join(workflows, file));
         const objectInfo = buildObjectInfo(h3Files);
 
-        const indexEndpoint = await startJsonServer((pathname) => (pathname.endsWith("/index.json") ? legacy : undefined));
+        const indexEndpoint = await startJsonServer((pathname) => { remoteHits++; return pathname.endsWith("/index.json") ? legacy : undefined; });
         indexServer = indexEndpoint.server;
         const comfyEndpoint = await startJsonServer((pathname) => {
             if (pathname === "/system_stats") {
@@ -171,10 +173,16 @@ test("refresh keeps installed VDN workflows in /v1/models and never re-opens dow
         });
         comfyServer = comfyEndpoint.server;
 
-        for (const id of RETIRED_IDS.filter((item) => item !== "h3_vdn_node")) {
+        // The independent catalog checks runtime dependencies too. Populate
+        // model/bake references as sparse fixtures and fake installed-runtime
+        // probes; no torch, TensorRT, GPU or real models.
+        const deps = new Set(Object.values(local.packs.find(p => p.id === "h3").workflowDependencies).flat());
+        for (const id of deps) {
             const resource = byId.get(id);
-            await sparseFile(path.join(comfy, "models", ...resource.target.split("/")), resource.size);
+            if (["model", "bake"].includes(resource.type)) await sparseFile(path.join(comfy, "models", ...resource.target.split("/")), resource.size);
         }
+        await fsp.writeFile(path.join(comfy, "main.py"), "# isolated fixture");
+        await fsp.writeFile(path.join(comfy, "python.exe"), "#!/bin/sh\ncase \"$1\" in --version|-V) echo 'Python 3.12.0';; *) case \"$2\" in *'sys.version_info[0]'*) echo 3;; *) echo '2.1.0';; esac;; esac\n", { mode: 0o755 });
 
         gateway = await createGatewayApp({ isolatedMaintenance:true,
             comfyUrl: comfyEndpoint.url,
@@ -193,7 +201,7 @@ test("refresh keeps installed VDN workflows in /v1/models and never re-opens dow
         server = gateway.app.listen(0, "127.0.0.1");
         await new Promise((resolve) => server.once("listening", resolve));
         const baseUrl = `http://127.0.0.1:${server.address().port}`;
-        // 先加载旧远端索引并扫描，建立“已安装 VDN”的基线；随后再 refresh 对比。
+        // Establish installed VDN baseline from the local authoritative catalog, not remote.
         const baselineRefresh = await fetch(`${baseUrl}/api/resources/refresh`, { method: "POST" });
         assert.equal(baselineRefresh.status, 200);
         assert.equal(gateway.setup.status().phase, "ready");
@@ -224,7 +232,9 @@ test("refresh keeps installed VDN workflows in /v1/models and never re-opens dow
         const statusResponse = await fetch(`${baseUrl}/api/resources/status`);
         assert.equal(statusResponse.status, 200);
         const status = await statusResponse.json();
-        assert.equal(status.indexVersion, "2026.10.31-31");
+        assert.equal(status.indexVersion, local.version);
+        assert.equal(status.indexSource, "local");
+        assert.equal(remoteHits, 0);
         assert.equal(status.packs.filter((pack) => pack.id === "krea2-four-view").length, 1);
         assert.equal(status.packs.find((pack) => pack.id === "krea2-four-view").standalone, true);
         const h3 = h3Pack(status);
@@ -262,6 +272,7 @@ test("refresh keeps installed VDN workflows in /v1/models and never re-opens dow
         const missingStatus = await (await fetch(`${baseUrl}/api/resources/status`)).json();
         const missingH3 = h3Pack(missingStatus);
         assert.deepEqual(missingH3.workflowDependencies.map((workflow) => workflow.id), ALL_H3_MODELS);
+        assert.equal(remoteHits, 0);
         for (const id of RETIRED_IDS) {
             assert.equal(missingH3.resourceIds.includes(id), false);
             assert.equal(missingH3.optionalIds.includes(id), false);

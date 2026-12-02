@@ -12,9 +12,9 @@ import {createVideoInterpolator} from "../src/video-interpolation.js";
 import {fakeHiveProvider} from "./fixtures/fake-hive-provider.mjs";
 const G={1:{class_type:"Test",inputs:{}}};
 const err=code=>e=>e.code===code;
-async function fixture(t,{withoutProvider=false,queue,heartbeatMs=30000}={}){
+async function fixture(t,{withoutProvider=false,queue,heartbeatMs=30000,receiptProtocol=false}={}){
  const root=await fs.mkdtemp(path.join(os.tmpdir(),"war169-hive-"));
- let mode="success", count=0;
+ let mode="success", count=0, running=false;
  const writes=[], submitted=new Map();
  const server=http.createServer(async(req,res)=>{
   const chunks=[];for await(const chunk of req)chunks.push(chunk);
@@ -22,9 +22,14 @@ async function fixture(t,{withoutProvider=false,queue,heartbeatMs=30000}={}){
   if(req.method==="POST")writes.push({path:req.url,body:req.url==="/upload/image"?"multipart":JSON.parse(body||"{}")});
   res.setHeader("content-type","application/json");
   if(req.url==="/prompt"){
-   count++;submitted.set("p"+count,JSON.parse(body));
+   count++;const request=JSON.parse(body),id=request.prompt_id||"p"+count;
+   submitted.set(id,request);running=receiptProtocol;
    if(mode==="lost"){req.socket.destroy();return;}
-   res.end(JSON.stringify({prompt_id:"p"+count,number:count,node_errors:{}}));return;
+   res.end(JSON.stringify({prompt_id:mode==="wrongAck"?"foreign":id,number:count,node_errors:{}}));return;
+  }
+  if(req.url.startsWith("/api/jobs/")&&req.url.endsWith("/cancel")){
+   if(mode==="pendingCancel"){running=false;res.end(JSON.stringify({cancelled:true}));return;}
+   running=false;res.end(JSON.stringify(mode==="invalidCancelAck"?{}:{cancelled:true}));return;
   }
   if(req.url==="/upload/image"){res.end(JSON.stringify({name:"fixture.mp4",subfolder:"",type:"input"}));return;}
   if(req.url.startsWith("/view?")){res.setHeader("content-type","video/mp4");res.end("fake-video");return;}
@@ -34,22 +39,33 @@ async function fixture(t,{withoutProvider=false,queue,heartbeatMs=30000}={}){
    if(mode==="oom")item={status:{status_str:"error",completed:false,messages:[["execution_error","CUDA out of memory"]]},outputs:{}};
    if(mode==="optimizer")item.outputs={"4":{text:["subject_definitions: subject\nsummary: summary\nretention_analysis: retained\ndetailed_description: description\noverall_soundscape: ambience\nnon_diegetic_music: none"]}};
    if(mode==="video")item.outputs={"3":{videos:[{filename:"fixture.mp4",type:"output"}]}};
-   const original=submitted.get(id);if(original)item.prompt=[0,id,original.prompt,{client_id:original.client_id},[]];
+   const original=submitted.get(id);if(original)item.prompt=tuple(id);
    if(mode==="wrongHistory"&&item.prompt)item.prompt[3].client_id="foreign";
+   if(mode==="wrongReceipt"&&item.prompt)delete item.prompt[3].canvas_lab_gateway_receipt;
+   if(mode==="drift"&&item.prompt)item.prompt[2]={1:{class_type:"Drift",inputs:{}}};
+   if(!["running","pendingCancel"].includes(mode))running=false;
    if(mode==="badStatus")item.status={status_str:"pending",completed:true};
-   res.end(JSON.stringify(mode==="running"?{}:{[id]:item}));return;
+   res.end(JSON.stringify(["running","pendingCancel"].includes(mode)?{}:{[id]:item}));return;
   }
   res.end("{}");
  });
  await new Promise(r=>server.listen(0,"127.0.0.1",r));
  const base="http://127.0.0.1:"+server.address().port;
- const provider=fakeHiveProvider({baseUrl:base,queue});
+ function tuple(id){
+  const original=submitted.get(id);
+  return [0,id,receiptProtocol?{...structuredClone(original.prompt),1:{...original.prompt[1],inputs:{normalized:1}}}:original.prompt,{client_id:original.client_id,...structuredClone(original.extra_data||{})},[]];
+ }
+ const provider=fakeHiveProvider({baseUrl:base,queue:queue||(async()=>({queue_running:running?[tuple([...submitted.keys()].at(-1))]:[],queue_pending:[]}))});
+ if(receiptProtocol){
+  provider.submissionContract="comfy-receipt-v1";
+  provider.historyAll=async()=>running?{}:Object.fromEntries([...submitted.keys()].map(id=>[id,{prompt:tuple(id),status:{status_str:"success",completed:true}}]));
+ }
  const journal=createExecutionJournal(root);
  const make=()=>createHiveExecutionGate({baseUrl:base,provider:withoutProvider?null:provider,journal,idleGapMs:1,cancelConfirmMs:40,heartbeatMs});
  const gate=make(),client=createComfyClient({baseUrl:base,executionGate:gate,retryAttempts:3,retryDelayMs:1,timeoutMs:200});
  t.after(async()=>{server.closeAllConnections();await new Promise(r=>server.close(r));await fs.rm(root,{recursive:true,force:true});});
- const receipt=(id,overrides={})=>{const q=submitted.get(id);return {prompt:[0,id,q.prompt,{client_id:q.client_id},[]],status:{status_str:"success",completed:true},...overrides};};
- return {gate,client,provider,journal,writes,make,base,receipt,mode:m=>{mode=m;},count:()=>count};
+ const receipt=(id,overrides={})=>{return {prompt:tuple(id),status:{status_str:"success",completed:true},...overrides};};
+ return {gate,client,provider,journal,writes,make,base,receipt,mode:m=>{mode=m;},setRunning:v=>{running=v;},count:()=>count};
 }
 test("missing provider, scope and raw write fail before any POST",async t=>{
  const f=await fixture(t,{withoutProvider:true});
@@ -105,7 +121,7 @@ test("cancel uses only bound prompt, rejects foreign id and unverified scoped ca
   await Promise.all([f.client.cancel(a.promptId),f.client.cancel(a.promptId)]);
   await f.client.history(a.promptId);
  });
- assert.deepEqual(f.writes.filter(x=>x.path!=="/prompt"),[{path:"/queue",body:{delete:["p1"]}},{path:"/interrupt",body:{prompt_id:"p1"}}]);
+ assert.deepEqual(f.writes.filter(x=>x.path!=="/prompt"),[{path:"/api/jobs/p1/cancel",body:{}}]);
 });
 test("unverified cancel and missing terminal never release",async t=>{
  const f=await fixture(t);f.mode("running");f.provider.state.scopedCancel=false;
@@ -135,7 +151,7 @@ test("cancel ACK without history confirmation stays unresolved",async t=>{
  await assert.rejects(f.gate.run({},async()=>{
   const a=await f.client.submit(G);await f.client.cancel(a.promptId);
  }),err("hive_cancel_unconfirmed"));
- assert.equal(f.writes.length,3);assert.ok(f.provider.live());assert.equal(f.journal.unresolved()[0].state,"reconcile");
+ assert.equal(f.writes.length,2);assert.ok(f.provider.live());assert.equal(f.journal.unresolved()[0].state,"reconcile");
 });
 test("heartbeat failure blocks further submits and release",async t=>{
  const f=await fixture(t,{heartbeatMs:5});
@@ -253,4 +269,113 @@ test("unattested asynchronous free is denied before acquisition and blocks overl
   allow(true);await free;
  });
  assert.deepEqual(f.writes.map(w=>w.path),["/free"]);
+});
+
+test("current Comfy receipt contract keeps original graph hash and pins backend accepted graph",async t=>{
+ const f=await fixture(t,{receiptProtocol:true});
+ await f.gate.run({},async()=>{
+  const a=await f.client.submit(G);
+  const request=f.writes[0].body,receipt=request.extra_data.canvas_lab_gateway_receipt;
+  assert.match(request.prompt_id,/^[0-9a-f-]{36}$/);
+  assert.equal(a.promptId,request.prompt_id);
+  assert.match(receipt.nonce,/^[0-9a-f-]{36}$/);
+  assert.equal(f.journal.unresolved()[0].attempts[0].workflowSha256,receipt.requestGraphSha256);
+  const h=await f.client.history(a.promptId);
+  assert.equal(h.prompt[2][1].inputs.normalized,1);
+  const attempt=f.journal.unresolved()[0].attempts[0];
+  assert.equal(attempt.state,"terminal");assert.notEqual(attempt.acceptedGraphSha256,attempt.workflowSha256);
+ });
+ assert.equal(f.journal.unresolved().length,0);
+});
+test("receipt graph drift after first observation blocks terminal settlement",async t=>{
+ const f=await fixture(t,{receiptProtocol:true});
+ await assert.rejects(f.gate.run({},async()=>{
+  const a=await f.client.submit(G);
+  await f.client.history(a.promptId);
+  f.mode("drift");await assert.rejects(f.client.history(a.promptId),err("hive_history_identity_mismatch"));
+ }),err("hive_terminal_unconfirmed"));
+ assert.equal(f.journal.unresolved()[0].state,"reconcile");
+ assert.equal(f.provider.calls.includes("release"),false);
+});
+for(const mode of ["wrongAck","wrongReceipt"]){
+ test("current receipt "+mode+" fails closed",async t=>{
+  const f=await fixture(t,{receiptProtocol:true});f.mode(mode);
+  await assert.rejects(f.gate.run({},async()=>{
+   const a=await f.client.submit(G);
+   await f.client.history(a.promptId);
+  }),err(mode==="wrongAck"?"hive_prompt_identity_mismatch":"hive_history_identity_mismatch"));
+  assert.ok(f.provider.live());assert.equal(f.count(),1);
+  assert.equal(f.provider.calls.includes("release"),false);
+ });
+}
+test("lost response recovers only preassigned id and receipt, no repeat submit",async t=>{
+ const f=await fixture(t,{receiptProtocol:true});f.mode("lost");
+ await assert.rejects(f.gate.run({},()=>f.client.submit(G)),err("comfy_unreachable"));
+ const request=f.writes[0].body;
+ assert.equal(f.journal.unresolved()[0].attempts[0].expectedPromptId,request.prompt_id);
+ f.setRunning(false);
+ assert.equal((await f.make().recoverInFlight({pollMs:1})).state,"released");
+ assert.equal(f.count(),1);assert.equal(f.provider.live(),null);
+});
+test("scoped cancel only writes exact owned jobs endpoint and verifies terminal receipt",async t=>{
+ const f=await fixture(t,{receiptProtocol:true});
+ await f.gate.run({},async()=>{
+  const a=await f.client.submit(G);
+  await f.client.interrupt(a.promptId);
+ });
+ assert.deepEqual(f.writes.slice(1),[{path:"/api/jobs/"+f.writes[0].body.prompt_id+"/cancel",body:{}}]);
+ assert.equal(f.provider.live(),null);
+});
+for(const mode of ["pendingCancel","invalidCancelAck"]){
+ test("scoped cancel "+mode+" never treats ACK as terminal",async t=>{
+  const f=await fixture(t,{receiptProtocol:true});f.mode(mode);
+  await assert.rejects(f.gate.run({},async()=>{
+   const a=await f.client.submit(G);await f.client.cancel(a.promptId);
+  }),err("hive_cancel_unconfirmed"));
+  assert.ok(f.provider.live());assert.equal(f.provider.calls.includes("release"),false);
+  assert.equal(f.writes.length,2);
+ });
+}
+test("scoped cancel requires exact owned queue tuple before dispatch",async t=>{
+ const f=await fixture(t,{receiptProtocol:true});
+ await assert.rejects(f.gate.run({},async()=>{
+  const a=await f.client.submit(G);
+  f.setRunning(false);
+  await assert.rejects(f.client.cancel(a.promptId),err("hive_cancel_identity_unproven"));
+ }),err("hive_terminal_unconfirmed"));
+ assert.equal(f.writes.length,1);
+});
+
+test("recovery pins observed accepted graph and rejects later changed graph with same receipt",async t=>{
+ const f=await fixture(t,{receiptProtocol:true});f.mode("lost");
+ await assert.rejects(f.gate.run({},()=>f.client.submit(G)),err("comfy_unreachable"));
+ const id=f.writes[0].body.prompt_id;
+ const controller=new AbortController(),states=[];
+ const gate=f.make();
+ await assert.rejects(gate.recoverInFlight({pollMs:1,signal:controller.signal,onStatus:s=>{
+  states.push(s.state);
+  if(s.state==="original_execution_in_flight"){
+   assert.ok(f.journal.unresolved()[0].attempts[0].acceptedGraphSha256);
+   f.setRunning(false);
+   f.provider.historyAll=async()=>{const h=f.receipt(id);h.prompt[2]={1:{class_type:"Changed",inputs:{}}};return {[id]:h};};
+  }else if(s.state==="awaiting_exact_evidence")controller.abort();
+ }}),err("hive_recovery_interrupted"));
+ assert.deepEqual(states,["original_execution_in_flight","awaiting_exact_evidence"]);
+ assert.equal(f.provider.calls.includes("release"),false);
+ assert.equal(f.count(),1);
+});
+
+test("unverified real receipt contract blocks before lease acquisition and before prompt",async t=>{
+ const f=await fixture(t,{receiptProtocol:true});
+ f.provider.submissionContractFor=async()=>null;
+ await assert.rejects(f.gate.run({},()=>f.client.submit(G)),err("hive_submission_contract_unverified"));
+ assert.equal(f.count(),0);assert.equal(f.provider.calls.includes("acquire"),false);
+ assert.equal(f.journal.unresolved().length,0);
+});
+test("receipt attestation lost between acquire and dispatch prevents any prompt",async t=>{
+ const f=await fixture(t,{receiptProtocol:true});let calls=0;
+ f.provider.submissionContractFor=async()=>++calls===1?"comfy-receipt-v1":null;
+ await assert.rejects(f.gate.run({},()=>f.client.submit(G)),err("hive_submission_contract_unverified"));
+ assert.equal(f.count(),0);assert.equal(f.provider.calls.filter(x=>x==="acquire").length,1);
+ assert.equal(f.provider.live(),null);
 });

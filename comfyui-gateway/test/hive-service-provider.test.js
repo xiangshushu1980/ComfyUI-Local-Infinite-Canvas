@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {test} from "node:test";
 import {createHiveServiceProvider} from "../src/hive-service-provider.js";
 const base="http://127.0.0.1:8188",id="11111111-1111-4111-8111-111111111111",owner="canvas-lab-gateway-22222222-2222-4222-8222-222222222222";
-function fixture(){
+function fixture(verifiers={}){
  const state={invocation:"a".repeat(32),pid:"44",group:"/user.slice/comfyui.service",listenerGroup:"/user.slice/comfyui.service",lease:null,conflict:false,eligible:true,endpoint:base};
  const calls=[];
  const request=async(url,init)=>{
@@ -28,12 +28,12 @@ function fixture(){
   throw Error("unexpected executable");
  };
  const readText=async(file)=>file==="/fake/config.json"?JSON.stringify({schemaVersion:1,services:{comfyui:{endpoint:state.endpoint,lifecycle:{provider:"hive0",key:"comfy"},resources:["gpu:0"]}}}):"0::"+state.listenerGroup+"\n";
- const provider=createHiveServiceProvider({baseUrl:base,readinessConfig:"/fake/config.json",cliPath:"/fake/hive-resource",request,execute,readText});
+ const provider=createHiveServiceProvider({baseUrl:base,readinessConfig:"/fake/config.json",cliPath:"/fake/hive-resource",request,execute,readText,...verifiers});
  return {provider,state,calls};
 }
 test("existing Hive protocol acquires real-service owner, verifies occupancy and releases",async()=>{
  const {provider,calls}=fixture();
- assert.match(await provider.instance(),/\|44$/);assert.equal(await provider.eligible(),true);assert.equal(await provider.canCancelScoped(),false);
+ assert.match(await provider.instance(),/\|44$/);assert.equal(await provider.eligible(),true);assert.equal(await provider.canCancelScoped(await provider.instance()),false);
  const lease=await provider.acquire({owner,resource:"gpu:0"});assert.equal(lease.id,id);assert.equal((await provider.lookup(id)).owner,owner);
  await provider.heartbeat(id);await provider.release(id);assert.equal(await provider.lookup(id),null);
  const post=calls.find(x=>x.url?.endsWith("/api/leases"));assert.equal(post.body.owner,owner);assert.deepEqual(post.body.resources,["gpu:0"]);
@@ -51,4 +51,24 @@ test("definite Hive resource conflict, denied owner, unavailable readiness",asyn
  await assert.rejects(provider.acquire({owner:"fake-agent-thread",resource:"gpu:0"}),/Invalid Gateway run identity/);
  state.eligible=false;assert.equal(await provider.eligible(),false);
  assert.equal(calls.filter(x=>x.method==="POST").length,1);
+});
+
+test("real adapter never advertises receipt or cancel contract by default",async()=>{
+ const {provider,calls}=fixture(),instance=await provider.instance();
+ assert.equal(await provider.submissionContractFor(instance),null);
+ assert.equal(await provider.canCancelScoped(instance),false);
+ assert.equal(await provider.canConfirmFree(),false);
+ assert.equal(calls.filter(x=>x.method==="POST").length,0);
+});
+test("verified receipt contract and cancel require exact instance plus explicit non-reuse proof",async()=>{
+ const f=fixture({verifyReceiptContract:async()=>true,verifyScopedCancel:async()=>true});
+ const initial=await f.provider.instance();
+ assert.equal(await f.provider.submissionContractFor(initial),"comfy-receipt-v1");
+ assert.equal(await f.provider.canCancelScoped(initial),false);
+ const g=fixture({verifyReceiptContract:async()=>true,verifyScopedCancel:async()=>true,verifyExclusivePromptIds:async()=>true});
+ const instance=await g.provider.instance();
+ assert.equal(await g.provider.canCancelScoped(instance),true);
+ g.state.invocation="c".repeat(32);
+ assert.equal(await g.provider.submissionContractFor(instance),null);
+ assert.equal(await g.provider.canCancelScoped(instance),false);
 });

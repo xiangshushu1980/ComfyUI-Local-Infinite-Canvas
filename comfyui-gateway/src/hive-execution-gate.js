@@ -60,7 +60,14 @@ export function createHiveExecutionGate({provider=null,journal,baseUrl,now=Date.
     run.record.state="acquiring";persist(run);
     try{
       run.record.instance=await provider.instance();
-      if(!run.record.instance || !(await provider.eligible()))throw error("hive_not_eligible");
+      if(!run.record.instance)throw error("hive_not_eligible");
+      if(typeof provider.submissionContractFor==="function"){
+        // Real providers may not fall back to the old protocol on unknown
+        // deployment capabilities. Reject before requesting a lease.
+        run.record.submissionContract=await provider.submissionContractFor(run.record.instance);
+        if(run.record.submissionContract!=="comfy-receipt-v1")throw error("hive_submission_contract_unverified");
+      }
+      if(!(await provider.eligible()))throw error("hive_not_eligible");
       if(!idle(await provider.queue()))throw error("hive_queue_busy");
       // Acquisition may succeed even if the response is lost: retain receipt and block.
       run.record.state="acquire_intent";persist(run);
@@ -125,11 +132,23 @@ export function createHiveExecutionGate({provider=null,journal,baseUrl,now=Date.
     try{
       await acquire(r);await twoIdle(r,base);await verify(r,base);
       const attempt={ordinal:r.record.attempts.length+1,state:"intent",clientId,requestId:requestId||null,intentAt:new Date(now()).toISOString(),workflowSha256:graphHash(workflow),graphHashVersion:2};
+      // Only the explicitly configured current ComfyUI protocol supports
+      // client-assigned IDs and echoed extra_data receipts. Old journals and
+      // legacy fixtures keep exact graph matching, with no automatic upgrade.
+      const contract=typeof provider.submissionContractFor==="function"
+        ?await provider.submissionContractFor(r.record.instance)
+        :provider.submissionContract;
+      if(typeof provider.submissionContractFor==="function"&&contract!=="comfy-receipt-v1")throw error("hive_submission_contract_unverified");
+      if(contract==="comfy-receipt-v1"){
+        attempt.graphHashVersion=3;
+        attempt.expectedPromptId=randomUUID();
+        attempt.receipt={version:1,nonce:randomUUID(),requestGraphSha256:attempt.workflowSha256};
+      }
       r.record.attempts.push(attempt);persist(r);
       try{
         await verify(r,base);
-        const result=await send();
-        if(typeof result?.promptId!=="string"||!result.promptId||prompts.has(result.promptId))throw error("hive_missing_or_duplicate_prompt");
+        const result=await send(attempt.receipt?{prompt_id:attempt.expectedPromptId,extra_data:{canvas_lab_gateway_receipt:structuredClone(attempt.receipt)}}:undefined);
+        if(typeof result?.promptId!=="string"||!result.promptId||prompts.has(result.promptId)||(attempt.expectedPromptId&&result.promptId!==attempt.expectedPromptId))throw error("hive_missing_or_duplicate_prompt");
         attempt.promptId=result.promptId;attempt.state="submitted";prompts.set(result.promptId,{r,attempt});persist(r);
         return result;
       }catch(e){
@@ -139,17 +158,42 @@ export function createHiveExecutionGate({provider=null,journal,baseUrl,now=Date.
   }
   function matchingHistory(a,id,h){
     const p=h?.prompt;
-    if(!Array.isArray(p)||p[1]!==id||p[3]?.client_id!==a.clientId||!p[2]||typeof p[2]!=="object")return false;
+    if(!Array.isArray(p)||p[1]!==id||p[3]?.client_id!==a.clientId||!p[2]||typeof p[2]!=="object"||Array.isArray(p[2]))return false;
+    if(a.graphHashVersion===3){
+      const receipt=p[3]?.canvas_lab_gateway_receipt;
+      // The receipt establishes provenance at the trusted instance, not
+      // semantic equivalence of the submitted and normalized graphs.
+      return id===a.expectedPromptId&&(!a.promptId||a.promptId===id)&&
+        a.receipt?.version===1&&a.receipt.requestGraphSha256===a.workflowSha256&&
+        typeof a.receipt.nonce==="string"&&a.receipt.nonce.length>0&&
+        receipt?.version===1&&receipt.nonce===a.receipt.nonce&&
+        receipt.requestGraphSha256===a.workflowSha256&&
+        (!a.acceptedGraphSha256||graphHash(p[2])===a.acceptedGraphSha256);
+    }
     const sha=a.graphHashVersion===2?graphHash(p[2]):createHash("sha256").update(JSON.stringify(p[2])).digest("hex");
     return sha===a.workflowSha256;
+  }
+  function rememberAcceptedGraph(a,tuple){
+    if(a.graphHashVersion===3)a.acceptedGraphSha256=graphHash(tuple[2]);
   }
   async function observeHistory(promptId,history,{cancel=false}={}){
 
     const found=prompts.get(promptId);
     if(!found||!terminal(history))return;
     if(!cancel&&context.getStore()!==found.r)return;
-    if(!matchingHistory(found.attempt,promptId,history))throw error("hive_history_identity_mismatch");
+    const verifyHistory=()=>{
+      if(!matchingHistory(found.attempt,promptId,history)){
+        found.r.record.state="reconcile";
+        found.r.record.reason="hive_history_identity_mismatch";persist(found.r);
+        throw error("hive_history_identity_mismatch");
+      }
+    };
+    verifyHistory();
     await verify(found.r,baseUrl);
+    // Recheck after async instance verification, in case a concurrent
+    // observation has already pinned the accepted graph.
+    verifyHistory();
+    rememberAcceptedGraph(found.attempt,history.prompt);
     found.attempt.state="terminal";
     found.attempt.terminalStatus=history.status;
     found.attempt.historySha256=createHash("sha256").update(JSON.stringify(history)).digest("hex");
@@ -174,9 +218,18 @@ export function createHiveExecutionGate({provider=null,journal,baseUrl,now=Date.
     if(found.cancelPromise)return found.cancelPromise;
     found.cancelPromise=(async()=>{
       await verify(r,base);
-      if(!await provider.canCancelScoped())throw error("hive_scoped_cancel_unverified");
+      if(!await provider.canCancelScoped(r.record.instance))throw error("hive_scoped_cancel_unverified");
       await verify(r,base);
       if(attempt.cancelIntent)throw error("hive_cancel_unconfirmed");
+      if(attempt.graphHashVersion===3){
+        const q=await provider.queue();
+        if(!Array.isArray(q?.queue_running)||!Array.isArray(q?.queue_pending))throw error("hive_cancel_identity_unproven");
+        const candidates=[...q.queue_running,...q.queue_pending].filter(p=>p?.[1]===promptId||p?.[3]?.client_id===attempt.clientId);
+        if(candidates.length!==1||!matchingHistory(attempt,promptId,{prompt:candidates[0]}))throw error("hive_cancel_identity_unproven");
+        await verify(r,base);
+        if(!matchingHistory(attempt,promptId,{prompt:candidates[0]}))throw error("hive_cancel_identity_unproven");
+        rememberAcceptedGraph(attempt,candidates[0]);
+      }
       attempt.cancelIntent={state:"intent"};persist(r);
       try{await verify(r,base);await send(()=>verify(r,base));}
       catch(e){r.record.state="reconcile";r.record.reason="hive_cancel_unconfirmed";persist(r);throw e;}
@@ -240,6 +293,7 @@ export function createHiveExecutionGate({provider=null,journal,baseUrl,now=Date.
         const matches=Object.entries(history).filter(([,h])=>h?.prompt?.[3]?.client_id===a.clientId);
         if(matches.length!==1||!matchingHistory(a,...matches[0])||!terminal(matches[0][1])||(a.promptId&&a.promptId!==matches[0][0]))throw error("hive_reconcile_unproven");
         const [id,h]=matches[0];
+        rememberAcceptedGraph(a,h.prompt);
         a.promptId=id;a.state="terminal";a.terminalStatus=h.status;
         a.historySha256=createHash("sha256").update(JSON.stringify(h)).digest("hex");
       }
@@ -364,10 +418,14 @@ export function createHiveExecutionGate({provider=null,journal,baseUrl,now=Date.
           const ids=new Set([...matches.map(([id])=>id),...pending.map(p=>p[1])]);
           if(ids.size>1||(a.promptId&&ids.size&&!ids.has(a.promptId))||
              matches.some(([id,v])=>!matchingHistory(a,id,v))||
-             pending.some(p=>typeof p[1]!=="string"||!p[1]||!matchingHistory(a,p[1],{prompt:p}))){
+             pending.some(p=>typeof p[1]!=="string"||!p[1]||!matchingHistory(a,p[1],{prompt:p}))||
+             (a.graphHashVersion===3&&matches.length===1&&pending.length===1&&graphHash(matches[0][1].prompt[2])!==graphHash(pending[0][2]))){
             uncertain=true;allTerminal=false;continue;
           }
-          if(ids.size===1)a.promptId=[...ids][0];
+          if(ids.size===1){
+            a.promptId=[...ids][0];
+            rememberAcceptedGraph(a,matches[0]?.[1]?.prompt||pending[0]);
+          }
           if(pending.length)ownedQueue.add(pending[0]);
           if(matches.length===1&&terminal(matches[0][1])){
             if(pending.length)allTerminal=false;
