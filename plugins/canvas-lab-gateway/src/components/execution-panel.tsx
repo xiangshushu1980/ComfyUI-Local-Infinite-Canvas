@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { CanvasNodeContext, CanvasNodeContentProps } from '@infinite-canvas/plugin-sdk';
 import { Button } from '@infinite-canvas/plugin-sdk/ui/button';
-import { executeMock, resumeMock, cancelMock, ownsRun, isRunLocked, runOf, sourceOf, type SourceRef } from '../api/execution';
+import { executeMock, resumeMock, cancelMock, ownsRun, isRunLocked, runOf, sourceOf, selectedOutput, exportSelected, copyConfiguration, type SourceRef } from '../api/execution';
 import type { WorkflowConfig,FreeConfig } from '../api/request-plan';
 
 export function ResultContent({ctx}:CanvasNodeContentProps) {
-    const run=runOf(ctx.node),output=run?.phase==='completed'&&run.nodeId===ctx.node.id&&run.projectId===ctx.getSnapshot().projectId?run.outputs?.[0]:undefined;
+    const run=runOf(ctx.node),output=selectedOutput(ctx.node,ctx.getSnapshot().projectId);
     const attachment=ctx.node.metadata?.attachments?.find(a=>a.slot===output?.slot);
     const [preview,setPreview]=useState('');
     useEffect(()=>{
@@ -31,6 +31,9 @@ export function ExecutionPanel({ctx,config,disabled}:{ctx:CanvasNodeContext;conf
     const [message,setMessage]=useState('');
     const [busy,setBusy]=useState(false);
     const [cancelling,setCancelling]=useState(false);
+    const [localBusy,setLocalBusy]=useState(false);
+    const selected=node?selectedOutput(node,snap.projectId):undefined;
+    const localAction=(fn:()=>Promise<unknown>,success:string)=>{setLocalBusy(true);void fn().then(()=>setMessage(success)).catch(e=>setMessage(String(e))).finally(()=>setLocalBusy(false));};
     const [frame,setFrame]=useState<Blob|null>(null);
     const [frameUrl,setFrameUrl]=useState('');
     useEffect(()=>{
@@ -51,11 +54,18 @@ export function ExecutionPanel({ctx,config,disabled}:{ctx:CanvasNodeContext;conf
         {refs.map((r,i)=><div key={r.nodeId} className="flex items-center gap-1"><span className="flex-1 truncate">{i+1}. {r.title} · {r.kind}</span><Button size="sm" variant="ghost" disabled={busy||!!isRunLocked(run)} onClick={()=>setRefs(rs=>rs.filter(x=>x.nodeId!==r.nodeId))}>移除 {i+1}</Button></div>)}
         {foreign&&<p role="alert">此节点的执行回执属于其他节点或项目，不能查询、取消或复用。</p>}
         {run&&<p>任务状态：{run.phase}{run.taskId?' · '+run.taskId:''}{run.progress!==undefined?' · '+Math.round(run.progress*100)+'%':''}</p>}
-        {run?.phase==='completed'&&<p>已保存 {run.outputs?.length} 个结果</p>}
+        {run?.phase==='completed'&&!foreign&&<p>已保存 {run.outputs?.length} 个结果</p>}
+        {selected&&<>
+            <label>当前结果<select aria-label="Gateway 当前结果" className="w-full border bg-background" value={selected.slot} disabled={busy||localBusy} onChange={e=>{const slot=e.target.value;localAction(async()=>{await ctx.updateMetadata({gatewaySelectedSlot:slot});await ctx.plugin.canvas().flush();},'已选择结果');}}>
+                {run?.outputs?.map((o,i)=><option key={o.slot} value={o.slot}>结果 {i+1} · {o.kind}</option>)}
+            </select></label>
+            <Button variant="outline" disabled={busy||localBusy} onClick={()=>localAction(()=>exportSelected(ctx,selected.slot),'已生成原生素材节点')}>将当前结果转为素材节点</Button>
+        </>}
+        <Button variant="outline" disabled={localBusy||disabled||busy} onClick={()=>localAction(()=>copyConfiguration(ctx,config,refs),'已新建配置副本')}>新建配置副本</Button>
         {run?.error&&<p role="alert">{run.error}</p>}
         <p role="status">{message}</p>
         {frameUrl&&!foreign&&run?.phase==='queued'&&<img alt="Gateway 实时预览" className="w-full max-h-40 object-contain" src={frameUrl}/>}
-        <Button disabled={disabled||busy||!!isRunLocked(run)||!!(run&&!ownsRun(ctx,run))} onClick={()=>{
+        <Button disabled={disabled||busy||localBusy||!!isRunLocked(run)||!!(run&&!ownsRun(ctx,run))} onClick={()=>{
             if(inFlight.current)return;inFlight.current=true;setBusy(true);setMessage('');
             void executeMock(ctx,config,refs,setMessage,setFrame).catch(e=>setMessage(String(e))).finally(()=>{inFlight.current=false;setBusy(false);});
         }}>{run?.phase==='failed'||run?.phase==='cancelled'?'显式重试':'执行隔离模拟'}</Button>

@@ -1,4 +1,5 @@
 import type { CanvasNodeContext, ReadonlyCanvasNode } from '@infinite-canvas/plugin-sdk';
+import { canvasImportMedia } from '@infinite-canvas/plugin-sdk/builtin';
 import { endpointKey, GatewayClient, localEndpoint } from './client';
 import { planWorkflow, planFree, type WorkflowConfig, type FreeConfig, type Media } from './request-plan';
 
@@ -164,4 +165,36 @@ async function submit(ctx:CanvasNodeContext,config:WorkflowConfig|FreeConfig,ref
         }
         throw e;
     }
+}
+
+// Selection is a slot within the latest completed, owned run; old attachments
+// remain retained but are not automatically reinterpreted as current results.
+export function selectedOutput(n:ReadonlyCanvasNode,projectId:string){
+    const run=runOf(n);
+    if(run?.phase!=='completed'||run.projectId!==projectId||run.nodeId!==n.id)return undefined;
+    return run.outputs?.find(o=>o.slot===n.metadata?.gatewaySelectedSlot)??run.outputs?.[0];
+}
+export async function exportSelected(ctx:CanvasNodeContext,slot:string){
+    const n=ctx.getNode(ctx.node.id),run=runOf(n);
+    if(!n||!run||run.phase!=='completed'||!ownsRun(ctx,run))throw Error('没有属于本节点的完成结果');
+    const output=run.outputs?.find(o=>o.slot===slot),attachment=n.metadata?.attachments?.find(a=>a.slot===slot);
+    if(!output||!attachment)throw Error('结果附件不存在');
+    const signal=AbortSignal.any([ctx.plugin.signal,ctx.scope.signal]);
+    const blob=await ctx.media.read(attachment.storageKey,undefined,signal);
+    if(blob.size!==output.bytes||blob.type!==output.mime||await digest(blob)!==output.sha256)throw Error('结果附件校验失败');
+    const latest=owner(ctx,run);
+    if(runOf(latest)?.phase!=='completed'||latest.metadata?.attachments?.find(a=>a.slot===slot)?.storageKey!==attachment.storageKey)throw Error('结果已变化');
+    const extension=output.kind==='video'?'mp4':blob.type==='image/jpeg'?'jpg':blob.type==='image/webp'?'webp':'png';
+    const file=new File([blob],'Gateway-'+run.runId.slice(0,8)+'-'+(run.outputs!.findIndex(o=>o.slot===slot)+1)+'.'+extension,{type:blob.type});
+    return ctx.commands.execute(canvasImportMedia,{sourceNodeId:n.id,files:[file]},{scope:ctx.scope,signal});
+}
+export async function copyConfiguration(ctx:CanvasNodeContext,config:WorkflowConfig|FreeConfig,refs:SourceRef[]){
+    const n=ctx.getNode(ctx.node.id);
+    if(!n||n.type!==ctx.node.type)throw Error('源节点不存在');
+    const id=n.type+'-'+crypto.randomUUID();
+    const metadata=JSON.parse(JSON.stringify({...('modelId'in config?{gatewayConfig:config}:{gatewayFreeConfig:config}),gatewayRefs:refs}));
+    const receipt=await ctx.transact([{type:'add_node',node:{id,type:n.type,title:n.title+' · 配置副本',position:{x:n.position.x+n.width+48,y:n.position.y+48},width:n.width,height:n.height,metadata}}]);
+    await ctx.plugin.canvas().flush();
+    if(!receipt.nodes.some(x=>x.id===id&&!runOf(x)))throw Error('配置副本回执异常');
+    return id;
 }
