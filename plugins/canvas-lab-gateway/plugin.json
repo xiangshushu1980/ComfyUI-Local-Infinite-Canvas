@@ -1,0 +1,5 @@
+{
+  "name": "Canvas Lab Gateway",
+  "description": "本地 ComfyUI 工作流发现、配置及自由工作流管理；本阶段不执行生成。",
+  "author": "Canvas Lab"
+}

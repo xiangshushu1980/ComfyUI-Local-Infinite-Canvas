@@ -1,0 +1,81 @@
+import { useEffect, useState } from 'react';
+import { Workflow } from 'lucide-react';
+import type { CanvasNodeDefinition, CanvasNodePanelProps } from '@infinite-canvas/plugin-sdk';
+import { Button } from '@infinite-canvas/plugin-sdk/ui/button';
+import { Input } from '@infinite-canvas/plugin-sdk/ui/input';
+import { Textarea } from '@infinite-canvas/plugin-sdk/ui/textarea';
+import { familyLoras, type Schema, type Value, type Parameter } from '../api/client';
+import { useCatalog } from '../components/use-catalog';
+
+type Config = { modelId: string; workflowId: string; variant: string; params: Record<string, Value>; loras: string[] };
+const empty: Config = { modelId: '', workflowId: '', variant: '', params: {}, loras: [] };
+const selectClass = 'w-full rounded-md border bg-background px-2 py-1';
+function Panel({ ctx, onClose }: CanvasNodePanelProps) {
+    const { catalog, client, loading, error, refresh } = useCatalog(ctx.plugin);
+    const [config, setConfig] = useState<Config>(() => (ctx.node.metadata?.gatewayConfig as Config | undefined) ?? empty);
+    const [loaded, setLoaded] = useState<{ modelId: string; schema: Schema } | null>(null);
+    const [message, setMessage] = useState('');
+    const [saving, setSaving] = useState(false);
+    const model = catalog?.models.find(m => m.id === config.modelId);
+    const workflow = catalog?.workflows.find(w => w.id === model?.metadata.workflowId);
+    useEffect(() => {
+        let active = true;
+        setLoaded(null);
+        if (client && model) void client.schema(model.metadata.workflowId).then(({schema}) => {
+            if (active) setLoaded({ modelId: model.id, schema });
+        }).catch(e => { if (active) setMessage(String(e)); });
+        return () => { active = false; };
+    }, [client, model]);
+    const schema = loaded?.modelId === config.modelId ? loaded.schema : null;
+    const change = (key: string, value: Value) => setConfig(c => ({ ...c, params: { ...c.params, [key]: value } }));
+    const params: Parameter[] = schema ? [...model!.metadata.parameters, ...schema.fields.filter(f => !model!.metadata.parameters.some(p => p.key === f.key)).map(f => ({ key: f.key, default: f.default, type: f.key === 'prompt' || f.key === 'negative' ? 'textarea' : typeof f.default === 'number' || f.random ? 'number' : 'text' }))] : [];
+    const variants = schema?.variantModes ?? [];
+    const variantValid = !variants.length || Boolean(config.variant && workflow?.availability.variants?.[config.variant]?.available);
+    const loras = schema && catalog ? familyLoras(schema, catalog.loras) : [];
+    const available = Boolean(schema && workflow?.availability.available && model?.metadata.availability.available && variantValid);
+    return <div data-canvas-no-zoom className="space-y-2 p-3 max-h-96 overflow-auto text-sm">
+        <Button size="sm" variant="outline" onClick={refresh} disabled={loading || saving}>刷新参数</Button>
+        {loading && <p>正在读取工作流…</p>}{error && <p role="alert">{error}</p>}
+        <label>可见模型<select aria-label="可见模型" className={selectClass} value={config.modelId} onChange={e => {
+            const selected = catalog?.models.find(m => m.id === e.target.value);
+            setConfig({ ...empty, modelId: selected?.id ?? '', workflowId: selected?.metadata.workflowId ?? '' }); setMessage('');
+        }}><option value="">请选择</option>
+            {config.modelId && !model && <option value={config.modelId}>{config.modelId}（不可用）</option>}
+            {catalog?.models.map(m => <option key={m.id} value={m.id}>{m.metadata.label}</option>)}
+        </select></label>
+        {schema && <>
+            <p>{schema.label} · {workflow?.availability.available ? '可用' : '不可用'}</p>
+            {variants.length > 0 && <label>模式<select aria-label="模式" className={selectClass} value={config.variant} onChange={e => setConfig(c => ({...c, variant:e.target.value}))}>
+                <option value="">请选择</option>
+                {variants.map(v => <option key={v} value={v} disabled={!workflow?.availability.variants?.[v]?.available}>{schema.variantLabels[v] || v}{workflow?.availability.variants?.[v]?.available ? '' : '（不可用）'}</option>)}
+            </select></label>}
+            {params.map(p => {
+                const v = config.params[p.key] ?? p.default ?? '';
+                return <label key={p.key} className="block">{p.label || p.key}
+                    {p.options?.length ? <select aria-label={p.key} className={selectClass} value={String(v)} onChange={e => change(p.key, p.options!.find(o => String(o) === e.target.value) ?? e.target.value)}>
+                        <option value="">未设置</option>{p.options.map(o => <option key={String(o)} value={String(o)}>{String(o)}</option>)}
+                    </select> : p.type === 'textarea' ? <Textarea aria-label={p.key} value={String(v)} onChange={e => change(p.key,e.target.value)} /> :
+                    <Input aria-label={p.key} type={p.type === 'number' ? 'number' : 'text'} min={p.min} max={p.max} step={p.step} value={String(v)} onChange={e => change(p.key,p.type === 'number' && e.target.value !== '' ? e.target.valueAsNumber : e.target.value)} />}
+                    {p.description && <span className="text-muted-foreground">{p.description}</span>}
+                </label>;
+            })}
+            {schema.lora && <fieldset><legend>工作流 LoRA</legend>{loras.map(name => <label key={name} className="block break-all">
+                <input type="checkbox" checked={config.loras.includes(name)} onChange={e => setConfig(c => ({ ...c, loras: e.target.checked ? [...c.loras, name] : c.loras.filter(n => n !== name) }))} /> {name}
+            </label>)}</fieldset>}
+        </>}
+        <p role="status">{message}</p>
+        <Button disabled={!available || saving || config.loras.some(l => !loras.includes(l))} onClick={() => {
+            setSaving(true); setMessage('');
+            void ctx.updateMetadata({ gatewayConfig: { ...config, params: Object.fromEntries(params.map(p => [p.key, config.params[p.key] ?? p.default]).filter(([,v]) => v !== undefined)) } }).then(async () => { await ctx.plugin.canvas().flush(); setMessage('已保存配置'); }).catch(e => setMessage(String(e))).finally(() => setSaving(false));
+        }}>保存工作流配置</Button>
+        <Button variant="ghost" onClick={onClose}>关闭</Button>
+        <p className="text-muted-foreground">仅配置，不执行生成。</p>
+    </div>;
+}
+export const workflowNode: CanvasNodeDefinition = {
+    type: 'canvas-lab-gateway:workflow', title: 'Gateway 工作流', icon: <Workflow size={16} />,
+    description: '配置本地 ComfyUI 工作流', defaultSize: { width: 260, height: 120 },
+    defaultMetadata: { gatewayConfig: empty },
+    Content: ({ ctx }) => <div style={{ color: ctx.theme.node.text }}><p>Gateway 工作流</p><p>{(ctx.node.metadata?.gatewayConfig as Config | undefined)?.modelId || '尚未配置'}</p></div>,
+    Panel, onDoubleClick: ctx => { ctx.openPanel(); return true; },
+};
