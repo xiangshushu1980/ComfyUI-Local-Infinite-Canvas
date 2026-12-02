@@ -1,0 +1,5 @@
+721da935152216a494164d4281efe9c3f7ccf5138c3746cec331e8fc1a0f38da  phase_b_gate_rules.py
+1960e39f713180e7cfdbeb48cc2f965a43daaba303488d14a2f3dd1dad11e11f  raw_ijson_gate.py
+77c883e89633be18f5513d78b414f769ece61ff819cd860b48eb3f407f6bee32  verify-d-jcs1.py
+338af8b84d2b799364d3568b67559ca422ec074398487fec9811e0bff4ab6ee8  director-plan.schema.v0-rc4.json
+b14149c0bd79e3bca1b17ea21f2949e408cca770fb3d49549c5d85ff647538e7  director-plan.schema.v0.1.0.json

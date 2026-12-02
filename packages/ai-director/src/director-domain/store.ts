@@ -1,0 +1,266 @@
+import { createHash, randomUUID } from "node:crypto";
+import { mkdirSync, openSync, writeFileSync, fsyncSync, closeSync, linkSync, unlinkSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { realpathSync, constants, fstatSync, lstatSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
+import { taskSchema } from "./task-schema.js";
+import { gateSchema } from "./gate-schema.js";
+import { authSchema } from "./auth-schema.js";
+import { revisionSchema } from "./revision-schema.js";
+import { artifactSchema } from "./artifact-schema.js";
+import { realResourceSchema } from "./real-resource-schema.js";
+import { takeReviewSchema } from "./take-review-schema.js";
+import { conflictScopeSchema } from "./conflict-scope-schema.js";
+import { shortSchema,backfillShort,allocateShort,preferredNumber } from "./business-schema.js";
+import { resolveShort,type ShortScope,type ShortResult } from "./business-resolver.js";
+import { evidenceSchema,validatePublicationHistory } from "./business-evidence-schema.js";
+import { evidence,registerBlocking } from "./business-evidence.js";
+
+export type ObjectKind = "entity" | "scene" | "shot" | "segment" | "take";
+export type VersionRef = { projectId: string; objectId: string; versionId: string };
+export type BlobRef = { sha256: string; bytes: number };
+export type SqlRow = Record<string, unknown>;
+export const hash = (b: Uint8Array | string) => createHash("sha256").update(b).digest("hex");
+export function id(value: string) {
+    if (typeof value !== "string" || !/^[A-Za-z0-9_-]{1,128}$/.test(value)) throw new Error("invalid identity");
+    return value;
+}
+const validDigest = (value: string) => /^[a-f0-9]{64}$/.test(value);
+const parents: Record<ObjectKind, ObjectKind | null> = { entity: null, scene: null, shot: "scene", segment: "scene", take: "segment" };
+const schema = `
+CREATE TABLE projects (
+ id TEXT PRIMARY KEY, canvas_id TEXT NOT NULL UNIQUE CHECK(id <> canvas_id)
+) STRICT;
+CREATE TABLE objects (
+ project_id TEXT NOT NULL REFERENCES projects(id), id TEXT NOT NULL,
+ kind TEXT NOT NULL CHECK(kind IN ('entity','scene','shot','segment','take')),
+ parent_id TEXT, current_version TEXT,
+ PRIMARY KEY(project_id,id),
+ FOREIGN KEY(project_id,parent_id) REFERENCES objects(project_id,id),
+ FOREIGN KEY(project_id,id,current_version) REFERENCES versions(project_id,object_id,id)
+) STRICT;
+CREATE TABLE blobs (
+ sha256 TEXT PRIMARY KEY, bytes INTEGER NOT NULL CHECK(bytes >= 0)
+) STRICT;
+CREATE TABLE versions (
+ project_id TEXT NOT NULL, object_id TEXT NOT NULL, id TEXT NOT NULL,
+ parent_id TEXT, sha256 TEXT NOT NULL REFERENCES blobs(sha256),
+ PRIMARY KEY(project_id,object_id,id),
+ FOREIGN KEY(project_id,object_id) REFERENCES objects(project_id,id),
+ FOREIGN KEY(project_id,object_id,parent_id) REFERENCES versions(project_id,object_id,id)
+) STRICT;
+CREATE TABLE publications (
+ seq INTEGER PRIMARY KEY, project_id TEXT NOT NULL, object_id TEXT NOT NULL, version_id TEXT NOT NULL,
+ UNIQUE(project_id,object_id,version_id),
+ FOREIGN KEY(project_id,object_id,version_id) REFERENCES versions(project_id,object_id,id)
+) STRICT;
+CREATE TABLE submissions (
+ project_id TEXT NOT NULL REFERENCES projects(id), command_id TEXT NOT NULL, digest TEXT NOT NULL,
+ object_id TEXT NOT NULL, version_id TEXT NOT NULL, changed INTEGER NOT NULL CHECK(changed IN (0,1)),
+ PRIMARY KEY(project_id,command_id),
+ FOREIGN KEY(project_id,object_id,version_id) REFERENCES versions(project_id,object_id,id)
+) STRICT;
+PRAGMA user_version=1;
+`;
+
+/** Server-owned local files. No paths or storage keys supplied by clients. */
+export class ProjectBlobStore {
+    private readonly directory: string;
+    constructor(root: string) {
+        mkdirSync(root,{recursive:true});
+        this.directory = join(realpathSync(root), "blobs");
+        mkdirSync(this.directory, { recursive: true });
+        if(realpathSync(this.directory)!==this.directory)throw Error("blob directory path mismatch");
+    }
+    private path(digest: string) {
+        if (!validDigest(digest)) throw new Error("invalid digest");
+        return join(this.directory, digest);
+    }
+    read(ref: BlobRef): Buffer {
+        const path=this.path(ref.sha256);
+        if(realpathSync(path)!==path||!lstatSync(path).isFile())throw Error("blob path mismatch");
+        const fd=openSync(path,constants.O_RDONLY|constants.O_NOFOLLOW);
+        let data:Buffer;try{if(!fstatSync(fd).isFile())throw Error("blob path mismatch");data=readFileSync(fd);}finally{closeSync(fd);}
+        if (data.length !== ref.bytes || hash(data) !== ref.sha256) throw new Error("blob integrity mismatch");
+        return data;
+    }
+    put(input: Uint8Array): BlobRef {
+        const data = Buffer.from(input);
+        const ref = { sha256: hash(data), bytes: data.length };
+        const final = this.path(ref.sha256);
+        const stage = join(this.directory, ".stage-" + randomUUID());
+        const fd = openSync(stage, "wx", 0o600);
+        try {
+            try { writeFileSync(fd, data); fsyncSync(fd); } finally { closeSync(fd); }
+            try { linkSync(stage, final); } catch (e) {
+                if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
+            }
+            this.read(ref);
+            const dir = openSync(this.directory, "r");
+            try { fsyncSync(dir); } finally { closeSync(dir); }
+        } finally { unlinkSync(stage); }
+        return ref;
+    }
+}
+
+export type EntityCommit = {
+    projectId: string; canvasId: string; objectId: string; commandId: string;
+    expectedParent: string | null; content: Uint8Array;
+};
+export type CommitResult = { versionId: string; changed: boolean };
+
+/** Internal service boundary; never expose directly as an untrusted HTTP handler.
+ * I1a only permits explicit user Entity saves. No Gate or Attempt authority yet.
+ */
+export class DomainStore {
+    protected readonly db: DatabaseSync;
+    readonly blobs: ProjectBlobStore;
+    protected readonly evidenceRoot:string;
+    constructor(root: string) {
+        mkdirSync(root, { recursive: true });
+        this.evidenceRoot=realpathSync(root);
+        this.blobs = new ProjectBlobStore(root);
+        this.db = new DatabaseSync(join(root, "domain.sqlite"));
+        try {
+            this.db.exec("PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;");
+            this.transaction(() => {
+                const version = Number(this.db.prepare("PRAGMA user_version").get()?.user_version);
+                if (version === 0) this.db.exec(schema);
+                if (version === 0 || version === 1) this.db.exec(taskSchema);
+                if (version >= 0 && version <= 2) this.db.exec(gateSchema);
+                if (version >= 0 && version <= 3) this.db.exec(authSchema);
+                if (version >= 0 && version <= 4) this.db.exec(revisionSchema);
+                if (version >= 0 && version <= 5) this.db.exec(artifactSchema);
+                if (version >= 0 && version <= 6) this.db.exec(conflictScopeSchema);
+                if (version >= 0 && version <= 7) this.db.exec(takeReviewSchema);
+                if (version >= 0 && version <= 8) this.db.exec(realResourceSchema);
+                else if (version !== 9 && version !== 10 && version !== 11) throw new Error("unsupported domain schema version");
+                if (version >= 0 && version <= 9) {
+                    this.db.exec(shortSchema);
+                    backfillShort(this.db,(projectId,objectId,versionId)=>this.readVersion({projectId,objectId,versionId}));
+                }
+                if(version>=0&&version<=10){validatePublicationHistory(this.db);this.db.exec(evidenceSchema);}
+            });
+        } catch (e) { this.db.close(); throw e; }
+    }
+    close() { this.db.close(); }
+    resolveBusiness(scope:ShortScope,ref:string,expected?:ShortResult["kind"]){
+        return this.transaction(()=>this.resolveBusinessInTransaction(scope,ref,expected));
+    }
+    protected resolveBusinessInTransaction(scope:ShortScope,ref:string,expected?:ShortResult["kind"]){
+            const r=resolveShort(this.db,scope,ref,expected);
+            if(r.objectId&&r.versionId){const bytes=this.readVersion({projectId:r.projectId,objectId:r.objectId,versionId:r.versionId});if(r.kind!=="plan"&&r.sha256&&hash(bytes)!==r.sha256)throw Error("short version SHA mismatch");}
+            return r;
+    }
+    registerBlockingEvidence(scope:ShortScope,attemptId:string){
+        return this.transaction(()=>this.registerBlockingInTransaction(scope,attemptId));
+    }
+    protected registerBlockingInTransaction(scope:ShortScope,attemptId:string){
+        return registerBlocking(this.db,this.evidenceRoot,scope,attemptId,ref=>this.readVersion(ref));
+    }
+    inspectBusinessEvidence(scope:ShortScope,ref:string){
+        return this.transaction(()=>evidence(this.db,this.evidenceRoot,scope,ref,v=>this.readVersion(v)));
+    }
+    protected transaction<T>(fn: () => T): T {
+        this.db.exec("BEGIN IMMEDIATE");
+        try { const value = fn(); this.db.exec("COMMIT"); return value; }
+        catch (e) { this.db.exec("ROLLBACK"); throw e; }
+    }
+    createProject(projectId: string, canvasId: string) {
+        this.db.prepare("INSERT INTO projects(id,canvas_id) VALUES (?,?)").run(id(projectId), id(canvasId));
+    }
+    protected binding(projectId: string, canvasId: string) {
+        if (!this.db.prepare("SELECT id FROM projects WHERE id=? AND canvas_id=?").get(id(projectId), id(canvasId)))
+            throw new Error("project/canvas mismatch");
+    }
+    protected object(projectId: string, objectId: string): SqlRow {
+        const row = this.db.prepare("SELECT * FROM objects WHERE project_id=? AND id=?").get(id(projectId), id(objectId));
+        if (!row) throw new Error("object not found in project");
+        return row;
+    }
+    createObject(projectId: string, canvasId: string, objectId: string, kind: ObjectKind, parentId: string | null = null) {
+        this.transaction(() => {
+            this.binding(projectId, canvasId);
+            if (!Object.hasOwn(parents, kind)) throw new Error("invalid object kind");
+            const expected = parents[kind];
+            if (expected === null ? parentId !== null : !parentId || this.object(projectId, parentId).kind !== expected)
+                throw new Error("invalid object parent");
+            this.db.prepare("INSERT INTO objects(project_id,id,kind,parent_id) VALUES (?,?,?,?)")
+                .run(projectId, id(objectId), kind, parentId);
+            if(kind==="shot") allocateShort(this.db,projectId,"shot",parentId!,objectId,preferredNumber(objectId,"S"));
+        });
+    }
+    current(projectId: string, objectId: string): VersionRef | null {
+        const versionId = this.object(projectId, objectId).current_version;
+        return typeof versionId === "string" ? { projectId, objectId, versionId } : null;
+    }
+    readVersion(ref: VersionRef): Buffer {
+        const row = this.db.prepare(`SELECT b.sha256,b.bytes FROM versions v JOIN blobs b ON b.sha256=v.sha256
+            WHERE v.project_id=? AND v.object_id=? AND v.id=?`).get(id(ref.projectId), id(ref.objectId), id(ref.versionId));
+        if (!row) throw new Error("version not found in project");
+        return this.blobs.read({ sha256: String(row.sha256), bytes: Number(row.bytes) });
+    }
+    publications(projectId: string, after = 0) {
+        return this.db.prepare("SELECT seq,object_id,version_id FROM publications WHERE project_id=? AND seq>? ORDER BY seq")
+            .all(id(projectId), after);
+    }
+    /** Trusted user command only. Stage verified bytes before CAS; orphan bytes are not accepted results. */
+    saveEntity(command: EntityCommit): CommitResult {
+        return this.saveVersion(command,"entity");
+    }
+    protected revisionAware():boolean {return false;}
+    protected saveVersion(command: EntityCommit,kind:ObjectKind,onChanged?:(versionId:string)=>void,options?:{
+        discriminator:string; before?:()=>void; equivalent?:(old:Buffer)=>boolean; after?:(versionId:string)=>void
+    }): CommitResult {
+        const { projectId, canvasId, objectId, commandId, expectedParent } = command;
+        id(commandId);
+        if (expectedParent !== null) id(expectedParent);
+        this.binding(projectId, canvasId);
+        if (this.object(projectId, objectId).kind !== kind) throw new Error("requires domain-specific adapter");
+        const content = Buffer.from(command.content);
+        const digest = hash(JSON.stringify([canvasId, objectId, expectedParent, hash(content), ...(options?[options.discriminator]:[])]));
+        // Replaying an accepted command is a read, not an implicit repair of lost bytes.
+        const accepted = this.db.prepare("SELECT * FROM submissions WHERE project_id=? AND command_id=?").get(projectId, commandId);
+        if (accepted) {
+            if (accepted.digest !== digest) throw new Error("command payload conflict");
+            return { versionId: String(accepted.version_id), changed: Boolean(accepted.changed) };
+        }
+        const ref = this.blobs.put(content);
+        return this.transaction(() => {
+            this.binding(projectId, canvasId);
+            if (!this.revisionAware() && this.db.prepare("SELECT 1 FROM revision_projects WHERE project_id=?").get(projectId)) throw new Error("revision-aware commit required");
+            if (this.db.prepare("SELECT 1 FROM take_choices WHERE project_id=? AND command_id=?").get(projectId, commandId)) throw new Error("command payload conflict");
+            if (this.db.prepare("SELECT id FROM processes WHERE project_id=? AND command_id=?").get(projectId, commandId)) throw new Error("command payload conflict");
+            const prior = this.db.prepare("SELECT * FROM submissions WHERE project_id=? AND command_id=?").get(projectId, commandId);
+            if (prior) {
+                if (prior.digest !== digest) throw new Error("command payload conflict");
+                return { versionId: String(prior.version_id), changed: Boolean(prior.changed) };
+            }
+            const object = this.object(projectId, objectId);
+            if (object.kind !== kind) throw new Error("requires domain-specific adapter");
+            if (object.current_version !== expectedParent) throw new Error("stale parent");
+            options?.before?.();
+            this.blobs.read(ref);
+            let versionId = expectedParent;
+            const previous = expectedParent === null ? undefined : this.db.prepare(
+                "SELECT sha256 FROM versions WHERE project_id=? AND object_id=? AND id=?").get(projectId, objectId, expectedParent);
+            const changed = previous?.sha256 !== ref.sha256 && !(expectedParent!==null && options?.equivalent?.(this.readVersion({projectId,objectId,versionId:expectedParent})));
+            if (changed) {
+                versionId = randomUUID();
+                this.db.prepare("INSERT INTO blobs(sha256,bytes) VALUES (?,?) ON CONFLICT(sha256) DO NOTHING").run(ref.sha256, ref.bytes);
+                this.db.prepare("INSERT INTO versions(project_id,object_id,id,parent_id,sha256) VALUES (?,?,?,?,?)")
+                    .run(projectId, objectId, versionId, expectedParent, ref.sha256);
+                const result = this.db.prepare("UPDATE objects SET current_version=? WHERE project_id=? AND id=? AND current_version IS ?")
+                    .run(versionId, projectId, objectId, expectedParent);
+                if (result.changes !== 1) throw new Error("stale parent");
+                onChanged?.(versionId);
+                options?.after?.(versionId);
+                this.db.prepare("INSERT INTO publications(project_id,object_id,version_id) VALUES (?,?,?)").run(projectId, objectId, versionId);
+            }
+            if (!versionId) throw new Error("missing version");
+            this.db.prepare("INSERT INTO submissions(project_id,command_id,digest,object_id,version_id,changed) VALUES (?,?,?,?,?,?)")
+                .run(projectId, commandId, digest, objectId, versionId, Number(changed));
+            return { versionId, changed };
+        });
+    }
+}

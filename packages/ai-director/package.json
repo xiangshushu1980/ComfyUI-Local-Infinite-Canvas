@@ -1,0 +1,19 @@
+{
+  "name": "@canvas-lab/ai-director",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Canvas Lab autonomous Director domain and service (Node only)",
+  "scripts": {
+    "test": "node --import tsx --test src/director-domain/store.test.ts src/director-domain/task-store.test.ts src/director-domain/gate-store.test.ts src/director-domain/authorized-store.test.ts src/director-domain/revision-store.test.ts src/director-domain/artifact-store.test.ts src/director-domain/business-id.test.ts src/director-domain/business-recovery.test.ts"
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
