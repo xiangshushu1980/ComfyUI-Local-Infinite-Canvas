@@ -22,7 +22,7 @@ export class GatewayClient {
     constructor(base: string, private readonly signal: AbortSignal) { this.base = localEndpoint(base); }
     private async request<T>(route: string, body?: object): Promise<T> {
         const response = await fetch(this.base + route, {
-            signal: this.signal, credentials: 'omit', redirect: 'error',
+            signal: this.signal, credentials: 'omit', redirect: 'error', cache: 'no-store',
             ...(body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
         });
         const json = await response.json();

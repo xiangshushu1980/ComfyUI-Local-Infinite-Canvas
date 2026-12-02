@@ -20,7 +20,7 @@ function Panel({ctx,onClose}: CanvasNodePanelProps) {
         Boolean(config.count!==undefined && (!Number.isInteger(config.count)||config.count<1||config.count>15)) ||
         Boolean(config.seedFixed && (!config.seed || !Number.isSafeInteger(Number(config.seed)) || Number(config.seed)<=0)) ||
         Boolean(config.ratio && !entry?.aspectRatios.includes(config.ratio));
-    const stale = !!entry && (entry.sourceChanged || entry.sourceMissing || entry.updatedAt !== config.revision);
+    const stale = !!entry && (entry.archived || entry.sourceChanged || entry.sourceMissing || entry.updatedAt !== config.revision);
     function bind(id: string) {
         const w = catalog?.free.find(w => w.id === id);
         setConfig(w ? {id,revision:w.updatedAt,texts:w.textInputs.map(t => ({node:t.node,input:t.input,value:t.default})), ...(w.size ? {size:w.size}:{}), ...(w.aspectRatio ? {ratio:w.aspectRatio}:{}), ...(w.count != null ? {count:w.count}:{}), ...(w.hasSeed ? {seed:w.seed ?? '',seedFixed:false}:{})} : empty);
@@ -35,6 +35,7 @@ function Panel({ctx,onClose}: CanvasNodePanelProps) {
             {catalog?.free.map(w=><option key={w.id} value={w.id}>{w.name}</option>)}
         </select></label>
         {entry && <>
+            {entry.archived && <p role="alert">工作流已归档，禁止执行。</p>}
             <p>{entry.sourceRel} · 输出：{entry.outputType || '未知'} · 图片输入：{entry.imageInputs}</p>
             {entry.warnings.map((w,i)=><p key={i}>{w}</p>)}
             {stale && <p role="alert">来源已变化或缺失，请在侧栏同步后重新绑定。</p>}
@@ -51,12 +52,12 @@ function Panel({ctx,onClose}: CanvasNodePanelProps) {
             </label>)}
         </>}
         <p role="status">{message}</p>
-        <Button disabled={!!isRunLocked(runOf(ctx.node)) || busy || !entry?.outputType || invalid || stale || config.texts.some(t=>!entry?.textInputs.some(x=>x.node===t.node && x.input===t.input))} onClick={()=>{
+        <Button disabled={!!isRunLocked(runOf(ctx.node)) || busy || !['image','video'].includes(entry?.outputType??'') || invalid || stale || config.texts.some(t=>!entry?.textInputs.some(x=>x.node===t.node && x.input===t.input))} onClick={()=>{
             setBusy(true);setMessage('');
             void ctx.updateMetadata({gatewayFreeConfig:config}).then(async()=>{await ctx.plugin.canvas().flush();setMessage('已保存自由工作流配置');}).catch(e=>setMessage(String(e))).finally(()=>setBusy(false));
         }}>保存自由工作流配置</Button>
         <Button variant="ghost" onClick={onClose}>关闭</Button>
-        <ExecutionPanel ctx={ctx} config={config} disabled={busy||!entry?.outputType||invalid||stale}/>
+        <ExecutionPanel ctx={ctx} config={config} disabled={busy||!['image','video'].includes(entry?.outputType??'')||invalid||stale}/>
     </div>;
 }
 export const freeWorkflowNode: CanvasNodeDefinition = {
