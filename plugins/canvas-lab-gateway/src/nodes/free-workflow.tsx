@@ -6,7 +6,7 @@ import { Input } from '@infinite-canvas/plugin-sdk/ui/input';
 import { Textarea } from '@infinite-canvas/plugin-sdk/ui/textarea';
 import { useCatalog } from '../components/use-catalog';
 
-type FreeConfig = { id: string; revision: string; texts: {node: string; input: string; value: string}[]; size?: {width:number;height:number}; ratio?: string; count?: number; seed?: string; seedFixed?: boolean };
+import type { FreeConfig } from '../api/request-plan';
 const empty: FreeConfig = {id:'',revision:'',texts:[]};
 function Panel({ctx,onClose}: CanvasNodePanelProps) {
     const {catalog, loading, error, refresh} = useCatalog(ctx.plugin);

@@ -7,7 +7,7 @@ import { Textarea } from '@infinite-canvas/plugin-sdk/ui/textarea';
 import { familyLoras, type Schema, type Value, type Parameter } from '../api/client';
 import { useCatalog } from '../components/use-catalog';
 
-type Config = { modelId: string; workflowId: string; variant: string; params: Record<string, Value>; loras: { name: string; strength: number }[] };
+import type { WorkflowConfig as Config } from '../api/request-plan';
 const empty: Config = { modelId: '', workflowId: '', variant: '', params: {}, loras: [] };
 const selectClass = 'w-full rounded-md border bg-background px-2 py-1';
 function Panel({ ctx, onClose }: CanvasNodePanelProps) {

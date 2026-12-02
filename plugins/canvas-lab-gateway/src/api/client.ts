@@ -6,7 +6,7 @@ export type Field = { key: string; default?: Value; required?: boolean; random?:
 export type Schema = { id: string; label: string; fields: Field[]; parameters: Parameter[]; variantModes: string[]; variantLabels: Record<string, string>; lora?: { filter?: string } };
 export type Model = { id: string; metadata: { workflowId: string; label: string; baseModel?: string | null; parameters: Parameter[]; availability: Availability } };
 export type Source = { relative: string; name: string; format: string };
-export type FreeWorkflow = { id: string; name: string; sourceRel: string; outputType: string | null; prompt: boolean; textInputs: {node: string; input: string; label: string; default: string; role: string}[]; imageInputs: number; size: {width:number;height:number} | null; aspectRatio: string | null; aspectRatios: string[]; count: number | null; hasSeed: boolean; seed: string | null; updatedAt: string; sourceChanged: boolean; sourceMissing: boolean; warnings: string[] };
+export type FreeWorkflow = { id: string; name: string; sourceRel: string; outputType: string | null; archived: boolean; prompt: boolean; textInputs: {node: string; input: string; label: string; default: string; role: string}[]; imageInputs: number; size: {width:number;height:number} | null; aspectRatio: string | null; aspectRatios: string[]; count: number | null; hasSeed: boolean; seed: string | null; updatedAt: string; sourceChanged: boolean; sourceMissing: boolean; warnings: string[] };
 export type Catalog = { workflows: Workflow[]; models: Model[]; loras: string[]; sources: Source[]; free: FreeWorkflow[] };
 export const endpointKey = 'gatewayEndpoint';
 
