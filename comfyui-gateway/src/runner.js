@@ -116,7 +116,12 @@ function collectOutputFiles(history, { includePreview = false } = {}) {
   return files;
 }
 
-export async function runWorkflow({ entry, context, comfy, timeoutMs = 10 * 60 * 1000, pollIntervalMs = 750, signal, requestId, onProgress, logger, loraCatalog, modelAliasFor = null, loaderSpecs = MODEL_LOADER_SPECS, includePreviewOutputs = false }) {
+export async function runWorkflow(args) {
+  const gate=args.comfy?.executionGate;
+  return gate && !gate.hasRun() ? gate.run({maxPrompts:1},()=>runWorkflowInner(args)) : runWorkflowInner(args);
+}
+
+async function runWorkflowInner({ entry, context, comfy, timeoutMs = 10 * 60 * 1000, pollIntervalMs = 750, signal, requestId, onProgress, logger, loraCatalog, modelAliasFor = null, loaderSpecs = MODEL_LOADER_SPECS, includePreviewOutputs = false }) {
   if (signal?.aborted) throw new GenerationError("生成已取消", { status: 400, code: "cancelled" });
   const resolved = resolveForMode(entry, context.mode);
   const params = resolved.baseModelParams ? { ...resolved.baseModelParams, ...(context.params || {}) } : context.params;
@@ -236,7 +241,7 @@ export async function runWorkflow({ entry, context, comfy, timeoutMs = 10 * 60 *
     try {
       return await attemptOnce();
     } catch (error) {
-      if (!isOutOfMemoryError(error) || signal?.aborted) throw error;
+      if (comfy.executionGate || !isOutOfMemoryError(error) || signal?.aborted) throw error;
       lastOom = error;
       if (attempt === 2) break;
       logger?.warn?.(`ComfyUI 显存不足，释放模型后重试一次：${entry.name}`);
@@ -255,7 +260,12 @@ export async function runWorkflow({ entry, context, comfy, timeoutMs = 10 * 60 *
   });
 }
 
-export async function runImage({ entry, context, comfy, timeoutMs, pollIntervalMs, signal, requestId, onProgress, logger, loraCatalog, modelAliasFor = null, loaderSpecs = MODEL_LOADER_SPECS, includePreviewOutputs = false }) {
+export async function runImage(args) {
+  const gate=args.comfy?.executionGate;
+  return gate && !gate.hasRun() ? gate.run({maxPrompts:Number(args.context.count || 1)},()=>runImageInner(args)) : runImageInner(args);
+}
+
+async function runImageInner({ entry, context, comfy, timeoutMs, pollIntervalMs, signal, requestId, onProgress, logger, loraCatalog, modelAliasFor = null, loaderSpecs = MODEL_LOADER_SPECS, includePreviewOutputs = false }) {
   const count = context.count || 1;
   const all = [];
   let lastPromptId;
@@ -284,7 +294,12 @@ export async function runImage({ entry, context, comfy, timeoutMs, pollIntervalM
   return { promptId: lastPromptId, files: all.slice(0, count), usedSeed: lastUsedSeed };
 }
 
-export async function runVideo({ entry, context, comfy, timeoutMs, pollIntervalMs, signal, requestId, onProgress, logger, loraCatalog, modelAliasFor = null, loaderSpecs = MODEL_LOADER_SPECS, includePreviewOutputs = false }) {
+export async function runVideo(args) {
+  const gate=args.comfy?.executionGate;
+  return gate && !gate.hasRun() ? gate.run({maxPrompts:1},()=>runVideoInner(args)) : runVideoInner(args);
+}
+
+async function runVideoInner({ entry, context, comfy, timeoutMs, pollIntervalMs, signal, requestId, onProgress, logger, loraCatalog, modelAliasFor = null, loaderSpecs = MODEL_LOADER_SPECS, includePreviewOutputs = false }) {
   const result = await runWorkflow({ entry, context, comfy, timeoutMs, pollIntervalMs, signal, requestId, logger, loraCatalog, modelAliasFor, loaderSpecs, includePreviewOutputs, onProgress });
   const video = result.files.find((file) => /^video\//i.test(file.mimeType) || /\.(mp4|webm|mov)$/i.test(file.filename));
   if (!video) {

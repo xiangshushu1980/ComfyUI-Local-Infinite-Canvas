@@ -12,6 +12,7 @@ import { buildContext } from "./bindings.js";
 import { imageInputCapacity } from "./base-models.js";
 import { createComfyBridge } from "./comfy-bridge.js";
 import { createComfyClient } from "./comfy-client.js";
+import { createHiveExecutionGate, createExecutionJournal } from "./hive-execution-gate.js";
 import { createLogger, loadConfig } from "./config.js";
 import { describeAutoDirectories, detectComfyLayout, directoryLoadReport, normalizeDirectorySettings, saveDirectorySettings, scanDirectories, validateDirectorySettings, writeManagedExtraPaths } from "./directories.js";
 import { pickFolder } from "./folder-picker.js";
@@ -492,6 +493,12 @@ export async function createGatewayApp(overrides = {}) {
     logger.warn(`恢复升级前工作流失败：${error.message}`);
   }
   const previewHub = createPreviewHub({ comfyUrl: () => comfy.baseUrl(), logger });
+  // Provider is an internal dependency, never an HTTP option or environment bypass.
+  const executionGate = createHiveExecutionGate({
+    provider: overrides.hiveProvider || null,
+    journal: createExecutionJournal(path.join(config.dataDir,"hive-execution")),
+    baseUrl: config.comfyUrl,
+  });
   const comfy = createComfyClient({
     baseUrl: config.comfyUrl,
     timeoutMs: config.requestTimeoutMs,
@@ -499,6 +506,7 @@ export async function createGatewayApp(overrides = {}) {
     retryDelayMs: config.comfyRetryDelayMs,
     logger,
     previewHub,
+    executionGate,
   });
   const mainModels = createMainModelStore({ dataDir: config.dataDir, logger });
   await mainModels.load();
@@ -761,6 +769,7 @@ export async function createGatewayApp(overrides = {}) {
   // Explicit user click only: proxy the upstream per-image depth download endpoint.
   // The client supplies an index ordinal, never a filename or remote URL.
   app.post("/api/poseatlas/depth/:index", async (req, res) => {
+    if (config.independentMaintenance) throw new HttpError("深度生成尚未接入 Hive 执行门", {status:409,code:"hive_poseatlas_unavailable"});
     const stem = poseAtlas.depthStem(req.params.index);
     if (!stem) return res.status(404).json({ ok: false, error: "Unknown pose" });
     try {
@@ -1008,7 +1017,7 @@ export async function createGatewayApp(overrides = {}) {
     }
     const before = await readSystemStats({ cacheMs: 0 });
     const started = Date.now();
-    await comfy.freeMemory();
+    await executionGate.run({maxPrompts:0,allowFree:true},()=>comfy.freeMemory());
     const beforeVram = before.gpu?.[0]?.memoryUsedMb || 0;
     let after = before;
     let lastVram = beforeVram;
@@ -2136,7 +2145,7 @@ export async function createGatewayApp(overrides = {}) {
         source_video_truncated: sourceVideoTruncated,
       },
     });
-    tasks.enqueue(task, async (_task, progress, signal) => {
+    tasks.enqueue(task, async (_task, progress, signal) => executionGate.run({maxPrompts:interpolation === "off" ? 1 : 2},async()=> {
       const result = await runVideo({
         entry,
         context,
@@ -2172,7 +2181,7 @@ export async function createGatewayApp(overrides = {}) {
         mimeType: file.mimeType,
         promptId: result.promptId,
       };
-    });
+    }));
     logger.info(`video ${entry.name} queued ${task.id} ${req.id}`);
     res.json({ id: task.id, object: "video", status: "queued", progress: 0, created_at: Math.floor(Date.now() / 1000) });
   });

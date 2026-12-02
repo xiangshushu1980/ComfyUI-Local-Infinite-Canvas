@@ -476,7 +476,7 @@ export function createPromptOptimizer({ config, comfy, logger, modelAliasFor = n
       signal?.removeEventListener("abort", onAbort);
       // H3 video generation needs the same GPU; release the cached 9B encoder after use.
       // Never unload while ComfyUI has another running or pending task.
-      if (process.env.H3_LORA_UNLOAD_AFTER_GENERATE !== "0" && typeof comfy.queue === "function" && typeof comfy.freeMemory === "function") {
+      if (!comfy.executionGate && process.env.H3_LORA_UNLOAD_AFTER_GENERATE !== "0" && typeof comfy.queue === "function" && typeof comfy.freeMemory === "function") {
         try {
           const queue = await comfy.queue();
           if (!queue?.queue_running?.length && !queue?.queue_pending?.length) await comfy.freeMemory();
@@ -652,7 +652,8 @@ export function createPromptOptimizer({ config, comfy, logger, modelAliasFor = n
     }
   }
 
-  return { optimize, optimizeImage, captionImage };
+  const guarded = fn => args => comfy?.executionGate ? comfy.executionGate.run({maxPrompts:1},()=>fn(args)) : fn(args);
+  return { optimize:guarded(optimize), optimizeImage:guarded(optimizeImage), captionImage:guarded(captionImage) };
 }
 
 const CAPTION_SYSTEM_ZH =

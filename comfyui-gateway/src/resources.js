@@ -2484,6 +2484,7 @@ export function createResourceManager({ config, setup, registry, logger, workflo
         const h3Trt = resource.builder?.kind === "h3-trt-vae";
         if (!h3Trt) throw new Error("不支持的本地编译类型");
         // 先写 .part，成功后再改名；避免取消或磁盘写满留下被当成已装的半成品 engine
+        if (config.independentMaintenance) throw new Error("Hive GPU 烘焙执行门尚未接入");
         const bakeOutput = `${target}.part`;
         let args;
         let trtInput = "";

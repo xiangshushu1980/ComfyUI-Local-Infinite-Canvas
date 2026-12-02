@@ -10,7 +10,11 @@ export function createVideoInterpolator({ config, logger } = {}) {
     return JSON.parse(fs.readFileSync(workflowPath, "utf8"));
   }
 
-  async function interpolate({ comfy, buffer, filename, multiplier, sourceFps = 24, requestId, signal, timeoutMs = 30 * 60 * 1000, onProgress }) {
+  async function interpolate(args) {
+    const gate=args.comfy.executionGate;
+    return gate && !gate.hasRun() ? gate.run({maxPrompts:1},()=>interpolateInner(args)) : interpolateInner(args);
+  }
+  async function interpolateInner({ comfy, buffer, filename, multiplier, sourceFps = 24, requestId, signal, timeoutMs = 30 * 60 * 1000, onProgress }) {
     const factor = Number(multiplier);
     if (factor !== 2 && factor !== 3) throw new Error("插帧倍率仅支持 2× 或 3×");
     if (!buffer?.length) throw new Error("插帧缺少输入视频");
@@ -30,7 +34,7 @@ export function createVideoInterpolator({ config, logger } = {}) {
     try {
       while (Date.now() < deadline) {
         if (signal?.aborted) {
-          await comfy.cancel?.(promptId).catch(() => undefined);
+          await comfy.cancel?.(promptId);
           throw new Error("插帧已取消");
         }
         const history = await comfy.history(promptId);
@@ -65,11 +69,11 @@ export function createVideoInterpolator({ config, logger } = {}) {
         onProgress?.({ phase: "interpolating", progress: Math.min(0.99, 0.97 + elapsedMs / 60000 / 100), elapsedMs });
         await sleep(1500);
       }
-      await comfy.cancel?.(promptId).catch(() => undefined);
+      await comfy.cancel?.(promptId);
       throw new Error("插帧超时，已取消 ComfyUI 中的任务");
     } catch (error) {
       // 超时/中断时要主动停掉 ComfyUI 任务，否则前端已经报错，显卡还在继续跑。
-      if (/超时|取消/.test(String(error?.message || ""))) await comfy.cancel?.(promptId).catch(() => undefined);
+      if (/超时|取消/.test(String(error?.message || ""))) await comfy.cancel?.(promptId);
       throw error;
     }
   }

@@ -1,0 +1,192 @@
+import { AsyncLocalStorage } from "node:async_hooks";
+import { randomUUID, createHash } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+
+const error = (code, message = code) => Object.assign(new Error(message), { code, status: 409 });
+const idle = q => Array.isArray(q?.queue_running) && Array.isArray(q?.queue_pending) && !q.queue_running.length && !q.queue_pending.length;
+const terminal = h => h?.status?.completed === true || ["success","error"].includes(h?.status?.status_str);
+const delay = ms => new Promise(resolve => setTimeout(resolve,ms));
+
+// Durable intent records, never overwritten by a new run. Any unresolved receipt
+// on restart blocks new GPU work until reconciled; TTL is not execution evidence.
+export function createExecutionJournal(dir) {
+  fs.mkdirSync(dir,{recursive:true,mode:0o700});
+  return {
+    unresolved() {
+      return fs.readdirSync(dir).filter(n=>n.endsWith(".json")).map(n=>JSON.parse(fs.readFileSync(path.join(dir,n),"utf8"))).filter(r=>r.state!=="released");
+    },
+    write(record) {
+      const target=path.join(dir,record.id+".json"), temp=target+"."+randomUUID()+".tmp";
+      const fd=fs.openSync(temp,"wx",0o600);
+      try { fs.writeFileSync(fd,JSON.stringify(record,null,2));fs.fsyncSync(fd); } finally {fs.closeSync(fd);}
+      fs.renameSync(temp,target);
+      const parent=fs.openSync(dir,"r");try{fs.fsyncSync(parent);}finally{fs.closeSync(parent);}
+    }
+  };
+}
+
+// provider: existing Hive adapter, not a resource scheduler. No provider means
+// GPU side effects are denied. Test providers are injected in process, never via HTTP/env.
+export function createHiveExecutionGate({provider=null,journal,baseUrl,now=Date.now,heartbeatMs=30000,idleGapMs=100,cancelConfirmMs=5000,uuid=randomUUID}={}) {
+  const context=new AsyncLocalStorage(), prompts=new Map();
+  let active=null, acquiring=false;
+  function persist(run){journal.write(structuredClone(run.record));}
+  const blocked=()=>error("hive_gate_unavailable","Gateway GPU 执行门未配置或不可用");
+  async function verify(run,base) {
+    if(!provider||!run?.lease)throw blocked();
+    if(run.fault)throw error("hive_lease_unverified");
+    if(base!==baseUrl || run.record.baseUrl!==base)throw error("hive_wrong_instance");
+    const current=await provider.lookup(run.lease.id);
+    if(!current || current.id!==run.lease.id || current.owner!==run.record.owner || !current.resources?.includes("gpu:0") || !(Date.parse(current.expiresAt)>now())) throw error("hive_invalid_lease");
+    if(await provider.instance()!==run.record.instance) throw error("hive_wrong_instance");
+    return current;
+  }
+  async function twoIdle(run,base){
+    await verify(run,base);
+    if(!idle(await provider.queue()))throw error("hive_queue_busy");
+    await delay(idleGapMs);
+    await verify(run,base);
+    if(!idle(await provider.queue()))throw error("hive_queue_busy");
+  }
+  async function acquire(run) {
+    if(run.lease)return;
+    if(!provider||!journal)throw blocked();
+    if(active||acquiring||journal.unresolved().length)throw error("hive_unresolved_or_busy");
+    acquiring=true; active=run;
+    run.record.state="acquiring";persist(run);
+    try{
+      run.record.instance=await provider.instance();
+      if(!run.record.instance || !(await provider.eligible()))throw error("hive_not_eligible");
+      if(!idle(await provider.queue()))throw error("hive_queue_busy");
+      // Acquisition may succeed even if the response is lost: retain receipt and block.
+      run.record.state="acquire_intent";persist(run);
+      run.lease=await provider.acquire({owner:run.record.owner,resource:"gpu:0"});
+      run.record.leaseId=run.lease?.id||null;run.record.state="held";persist(run);
+      await verify(run,baseUrl);
+      run.timer=setInterval(async()=>{
+        if(run.beating||run.finished||run.fault)return;
+        run.beating=true;
+        try{await verify(run,baseUrl);await provider.heartbeat(run.lease.id);await verify(run,baseUrl);}
+        catch(e){run.fault=true;run.record.state="reconcile";run.record.reason=e.code||String(e);persist(run);}
+        finally{run.beating=false;}
+      },heartbeatMs);
+      run.timer.unref?.();
+    }catch(e){
+      if(run.record.state==="acquiring" || e.definitelyNotAcquired===true){
+        run.record.state="released";persist(run);active=null;
+      }else{run.record.state="reconcile";run.record.reason=e.code||String(e);persist(run);}
+      throw e;
+    }finally{acquiring=false;}
+  }
+  async function finish(run) {
+    if(!run.lease)return;
+    for(const a of run.record.attempts){ const pending=a.promptId&&prompts.get(a.promptId)?.cancelPromise; if(pending)await pending.catch(()=>{}); }
+    // No release for an unknown submit, unfinished execution, or invalid lease.
+    if(run.record.state==="reconcile"||run.inFlight||run.freeInFlight||run.record.attempts.some(a=>a.state!=="terminal")){
+      run.record.state="reconcile";persist(run);return;
+    }
+    try{
+      await twoIdle(run,baseUrl);
+      run.record.state="release_intent";persist(run);
+      run.finished=true;clearInterval(run.timer);
+      while(run.beating)await delay(5);
+      await verify(run,baseUrl);
+      await provider.release(run.lease.id);
+      if(await provider.lookup(run.lease.id))throw error("hive_release_unconfirmed");
+      run.record.state="released";persist(run);active=null;
+      for(const a of run.record.attempts)if(a.promptId)prompts.delete(a.promptId);
+    }catch(e){run.record.state="reconcile";run.record.reason=e.code||String(e);persist(run);throw e;}
+  }
+  async function run({maxPrompts=1,allowFree=false}={},fn){
+    if(context.getStore())return fn();
+    if(!Number.isInteger(maxPrompts)||maxPrompts<0||maxPrompts>100)throw error("hive_bad_budget");
+    const id=uuid();
+    const r={record:{id,owner:"canvas-lab-gateway-"+id,baseUrl,state:"new",maxPrompts,allowFree:allowFree===true,attempts:[]},lease:null,inFlight:false};
+    return context.run(r,async()=>{
+      let succeeded=false;
+      try{const result=await fn();succeeded=true;return result;}
+      finally{
+        await finish(r);
+        if(succeeded&&r.lease&&r.record.state!=="released")throw error("hive_terminal_unconfirmed","执行终态未确认，已保留租约和对账记录");
+      }
+    });
+  }
+  async function submit(base,workflow,send,{clientId,requestId}={}){
+    const r=context.getStore();
+    if(!r)throw error("hive_missing_run");
+    if(typeof clientId!=="string"||!clientId)throw error("hive_missing_client_id");
+    if(r.inFlight||r.record.attempts.some(a=>a.state!=="terminal")||r.record.state==="reconcile")throw error("hive_unresolved_submit");
+    if(r.record.attempts.length>=r.record.maxPrompts)throw error("hive_prompt_budget");
+    r.inFlight=true;
+    try{
+      await acquire(r);await twoIdle(r,base);await verify(r,base);
+      const attempt={ordinal:r.record.attempts.length+1,state:"intent",clientId,requestId:requestId||null,intentAt:new Date(now()).toISOString(),workflowSha256:createHash("sha256").update(JSON.stringify(workflow)).digest("hex")};
+      r.record.attempts.push(attempt);persist(r);
+      try{
+        const result=await send();
+        if(typeof result?.promptId!=="string"||!result.promptId||prompts.has(result.promptId))throw error("hive_missing_or_duplicate_prompt");
+        attempt.promptId=result.promptId;attempt.state="submitted";prompts.set(result.promptId,{r,attempt});persist(r);
+        return result;
+      }catch(e){
+        attempt.state="unknown";r.record.state="reconcile";r.record.reason=e.code||String(e);persist(r);throw e;
+      }
+    }finally{r.inFlight=false;}
+  }
+  function observeHistory(promptId,history){
+    const found=prompts.get(promptId);
+    if(!found||!terminal(history))return;
+    found.attempt.state="terminal";
+    found.attempt.terminalStatus=history.status;
+    found.attempt.historySha256=createHash("sha256").update(JSON.stringify(history)).digest("hex");
+    persist(found.r);
+  }
+  function observeOutput(file,buffer){
+    const r=context.getStore();
+    const a=r?.record.attempts.at(-1);
+    if(!a||a.state!=="terminal")return;
+    a.outputs ||= [];
+    a.outputs.push({filename:String(file.filename||""),subfolder:String(file.subfolder||""),sha256:createHash("sha256").update(buffer).digest("hex"),bytes:buffer.length});
+    persist(r);
+  }
+  async function cancel(base,promptId,send,readHistory){
+    const found=prompts.get(promptId);
+    if(!promptId||!found)throw error("hive_foreign_prompt");
+    const {r,attempt}=found;
+    const scoped=context.getStore();
+    if(scoped&&scoped!==r)throw error("hive_foreign_prompt");
+    if(attempt.state==="terminal")return;
+    // Keep Promise outside durable record.
+    if(found.cancelPromise)return found.cancelPromise;
+    found.cancelPromise=(async()=>{
+      await verify(r,base);
+      if(!await provider.canCancelScoped())throw error("hive_scoped_cancel_unverified");
+      await send(()=>verify(r,base));
+      const deadline=Date.now()+cancelConfirmMs;
+      do{
+        await verify(r,base);
+        const h=await readHistory();
+        if(terminal(h)){observeHistory(promptId,h);return;}
+        if(Date.now()>=deadline)break;
+        await delay(Math.max(10,idleGapMs));
+      }while(true);
+      r.record.state="reconcile";r.record.reason="hive_cancel_unconfirmed";persist(r);
+      throw error("hive_cancel_unconfirmed","取消已发送，但未确认计算终止");
+    })();
+    return found.cancelPromise;
+  }
+  async function free(base,send){
+    const r=context.getStore();
+    if(!r||!r.record.allowFree)throw error("hive_free_not_authorized");
+    if(r.inFlight||r.record.attempts.some(a=>a.state!=="terminal")||r.record.state==="reconcile")throw error("hive_unresolved_submit");
+    if(r.freeInFlight || r.record.freeIntent)throw error("hive_free_budget");
+    r.freeInFlight=true;
+    try{
+      await acquire(r);await twoIdle(r,base);
+      r.record.freeIntent={state:"intent"};persist(r);
+      try{const result=await send();r.record.freeIntent.state="confirmed";persist(r);return result;}
+      catch(e){r.record.freeIntent.state="unknown";r.record.state="reconcile";persist(r);throw e;}
+    }finally{r.freeInFlight=false;}
+  }
+  return {run,submit,observeHistory,observeOutput,cancel,free,hasRun:()=>Boolean(context.getStore()),configured:()=>Boolean(provider&&journal)};
+}

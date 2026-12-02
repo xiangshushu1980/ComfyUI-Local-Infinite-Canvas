@@ -225,7 +225,7 @@ export function createTaskStore({ dataDir, publicBaseUrl, logger, retentionDays 
         task.completedAt = nowIso();
       }
     } catch (error) {
-      task.status = !task._cancelFailed && (task._cancelled || error?.code === "cancelled") ? "cancelled" : "failed";
+      task.status = !task._cancelFailed && error?.code !== "generation_cancel_failed" && error?.code !== "hive_cancel_unconfirmed" && (task._cancelled || error?.code === "cancelled") ? "cancelled" : "failed";
       if (!task._cancelFailed) task.error = error?.message || String(error);
       task.completedAt = nowIso();
       logger?.warn?.(`任务 ${task.id} 失败：${task.error}`);

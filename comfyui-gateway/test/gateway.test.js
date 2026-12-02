@@ -7,6 +7,7 @@ import { after, before, test } from "node:test";
 
 import { createMockComfyServer } from "../mock/comfyui-mock.mjs";
 import { createGatewayApp } from "../src/server.js";
+import { fakeHiveProvider } from "./fixtures/fake-hive-provider.mjs";
 
 process.env.DISABLE_NODE_BOOTSTRAP = "1";
 
@@ -39,6 +40,7 @@ before(async () => {
   mockUrl = mock.url;
   const { app, setup } = await createGatewayApp({
     comfyUrl: mockUrl,
+    hiveProvider: fakeHiveProvider({baseUrl:mockUrl,queue:async()=>await (await fetch(mockUrl+"/queue")).json()}),
     workflowDir: workflows,
     dataDir: path.join(tempDir, "data"),
     outputDir: path.join(tempDir, "data", "outputs"),

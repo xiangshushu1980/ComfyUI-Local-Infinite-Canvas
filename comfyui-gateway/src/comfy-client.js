@@ -25,7 +25,7 @@ function formatNodeErrors(nodeErrors) {
   return messages.slice(0, 8).join("；");
 }
 
-export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAttempts = 3, retryDelayMs = 500, logger, previewHub } = {}) {
+export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAttempts = 3, retryDelayMs = 500, logger, previewHub, executionGate = null } = {}) {
   const base = String(baseUrl || "").replace(/\/+$/, "");
   if (!base) throw new Error("ComfyUI baseUrl 不能为空");
   let activeBase = base;
@@ -76,7 +76,7 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
   // 启动器可能还没探测到 ComfyUI，或整合包自己换了端口；
   // 连不上时扫一遍本机常见端口，避免画布永久停在“离线/识别不到”。
   async function discoverBase({ force = false } = {}) {
-    if (!loopbackHost()) return "";
+    if (executionGate || !loopbackHost()) return "";
     if (discovery) return discovery;
     if (!force && Date.now() - lastDiscoverAt < 15000) return "";
     discovery = (async () => {
@@ -108,7 +108,7 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
         headers,
         body,
         signal: controller.signal,
-        redirect: "follow",
+        redirect: executionGate ? "error" : "follow",
       });
       if (raw) {
         if (!response.ok) throw new ComfyUIError(`ComfyUI ${pathname} 返回 ${response.status}`, { status: 502, code: "comfy_http_error", httpStatus: response.status });
@@ -156,6 +156,13 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
 
   // 只重试 GET；提交/上传类 POST 重试可能造成重复任务。
   async function request(pathname, options = {}) {
+    if (executionGate && !["GET","HEAD"].includes(String(options.method || "GET").toUpperCase())) {
+      throw new ComfyUIError("原始写入必须经过受控接口", {status:409,code:"hive_raw_write_denied"});
+    }
+    return transport(pathname, options);
+  }
+
+  async function transport(pathname, options = {}) {
     const attempts = options.method && options.method !== "GET" ? 1 : Math.max(1, Number(retryAttempts) || 1);
     let lastError;
     for (let attempt = 1; attempt <= attempts; attempt += 1) {
@@ -178,10 +185,12 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
   }
 
   async function submit(workflow, { clientId = randomId("canvas-"), signal, requestId } = {}) {
+    if (executionGate) clientId = randomId("gateway-");
     if (previewHub) {
       await previewHub.ensure(clientId).catch(() => false);
     }
-    const data = await request("/prompt", {
+    const send = async () => {
+    const data = await transport("/prompt", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ prompt: workflow, client_id: clientId }),
@@ -196,11 +205,15 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
     }
     previewHub?.bindPrompt(clientId, data.prompt_id, { requestId, plan: estimateStepPlan(workflow) });
     return { promptId: data.prompt_id, number: data.number, raw: data };
+    };
+    return executionGate ? executionGate.submit(activeBase,workflow,send,{clientId,requestId}) : send();
   }
 
   async function history(promptId, { signal } = {}) {
     const data = await request(`/history/${encodeURIComponent(promptId)}`, { signal });
-    return data?.[promptId] || data?.[String(promptId)] || null;
+    const result = data?.[promptId] || data?.[String(promptId)] || null;
+    executionGate?.observeHistory(promptId,result);
+    return result;
   }
 
   async function view(file, { signal } = {}) {
@@ -209,14 +222,17 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
       subfolder: String(file.subfolder || ""),
       type: String(file.type || "output"),
     });
-    return request(`/view?${params.toString()}`, { raw: true, signal });
+    const result=await request(`/view?${params.toString()}`, { raw: true, signal });
+    executionGate?.observeOutput(file,result.buffer);
+    return result;
   }
 
   async function uploadImage(buffer, filename = "input.png", mimeType = "image/png") {
     const form = new FormData();
     form.append("image", new Blob([buffer], { type: mimeType || "image/png" }), filename);
     form.append("overwrite", "true");
-    const data = await request("/upload/image", { method: "POST", body: form, timeout: Math.min(timeoutMs, 120000) });
+    if (executionGate && !executionGate.configured()) throw new ComfyUIError("Gateway GPU 执行门未配置", {status:409,code:"hive_gate_unavailable"});
+    const data = await transport("/upload/image", { method: "POST", body: form, timeout: Math.min(timeoutMs, 120000) });
     if (!data?.name) {
       throw new ComfyUIError(`ComfyUI 上传图片失败：${truncate(JSON.stringify(data), 500)}`, { status: 502, code: "upload_failed", details: data });
     }
@@ -225,13 +241,15 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
 
   async function interrupt(promptId, { signal } = {}) {
     try {
-      await request("/interrupt", {
+      const send = () => transport("/interrupt", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(promptId ? { prompt_id: promptId } : {}),
         timeout: 5000,
         signal,
       });
+      if (executionGate) await executionGate.cancel(activeBase,promptId,send,()=>history(promptId));
+      else await send();
     } catch (error) {
       logger?.warn?.(`interrupt failed: ${error.message}`);
       throw error;
@@ -240,6 +258,13 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
 
   // 同时删掉排队项并打断当前采样；运行项删除失败可由 interrupt 兜底，但打断失败不能静默成功。
   async function cancel(promptId, { signal } = {}) {
+    if (executionGate) {
+      return executionGate.cancel(activeBase,promptId,async recheck => {
+        await transport("/queue",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({delete:[promptId]}),timeout:5000,signal});
+        await recheck();
+        await transport("/interrupt",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({prompt_id:promptId}),timeout:5000,signal});
+      },()=>history(promptId));
+    }
     const tasks = [
       request("/queue", {
         method: "POST",
@@ -254,13 +279,15 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
     if (results[1].status === "rejected") throw results[1].reason;
   }
 
-  const freeMemory = () =>
-    request("/free", {
+  const freeMemory = () => {
+    const send = () => transport("/free", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ unload_models: true, free_memory: true }),
       timeout: 15000,
     });
+    return executionGate ? executionGate.free(activeBase,send) : send();
+  };
 
   const objectInfo = () => request("/object_info", { timeout: 30000 });
   const systemStats = () => request("/system_stats", { timeout: 3000 });
@@ -286,5 +313,5 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
     }
   }
 
-  return { baseUrl: () => activeBase, configuredBaseUrl: () => base, request, submit, history, view, uploadImage, interrupt, cancel, freeMemory, objectInfo, systemStats, folderPaths, queue, isReachable };
+  return { baseUrl: () => activeBase, configuredBaseUrl: () => base, executionGate, request, submit, history, view, uploadImage, interrupt, cancel, freeMemory, objectInfo, systemStats, folderPaths, queue, isReachable };
 }
