@@ -1,0 +1,1 @@
+{"name":"canvas-plugin-canvas-lab-director","version":"0.1.0","type":"module","files":["dist","plugin.json","GUIDE.md"],"scripts":{"build":"node build.mjs","typecheck":"tsc --noEmit"},"dependencies":{"zod":"^3.25.76"},"devDependencies":{"@infinite-canvas/plugin-sdk":"workspace:*","@types/react":"^19.1.12","react":"^19.2.0","typescript":"^5"}}
