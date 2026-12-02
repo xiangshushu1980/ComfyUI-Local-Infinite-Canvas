@@ -1,0 +1,5 @@
+# Canvas Lab independent Gateway candidate
+
+Imported from the frozen WAR-169 P5b-0 Gateway copy (1655-file SHA manifest), originally MIT-licensed 1314521gjy; see LICENSE. Keep the existing root-relative comfyui-gateway location. This candidate disables legacy automatic update and recovery even if old environment settings request them; local resource index is authoritative. Explicit resource installation still uses the inherited resource APIs; no installation has been authorized or tested here.
+
+Bundled resource payloads (including the locally untracked Qwen enhancer) remain in the original frozen source, independently inventoried at war-169-gateway-maintenance-20261202/evidence/resource-payload.sha256. Materialize only for isolated tests, not Git; individual resource licenses and complete deployment provisioning remain to be reviewed before production. Legacy updater logic is retained for direct historical unit fixtures, but not enabled by loadConfig. The old server, launcher, and formal services remain unchanged. Hive shared execution gate is separate P5b-3b; do not run against real ComfyUI.

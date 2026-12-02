@@ -1,0 +1,15 @@
+resources/nodes/unpacked/ComfyUI-Florence2/LICENSE
+resources/nodes/unpacked/ComfyUI-H3VAE_TRT/LICENSE
+resources/nodes/unpacked/ComfyUI-Inpaint-CropAndStitch/LICENSE
+resources/nodes/unpacked/ComfyUI-Qwen-Image-2.1-Prompt-Enhancer/LICENSE
+resources/nodes/unpacked/ComfyUI-SeedVR2_VideoUpscaler/LICENSE
+resources/nodes/unpacked/ComfyUI-VDN-H3/LICENSE
+resources/nodes/unpacked/ComfyUI-VideoHelperSuite/LICENSE
+resources/nodes/unpacked/ComfyUI-YCNodes-MiniMax-H3/LICENSE
+resources/nodes/unpacked/ComfyUI-qwenmultiangle/LICENSE
+resources/nodes/unpacked/TE_MAN/LICENSE
+resources/nodes/unpacked/TE_MAN/te_bernini_backend/enhance_a_video/LICENSE
+resources/nodes/unpacked/TE_MAN/te_bernini_backend/wanvideo/LICENSE
+resources/nodes/unpacked/TE_MAN/te_bernini_backend/wanvideo/radial_attention/sparse_sage/LICENSE.txt
+resources/nodes/unpacked/comfyui-kjnodes/LICENSE
+resources/nodes/unpacked/minimax-h3-audio-t8/LICENSE
