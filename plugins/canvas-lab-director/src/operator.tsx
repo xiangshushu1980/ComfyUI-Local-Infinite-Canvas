@@ -1,0 +1,59 @@
+/** Minimal compatibility UI for existing Director operations, not a new editor.
+ * Owner/reviewer credentials stay in this mounted view, not plugin storage or Agent tools. */
+import {useEffect,useRef,useState} from "react";
+import type {PluginContext} from "@infinite-canvas/plugin-sdk";
+import {connectionKey,connectionSchema,localEndpoint} from "./client";
+type Authority="owner"|"reviewer";
+type Obj={kind:string;versionId:string|null;versionShortId?:string;shortId?:string;shotId?:string};
+type Take={attemptId:string;shortId:string;sha256:string;selectable:boolean;currentChoice?:{commandId:string;verdict:string;applicable:boolean}|null};
+type Status={profile:string;objects:Obj[];revision?:{editId:string;versionId:string;choice:string}|null;gate?:{wholePlan:boolean};takes:Take[];processes:{id:string;paused:boolean}[];tasks:{id:string;shortId?:string;status:string;processId:string}[];attempts:{id:string;taskId:string;state:string;disputed:boolean;cancelRequested:boolean}[]};
+const btn="rounded border border-current/30 px-2 py-1 text-xs disabled:opacity-40";
+const field="w-full border rounded p-1";
+async function request(ctx:PluginContext,route:string,body:object,authority?:string){
+    const canvasId=ctx.scope.projectId;if(!canvasId)throw Error("未绑定画布");
+    ctx.signal.throwIfAborted();
+    const c=connectionSchema.parse(await ctx.storage.get(connectionKey));
+    ctx.signal.throwIfAborted();
+    const res=await fetch(localEndpoint(c.endpoint)+"/director/operator/"+route,{method:"POST",headers:{"content-type":"application/json","x-director-read-token":c.token,...(authority?{"x-director-authority":authority}:{})},body:JSON.stringify({...body,canvasId}),signal:ctx.signal,credentials:"omit",redirect:"error",cache:"no-store"});
+    ctx.signal.throwIfAborted();
+    if(!res.ok)throw Error(res.status===403?"权限未通过":"操作未确认，请刷新核对");
+    if(route==="take/media"){const blob=await res.blob();ctx.signal.throwIfAborted();return blob;}
+    const data=await res.json();ctx.signal.throwIfAborted();
+    if(data.ok!==true||data.value?.binding?.canvasId!==canvasId)throw Error("画布作用域不匹配");
+    return data.value.result;
+}
+export function Operator({ctx,onChange}:{ctx:PluginContext;onChange:()=>void}){
+    const [status,setStatus]=useState<Status|null>(null),[owner,setOwner]=useState(""),[reviewer,setReviewer]=useState(""),[message,setMessage]=useState(""),[busy,setBusy]=useState(false);
+    const [draft,setDraft]=useState<{parent:string;raw:string;commandId:string}|null>(null),[review,setReview]=useState(''),[notes,setNotes]=useState(""),[media,setMedia]=useState<{attemptId:string;url:string}|null>(null);
+    const pending=useRef(false),commandIds=useRef(new Map<string,string>());
+    useEffect(()=>{return()=>{if(media)URL.revokeObjectURL(media.url);};},[media]);
+    const refresh=async()=>{const s=await request(ctx,"status",{});setStatus(s as Status);return s as Status;};
+    const guard=async(fn:()=>Promise<void>)=>{if(pending.current||ctx.signal.aborted)return;pending.current=true;setBusy(true);setMessage("");try{await fn();}catch(e){if(!ctx.signal.aborted)setMessage(e instanceof Error?e.message:"操作未确认");}finally{pending.current=false;if(!ctx.signal.aborted)setBusy(false);}};
+    const run=(route:string,body:object,role:Authority,command=false)=>void guard(async()=>{
+        const token=role==="owner"?owner:reviewer;if(!token)throw Error("请输入对应权限令牌");
+        const key=JSON.stringify([route,body]);if(command&&!commandIds.current.has(key))commandIds.current.set(key,crypto.randomUUID());
+        await request(ctx,route,{...body,...(command?{commandId:commandIds.current.get(key)}:{})},token);
+        commandIds.current.delete(key);await refresh();onChange();setMessage("已提交并刷新");
+    });
+    const plan=status?.objects.find(o=>o.kind==="scene");
+    const version=plan?.versionId;
+    const showPlan=()=>void guard(async()=>{if(!version)return;const x=await request(ctx,"plan/read",{versionId:version});const value=JSON.parse(x.raw);value.plan.revisionId="R-"+crypto.randomUUID();setDraft({parent:version,raw:JSON.stringify(value,null,2),commandId:crypto.randomUUID()});});
+    const save=()=>void guard(async()=>{if(!draft||draft.parent!==version)throw Error("父版本已变更");if(!owner)throw Error("请输入 owner 令牌");await request(ctx,"plan/save",{commandId:draft.commandId,expectedParent:draft.parent,raw:draft.raw,choice:"hold"},owner);setDraft(null);await refresh();onChange();setMessage("修订已保存");});
+    const openMedia=(t:Take)=>void guard(async()=>{const b=await request(ctx,"take/media",{attemptId:t.attemptId,sha256:t.sha256});setMedia({attemptId:t.attemptId,url:URL.createObjectURL(b)});});
+    return <section className="space-y-2 border rounded p-2">
+        <button className={btn} disabled={busy} onClick={()=>void guard(async()=>{await refresh();})}>读取业务状态</button>
+        <p role="status">{message}</p>
+        {status&&<>
+            <label>Owner 令牌<input className={field} type="password" value={owner} onChange={e=>setOwner(e.target.value)}/></label>
+            <label>Reviewer 令牌<input className={field} type="password" value={reviewer} onChange={e=>setReviewer(e.target.value)}/></label>
+            <p>Plan {plan?.versionShortId??"未初始化"} · {status.revision?.choice??"无修订"} · Gate {status.gate?.wholePlan?"通过":"未通过"}</p>
+            <button className={btn} disabled={!version||busy} onClick={showPlan}>编辑已有 Plan</button>
+            {draft&&<><textarea aria-label="Plan 草稿" className={field} rows={8} value={draft.raw} onChange={e=>setDraft({...draft,raw:e.target.value})}/><button className={btn} disabled={busy||!owner||draft.parent!==version} onClick={save}>正式提交（仅保存）</button><button className={btn} onClick={()=>setDraft(null)}>取消草稿</button></>}
+            {status.revision&&["hold","pending"].includes(status.revision.choice)&&<button className={btn} disabled={busy||!owner} onClick={()=>run("revision/choose",{editId:status.revision!.editId,versionId:status.revision!.versionId,choice:"queue"},"owner")}>保留并排队</button>}
+            {version&&status.profile==="professional"&&<details><summary>已有 Gate 审阅 / 审批接口</summary><p>使用已有 Gate 检查记录或决定 JSON；不自动批准。</p><textarea aria-label="Gate 记录" className={field} rows={4} value={review} onChange={e=>setReview(e.target.value)}/><button className={btn} disabled={busy||!reviewer} onClick={()=>{try{const v=JSON.parse(review);run("gate/review",{versionId:version,assessments:v.assessments,risks:v.risks},"reviewer");}catch{setMessage("检查记录 JSON 无效");}}}>提交审阅</button><button className={btn} disabled={busy||!owner} onClick={()=>{try{run("gate/decision",{versionId:version,decision:JSON.parse(review)},"owner");}catch{setMessage("决定 JSON 无效");}}}>提交决定</button></details>}
+            {status.takes.map(t=><div className="border rounded p-1 space-y-1" key={t.attemptId}><p>{t.shortId??"Take"} · {t.currentChoice?.applicable?t.currentChoice.verdict:"未选择"}</p><button className={btn} disabled={busy} onClick={()=>openMedia(t)}>播放 Take</button><button className={btn} disabled={busy||!owner} onClick={()=>run("take/technical",{attemptId:t.attemptId,sha256:t.sha256},"owner")}>技术审阅</button>{media?.attemptId===t.attemptId&&<video controls src={media.url} className="w-full"/>}<input className={field} placeholder="导演审阅说明" value={notes} onChange={e=>setNotes(e.target.value)}/>{(["pass","fail"] as const).map(verdict=><button key={verdict} className={btn} disabled={busy||!reviewer||!notes.trim()} onClick={()=>run("take/director",{attemptId:t.attemptId,sha256:t.sha256,verdict,notes},"reviewer",true)}>{verdict==="pass"?"审阅通过":"审阅不通过"}</button>)}<button className={btn} disabled={busy||!owner||!t.selectable} onClick={()=>run("take/choice",{attemptId:t.attemptId,sha256:t.sha256,expectedChoice:t.currentChoice?.commandId??null,verdict:"selected"},"owner",true)}>选择 Take</button></div>)}
+            {status.processes.map((p,i)=><div key={p.id}>流程 {i+1} · <button className={btn} disabled={busy||!owner} onClick={()=>run("task/pause",{processId:p.id,paused:!p.paused},"owner")}>{p.paused?"恢复":"暂停"}</button></div>)}
+            {status.tasks.map(t=>{const a=status.attempts.find(a=>a.taskId===t.id&&["claimed","intent","running","unknown"].includes(a.state));const can=t.status==="waiting"&&!a&&!status.attempts.some(a=>a.taskId===t.id&&a.disputed)||t.status==="active"&&a?.state==="claimed"&&!a.disputed&&!a.cancelRequested;return <div key={t.id}>{t.shortId??"Task"} · {t.status} {can&&<button className={btn} disabled={busy||!owner} onClick={()=>run("task/cancel-unsent",{taskId:t.id,expectedAttemptId:a?.id??null},"owner")}>取消未发送</button>}</div>;})}
+        </>}
+    </section>;
+}
