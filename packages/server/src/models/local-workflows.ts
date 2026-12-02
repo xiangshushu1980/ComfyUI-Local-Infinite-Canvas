@@ -1,0 +1,169 @@
+import { createHash, randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { Readable } from "node:stream";
+import { setTimeout as delay } from "node:timers/promises";
+import { z } from "zod";
+import { ModelExecutionError, type ModelAsset, type ModelTaskTarget } from "@infinite-canvas/shared/model-http";
+import type { FsStorage } from "../storage/fs-storage.js";
+import { createExecutionJournal, createHiveExecutionGate, createComfyClient, lockStandaloneHiveJournal, type Graph, type Provider, type JournalRecord, type ComfyHistory, type ComfyFile } from "../../../../comfyui-gateway/src/local-workflow-runtime.js";
+
+const identifier = z.string().min(1).max(200);
+export const localWorkflowRequestSchema = z.object({
+    workflowId: identifier, revision: identifier,
+    parameters: z.record(z.unknown()).default({}),
+    inputs: z.array(z.object({ kind: z.enum(["image", "video", "audio"]), role: identifier, collection: z.enum(["images", "media"]), key: identifier }).strict()).default([]),
+}).strict();
+export const localWorkflowSubmissionSchema = z.object({
+    taskId: identifier,
+    request: localWorkflowRequestSchema,
+    target: z.object({ page: z.literal("canvas"), projectId: identifier, nodeId: identifier, slotId: identifier }).strict(),
+}).strict();
+export type LocalWorkflowRequest = z.infer<typeof localWorkflowRequestSchema>;
+export type LocalWorkflowPlan = { graph: Graph; output: { kind: "image" | "video"; nodeId: string; field: string } };
+export type LocalWorkflowRun = { runId: string; baseUrl: string; request: LocalWorkflowRequest; plan: LocalWorkflowPlan; graphSha: string };
+/** Process-owned configuration. Never populated from a request or a plugin script.
+ * No CLI activation until the real instance receipt verifier is established.
+ */
+export type LocalWorkflowConfig = {
+    baseUrl: string; journalDirectory: string; provider: Provider;
+    resolve(request: LocalWorkflowRequest): LocalWorkflowPlan;
+    pollMs?: number;
+};
+const sha = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
+const canonical = (value: unknown): unknown => Array.isArray(value) ? value.map(canonical) : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).sort().map(([key, item]) => [key, canonical(item)])) : value;
+const graphSha = (graph: Graph) => sha(JSON.stringify(canonical(graph)));
+const paused = (message: string) => new ModelExecutionError("MODEL_TASK_PAUSED", message);
+const invalid = (message: string) => new ModelExecutionError("MODEL_CONFIG_MISSING", message);
+function terminal(history: ComfyHistory | null) {
+    return history && (history.status?.status_str === "success" && history.status.completed === true || history.status?.status_str === "error" && history.status.completed === false);
+}
+function resultFile(history: ComfyHistory, plan: LocalWorkflowPlan): ComfyFile {
+    if (history.status.status_str !== "success" || !history.status.completed) throw new ModelExecutionError("MODEL_TASK_FAILED", "ComfyUI 工作流执行失败");
+    const files = history.outputs?.[plan.output.nodeId]?.[plan.output.field];
+    if (!Array.isArray(files) || files.length !== 1) throw new ModelExecutionError("MODEL_RESULT_MISSING", "此阶段仅支持已登记的单个输出");
+    const file = files[0];
+    if (!file || typeof file.filename !== "string" || !file.filename || file.type !== "output") throw new ModelExecutionError("MODEL_RESULT_MISSING", "无有效成品输出");
+    return file;
+}
+
+export class LocalWorkflowExecutor {
+    private unlock?: () => void;
+    private busy = false;
+    private preparedRun?: string;
+    private readonly journal;
+    readonly disabledReason?: string;
+    constructor(private storage: FsStorage, private config: LocalWorkflowConfig) {
+        const endpoint = new URL(config.baseUrl);
+        if (endpoint.protocol !== "http:" || endpoint.hostname !== "127.0.0.1" || endpoint.origin !== config.baseUrl || typeof config.provider.submissionContractFor !== "function") throw invalid("本地工作流必须使用明确的受控实例");
+        try { this.unlock = lockStandaloneHiveJournal(config.journalDirectory); }
+        catch { this.disabledReason = "本地工作流执行权已被占用或不可用"; }
+        try { this.journal = createExecutionJournal(config.journalDirectory); }
+        catch (error) { this.close(); throw error; }
+    }
+    close() { this.unlock?.(); this.unlock = undefined; this.preparedRun = undefined; }
+    recoveryPriority() {
+        if (!this.unlock) return undefined;
+        try { const records = this.journal.unresolved(); return records.length === 1 ? records[0].id : undefined; }
+        catch { return undefined; }
+    }
+    releasePreparation(runId: string) { if (this.preparedRun === runId) this.preparedRun = undefined; }
+    prepare(request: LocalWorkflowRequest): LocalWorkflowRun {
+        if (!this.unlock) throw invalid(this.disabledReason ?? "本地工作流未启用");
+        if (this.busy || this.preparedRun || this.journal.unresolved().length) throw new ModelExecutionError("MODEL_BUSY", "本地工作流正在执行或待对账");
+        const plan = JSON.parse(JSON.stringify(this.config.resolve(request))) as LocalWorkflowPlan;
+        if (!plan?.graph || !Object.keys(plan.graph).length || !["image", "video"].includes(plan.output?.kind) || !plan.graph[plan.output.nodeId] || !plan.output.field) throw invalid("无有效工作流执行计划");
+        const runId = randomUUID();
+        this.preparedRun = runId;
+        return { runId, baseUrl: this.config.baseUrl, request, plan, graphSha: graphSha(plan.graph) };
+    }
+    private readJournal(run: LocalWorkflowRun): JournalRecord | null {
+        if (!/^[0-9a-f-]{36}$/.test(run.runId)) throw invalid("无效执行身份");
+        try { return JSON.parse(readFileSync(path.join(this.config.journalDirectory, run.runId + ".json"), "utf8")) as JournalRecord; }
+        catch (error) { if ((error as NodeJS.ErrnoException).code === "ENOENT") return null; throw error; }
+    }
+    private verifyBinding(record: JournalRecord, run: LocalWorkflowRun, taskId: string) {
+        if (record.id !== run.runId || record.baseUrl !== run.baseUrl || record.attempts.length > 1 || record.attempts.some(a => a.requestId !== taskId || a.graphHashVersion !== 3 || a.workflowSha256 !== run.graphSha)) throw paused("原任务执行身份不匹配");
+    }
+    async execute(run: LocalWorkflowRun, taskId: string, target: ModelTaskTarget | undefined, signal: AbortSignal, recovering: boolean): Promise<ModelAsset[] | ModelAsset> {
+        if (!this.unlock || this.busy || this.preparedRun && this.preparedRun !== run.runId) throw paused(this.disabledReason ?? "本地执行权当前不可用");
+        this.releasePreparation(run.runId);
+        if (run.baseUrl !== this.config.baseUrl || run.graphSha !== graphSha(run.plan.graph) || target?.page !== "canvas" || !target.slotId) throw paused("本地任务原始绑定不可验证");
+        this.busy = true;
+        const gate = createHiveExecutionGate({ provider: this.config.provider, journal: this.journal, baseUrl: run.baseUrl, uuid: () => run.runId });
+        try {
+            const comfy = createComfyClient({ baseUrl: run.baseUrl, executionGate: gate, retryAttempts: 1 });
+            let captured: { file: ComfyFile; buffer: Buffer; contentType: string } | undefined;
+            const original = this.readJournal(run);
+            if (recovering || original) {
+                if (!original) throw new ModelExecutionError("MODEL_TASK_INTERRUPTED", "没有已提交回执；不会自动重新生成");
+                this.verifyBinding(original, run, taskId);
+                if (original.state !== "released") {
+                    const unresolved = this.journal.unresolved();
+                    if (unresolved.length !== 1 || unresolved[0].id !== run.runId) throw paused("存在其他待对账任务");
+                    const settled = await gate.recoverInFlight({ signal, pollMs: this.config.pollMs });
+                    if (settled.state !== "released" || settled.id !== run.runId) throw paused("远端执行尚未完成对账");
+                }
+            } else {
+                if (this.journal.unresolved().length) throw paused("存在待对账任务");
+                try {
+                    await gate.run({ maxPrompts: 1 }, async () => {
+                        const { promptId } = await comfy.submit(run.plan.graph, { requestId: taskId, signal });
+                        while (true) {
+                            signal.throwIfAborted();
+                            const history = await comfy.history(promptId, { signal });
+                            if (terminal(history)) {
+                                if (history!.status.status_str === "success") {
+                                    const file = resultFile(history!, run.plan);
+                                    captured = { file, ...await comfy.view(file, { signal }) };
+                                }
+                                break;
+                            }
+                            await delay(this.config.pollMs ?? 1000, undefined, { signal });
+                        }
+                    });
+                } catch (error) {
+                    // Same worker transfers the original closed gate's heartbeat
+                    // to recovery. Never acquire/submit again for this task.
+                    const pending = this.readJournal(run);
+                    if (pending?.state === "released" && !pending.attempts.length) throw new ModelExecutionError("MODEL_TASK_INTERRUPTED", "执行前置校验未通过，未提交工作流");
+                    if (signal.aborted || !pending || pending.state === "released") throw error;
+                    this.verifyBinding(pending, run, taskId);
+                    await gate.suspendClosedRun();
+                    const unresolved = this.journal.unresolved();
+                    if (unresolved.length !== 1 || unresolved[0].id !== run.runId) throw paused("存在其他待对账任务");
+                    const settled = await gate.recoverInFlight({ signal, pollMs: this.config.pollMs });
+                    if (settled.state !== "released" || settled.id !== run.runId) throw paused("远端执行尚未完成对账");
+                }
+            }
+            // Resource custody and business delivery are separate. A released record
+            // is still required to prove which output belongs to this task.
+            const record = this.readJournal(run);
+            if (!record || record.state !== "released") throw paused("远端执行终态尚未确认");
+            this.verifyBinding(record, run, taskId);
+            const attempt = record.attempts[0];
+            if (!attempt) throw new ModelExecutionError("MODEL_TASK_INTERRUPTED", "执行前已中止；不会自动重新生成");
+            if (attempt.state !== "terminal" || !attempt.promptId || attempt.promptId !== attempt.expectedPromptId || !attempt.historySha256 || !record.instance || await this.config.provider.instance() !== record.instance) throw paused("无法核实原执行实例和回执");
+            const history = await comfy.history(attempt.promptId, { signal, observe: false });
+            if (!history || sha(JSON.stringify(history)) !== attempt.historySha256) throw paused("原任务终态证据不可用");
+            const file = resultFile(history, run.plan);
+            if (captured && JSON.stringify(captured.file) !== JSON.stringify(file)) throw paused("原任务输出身份不一致");
+            const { buffer, contentType } = captured ?? await comfy.view(file, { signal });
+            const recordedOutput = attempt.outputs?.find(item => item.filename === file.filename && item.subfolder === (file.subfolder ?? ""));
+            if (recordedOutput && (recordedOutput.sha256 !== sha(buffer) || recordedOutput.bytes !== buffer.length)) throw paused("原任务输出内容不一致");
+            signal.throwIfAborted();
+            if (await this.config.provider.instance() !== record.instance) throw paused("获取输出期间执行实例已改变");
+            const mime = contentType.split(";")[0].trim();
+            if (!buffer.length || !mime.startsWith(run.plan.output.kind + "/")) throw new ModelExecutionError("MODEL_RESULT_MISSING", "输出素材类型不匹配");
+            const collection = run.plan.output.kind === "image" ? "images" : "media";
+            const key = "comfy-" + sha(JSON.stringify([taskId, target, run.runId, 0])).slice(0, 48);
+            const existing = await this.storage.openAsset(collection, key);
+            if (existing) {
+                try { if (existing.mime !== mime || sha(await existing.handle.readFile()) !== sha(buffer)) throw paused("原任务素材内容冲突"); }
+                finally { await existing.handle.close(); }
+            } else await this.storage.saveAsset(collection, key, Readable.from(buffer), mime, "models");
+            const asset: ModelAsset = { collection, key, mimeType: mime };
+            return collection === "images" ? [asset] : asset;
+        } finally { try { await gate.suspendClosedRun(); } finally { this.busy = false; } }
+    }
+}

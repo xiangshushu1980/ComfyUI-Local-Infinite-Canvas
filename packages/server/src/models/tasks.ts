@@ -6,8 +6,9 @@ import type { FsStorage } from "../storage/fs-storage.js";
 import { logger } from "../utils/logger.js";
 import { toModelError } from "@infinite-canvas/model-runtime/execute";
 import { executeModel, type RemoteVideo } from "./execute.js";
+import type { LocalWorkflowExecutor, LocalWorkflowRequest, LocalWorkflowRun } from "./local-workflows.js";
 
-type TaskRecord = { snapshot: ModelTask; fingerprint: string; remote?: RemoteVideo };
+type TaskRecord = { snapshot: ModelTask; fingerprint: string; remote?: RemoteVideo; local?: LocalWorkflowRun };
 type Worker = { controller: AbortController; started: Promise<void>; done: Promise<void> };
 
 /** 页面展示用的错误码与模型服务说明。 */
@@ -26,14 +27,29 @@ export class ModelTasks {
     private observers = new Map<string, Set<() => void>>();
     readonly ready: Promise<void>;
 
-    constructor(private storage: FsStorage) {
+    constructor(private storage: FsStorage, private localWorkflows?: LocalWorkflowExecutor) {
         this.ready = this.restore();
     }
 
     private async restore() {
-        for (const row of await this.storage.list("task")) {
+        const rows = await this.storage.list("task");
+        const priority = this.localWorkflows?.recoveryPriority();
+        // Recovery owns one machine-level execution slot; prefer the original
+        // unresolved journal. Other incomplete jobs stay visible for explicit resume.
+        if (priority) rows.sort((a, b) => Number((b.value as TaskRecord).local?.runId === priority) - Number((a.value as TaskRecord).local?.runId === priority));
+        let recoveringLocal = false;
+        for (const row of rows) {
             const record = row.value as TaskRecord;
             const { status, code } = record.snapshot;
+            if (record.local) {
+                if (status === "running" || status === "paused") {
+                    if (this.localWorkflows && !recoveringLocal && (!priority || record.local.runId === priority)) {
+                        recoveringLocal = true;
+                        this.launch(record);
+                    } else await this.storage.save("task", row.key, { ...record, snapshot: { ...record.snapshot, status: "paused", code: "MODEL_TASK_PAUSED", message: "本地工作流未启用或其他任务正在恢复，请稍后查询", revision: randomUUID(), updatedAt: Date.now() } }, "models");
+                }
+                continue;
+            }
             if (record.remote && !record.remote.channelFingerprint && (status === "running" || status === "paused")) {
                 if (status !== "paused" || code !== "MODEL_LOCAL_VIDEO_CONNECTION_UNVERIFIED") await this.storage.save("task", row.key, { ...record, snapshot: { ...record.snapshot, status: "paused", code: "MODEL_LOCAL_VIDEO_CONNECTION_UNVERIFIED", updatedAt: Date.now(), revision: randomUUID() } }, "models");
                 continue;
@@ -70,7 +86,38 @@ export class ModelTasks {
         try { return await pending; } finally { if (this.opening.get(taskId) === pending) this.opening.delete(taskId); }
     }
 
-    private launch(record: TaskRecord, request?: LocalModelRequest) {
+    async submitLocal(taskId: string, request: LocalWorkflowRequest, target: ModelTaskTarget): Promise<ModelTask> {
+        await this.ready;
+        if (this.closing || !this.localWorkflows) throw new ModelExecutionError("MODEL_UNAVAILABLE");
+        if (target.page !== "canvas" || !target.slotId) throw new ModelExecutionError("MODEL_CONFIG_MISSING");
+        const fingerprint = createHash("sha256").update(JSON.stringify(["local-workflow", request, target])).digest("hex");
+        const opening = this.opening.get(taskId);
+        if (opening) await opening;
+        const create = async () => {
+            const existing = await this.storage.read<TaskRecord>("task", taskId);
+            if (existing?.value) {
+                if (!existing.value.local || existing.value.fingerprint !== fingerprint) throw new ModelExecutionError("MODEL_TASK_CONFLICT");
+                return existing.value.snapshot;
+            }
+            const local = this.localWorkflows!.prepare(request);
+            const createdAt = Date.now();
+            const snapshot: ModelTask = { taskId, action: local.plan.output.kind, status: "running", model: request.workflowId, target, createdAt, updatedAt: createdAt, revision: randomUUID() };
+            const record: TaskRecord = { snapshot, fingerprint, local };
+            try {
+                await this.storage.save("task", taskId, record, "models");
+                this.launch(record, undefined, true);
+                return snapshot;
+            } catch (error) {
+                this.localWorkflows!.releasePreparation(local.runId);
+                throw error;
+            }
+        };
+        const pending = create();
+        this.opening.set(taskId, pending);
+        try { return await pending; } finally { if (this.opening.get(taskId) === pending) this.opening.delete(taskId); }
+    }
+
+    private launch(record: TaskRecord, request?: LocalModelRequest, newLocal = false) {
         const { taskId } = record.snapshot;
         const active = this.workers.get(taskId);
         if (active || this.closing) return active?.started;
@@ -82,7 +129,7 @@ export class ModelTasks {
             record.snapshot = snapshot;
             for (const wake of this.observers.get(taskId) ?? []) wake();
         };
-        const started = request ? Promise.resolve() : save({ status: "running", code: undefined, message: undefined });
+        const started = request || newLocal ? Promise.resolve() : save({ status: "running", code: undefined, message: undefined });
         const run = async () => {
             let pendingWrite = Promise.resolve();
             let latestText = record.snapshot.text;
@@ -97,6 +144,12 @@ export class ModelTasks {
             };
             try {
                 await started;
+                if (record.local) {
+                    if (!this.localWorkflows) throw new ModelExecutionError("MODEL_UNAVAILABLE");
+                    const result = await this.localWorkflows.execute(record.local, taskId, record.snapshot.target, signal, !newLocal);
+                    await save({ status: "completed", result, code: undefined, message: undefined });
+                    return;
+                }
                 if (request) {
                     const result = await executeModel(this.storage, request, signal, onText, { taskId, onUpstream: (entry) => upstream.push(entry) });
                     await pendingWrite;
@@ -122,6 +175,12 @@ export class ModelTasks {
                 await save({ status: "paused", code: "MODEL_TASK_PAUSED" });
             } catch (error) {
                 await pendingWrite.catch(() => {});
+                if (record.local) {
+                    const info = modelErrorInfo(error);
+                    const final = info.code === "MODEL_TASK_FAILED" || info.code === "MODEL_TASK_INTERRUPTED";
+                    await save({ status: final ? "failed" : "paused", code: final ? info.code : "MODEL_TASK_PAUSED", message: info.message ?? "本地工作流结果待对账，不会自动重新提交" });
+                    return;
+                }
                 if (signal.aborted) {
                     if (this.closing && record.remote) return;
                     await save(this.closing ? { status: "interrupted", code: "MODEL_TASK_INTERRUPTED" } : { status: "cancelled", code: "MODEL_TASK_CANCELLED" });
@@ -172,7 +231,7 @@ export class ModelTasks {
         await this.ready;
         const row = await this.storage.read<TaskRecord>("task", taskId);
         if (!row?.value) throw new ModelExecutionError("MODEL_TASK_MISSING");
-        if (row.value.snapshot.status === "paused" && row.value.remote?.channelFingerprint) {
+        if (row.value.snapshot.status === "paused" && (row.value.remote?.channelFingerprint || row.value.local && this.localWorkflows)) {
             await this.workers.get(taskId)?.done;
             const latest = await this.storage.read<TaskRecord>("task", taskId);
             if (latest?.value?.snapshot.status === "paused") await this.launch(latest.value);
@@ -182,9 +241,13 @@ export class ModelTasks {
     async cancel(taskId: string) {
         await this.ready;
         await this.opening.get(taskId);
+        const row = await this.storage.read<TaskRecord>("task", taskId);
+        // Local waiting can stop without cancelling the remote job or its custody.
+        if (row?.value?.local) return "waiting-only" as const;
         const worker = this.workers.get(taskId);
         worker?.controller.abort();
         await worker?.done;
+        return "cancelled" as const;
     }
 
     async close() {

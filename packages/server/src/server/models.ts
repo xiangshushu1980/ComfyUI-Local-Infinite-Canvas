@@ -11,6 +11,7 @@ import { findChannelGroup, publicChannels, saveChannels } from "../models/channe
 import { executeModel } from "../models/execute.js";
 import type { FsStorage } from "../storage/fs-storage.js";
 import { ModelTasks, modelErrorInfo } from "../models/tasks.js";
+import { localWorkflowSubmissionSchema } from "../models/local-workflows.js";
 
 import { appendFile } from "node:fs/promises";
 import path from "node:path";
@@ -23,6 +24,15 @@ async function logModelFailure(storage: FsStorage, line: string) {
 }
 
 export function mountModels(app: Express, storage: FsStorage, tasks: ModelTasks) {
+    app.post("/api/models/local-workflow/task", async (req, res) => {
+        const input = localWorkflowSubmissionSchema.safeParse(req.body);
+        if (!input.success) return void res.status(400).json({ error: { code: "MODEL_CONFIG_MISSING" } });
+        try { res.status(202).json(await tasks.submitLocal(input.data.taskId, input.data.request, input.data.target)); }
+        catch (error) {
+            const info = modelErrorInfo(error);
+            res.status(info.code === "MODEL_TASK_CONFLICT" || info.code === "MODEL_BUSY" ? 409 : 400).json({ error: info });
+        }
+    });
     app.post("/api/models/task", async (req, res) => {
         const input = taskSubmissionSchema.safeParse(req.body);
         if (!input.success) return void res.status(400).json({ error: { code: "MODEL_CONFIG_MISSING" } });
@@ -59,7 +69,8 @@ export function mountModels(app: Express, storage: FsStorage, tasks: ModelTasks)
         catch (error) { res.status(400).json({ error: modelErrorInfo(error) }); }
     });
     app.post("/api/models/task/:taskId/cancel", async (req, res) => {
-        await tasks.cancel(req.params.taskId);
+        const disposition = await tasks.cancel(req.params.taskId);
+        if (disposition === "waiting-only") return void res.status(202).json({ status: "waiting-only", remoteCancelled: false });
         res.sendStatus(204);
     });
     app.get("/api/channels", async (req, res) => {

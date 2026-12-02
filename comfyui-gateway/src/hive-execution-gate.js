@@ -448,5 +448,13 @@ export function createHiveExecutionGate({provider=null,journal,baseUrl,now=Date.
       record.state="reconcile";record.reason=e.code||String(e);persist(r);throw e;
     }finally{acquiring=false;}
   }
-  return {run,submit,observeHistory,observeOutput,cancel,free,reconcile,recoverInFlight,canShutdown:()=>!active&&!acquiring&&!journal?.unresolved().length,hasRun:()=>Boolean(context.getStore()),configured:()=>Boolean(provider&&journal)};
+  // A trusted host holding the journal flock may transfer custody from a
+  // completed callback to recovery, or stop on host shutdown. No release,
+  // new lease, or replay is implied. Keep the durable record unchanged.
+  async function suspendClosedRun(){
+    if(acquiring || (active&&!active.closed))throw error("hive_unresolved_or_busy");
+    const r=active;
+    if(r){r.finished=true;clearInterval(r.timer);while(r.beating)await delay(5);active=null;}
+  }
+  return {run,submit,observeHistory,observeOutput,cancel,free,reconcile,recoverInFlight,suspendClosedRun,canShutdown:()=>!active&&!acquiring&&!journal?.unresolved().length,hasRun:()=>Boolean(context.getStore()),configured:()=>Boolean(provider&&journal)};
 }

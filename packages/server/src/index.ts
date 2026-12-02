@@ -1,4 +1,5 @@
 import { ModelTasks } from "./models/tasks.js";
+import { LocalWorkflowExecutor, type LocalWorkflowConfig } from "./models/local-workflows.js";
 import { PluginManager } from "./plugins/manager.js";
 import { access } from "node:fs/promises";
 import path from "node:path";
@@ -14,11 +15,12 @@ import { logger } from "./utils/logger.js";
 export type WebHost = { middleware: RequestHandler; close: () => Promise<void> };
 export type LocalWeb = { directory: string } | { create: (http: Server) => Promise<WebHost> };
 
-export async function startLocalServer(options: { dataDirectory: string; web: LocalWeb; port: number; skipThirdPartyPlugins?: boolean; mcp?: ServerConfig["mcp"] }) {
+export async function startLocalServer(options: { dataDirectory: string; web: LocalWeb; port: number; skipThirdPartyPlugins?: boolean; mcp?: ServerConfig["mcp"]; localWorkflows?: LocalWorkflowConfig }) {
     if ("directory" in options.web) await access(path.join(options.web.directory, "index.html"));
     const storage = await FsStorage.open(options.dataDirectory);
     const plugins = new PluginManager(storage, options.skipThirdPartyPlugins);
     let tasks: ModelTasks | undefined;
+    let localWorkflows: LocalWorkflowExecutor | undefined;
     const config: ServerConfig = { url: `http://127.0.0.1:${options.port}`, mcp: options.mcp };
     const http = createServer();
     let web: WebHost | undefined;
@@ -27,7 +29,7 @@ export async function startLocalServer(options: { dataDirectory: string; web: Lo
         const closed = new Promise<void>((resolve) => http.close(() => resolve()));
         try {
             try {
-                await tasks?.close();
+                try { await tasks?.close(); } finally { localWorkflows?.close(); }
             } finally {
                 try {
                     await plugins.close();
@@ -42,7 +44,10 @@ export async function startLocalServer(options: { dataDirectory: string; web: Lo
         }
     })();
     try {
-        tasks = new ModelTasks(storage);
+        // A local execution configuration failure must not disable official online channels.
+        try { localWorkflows = options.localWorkflows ? new LocalWorkflowExecutor(storage, options.localWorkflows) : undefined; }
+        catch { logger.warn("Local workflow executor unavailable"); }
+        tasks = new ModelTasks(storage, localWorkflows);
         await tasks.ready;
         const middleware = "directory" in options.web ? createStaticWeb(options.web.directory) : (web = await options.web.create(http)).middleware;
         const session = new CanvasSession();
