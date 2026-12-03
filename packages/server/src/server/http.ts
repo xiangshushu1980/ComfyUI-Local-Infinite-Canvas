@@ -23,7 +23,7 @@ export function createCanvasHttpApp(config: ServerConfig, session: CanvasSession
     const app = express();
     app.disable("x-powered-by");
     app.use((req, res, next) => {
-        if (!["127.0.0.1", "localhost", "[::1]"].includes(req.hostname)) return void res.sendStatus(403);
+        if (!["127.0.0.1", "localhost", "canvas.localhost", "[::1]"].includes(req.hostname)) return void res.sendStatus(403);
         res.setHeader("Cache-Control", "no-store");
         res.setHeader("X-Content-Type-Options", "nosniff");
         const origin = req.headers.origin;
@@ -102,7 +102,7 @@ export function mountEventSockets(http: Server, session: CanvasSession, storage:
         const url = new URL(req.url!, "http://127.0.0.1");
         if (url.pathname !== "/events" && url.pathname !== "/api/storage/events") return;
         // WebSocket 不受浏览器跨域限制，必须只接受本机地址和同源页面。
-        if (!["127.0.0.1", "localhost", "[::1]"].includes(new URL(`http://${req.headers.host}`).hostname) || req.headers.origin !== `http://${req.headers.host}`) return void socket.destroy();
+        if (!["127.0.0.1", "localhost", "canvas.localhost", "[::1]"].includes(new URL(`http://${req.headers.host}`).hostname) || req.headers.origin !== `http://${req.headers.host}`) return void socket.destroy();
         sockets.handleUpgrade(req, socket, head, (client) => {
             if (url.pathname === "/api/storage/events") return watchStorage(client, storage);
             const clientId = url.searchParams.get("clientId");
