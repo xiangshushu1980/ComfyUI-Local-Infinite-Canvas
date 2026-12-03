@@ -84,7 +84,7 @@ const tasks: NonNullable<ModelAdapter["tasks"]> = {
     read(taskId, signal) {
         return readTaskResponse(`/api/models/task/${encodeURIComponent(taskId)}`, { signal });
     },
-    async wait(taskId, { signal, onText, resume, target, onTerminalFailure } = {}) {
+    async wait(taskId, { signal, onText, resume, target, onSnapshot, onTerminalFailure } = {}) {
         let snapshot = await tasks.read(taskId, signal);
         assertModelTaskTarget(snapshot, taskId, target);
         if (resume && snapshot.status === "paused") {
@@ -96,6 +96,7 @@ const tasks: NonNullable<ModelAdapter["tasks"]> = {
         for (;;) {
             signal?.throwIfAborted();
             assertModelTaskTarget(snapshot, taskId, target);
+            onSnapshot?.(snapshot);
             if (snapshot.text !== undefined && snapshot.text !== previousText) {
                 previousText = snapshot.text;
                 onText?.(snapshot.text, snapshot);
@@ -214,6 +215,10 @@ export function createHttpModels(): ModelAdapter {
     return observeModels({
         tasks,
         localWorkflows: {
+            async status(signal) {
+                const response = await taskRequest("/api/models/local-workflow/status", { signal });
+                return response.json();
+            },
             async catalog(signal) {
                 const response = await taskRequest("/api/models/local-workflow/catalog", { signal });
                 return await response.json() as NativeWorkflowCatalog;

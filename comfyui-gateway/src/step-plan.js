@@ -52,3 +52,9 @@ export function estimateStepPlan(workflow) {
   }
   return { total, steps, absolute };
 }
+
+export function samplerNodeIds(workflow) {
+  return Object.entries(workflow || {}).filter(([, node]) =>
+    ["KSampler", "KSamplerAdvanced", "SamplerCustomAdvanced", "SelfLiftH3Sampler"].includes(node?.class_type)
+  ).map(([id]) => id);
+}

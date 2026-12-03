@@ -1153,6 +1153,7 @@ function InfiniteCanvasPage({ project, session }: { project: CanvasProject; sess
                         <CanvasNode
                             key={node.id}
                             data={node}
+                            session={session}
                             scale={viewport.k}
                             isSelected={selectedNodeIds.has(node.id)}
                             isRelated={relatedHighlight.nodeIds.has(node.id)}

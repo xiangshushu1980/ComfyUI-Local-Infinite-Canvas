@@ -24,6 +24,9 @@ async function logModelFailure(storage: FsStorage, line: string) {
 }
 
 export function mountModels(app: Express, storage: FsStorage, tasks: ModelTasks) {
+    app.get("/api/models/local-workflow/status", async (_req, res) => {
+        res.set("Cache-Control", "no-store").json(await tasks.localStatus());
+    });
     app.get("/api/models/local-workflow/catalog", async (_req, res) => {
         try { res.json(await tasks.localCatalog()); }
         catch (error) { res.status(400).json({ error: modelErrorInfo(error) }); }

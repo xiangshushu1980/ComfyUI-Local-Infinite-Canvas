@@ -1,3 +1,5 @@
+import { CanvasNodeProgressRing } from "./canvas-node-progress-ring";
+import type { CanvasSession } from "@workbench/lib/canvas/canvas-session";
 import { PluginBoundary } from "@workbench/components/plugins/plugin-contributions";
 import { nodes } from "@infinite-canvas/plugin-sdk/builtin";
 import { canvasBinding } from "@workbench/lib/plugins/runtime";
@@ -20,6 +22,7 @@ const selectionColor = "var(--canvas-node-activeStroke, #2f80ff)";
 
 type CanvasNodeProps = {
     data: CanvasNodeData;
+    session: CanvasSession;
     scale: number;
     isSelected: boolean;
     isRelated: boolean;
@@ -54,6 +57,7 @@ type NodeContentRendererProps = {
 
 export const CanvasNode = React.memo(function CanvasNode({
     data,
+    session,
     scale,
     isSelected,
     isRelated,
@@ -249,6 +253,7 @@ export const CanvasNode = React.memo(function CanvasNode({
                 else onContextMenu(event, data.id);
             }}
         >
+            {(data.type === CanvasNodeType.Image || data.type === CanvasNodeType.Video) && <CanvasNodeProgressRing node={data} session={session} />}
             {!referenceSelectionState && (isSelected || hovered || isEditingTitle) && (
                 <div className="absolute left-3 top-[-28px] z-[65] max-w-[calc(100%-24px)]" onMouseDown={(event) => event.stopPropagation()} onPointerDown={(event) => event.stopPropagation()}>
                     {isEditingTitle ? (

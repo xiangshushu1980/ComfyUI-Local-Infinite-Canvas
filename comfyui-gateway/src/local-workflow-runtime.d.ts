@@ -11,7 +11,7 @@ export type Provider = {
     findOwned(owner: string): Promise<Lease[]>;
     submissionContractFor(instance: string): Promise<string | null>;
 };
-export type JournalAttempt = { requestId?: string; state: string; graphHashVersion: number; workflowSha256: string; expectedPromptId?: string; promptId?: string; historySha256?: string; terminalStatus?: ComfyHistory["status"]; outputs?: { filename: string; subfolder: string; sha256: string; bytes: number }[] };
+export type JournalAttempt = { requestId?: string; clientId?: string; state: string; graphHashVersion: number; workflowSha256: string; expectedPromptId?: string; promptId?: string; historySha256?: string; terminalStatus?: ComfyHistory["status"]; outputs?: { filename: string; subfolder: string; sha256: string; bytes: number }[] };
 export type JournalRecord = { id: string; baseUrl: string; instance?: string; state: string; attempts: JournalAttempt[] };
 export type Journal = { unresolved(): JournalRecord[] };
 export type Gate = {
@@ -22,10 +22,12 @@ export type Gate = {
 export function createExecutionJournal(dir: string): Journal;
 export function createHiveExecutionGate(options: { provider: Provider; journal: Journal; baseUrl: string; uuid: () => string; idleGapMs?: number; heartbeatMs?: number }): Gate;
 export function lockStandaloneHiveJournal(dir: string): () => void;
-export function createComfyClient(options: { baseUrl: string; executionGate: Gate; retryAttempts?: number }): {
+export function createComfyClient(options: { baseUrl: string; executionGate?: Gate; retryAttempts?: number; previewHub?: PreviewHub; pinned?: boolean }): {
     uploadImage(buffer: Buffer, filename: string, mimeType: string): Promise<{ name: string; subfolder: string; type: string }>;
+    queue(): Promise<Queue>;
+    systemStats(): Promise<{ system?: object; devices?: ComfyDevice[] }>;
     objectInfo(): Promise<Record<string, unknown>>;
-    submit(graph: Graph, options: { requestId: string; signal: AbortSignal }): Promise<{ promptId: string }>;
+    submit(graph: Graph, options: { requestId: string; signal: AbortSignal }): Promise<{ promptId: string; clientId: string }>;
     history(id: string, options: { signal: AbortSignal; observe?: boolean }): Promise<ComfyHistory | null>;
     view(file: ComfyFile, options: { signal: AbortSignal }): Promise<{ buffer: Buffer; contentType: string }>;
 };
@@ -53,3 +55,18 @@ export function createFreeWorkflowStore(options:{dataDir:string;comfyWorkflowsDi
 export function detectFreeBindings(graph:Graph, info?:unknown):FreeBindings;
 
 export function createHiveServiceProvider(options:{baseUrl:string;readinessConfig:string;cliPath:string;verifyReceiptContract?:(instance:string)=>Promise<boolean>}):Provider & {canCancelScoped(instance:string):Promise<boolean>;canConfirmFree():Promise<boolean>};
+
+export type ComfyDevice = { type?: string; name?: string; uuid?: string; pci_bus_id?: string; torch_vram_total?: number; torch_vram_free?: number };
+export type GpuStats = { gpuAt: string | null; gpuStale: boolean; gpu: { name: string; uuid?: string; pciBusId?: string; memoryUsedMb: number; memoryTotalMb: number }[] };
+export function readSystemStats(): Promise<GpuStats>;
+type StepPlan = { total: number; steps: Record<string, number>; absolute: Record<string, boolean>; samplers?: string[] };
+export function estimateStepPlan(graph: Graph): StepPlan;
+export function samplerNodeIds(graph: Graph): string[];
+type PreviewHub = {
+    ensure(clientId: string): Promise<boolean>;
+    bindPrompt(clientId: string, promptId: string, options: { requestId: string; plan: StepPlan }): void;
+    getByRequest(requestId: string): { promptId: string; clientId: string; state: string; sampling: boolean; measured: boolean; step: number; total: number } | null;
+    connected(clientId: string): boolean;
+    close(): void;
+};
+export function createPreviewHub(options: { comfyUrl: string; strictProgress?: boolean }): PreviewHub;

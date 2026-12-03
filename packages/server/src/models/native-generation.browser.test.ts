@@ -60,6 +60,8 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
     const temp = await mkdtemp(join(tmpdir(), "canvas-ng3-browser-"));
     let closeBrowser: (() => Promise<void>) | undefined;
     let closing = false;
+    let statusReads = 0;
+    let statusStale = false;
     const data = join(temp, "workspace");
     const video = await readFile(env.WAR169_NG3_VIDEO!);
     const store = await FsStorage.open(data);
@@ -178,6 +180,16 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
                 if (path === "/api/channels/models" || path.startsWith("/api/network")) return route.abort();
                 return route.continue();
             }
+            if (path === "/api/models/local-workflow/status") {
+                const state = statusStale ? "stale" : "available";
+                const at = "2026-12-03T01:00:00.000Z";
+                statusReads++;
+                return json({ checkedAt: at, comfy: statusStale ? "unavailable" : "available",
+                    queue: { state, at, value: { running: 1, pending: 2 } },
+                    gpu: { state, at, value: { name: "Fixture GPU", usedBytes: 8 * 2 ** 30, totalBytes: 16 * 2 ** 30 } },
+                    allocator: { state, at, value: { usedBytes: 2 ** 30, reservedBytes: 2 ** 31 } },
+                });
+            }
             if (path === "/api/models/local-workflow/catalog") return offline
                 ? json({ error: { code: "MODEL_UNAVAILABLE" } }, 503)
                 : json({ executionAvailable: available, catalog: [descriptor("image", revision), descriptor("video", "v1")] });
@@ -277,8 +289,23 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
         await ui.generate();
         const submitted = (await ui.waitPost(1))!;
         await button("停止等待").waitFor();
+        const firstRing = page.locator('[data-node-id="image-node"] [data-local-phase]');
+        const status = page.getByLabel("本地工作流状态");
+        assert.match(await status.getAttribute("title"), /1 运行 \/ 2 等待[\s\S]*8.0 \/ 16.0[\s\S]*1.00 \/ 2.00/);
+        await firstRing.filter({ hasText: "已接纳" }).waitFor();
+        const start = snapshots.get(submitted.taskId);
+        snapshots.set(submitted.taskId, { ...start, revision: "sampling", localProgress: { phase: "sampling", sampled: { step: 3, total: 8 } } });
+        await firstRing.getByRole("progressbar").waitFor();
+        assert.equal(await firstRing.getByRole("progressbar").getAttribute("aria-valuenow"), "3");
         await selectNode("video-node");
-        await delay(500);
+        await firstRing.getByRole("progressbar").waitFor();
+        assert.equal(await page.locator('[data-node-id="video-node"] [data-local-phase]').count(), 0);
+        snapshots.set(submitted.taskId, { ...start, revision: "unknown", localProgress: { phase: "recovering" } });
+        await firstRing.filter({ hasText: "进度未知" }).waitFor();
+        assert.equal(await firstRing.getByRole("progressbar").count(), 0);
+        statusStale = true;
+        await status.getByText(/ComfyUI 不可用.*已过期/).first().waitFor();
+        assert.equal(statusReads, 2);
         complete(submitted.taskId);
         console.log("HUMAN fixture completed after switching node", submitted.taskId);
         await ui.waitAsset("image-node", key(1));

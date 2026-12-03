@@ -13,6 +13,7 @@ import { useCanvasStore } from "@workbench/stores/canvas/use-canvas-store";
 
 import type { NativeWorkflowRequest } from "@infinite-canvas/shared/local-workflow";
 import { nativeWorkflowResult } from "@workbench/lib/canvas/native-workflow-result";
+import { startLocalProgress, updateLocalProgress } from "@workbench/stores/canvas/local-task-progress";
 import { registerMediaAsset } from "@workbench/stores/use-asset-store";
 
 type Binding = CanvasTaskBinding;
@@ -114,6 +115,8 @@ export function useCanvasTasks(session: CanvasSession, cancel: (signal: AbortSig
         const { binding } = item;
         assertOwned(binding, signal);
         forget(item);
+        if (binding.local) updateLocalProgress(session, binding.nodeId, item.owner,
+            { phase: kind ? "completed" : keep ? "paused" : "failed" });
         setNodes((nodes) => nodes.map((node) => node.id === binding.nodeId ? updateRecovered(node, binding, patch, keep) : node));
         if (kind) emitPluginEvent("result.applied", { projectId, kind, nodeIds: [binding.nodeId], taskId: binding.taskId });
     }
@@ -126,6 +129,7 @@ export function useCanvasTasks(session: CanvasSession, cancel: (signal: AbortSig
     async function applyCompleted(item: LiveTask, snapshot: ModelTask, signal: AbortSignal) {
         assertOwned(item.binding, signal);
         assertModelTaskTarget(snapshot, item.binding.taskId, targetOf(item.binding));
+        if (item.binding.local) updateLocalProgress(session, item.binding.nodeId, item.owner, { phase: "applying" });
         let result: CanvasNodeMetadata;
         try {
             const { binding } = item;
@@ -206,6 +210,7 @@ export function useCanvasTasks(session: CanvasSession, cancel: (signal: AbortSig
         const { taskId, target } = config;
         if (!taskId || !target || !models.localWorkflows || !models.tasks) throw new ModelExecutionError("MODEL_UNAVAILABLE");
         try {
+            updateLocalProgress(session, nodeId, signal, { phase: "submitting" });
             await models.localWorkflows.submit(request, { ...config, taskId, target });
         } catch (error) {
             const item = live.current.get(taskId);
@@ -233,6 +238,11 @@ export function useCanvasTasks(session: CanvasSession, cancel: (signal: AbortSig
         try {
             snapshot = await models.tasks!.wait(binding.taskId, {
                 signal, resume, target, onText,
+                onSnapshot: binding.local ? task => {
+                    assertOwned(binding, signal);
+                    if (task.action !== binding.local) throw new ModelExecutionError("MODEL_TASK_CONFLICT");
+                    if (task.status === "running") updateLocalProgress(session, binding.nodeId, item.owner, task.localProgress ?? { phase: "accepted" });
+                } : undefined,
                 onTerminalFailure: (task) => {
                     assertOwned(binding, signal);
                     assertModelTaskTarget(task, binding.taskId, target);
@@ -337,6 +347,7 @@ export function useCanvasTasks(session: CanvasSession, cancel: (signal: AbortSig
             const item: LiveTask = { binding, signal, owner: controller.signal, slot, terminal: false, restoring: true };
             const target = targetOf(binding);
             live.current.set(binding.taskId, item);
+            if (binding.local) startLocalProgress(session, binding.nodeId, item.owner, { phase: "recovering" });
             try {
                 if (resume && binding.waitingStopped) {
                     setNodes(entries => entries.map(entry => entry.id === node.id ? {

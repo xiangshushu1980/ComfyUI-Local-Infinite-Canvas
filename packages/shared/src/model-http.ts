@@ -124,6 +124,9 @@ export const modelTaskTargetSchema = z.discriminatedUnion("page", [
 export type ModelTaskTarget = z.infer<typeof modelTaskTargetSchema>;
 export const taskSubmissionSchema = z.object({ taskId: z.string().min(1), target: modelTaskTargetSchema.optional(), request: localModelRequestSchema }).strict();
 
+export type LocalTaskProgress =
+    | { phase: "accepted" | "queued" | "loading" | "sampling" | "downloading" | "recovering"; sampled?: { step: number; total: number } };
+
 /** 工作区 task 集合的公开快照。第三方标识、调用脚本和渠道配置仅在服务内使用。 */
 export type ModelTask = {
     taskId: string;
@@ -135,6 +138,7 @@ export type ModelTask = {
     model: string;
     target?: ModelTaskTarget;
     text?: string;
+    localProgress?: LocalTaskProgress;
     result?: ModelAsset[] | ModelAsset | string;
     code?: ModelErrorCode;
     message?: string;

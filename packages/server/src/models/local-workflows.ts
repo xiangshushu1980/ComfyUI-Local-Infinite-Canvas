@@ -4,11 +4,12 @@ import path from "node:path";
 import { Readable } from "node:stream";
 import { setTimeout as delay } from "node:timers/promises";
 import { z } from "zod";
-import { ModelExecutionError, type ModelAsset, type ModelTaskTarget } from "@infinite-canvas/shared/model-http";
+import { ModelExecutionError, type LocalTaskProgress, type ModelAsset, type ModelTaskTarget } from "@infinite-canvas/shared/model-http";
 import { localWorkflowRequestSchema, nativeWorkflowRequestSchema, type LocalWorkflowRequest } from "@infinite-canvas/shared/local-workflow";
+import { createLocalWorkflowStatus } from "./local-workflow-status.js";
 import { browserVideo } from "./video-delivery.js";
 import type { FsStorage } from "../storage/fs-storage.js";
-import { createExecutionJournal, createHiveExecutionGate, createComfyClient, lockStandaloneHiveJournal, type Graph, type Provider, type JournalRecord, type ComfyHistory, type ComfyFile } from "../../../../comfyui-gateway/src/local-workflow-runtime.js";
+import { createExecutionJournal, createHiveExecutionGate, createComfyClient, createPreviewHub, estimateStepPlan, samplerNodeIds, lockStandaloneHiveJournal, type Graph, type Provider, type JournalRecord, type ComfyHistory, type ComfyFile } from "../../../../comfyui-gateway/src/local-workflow-runtime.js";
 
 const identifier = z.string().min(1).max(200);
 export const localWorkflowSubmissionSchema = z.object({
@@ -64,10 +65,12 @@ export class LocalWorkflowExecutor {
     private busy = false;
     private preparedRun?: string;
     private readonly journal;
+    readonly status: ReturnType<typeof createLocalWorkflowStatus>;
     readonly disabledReason?: string;
     constructor(private storage: FsStorage, private config: LocalWorkflowConfig) {
         const endpoint = new URL(config.baseUrl);
         if (endpoint.protocol !== "http:" || endpoint.hostname !== "127.0.0.1" || endpoint.origin !== config.baseUrl || typeof config.provider.submissionContractFor !== "function") throw invalid("本地工作流必须使用明确的受控实例");
+        this.status = createLocalWorkflowStatus(config.baseUrl);
         try { this.unlock = lockStandaloneHiveJournal(config.journalDirectory); }
         catch { this.disabledReason = "本地工作流执行权已被占用或不可用"; }
         try { this.journal = createExecutionJournal(config.journalDirectory); }
@@ -108,7 +111,7 @@ export class LocalWorkflowExecutor {
     private verifyBinding(record: JournalRecord, run: LocalWorkflowRun, taskId: string) {
         if (record.id !== run.runId || record.baseUrl !== run.baseUrl || record.attempts.length > 1 || record.attempts.some(a => a.requestId !== taskId || a.graphHashVersion !== 3 || a.workflowSha256 !== run.graphSha)) throw paused("原任务执行身份不匹配");
     }
-    async execute(run: LocalWorkflowRun, taskId: string, target: ModelTaskTarget | undefined, signal: AbortSignal, recovering: boolean): Promise<ModelAsset[] | ModelAsset> {
+    async execute(run: LocalWorkflowRun, taskId: string, target: ModelTaskTarget | undefined, signal: AbortSignal, recovering: boolean, progress: (value: LocalTaskProgress) => void): Promise<ModelAsset[] | ModelAsset> {
         if (!this.unlock || this.busy || this.preparedRun && this.preparedRun !== run.runId) throw paused(this.disabledReason ?? "本地执行权当前不可用");
         this.releasePreparation(run.runId);
         if (run.baseUrl !== this.config.baseUrl || run.graphSha !== graphSha(run.plan.graph) || !validLocalTarget(target, run.request, run.plan.output.kind)) throw paused("本地任务原始绑定不可验证");
@@ -120,8 +123,55 @@ export class LocalWorkflowExecutor {
             return current;
         }};
         const gate = createHiveExecutionGate({ provider, journal: this.journal, baseUrl: run.baseUrl, uuid: () => run.runId });
+        const native = run.request.entryPoint === "native";
+        const preview = native ? createPreviewHub({ comfyUrl: run.baseUrl, strictProgress: true }) : undefined;
+        const report = (value: LocalTaskProgress) => { if (native) progress(value); };
+        const pollMs = this.config.pollMs ?? 1000;
+        let timer: ReturnType<typeof setInterval> | undefined;
+        function watch(identity: { promptId: string; clientId: string }, fallback: "queued" | "recovering") {
+            if (!preview) return;
+            if (timer) clearInterval(timer);
+            const plan = { ...estimateStepPlan(run.plan.graph), samplers: samplerNodeIds(run.plan.graph) };
+            let reconnecting = false;
+            const tick = () => {
+                if (signal.aborted) return;
+                const { clientId, promptId } = identity;
+                const event = preview.getByRequest(taskId);
+                if (!preview.connected(clientId)) {
+                    report({ phase: "recovering" });
+                    if (!reconnecting) {
+                        reconnecting = true;
+                        void preview.ensure(clientId).then(ok => {
+                            if (ok && !signal.aborted) preview.bindPrompt(clientId, promptId, { requestId: taskId, plan });
+                        }).catch(() => {}).finally(() => { reconnecting = false; });
+                    }
+                } else if (event?.clientId === clientId && event.promptId === promptId && event.state === "running") {
+                    report(event.sampling
+                        ? { phase: "sampling", ...(event.measured && event.total > 0 ? { sampled: { step: event.step, total: event.total } } : {}) }
+                        : { phase: "loading" });
+                } else if (event?.clientId === clientId && event.promptId === promptId && event.state === "queued") {
+                    report({ phase: fallback });
+                } else report({ phase: "recovering" });
+            };
+            tick();
+            timer = setInterval(tick, pollMs);
+        }
+        const downloading = () => {
+            if (timer) clearInterval(timer);
+            preview?.close();
+            report({ phase: "downloading" });
+        };
+        const recoverProgress = async (record: JournalRecord) => {
+            report({ phase: "recovering" });
+            const attempt = record.attempts[0];
+            if (preview && attempt?.clientId && attempt.expectedPromptId && record.instance &&
+                (await this.config.provider.instance().catch(() => undefined)) === record.instance) {
+                watch({ clientId: attempt.clientId, promptId: attempt.expectedPromptId }, "recovering");
+            }
+        };
         try {
-            const comfy = createComfyClient({ baseUrl: run.baseUrl, executionGate: gate, retryAttempts: 1 });
+            report({ phase: recovering ? "recovering" : "accepted" });
+            const comfy = createComfyClient({ baseUrl: run.baseUrl, executionGate: gate, retryAttempts: 1, previewHub: preview });
             let captured: { file: ComfyFile; buffer: Buffer; contentType: string } | undefined;
             const original = this.readJournal(run);
             if (recovering || original) {
@@ -130,6 +180,7 @@ export class LocalWorkflowExecutor {
                 if (original.state !== "released") {
                     const unresolved = this.journal.unresolved();
                     if (unresolved.length !== 1 || unresolved[0].id !== run.runId) throw paused("存在其他待对账任务");
+                    await recoverProgress(original);
                     const settled = await gate.recoverInFlight({ signal, pollMs: this.config.pollMs });
                     if (settled.state !== "released" || settled.id !== run.runId) throw paused("远端执行尚未完成对账");
                 }
@@ -157,18 +208,22 @@ export class LocalWorkflowExecutor {
                         }
                     }
                     await gate.run({ maxPrompts: 1 }, async () => {
-                        const { promptId } = await comfy.submit(run.plan.graph, { requestId: taskId, signal });
+                        const identity = await comfy.submit(run.plan.graph, { requestId: taskId, signal });
+                        const { promptId } = identity;
+                        watch(identity, "queued");
                         while (true) {
                             signal.throwIfAborted();
                             const history = await comfy.history(promptId, { signal });
                             if (terminal(history)) {
+                                if (timer) clearInterval(timer);
                                 if (history!.status.status_str === "success") {
+                                    downloading();
                                     const file = resultFile(history!, run.plan);
                                     captured = { file, ...await comfy.view(file, { signal }) };
                                 }
                                 break;
                             }
-                            await delay(this.config.pollMs ?? 1000, undefined, { signal });
+                            await delay(pollMs, undefined, { signal });
                         }
                     });
                 } catch (error) {
@@ -181,6 +236,7 @@ export class LocalWorkflowExecutor {
                     await gate.suspendClosedRun();
                     const unresolved = this.journal.unresolved();
                     if (unresolved.length !== 1 || unresolved[0].id !== run.runId) throw paused("存在其他待对账任务");
+                    await recoverProgress(pending);
                     const settled = await gate.recoverInFlight({ signal, pollMs: this.config.pollMs });
                     if (settled.state !== "released" || settled.id !== run.runId) throw paused("远端执行尚未完成对账");
                 }
@@ -197,6 +253,7 @@ export class LocalWorkflowExecutor {
             if (!history || sha(JSON.stringify(history)) !== attempt.historySha256) throw paused("原任务终态证据不可用");
             const file = resultFile(history, run.plan);
             if (captured && JSON.stringify(captured.file) !== JSON.stringify(file)) throw paused("原任务输出身份不一致");
+            downloading();
             const { buffer, contentType } = captured ?? await comfy.view(file, { signal });
             const recordedOutput = attempt.outputs?.find(item => item.filename === file.filename && item.subfolder === (file.subfolder ?? ""));
             if (recordedOutput && (recordedOutput.sha256 !== sha(buffer) || recordedOutput.bytes !== buffer.length)) throw paused("原任务输出内容不一致");
@@ -224,6 +281,10 @@ export class LocalWorkflowExecutor {
             } else await this.storage.saveAsset(collection, key, Readable.from(delivered), mime, "models");
             const asset: ModelAsset = { collection, key, mimeType: mime };
             return collection === "images" ? [asset] : asset;
-        } finally { try { await gate.suspendClosedRun(); } finally { this.busy = false; } }
+        } finally {
+            if (timer) clearInterval(timer);
+            preview?.close();
+            try { await gate.suspendClosedRun(); } finally { this.busy = false; }
+        }
     }
 }

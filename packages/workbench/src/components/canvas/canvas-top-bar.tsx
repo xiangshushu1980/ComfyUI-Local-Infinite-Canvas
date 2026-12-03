@@ -1,3 +1,4 @@
+import { CanvasLocalWorkflowStatus } from "./canvas-local-workflow-status";
 import type { ScopeBinding } from "@infinite-canvas/plugin-sdk/runtime";
 import { UserStatusActions } from "@workbench/components/layout/user-status-actions";
 
@@ -6,6 +7,7 @@ export function CanvasTopBar({ canvasScope }: { canvasScope: ScopeBinding }) {
         <div className="pointer-events-auto flex min-w-0 items-center gap-2">
             <UserStatusActions variant="canvas" region="canvas-leading" canvasScope={canvasScope} />
         </div>
+        <CanvasLocalWorkflowStatus />
         <div className="pointer-events-auto flex items-center gap-1.5">
             <UserStatusActions variant="canvas" canvasScope={canvasScope} />
         </div>

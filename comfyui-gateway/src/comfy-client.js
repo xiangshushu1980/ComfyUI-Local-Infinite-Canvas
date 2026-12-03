@@ -1,4 +1,4 @@
-import { estimateStepPlan } from "./step-plan.js";
+import { estimateStepPlan, samplerNodeIds } from "./step-plan.js";
 import { randomId, sleep, truncate } from "./util.js";
 
 export class ComfyUIError extends Error {
@@ -25,7 +25,7 @@ function formatNodeErrors(nodeErrors) {
   return messages.slice(0, 8).join("；");
 }
 
-export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAttempts = 3, retryDelayMs = 500, logger, previewHub, executionGate = null } = {}) {
+export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAttempts = 3, retryDelayMs = 500, logger, previewHub, executionGate = null, pinned = false } = {}) {
   const base = String(baseUrl || "").replace(/\/+$/, "");
   if (!base) throw new Error("ComfyUI baseUrl 不能为空");
   let activeBase = base;
@@ -76,7 +76,7 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
   // 启动器可能还没探测到 ComfyUI，或整合包自己换了端口；
   // 连不上时扫一遍本机常见端口，避免画布永久停在“离线/识别不到”。
   async function discoverBase({ force = false } = {}) {
-    if (executionGate || !loopbackHost()) return "";
+    if (pinned || executionGate || !loopbackHost()) return "";
     if (discovery) return discovery;
     if (!force && Date.now() - lastDiscoverAt < 15000) return "";
     discovery = (async () => {
@@ -108,7 +108,7 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
         headers,
         body,
         signal: controller.signal,
-        redirect: executionGate ? "error" : "follow",
+        redirect: pinned || executionGate ? "error" : "follow",
       });
       if (raw) {
         if (!response.ok) throw new ComfyUIError(`ComfyUI ${pathname} 返回 ${response.status}`, { status: 502, code: "comfy_http_error", httpStatus: response.status });
@@ -191,10 +191,16 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
       // its object while Hive readiness or preview attachment is pending.
       workflow = JSON.parse(JSON.stringify(workflow));
     }
-    if (previewHub) {
+    if (previewHub && !previewHub.strictProgress) {
       await previewHub.ensure(clientId).catch(() => false);
     }
     const send = async (identity = {}) => {
+    if (previewHub?.strictProgress && identity.prompt_id) {
+      const plan = { ...estimateStepPlan(workflow), samplers: samplerNodeIds(workflow) };
+      await previewHub.ensure(clientId).catch(() => false);
+      previewHub.bindPrompt(clientId, identity.prompt_id, { requestId, plan });
+      signal?.throwIfAborted();
+    }
     const data = await transport("/prompt", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -209,8 +215,8 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
       throw new ComfyUIError(`ComfyUI 未返回 prompt_id：${truncate(JSON.stringify(data), 500)}`, { status: 502, code: "no_prompt_id", details: data });
     }
     if(identity.prompt_id&&data.prompt_id!==identity.prompt_id)throw new ComfyUIError("ComfyUI returned unexpected prompt ID",{status:502,code:"hive_prompt_identity_mismatch"});
-    previewHub?.bindPrompt(clientId, data.prompt_id, { requestId, plan: estimateStepPlan(workflow) });
-    return { promptId: data.prompt_id, number: data.number, raw: data };
+    if (previewHub && !previewHub.strictProgress) previewHub.bindPrompt(clientId, data.prompt_id, { requestId, plan: estimateStepPlan(workflow) });
+    return { promptId: data.prompt_id, clientId, number: data.number, raw: data };
     };
     return executionGate ? executionGate.submit(activeBase,workflow,send,{clientId,requestId}) : send();
   }

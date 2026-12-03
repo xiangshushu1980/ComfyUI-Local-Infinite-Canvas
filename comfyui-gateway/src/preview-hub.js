@@ -5,7 +5,7 @@ const PROGRESS_EVENT = "progress_state";
 const DEFAULT_TTL_MS = 10 * 60 * 1000;
 const IDLE_CLOSE_MS = 5 * 60 * 1000;
 
-export function createPreviewHub({ comfyUrl, logger, ttlMs = DEFAULT_TTL_MS } = {}) {
+export function createPreviewHub({ comfyUrl, logger, ttlMs = DEFAULT_TTL_MS, strictProgress = false } = {}) {
   const previews = new Map();
   const progressByPrompt = new Map();
   const promptByRequest = new Map();
@@ -24,6 +24,10 @@ export function createPreviewHub({ comfyUrl, logger, ttlMs = DEFAULT_TTL_MS } = 
   function createProgress(socket, promptId) {
     const record = {
       promptId,
+      clientId: socket.clientId,
+      sampling: false,
+      measured: false,
+      samplers: socket.plan?.samplers || Object.keys(socket.plan?.steps || {}),
       requestId: socket.requestId || null,
       total: socket.plan?.total || 0,
       planNodes: socket.plan?.steps || {},
@@ -121,7 +125,63 @@ export function createPreviewHub({ comfyUrl, logger, ttlMs = DEFAULT_TTL_MS } = 
     }
   }
 
-  function handleMessage(clientId, raw) {
+  // The native receipt gate knows the prompt ID before POST. Only accept
+  // events from the socket and prompt bound to that specific request.
+  function handleStrictProgress(socket, type, data) {
+    if (!data?.prompt_id || data.prompt_id !== socket.promptId) return;
+    const record = progressByPrompt.get(socket.promptId);
+    if (!record || record.clientId !== socket.clientId) return;
+    if (["done", "error", "cancelled"].includes(record.state)) return;
+    if (type === "execution_start" || type === "executing") {
+      record.state = "running";
+      record.sampling = type === "executing" && record.samplers.includes(String(data.node));
+      record.measured = false;
+    } else if (type === PROGRESS_EVENT || type === "progress") {
+      const nodes = type === "progress" ? [{ ...data, node_id: data.node }] : Object.values(data.nodes || {});
+      const active = nodes.filter(node => (type === "progress" || node?.state === "running") &&
+        (!node?.prompt_id || node.prompt_id === record.promptId));
+      if (!active.length) return;
+      record.state = "running";
+      const nodeId = node => String(node?.node_id ?? node?.display_node_id ?? "");
+      const activeSamplers = active.filter(node => record.samplers.includes(nodeId(node)));
+      record.sampling = activeSamplers.length > 0;
+      record.measured = false;
+      const validSteps = node => Number.isInteger(node?.value) && Number.isInteger(node?.max) &&
+        node.value >= 0 && node.max > 0 && node.value <= node.max;
+      const planned = record.samplers.every(id => Object.hasOwn(record.planNodes, id));
+      for (const node of nodes) {
+        if (node?.prompt_id && node.prompt_id !== record.promptId || !validSteps(node)) continue;
+        const id = nodeId(node);
+        if (!planned || !Object.hasOwn(record.planNodes, id)) continue;
+        if (record.absoluteNodes[id] && node.max <= record.planNodes[id]) {
+          record.nodeValues.set(id, Math.max(record.nodeValues.get(id) || 0, node.value));
+        } else if (node.max === record.planNodes[id]) {
+          record.nodeRatios.set(id, Math.max(record.nodeRatios.get(id) || 0, node.value / node.max));
+        }
+      }
+      const measured = activeSamplers.find(node => validSteps(node) &&
+        (node.max === record.planNodes[nodeId(node)] || record.absoluteNodes[nodeId(node)] && node.max <= record.planNodes[nodeId(node)]));
+      if (planned && measured) {
+        record.total = socket.plan.total;
+        record.measured = true;
+        computeStep(record);
+      } else if (record.samplers.length === 1 && !record.absoluteNodes[record.samplers[0]] && validSteps(activeSamplers[0])) {
+        record.step = activeSamplers[0].value;
+        record.total = activeSamplers[0].max;
+        record.measured = true;
+      }
+    } else if (type === "execution_success") {
+      record.state = "done";
+    } else if (type === "execution_error") {
+      record.state = "error";
+    } else if (type === "execution_interrupted") {
+      record.state = "cancelled";
+    } else return;
+    record.updatedAt = Date.now();
+    socket.lastActivity = record.updatedAt;
+  }
+
+  function handleMessage(clientId, raw, entry) {
     if (typeof raw !== "string") return;
     let message;
     try {
@@ -130,7 +190,8 @@ export function createPreviewHub({ comfyUrl, logger, ttlMs = DEFAULT_TTL_MS } = 
       return;
     }
     const socket = sockets.get(clientId);
-    if (!socket) return;
+    if (socket !== entry || socket.ws.readyState !== 1) return;
+    if (strictProgress) return handleStrictProgress(socket, message?.type, message?.data);
     if (message?.type === PREVIEW_EVENT) {
       handlePreview(socket, message.data || {});
     } else if (message?.type === PROGRESS_EVENT) {
@@ -150,9 +211,9 @@ export function createPreviewHub({ comfyUrl, logger, ttlMs = DEFAULT_TTL_MS } = 
   function ensure(clientId) {
     if (!clientId || typeof WebSocket !== "function") return Promise.resolve(false);
     const existing = sockets.get(clientId);
-    if (existing && existing.ws.readyState <= 1) return Promise.resolve(true);
+    if (existing && existing.ws.readyState <= 1) return existing.ready;
 
-    return new Promise((resolve) => {
+    const ready = new Promise((resolve) => {
       let settled = false;
       const finish = (ok) => {
         if (settled) return;
@@ -167,17 +228,17 @@ export function createPreviewHub({ comfyUrl, logger, ttlMs = DEFAULT_TTL_MS } = 
         finish(false);
         return;
       }
-      const entry = { ws, promptId: null, requestId: null, plan: null, lastActivity: Date.now() };
+      const entry = { ws, clientId, promptId: null, requestId: null, plan: null, lastActivity: Date.now() };
       sockets.set(clientId, entry);
       ws.addEventListener("open", () => {
         try {
-          ws.send(JSON.stringify({ type: "feature_flags", data: { supports_preview_metadata: true } }));
+          if (!strictProgress) ws.send(JSON.stringify({ type: "feature_flags", data: { supports_preview_metadata: true } }));
         } catch {
           // Preview negotiation is best-effort.
         }
         finish(true);
       });
-      ws.addEventListener("message", (event) => handleMessage(clientId, event.data));
+      ws.addEventListener("message", (event) => handleMessage(clientId, event.data, entry));
       ws.addEventListener("error", () => {
         logger?.warn?.(`预览 WebSocket 连接失败：${truncate(clientId, 80)}`);
         finish(false);
@@ -186,17 +247,25 @@ export function createPreviewHub({ comfyUrl, logger, ttlMs = DEFAULT_TTL_MS } = 
         if (sockets.get(clientId) === entry) sockets.delete(clientId);
         finish(false);
       });
-      setTimeout(() => finish(ws.readyState === 1), 2500).unref?.();
+      setTimeout(() => {
+        finish(ws.readyState === 1);
+        if (strictProgress && ws.readyState === 0) ws.close();
+      }, 2500).unref?.();
     });
+    const entry = sockets.get(clientId);
+    if (entry) entry.ready = ready;
+    return ready;
   }
 
   function bindPrompt(clientId, promptId, { requestId = null, plan = null } = {}) {
     const socket = sockets.get(clientId);
     if (!socket || !promptId) return;
+    const alreadyBound = socket.promptId === promptId && socket.requestId === requestId;
     socket.promptId = promptId;
     socket.requestId = requestId;
     socket.plan = plan;
-    createProgress(socket, promptId);
+    const record = progressByPrompt.get(promptId);
+    if (!strictProgress || !alreadyBound || !record || record.clientId !== clientId || record.requestId !== requestId) createProgress(socket, promptId);
   }
 
   function get(promptId) {
@@ -249,5 +318,16 @@ export function createPreviewHub({ comfyUrl, logger, ttlMs = DEFAULT_TTL_MS } = 
   const timer = setInterval(closeIdle, 60 * 1000);
   timer.unref?.();
 
-  return { ensure, bindPrompt, get, getProgress, getByRequest, closeIdle };
+  function close() {
+    clearInterval(timer);
+    for (const entry of sockets.values()) entry.ws.close();
+    sockets.clear();
+    previews.clear();
+    progressByPrompt.clear();
+    promptByRequest.clear();
+  }
+
+  return { ensure, bindPrompt, get, getProgress, getByRequest, closeIdle, close, strictProgress,
+    connected: (clientId) => sockets.get(clientId)?.ws.readyState === 1,
+  };
 }

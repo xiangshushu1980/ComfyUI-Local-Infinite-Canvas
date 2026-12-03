@@ -1,3 +1,4 @@
+import { localTaskProgress, startLocalProgress, updateLocalProgress } from "@workbench/stores/canvas/local-task-progress";
 import type { NativeWorkflowRequest } from "@infinite-canvas/shared/local-workflow";
 import { buildNativeWorkflowRequest, resolveNativeWorkflow } from "@workbench/lib/canvas/native-workflow-request";
 import { computeMediaSize, inferMediaScale } from "@workbench/lib/media-size";
@@ -365,6 +366,7 @@ export function useNodeGeneration(session: CanvasSession, { setDialogNodeId, cap
         const context = saved ? undefined : buildNodeGenerationContext(node.id, nodesRef.current, connectionsRef.current, prompt, command.scope, true);
         const controller = startGenerationRequest(node.id, node.id, node.id, new AbortController(), AbortSignal.any([command.signal, ...(context ? [context.signal] : [])]));
         generationRequestsRef.current.get(node.id)!.local = true;
+        startLocalProgress(session, node.id, controller.signal, { phase: "validating" });
         setRunningNodeId(node.id);
         try {
             const catalog = await models.localWorkflows.catalog(controller.signal);
@@ -375,10 +377,16 @@ export function useNodeGeneration(session: CanvasSession, { setDialogNodeId, cap
             const applied = await task.submitLocal(node.id, mode, request, controller.signal, mode === "image" ? slotId ?? nanoid() : undefined);
             controller.signal.throwIfAborted();
             if (!applied) throw new ModelExecutionError("MODEL_FAILED", nodesRef.current.find(entry => entry.id === node.id)?.metadata?.errorDetails);
+        } catch (error) {
+            const phase = localTaskProgress(session).getState()[node.id]?.progress.phase;
+            if (phase === "validating" || phase === "submitting") {
+                updateLocalProgress(session, node.id, controller.signal, { phase: "failed" });
+            }
+            throw error;
         } finally {
             if (finishGenerationRequest(node.id, controller)) setRunningNodeId(current => current === node.id ? null : current);
         }
-    }, [finishGenerationRequest, startGenerationRequest, task.submitLocal]);
+    }, [finishGenerationRequest, session, startGenerationRequest, task.submitLocal]);
 
     const handleGenerateNode = useCallback(
         async (nodeId: string, mode: CanvasNodeGenerationMode, prompt: string, commandContext: CommandContext) => {

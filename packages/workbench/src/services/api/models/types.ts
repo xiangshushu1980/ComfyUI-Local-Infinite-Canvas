@@ -1,4 +1,4 @@
-import type { NativeWorkflowCatalog, NativeWorkflowRequest } from "@infinite-canvas/shared/local-workflow";
+import type { LocalWorkflowStatus, NativeWorkflowCatalog, NativeWorkflowRequest } from "@infinite-canvas/shared/local-workflow";
 import { ModelExecutionError, type ModelTask, type ModelTaskTarget } from "@infinite-canvas/shared/model-http";
 import type { ModelCallUpstream } from "@infinite-canvas/shared/model-calls";
 import type { AudioModelRequest, ImageModelRequest, ModelExecutionConfig, ModelTextEvent, TextAgentProtocol, TextModelRequest, VideoModelRequest, VideoTaskIdentity, VideoTaskQuery } from "@infinite-canvas/shared/model-execution";
@@ -9,6 +9,7 @@ type ModelTaskWaitOptions = {
     onText?: (text: string, snapshot: ModelTask) => void;
     resume?: boolean;
     target?: ModelTaskTarget;
+    onSnapshot?: (snapshot: ModelTask) => void;
     onTerminalFailure?: (snapshot: ModelTask) => void;
 };
 export type VideoGenerationResult = { blob?: Blob; url?: string; mimeType?: string };
@@ -21,6 +22,7 @@ export type VideoGenerationTaskState = { status: "pending" } | { status: "comple
  */
 export interface ModelAdapter {
     localWorkflows?: {
+        status: (signal?: AbortSignal) => Promise<LocalWorkflowStatus>;
         catalog: (signal?: AbortSignal) => Promise<NativeWorkflowCatalog>;
         submit: (request: NativeWorkflowRequest, options: ModelRequestOptions & { taskId: string; target: ModelTaskTarget }) => Promise<ModelTask>;
     };

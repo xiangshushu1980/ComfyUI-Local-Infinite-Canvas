@@ -4,13 +4,14 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 
 const execFileAsync = promisify(execFile);
-const GPU_FIELDS = "index,name,memory.used,memory.total,utilization.gpu,temperature.gpu";
+const GPU_FIELDS = "index,name,memory.used,memory.total,utilization.gpu,temperature.gpu,uuid,pci.bus_id";
 const GPU_TIMEOUT_MS = 8000;
 
 let cached = null;
 let cachedAt = 0;
 let pending = null;
 let lastGoodGpu = null;
+let lastGoodGpuAt = null;
 
 function readRam() {
   const totalBytes = os.totalmem();
@@ -43,12 +44,14 @@ async function readGpu() {
         .map((line) => line.trim())
         .filter(Boolean)
         .map((line, fallbackIndex) => {
-          const [index, name, used, total, utilization, temperature] = line.split(",").map((part) => part.trim());
+          const [index, name, used, total, utilization, temperature, uuid, pciBusId] = line.split(",").map((part) => part.trim());
           return {
             index: Number(index) || fallbackIndex,
             name: name || "GPU",
-            memoryUsedMb: Number(used) || 0,
-            memoryTotalMb: Number(total) || 0,
+            memoryUsedMb: used ? Number(used) : NaN,
+            memoryTotalMb: total ? Number(total) : NaN,
+            uuid,
+            pciBusId,
             utilization: Number(utilization) || 0,
             temperature: Number(temperature) || 0,
           };
@@ -85,8 +88,12 @@ export async function readSystemStats({ cacheMs = 1500 } = {}) {
     try {
       const [gpuInfo, ram] = await Promise.all([readGpu(), Promise.resolve(readRam())]);
       const merged = mergeGpuSnapshot(lastGoodGpu, gpuInfo);
-      if (!merged.gpuStale && merged.gpu.length) lastGoodGpu = merged.gpu;
-      cached = { at: new Date().toISOString(), ...merged, ram };
+      const at = new Date().toISOString();
+      if (!merged.gpuStale && merged.gpu.length) {
+        lastGoodGpu = merged.gpu;
+        lastGoodGpuAt = at;
+      }
+      cached = { at, gpuAt: lastGoodGpuAt, ...merged, ram };
       cachedAt = Date.now();
       return cached;
     } finally {

@@ -10,3 +10,7 @@ export { createFreeWorkflowStore } from "./free-workflows.js";
 export { detectFreeBindings } from "./ui-workflow.js";
 
 export { createHiveServiceProvider } from "./hive-service-provider.js";
+
+export { readSystemStats } from "./system-stats.js";
+export { createPreviewHub } from "./preview-hub.js";
+export { estimateStepPlan, samplerNodeIds } from "./step-plan.js";

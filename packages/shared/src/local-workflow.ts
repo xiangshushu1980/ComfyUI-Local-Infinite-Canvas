@@ -87,3 +87,15 @@ export function h3PromptIssue(prompt: string, referenceCount: number) {
         if (!indices.includes(index)) return `提示词缺少有序参考图 <Picture ${index}>`;
     }
 }
+
+export type LocalWorkflowReading<T> =
+    | { state: "available" | "stale"; at: string; value: T }
+    | { state: "unavailable" };
+
+export type LocalWorkflowStatus = {
+    checkedAt: string;
+    comfy: "available" | "unavailable" | "disabled";
+    queue: LocalWorkflowReading<{ running: number; pending: number }>;
+    gpu: LocalWorkflowReading<{ name: string; usedBytes: number; totalBytes: number }>;
+    allocator: LocalWorkflowReading<{ usedBytes: number; reservedBytes: number }>;
+};

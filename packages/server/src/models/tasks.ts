@@ -1,12 +1,14 @@
 import { createHash, randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
-import { ModelExecutionError, type LocalModelRequest, type ModelTaskTarget, type ModelTask, type ModelErrorCode } from "@infinite-canvas/shared/model-http";
+import { ModelExecutionError, type LocalModelRequest, type ModelTaskTarget, type ModelTask, type LocalTaskProgress, type ModelErrorCode } from "@infinite-canvas/shared/model-http";
 import type { ModelCallUpstream } from "@infinite-canvas/shared/model-calls";
 import type { FsStorage } from "../storage/fs-storage.js";
 import { logger } from "../utils/logger.js";
 import { toModelError } from "@infinite-canvas/model-runtime/execute";
 import { executeModel, type RemoteVideo } from "./execute.js";
 import { LocalWorkflowAdmissionError, validLocalTarget, type LocalWorkflowExecutor, type LocalWorkflowRequest, type LocalWorkflowRun } from "./local-workflows.js";
+
+import { disabledLocalWorkflowStatus } from "./local-workflow-status.js";
 
 type TaskRecord = { snapshot: ModelTask; fingerprint: string; remote?: RemoteVideo; local?: LocalWorkflowRun };
 type Worker = { controller: AbortController; started: Promise<void>; done: Promise<void> };
@@ -24,6 +26,7 @@ export class ModelTasks {
     private opening = new Map<string, Promise<ModelTask>>();
     private closing = false;
     private writeFailures = new Set<string>();
+    private localProgress = new Map<string, { revision: string; value: LocalTaskProgress }>();
     private observers = new Map<string, Set<() => void>>();
     readonly ready: Promise<void>;
 
@@ -85,6 +88,8 @@ export class ModelTasks {
         this.opening.set(taskId, pending);
         try { return await pending; } finally { if (this.opening.get(taskId) === pending) this.opening.delete(taskId); }
     }
+
+    localStatus() { return this.localWorkflows?.status() ?? disabledLocalWorkflowStatus(); }
 
     async localCatalog() {
         if (!this.localWorkflows) throw new ModelExecutionError("MODEL_UNAVAILABLE");
@@ -166,7 +171,13 @@ export class ModelTasks {
                 await started;
                 if (record.local) {
                     if (!this.localWorkflows) throw new ModelExecutionError("MODEL_UNAVAILABLE");
-                    const result = await this.localWorkflows.execute(record.local, taskId, record.snapshot.target, signal, !newLocal);
+                    const result = await this.localWorkflows.execute(record.local, taskId, record.snapshot.target, signal, !newLocal, value => {
+                        const previous = this.localProgress.get(taskId)?.value;
+                        if (previous?.phase === value.phase && previous.sampled?.step === value.sampled?.step &&
+                            previous.sampled?.total === value.sampled?.total) return;
+                        this.localProgress.set(taskId, { revision: randomUUID(), value });
+                        for (const wake of this.observers.get(taskId) ?? []) wake();
+                    });
                     await save({ status: "completed", result, code: undefined, message: undefined });
                     return;
                 }
@@ -215,7 +226,10 @@ export class ModelTasks {
             this.writeFailures.add(taskId);
             for (const wake of this.observers.get(taskId) ?? []) wake();
             logger.error("Task could not be saved", { taskId, error });
-        }).finally(() => this.workers.delete(taskId));
+        }).finally(() => {
+            this.localProgress.delete(taskId);
+            this.workers.delete(taskId);
+        });
         this.workers.set(taskId, { controller, started, done });
         return started;
     }
@@ -234,17 +248,22 @@ export class ModelTasks {
             const row = await this.storage.read<TaskRecord>("task", taskId);
             if (!row?.value) throw new ModelExecutionError("MODEL_TASK_MISSING");
             if (this.writeFailures.has(taskId)) throw new ModelExecutionError("MODEL_UNAVAILABLE");
-            const task = row.value.snapshot;
+            const task = this.withProgress(row.value.snapshot);
             if (task.status !== "running" || task.revision !== after) return task;
             await changed;
             signal.throwIfAborted();
             if (this.writeFailures.has(taskId)) throw new ModelExecutionError("MODEL_UNAVAILABLE");
-            return (await this.storage.read<TaskRecord>("task", taskId))!.value!.snapshot;
+            return this.withProgress((await this.storage.read<TaskRecord>("task", taskId))!.value!.snapshot);
         } finally {
             observers.delete(wake);
             if (!observers.size) this.observers.delete(taskId);
             signal.removeEventListener("abort", wake);
         }
+    }
+
+    private withProgress(task: ModelTask): ModelTask {
+        const progress = task.status === "running" ? this.localProgress.get(task.taskId) : undefined;
+        return progress ? { ...task, localProgress: progress.value, revision: `${task.revision}.${progress.revision}` } : task;
     }
 
     async resume(taskId: string) {

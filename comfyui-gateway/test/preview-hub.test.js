@@ -129,3 +129,76 @@ test("preview step metadata is used when the workflow has no sampler plan", asyn
     globalThis.WebSocket = original;
   }
 });
+
+test("native prompt is bound before POST, ignores misrouted events and rebinds after disconnect", async (t) => {
+  const { createComfyClient } = await import("../src/comfy-client.js");
+  const original = globalThis.WebSocket;
+  globalThis.WebSocket = FakeWebSocket;
+  t.after(() => { globalThis.WebSocket = original; });
+  const hub = createPreviewHub({ comfyUrl: "http://127.0.0.1:12345", strictProgress: true });
+  t.after(() => hub.close());
+  const graph = { "7": { class_type: "KSampler", inputs: { steps: 8 } } };
+  let client, posts = 0;
+  const gate = {
+    async submit(_base, _graph, send, identity) {
+      client = identity.clientId;
+      assert.equal(identity.requestId, "task-1");
+      return send({ prompt_id: "prompt-1" });
+    },
+  };
+  const send = (socket, prompt, value) => socket.message({
+    type: "progress", data: { prompt_id: prompt, node: "7", value, max: 8 },
+  });
+  t.mock.method(globalThis, "fetch", async (_url, options) => {
+    posts++;
+    const body = JSON.parse(options.body);
+    const socket = FakeWebSocket.instances.at(-1);
+    assert.equal(socket.readyState, 1);
+    assert.equal(new URL(socket.url).searchParams.get("clientId"), body.client_id);
+    assert.equal(body.client_id, client);
+    assert.equal(body.prompt_id, "prompt-1");
+    send(socket, "other-prompt", 7);
+    assert.equal(hub.getByRequest("task-1").state, "queued");
+    send(socket, "prompt-1", 3);
+    assert.equal(hub.getByRequest("task-1").step, 3);
+    return Response.json({ prompt_id: "prompt-1" });
+  });
+  const comfy = createComfyClient({ baseUrl: "http://127.0.0.1:12345", executionGate: gate, previewHub: hub });
+  await comfy.submit(graph, { requestId: "task-1" });
+  const first = FakeWebSocket.instances.at(-1);
+  assert.equal(hub.getByRequest("task-1").measured, true);
+  first.close();
+  assert.equal(hub.connected(client), false);
+  await hub.ensure(client);
+  hub.bindPrompt(client, "prompt-1", { requestId: "task-1", plan: { total: 8, steps: { "7": 8 } } });
+  send(first, "prompt-1", 8);
+  assert.equal(hub.getByRequest("task-1").measured, false);
+  const current = FakeWebSocket.instances.at(-1);
+  current.message({ type: "executing", data: { prompt_id: "prompt-1", node: "unplanned" } });
+  assert.equal(hub.getByRequest("task-1").sampling, false);
+  send(current, "prompt-1", 5);
+  assert.equal(hub.getByRequest("task-1").step, 5);
+  current.message({ type: "execution_error", data: { prompt_id: "prompt-1" } });
+  send(current, "prompt-1", 8);
+  assert.equal(hub.getByRequest("task-1").state, "error");
+  assert.equal(hub.getByRequest("task-1").step, 5);
+  assert.equal(posts, 1);
+});
+
+test("native single sampler with unknown plan uses only valid reported steps", async (t) => {
+  const original = globalThis.WebSocket;
+  globalThis.WebSocket = FakeWebSocket;
+  t.after(() => { globalThis.WebSocket = original; });
+  const hub = createPreviewHub({ comfyUrl: "http://127.0.0.1:12345", strictProgress: true });
+  t.after(() => hub.close());
+  await hub.ensure("h3");
+  hub.bindPrompt("h3", "p", { requestId: "task", plan: { total: 0, steps: {}, samplers: ["14"] } });
+  const socket = FakeWebSocket.instances.at(-1);
+  socket.message({ type: "executing", data: { prompt_id: "p", node: "14" } });
+  assert.equal(hub.getByRequest("task").sampling, true);
+  assert.equal(hub.getByRequest("task").measured, false);
+  socket.message({ type: "progress", data: { prompt_id: "p", node: "14", value: 2, max: 8 } });
+  assert.equal(hub.getByRequest("task").measured, true);
+  assert.equal(hub.getByRequest("task").step, 2);
+  assert.equal(hub.getByRequest("task").total, 8);
+});
