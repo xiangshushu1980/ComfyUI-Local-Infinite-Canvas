@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm, mkdir, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -10,6 +10,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import type { NativeWorkflowDescriptor } from "@infinite-canvas/shared/local-workflow";
+import { PluginManager } from "../plugins/manager.js";
 import { FsStorage } from "../storage/fs-storage.js";
 
 const qwen = "image-qwen21:t2i", h3 = "h3-fast-v1";
@@ -20,6 +21,7 @@ const img = (n: number) => ({ key: key(n), mimeType: "image/png", collection: "i
 const vid = (n: number) => ({ key: key(n), mimeType: "video/mp4", collection: "media" });
 const key = (n: number) => "comfy-" + n.toString(16).padStart(48, "0");
 const env = process.env;
+const focused = env.WAR169_NG3_FOCUS === "1";
 const enabled = !!(env.WAR169_PLAYWRIGHT && env.WAR169_CHROMIUM && env.WAR169_UI_DIR && env.WAR169_NG3_VIDEO);
 
 function descriptor(kind: "image" | "video", revision: string): NativeWorkflowDescriptor {
@@ -87,12 +89,23 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
         }], "fixture");
         for (let n = 1; n <= 14; n++) await store.saveAsset("images", key(n), Readable.from(png), "image/png", "fixture");
         for (const n of [30, 31]) await store.saveAsset("media", key(n), Readable.from(video), "video/mp4", "fixture");
+        if (focused) {
+            const plugin = join(data, "plugins", "ng3-probe");
+            await mkdir(plugin, { recursive: true });
+            await writeFile(join(plugin, "client.js"), `export default { contributions: [], setup(ctx) {
+                window.__ng3Probe = { list: capability => ctx.models.listModels({capability}), reject: model => ctx.models.generateImage({ model, prompt: "must not execute" }) };
+                const off = ctx.on("result.applied", event => console.log("NG3_APPLIED " + JSON.stringify(event)));
+                return () => { off(); delete window.__ng3Probe; };
+            } };`);
+            const manager = new PluginManager(store);
+            try { await manager.enable("ng3-probe", true); } finally { await manager.close(); }
+        }
     } finally { await store.close(); }
 
     // Disabled executor. All model HTTP is intercepted before it can reach the server.
     const child = spawn(process.execPath, ["--import", import.meta.resolve("tsx"),
         fileURLToPath(new URL("./fixtures/local-workflow-host.mts", import.meta.url)),
-        data, join(temp, "journal"), env.WAR169_UI_DIR!, "http://127.0.0.1:1", "disabled",
+        data, join(temp, "journal"), env.WAR169_UI_DIR!, "http://127.0.0.1:1", focused ? "disabled-probe" : "disabled",
     ], { stdio: ["ignore", "pipe", "inherit"] });
     t.after(async () => {
         closing = true;
@@ -122,6 +135,7 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
     closeBrowser = () => browser.close();
     const context = await browser.newContext({ viewport: { width: 1550, height: 1000 }, serviceWorkers: "block" });
 
+    if (focused) await context.addInitScript(() => localStorage.setItem("canvas-image-toolbar-preferences", JSON.stringify({visibility:{"builtin:image-angle":true},showLabels:false})));
     type Submission = { taskId: string; target: { projectId: string; nodeId: string; slotId?: string; page: string }; request: any };
     const local: Submission[] = [], cloud: Submission[] = [], reads: string[] = [], resumes: string[] = [];
     const snapshots = new Map<string, any>();
@@ -222,6 +236,13 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
     const page = await context.newPage();
     page.setDefaultTimeout(12000);
     page.on("pageerror", (error: Error) => errors.push(error));
+    const appliedEvents: any[] = [];
+    const consoleErrors: string[] = [];
+    page.on("console", (message: any) => {
+        const text = message.text();
+        if (text.startsWith("NG3_APPLIED ")) appliedEvents.push(JSON.parse(text.slice("NG3_APPLIED ".length)));
+        if (message.type() === "error") consoleErrors.push(text);
+    });
     const button = (name: string) => page.getByRole("button", { name, exact: true });
     const selectNode = async (id: string) => page.locator(`[data-node-id="${id}"]`).click();
     const fillPrompt = async (text: string) => page.locator('[role="textbox"][aria-multiline="true"]').fill(text);
@@ -248,6 +269,103 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
     console.log("NG3 fixture HOST", origin);
     await open("image-node");
     console.log("NG3 browser loaded canvas and editor");
+    if (focused) {
+        await page.waitForFunction(() => !!(window as any).__ng3Probe);
+        const models = await page.evaluate(async () => {
+            const probe = (window as any).__ng3Probe;
+            return Promise.all(["image", "video", "text"].map(kind => probe.list(kind)));
+        });
+        assert(models[0].some((entry: any) => entry.value === "fixture-group::cloud-image"));
+        assert(models[1].some((entry: any) => entry.value === "fixture-group::cloud-video"));
+        assert(models[2].some((entry: any) => entry.value === "fixture-group::cloud-chat"));
+        assert(!JSON.stringify(models).match(/image-qwen21|h3-fast-v1|Qwen fixture|H3 fixture/));
+        assert.equal(await page.evaluate(async (id: string) => {
+            try { await (window as any).__ng3Probe.reject(id); return false; } catch { return true; }
+        }, qwen), true);
+        assert.equal(local.length + cloud.length, 0);
+        console.log("PASS Plugin SDK models list and explicit local ID rejection");
+        // Config dialog from intentional rejected plugin call is closed before canvas selection.
+        await page.keyboard.press("Escape");
+        await open("image-node");
+        await choose("Qwen fixture", "cloud-image");
+        await fillPrompt("event probe image");
+        await ui.generate();
+        const submitted = (await ui.waitPost(1))!;
+        await ui.waitAsset("image-node", key(1));
+        await eventually(async () => appliedEvents.length, n => n === 1);
+        assert.deepEqual(appliedEvents[0], { projectId, kind: "image", nodeIds: ["image-node"], taskId: submitted.taskId });
+        await open("image-node");
+        assert.equal(appliedEvents.length, 1);
+        console.log("PASS image result.applied exactly once and refresh no replay", submitted.taskId);
+        // Existing image editor entry refuses a local generation; no child/task/cloud request.
+        const beforeNodes = (await get(projectPath)).value.nodes.length;
+        await page.getByRole("button", { name: "添加蒙版遮罩后局部修改", exact: true }).click();
+        await page.getByLabel("修改要求", { exact: true }).fill("change color");
+        console.log("Mask dialog buttons", await page.getByRole("button").allTextContents());
+        // Brush on visible mask canvas to satisfy the editor's mask precondition.
+        const maskCanvas = page.locator('canvas.cursor-none:visible');
+        await maskCanvas.waitFor();
+        const rect = await maskCanvas.boundingBox();
+        assert(rect);
+        await page.mouse.move(rect.x + rect.width / 2, rect.y + rect.height / 2);
+        await page.mouse.down();
+        await page.mouse.move(rect.x + rect.width / 2 + 15, rect.y + rect.height / 2 + 15, { steps: 5 });
+        await page.mouse.up();
+        await button("立刻生成").click();
+        await eventually(async () => consoleErrors, arr => arr.some(v => v.includes("nodeEditImageMask")));
+        assert(consoleErrors.some(v => v.includes("本地工作流不支持此图片编辑命令")));
+        await page.getByText("本地工作流不支持此图片编辑命令，请主动切换到线上模型。", {exact:true}).waitFor();
+        assert.equal((await get(projectPath)).value.nodes.length, beforeNodes);
+        assert.equal(local.length, 1); assert.equal(cloud.length, 0);
+        console.log("PASS mask generation entry rejects local selection visibly without mutation or model request");
+        await open("image-node");
+        await button("生成角度").click();
+        await button("AI 生成").click();
+        await page.getByText("本地工作流不支持此图片编辑命令，请主动切换到线上模型。", {exact:true}).waitFor();
+        assert.equal((await get(projectPath)).value.nodes.length, beforeNodes);
+        assert.equal(local.length, 1); assert.equal(cloud.length, 0);
+        console.log("PASS angle generation entry rejects local selection visibly without mutation or model request");
+        await open("video-node");
+        await choose("H3 fixture", "cloud-video");
+        const eventPrompt = "subject_definitions: <Picture 1>\nsummary: fixture\nretention_analysis: preserve\ndetailed_description: motion\noverall_soundscape: test\nnon_diegetic_music: none";
+        await fillPrompt(eventPrompt);
+        await eventually(() => metadata("video-node"), meta => meta?.composerContent === eventPrompt);
+        await ui.generate();
+        const submittedVideo = (await ui.waitPost(2))!;
+        await ui.waitAsset("video-node", key(30));
+        await eventually(async () => appliedEvents.length, n => n === 2);
+        assert.deepEqual(appliedEvents[1], { projectId, kind: "video", nodeIds: ["video-node"], taskId: submittedVideo.taskId });
+        await open("video-node");
+        assert.equal(appliedEvents.length, 2);
+        assert.equal(local.length, 2); assert.equal(cloud.length, 0);
+        console.log("PASS video result.applied exactly once and refresh no replay", submittedVideo.taskId);
+        await page.goto(origin + "/canvas/" + projectId);
+        await button("Agent").click();
+        const agent = page.getByLabel("聊天内容", {exact:true});
+        await agent.waitFor();
+        const agentPicker = page.locator("aside button[title]").filter({hasText: /cloud-chat|选择模型|请先选择模型/}).first();
+        await agentPicker.click();
+        const agentOptions = await page.getByRole("option").allTextContents();
+        assert(agentOptions.some(v => v.includes("cloud-chat")));
+        assert(!agentOptions.some(v => /Qwen fixture|H3 fixture|ComfyUI/.test(v)));
+        await page.getByRole("option", { name: /cloud-chat/ }).click();
+        console.log("PASS Canvas Agent picker", agentOptions);
+        await page.goto(origin + "/create");
+        for (const [tab, label] of [["图片创作", "cloud-image"], ["视频创作", "cloud-video"], ["Agent 模式", "cloud-chat"]]) {
+            await page.getByRole("tab", { name: tab, exact: true }).click();
+            const picker = page.locator('button[title]').filter({hasText: /cloud-|选择模型|请先选择模型/}).first();
+            await picker.click();
+            const options = await page.getByRole("option").allTextContents();
+            assert(options.some(v => v.includes(label)), JSON.stringify(options));
+            assert(!options.some(v => /Qwen fixture|H3 fixture|ComfyUI/.test(v)), JSON.stringify(options));
+            await page.getByRole("option", { name: new RegExp(label) }).click();
+            console.log("PASS Create", tab, options);
+        }
+        assert.equal(channelsPut, 0);
+        assert.deepEqual(await get("/api/channels"), initialChannels);
+        assert.deepEqual(errors, []);
+        return;
+    }
     await choose("Qwen fixture", "cloud-image");
     await ui.param();
     assert.equal(await page.getByLabel("CFG", { exact: true }).inputValue(), "1");
@@ -499,4 +617,80 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
     assert.deepEqual(await get("/api/channels"), initialChannels);
     assert.deepEqual(errors, []);
     console.log("PASS deleted task slot is not resurrected; no cancel, repeat submit or cloud fallback");
+});
+
+// Independent pure-Web runtime, with its own origin and browser DB. No local host
+// model API is available and any attempt to reach a cloud endpoint is intercepted.
+test("NG3 pure Web rejects persisted local image/video selection without cloud fallback", { skip: !focused || !enabled || !env.WAR169_WEB_UI_DIR, timeout: 60000 }, async t => {
+    const temp = await mkdtemp(join(tmpdir(), "canvas-ng3-pure-web-"));
+    const child = spawn(process.execPath, ["--import", import.meta.resolve("tsx"),
+        fileURLToPath(new URL("./fixtures/local-workflow-host.mts", import.meta.url)),
+        join(temp, "workspace"), join(temp, "journal"), env.WAR169_WEB_UI_DIR!, "http://127.0.0.1:1", "disabled",
+    ], {stdio:["ignore", "pipe", "inherit"]});
+    let browser: any;
+    t.after(async () => {
+        await browser?.close();
+        if (child.exitCode === null && child.signalCode === null) {
+            const exited = once(child,"exit"); child.kill("SIGKILL"); await exited;
+        }
+        await rm(temp, {recursive:true, force:true});
+    });
+    let output = "";
+    child.stdout!.on("data", chunk => { output += chunk; });
+    const line = await eventually(async () => output.match(/^HOST (http:\/\/127\.0\.0\.1:\d+)/m), Boolean);
+    const origin = line![1];
+    const {chromium} = createRequire(import.meta.url)(env.WAR169_PLAYWRIGHT!);
+    browser = await chromium.launch({headless:true, executablePath:env.WAR169_CHROMIUM, args:["--disable-gpu","--disable-background-networking","--no-first-run","--disable-sync"]});
+    const context = await browser.newContext({viewport:{width:1550,height:1000}, serviceWorkers:"block"});
+    const modelRequests: string[] = [];
+    await context.route("**/*", (route: any) => {
+        const u = new URL(route.request().url());
+        if (u.pathname.startsWith("/api/models") || u.hostname === "invalid.example") modelRequests.push(u.href);
+        if (u.origin !== origin || u.pathname.startsWith("/api/")) return route.abort();
+        return route.continue();
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(12000);
+    await page.goto(origin + "/");
+    await page.waitForFunction(async () => {
+        const databases = await indexedDB.databases();
+        return databases.some(db => db.name === "infinite-canvas-v1");
+    });
+    const now = new Date().toISOString();
+    const pid = "ng3-pure-web";
+    const nodes = (["image","video"] as const).map((kind,i) => ({
+        id: kind+"-node", type:kind, title:kind, position:{x:200+i*450,y:120}, width:225, height:170,
+        metadata:{model:"fixture-group::cloud-"+kind, localWorkflow:{enabled:true,workflowId:kind==="image"?qwen:h3,revision:"v1",values:{}}, prompt:"test local reject"}
+    }));
+    const channels = [{id:"fixture",name:"fixture",baseUrl:"https://invalid.example",groups:[{id:"fixture-group",name:"Fixture",apiKey:"synthetic-key",models:[{name:"cloud-image",capability:"image",scriptId:"openai-image"},{name:"cloud-video",capability:"video",scriptId:"openai-video"}]}]}];
+    await page.evaluate(async ({pid,now,nodes,channels}:any) => {
+        const db:any = await new Promise((resolve,reject) => {
+            const r=indexedDB.open("infinite-canvas-v1"); r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);
+        });
+        const tx=db.transaction(["projects_v1","channels"],"readwrite");
+        tx.objectStore("projects_v1").put({schemaVersion:1,id:pid,title:pid,createdAt:now,updatedAt:now,nodes,connections:[]},pid);
+        tx.objectStore("channels").put(channels,"channels");
+        await new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
+        db.close();
+    }, {pid,now,nodes,channels});
+    for (const kind of ["image","video"]) {
+        await page.goto(origin+"/canvas/"+pid);
+        await page.locator(`[data-node-id="${kind}-node"]`).click();
+        await page.getByRole("button",{name:"本地工作流参数",exact:true}).click();
+        await page.getByText("本地工作流需要在本地工作台执行。",{exact:true}).last().waitFor();
+        await page.keyboard.press("Escape");
+        await page.locator('[role="textbox"][aria-multiline="true"]').fill("test local reject");
+        await page.getByRole("button",{name:"生成",exact:true}).click();
+        await page.locator("[data-sonner-toast]").getByText("本地工作流需要在本地工作台执行。",{exact:true}).waitFor();
+        assert.deepEqual(modelRequests,[]);
+        const meta = await page.evaluate(async ({pid,kind}:any) => {
+            const db:any=await new Promise((resolve,reject)=>{const r=indexedDB.open("infinite-canvas-v1");r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
+            const doc:any=await new Promise((resolve,reject)=>{const r=db.transaction("projects_v1").objectStore("projects_v1").get(pid);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
+            db.close(); return doc.nodes.find((node:any)=>node.id===kind+"-node").metadata;
+        }, {pid,kind});
+        assert.equal(meta.localWorkflow.enabled,true);
+        assert.equal(meta.model,"fixture-group::cloud-"+kind);
+        assert(!meta.tasks?.length);
+        console.log("PASS pure Web",kind,"explicit rejection, retained local selection, no model request");
+    }
 });

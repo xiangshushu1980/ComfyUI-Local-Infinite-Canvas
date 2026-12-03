@@ -7,6 +7,7 @@ import { CanvasDialog } from "./canvas-dialog";
 import { ImageEditorAction } from "./image-editor-action";
 import { Brush, Eraser, ImagePlus, LoaderCircle, Redo2, RotateCcw, Undo2, WandSparkles, ZoomIn, ZoomOut } from "lucide-react";
 
+import { ModelExecutionError } from "@infinite-canvas/shared/model-http";
 import { getPluginErrorMessage, PluginError } from "@infinite-canvas/shared/plugins";
 import { useImageEditorViewport } from "@workbench/components/canvas/use-image-editor-viewport";
 import { hostActions } from "@workbench/lib/canvas/host-actions";
@@ -216,7 +217,11 @@ export function CanvasNodeMaskEditDialog({ nodeId, scope, dataUrl, loadingPrevie
             await hostActions.nodeEditImageMask({ nodeId, prompt, maskDataUrl: buildMaskOverlay(element, canvas), generate }, scope.signal);
             onClose();
         } catch (error) {
-            if (!scope.signal.aborted) { console.error("[canvas] image mask editor", nodeId, error); setError(getPluginErrorMessage(error)); }
+            if (!scope.signal.aborted) {
+                console.error("[canvas] image mask editor", nodeId, error);
+                const cause = error instanceof PluginError ? error.cause : error;
+                setError(cause instanceof ModelExecutionError ? cause.message : getPluginErrorMessage(error));
+            }
         } finally { if (!scope.signal.aborted) setSubmitting(null); }
     };
 
