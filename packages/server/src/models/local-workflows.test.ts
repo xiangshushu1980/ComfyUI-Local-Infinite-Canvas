@@ -778,9 +778,17 @@ test("fixed H3 SaveVideo native HTTP delivery and restart", {timeout:30000,skip:
     assert.equal(done.result.collection,"media");assert.equal(done.result.mimeType,"video/mp4");
     const bytes=Buffer.from(await(await host.request("/api/assets/media/"+done.result.key)).arrayBuffer());
     assert.deepEqual(bytes,await readFile(join(process.env.WAR169_H3_FIXTURE!,"delivery-ref2va.mp4")));
+    const rawKey=done.result.key.replace(/^comfy-/,"comfy-raw-");
+    assert.notEqual(rawKey,done.result.key);
+    const raw=await host.request("/api/assets/media/"+rawKey);
+    assert.equal(raw.status,200);
+    const rawBytes=Buffer.from(await raw.arrayBuffer());
+    assert.deepEqual(rawBytes,await readFile(join(process.env.WAR169_H3_FIXTURE!,"delivery-ref2va.mp4")));
     await f.stop(host.child);
     const reopened=await f.start(f.workspace,"catalog");
     assert.equal((await f.snapshot(reopened)).result.key,done.result.key);
+    assert.deepEqual(Buffer.from(await(await reopened.request("/api/assets/media/"+rawKey)).arrayBuffer()),rawBytes);
+    assert.deepEqual(Buffer.from(await(await reopened.request("/api/assets/media/"+done.result.key)).arrayBuffer()),bytes);
     assert.equal(f.counts().prompts,1);assert.equal(f.counts().acquires,1);assert.equal(f.counts().releases,1);
     console.log("H3_FIXED_HTTP_PASS",JSON.stringify({...f.counts(),uploads:f.uploads.length,bytes:bytes.length}));
     await f.stop(reopened.child);

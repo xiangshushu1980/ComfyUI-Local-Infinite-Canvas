@@ -15,7 +15,7 @@ import { FsStorage } from "../storage/fs-storage.js";
 const qwen = "image-qwen21:t2i", h3 = "h3-fast-v1";
 const projectId = "ng3-browser";
 const projectPath = "/api/storage/projects/" + projectId;
-const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAAAAABX3VL4AAAADklEQVR4nGOwsWGwsQEAAtYA8YC9I4oAAAAASUVORK5CYII=", "base64");
+const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIAAADTED8xAAACwElEQVR4nO3TMQ0AMAzAsIIdpmEarMHoEUsGkCdz7oOsWS+ARQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQJoBSDMAaQYgzQCkGYA0A5BmANIMQNoHfHUaX9EgIdoAAAAASUVORK5CYII=", "base64");
 const img = (n: number) => ({ key: key(n), mimeType: "image/png", collection: "images" });
 const vid = (n: number) => ({ key: key(n), mimeType: "video/mp4", collection: "media" });
 const key = (n: number) => "comfy-" + n.toString(16).padStart(48, "0");
@@ -303,7 +303,8 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
     assert.deepEqual(resumes, [lost.taskId]);
     const image = await metadata("image-node");
     assert.equal(image.images.find((slot: any) => slot.id === lost.target.slotId).storageKey, key(2));
-    assert.equal(image.naturalWidth, 2);
+    assert.equal(image.naturalWidth, 256);
+    assert.equal(image.naturalHeight, 256);
     assert.equal(image.bytes, png.length);
     assert.equal(image.localWorkflow.values.seed, 42);
     assert.equal(image.model, "fixture-group::cloud-image");
@@ -394,7 +395,7 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
     await fillPrompt("online video test");
     await ui.generate();
     await ui.waitAsset("video-node", key(31));
-    await selectNode("image-node");
+    await open("image-node");
     await choose("cloud-image", "Qwen fixture");
     await fillPrompt("online image test");
     await ui.generate();
@@ -404,7 +405,7 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
         ["video", "fixture-group", "cloud-video", "openai-video"],
         ["image", "fixture-group", "cloud-image", "openai-image"],
     ]);
-    assert.equal(online[0].options.seconds, 6);
+    assert.equal(online[0].options.seconds, "6");
     assert.equal(online[1].options.quality, "high");
     assert.equal(online[1].options.size, "1024x1024");
     await eventually(async () => {
@@ -421,4 +422,81 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
     assert.deepEqual(await get("/api/channels"), initialChannels);
     assert.deepEqual(errors, []);
     console.log("PASS cloud image/video request and result, missing key, fixture SIWC channels unchanged");
+
+    // A local selection must never fall through to the retained cloud channel.
+    await open("image-node");
+    await choose("Qwen fixture", "cloud-image");
+    await fillPrompt("unavailable local fixture");
+    available = false;
+    await ui.param();
+    await button("刷新工作流目录").click();
+    await page.getByText("本地工作流执行当前不可用。", { exact: true }).last().waitFor();
+    await ui.close();
+    if (!await button("生成").isVisible()) await selectNode("image-node");
+    await ui.generate();
+    await page.getByText("本地工作流当前不可用，请刷新工作流目录。", { exact: true }).waitFor();
+    assert.equal(local.length, 6);
+    assert.equal(cloud.length, 2);
+    assert.equal((await metadata("image-node")).localWorkflow.enabled, true);
+    available = true;
+    offline = true;
+    await ui.param();
+    await button("刷新工作流目录").click();
+    await page.getByText("无法读取本地工作流目录。", { exact: true }).last().waitFor();
+    await ui.close();
+    if (!await button("生成").isVisible()) await selectNode("image-node");
+    await ui.generate();
+    await eventually(async () => (await page.locator("[data-sonner-toast]").allTextContents()).length, n => n > 0);
+    assert.equal(cloud.length, 2);
+    assert.equal(local.length, 6);
+    offline = false;
+    await ui.param();
+    await button("刷新工作流目录").click();
+    await page.getByLabel("位移", { exact: true }).waitFor();
+    await ui.close();
+    if (!await button("生成").isVisible()) await selectNode("image-node");
+    console.log("PASS unavailable and offline local selection never falls back to cloud");
+
+    // Switch projects while a local task is running; only its original target can receive the result.
+    mode = "hold";
+    await fillPrompt("project switch fixture");
+    await ui.generate();
+    const switched = (await ui.waitPost(7))!;
+    await eventually(async () => reads.includes(switched.taskId), Boolean);
+    await page.goto(origin + "/canvas/other-project");
+    await page.locator('[data-node-id="image-node"]').waitFor();
+    complete(switched.taskId);
+    await delay(300);
+    assert.equal((await metadata("image-node", "/api/storage/projects/other-project")).storageKey, undefined);
+    assert.equal((await metadata("image-node")).tasks[0].taskId, switched.taskId);
+    await open("image-node");
+    await ui.waitAsset("image-node", key(7));
+    assert.equal(local.length, 7);
+    assert.equal(cloud.length, 2);
+    console.log("PASS project switch isolates identical node ID and restores original task");
+
+    // Remove the stopped task's real slot before the old task completes.
+    await fillPrompt("delete slot fixture");
+    await ui.generate();
+    const deleted = (await ui.waitPost(8))!;
+    await eventually(async () => reads.includes(deleted.taskId), Boolean);
+    await button("停止等待").click();
+    await page.getByRole("alertdialog", { name: "停止等待？" }).getByRole("button", { name: "停止等待", exact: true }).click();
+    await ui.waitError("image-node", /已停止等待/);
+    const target = page.locator('[data-node-id="image-node"]');
+    await target.getByRole("button", { name: "图片组已收起" }).click();
+    await target.getByRole("button", { name: "删除", exact: true }).click();
+    await eventually(() => metadata("image-node"), meta => !meta.images.some((slot: any) => slot.id === deleted.target.slotId));
+    complete(deleted.taskId);
+    await open("image-node");
+    await delay(300);
+    const afterDelete = await metadata("image-node");
+    assert(!afterDelete.tasks.some((binding: any) => binding.taskId === deleted.taskId));
+    assert(!afterDelete.images.some((slot: any) => slot.id === deleted.target.slotId || slot.storageKey === key(8)));
+    assert.equal(local.length, 8);
+    assert.equal(cancelled, 0);
+    assert.equal(channelsPut, 0);
+    assert.deepEqual(await get("/api/channels"), initialChannels);
+    assert.deepEqual(errors, []);
+    console.log("PASS deleted task slot is not resurrected; no cancel, repeat submit or cloud fallback");
 });

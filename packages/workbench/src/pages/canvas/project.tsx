@@ -702,10 +702,20 @@ function InfiniteCanvasPage({ project, session }: { project: CanvasProject; sess
             setContextMenu(null);
             setHoveredNodeId(null);
             setSelectedConnectionId(null);
-            const { nextSelected } = selectNodeByEvent(event, nodeId);
+            const { nextSelected, soloId } = selectNodeByEvent(event, nodeId);
             pendingSelectionRef.current = nextSelected;
+            // Video playback controls stop mouse bubbling to avoid dragging. For a
+            // local native video, keep the generation panel accessible on selection.
+            // Do not focus/drag the canvas or interfere with playback.
+            const node = nodesRef.current.find((item) => item.id === nodeId);
+            if (soloId === nodeId && node?.type === CanvasNodeType.Video &&
+                node.metadata?.localWorkflow?.enabled && event.target instanceof Element &&
+                event.target.closest("[data-canvas-no-zoom]") &&
+                !event.target.closest("[data-node-panel]")) {
+                setDialogNodeId(nodeId);
+            }
         },
-        [selectNodeByEvent],
+        [selectNodeByEvent, setDialogNodeId],
     );
 
     const handleNodeMouseDown = useCallback((event: ReactMouseEvent, nodeId: string) => {
