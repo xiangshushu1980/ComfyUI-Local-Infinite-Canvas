@@ -201,7 +201,7 @@ export class LocalWorkflowExecutor {
             let mime = contentType.split(";")[0].trim();
             if (!buffer.length || !mime.startsWith(run.plan.output.kind + "/")) throw new ModelExecutionError("MODEL_RESULT_MISSING", "输出素材类型不匹配");
             let delivered=buffer;
-            if(run.plan.output.kind==="video"&&run.plan.output.field==="gifs"){
+            if(run.plan.output.kind==="video"&&(run.plan.output.field==="gifs"||run.plan.graph[run.plan.output.nodeId]?.class_type==="SaveVideo")){
                 // Keep the original bytes under a separate deterministic key,
                 // so delivery conversion never overwrites upstream evidence.
                 const rawKey="comfy-raw-"+sha(JSON.stringify([taskId,target,run.runId,0])).slice(0,48);

@@ -5,6 +5,7 @@ import { z } from "zod";
 import { ModelExecutionError } from "@infinite-canvas/shared/model-http";
 import { createFreeWorkflowStore, createRegistry, isApiWorkflow, applyBindings, buildContext, reorderQwenEditFiles, reorderQwenEditPrompt, applyLoraChain, type Graph, type RegistryEntry, type Parameter } from "../../../../comfyui-gateway/src/local-workflow-runtime.js";
 import type { FsStorage } from "../storage/fs-storage.js";
+import { readFixedWorkflow,bindFixedWorkflow,type FixedWorkflow } from "./fixed-workflow.js";
 import { verifyH3Reference } from "./video-delivery.js";
 import { freePlan, type FreePlan } from "./free-workflow-plan.js";
 import type { FrozenWorkflowInput, LocalWorkflowRequest, LocalWorkflowPlan } from "./local-workflows.js";
@@ -15,7 +16,7 @@ type Field = Parameter & { required?: boolean };
 type Role = { role: string; kind: "image" | "video" | "audio"; min: number; max: number; label?: string };
 type Descriptor = { id: string; revision: string; label: string; description: string; parameters: Field[]; inputs: Role[]; output: LocalWorkflowPlan["output"]; loras: string[]; resourceState: "unknown" | "ready" | "missing"; missingResources: string[] };
 const H3_IDS = new Set(["video-h3-t2v-novdn","video-h3-frames-novdn","video-h3-ref2va-novdn"]);
-type Entry = { descriptor: Descriptor; entry?: RegistryEntry; mode: string; free?: FreePlan };
+type Entry = { descriptor: Descriptor; entry?: RegistryEntry; mode: string; free?: FreePlan; fixed?:FixedWorkflow };
 type ResourceInfo = Record<string, { input?: { required?: Record<string, unknown[]>; optional?: Record<string, unknown[]> } }>;
 const readOptions = (info: ResourceInfo, cls: string, field: string): string[] | undefined => {
     const spec = info[cls]?.input?.required?.[field] ?? info[cls]?.input?.optional?.[field];
@@ -175,6 +176,21 @@ export function createWorkflowCatalog(options:{directory:string; objectInfo?:()=
                 if(entry)out.push(entry);
             }
         }
+        const fixed=await readFixedWorkflow(options.directory);
+        if(fixed){
+            const def=fixed.definition;
+            const missingResources=missing(fixed.graph,info);
+            if(info){
+                for(const [node,key] of def.models){
+                    const n=fixed.graph[node],value=n.inputs[key];
+                    if(typeof value!=="string"||!readOptions(info,n.class_type,key)?.includes(value)){
+                        const message=key+": "+value;if(!missingResources.includes(message))missingResources.push(message);
+                    }
+                }
+                if(!info.LoadImage)missingResources.push("节点 LoadImage");
+            }
+            out.push({fixed,mode:"fixed",descriptor:{id:def.id,revision:fixed.revision,label:"H3 PDD8 快车道（图像参考）",description:def.description,parameters:fixed.fields.map(p=>fieldSchema.parse(p)),inputs:[{role:"reference",kind:"image",min:def.references.minimum??0,max:def.references.maximum}],output:{kind:"video",nodeId:def.output.node,field:def.output.field},loras:[],resourceState:info?(missingResources.length?"missing":"ready"):"unknown",missingResources}});
+        }
         if(options.free){
             const f=await store();
             for(const saved of await f.list({archived:false})){
@@ -242,6 +258,9 @@ export function createWorkflowCatalog(options:{directory:string; objectInfo?:()=
                 } finally { await asset.handle.close(); }
             }
             if(new Set(uploads.map(u=>u.sha256)).size!==uploads.length)throw invalid("参考图内容重复");
+            if(item.fixed){
+                return {graph:bindFixedWorkflow(item.fixed,values,uploads.map(u=>u.filename),context.runId),uploads,output:descriptor.output};
+            }
             if(item.free){
                 const graph=structuredClone(item.free.graph);
                 for(const w of item.free.writes)if(values[w.key]!==undefined)graph[w.node].inputs[w.input]=values[w.key];

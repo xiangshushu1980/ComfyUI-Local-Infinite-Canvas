@@ -18,6 +18,7 @@ import { createWorkflowCatalog } from "./workflow-catalog.js";
 const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAAAAABX3VL4AAAADklEQVR4nGOwsWGwsQEAAtYA8YC9I4oAAAAASUVORK5CYII=", "base64");
 const maskPng = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAAAAABX3VL4AAAADklEQVR4nGP4/5/h/38AC/oD/eAlihAAAAAASUVORK5CYII=", "base64");
 const paintSource=Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAAAAAB5Gfe6AAAB+0lEQVR4nO3QQREAAAiAMIPZP5cx9pAl4Jh9bnSA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AHaAd18A4VDh+DKAAAAAElFTkSuQmCC","base64");
+const fastPrompt="subject_definitions: <Picture 1> subject, <Picture 2> scene.\nsummary: test.\nretention_analysis: preserve.\ndetailed_description: test motion.\noverall_soundscape: ambience.\nnon_diegetic_music: none.";
 const videoBytes = Buffer.from("synthetic-video-fixture-not-playable");
 async function fixture(t: TestContext) {
     const dir = await mkdtemp(join(tmpdir(), "canvas-local-workflow-"));
@@ -26,11 +27,11 @@ async function fixture(t: TestContext) {
     let lease: any = null, prompt: any = null, complete = false, allowContract = true, ackMode: "normal" | "hold" | "drop" = "normal";
     const workflowDir = join(dir,"workflows");
     await cp(fileURLToPath(new URL("../../../../comfyui-gateway/workflows",import.meta.url)),workflowDir,{recursive:true});
-    const graphFiles=["image-qwen21-t2i.json","image-qwen21-edit-turbo.json","image-qwen21-inpaint.json","image-qwen21-outpaint.json","h3-ref2va-drama.json"];
+    const graphFiles=["image-qwen21-t2i.json","image-qwen21-edit-turbo.json","image-qwen21-inpaint.json","image-qwen21-outpaint.json","h3-ref2va-drama.json","fixed/h3-fast-v1.api.json"];
     const info:Record<string,any>={LoraLoaderModelOnly:{input:{required:{lora_name:[["Qwen21-fixture.safetensors","other.safetensors"]]}}}};
     for(const name of graphFiles) for(const node of Object.values(JSON.parse(await readFile(join(workflowDir,name),"utf8"))) as any[]) {
         info[node.class_type]??={input:{required:{}}};
-        for(const [key,value] of Object.entries(node.inputs)) if(/(?:unet|clip|vae|ckpt|lora|model)_name$/.test(key)||["encoder","decoder","upscaler_model","tiny_vae"].includes(key)) if(typeof value==="string") {
+        for(const [key,value] of Object.entries(node.inputs)) if(/(?:unet|clip|vae|ckpt|lora|model)_name$/.test(key)||["encoder","decoder","upscaler_model","tiny_vae","pdd_file"].includes(key)) if(typeof value==="string") {
             const opts=info[node.class_type].input.required[key]??=[[]];
             if(!opts[0].includes(value))opts[0].push(value);
         }
@@ -75,6 +76,14 @@ async function fixture(t: TestContext) {
                 case "/prompt":
                     assert(lease); assert.equal(prompt, null); prompts++; assert(body.prompt_id && body.extra_data.canvas_lab_gateway_receipt.nonce);
                     if(body.prompt["1"]?.class_type==="TestFixtureOnly")assert.equal(body.prompt["1"].inputs.seed,42);
+                    else if(body.prompt["17"]?.class_type==="SaveVideo"){
+                        const g=body.prompt;assert.equal(g["9"].inputs.prompt,fastPrompt);
+                        assert.equal(g["9"].inputs.width,1024);assert.equal(g["9"].inputs.height,576);assert.equal(g["9"].inputs.length,192);
+                        assert.equal(g["12"].inputs.noise_seed,42);assert.equal(g["6"].inputs.nfe,"8");
+                        assert.deepEqual(g["16"].inputs.audio,["18",0]);assert.deepEqual(g["14"].inputs.sigmas,["6",1]);
+                        assert.equal(uploads.length,2);
+                        for(let i=0;i<2;i++){assert.deepEqual(g["9"].inputs["ref_images.ref_image_"+i],["ref_"+i,0]);assert.equal(g["ref_"+i].inputs.image,uploads[i].name);}
+                    }
                     else if(body.prompt["80"]?.class_type==="VHS_VideoCombine"){
                         const g=body.prompt,c=g["76"].inputs;
                         assert.equal(c.width,768);assert.equal(c.height,512);assert.equal(c.length,124);assert.equal(g["78"].inputs.seed,42);
@@ -125,9 +134,10 @@ async function fixture(t: TestContext) {
                     return json({ prompt_id: prompt[1] });
                 case "/queue": return json({ queue_running: prompt && !complete ? [prompt] : [], queue_pending: [] });
                 case "/history": case "/history/" + prompt?.[1]:
-                    return json(prompt && complete ? { [prompt[1]]: { prompt, status: { status_str: "success", completed: true }, outputs: prompt[2]["80"]?.class_type==="VHS_VideoCombine"?{"80":{gifs:[{filename:"output.mp4",type:"output",subfolder:"MiniMaxH3",format:"video/h265-mp4"}]}}:{ [prompt[2]["1"]?.class_type==="TestFixtureOnly"?"1":Object.keys(prompt[2]).find(id=>prompt[2][id].class_type==="SaveImage")!]: prompt[2]["1"]?.inputs.kind === "video" ? { videos: [{ filename: "output.mp4", type: "output" }] } : { images: [{ filename: "output.png", type: "output" }] } } } } : {});
+                    return json(prompt && complete ? { [prompt[1]]: { prompt, status: { status_str: "success", completed: true }, outputs: prompt[2]["17"]?.class_type==="SaveVideo"?{"17":{animated:[true],images:[{filename:"output.mp4",type:"output",subfolder:"fixed",id:"fixture-output",metadata:{kind:"video",width:64,height:64,duration:2,fps:24,frame_count:48}}]}}:prompt[2]["80"]?.class_type==="VHS_VideoCombine"?{"80":{gifs:[{filename:"output.mp4",type:"output",subfolder:"MiniMaxH3",format:"video/h265-mp4"}]}}:{ [prompt[2]["1"]?.class_type==="TestFixtureOnly"?"1":Object.keys(prompt[2]).find(id=>prompt[2][id].class_type==="SaveImage")!]: prompt[2]["1"]?.inputs.kind === "video" ? { videos: [{ filename: "output.mp4", type: "output" }] } : { images: [{ filename: "output.png", type: "output" }] } } } } : {});
                 case "/view":
                     assert(complete); downloads++;
+                    if(prompt[2]["17"]?.class_type==="SaveVideo"){assert.equal(url.searchParams.get("subfolder"),"fixed");assert.equal(url.searchParams.get("filename"),"output.mp4");res.setHeader("content-type","video/mp4");return res.end(await readFile(join(process.env.WAR169_H3_FIXTURE!,"delivery-ref2va.mp4")));}
                     if(prompt[2]["80"]?.class_type==="VHS_VideoCombine"){assert(h3Media);assert.equal(url.searchParams.get("subfolder"),"MiniMaxH3");res.setHeader("content-type","video/mp4");return res.end(h3Media);}
                     if (prompt[2]["1"]?.inputs.kind === "video") { assert.equal(url.searchParams.get("filename"), "output.mp4"); res.setHeader("content-type", "video/mp4"); return res.end(videoBytes); }
                     assert.equal(url.searchParams.get("filename"), "output.png"); res.setHeader("content-type", "image/png"); return res.end(png);
@@ -304,7 +314,7 @@ test("actual Qwen registry descriptor, ordered distinct assets, LoRA and native 
     await f.stop(host.child);
 });
 
-for(const family of ["Qwen","Krea2","Qwen-outpaint","Qwen-edit","Qwen-t2i","Qwen-mask-export","H3-ref2va","H3-frames","H3-t2v"] as const) test("optional actual browser: native ComfyUI plugin "+family+" parameters, refs, result and re-open", {timeout:60000,skip:!process.env.WAR169_BROWSER_TEST||(family==="Krea2"&&!process.env.WAR169_KREA_FIXTURE)||family.startsWith("H3-")&&!process.env.WAR169_H3_FIXTURE}, async t=>{
+for(const family of ["Qwen","Krea2","Qwen-outpaint","Qwen-edit","Qwen-t2i","Qwen-mask-export","H3-ref2va","H3-frames","H3-t2v","H3-fast"] as const) test("optional actual browser: native ComfyUI plugin "+family+" parameters, refs, result and re-open", {timeout:60000,skip:!process.env.WAR169_BROWSER_TEST||(family==="Krea2"&&!process.env.WAR169_KREA_FIXTURE)||family.startsWith("H3-")&&!process.env.WAR169_H3_FIXTURE}, async t=>{
     const f=await fixture(t);
     const root=fileURLToPath(new URL("../../../../",import.meta.url));
     const pluginDir=join(f.workspace,"plugins","canvas-lab-gateway");
@@ -342,16 +352,18 @@ for(const family of ["Qwen","Krea2","Qwen-outpaint","Qwen-edit","Qwen-t2i","Qwen
         if(isH3){
             await open();
             const mode=family.slice(3);
-            await page.getByLabel("ComfyUI 工作流",{exact:true}).selectOption("video-h3-"+mode+"-novdn");
-            await page.getByLabel("prompt",{exact:true}).fill("test H3");
-            await page.getByLabel("width",{exact:true}).fill("768");
-            await page.getByLabel("height",{exact:true}).fill("512");
+            await page.getByLabel("ComfyUI 工作流",{exact:true}).selectOption(mode==="fast"?"h3-fast-v1":"video-h3-"+mode+"-novdn");
+            await page.getByLabel("prompt",{exact:true}).fill(mode==="fast"?fastPrompt:"test H3");
+            await page.getByLabel("width",{exact:true}).fill(mode==="fast"?"1024":"768");
+            await page.getByLabel("height",{exact:true}).fill(mode==="fast"?"576":"512");
+            if(mode==="fast")await page.getByLabel("length",{exact:true}).fill("192");
             await page.getByLabel("seed",{exact:true}).fill("42");
             const add=async(role:string,id:string)=>{
                 const select=page.getByLabel(role,{exact:true});
                 await select.selectOption(id);
                 await select.locator("..").getByRole("button",{name:"添加",exact:true}).click();
             };
+            if(mode==="fast"){await add("reference","source");await add("reference","mask")}
             if(mode==="frames"){await add("first","source");await add("last","mask")}
             if(mode==="ref2va"){await add("reference","source");await add("video","video");await add("audio","audio")}
         }else if(family==="Krea2"){
@@ -636,4 +648,55 @@ for(const mode of ["t2v","first","last","both","ref2va"])test("H3 native HTTP "+
     assert.equal(f.counts().prompts,1);assert.equal(f.counts().releases,1);
     console.log("H3_HTTP_PASS",mode,JSON.stringify({...f.counts(),uploads:f.uploads.length,bytes:bytes.length}));
     await f.stop(host.child);
+});
+
+test("fixed H3 shared definition, ordered reference binding, exact model checks and immutable version", {timeout:15000},async t=>{
+    const f=await fixture(t),catalog=createWorkflowCatalog({directory:f.workflowDir,objectInfo:async()=>f.info});
+    const d=(await catalog.list()).find(x=>x.id==="h3-fast-v1")!;
+    assert(d);assert.equal(d.resourceState,"ready");assert.deepEqual(d.output,{kind:"video",nodeId:"17",field:"images"});
+    assert.equal(d.parameters.find(p=>p.key==="length")?.default,121);
+    const storage=await FsStorage.open(f.workspace);
+    try{
+        await storage.saveAsset("images","a",Readable.from(png),"image/png","fixture");await storage.saveAsset("images","b",Readable.from(maskPng),"image/png","fixture");
+        const req={workflowId:d.id,revision:d.revision,parameters:{prompt:fastPrompt,width:1024,height:576,length:192,seed:42},inputs:["a","b"].map(key=>({role:"reference",kind:"image" as const,collection:"images" as const,key}))};
+        const context={storage,runId:randomUUID()};
+        const plan=await catalog.resolve(req,context);
+        assert.equal(plan.graph["9"].inputs.length,192);assert.equal(plan.graph["12"].inputs.noise_seed,42);assert.equal(plan.graph["6"].inputs.nfe,"8");
+        assert.deepEqual(plan.graph["16"].inputs.audio,["18",0]);assert.deepEqual(plan.graph["9"].inputs["ref_images.ref_image_0"],["ref_0",0]);assert.equal(plan.graph.ref_0.inputs.image,plan.uploads![0].filename);
+        assert.equal(plan.graph.ref_1.inputs.image,plan.uploads![1].filename);
+        await assert.rejects(()=>catalog.resolve({...req,parameters:{...req.parameters,prompt:"bad"}},context),/六段式/);
+        await assert.rejects(()=>catalog.resolve({...req,parameters:{...req.parameters,prompt:fastPrompt.replace("<Picture 2>","scene")}},context),/有序参考图/);
+        for(const params of [{length:95},{width:2048},{width:1025},{seed:9007199254740992},{steps:9},{length:121.5}]){
+            await assert.rejects(()=>catalog.resolve({...req,parameters:{...req.parameters,...params}},context));
+        }
+        const old=f.info.MiniMaxH3PDDAccApply.input.required.pdd_file[0];
+        f.info.MiniMaxH3PDDAccApply.input.required.pdd_file[0]=[];
+        assert.equal((await catalog.list()).find(x=>x.id===d.id)?.resourceState,"missing");
+        await assert.rejects(()=>catalog.resolve(req,context),/缺少工作流资源/);
+        f.info.MiniMaxH3PDDAccApply.input.required.pdd_file[0]=old;
+        const graph=join(f.workflowDir,"fixed","h3-fast-v1.api.json");
+        await writeFile(graph,(await readFile(graph,"utf8"))+" ");
+        await assert.rejects(()=>catalog.resolve(req,context),/来源哈希/);
+    }finally{await storage.close()}
+});
+test("fixed H3 SaveVideo native HTTP delivery and restart", {timeout:30000,skip:!process.env.WAR169_H3_FIXTURE},async t=>{
+    const f=await fixture(t),host=await f.start(f.workspace,"catalog");
+    const d=(await(await host.request("/api/models/local-workflow/catalog")).json()).catalog.find((x:any)=>x.id==="h3-fast-v1");
+    assert.equal(d.resourceState,"ready");
+    for(const [key,bytes] of [["a",png],["b",maskPng]] as const)assert.equal((await fetch(host.origin+"/api/assets/images/"+key,{method:"PUT",headers:{"content-type":"image/png","x-canvas-client-id":"fixture"},body:bytes})).status,200);
+    const req={workflowId:d.id,revision:d.revision,parameters:{prompt:fastPrompt,width:1024,height:576,length:192,seed:42},inputs:["a","b"].map(key=>({role:"reference",kind:"image",collection:"images",key}))};
+    const submit=(request:any)=>host.request(f.route,{...f.submission,request});
+    assert.equal((await submit({...req,parameters:{...req.parameters,prompt:"bad"}})).status,400);assert.equal(f.counts().prompts,0);assert.equal(f.uploads.length,0);
+    const res=await submit(req);assert.equal(res.status,202,await res.clone().text());
+    await f.until(f.counts,v=>v.prompts===1);f.complete();
+    const done=await f.until(()=>f.snapshot(host),v=>v.status==="completed");
+    assert.equal(done.result.collection,"media");assert.equal(done.result.mimeType,"video/mp4");
+    const bytes=Buffer.from(await(await host.request("/api/assets/media/"+done.result.key)).arrayBuffer());
+    assert.deepEqual(bytes,await readFile(join(process.env.WAR169_H3_FIXTURE!,"delivery-ref2va.mp4")));
+    await f.stop(host.child);
+    const reopened=await f.start(f.workspace,"catalog");
+    assert.equal((await f.snapshot(reopened)).result.key,done.result.key);
+    assert.equal(f.counts().prompts,1);assert.equal(f.counts().acquires,1);assert.equal(f.counts().releases,1);
+    console.log("H3_FIXED_HTTP_PASS",JSON.stringify({...f.counts(),uploads:f.uploads.length,bytes:bytes.length}));
+    await f.stop(reopened.child);
 });

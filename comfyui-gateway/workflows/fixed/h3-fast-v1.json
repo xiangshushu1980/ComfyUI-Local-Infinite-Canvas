@@ -1,0 +1,112 @@
+{
+  "id": "h3-fast-v1",
+  "version": 1,
+  "description": "H3 Ref2VA PDD Acc full 8 steps + SageAttention; standard H3 video and audio VAE decode, muxed into MP4.",
+  "validation": {
+    "offline": "2026-10-23: workflow.py list loaded the updated definition/template and validated API graph links. No test suite or live preflight run.",
+    "end_to_end": "2026-10-23: one 8-second h3-fast-v1 generation completed with standard H3 audio VAE decode and CreateVideo audio mux. ffprobe confirmed AAC stereo, 32 kHz, 8.000 s alongside 1088x608/24fps/192-frame video. Long-edge-1080 delivery (1080x608) retained the audio stream.",
+    "quality": "Not evaluated. Visual quality and VRAM limits remain unverified.",
+    "evidence": "/home/sean/projects/comfy-ops/experiments/h3_fast_audio_test_20261023/solar_oracle/run_003_h3_fast_v1_audio/QC.md",
+    "limits": "One sample verifies successful audio decoding and MP4 muxing with a non-silent stream; sound content has not been subjectively auditioned and audio/visual quality is not established. Visual quality and VRAM limits remain unverified. Schema accepts documented dimensions and lengths; unsupported combinations have no quality or VRAM guarantee."
+  },
+  "source": {
+    "path": "/home/sean/projects/comfy-ops/workflows/h3-fast_api.json",
+    "sha256": "62af878fde9e4e3637ddd7f9b788c00bbbfb9f765cf45ff1e027adbf92288108",
+    "evidence": "/home/sean/projects/comfy-ops/docs/34_ref2va_generation_guide.md"
+  },
+  "template": "h3-fast-v1.api.json",
+  "parameters": {
+    "prompt": {
+      "type": "string",
+      "required": true,
+      "target": [
+        "9",
+        "prompt"
+      ],
+      "format": "h3-ref2va"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 202610190301,
+      "minimum": 0,
+      "maximum": 18446744073709551615,
+      "target": [
+        "12",
+        "noise_seed"
+      ]
+    },
+    "width": {
+      "type": "integer",
+      "default": 1024,
+      "minimum": 256,
+      "maximum": 1344,
+      "multipleOf": 32,
+      "target": [
+        "9",
+        "width"
+      ]
+    },
+    "height": {
+      "type": "integer",
+      "default": 576,
+      "minimum": 256,
+      "maximum": 768,
+      "multipleOf": 32,
+      "target": [
+        "9",
+        "height"
+      ]
+    },
+    "length": {
+      "type": "integer",
+      "default": 121,
+      "minimum": 96,
+      "maximum": 355,
+      "target": [
+        "9",
+        "length"
+      ]
+    }
+  },
+  "references": {
+    "maximum": 4,
+    "node": "9",
+    "input_prefix": "ref_images.ref_image_",
+    "loader": "LoadImage",
+    "field": "image"
+  },
+  "output": {
+    "node": "17",
+    "field": "images",
+    "extension": ".mp4",
+    "prefix_target": [
+      "17",
+      "filename_prefix"
+    ],
+    "media": "video+audio",
+    "audio_node": "18",
+    "audio_field": "audio"
+  },
+  "models": [
+    [
+      "1",
+      "unet_name"
+    ],
+    [
+      "2",
+      "clip_name"
+    ],
+    [
+      "3",
+      "vae_name"
+    ],
+    [
+      "4",
+      "vae_name"
+    ],
+    [
+      "6",
+      "pdd_file"
+    ]
+  ]
+}
