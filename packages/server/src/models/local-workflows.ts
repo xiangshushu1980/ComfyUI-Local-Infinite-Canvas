@@ -11,7 +11,7 @@ import { createExecutionJournal, createHiveExecutionGate, createComfyClient, loc
 
 const identifier = z.string().min(1).max(200);
 export const localWorkflowRequestSchema = z.object({
-    workflowId: identifier, revision: identifier,
+    workflowId: identifier, revision: identifier, entryPoint: z.literal("native").optional(),
     parameters: z.record(z.unknown()).default({}),
     inputs: z.array(z.object({ kind: z.enum(["image", "video", "audio"]), role: identifier, collection: z.enum(["images", "media"]), key: identifier }).strict()).default([]),
 }).strict();

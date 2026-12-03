@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { nativeWorkflowSelectionSchema } from "../../local-workflow.js";
 import { pluginJsonSchema, projectDomainDeclarationSchema, type PluginJsonValue } from "../../plugins.js";
 
 export enum CanvasNodeType {
@@ -50,6 +51,7 @@ export const nodeMetadataSchema = z.object({
     fontSize: z.number().optional(),
     generationType: z.enum(["generation", "edit"]).optional(),
     model: z.string().optional(),
+    localWorkflow: nativeWorkflowSelectionSchema.optional(),
     reasoningEffort: z.enum(["auto", "low", "medium", "high", "xhigh"]).optional(),
     size: z.string().optional(),
     quality: z.string().optional(),

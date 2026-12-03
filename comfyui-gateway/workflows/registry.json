@@ -1878,6 +1878,7 @@
         "t2i": {
           "file": "image-qwen21-t2i.json",
           "label": "文生图",
+          "nativeGeneration": { "enabled": true, "kind": "image", "label": "Qwen Image 2.1" },
           "description": "纯文生图，不需要参考图；支持原生透明背景",
           "bindings": {
             "prompt": {

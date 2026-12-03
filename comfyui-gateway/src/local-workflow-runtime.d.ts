@@ -31,7 +31,7 @@ export function createComfyClient(options: { baseUrl: string; executionGate: Gat
 };
 export type Binding = { node: string; input: string; from?: string; default?: unknown; random?: boolean; required?: boolean; array?: boolean; imageIndex?: number; min?: number; max?: number };
 export type Parameter = { key: string; label?: string; type?: string; min?: number; max?: number; step?: number; default?: unknown; options?: (string|number|boolean)[]; description?: string };
-export type RegistryEntry = { id: string; name: string; label?: string; type: string; description?: string; hidden?: boolean; workflow: Graph; bindings: Record<string, Binding>; defaults?: Record<string, unknown>; parameters?: Parameter[]; presets?: Record<string, unknown>; lora?: { filter?: string; source?: string; loader?: string }; variants?: Record<string, RegistryEntry>; outputSize?: Record<string, unknown> };
+export type RegistryEntry = { id: string; name: string; label?: string; type: string; description?: string; hidden?: boolean; nativeGeneration?: unknown; workflow: Graph; bindings: Record<string, Binding>; defaults?: Record<string, unknown>; parameters?: Parameter[]; presets?: Record<string, unknown>; lora?: { filter?: string; source?: string; loader?: string }; variants?: Record<string, RegistryEntry>; outputSize?: Record<string, unknown> };
 export function createRegistry(options: { dir: string; logger?: {warn(message: string): void} }): {
     load(): Promise<void>; list(): { id: string; hidden?: boolean }[]; resolve(id: string): RegistryEntry | null;
     resolveForMode(entry: RegistryEntry, mode: string): RegistryEntry;

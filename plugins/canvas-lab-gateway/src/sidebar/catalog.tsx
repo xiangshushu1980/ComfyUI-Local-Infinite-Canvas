@@ -71,7 +71,7 @@ function CatalogPanel({ctx}:{ctx:PluginContext}){
         <p role="status">{message}</p>
         {data&&<>
             <h3 className="font-medium">本地工作流</h3>
-            {data.catalog.map(d=><details key={d.id}><summary>{d.label} · {d.resourceState==='ready'?'可用':'未就绪'}</summary><p>{d.description}</p>{d.missingResources.map(x=><p key={x}>{x}</p>)}</details>)}
+            {data.catalog.map(d=><details key={d.id}><summary>{d.label} · {d.resourceState==='ready'?'可用':'未就绪'}</summary><p>{d.description}</p>{d.nativeGeneration&&<p>原生{d.nativeGeneration.kind==='image'?'图片':'视频'}入口：{d.nativeGeneration.enabled?'启用':'停用'} · {d.revision.slice(0,12)}</p>}{d.missingResources.map(x=><p key={x}>{x}</p>)}</details>)}
             {m?.enabled&&<>
                 <h3 className="font-medium">ComfyUI 工作流来源</h3>
                 {m.sources.map(s=><div key={s.relative} className="flex items-center gap-2"><span className="flex-1 break-all">{s.relative} · {s.format}</span><Button size="sm" disabled={busy||!data.executionAvailable||s.format==='invalid'||m.imported.some(i=>i.sourceRel===s.relative)} onClick={()=>mutate({op:'import',source:s.relative})}>导入</Button></div>)}

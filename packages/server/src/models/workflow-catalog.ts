@@ -14,9 +14,21 @@ const sha = (data: string | Buffer) => createHash("sha256").update(data).digest(
 const invalid = (message: string) => new ModelExecutionError("MODEL_CONFIG_MISSING", message);
 type Field = Parameter & { required?: boolean };
 type Role = { role: string; kind: "image" | "video" | "audio"; min: number; max: number; label?: string };
-type Descriptor = { id: string; revision: string; label: string; description: string; parameters: Field[]; inputs: Role[]; output: LocalWorkflowPlan["output"]; loras: string[]; resourceState: "unknown" | "ready" | "missing"; missingResources: string[] };
+const nativeGenerationSchema=z.object({enabled:z.boolean(),kind:z.enum(["image","video"]),label:z.string().min(1)}).strict();
+type NativeGeneration=z.infer<typeof nativeGenerationSchema>;
+function publication(id:string,kind:"image"|"video",raw:unknown):NativeGeneration|undefined{
+    if(raw===undefined)return undefined;
+    const p=nativeGenerationSchema.parse(raw);
+    if(p.kind!==kind||!["image-qwen21:t2i","h3-fast-v1"].includes(id))throw invalid("工作流原生发布用途不匹配");
+    return p;
+}
+type Descriptor = { configurationError?:string; nativeGeneration?:NativeGeneration; id: string; revision: string; label: string; description: string; parameters: Field[]; inputs: Role[]; output: LocalWorkflowPlan["output"]; loras: string[]; resourceState: "unknown" | "ready" | "missing"; missingResources: string[] };
 const H3_IDS = new Set(["video-h3-t2v-novdn","video-h3-frames-novdn","video-h3-ref2va-novdn"]);
 type Entry = { descriptor: Descriptor; entry?: RegistryEntry; mode: string; free?: FreePlan; fixed?:FixedWorkflow };
+function invalidEntry(id:string,kind:"image"|"video",label:string,error:unknown):Entry{
+    const message=error instanceof ModelExecutionError?error.message:"工作流登记配置无效，请检查定义";
+    return {mode:"invalid",descriptor:{id,revision:"",label,description:message,configurationError:message,parameters:[],inputs:[],output:{kind,nodeId:"",field:""},loras:[],resourceState:"unknown",missingResources:[message]}};
+}
 type ResourceInfo = Record<string, { input?: { required?: Record<string, unknown[]>; optional?: Record<string, unknown[]> } }>;
 const readOptions = (info: ResourceInfo, cls: string, field: string): string[] | undefined => {
     const spec = info[cls]?.input?.required?.[field] ?? info[cls]?.input?.optional?.[field];
@@ -64,6 +76,10 @@ function descriptors(entry: RegistryEntry, mode: string, info?: ResourceInfo): E
             {key:"outpaintHeight",label:"最终高度 (px)",type:"number",min:1,max:8192,step:1,required:true});
     }
     if (entry.outputSize && mode!=="outpaint") fields.push({key:"width",label:"输出宽度（可选）",type:"number",min:256,max:4096,step:32},{key:"height",label:"输出高度（可选）",type:"number",min:256,max:4096,step:32});
+    if(mode==="t2i"){
+        const resolution=fields.find(p=>p.key==="resolution");
+        if(resolution){resolution.label="基础分辨率";resolution.description="未显式指定宽高时使用的基础生成分辨率";}
+    }
     const parameters = fields.map(p=>fieldSchema.parse(p));
     const inputs: Role[] = mode==="inpaint" ? [{role:"source",kind:"image",min:1,max:1},{role:"mask",kind:"image",min:1,max:1}] : mode==="edit" ? [{role:"source",kind:"image",min:1,max:1},{role:"reference",kind:"image",min:0,max:3}] : mode==="outpaint"?[{role:"source",kind:"image",min:1,max:1}]:[];
     const missingResources = missing(entry.workflow, info);
@@ -71,7 +87,7 @@ function descriptors(entry: RegistryEntry, mode: string, info?: ResourceInfo): E
     const loras = entry.lora?.filter ? available.filter(name=>new RegExp(entry.lora!.filter!,"i").test(name)) : [];
     const output = {kind:"image" as const,nodeId:outputNodes[0][0],field:"images"};
     const revision=sha(JSON.stringify({workflow:entry.workflow,bindings:entry.bindings,defaults:entry.defaults,presets:entry.presets,outputSize:entry.outputSize,parameters,inputs,output,lora:entry.lora}));
-    return {entry,mode,descriptor:{id:entry.id+":"+mode,revision,label:(entry.label||entry.name),description:entry.description??"",parameters,inputs,output,loras,resourceState:info?(missingResources.length?"missing":"ready"):"unknown",missingResources}};
+    return {entry,mode,descriptor:{id:entry.id+":"+mode,revision,nativeGeneration:publication(entry.id+":"+mode,"image",entry.nativeGeneration),label:(entry.label||entry.name),description:entry.description??"",parameters,inputs,output,loras,resourceState:info?(missingResources.length?"missing":"ready"):"unknown",missingResources}};
 }
 function h3Descriptor(entry: RegistryEntry, info?: ResourceInfo): Entry {
     const mode=entry.id.includes("-frames-")?"h3-frames":entry.id.includes("-ref2va-")?"h3-reference":"h3-text";
@@ -186,13 +202,16 @@ export function createWorkflowCatalog(options:{directory:string; objectInfo?:()=
         for(const listed of registry.list()) {
             if(listed.hidden)continue;
             const base=registry.resolve(listed.id); if(!base)continue;
-            if(H3_IDS.has(base.id)){out.push(h3Descriptor(base,info));continue;}
+            if(H3_IDS.has(base.id)){try{out.push(h3Descriptor(base,info))}catch(e){out.push(invalidEntry(base.id,"video",base.label??base.name,e))}continue;}
             if(base.id!=="image-qwen21")continue;
             for(const mode of Object.keys(base.variants??{})) {
-                const entry=descriptors(registry.resolveForMode(base,mode),mode,info);
-                if(entry)out.push(entry);
+                try{
+                    const entry=descriptors(registry.resolveForMode(base,mode),mode,info);
+                    if(entry)out.push(entry);
+                }catch(e){out.push(invalidEntry(base.id+":"+mode,"image",base.label??base.name,e))}
             }
         }
+        try{
         const fixed=await readFixedWorkflow(options.directory);
         if(fixed){
             const def=fixed.definition;
@@ -206,8 +225,9 @@ export function createWorkflowCatalog(options:{directory:string; objectInfo?:()=
                 }
                 if(!info.LoadImage)missingResources.push("节点 LoadImage");
             }
-            out.push({fixed,mode:"fixed",descriptor:{id:def.id,revision:fixed.revision,label:"H3 PDD8 快车道（图像参考）",description:def.description,parameters:fixed.fields.map(p=>fieldSchema.parse(p)),inputs:[{role:"reference",kind:"image",min:def.references.minimum??0,max:def.references.maximum}],output:{kind:"video",nodeId:def.output.node,field:def.output.field},loras:[],resourceState:info?(missingResources.length?"missing":"ready"):"unknown",missingResources}});
+            out.push({fixed,mode:"fixed",descriptor:{id:def.id,revision:fixed.revision,nativeGeneration:publication(def.id,"video",def.nativeGeneration),label:"H3 PDD8 快车道（图像参考）",description:def.description,parameters:fixed.fields.map(p=>fieldSchema.parse(p)),inputs:[{role:"reference",kind:"image",min:def.references.minimum??0,max:def.references.maximum}],output:{kind:"video",nodeId:def.output.node,field:def.output.field},loras:[],resourceState:info?(missingResources.length?"missing":"ready"):"unknown",missingResources}});
         }
+        }catch(e){out.push(invalidEntry("h3-fast-v1","video","H3 PDD8 快车道（图像参考）",e))}
         if(options.free){
             const f=await store();
             for(const saved of await f.list({archived:false})){
@@ -232,7 +252,9 @@ export function createWorkflowCatalog(options:{directory:string; objectInfo?:()=
         list: async()=> (await entries()).map(e=>e.descriptor),
         async resolve(request: LocalWorkflowRequest, context:{runId:string;storage:FsStorage}): Promise<LocalWorkflowPlan> {
             const item=(await entries(true)).find(e=>e.descriptor.id===request.workflowId);
+            if(item?.descriptor.configurationError)throw invalid(item.descriptor.configurationError);
             if(!item||item.descriptor.revision!==request.revision)throw invalid("工作流不存在或版本已变化，请刷新配置");
+            if(request.entryPoint==="native"&&!item.descriptor.nativeGeneration?.enabled)throw invalid("此工作流未启用原生生成入口");
             const {entry,descriptor,mode}=item;
             if(descriptor.resourceState==="unknown")throw invalid(descriptor.missingResources.join("；")||"ComfyUI 资源状态未知，请刷新");
             if(descriptor.resourceState==="missing")throw invalid("缺少工作流资源："+descriptor.missingResources.join("；"));

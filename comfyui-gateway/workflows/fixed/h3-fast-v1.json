@@ -1,5 +1,6 @@
 {
   "id": "h3-fast-v1",
+  "nativeGeneration": { "enabled": true, "kind": "video", "label": "H3 PDD8" },
   "version": 1,
   "description": "H3 Ref2VA PDD Acc full 8 steps + SageAttention; standard H3 video and audio VAE decode, muxed into MP4.",
   "validation": {

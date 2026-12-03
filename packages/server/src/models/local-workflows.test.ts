@@ -712,6 +712,58 @@ test("fixed H3 shared definition, ordered reference binding, exact model checks 
         await assert.rejects(()=>catalog.resolve(req,context),/来源哈希/);
     }finally{await storage.close()}
 });
+test("native registration publishes only two workflows; dynamic fixed fields and disabled and invalid entries stay isolated", {timeout:15000}, async t=>{
+    const f=await fixture(t);
+    const storage=await FsStorage.open(f.workspace);
+    const catalog=createWorkflowCatalog({directory:f.workflowDir,objectInfo:async()=>f.info});
+    try{
+        const list=await catalog.list();
+        assert.deepEqual(list.filter(d=>d.nativeGeneration?.enabled).map(d=>[d.id,d.nativeGeneration?.kind]),[["image-qwen21:t2i","image"],["h3-fast-v1","video"]]);
+        const q=list.find(d=>d.id==="image-qwen21:t2i")!,h=list.find(d=>d.id==="h3-fast-v1")!;
+        assert.equal(q.parameters.find(p=>p.key==="resolution")?.label,"基础分辨率");
+        assert.equal(q.parameters.find(p=>p.key==="steps")?.default,8);
+        assert.equal(q.parameters.find(p=>p.key==="seed")?.default,undefined);
+        assert.deepEqual(h.inputs,[{role:"reference",kind:"image",min:0,max:4}]);
+        const ctx={storage,runId:randomUUID()};
+        const prompt=fastPrompt.replace("<Picture 1>","subject").replace("<Picture 2>","scene");
+        const request={entryPoint:"native" as const,workflowId:h.id,revision:h.revision,parameters:{prompt},inputs:[]};
+        await catalog.resolve(request,ctx);
+        await assert.rejects(()=>catalog.resolve({...request,parameters:{prompt:fastPrompt}},ctx),/越界/);
+        const file=join(f.workflowDir,"fixed","h3-fast-v1.json");
+        const def=JSON.parse(await readFile(file,"utf8"));
+        def.parameters.shift={type:"number",default:12,minimum:8,maximum:16,multipleOf:0.5,target:["5","shift_video"]};
+        def.parameters.length.default=144;def.parameters.length.maximum=200;
+        await writeFile(file,JSON.stringify(def));
+        const current=(await catalog.list()).find(d=>d.id===h.id)!;
+        assert.notEqual(current.revision,h.revision);
+        assert.equal(current.parameters.find(p=>p.key==="shift")?.default,12);
+        assert.equal(current.parameters.find(p=>p.key==="length")?.default,144);
+        assert.equal(current.parameters.find(p=>p.key==="length")?.max,200);
+        await assert.rejects(()=>catalog.resolve(request,ctx),/版本已变化/);
+        const updated={...request,revision:current.revision,parameters:{prompt,shift:13.5}};
+        const plan=await catalog.resolve(updated,ctx);
+        assert.equal(plan.graph["5"].inputs.shift_video,13.5);
+        assert.equal(plan.graph["9"].inputs.length,144);
+        await assert.rejects(()=>catalog.resolve({...updated,parameters:{prompt,shift:17}},ctx),/数值参数无效/);
+        def.nativeGeneration.enabled=false;
+        await writeFile(file,JSON.stringify(def));
+        const disabled=(await catalog.list()).find(d=>d.id===h.id)!;
+        assert.equal(disabled.nativeGeneration?.enabled,false);
+        assert.equal(disabled.resourceState,"ready");
+        const stopped={...updated,revision:disabled.revision};
+        await assert.rejects(()=>catalog.resolve(stopped,ctx),/未启用原生/);
+        const {entryPoint,...pluginRequest}=stopped;
+        await catalog.resolve(pluginRequest,ctx);
+        def.parameters.shift.target=["16","fps"];
+        await writeFile(file,JSON.stringify(def));
+        const corrupt=await catalog.list();
+        assert.equal(corrupt.find(d=>d.id===q.id)?.resourceState,"ready");
+        const bad=corrupt.find(d=>d.id===h.id)!;
+        assert.equal(bad.resourceState,"unknown");assert.match(bad.configurationError??"",/帧率/);
+        await assert.rejects(()=>catalog.resolve(stopped,ctx),/帧率/);
+    }finally{await storage.close()}
+});
+
 test("fixed H3 SaveVideo native HTTP delivery and restart", {timeout:30000,skip:!process.env.WAR169_H3_FIXTURE},async t=>{
     const f=await fixture(t),host=await f.start(f.workspace,"catalog");
     const d=(await(await host.request("/api/models/local-workflow/catalog")).json()).catalog.find((x:any)=>x.id==="h3-fast-v1");
