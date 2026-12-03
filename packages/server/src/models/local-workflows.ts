@@ -5,6 +5,7 @@ import { Readable } from "node:stream";
 import { setTimeout as delay } from "node:timers/promises";
 import { z } from "zod";
 import { ModelExecutionError, type ModelAsset, type ModelTaskTarget } from "@infinite-canvas/shared/model-http";
+import { browserVideo } from "./video-delivery.js";
 import type { FsStorage } from "../storage/fs-storage.js";
 import { createExecutionJournal, createHiveExecutionGate, createComfyClient, lockStandaloneHiveJournal, type Graph, type Provider, type JournalRecord, type ComfyHistory, type ComfyFile } from "../../../../comfyui-gateway/src/local-workflow-runtime.js";
 
@@ -197,15 +198,26 @@ export class LocalWorkflowExecutor {
             if (recordedOutput && (recordedOutput.sha256 !== sha(buffer) || recordedOutput.bytes !== buffer.length)) throw paused("原任务输出内容不一致");
             signal.throwIfAborted();
             if (await this.config.provider.instance() !== record.instance) throw paused("获取输出期间执行实例已改变");
-            const mime = contentType.split(";")[0].trim();
+            let mime = contentType.split(";")[0].trim();
             if (!buffer.length || !mime.startsWith(run.plan.output.kind + "/")) throw new ModelExecutionError("MODEL_RESULT_MISSING", "输出素材类型不匹配");
+            let delivered=buffer;
+            if(run.plan.output.kind==="video"&&run.plan.output.field==="gifs"){
+                // Keep the original bytes under a separate deterministic key,
+                // so delivery conversion never overwrites upstream evidence.
+                const rawKey="comfy-raw-"+sha(JSON.stringify([taskId,target,run.runId,0])).slice(0,48);
+                const raw=await this.storage.openAsset("media",rawKey);
+                if(raw){try{if(raw.mime!==mime||sha(await raw.handle.readFile())!==sha(buffer))throw paused("原始视频证据冲突");}finally{await raw.handle.close();}}
+                else await this.storage.saveAsset("media",rawKey,Readable.from(buffer),mime,"models");
+                try{delivered=await browserVideo(buffer,signal);mime="video/mp4";}
+                catch(error){if(signal.aborted)throw error;throw paused("视频兼容转码未完成，可恢复原任务；不会重新生成");}
+            }
             const collection = run.plan.output.kind === "image" ? "images" : "media";
             const key = "comfy-" + sha(JSON.stringify([taskId, target, run.runId, 0])).slice(0, 48);
             const existing = await this.storage.openAsset(collection, key);
             if (existing) {
-                try { if (existing.mime !== mime || sha(await existing.handle.readFile()) !== sha(buffer)) throw paused("原任务素材内容冲突"); }
+                try { if (existing.mime !== mime || sha(await existing.handle.readFile()) !== sha(delivered)) throw paused("原任务素材内容冲突"); }
                 finally { await existing.handle.close(); }
-            } else await this.storage.saveAsset(collection, key, Readable.from(buffer), mime, "models");
+            } else await this.storage.saveAsset(collection, key, Readable.from(delivered), mime, "models");
             const asset: ModelAsset = { collection, key, mimeType: mime };
             return collection === "images" ? [asset] : asset;
         } finally { try { await gate.suspendClosedRun(); } finally { this.busy = false; } }

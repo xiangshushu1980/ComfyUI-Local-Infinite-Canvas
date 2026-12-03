@@ -43,7 +43,8 @@ export function NativePanel({ctx,onClose}:CanvasNodePanelProps){
     const padded=outpaint&&sourceSize?{width:sourceSize.width+Number(config.parameters.left??0)+Number(config.parameters.right??0),height:sourceSize.height+Number(config.parameters.top??0)+Number(config.parameters.bottom??0)}:null;
     const normalized:Config={...config,parameters:Object.fromEntries(Object.entries(config.parameters).filter(([k,v])=>v!==''||d?.parameters.some(p=>p.key===k&&['text','textarea'].includes(p.type??''))))};
     if(padded){normalized.parameters.outpaintWidth=normalized.parameters.outpaintWidth??padded.width;normalized.parameters.outpaintHeight=normalized.parameters.outpaintHeight??padded.height;}
-    const valid=!!d&&!stale&&data?.executionAvailable&&d.resourceState==='ready'&&d.inputs.every(role=>{const count=config.refs.filter(r=>r.role===role.role).length;return count>=role.min&&count<=role.max})&&d.parameters.every(p=>!p.required||normalized.parameters[p.key]!==undefined&&normalized.parameters[p.key]!=='');
+    const h3NeedsRef=config.workflowId==='video-h3-frames-novdn'||config.workflowId==='video-h3-ref2va-novdn';
+    const valid=(!h3NeedsRef||config.refs.length>0)&&!!d&&!stale&&data?.executionAvailable&&d.resourceState==='ready'&&d.inputs.every(role=>{const count=config.refs.filter(r=>r.role===role.role).length;return count>=role.min&&count<=role.max})&&d.parameters.every(p=>!p.required||normalized.parameters[p.key]!==undefined&&normalized.parameters[p.key]!=='');
     const action=(fn:()=>Promise<unknown>)=>{if(active.current)return;active.current=true;setBusy(true);setMessage('');void fn().catch(e=>setMessage(String(e))).finally(()=>{active.current=false;setBusy(false)})};
     const add=(role:string,id:string)=>{
         const src=refs.find(r=>r.nodeId===id);
@@ -92,6 +93,6 @@ export function NativeContent({ctx}:CanvasNodeContentProps){
     const asset=r?.phase==='completed'&&r.target.nodeId===ctx.node.id&&r.target.projectId===ctx.getSnapshot().projectId?r.asset:undefined;
     return <div className="h-full flex flex-col p-1 overflow-hidden" style={{color:ctx.theme.node.text}}>
         <p className="truncate">{ctx.node.title} · {r?.phase??'未执行'}</p>
-        {asset&&(asset.collection==='images'?<img alt="ComfyUI 图片结果" className="min-h-0 flex-1 w-full object-contain" src={assetUrl(asset)}/>:<video aria-label="ComfyUI 视频结果" className="min-h-0 flex-1 w-full object-contain" src={assetUrl(asset)} muted preload="metadata"/>)}
+        {asset&&(asset.collection==='images'?<img alt="ComfyUI 图片结果" className="min-h-0 flex-1 w-full object-contain" src={assetUrl(asset)}/>:<video aria-label="ComfyUI 视频结果" className="min-h-0 flex-1 w-full object-contain" src={assetUrl(asset)} controls muted preload="metadata" onPointerDown={e=>e.stopPropagation()}/>)}
     </div>
 }

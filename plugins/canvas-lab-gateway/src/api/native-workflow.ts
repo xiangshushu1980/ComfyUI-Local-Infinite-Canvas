@@ -159,6 +159,19 @@ export async function exportNative(ctx:CanvasNodeContext){
     const blob=await response.blob();
     let width=0,height=0;
     if(a.collection==='images'){const bitmap=await createImageBitmap(blob);width=bitmap.width;height=bitmap.height;bitmap.close()}
+    else{
+        const video=document.createElement('video'),url=URL.createObjectURL(blob);
+        try{
+            await new Promise<void>((resolve,reject)=>{
+                const timer=setTimeout(()=>reject(Error('视频元数据读取超时')),10000);
+                video.onloadedmetadata=()=>{clearTimeout(timer);resolve()};
+                video.onerror=()=>{clearTimeout(timer);reject(Error('视频不可播放'))};
+                video.preload='metadata';video.src=url;
+            });
+            width=video.videoWidth;height=video.videoHeight;
+            if(!width||!height)throw Error('视频尺寸不可用');
+        }finally{video.removeAttribute('src');video.load();URL.revokeObjectURL(url)}
+    }
     check(ctx,r);const n=ctx.getNode(ctx.node.id)!;
     await ctx.commands.execute(canvasInsertAsset,{asset:{kind:a.collection==='images'?'image':'video',title:n.title,storageKey:a.key,width,height,bytes:blob.size,mimeType:a.mimeType},position:{x:n.position.x+n.width+200,y:n.position.y+n.height/2}},{scope:ctx.scope,signal});
     await ctx.plugin.canvas().flush();
