@@ -46,6 +46,7 @@ export function prepareCanvasAgentOps(snapshot: CanvasAgentSnapshot, ops: Canvas
         let documentOp: CanvasDocumentOp;
         if (op.type === "add_node") {
             const type = op.nodeType ?? CanvasNodeType.Text;
+            if (type === "multi-format-renderer:document" && !getNodeDefinition(type)) throw new PluginError("PLUGIN_INACTIVE");
             const spec = getNodeSpec(type);
             const node: CanvasNodeData = { id: op.id ?? nanoid(), type, title: op.title ?? spec.title, position: op.position ?? { x: op.x ?? index * 36, y: op.y ?? index * 36 }, width: op.width ?? spec.width, height: op.height ?? spec.height, metadata: { ...spec.metadata, ...op.metadata } };
             if (node.type !== CanvasNodeType.Group) avoidOverlap(node, graph.nodes);

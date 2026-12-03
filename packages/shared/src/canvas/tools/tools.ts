@@ -9,6 +9,9 @@ export function parseToolInput(name: ToolName, input: unknown) {
     return toolInputSchemas[name].parse(input ?? {});
 }
 
+const isDocument = (node: CanvasNode) => node.type === "multi-format-renderer:document";
+const hasText = (node: CanvasNode) => node.type === "text" || isDocument(node);
+
 type StateFilter = { ids?: string[]; types?: string[]; selectedOnly?: boolean; groupId?: string; keyword?: string; includeConnections?: boolean; offset?: number };
 const STATE_NODE_LIMIT = 200;
 
@@ -21,7 +24,7 @@ export function compactCanvasState(state: CanvasSnapshot, input: StateFilter = {
         && (!input.types || input.types.includes(node.type))
         && (!input.selectedOnly || selected.has(node.id))
         && (input.groupId === undefined || node.metadata?.groupId === input.groupId)
-        && (!keyword || [node.title, node.type === "text" ? node.metadata?.content : undefined].some((value) => typeof value === "string" && value.toLowerCase().includes(keyword))));
+        && (!keyword || [node.title, hasText(node) ? node.metadata?.content : undefined].some((value) => typeof value === "string" && value.toLowerCase().includes(keyword))));
     const nodes = matched.slice(input.offset ?? 0, (input.offset ?? 0) + STATE_NODE_LIMIT);
     const ids = new Set(nodes.map((node) => node.id));
     return {
@@ -52,7 +55,7 @@ function compactNodes(nodes: CanvasNode[], allNodes: CanvasNode[], detail = fals
     }
     return nodes.map((node) => {
         const data = node.metadata ?? {};
-        const content = node.type === "text" ? data.content as string | undefined : undefined;
+        const content = hasText(node) && typeof data.content === "string" ? data.content : undefined;
         const truncated = !detail && content !== undefined && content.length > 240;
         const keys = detail
             ? ["status", "groupId", "generationType", "model", "reasoningEffort", "size", "quality", "background", "count", "textCount", "seconds", "vquality", "generateAudio", "watermark", "videoMode", "audioVoice", "audioFormat", "audioSpeed", "audioInstructions", "naturalWidth", "naturalHeight", "durationMs", "mimeType", "storageKey", "primaryImageId", "primaryTextId", "freeResize", "fontSize"]
@@ -60,6 +63,7 @@ function compactNodes(nodes: CanvasNode[], allNodes: CanvasNode[], detail = fals
         return {
             id: node.id, type: node.type, title: node.title, position: node.position, width: node.width, height: node.height,
             metadata: {
+                ...(isDocument(node) ? { format: ["markdown", "svg", "html"].includes(String(data.format)) ? data.format : "markdown" } : {}),
                 ...Object.fromEntries(keys.filter((key) => data[key] !== undefined).map((key) => [key, data[key]])),
                 ...(content === undefined ? {} : { content: truncated ? `${content.slice(0, 120)}...` : content, ...(truncated ? { contentTruncated: true } : {}) }),
                 ...(detail && (data.composerContent !== undefined || data.prompt !== undefined) ? { prompt: data.composerContent ?? data.prompt } : {}),
