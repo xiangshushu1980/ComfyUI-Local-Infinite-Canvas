@@ -103,6 +103,35 @@ async function editImage(session: CanvasSession, nodeId: string, edit: ImageEdit
 export function registerImageNodeEdits(session: CanvasSession, openEditor: (tool: ImageTool, node: ReadonlyCanvasNode, context: CommandContext) => void, setDialogNodeId: Dispatch<SetStateAction<string | null>>) {
     return bindHostActions(session, {
         nodeOpenImageEditor: ({ nodeId, tool }, context) => { openEditor(tool, imageTarget(session, nodeId, context).node, context); },
+        nodeExportImageMask: async ({nodeId,mask},context) => {
+            const {node,resource}=imageTarget(session,nodeId,context);
+            const signal=AbortSignal.any([context.signal,session.signal,resource.signal]);
+            const original=await createImageBitmap(await readImageBlob(resource.storageKey,resource.url,{signal}));
+            let width:number,height:number;
+            try {width=original.width;height=original.height;} finally {original.close();}
+            const selection=await createImageBitmap(mask);
+            const output=document.createElement("canvas");
+            output.width=width;output.height=height;
+            try {
+                const ctx=output.getContext("2d",{alpha:false,willReadFrequently:true});
+                if(!ctx)throw new PluginError("PLUGIN_OPERATION_FAILED");
+                ctx.imageSmoothingEnabled=false;
+                ctx.fillStyle="#000";ctx.fillRect(0,0,width,height);
+                ctx.drawImage(selection,0,0,width,height);
+            } finally {selection.close();}
+            const png=await new Promise<Blob>((resolve,reject)=>output.toBlob(blob=>blob?resolve(blob):reject(new PluginError("PLUGIN_OPERATION_FAILED")),"image/png"));
+            const image=await prepareImage(png,signal);
+            const current=imageTarget(session,nodeId,context);
+            if(current.resource.storageKey!==resource.storageKey||current.resource.url!==resource.url)throw new PluginError("PLUGIN_NOT_FOUND");
+            signal.throwIfAborted();
+            const child:CanvasNodeData={id:nanoid(),type:CanvasNodeType.Image,title:"黑白蒙版",position:{x:node.position.x,y:node.position.y+node.height+96},width:node.width,height:node.height,metadata:{...imageMetadata(image),maskSourceKey:resource.storageKey}};
+            const snapshot=commitHostTransaction(context.canvas!,[
+                {type:"add_node",node:child},{type:"connect_nodes",connection:{id:nanoid(),fromNodeId:nodeId,toNodeId:child.id}},
+            ],{selection:{nodeIds:[child.id],connectionId:null}});
+            await registerCanvasNodeAsset(child,"上传");
+            await context.canvas!.flush();
+            return snapshot;
+        },
         nodeCropImage: ({ nodeId, crop }, context) => editImage(session, nodeId, { tool: "crop", crop }, context, setDialogNodeId),
         nodeSplitImage: ({ nodeId, params }, context) => editImage(session, nodeId, { tool: "split", params }, context, setDialogNodeId),
         nodeUpscaleImage: ({ nodeId, params }, context) => editImage(session, nodeId, { tool: "upscale", params }, context, setDialogNodeId),

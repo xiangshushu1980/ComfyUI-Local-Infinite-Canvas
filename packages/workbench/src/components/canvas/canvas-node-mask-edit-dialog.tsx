@@ -220,6 +220,33 @@ export function CanvasNodeMaskEditDialog({ nodeId, scope, dataUrl, loadingPrevie
         } finally { if (!scope.signal.aborted) setSubmitting(null); }
     };
 
+    const exportMask=async()=>{
+        const source=maskCanvasRef.current;
+        if(!source||!image)return;
+        setError("");setSubmitting(false);
+        try{
+            if(!canvasHasPaint(source)){setError("请先涂抹局部区域");return;}
+            // Selection alpha is separate from the blue preview. Export opaque
+            // white edit / black preserve, never the annotated source image.
+            const output=document.createElement("canvas");
+            output.width=source.width;output.height=source.height;
+            const ctx=output.getContext("2d",{alpha:false});
+            const pixels=source.getContext("2d",{willReadFrequently:true})?.getImageData(0,0,source.width,source.height);
+            if(!ctx||!pixels)throw new PluginError("PLUGIN_OPERATION_FAILED");
+            let painted=false;
+            for(let i=0;i<pixels.data.length;i+=4){
+                const v=pixels.data[i+3]>=128?255:0;
+                painted ||= v===255;
+                pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=v;pixels.data[i+3]=255;
+            }
+            if(!painted){setError("请扩大涂抹区域");return;}
+            ctx.putImageData(pixels,0,0);
+            const mask=await new Promise<Blob>((resolve,reject)=>output.toBlob(blob=>blob?resolve(blob):reject(new PluginError("PLUGIN_OPERATION_FAILED")),"image/png"));
+            await hostActions.nodeExportImageMask({nodeId,mask},scope.signal);
+            onClose();
+        }catch(e){if(!scope.signal.aborted)setError(getPluginErrorMessage(e));}
+        finally{if(!scope.signal.aborted)setSubmitting(null);}
+    };
     return (
         <CanvasDialog title="局部遮罩编辑" hideTitle open={open} onClose={onClose} width={980}>
             <div className="grid gap-5 lg:grid-cols-[minmax(360px,1fr)_320px]" data-canvas-no-zoom>
@@ -324,6 +351,10 @@ export function CanvasNodeMaskEditDialog({ nodeId, scope, dataUrl, loadingPrevie
                         {error ? <div className="text-xs font-medium text-[#ef4444]">{error}</div> : null}
                     </div>
 
+                    <div>
+                        <Button type="button" size="sm" variant="outline" disabled={!image||submitting!==null} onClick={()=>void exportMask()}>导出黑白蒙版</Button>
+                        <p className="mt-1 text-xs opacity-60">白色修改、黑色保留；用于本地工作流，不调用模型。</p>
+                    </div>
                     <div className="mt-auto flex items-center justify-between gap-2">
                         <Button type="button" size="sm" variant="outline" onClick={resetMask}>
                             <RotateCcw className="size-4" />重置

@@ -3,7 +3,7 @@ import type { CanvasNodePanelProps,CanvasNodeContentProps } from '@infinite-canv
 import { Button } from '@infinite-canvas/plugin-sdk/ui/button';
 import { Input } from '@infinite-canvas/plugin-sdk/ui/input';
 import { Textarea } from '@infinite-canvas/plugin-sdk/ui/textarea';
-import { getCatalog,nativeConfigOf,nativeRunOf,pending,sourceList,executeNative,resumeNative,exportNative,assetUrl,type NativeCatalog,type Config,type Ref } from '../api/native-workflow';
+import { getCatalog,nativeConfigOf,nativeRunOf,pending,sourceList,executeNative,resumeNative,exportNative,assetUrl,readNativeImage,type NativeCatalog,type Config,type Ref } from '../api/native-workflow';
 import type { Value } from '../api/client';
 const empty:Config={workflowId:'',revision:'',parameters:{},refs:[]};
 const roleLabels:Record<string,string>={source:'原图 / 目标图',mask:'黑白蒙版',reference:'参考图'};
@@ -14,10 +14,23 @@ export function NativePanel({ctx,onClose}:CanvasNodePanelProps){
     const run=nativeRunOf(n);
     const [config,setConfig]=useState<Config>(()=>JSON.parse(JSON.stringify(nativeConfigOf(ctx.node)??empty)));
     const [data,setData]=useState<NativeCatalog|null>(null),[error,setError]=useState(''),[message,setMessage]=useState(''),[busy,setBusy]=useState(false),[refresh,setRefresh]=useState(0);
+    const [sourceSize,setSourceSize]=useState<{width:number;height:number}|null>(null);
     const [selected,setSelected]=useState<Record<string,string>>({});
     const active=useRef(false);
     useEffect(()=>{const ac=new AbortController();setError('');void getCatalog(AbortSignal.any([ac.signal,ctx.plugin.signal,ctx.scope.signal])).then(setData).catch(e=>{if(!ac.signal.aborted){setData(null);setError(String(e))}});return()=>ac.abort()},[refresh,ctx.plugin.signal,ctx.scope.signal]);
     const d=data?.catalog.find(d=>d.id===config.workflowId);
+    const outpaint=config.workflowId==='image-qwen21:outpaint';
+    const sourceKey=outpaint?config.refs.find(r=>r.role==='source')?.storageKey:undefined;
+    useEffect(()=>{
+        setSourceSize(null);
+        if(!sourceKey)return;
+        const ac=new AbortController();
+        void readNativeImage(sourceKey,AbortSignal.any([ac.signal,ctx.scope.signal,ctx.plugin.signal])).then(bitmap=>{
+            if(!ac.signal.aborted)setSourceSize({width:bitmap.width,height:bitmap.height});
+            bitmap.close();
+        }).catch(e=>{if(!ac.signal.aborted)setMessage(String(e))});
+        return()=>ac.abort();
+    },[sourceKey,ctx.scope.signal,ctx.plugin.signal]);
     const locked=pending(run)||busy;
     const stale=!!d&&d.revision!==config.revision;
     const refs=sourceList(ctx);
@@ -27,7 +40,9 @@ export function NativePanel({ctx,onClose}:CanvasNodePanelProps){
         const desc=data?.catalog.find(d=>d.id===id);
         setConfig(desc?{workflowId:desc.id,revision:desc.revision,parameters:Object.fromEntries(desc.parameters.filter(p=>p.default!==undefined).map(p=>[p.key,p.default!])),refs:[]}:empty);
     };
+    const padded=outpaint&&sourceSize?{width:sourceSize.width+Number(config.parameters.left??0)+Number(config.parameters.right??0),height:sourceSize.height+Number(config.parameters.top??0)+Number(config.parameters.bottom??0)}:null;
     const normalized:Config={...config,parameters:Object.fromEntries(Object.entries(config.parameters).filter(([k,v])=>v!==''||d?.parameters.some(p=>p.key===k&&['text','textarea'].includes(p.type??''))))};
+    if(padded){normalized.parameters.outpaintWidth=normalized.parameters.outpaintWidth??padded.width;normalized.parameters.outpaintHeight=normalized.parameters.outpaintHeight??padded.height;}
     const valid=!!d&&!stale&&data?.executionAvailable&&d.resourceState==='ready'&&d.inputs.every(role=>{const count=config.refs.filter(r=>r.role===role.role).length;return count>=role.min&&count<=role.max})&&d.parameters.every(p=>!p.required||normalized.parameters[p.key]!==undefined&&normalized.parameters[p.key]!=='');
     const action=(fn:()=>Promise<unknown>)=>{if(active.current)return;active.current=true;setBusy(true);setMessage('');void fn().catch(e=>setMessage(String(e))).finally(()=>{active.current=false;setBusy(false)})};
     const add=(role:string,id:string)=>{
@@ -46,8 +61,9 @@ export function NativePanel({ctx,onClose}:CanvasNodePanelProps){
         {d&&<>
             <p>{d.description}</p>
             {d.resourceState!=='ready'&&<p role="alert">{d.missingResources.join('；')||'资源状态未知'}</p>}
+            {padded&&<div className="space-y-1"><p>原图 {sourceSize!.width} × {sourceSize!.height} · 扩展后 {padded.width} × {padded.height}</p><Button size="sm" variant="outline" disabled={locked} onClick={()=>setConfig(c=>{const parameters={...c.parameters};delete parameters.outpaintWidth;delete parameters.outpaintHeight;return {...c,parameters}})}>输出尺寸跟随扩展画布</Button></div>}
             {d.parameters.map(p=>{
-                const value=config.parameters[p.key]??p.default??'';
+                const value=normalized.parameters[p.key]??p.default??'';
                 return <label key={p.key} className="block">{p.label||p.key}
                     {p.options?.length?<select aria-label={p.key} className={selectClass} disabled={locked} value={String(value)} onChange={e=>update(p.key,p.options!.find(x=>String(x)===e.target.value)??e.target.value)}><option value="">请选择</option>{p.options.map(x=><option key={String(x)} value={String(x)}>{String(x)}</option>)}</select>:p.type==='textarea'?<Textarea aria-label={p.key} disabled={locked} value={String(value)} onChange={e=>update(p.key,e.target.value)}/>:p.type==='boolean'?<input type="checkbox" disabled={locked} checked={value===true} onChange={e=>update(p.key,e.target.checked)}/>:<Input aria-label={p.key} disabled={locked} type={p.type==='number'?'number':'text'} min={p.min} max={p.max} step={p.step} value={String(value)} onChange={e=>update(p.key,p.type==='number'&&e.target.value!==''?e.target.valueAsNumber:e.target.value)}/>}
                     {p.description&&<span className="text-muted-foreground">{p.description}</span>}
@@ -56,7 +72,7 @@ export function NativePanel({ctx,onClose}:CanvasNodePanelProps){
             {d.inputs.map(role=>{
                 const chosen=config.refs.filter(r=>r.role===role.role);
                 return <fieldset key={role.role} className="space-y-1"><legend>{role.label||roleLabels[role.role]||role.role} · {role.min}–{role.max}</legend>
-                    {chosen.map((r,i)=><div key={r.nodeId} className="flex items-center gap-1"><span className="flex-1 truncate">{i+1}. {refs.find(s=>s.nodeId===r.nodeId)?.title||r.nodeId}</span><Button size="sm" variant="ghost" disabled={locked} onClick={()=>setConfig(c=>({...c,refs:c.refs.filter(s=>s!==r)}))}>移除</Button></div>)}
+                    {chosen.map((r,i)=><div key={r.nodeId} className="flex items-center gap-1"><span className="flex-1 truncate">{i+1}. {refs.find(s=>s.nodeId===r.nodeId)?.title||r.nodeId}</span>{role.max>1&&<Button size="sm" variant="ghost" disabled={locked||i===0} aria-label={'参考图上移 '+(i+1)} onClick={()=>setConfig(c=>{const refs=[...c.refs],a=refs.findIndex(x=>x===r),b=refs.findIndex(x=>x===chosen[i-1]);if(a>=0&&b>=0)[refs[a],refs[b]]=[refs[b],refs[a]];return {...c,refs}})}>↑</Button>}<Button size="sm" variant="ghost" disabled={locked} onClick={()=>setConfig(c=>({...c,refs:c.refs.filter(s=>s!==r)}))}>移除</Button></div>)}
                     {chosen.length<role.max&&<div className="flex gap-1"><select aria-label={role.role} className={selectClass} disabled={locked} value={selected[role.role]??''} onChange={e=>setSelected(s=>({...s,[role.role]:e.target.value}))}><option value="">选择画布素材</option>{refs.filter(r=>r.kind===role.kind&&!config.refs.some(x=>x.nodeId===r.nodeId)).map(r=><option key={r.nodeId} value={r.nodeId}>{r.title}</option>)}</select><Button size="sm" disabled={locked||!selected[role.role]} onClick={()=>add(role.role,selected[role.role])}>添加</Button></div>}
                 </fieldset>
             })}

@@ -17,6 +17,7 @@ import { createWorkflowCatalog } from "./workflow-catalog.js";
 
 const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAAAAABX3VL4AAAADklEQVR4nGOwsWGwsQEAAtYA8YC9I4oAAAAASUVORK5CYII=", "base64");
 const maskPng = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAAAAABX3VL4AAAADklEQVR4nGP4/5/h/38AC/oD/eAlihAAAAAASUVORK5CYII=", "base64");
+const paintSource=Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAAAAAB5Gfe6AAAB+0lEQVR4nO3QQREAAAiAMIPZP5cx9pAl4Jh9bnSA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AFaA3SA1gAdoDVAB2gN0AHaAd18A4VDh+DKAAAAAElFTkSuQmCC","base64");
 const videoBytes = Buffer.from("synthetic-video-fixture-not-playable");
 async function fixture(t: TestContext) {
     const dir = await mkdtemp(join(tmpdir(), "canvas-local-workflow-"));
@@ -80,6 +81,29 @@ async function fixture(t: TestContext) {
                         assert.equal(body.prompt["119"].inputs.prompt,"four view test");
                         assert(!body.prompt["126"]);
                     }
+                    else if(body.prompt["17"]?.class_type==="SaveImage"){
+                        assert.equal(body.prompt["1"].inputs.image,uploads[0].name);
+                        assert.equal(body.prompt["2"].inputs.right,64);
+                        assert.equal(body.prompt["2"].inputs.bottom,32);
+                        assert.equal(body.prompt["18"].inputs.width,66);
+                        assert.equal(body.prompt["18"].inputs.height,34);
+                        assert.equal(body.prompt["4"].inputs.megapixels,0.1);
+                        assert.equal(body.prompt["10"].inputs.resolution,0);
+                    }
+                    else if(body.prompt["12"]?.class_type==="SaveImage"){
+                        assert.equal(body.prompt["7"].inputs.noise_seed,42);
+                        if(uploads.length===0){
+                            assert.equal(body.prompt["13"].inputs.width,768);
+                            assert.equal(body.prompt["13"].inputs.height,1024);
+                            assert.deepEqual(body.prompt["10"].inputs.latent_image,["14",0]);
+                        }else{
+                            assert.equal(uploads.length,2);
+                            const links=body.prompt["5"].inputs;
+                            assert.equal(body.prompt[links["images.image_1"][0]].inputs.image,uploads[1].name);
+                            assert.equal(body.prompt[links["images.image_2"][0]].inputs.image,uploads[0].name);
+                            assert.match(links.prompt,/修改图片2，参考图片1/);
+                        }
+                    }
                     else {assert.equal(body.prompt["1"].class_type,"LoadImage");assert.equal(body.prompt["1"].inputs.image,uploads[0].name);assert.equal(body.prompt["2"].inputs.image,uploads[1].name);assert.equal(body.prompt["7"].inputs.prompt,"change coat");assert.equal(body.prompt["9"].inputs.cfg,2.5);assert.equal(body.prompt["10"].inputs.noise_seed,42);assert(Object.values(body.prompt).some((n:any)=>n.class_type==="LoraLoaderModelOnly"&&n.inputs.lora_name==="Qwen21-fixture.safetensors"));}
                     prompt = [1, body.prompt_id, body.prompt, { ...body.extra_data, client_id: body.client_id }, []];
                     if (ackMode === "hold") return;
@@ -87,7 +111,7 @@ async function fixture(t: TestContext) {
                     return json({ prompt_id: prompt[1] });
                 case "/queue": return json({ queue_running: prompt && !complete ? [prompt] : [], queue_pending: [] });
                 case "/history": case "/history/" + prompt?.[1]:
-                    return json(prompt && complete ? { [prompt[1]]: { prompt, status: { status_str: "success", completed: true }, outputs: { [prompt[2]["1"]?.class_type==="TestFixtureOnly"?"1":prompt[2]["29"]?.class_type==="SaveImage"?"29":"16"]: prompt[2]["1"]?.inputs.kind === "video" ? { videos: [{ filename: "output.mp4", type: "output" }] } : { images: [{ filename: "output.png", type: "output" }] } } } } : {});
+                    return json(prompt && complete ? { [prompt[1]]: { prompt, status: { status_str: "success", completed: true }, outputs: { [prompt[2]["1"]?.class_type==="TestFixtureOnly"?"1":Object.keys(prompt[2]).find(id=>prompt[2][id].class_type==="SaveImage")!]: prompt[2]["1"]?.inputs.kind === "video" ? { videos: [{ filename: "output.mp4", type: "output" }] } : { images: [{ filename: "output.png", type: "output" }] } } } } : {});
                 case "/view":
                     assert(complete); downloads++;
                     if (prompt[2]["1"]?.inputs.kind === "video") { assert.equal(url.searchParams.get("filename"), "output.mp4"); res.setHeader("content-type", "video/mp4"); return res.end(videoBytes); }
@@ -237,7 +261,7 @@ test("actual Qwen registry descriptor, ordered distinct assets, LoRA and native 
     const f=await fixture(t);const host=await f.start(f.workspace,"catalog");
     const catalogRoute="/api/models/local-workflow/catalog";
     const read=async()=>{const r=await host.request(catalogRoute);assert.equal(r.status,200);return (await r.json()).catalog as any[]};
-    const catalog=await read();assert.deepEqual(catalog.map(d=>d.id).sort(),["image-qwen21:edit","image-qwen21:inpaint","image-qwen21:t2i"]);
+    const catalog=await read();assert.deepEqual(catalog.map(d=>d.id).sort(),["image-qwen21:edit","image-qwen21:inpaint","image-qwen21:outpaint","image-qwen21:t2i"]);
     const d=catalog.find(d=>d.id==="image-qwen21:inpaint");
     assert.equal(d.resourceState,"ready");assert(d.loras.includes("Qwen21-fixture.safetensors"));assert(!d.loras.includes("other.safetensors"));assert(d.loras.every((name:string)=>/Qwen21|qwen_image_2.1|Qwen-Image-2.1/i.test(name)));
     const png2=maskPng;
@@ -265,7 +289,7 @@ test("actual Qwen registry descriptor, ordered distinct assets, LoRA and native 
     await f.stop(host.child);
 });
 
-for(const family of ["Qwen","Krea2"] as const) test("optional actual browser: native ComfyUI plugin "+family+" parameters, refs, result and re-open", {timeout:60000,skip:!process.env.WAR169_BROWSER_TEST||(family==="Krea2"&&!process.env.WAR169_KREA_FIXTURE)}, async t=>{
+for(const family of ["Qwen","Krea2","Qwen-outpaint","Qwen-edit","Qwen-t2i","Qwen-mask-export"] as const) test("optional actual browser: native ComfyUI plugin "+family+" parameters, refs, result and re-open", {timeout:60000,skip:!process.env.WAR169_BROWSER_TEST||(family==="Krea2"&&!process.env.WAR169_KREA_FIXTURE)}, async t=>{
     const f=await fixture(t);
     const root=fileURLToPath(new URL("../../../../",import.meta.url));
     const pluginDir=join(f.workspace,"plugins","canvas-lab-gateway");
@@ -276,11 +300,11 @@ for(const family of ["Qwen","Krea2"] as const) test("optional actual browser: na
     const projectId="cs4a-browser-project";
     try {
         await manager.enable("canvas-lab-gateway",true);
-        for(const [key,bytes] of [["source",png],["mask",maskPng]] as const)await store.saveAsset("images",key,Readable.from(bytes),"image/png","fixture");
+        for(const [key,bytes] of [["source",family==="Qwen-mask-export"?paintSource:png],["mask",maskPng]] as const)await store.saveAsset("images",key,Readable.from(bytes),"image/png","fixture");
         const date=new Date().toISOString();
         await store.save("projects",projectId,{schemaVersion:1,id:projectId,title:"CS4a Browser",createdAt:date,updatedAt:date,nodes:[
             {id:"workflow",type:"canvas-lab-gateway:workflow",title:"ComfyUI 工作流",position:{x:590,y:100},width:260,height:150,metadata:{}},
-            ...[["source","原图"],["mask","黑白蒙版"]].map(([id,title],i)=>({id,type:"image",title,position:{x:240,y:100+i*200},width:160,height:150,metadata:{storageKey:id,mimeType:"image/png",naturalWidth:2,naturalHeight:2,status:"success"}}))
+            ...[["source","原图"],["mask","黑白蒙版"]].map(([id,title],i)=>({id,type:"image",title,position:{x:240,y:100+i*200},width:160,height:150,metadata:{storageKey:id,mimeType:"image/png",naturalWidth:family==="Qwen-mask-export"&&id==="source"?256:2,naturalHeight:family==="Qwen-mask-export"&&id==="source"?256:2,status:"success"}}))
         ],connections:[]},"fixture");
     }finally{await manager.close();await store.close()}
     const host=await f.start(f.workspace,"catalog-ui");
@@ -322,7 +346,65 @@ for(const family of ["Qwen","Krea2"] as const) test("optional actual browser: na
             assert.equal(await page.getByLabel("123.width",{exact:true}).inputValue(),"1024");
             await page.getByLabel("image-1",{exact:true}).selectOption("source");
             await page.getByRole("button",{name:"添加",exact:true}).click();
+        }else if(["Qwen-outpaint","Qwen-edit","Qwen-t2i"].includes(family)){
+            await open();
+            const mode=family.slice(5);
+            await page.getByLabel("ComfyUI 工作流",{exact:true}).selectOption("image-qwen21:"+mode);
+            await page.getByLabel("prompt",{exact:true}).fill(mode==="edit"?"修改图1，参考图2":"test");
+            await page.getByLabel("seed",{exact:true}).fill("42");
+            if(mode==="t2i"){
+                await page.getByLabel("width",{exact:true}).fill("768");
+                await page.getByLabel("height",{exact:true}).fill("1024");
+            }else{
+                await page.getByLabel("source",{exact:true}).selectOption("source");
+                await page.getByRole("button",{name:"添加",exact:true}).first().click();
+                if(mode==="outpaint"){
+                    await page.getByLabel("right",{exact:true}).fill("64");
+                    await page.getByLabel("bottom",{exact:true}).fill("32");
+                    await page.waitForFunction(()=>document.querySelector<HTMLInputElement>('[aria-label="outpaintWidth"]')?.value==="66");
+                    assert.equal(await page.getByLabel("outpaintHeight",{exact:true}).inputValue(),"34");
+                    // Distortion guard must prevent submission.
+                    await page.getByLabel("outpaintHeight",{exact:true}).fill("80");
+                    await page.getByRole("button",{name:"执行本地工作流",exact:true}).click();
+                    await page.getByText("Error: 最终尺寸需保持扩展后比例，避免拉伸",{exact:true}).waitFor();
+                    assert.equal(f.counts().prompts,0);
+                    await page.getByRole("button",{name:"输出尺寸跟随扩展画布",exact:true}).click();
+                }else{
+                    await page.getByLabel("reference",{exact:true}).selectOption("mask");
+                    await page.getByRole("button",{name:"添加",exact:true}).last().click();
+                }
+            }
         }else{
+        let maskId="mask";
+        if(family==="Qwen-mask-export"){
+            await page.locator('[data-node-id="source"]').click();
+            await page.waitForTimeout(500);
+            console.log("TOOLBAR",await page.locator('[data-node-toolbar]').evaluateAll(es=>es.map(e=>({node:e.getAttribute("data-node-toolbar"),actions:[...e.querySelectorAll("button")].map(b=>[b.getAttribute("data-canvas-action"),b.getAttribute("aria-label")])}))));
+            await page.getByRole("button",{name:"添加蒙版遮罩后局部修改",exact:true}).click();
+            const dialog=page.getByRole("dialog");
+            await dialog.getByRole("button",{name:"导出黑白蒙版",exact:true}).waitFor();
+            const paint=dialog.locator("canvas.cursor-none");
+            if(!await paint.count())await dialog.getByRole("button",{name:"加载图片预览",exact:true}).click();
+            await paint.waitFor();
+            const r=await paint.boundingBox();assert(r);
+            await page.mouse.move(r.x+r.width*0.25,r.y+r.height*0.25);
+            await page.mouse.down();await page.mouse.move(r.x+r.width*0.45,r.y+r.height*0.35,{steps:5});await page.mouse.up();
+            await dialog.getByRole("button",{name:"导出黑白蒙版",exact:true}).click();
+            const data=await f.until(async()=>{const r=await host.request("/api/storage/projects/"+projectId);return r.json()},v=>v.value?.nodes?.some((n:any)=>n.metadata?.maskSourceKey==="source"));
+            const mask=data.value.nodes.find((n:any)=>n.metadata?.maskSourceKey==="source");
+            maskId=mask.id;
+            assert.equal(mask.metadata.naturalWidth,256);assert.equal(mask.metadata.naturalHeight,256);
+            const stats=await page.evaluate(async(key:string)=>{
+                const b=await createImageBitmap(await(await fetch("/api/assets/images/"+encodeURIComponent(key))).blob());
+                const c=document.createElement("canvas");c.width=b.width;c.height=b.height;
+                const ctx=c.getContext("2d")!;ctx.drawImage(b,0,0);b.close();const p=ctx.getImageData(0,0,c.width,c.height).data;
+                let white=0,black=0,other=0;for(let i=0;i<p.length;i+=4){if(p[i]===255&&p[i+1]===255&&p[i+2]===255&&p[i+3]===255)white++;else if(p[i]===0&&p[i+1]===0&&p[i+2]===0&&p[i+3]===255)black++;else other++}
+                return {white,black,other};
+            },mask.metadata.storageKey);
+            assert(stats.white>0&&stats.black>0&&stats.other===0,JSON.stringify(stats));
+            console.log("MASK_PIXELS",JSON.stringify(stats));
+            assert.equal(f.counts().prompts,0);
+        }
         await open();
         await page.getByLabel("ComfyUI 工作流",{exact:true}).selectOption("image-qwen21:inpaint");
         await page.getByLabel("prompt",{exact:true}).fill("change coat");
@@ -330,12 +412,21 @@ for(const family of ["Qwen","Krea2"] as const) test("optional actual browser: na
         await page.getByLabel("seed",{exact:true}).fill("42");
         await page.getByLabel("source",{exact:true}).selectOption("source");
         await page.getByRole("button",{name:"添加",exact:true}).first().click();
-        await page.getByLabel("mask",{exact:true}).selectOption("mask");
+        await page.getByLabel("mask",{exact:true}).selectOption(family==="Qwen-mask-export"?"mask":maskId);
         await page.getByRole("button",{name:"添加",exact:true}).last().click();
+        if(family==="Qwen-mask-export"){
+            // A 2x2 mask cannot edit the 256x256 original.
+            await page.getByRole("button",{name:"执行本地工作流",exact:true}).click();
+            await page.getByText("Error: 黑白蒙版尺寸必须与原图一致",{exact:true}).waitFor();
+            assert.equal(f.counts().prompts,0);
+            await page.getByRole("button",{name:"移除",exact:true}).last().click();
+            await page.getByLabel("mask",{exact:true}).selectOption(maskId);
+            await page.getByRole("button",{name:"添加",exact:true}).last().click();
+        }
         const lora=page.getByLabel("Qwen21-fixture.safetensors",{exact:false});
         await lora.scrollIntoViewIfNeeded();
         console.log("LORA_GEOMETRY",await lora.evaluate((e:HTMLElement)=>{let p:HTMLElement|null=e;const data=[];while(p&&data.length<10){const r=p.getBoundingClientRect(),s=getComputedStyle(p);data.push({tag:p.tagName,cls:p.className,rect:[r.x,r.y,r.width,r.height],scroll:[p.scrollTop,p.scrollHeight,p.clientHeight],overflow:[s.overflowX,s.overflowY],position:s.position,transform:s.transform});p=p.parentElement;}return data;}));
-        if(process.env.WAR169_BROWSER_EVIDENCE)await page.screenshot({path:join(process.env.WAR169_BROWSER_EVIDENCE,"browser-layout-r5.png")});
+        if(process.env.WAR169_BROWSER_EVIDENCE)await page.screenshot({path:join(process.env.WAR169_BROWSER_EVIDENCE,"browser-"+family+"-layout.png")});
         await lora.check();
         }
         await page.getByRole("button",{name:"执行本地工作流",exact:true}).click();
@@ -346,13 +437,14 @@ for(const family of ["Qwen","Krea2"] as const) test("optional actual browser: na
         await img.waitFor();await page.waitForFunction(()=>{const e=document.querySelector('img[alt="ComfyUI 图片结果"]') as HTMLImageElement|null;return e?.complete&&e.naturalWidth===2});
         if(process.env.WAR169_BROWSER_EVIDENCE)await page.screenshot({path:join(process.env.WAR169_BROWSER_EVIDENCE,"browser-"+family+"-result.png")});
         await page.getByRole("button",{name:"插入原生素材节点",exact:true}).click();
-        await f.until(()=>page.locator("[data-node-id]").count(),n=>n===4);
-        const persisted=await f.until(async()=>{const r=await host.request("/api/storage/projects/"+projectId);return r.json()},v=>v.value?.nodes?.length===4);
+        const expected=family==="Qwen-mask-export"?5:4;
+        await f.until(()=>page.locator("[data-node-id]").count(),n=>n===expected);
+        const persisted=await f.until(async()=>{const r=await host.request("/api/storage/projects/"+projectId);return r.json()},v=>v.value?.nodes?.length===expected);
         const resultKey=persisted.value.nodes.find((n:any)=>n.id==="workflow").metadata.localWorkflowRun.asset.key;
         assert(persisted.value.nodes.some((n:any)=>n.id!=="workflow"&&n.type==="image"&&n.metadata.storageKey===resultKey));
         await page.reload();
         await page.getByAltText("ComfyUI 图片结果").waitFor();
-        await f.until(()=>page.locator("[data-node-id]").count(),n=>n===4);
+        await f.until(()=>page.locator("[data-node-id]").count(),n=>n===expected);
         assert.equal(f.counts().prompts,1);assert.equal(f.counts().acquires,1);assert.equal(f.counts().releases,1);
         console.log("BROWSER_"+family+"_NATIVE_PASS",JSON.stringify({projectId,...f.counts(),uploads:f.uploads.length}));
     }finally{await browser.close()}

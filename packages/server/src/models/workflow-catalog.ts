@@ -38,23 +38,30 @@ function missing(graph: Graph, info?: ResourceInfo) {
 function descriptors(entry: RegistryEntry, mode: string, info?: ResourceInfo): Entry | null {
     // Initial supported family: reuse actual Qwen registry modes. Other families
     // are not advertised as executable until their typed bindings are verified.
-    if (entry.id !== "image-qwen21" || !["t2i","edit","inpaint"].includes(mode)) return null;
+    if (entry.id !== "image-qwen21" || !["t2i","edit","inpaint","outpaint"].includes(mode)) return null;
     const outputNodes = Object.entries(entry.workflow).filter(([,node])=>node.class_type==="SaveImage");
     if (outputNodes.length !== 1 || !isApiWorkflow(entry.workflow)) throw invalid("当前仅支持明确的单图片输出工作流");
     const fields: Field[] = [
         { key:"prompt", label:"提示词", type:"textarea", required:true },
         ...(entry.bindings.negative ? [{key:"negative",label:"负面提示词",type:"textarea", default: entry.bindings.negative.default as string}] : []),
-        ...(entry.parameters ?? []).filter(p=>p.key in entry.bindings),
+        ...(entry.parameters ?? []).filter(p=>p.key in entry.bindings && !(mode==="outpaint"&&p.key==="resolution")),
     ];
     // Standard descriptor fields not listed in parameters remain editable
     // when an explicit scalar params.* binding declares a typed default.
     for (const [key,b] of Object.entries(entry.bindings)) {
+        if (mode==="outpaint"&&["resolution","megapixels","outpaintWidth","outpaintHeight","left","right","top","bottom","feathering"].includes(key)) continue;
         if (fields.some(p=>p.key===key) || !b.from?.startsWith("params.") || b.from!=="params."+key || !["number","string","boolean"].includes(typeof b.default)) continue;
         fields.push({key,label:key,type:typeof b.default==="number"?"number":typeof b.default==="boolean"?"boolean":"text",default:b.default,required:b.required});
     }
-    if (entry.outputSize) fields.push({key:"width",label:"输出宽度（可选）",type:"number",min:256,max:4096,step:32},{key:"height",label:"输出高度（可选）",type:"number",min:256,max:4096,step:32});
+    if(mode==="outpaint"){
+        for(const [key,label] of [["left","向左扩展"],["top","向上扩展"],["right","向右扩展"],["bottom","向下扩展"]])fields.push({key,label:label+" (px)",type:"number",min:0,max:4096,step:1,default:0});
+        fields.push({key:"feathering",label:"边缘羽化 (px)",type:"number",min:0,max:4096,step:1,default:40},
+            {key:"outpaintWidth",label:"最终宽度 (px)",type:"number",min:1,max:8192,step:1,required:true},
+            {key:"outpaintHeight",label:"最终高度 (px)",type:"number",min:1,max:8192,step:1,required:true});
+    }
+    if (entry.outputSize && mode!=="outpaint") fields.push({key:"width",label:"输出宽度（可选）",type:"number",min:256,max:4096,step:32},{key:"height",label:"输出高度（可选）",type:"number",min:256,max:4096,step:32});
     const parameters = fields.map(p=>fieldSchema.parse(p));
-    const inputs: Role[] = mode==="inpaint" ? [{role:"source",kind:"image",min:1,max:1},{role:"mask",kind:"image",min:1,max:1}] : mode==="edit" ? [{role:"source",kind:"image",min:1,max:1},{role:"reference",kind:"image",min:0,max:3}] : [];
+    const inputs: Role[] = mode==="inpaint" ? [{role:"source",kind:"image",min:1,max:1},{role:"mask",kind:"image",min:1,max:1}] : mode==="edit" ? [{role:"source",kind:"image",min:1,max:1},{role:"reference",kind:"image",min:0,max:3}] : mode==="outpaint"?[{role:"source",kind:"image",min:1,max:1}]:[];
     const missingResources = missing(entry.workflow, info);
     const available = info ? [...new Set([...(readOptions(info,"LoraLoaderModelOnly","lora_name")??[]),...(readOptions(info,"LoraLoader","lora_name")??[])])] : [];
     const loras = entry.lora?.filter ? available.filter(name=>new RegExp(entry.lora!.filter!,"i").test(name)) : [];
@@ -154,6 +161,13 @@ export function createWorkflowCatalog(options:{directory:string; objectInfo?:()=
             if(descriptor.resourceState==="unknown")throw invalid("ComfyUI 资源状态未知，请刷新");
             if(descriptor.resourceState==="missing")throw invalid("缺少工作流资源："+descriptor.missingResources.join("；"));
             const values=normalize(descriptor.parameters,request.parameters);
+            if(mode==="outpaint"){
+                if(["left","top","right","bottom"].every(k=>values[k]===0))throw invalid("至少扩展一个方向");
+                // ComfyUI ImageScaleToTotalPixels uses 1024² per MP. Keep
+                // encode resolution=0; final exact dimensions are node 18.
+                values.megapixels=Math.min(4,Math.max(0.1,Number(values.outpaintWidth)*Number(values.outpaintHeight)/(1024*1024)));
+                values.resolution=0;
+            }
             const loras=loraSchema.parse(request.parameters.loras??[]);
             if(loras.some(l=>!descriptor.loras.includes(l.name))||new Set(loras.map(l=>l.name)).size!==loras.length)throw invalid("LoRA 不可用或重复");
             // Ordered, typed, named roles. Do not accept arbitrary paths/URLs.

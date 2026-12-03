@@ -28,7 +28,7 @@ async function get(route: string) {
 }
 const catalog = ["catalog","catalog-ui"].includes(mode) ? createWorkflowCatalog({directory:join(dirname(journalDirectory),"workflows"),objectInfo:()=>get("/object_info"),free:{sourceDirectory:join(dirname(journalDirectory),"sources"),dataDirectory:join(dirname(journalDirectory),"free-data")}}) : undefined;
 const host = await startLocalServer({
-    dataDirectory: directory, web: { directory: mode === "catalog-ui" ? fileURLToPath(new URL("../../../../../apps/cli/dist/ui",import.meta.url)) : web }, port: 0, skipThirdPartyPlugins: mode !== "catalog-ui",
+    dataDirectory: directory, web: { directory: mode === "catalog-ui" ? (process.env.WAR169_UI_DIR||fileURLToPath(new URL("../../../../../apps/cli/dist/ui",import.meta.url))) : web }, port: 0, skipThirdPartyPlugins: mode !== "catalog-ui",
     localWorkflows: mode === "disabled" ? undefined : {
         baseUrl, journalDirectory, pollMs: 10,
         provider: {

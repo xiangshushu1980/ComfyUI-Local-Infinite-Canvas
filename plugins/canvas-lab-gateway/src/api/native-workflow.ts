@@ -67,6 +67,48 @@ async function poll(ctx:CanvasNodeContext,r:Run,report:(m:string)=>void){
     }
     report('已停止等待；任务在服务端继续，可查询原任务');
 }
+export async function readNativeImage(key:string,signal:AbortSignal) {
+    const res=await fetch(assetUrl({collection:'images',key,mimeType:'image/png'}),{credentials:'same-origin',redirect:'error',signal});
+    if(!res.ok)throw Error('无法读取原始图片');
+    const bitmap=await createImageBitmap(await res.blob());
+    if(signal.aborted){bitmap.close();signal.throwIfAborted()}
+    return bitmap;
+}
+async function verifyEditInputs(ctx:CanvasNodeContext,config:Config){
+    const mode=config.workflowId;
+    if(mode!=='image-qwen21:inpaint'&&mode!=='image-qwen21:outpaint')return;
+    const source=config.refs.find(r=>r.role==='source');
+    if(!source)throw Error('缺少原图');
+    const signal=signalOf(ctx);
+    const image=await readNativeImage(source.storageKey,signal);
+    const {width,height}=image;image.close();
+    if(mode==='image-qwen21:inpaint'){
+        const ref=config.refs.find(r=>r.role==='mask');if(!ref)throw Error('缺少黑白蒙版');
+        const linkedSource=ctx.getNode(ref.nodeId)?.metadata?.maskSourceKey;
+        if(linkedSource&&linkedSource!==source.storageKey)throw Error('蒙版不属于当前原图');
+        const bitmap=await readNativeImage(ref.storageKey,signal);
+        try{
+            if(bitmap.width!==width||bitmap.height!==height)throw Error('黑白蒙版尺寸必须与原图一致');
+            const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+            const c=canvas.getContext('2d',{willReadFrequently:true});if(!c)throw Error('无法检查蒙版');
+            c.drawImage(bitmap,0,0);
+            const pixels=c.getImageData(0,0,width,height).data;
+            let nonempty=false;
+            for(let i=0;i<pixels.length;i+=4){
+                const v=pixels[i];if(v!==pixels[i+1]||v!==pixels[i+2]||pixels[i+3]!==255)throw Error('需要不透明灰度蒙版，不能使用蓝色标注原图');
+                nonempty ||= v>0;
+            }
+            if(!nonempty)throw Error('蒙版没有待修改区域');
+        }finally{bitmap.close()}
+    }else{
+        const p=config.parameters;
+        const w=width+Number(p.left??0)+Number(p.right??0),h=height+Number(p.top??0)+Number(p.bottom??0);
+        const targetW=Number(p.outpaintWidth),targetH=Number(p.outpaintHeight);
+        if(w===width&&h===height)throw Error('至少扩展一个方向');
+        if(Math.abs(targetW*h-targetH*w)>Math.max(w,h))throw Error('最终尺寸需保持扩展后比例，避免拉伸');
+    }
+    signal.throwIfAborted();
+}
 export const sourceList=(ctx:CanvasNodeContext)=>ctx.getSnapshot().nodes.map(sourceOf).filter(r=>r!==null);
 export function executeNative(ctx:CanvasNodeContext,config:Config,descriptor:Descriptor,report:(m:string)=>void){
     return exclusive(ctx,async()=>{
@@ -78,6 +120,8 @@ export function executeNative(ctx:CanvasNodeContext,config:Config,descriptor:Des
             if(!source||source.kind!==ref.kind||source.storageKey!==ref.storageKey)throw Error('参考素材已变化，请重新选择');
             return {kind:ref.kind,role:ref.role,collection:ref.kind==='image'?'images':'media',key:ref.storageKey};
         });
+        await verifyEditInputs(ctx,config);
+        for(const ref of config.refs){const current=ctx.getNode(ref.nodeId);if(!current||sourceOf(current)?.storageKey!==ref.storageKey)throw Error('参考素材已变化')}
         const taskId=crypto.randomUUID(),target:Target={page:'canvas',projectId:ctx.getSnapshot().projectId,nodeId:n.id,slotId:taskId};
         let run:Run={taskId,target,phase:'submitting',config};
         await ctx.updateMetadata({localWorkflowConfig:config,localWorkflowRun:run});await ctx.plugin.canvas().flush();
