@@ -22,9 +22,9 @@ const utf8=new TextDecoder("utf-8",{fatal:true});
 export class GateStore extends TaskStore {
     #authority:Authority;
     #adapter:AdapterConfig;
-    constructor(root:string,authority:Authority,adapter:AdapterConfig){
+    constructor(root:string,authority:Authority,adapter:AdapterConfig,options:{readOnly?:boolean}={}){
         if(!authority.user||!authority.reviewer||authority.user===authority.reviewer) throw new Error("distinct authority required");
-        super(root);
+        super(root,options);
         this.#authority={...authority};this.#adapter={...adapter};
     }
     protected requireAuthority(kind:keyof Authority,capability:object){

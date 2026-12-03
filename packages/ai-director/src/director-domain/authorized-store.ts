@@ -8,7 +8,7 @@ import { terminal } from "./task-decisions.js";
 export type RoleBinding={role:string;executor:string;policy:"local"|"gate"|"gpu";targetKind:ObjectKind;resource?:string;resultKind?:ResultKind};
 export type LiveLease={id:string;owner:string;resource:string;expiresAt:number};
 export type RealResource={verify:(lease:LiveLease)=>boolean};
-type AuthConfig={bindings:RoleBinding[];simulation?:boolean;realResource?:RealResource;clock?:()=>number};
+type AuthConfig={bindings:RoleBinding[];simulation?:boolean;realResource?:RealResource;clock?:()=>number;readOnly?:boolean};
 type BatchInput={batchId:string;manifestSha:string;maxAttempts:number;retryAllowed:boolean;releaseNotAccepted:boolean};
 type LeaseInput={id:string;manifestSha:string;resource:string;owner:string;expiresAt:number};
 const active = "('claimed','intent','running','unknown')";
@@ -23,7 +23,7 @@ export class AuthorizedStore extends GateStore {
     constructor(root:string,authority:Authority&{resource:object},adapter:AdapterConfig,config:AuthConfig){
         if(!authority.resource||authority.resource===authority.user||authority.resource===authority.reviewer) throw new Error("distinct resource authority required");
         if(config.simulation&&config.realResource)throw Error("resource modes must be exclusive");
-        super(root,authority,adapter);
+        super(root,authority,adapter,{readOnly:config.readOnly});
         this.#resource=authority.resource;
         this.#bindings=config.bindings.map(b=>({...b}));
         this.#simulation=config.simulation===true;

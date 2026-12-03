@@ -133,7 +133,7 @@ test("actual built SDK plugin and native agent read only the registered SQLite S
     const tools=await createCanvasTools(id);
     assert.ok(tools.canvas_get_state);
     const discovered=await discoverAgentTools(id);
-    assert.deepEqual(discovered.filter(x=>x.descriptor.name.includes(pluginId)).map(x=>x.descriptor.name).sort(),[list,resolve,inspect].sort());
+    assert.deepEqual(discovered.filter(x=>x.descriptor.name.includes(pluginId)).map(x=>x.descriptor.name).sort(),[list,resolve,inspect,"plugin_read_canvas-lab-director_skill","plugin_read_canvas-lab-director_context"].sort());
     assert.ok(discovered.filter(x=>x.descriptor.name.includes(pluginId)).every(x=>x.descriptor.readOnly));
     const invoke=async(name:string,input:object,signal?:AbortSignal)=>tools[name].execute!(input,{toolCallId:"offline",messages:[],abortSignal:signal}) as Promise<any>;
     const all=await invoke(list,{});

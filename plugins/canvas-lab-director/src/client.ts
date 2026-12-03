@@ -13,7 +13,7 @@ export function localEndpoint(value:string){
     if(u.protocol!=="http:"||!["127.0.0.1","localhost","[::1]"].includes(u.hostname)||u.username||u.password||u.pathname!=="/"||u.search||u.hash||!u.port)throw Error("请输入明确的本地 Director 地址");
     return u.origin;
 }
-export async function readDirector(config:unknown,canvasId:string,route:"list"|"resolve"|"inspect",input:object,signal:AbortSignal){
+export async function readDirector(config:unknown,canvasId:string,route:"list"|"resolve"|"inspect"|"context",input:object,signal:AbortSignal){
     signal.throwIfAborted();
     const {endpoint,token}=connectionSchema.parse(config);
     const res=await fetch(localEndpoint(endpoint)+"/director/read/"+route,{method:"POST",headers:{"content-type":"application/json","x-director-read-token":token},body:JSON.stringify({...input,canvasId}),signal,credentials:"omit",redirect:"error",cache:"no-store"});

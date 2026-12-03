@@ -66,10 +66,10 @@ PRAGMA user_version=1;
 /** Server-owned local files. No paths or storage keys supplied by clients. */
 export class ProjectBlobStore {
     private readonly directory: string;
-    constructor(root: string) {
-        mkdirSync(root,{recursive:true});
+    constructor(root: string, private readonly readOnly=false) {
+        if(!readOnly)mkdirSync(root,{recursive:true});
         this.directory = join(realpathSync(root), "blobs");
-        mkdirSync(this.directory, { recursive: true });
+        if(!readOnly)mkdirSync(this.directory, { recursive: true });
         if(realpathSync(this.directory)!==this.directory)throw Error("blob directory path mismatch");
     }
     private path(digest: string) {
@@ -85,6 +85,7 @@ export class ProjectBlobStore {
         return data;
     }
     put(input: Uint8Array): BlobRef {
+        if(this.readOnly)throw Error("read-only Story blob store");
         const data = Buffer.from(input);
         const ref = { sha256: hash(data), bytes: data.length };
         const final = this.path(ref.sha256);
@@ -116,12 +117,19 @@ export class DomainStore {
     protected readonly db: DatabaseSync;
     readonly blobs: ProjectBlobStore;
     protected readonly evidenceRoot:string;
-    constructor(root: string) {
-        mkdirSync(root, { recursive: true });
+    private readonly readOnly: boolean;
+    constructor(root: string, options: {readOnly?: boolean} = {}) {
+        this.readOnly = options.readOnly === true;
+        if (!this.readOnly) mkdirSync(root, { recursive: true });
         this.evidenceRoot=realpathSync(root);
-        this.blobs = new ProjectBlobStore(root);
-        this.db = new DatabaseSync(join(root, "domain.sqlite"));
+        this.blobs = new ProjectBlobStore(root,this.readOnly);
+        this.db = new DatabaseSync(join(root, "domain.sqlite"), {readOnly:this.readOnly});
         try {
+            if (this.readOnly) {
+                this.db.exec("PRAGMA query_only=ON; PRAGMA busy_timeout=5000;");
+                if (Number(this.db.prepare("PRAGMA user_version").get()?.user_version)!==11) throw Error("read-only Story requires current schema");
+                return;
+            }
             this.db.exec("PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;");
             this.transaction(() => {
                 const version = Number(this.db.prepare("PRAGMA user_version").get()?.user_version);
@@ -162,7 +170,7 @@ export class DomainStore {
         return this.transaction(()=>evidence(this.db,this.evidenceRoot,scope,ref,v=>this.readVersion(v)));
     }
     protected transaction<T>(fn: () => T): T {
-        this.db.exec("BEGIN IMMEDIATE");
+        this.db.exec(this.readOnly ? "BEGIN" : "BEGIN IMMEDIATE");
         try { const value = fn(); this.db.exec("COMMIT"); return value; }
         catch (e) { this.db.exec("ROLLBACK"); throw e; }
     }

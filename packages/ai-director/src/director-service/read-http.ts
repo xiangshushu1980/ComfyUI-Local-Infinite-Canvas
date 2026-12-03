@@ -13,8 +13,9 @@ const routes={
     "/director/read/list":businessListInput.omit({projectId:true,sceneId:true}),
     "/director/read/resolve":businessResolveInput.omit({projectId:true,sceneId:true}),
     "/director/read/inspect":businessInspectInput.omit({projectId:true,sceneId:true}),
+    "/director/read/context":z.object({canvasId,kind:z.enum(["resume","source","version","gate","take"]),ref:z.string().min(1).max(160).optional()}).strict(),
 } as const;
-export function createDirectorReadServer(options:{token:string;origin:string;lookup:(canvasId:string)=>ReadRuntime|undefined;operator?:OperatorConfig}){
+export function createDirectorReadServer(options:{token:string;origin:string;lookup:(canvasId:string)=>ReadRuntime|undefined;operator?:OperatorConfig;contextReader?:(canvasId:string,input:{kind:"resume"|"source"|"version"|"gate"|"take";ref?:string})=>unknown}){
     const {token,origin,lookup,operator}=options;
     if(operator)validateOperatorConfig(operator,token);
     if(!/^[A-Za-z0-9_-]{32,128}$/.test(token))throw Error("invalid Director read token");
@@ -58,6 +59,15 @@ export function createDirectorReadServer(options:{token:string;origin:string;loo
                     res.end(result);
                 }else reply(200,{ok:true,value:{binding:scope,result}});
                 return;
+            }
+            if(route==="/director/read/context"){
+                const {canvasId:id,...input}=routes[route].parse(parsed);
+                const runtime=lookup(id);
+                if(!runtime){reply(404,{ok:false,error:"STORY_NOT_BOUND"});return;}
+                if(!options.contextReader){reply(404,{ok:false,error:"CONTEXT_NOT_CONFIGURED"});return;}
+                const scope=runtime.bindingForCanvas(id);
+                const result=options.contextReader(id,input);
+                reply(200,{ok:true,value:{binding:scope,result,observationOnly:true,authorityGranted:false}});return;
             }
             const input=routes[route].parse(parsed);
             const id=canvasId.parse(input.canvasId),runtime=lookup(id);
