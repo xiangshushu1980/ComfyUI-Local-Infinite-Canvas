@@ -82,7 +82,7 @@ export function applyFreeInputs(workflow, bindings, { prompt, texts = [], upload
   return next;
 }
 
-export function createFreeWorkflowStore({ dataDir, comfyWorkflowsDir = "", getComfyWorkflowsDir, comfy, logger, maxWorkflowBytes = 5 * 1024 * 1024 } = {}) {
+export function createFreeWorkflowStore({ dataDir, comfyWorkflowsDir = "", getComfyWorkflowsDir, comfy, logger, maxWorkflowBytes = 5 * 1024 * 1024, strict = false } = {}) {
   const file = path.join(dataDir, FILE_NAME);
   const entries = new Map();
   const sourceCache = new Map();
@@ -93,17 +93,23 @@ export function createFreeWorkflowStore({ dataDir, comfyWorkflowsDir = "", getCo
   async function load() {
     try {
       const raw = JSON.parse(await fsp.readFile(file, "utf8"));
+      if(strict && (raw.version!==1 || !Array.isArray(raw.workflows))) throw new Error("自由工作流目录格式无效");
       for (const entry of raw.workflows || []) {
         if (entry?.id && entry.workflow && entry.bindings) entries.set(entry.id, entry);
+        else if(strict)throw new Error("自由工作流记录格式无效");
       }
-    } catch {
+    } catch (error) {
+      if (strict && error.code !== "ENOENT") throw error;
       // First run.
     }
   }
 
   function persist() {
     const payload = { version: 1, updatedAt: nowIso(), workflows: [...entries.values()] };
-    persistQueue = persistQueue.then(() => writeJsonAtomic(file, payload)).catch((error) => logger?.warn?.(`保存自由卡片失败：${error.message}`));
+    persistQueue = persistQueue.then(() => writeJsonAtomic(file, payload)).catch((error) => {
+      if (strict) throw error;
+      logger?.warn?.(`保存自由卡片失败：${error.message}`);
+    });
     return persistQueue;
   }
 
@@ -131,21 +137,29 @@ export function createFreeWorkflowStore({ dataDir, comfyWorkflowsDir = "", getCo
 
   async function readSource(relative) {
     const sourcePath = resolveSource(relative);
+    if (strict) {
+      const root = await fsp.realpath(rootDir());
+      const actual = await fsp.realpath(sourcePath);
+      if (!actual.startsWith(root + path.sep)) throw new Error("工作流超出来源目录");
+    }
     const stat = await fsp.stat(sourcePath);
     if (!stat.isFile()) throw new Error("工作流不是文件");
     if (stat.size > maxWorkflowBytes) throw new Error("工作流文件过大");
-    const text = (await fsp.readFile(sourcePath, "utf8")).replace(/^\uFEFF/, "");
+    const bytes = await fsp.readFile(sourcePath);
+    if (bytes.length > maxWorkflowBytes) throw new Error("工作流文件过大");
+    const signature = strict ? crypto.createHash("sha256").update(bytes).digest("hex") : sourceSignature(stat);
+    const text = bytes.toString("utf8").replace(/^\uFEFF/, "");
     let parsed;
     try {
       parsed = JSON.parse(text);
     } catch {
       throw new Error("工作流 JSON 无法解析");
     }
-    if (isApiWorkflow(parsed)) return { workflow: parsed, format: "api", signature: sourceSignature(stat), sourcePath };
+    if (isApiWorkflow(parsed)) return { workflow: parsed, format: "api", signature, sourcePath };
     if (isUiWorkflow(parsed)) {
       const objectInfo = await getObjectInfo();
       const converted = convertUiWorkflow(parsed, objectInfo);
-      return { workflow: converted.workflow, format: "ui", signature: sourceSignature(stat), sourcePath, warnings: converted.warnings };
+      return { workflow: converted.workflow, format: "ui", signature, sourcePath, warnings: converted.warnings };
     }
     throw new Error("不是 ComfyUI UI 或 API 工作流");
   }
@@ -222,6 +236,12 @@ export function createFreeWorkflowStore({ dataDir, comfyWorkflowsDir = "", getCo
   async function sourceState(entry) {
     try {
       const stat = await fsp.stat(resolveSource(entry.sourceRel));
+      if (strict) {
+        const root = await fsp.realpath(rootDir()), actual = await fsp.realpath(resolveSource(entry.sourceRel));
+        if (!actual.startsWith(root + path.sep) || !stat.isFile() || stat.size > maxWorkflowBytes) return {exists:false,changed:true};
+        const bytes = await fsp.readFile(actual);
+        return {exists:true,changed:crypto.createHash("sha256").update(bytes).digest("hex") !== entry.sourceSignature};
+      }
       return { exists: stat.isFile(), changed: sourceSignature(stat) !== entry.sourceSignature };
     } catch {
       return { exists: false, changed: true };

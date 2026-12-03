@@ -34,6 +34,8 @@ export type LocalWorkflowConfig = {
     baseUrl: string; journalDirectory: string; provider: Provider;
     resolve(request: LocalWorkflowRequest, context: { runId: string; storage: FsStorage }): LocalWorkflowPlan | Promise<LocalWorkflowPlan>;
     catalog?: () => Promise<unknown>;
+    management?: () => Promise<unknown>;
+    manage?: (action: {op:"import";source:string}|{op:"sync";id:string}) => Promise<unknown>;
     pollMs?: number;
 };
 const sha = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
@@ -70,7 +72,11 @@ export class LocalWorkflowExecutor {
     close() { this.unlock?.(); this.unlock = undefined; this.preparedRun = undefined; }
     async catalog() {
         if (!this.config.catalog) throw invalid("本地工作流目录未配置");
-        return { executionAvailable: !!this.unlock, catalog: await this.config.catalog() };
+        return { executionAvailable: !!this.unlock, catalog: await this.config.catalog(), ...(this.config.management ? {management:await this.config.management()}:{}) };
+    }
+    async manage(action: {op:"import";source:string}|{op:"sync";id:string}) {
+        if(!this.unlock||!this.config.manage)throw invalid("自由工作流管理未启用");
+        return this.config.manage(action);
     }
     recoveryPriority() {
         if (!this.unlock) return undefined;

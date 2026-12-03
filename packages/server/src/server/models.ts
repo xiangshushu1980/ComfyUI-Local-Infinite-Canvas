@@ -28,6 +28,15 @@ export function mountModels(app: Express, storage: FsStorage, tasks: ModelTasks)
         try { res.json(await tasks.localCatalog()); }
         catch (error) { res.status(400).json({ error: modelErrorInfo(error) }); }
     });
+    app.post("/api/models/local-workflow/manage", async (req,res)=>{
+        const input=z.discriminatedUnion("op",[
+            z.object({op:z.literal("import"),source:z.string().min(1).max(1024)}).strict(),
+            z.object({op:z.literal("sync"),id:z.string().min(1).max(200)}).strict(),
+        ]).safeParse(req.body);
+        if(!input.success)return void res.status(400).json({error:{code:"MODEL_CONFIG_MISSING"}});
+        try{res.json(await tasks.manageLocal(input.data))}
+        catch(error){res.status(400).json({error:modelErrorInfo(error)})}
+    });
     app.post("/api/models/local-workflow/task", async (req, res) => {
         const input = localWorkflowSubmissionSchema.safeParse(req.body);
         if (!input.success) return void res.status(400).json({ error: { code: "MODEL_CONFIG_MISSING" }, admitted: false });

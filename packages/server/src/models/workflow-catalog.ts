@@ -3,16 +3,17 @@ import { access } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
 import { ModelExecutionError } from "@infinite-canvas/shared/model-http";
-import { createRegistry, isApiWorkflow, applyBindings, buildContext, reorderQwenEditFiles, reorderQwenEditPrompt, applyLoraChain, type Graph, type RegistryEntry, type Parameter } from "../../../../comfyui-gateway/src/local-workflow-runtime.js";
+import { createFreeWorkflowStore, createRegistry, isApiWorkflow, applyBindings, buildContext, reorderQwenEditFiles, reorderQwenEditPrompt, applyLoraChain, type Graph, type RegistryEntry, type Parameter } from "../../../../comfyui-gateway/src/local-workflow-runtime.js";
 import type { FsStorage } from "../storage/fs-storage.js";
+import { freePlan, type FreePlan } from "./free-workflow-plan.js";
 import type { FrozenWorkflowInput, LocalWorkflowRequest, LocalWorkflowPlan } from "./local-workflows.js";
 
 const sha = (data: string | Buffer) => createHash("sha256").update(data).digest("hex");
 const invalid = (message: string) => new ModelExecutionError("MODEL_CONFIG_MISSING", message);
 type Field = Parameter & { required?: boolean };
-type Role = { role: string; kind: "image" | "video" | "audio"; min: number; max: number };
+type Role = { role: string; kind: "image" | "video" | "audio"; min: number; max: number; label?: string };
 type Descriptor = { id: string; revision: string; label: string; description: string; parameters: Field[]; inputs: Role[]; output: LocalWorkflowPlan["output"]; loras: string[]; resourceState: "unknown" | "ready" | "missing"; missingResources: string[] };
-type Entry = { descriptor: Descriptor; entry: RegistryEntry; mode: string };
+type Entry = { descriptor: Descriptor; entry?: RegistryEntry; mode: string; free?: FreePlan };
 type ResourceInfo = Record<string, { input?: { required?: Record<string, unknown[]>; optional?: Record<string, unknown[]> } }>;
 const readOptions = (info: ResourceInfo, cls: string, field: string): string[] | undefined => {
     const spec = info[cls]?.input?.required?.[field] ?? info[cls]?.input?.optional?.[field];
@@ -22,6 +23,18 @@ const readOptions = (info: ResourceInfo, cls: string, field: string): string[] |
 };
 const fieldSchema = z.object({ key: z.string().min(1), label: z.string().optional(), type: z.enum(["number","text","textarea","select","boolean"]), min: z.number().optional(), max: z.number().optional(), step: z.number().positive().optional(), default: z.union([z.string(),z.number(),z.boolean()]).optional(), options: z.array(z.union([z.string(),z.number(),z.boolean()])).optional(), description: z.string().optional(), required: z.boolean().optional() }).strict();
 
+function missing(graph: Graph, info?: ResourceInfo) {
+    const missingResources: string[] = [];
+    if (info) for (const node of Object.values(graph)) {
+        if (!info[node.class_type]) { missingResources.push("节点 "+node.class_type); continue; }
+        for (const [key,value] of Object.entries(node.inputs)) {
+            if (!/(?:unet|clip|vae|ckpt|lora|model)_name$/.test(key) || typeof value!=="string") continue;
+            const options=readOptions(info,node.class_type,key);
+            if (!options || !options.includes(value)) missingResources.push(key+": "+value);
+        }
+    }
+    return missingResources;
+}
 function descriptors(entry: RegistryEntry, mode: string, info?: ResourceInfo): Entry | null {
     // Initial supported family: reuse actual Qwen registry modes. Other families
     // are not advertised as executable until their typed bindings are verified.
@@ -42,15 +55,7 @@ function descriptors(entry: RegistryEntry, mode: string, info?: ResourceInfo): E
     if (entry.outputSize) fields.push({key:"width",label:"输出宽度（可选）",type:"number",min:256,max:4096,step:32},{key:"height",label:"输出高度（可选）",type:"number",min:256,max:4096,step:32});
     const parameters = fields.map(p=>fieldSchema.parse(p));
     const inputs: Role[] = mode==="inpaint" ? [{role:"source",kind:"image",min:1,max:1},{role:"mask",kind:"image",min:1,max:1}] : mode==="edit" ? [{role:"source",kind:"image",min:1,max:1},{role:"reference",kind:"image",min:0,max:3}] : [];
-    const missingResources: string[] = [];
-    if (info) for (const node of Object.values(entry.workflow)) {
-        if (!info[node.class_type]) { missingResources.push("节点 "+node.class_type); continue; }
-        for (const [key,value] of Object.entries(node.inputs)) {
-            if (!/(?:unet|clip|vae|ckpt|lora|model)_name$/.test(key) || typeof value!=="string") continue;
-            const options=readOptions(info,node.class_type,key);
-            if (!options || !options.includes(value)) missingResources.push(key+": "+value);
-        }
-    }
+    const missingResources = missing(entry.workflow, info);
     const available = info ? [...new Set([...(readOptions(info,"LoraLoaderModelOnly","lora_name")??[]),...(readOptions(info,"LoraLoader","lora_name")??[])])] : [];
     const loras = entry.lora?.filter ? available.filter(name=>new RegExp(entry.lora!.filter!,"i").test(name)) : [];
     const output = {kind:"image" as const,nodeId:outputNodes[0][0],field:"images"};
@@ -63,7 +68,8 @@ function normalize(fields: Field[], supplied: Record<string, unknown>) {
     const values: Record<string, unknown> = {};
     for (const f of fields) {
         const v = supplied[f.key] ?? f.default;
-        if (v===undefined || v==="") { if(f.required)throw invalid("缺少参数 "+f.key); continue; }
+        if (v===undefined || v===""&&f.type==="number") { if(f.required)throw invalid("缺少参数 "+f.key); continue; }
+        if(f.required&&v==="")throw invalid("缺少参数 "+f.key);
         if (f.options?.length && !f.options.includes(v as never)) throw invalid("参数选项无效 "+f.key);
         if (f.type==="number" && (typeof v!=="number" || !Number.isFinite(v) || f.min!==undefined&&v<f.min || f.max!==undefined&&v>f.max || f.step!==undefined&&Math.abs((v-(f.min??0))/f.step-Math.round((v-(f.min??0))/f.step))>1e-7)) throw invalid("数值参数无效 "+f.key);
         if (["text","textarea"].includes(f.type??"") && typeof v!=="string" || f.type==="boolean" && typeof v!=="boolean") throw invalid("参数类型无效 "+f.key);
@@ -77,7 +83,34 @@ const loraSchema=z.array(z.object({name:z.string().min(1),strength:z.number().fi
  * existing registry during this first integration. Source graph and schema are
  * content-versioned, not mtime-only; existing tasks retain their frozen plan.
  */
-export function createWorkflowCatalog(options:{directory:string; objectInfo?:()=>Promise<unknown>}) {
+export function createWorkflowCatalog(options:{directory:string; objectInfo?:()=>Promise<unknown>; free?:{sourceDirectory:string;dataDirectory:string}}) {
+    const store = async () => {
+        if(!options.free)throw invalid("自由工作流目录未配置");
+        const f=createFreeWorkflowStore({dataDir:options.free.dataDirectory,comfyWorkflowsDir:options.free.sourceDirectory,strict:true,comfy:{objectInfo:async()=>{
+            const info=await options.objectInfo?.();if(!info||typeof info!=="object"||!Object.keys(info).length)throw invalid("ComfyUI 资源状态未知");return info;
+        }}});
+        await f.load();return f;
+    };
+    let mutations:Promise<unknown>=Promise.resolve();
+    const manage=async(action:{op:"import";source:string}|{op:"sync";id:string})=>{
+        const operation=mutations.catch(()=>{}).then(async()=>{
+            const f=await store();
+            if(action.op==="import"){
+                const sources=await f.listSources();
+                if(!sources.some(s=>s.relative===action.source&&s.format!=="invalid"))throw invalid("来源文件不存在或格式不支持");
+                const existing=(await f.list({archived:false})).find(s=>s.sourceRel===action.source);
+                if(existing)return {id:existing.id,changed:false};
+                const result=await f.importSource(action.source);return {id:result.id,changed:true};
+            }
+            const result=await f.sync(action.id);return {id:result.entry.id,changed:result.changed};
+        });
+        mutations=operation;return operation;
+    };
+    const management=async()=>{
+        if(!options.free)return {sources:[],imported:[],enabled:false};
+        const f=await store();return {sources:await f.listSources(),imported:await f.list({archived:false}),enabled:true};
+    };
+
     async function entries() {
         await access(path.join(options.directory,"registry.json")); // do not create a missing registry
         const registry=createRegistry({dir:options.directory});
@@ -93,9 +126,26 @@ export function createWorkflowCatalog(options:{directory:string; objectInfo?:()=
                 if(entry)out.push(entry);
             }
         }
+        if(options.free){
+            const f=await store();
+            for(const saved of await f.list({archived:false})){
+                const raw=f.get(saved.id);if(!raw)continue;
+                try{
+                    const plan=freePlan(raw,info);
+                    const missingResources=missing(plan.graph,info);
+                    if(saved.sourceMissing||saved.sourceChanged)missingResources.push("来源已变化或缺失，请先同步");
+                    const descriptor:Descriptor={id:"free:"+raw.id,revision:plan.revision,label:raw.name,description:plan.warnings.join("；"),parameters:plan.fields.map(p=>fieldSchema.parse(p)),inputs:plan.images.map((b,i)=>({role:"image-"+(i+1),label:b.title+" · "+b.node,kind:"image",min:1,max:1})),output:plan.output,loras:[],resourceState:missingResources.length?"missing":info?"ready":"unknown",missingResources};
+                    out.push({descriptor,mode:"free",free:plan});
+                }catch(error){
+                    // Imported unsupported graphs remain manageable; never
+                    // advertise them as executable or break other workflows.
+                }
+            }
+        }
         return out;
     }
     return {
+        management,manage,
         list: async()=> (await entries()).map(e=>e.descriptor),
         async resolve(request: LocalWorkflowRequest, context:{runId:string;storage:FsStorage}): Promise<LocalWorkflowPlan> {
             const item=(await entries()).find(e=>e.descriptor.id===request.workflowId);
@@ -128,6 +178,13 @@ export function createWorkflowCatalog(options:{directory:string; objectInfo?:()=
                 } finally { await asset.handle.close(); }
             }
             if(new Set(uploads.map(u=>u.sha256)).size!==uploads.length)throw invalid("参考图内容重复");
+            if(item.free){
+                const graph=structuredClone(item.free.graph);
+                for(const w of item.free.writes)if(values[w.key]!==undefined)graph[w.node].inputs[w.input]=values[w.key];
+                for(const [i,b] of item.free.images.entries())graph[b.node].inputs[b.input]=uploads[i].filename;
+                return {graph,uploads,output:item.free.output};
+            }
+            if(!entry)throw invalid("工作流配置缺失");
             let uploadedImages=uploads.map(u=>({name:u.filename,subfolder:"",type:"input"}));
             let prompt=String(values.prompt);
             if(mode==="edit"){uploadedImages=reorderQwenEditFiles(uploadedImages);prompt=reorderQwenEditPrompt(prompt,uploadedImages.length);}

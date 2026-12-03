@@ -3,9 +3,11 @@ import { canvasInsertAsset } from '@infinite-canvas/plugin-sdk/builtin';
 import type { Parameter, Value } from './client';
 import { sourceOf } from './execution';
 
-export type Role = { role:string;kind:'image'|'video'|'audio';min:number;max:number };
+export type Role = { role:string;kind:'image'|'video'|'audio';min:number;max:number;label?:string };
 export type Descriptor = {id:string;revision:string;label:string;description:string;parameters:(Parameter&{required?:boolean})[];inputs:Role[];output:{kind:'image'|'video';nodeId:string;field:string};loras:string[];resourceState:'unknown'|'ready'|'missing';missingResources:string[]};
-export type NativeCatalog = {executionAvailable:boolean;catalog:Descriptor[]};
+export type Management = {enabled:boolean;sources:{relative:string;name:string;format:string}[];imported:{id:string;name:string;sourceRel:string;sourceChanged:boolean;sourceMissing:boolean;warnings:string[]}[]};
+export type NativeCatalog = {executionAvailable:boolean;catalog:Descriptor[];management?:Management};
+export const manageCatalog=(signal:AbortSignal,action:{op:'import';source:string}|{op:'sync';id:string})=>nativeRequest<{id:string;changed:boolean}>(route+'/manage',signal,action);
 export type Ref = {role:string;nodeId:string;kind:Role['kind'];storageKey:string};
 export type Config = {workflowId:string;revision:string;parameters:Record<string,Value|{name:string;strength:number}[]>;refs:Ref[]};
 export type Asset = {collection:'images'|'media';key:string;mimeType:string};

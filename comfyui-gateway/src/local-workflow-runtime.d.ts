@@ -42,3 +42,12 @@ export function applyBindings(graph: Graph, entry: RegistryEntry, context: Recor
 export function reorderQwenEditFiles<T>(files: T[]): T[];
 export function reorderQwenEditPrompt(prompt: string, count: number): string;
 export function applyLoraChain(graph: Graph, params: Record<string, unknown>, options: { available: string[]; filter?: string; sourceNode?: string; loaderClass?: string }): { workflow: Graph; applied: unknown[] };
+
+export type FreeBindings = { textInputs: {node:string;input:string;label:string;default:string}[]; images:{node:string;input:string;title:string}[]; warnings:string[] };
+export type FreeEntry = { id:string;name:string;sourceRel:string;sourceFormat:string;workflow:Graph;bindings:FreeBindings;warnings:string[];archivedAt?:string|null };
+export type FreeSource = {relative:string;name:string;format:string};
+export type FreePublic = {id:string;name:string;sourceRel:string;sourceChanged:boolean;sourceMissing:boolean;archived:boolean;warnings:string[]};
+export function createFreeWorkflowStore(options:{dataDir:string;comfyWorkflowsDir:string;comfy:{objectInfo():Promise<unknown>};strict?:boolean}): {
+ load():Promise<void>; listSources():Promise<FreeSource[]>; list(options?:{archived?:boolean}):Promise<FreePublic[]>; get(id:string):FreeEntry|null; importSource(relative:string):Promise<FreeEntry>; sync(id:string):Promise<{changed:boolean;entry:FreeEntry}>;
+};
+export function detectFreeBindings(graph:Graph, info?:unknown):FreeBindings;

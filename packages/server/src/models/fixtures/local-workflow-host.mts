@@ -26,7 +26,7 @@ async function get(route: string) {
     const res = await fetch(baseUrl + route, { signal: AbortSignal.timeout(3000) });
     assert(res.ok); return res.json();
 }
-const catalog = ["catalog","catalog-ui"].includes(mode) ? createWorkflowCatalog({directory:join(dirname(journalDirectory),"workflows"),objectInfo:()=>get("/object_info")}) : undefined;
+const catalog = ["catalog","catalog-ui"].includes(mode) ? createWorkflowCatalog({directory:join(dirname(journalDirectory),"workflows"),objectInfo:()=>get("/object_info"),free:{sourceDirectory:join(dirname(journalDirectory),"sources"),dataDirectory:join(dirname(journalDirectory),"free-data")}}) : undefined;
 const host = await startLocalServer({
     dataDirectory: directory, web: { directory: mode === "catalog-ui" ? fileURLToPath(new URL("../../../../../apps/cli/dist/ui",import.meta.url)) : web }, port: 0, skipThirdPartyPlugins: mode !== "catalog-ui",
     localWorkflows: mode === "disabled" ? undefined : {
@@ -37,7 +37,7 @@ const host = await startLocalServer({
             findOwned: owner => call("owned", { owner }), queue: () => get("/queue"), historyAll: () => get("/history"),
             submissionContractFor: instance => call("contract", { instance }),
         },
-        ...(catalog ? {catalog:catalog.list} : {}),
+        ...(catalog ? {catalog:catalog.list,management:catalog.management,manage:catalog.manage} : {}),
         resolve(request, context) {
             if(catalog)return catalog.resolve(request, context);
             if (!["fixture-only", "fixture-video"].includes(request.workflowId) || request.revision !== "v1" || request.inputs.length || Object.keys(request.parameters).some(k => k !== "seed") || typeof request.parameters.seed !== "number") throw Error("Unknown fixture");

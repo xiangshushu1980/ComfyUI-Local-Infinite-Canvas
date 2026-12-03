@@ -5,3 +5,6 @@ export { createRegistry, isApiWorkflow } from "./registry.js";
 export { applyBindings, buildContext } from "./bindings.js";
 export { reorderQwenEditFiles, reorderQwenEditPrompt } from "./qwen-edit.js";
 export { applyLoraChain } from "./lora-chain.js";
+
+export { createFreeWorkflowStore } from "./free-workflows.js";
+export { detectFreeBindings } from "./ui-workflow.js";

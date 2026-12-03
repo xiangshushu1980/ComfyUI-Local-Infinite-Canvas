@@ -3,7 +3,7 @@ import { test, type TestContext } from "node:test";
 import { createServer } from "node:http";
 import { spawn, type ChildProcess } from "node:child_process";
 import { once } from "node:events";
-import { mkdtemp, mkdir, writeFile, readFile, readdir, rm, cp } from "node:fs/promises";
+import { mkdtemp, mkdir, writeFile, readFile, readdir, rm, cp, utimes, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { randomUUID } from "node:crypto";
@@ -34,6 +34,13 @@ async function fixture(t: TestContext) {
             if(!opts[0].includes(value))opts[0].push(value);
         }
     }
+    const sources=join(dir,"sources");await mkdir(sources);
+    if(process.env.WAR169_KREA_FIXTURE){
+        const e=process.env.WAR169_KREA_FIXTURE;
+        await cp(join(e,"krea-source-ui.json"),join(sources,"Krea2-fourview.json"));
+        const actual=JSON.parse(await readFile(join(e,"krea-object-info.json"),"utf8"));
+        for(const [cls,item] of Object.entries(actual)) info[cls]=item;
+    }
     const uploads:{name:string;body:Buffer}[]=[];
     let prompts = 0, acquires = 0, releases = 0, downloads = 0, heartbeats = 0;
     const server = createServer(async (req, res) => {
@@ -63,7 +70,16 @@ async function fixture(t: TestContext) {
                     assert.equal(body.id, lease?.id); assert(complete || !prompt); releases++; lease = null; return json({});
                 case "/prompt":
                     assert(lease); assert.equal(prompt, null); prompts++; assert(body.prompt_id && body.extra_data.canvas_lab_gateway_receipt.nonce);
-                    if(body.prompt["1"].class_type==="TestFixtureOnly")assert.equal(body.prompt["1"].inputs.seed,42);
+                    if(body.prompt["1"]?.class_type==="TestFixtureOnly")assert.equal(body.prompt["1"].inputs.seed,42);
+                    else if(body.prompt["29"]?.class_type==="SaveImage"){
+                        assert.equal(body.prompt["72"].inputs.image,uploads[0].name);
+                        assert.equal(body.prompt["53"].inputs.steps,12);
+                        assert.equal(body.prompt["135"].inputs.width,1280);
+                        assert.equal(body.prompt["123"].inputs.width,1024);
+                        assert.equal(body.prompt["135"].inputs.batch_size,1);
+                        assert.equal(body.prompt["119"].inputs.prompt,"four view test");
+                        assert(!body.prompt["126"]);
+                    }
                     else {assert.equal(body.prompt["1"].class_type,"LoadImage");assert.equal(body.prompt["1"].inputs.image,uploads[0].name);assert.equal(body.prompt["2"].inputs.image,uploads[1].name);assert.equal(body.prompt["7"].inputs.prompt,"change coat");assert.equal(body.prompt["9"].inputs.cfg,2.5);assert.equal(body.prompt["10"].inputs.noise_seed,42);assert(Object.values(body.prompt).some((n:any)=>n.class_type==="LoraLoaderModelOnly"&&n.inputs.lora_name==="Qwen21-fixture.safetensors"));}
                     prompt = [1, body.prompt_id, body.prompt, { ...body.extra_data, client_id: body.client_id }, []];
                     if (ackMode === "hold") return;
@@ -71,10 +87,10 @@ async function fixture(t: TestContext) {
                     return json({ prompt_id: prompt[1] });
                 case "/queue": return json({ queue_running: prompt && !complete ? [prompt] : [], queue_pending: [] });
                 case "/history": case "/history/" + prompt?.[1]:
-                    return json(prompt && complete ? { [prompt[1]]: { prompt, status: { status_str: "success", completed: true }, outputs: { [prompt[2]["1"].class_type==="TestFixtureOnly"?"1":"16"]: prompt[2]["1"].inputs.kind === "video" ? { videos: [{ filename: "output.mp4", type: "output" }] } : { images: [{ filename: "output.png", type: "output" }] } } } } : {});
+                    return json(prompt && complete ? { [prompt[1]]: { prompt, status: { status_str: "success", completed: true }, outputs: { [prompt[2]["1"]?.class_type==="TestFixtureOnly"?"1":prompt[2]["29"]?.class_type==="SaveImage"?"29":"16"]: prompt[2]["1"]?.inputs.kind === "video" ? { videos: [{ filename: "output.mp4", type: "output" }] } : { images: [{ filename: "output.png", type: "output" }] } } } } : {});
                 case "/view":
                     assert(complete); downloads++;
-                    if (prompt[2]["1"].inputs.kind === "video") { assert.equal(url.searchParams.get("filename"), "output.mp4"); res.setHeader("content-type", "video/mp4"); return res.end(videoBytes); }
+                    if (prompt[2]["1"]?.inputs.kind === "video") { assert.equal(url.searchParams.get("filename"), "output.mp4"); res.setHeader("content-type", "video/mp4"); return res.end(videoBytes); }
                     assert.equal(url.searchParams.get("filename"), "output.png"); res.setHeader("content-type", "image/png"); return res.end(png);
                 default: res.statusCode = 404; return json({ error: "unknown fixture route" });
             }
@@ -111,7 +127,7 @@ async function fixture(t: TestContext) {
     const submission = { taskId: "fixture-task", request: { workflowId: "fixture-only", revision: "v1", parameters: { seed: 42 }, inputs: [] }, target: { page: "canvas", projectId: "project", nodeId: "node", slotId: "slot" } };
     const route = "/api/models/local-workflow/task";
     const snapshot = async (host: Awaited<ReturnType<typeof start>>) => (await host.request("/api/models/task/" + submission.taskId)).json();
-    return { start, kill, stop, until, submission, route, snapshot, dir, journal, workspace, workflowDir, uploads, info, counts: () => ({ prompts, acquires, releases, downloads, heartbeats }), complete: () => { complete = true; }, hold: () => { ackMode = "hold"; }, drop: () => { ackMode = "drop"; }, denyContract: () => { allowContract = false; } };
+    return { start, kill, stop, until, submission, route, snapshot, dir, journal, workspace, workflowDir, sources, uploads, info, counts: () => ({ prompts, acquires, releases, downloads, heartbeats }), complete: () => { complete = true; }, hold: () => { ackMode = "hold"; }, drop: () => { ackMode = "drop"; }, denyContract: () => { allowContract = false; } };
 }
 
 test("native HTTP local workflow: same-origin, strict request, single owner, idempotent task and waiting-only cancel", { timeout: 20000 }, async t => {
@@ -249,7 +265,7 @@ test("actual Qwen registry descriptor, ordered distinct assets, LoRA and native 
     await f.stop(host.child);
 });
 
-test("optional actual browser: native ComfyUI plugin Qwen parameters, refs, result and re-open", {timeout:60000,skip:!process.env.WAR169_BROWSER_TEST}, async t=>{
+for(const family of ["Qwen","Krea2"] as const) test("optional actual browser: native ComfyUI plugin "+family+" parameters, refs, result and re-open", {timeout:60000,skip:!process.env.WAR169_BROWSER_TEST||(family==="Krea2"&&!process.env.WAR169_KREA_FIXTURE)}, async t=>{
     const f=await fixture(t);
     const root=fileURLToPath(new URL("../../../../",import.meta.url));
     const pluginDir=join(f.workspace,"plugins","canvas-lab-gateway");
@@ -278,6 +294,35 @@ test("optional actual browser: native ComfyUI plugin Qwen parameters, refs, resu
         page.on("pageerror",(e:Error)=>console.log("PAGEERROR",e.message));
         await page.goto(host.origin+"/canvas/"+projectId);
         const open=async()=>{await page.locator('[data-node-id="workflow"]').waitFor();await page.locator('[data-node-id="workflow"]').dblclick();await page.getByLabel("ComfyUI 工作流",{exact:true}).waitFor()};
+        if(family==="Krea2"){
+            const sidebar=page.getByRole("button",{name:"ComfyUI",exact:true});
+            await page.locator('[data-node-id="workflow"]').waitFor();
+            if(!await sidebar.count()){
+                const expand=page.getByRole("button",{name:"展开面板",exact:true});
+                if(await expand.count())await expand.first().click();
+            }
+            await sidebar.click();
+            await page.getByRole("button",{name:"导入",exact:true}).click();
+            await page.getByText("工作流已保存",{exact:true}).waitFor();
+            const source=join(f.sources,"Krea2-fourview.json");
+            const raw=await readFile(source,"utf8");
+            await writeFile(source,raw.replace("215782529644523","215782529644524"));
+            await page.getByRole("button",{name:"刷新 ComfyUI 目录",exact:true}).click();
+            await page.getByText("Krea2-fourview · 源已变化",{exact:true}).click();
+            await page.getByRole("button",{name:"同步来源",exact:true}).click();
+            await page.getByText("Krea2-fourview · 源一致",{exact:true}).waitFor();
+            const d=(await(await host.request("/api/models/local-workflow/catalog")).json()).catalog.find((x:any)=>x.id.startsWith("free:"));
+            assert(d);
+            await sidebar.click();
+            await open();
+            await page.getByLabel("ComfyUI 工作流",{exact:true}).selectOption(d.id);
+            await page.getByLabel("119.prompt",{exact:true}).fill("four view test");
+            await page.getByLabel("53.steps",{exact:true}).fill("12");
+            await page.getByLabel("135.width",{exact:true}).fill("1280");
+            assert.equal(await page.getByLabel("123.width",{exact:true}).inputValue(),"1024");
+            await page.getByLabel("image-1",{exact:true}).selectOption("source");
+            await page.getByRole("button",{name:"添加",exact:true}).click();
+        }else{
         await open();
         await page.getByLabel("ComfyUI 工作流",{exact:true}).selectOption("image-qwen21:inpaint");
         await page.getByLabel("prompt",{exact:true}).fill("change coat");
@@ -292,13 +337,14 @@ test("optional actual browser: native ComfyUI plugin Qwen parameters, refs, resu
         console.log("LORA_GEOMETRY",await lora.evaluate((e:HTMLElement)=>{let p:HTMLElement|null=e;const data=[];while(p&&data.length<10){const r=p.getBoundingClientRect(),s=getComputedStyle(p);data.push({tag:p.tagName,cls:p.className,rect:[r.x,r.y,r.width,r.height],scroll:[p.scrollTop,p.scrollHeight,p.clientHeight],overflow:[s.overflowX,s.overflowY],position:s.position,transform:s.transform});p=p.parentElement;}return data;}));
         if(process.env.WAR169_BROWSER_EVIDENCE)await page.screenshot({path:join(process.env.WAR169_BROWSER_EVIDENCE,"browser-layout-r5.png")});
         await lora.check();
+        }
         await page.getByRole("button",{name:"执行本地工作流",exact:true}).click();
         await f.until(f.counts,v=>v.prompts===1);
         f.complete();
         await page.getByRole("button",{name:"插入原生素材节点",exact:true}).waitFor();
         const img=page.getByAltText("ComfyUI 图片结果");
         await img.waitFor();await page.waitForFunction(()=>{const e=document.querySelector('img[alt="ComfyUI 图片结果"]') as HTMLImageElement|null;return e?.complete&&e.naturalWidth===2});
-        if(process.env.WAR169_BROWSER_EVIDENCE)await page.screenshot({path:join(process.env.WAR169_BROWSER_EVIDENCE,"browser-qwen-result-r5.png")});
+        if(process.env.WAR169_BROWSER_EVIDENCE)await page.screenshot({path:join(process.env.WAR169_BROWSER_EVIDENCE,"browser-"+family+"-result.png")});
         await page.getByRole("button",{name:"插入原生素材节点",exact:true}).click();
         await f.until(()=>page.locator("[data-node-id]").count(),n=>n===4);
         const persisted=await f.until(async()=>{const r=await host.request("/api/storage/projects/"+projectId);return r.json()},v=>v.value?.nodes?.length===4);
@@ -308,7 +354,7 @@ test("optional actual browser: native ComfyUI plugin Qwen parameters, refs, resu
         await page.getByAltText("ComfyUI 图片结果").waitFor();
         await f.until(()=>page.locator("[data-node-id]").count(),n=>n===4);
         assert.equal(f.counts().prompts,1);assert.equal(f.counts().acquires,1);assert.equal(f.counts().releases,1);
-        console.log("BROWSER_QWEN_NATIVE_PASS",JSON.stringify({projectId,...f.counts(),uploads:f.uploads.length}));
+        console.log("BROWSER_"+family+"_NATIVE_PASS",JSON.stringify({projectId,...f.counts(),uploads:f.uploads.length}));
     }finally{await browser.close()}
     await f.stop(host.child);
 });
@@ -345,4 +391,79 @@ test("Qwen plan variants and an added registry parameter require no new panel co
     assert.equal((await offline.list()).find(d=>d.id===fresh.id)!.resourceState,"unknown");
     await assert.rejects(()=>offline.resolve(req,context),/资源状态未知/);
     } finally { await storage.close(); }
+});
+
+test("actual Krea2 UI source import/sync, native single-output graph execution and restart", {timeout:25000,skip:!process.env.WAR169_KREA_FIXTURE}, async t=>{
+    const f=await fixture(t), host=await f.start(f.workspace,"catalog");
+    const list=async(h=host)=>{const r=await h.request("/api/models/local-workflow/catalog");assert.equal(r.status,200);return r.json()};
+    const manage=async(body:any,h=host)=>{const r=await h.request("/api/models/local-workflow/manage",body);assert.equal(r.status,200,await r.clone().text());return r.json()};
+    const source="Krea2-fourview.json",file=join(f.sources,source);
+    assert((await list()).management.sources.some((s:any)=>s.relative===source&&s.format==="ui"));
+    assert.equal((await host.request("/api/models/local-workflow/manage",{op:"import",source:"../workflows/registry.json"})).status,400);
+    const imported=await manage({op:"import",source});
+    assert.equal(imported.changed,true);
+    const again=await manage({op:"import",source});
+    assert.equal(again.id,imported.id);assert.equal(again.changed,false);
+    const catalog=await list();
+    const id="free:"+imported.id,d=catalog.catalog.find((x:any)=>x.id===id);
+    assert(d,JSON.stringify(catalog.management));
+    assert.equal(d.resourceState,"ready",JSON.stringify(d.missingResources));
+    assert(d.parameters.some((p:any)=>p.key==="123.width"&&p.default===1024));
+    assert(d.parameters.some((p:any)=>p.key==="135.width"&&p.default===1536));
+    assert(d.parameters.some((p:any)=>p.key==="53.steps"&&p.default===10));
+    assert.equal(d.output.nodeId,"29");
+    assert.deepEqual(d.inputs.map((r:any)=>r.role),["image-1"]);
+    assert.equal((await manage({op:"sync",id:imported.id})).changed,false);
+    // Change only source bytes, with same size and restored mtime; digest detects it.
+    const old=await readFile(file,"utf8"),st=await stat(file);
+    const next=old.replace("215782529644523","215782529644524");
+    assert.notEqual(next,old);assert.equal(next.length,old.length);
+    await writeFile(file,next);await utimes(file,st.atime,st.mtime);
+    const stale=await list();assert(stale.management.imported[0].sourceChanged);assert.equal(stale.catalog.find((x:any)=>x.id===id).resourceState,"missing");
+    const sync=await manage({op:"sync",id:imported.id});assert.equal(sync.changed,true);
+    const fresh=(await list()).catalog.find((x:any)=>x.id===id);
+    assert.notEqual(fresh.revision,d.revision);
+    assert.equal(fresh.parameters.find((p:any)=>p.key==="53.seed").default,215782529644524);
+    assert.equal((await fetch(host.origin+"/api/assets/images/source",{method:"PUT",headers:{"content-type":"image/png","x-canvas-client-id":"fixture"},body:png})).status,200);
+    const request={workflowId:id,revision:fresh.revision,parameters:{"119.prompt":"four view test","53.steps":12,"135.width":1280},inputs:[{kind:"image",role:"image-1",collection:"images",key:"source"}]};
+    const staleSubmit=await host.request(f.route,{...f.submission,request:{...request,revision:d.revision}});assert.equal(staleSubmit.status,400);
+    const res=await host.request(f.route,{...f.submission,request});assert.equal(res.status,202,await res.clone().text());
+    await f.until(f.counts,v=>v.prompts===1);f.complete();
+    const done=await f.until(()=>f.snapshot(host),v=>v.status==="completed");
+    assert.equal(done.result[0].collection,"images");
+    assert.deepEqual(Buffer.from(await(await host.request("/api/assets/images/"+done.result[0].key)).arrayBuffer()),png);
+    await f.stop(host.child);
+    const reopened=await f.start(f.workspace,"catalog");
+    assert.equal((await list(reopened)).catalog.find((x:any)=>x.id===id).revision,fresh.revision);
+    assert.equal((await f.snapshot(reopened)).result[0].key,done.result[0].key);
+    assert.deepEqual(f.counts(),{prompts:1,acquires:1,releases:1,downloads:1,heartbeats:0});
+    console.log("KREA_UI_NATIVE_PASS",JSON.stringify({fields:fresh.parameters.length,refs:fresh.inputs.length,...f.counts()}));
+    await f.stop(reopened.child);
+});
+
+test("API-format free workflow import keeps registered bindings, rejects multiple outputs and retains saved source", {timeout:15000}, async t=>{
+    const f=await fixture(t);
+    const graph={"1":{class_type:"LoadImage",inputs:{image:"old.png"}},"2":{class_type:"ImageScale",inputs:{image:["1",0],width:512,height:768}},"3":{class_type:"SaveImage",inputs:{images:["2",0],filename_prefix:"test"}}};
+    f.info.ImageScale={input:{required:{width:["INT",{min:64,max:4096}],height:["INT",{min:64,max:4096}]}}};
+    await writeFile(join(f.sources,"resize.json"),JSON.stringify(graph));
+    await writeFile(join(f.sources,"unsupported.json"),JSON.stringify({...graph,"4":{...graph["3"]}}));
+    const catalog=createWorkflowCatalog({directory:f.workflowDir,objectInfo:async()=>f.info,free:{sourceDirectory:f.sources,dataDirectory:join(f.dir,"free-data")}});
+    const imported=await catalog.manage({op:"import",source:"resize.json"});
+    const unsupported=await catalog.manage({op:"import",source:"unsupported.json"});
+    const descriptors=await catalog.list();
+    const d=descriptors.find(x=>x.id==="free:"+imported.id)!;
+    assert.equal(d.resourceState,"ready");assert(!descriptors.some(x=>x.id==="free:"+unsupported.id));
+    assert((await catalog.management()).imported.some(x=>x.id===unsupported.id));
+    const storage=await FsStorage.open(f.workspace);
+    try{
+        await storage.saveAsset("images","ref",Readable.from(png),"image/png","fixture");
+        const request={workflowId:d.id,revision:d.revision,parameters:{"2.width":1024},inputs:[{role:"image-1",kind:"image" as const,collection:"images" as const,key:"ref"}]};
+        const p=await catalog.resolve(request,{storage,runId:randomUUID()});
+        assert.equal(p.graph["2"].inputs.width,1024);assert.equal(p.graph["2"].inputs.height,768);assert.equal(p.graph["1"].inputs.image,p.uploads![0].filename);
+        await assert.rejects(()=>catalog.resolve({...request,parameters:{"2.width":9999}},{storage,runId:randomUUID()}),/数值参数无效/);
+        await writeFile(join(f.sources,"resize.json"),"invalid");
+        await assert.rejects(()=>catalog.manage({op:"sync",id:imported.id}));
+        assert.equal((await catalog.list()).find(x=>x.id===d.id)?.revision,d.revision);
+        assert.equal((await catalog.list()).find(x=>x.id===d.id)?.resourceState,"missing");
+    }finally{await storage.close()}
 });

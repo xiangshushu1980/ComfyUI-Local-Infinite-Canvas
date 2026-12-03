@@ -91,6 +91,11 @@ export class ModelTasks {
         return this.localWorkflows.catalog();
     }
 
+    async manageLocal(action: {op:"import";source:string}|{op:"sync";id:string}) {
+        await this.ready;
+        if(this.closing||!this.localWorkflows)throw new ModelExecutionError("MODEL_UNAVAILABLE");
+        return this.localWorkflows.manage(action);
+    }
     async submitLocal(taskId: string, request: LocalWorkflowRequest, target: ModelTaskTarget): Promise<ModelTask> {
         await this.ready;
         if (this.closing || !this.localWorkflows) throw new LocalWorkflowAdmissionError("MODEL_UNAVAILABLE");

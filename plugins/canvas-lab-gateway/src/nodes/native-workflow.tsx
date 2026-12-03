@@ -27,8 +27,8 @@ export function NativePanel({ctx,onClose}:CanvasNodePanelProps){
         const desc=data?.catalog.find(d=>d.id===id);
         setConfig(desc?{workflowId:desc.id,revision:desc.revision,parameters:Object.fromEntries(desc.parameters.filter(p=>p.default!==undefined).map(p=>[p.key,p.default!])),refs:[]}:empty);
     };
-    const normalized:Config={...config,parameters:Object.fromEntries(Object.entries(config.parameters).filter(([,v])=>v!==''))};
-    const valid=!!d&&!stale&&data?.executionAvailable&&d.resourceState==='ready'&&d.inputs.every(role=>{const count=config.refs.filter(r=>r.role===role.role).length;return count>=role.min&&count<=role.max})&&d.parameters.every(p=>!p.required||normalized.parameters[p.key]!==undefined);
+    const normalized:Config={...config,parameters:Object.fromEntries(Object.entries(config.parameters).filter(([k,v])=>v!==''||d?.parameters.some(p=>p.key===k&&['text','textarea'].includes(p.type??''))))};
+    const valid=!!d&&!stale&&data?.executionAvailable&&d.resourceState==='ready'&&d.inputs.every(role=>{const count=config.refs.filter(r=>r.role===role.role).length;return count>=role.min&&count<=role.max})&&d.parameters.every(p=>!p.required||normalized.parameters[p.key]!==undefined&&normalized.parameters[p.key]!=='');
     const action=(fn:()=>Promise<unknown>)=>{if(active.current)return;active.current=true;setBusy(true);setMessage('');void fn().catch(e=>setMessage(String(e))).finally(()=>{active.current=false;setBusy(false)})};
     const add=(role:string,id:string)=>{
         const src=refs.find(r=>r.nodeId===id);
@@ -55,7 +55,7 @@ export function NativePanel({ctx,onClose}:CanvasNodePanelProps){
             })}
             {d.inputs.map(role=>{
                 const chosen=config.refs.filter(r=>r.role===role.role);
-                return <fieldset key={role.role} className="space-y-1"><legend>{roleLabels[role.role]||role.role} · {role.min}–{role.max}</legend>
+                return <fieldset key={role.role} className="space-y-1"><legend>{role.label||roleLabels[role.role]||role.role} · {role.min}–{role.max}</legend>
                     {chosen.map((r,i)=><div key={r.nodeId} className="flex items-center gap-1"><span className="flex-1 truncate">{i+1}. {refs.find(s=>s.nodeId===r.nodeId)?.title||r.nodeId}</span><Button size="sm" variant="ghost" disabled={locked} onClick={()=>setConfig(c=>({...c,refs:c.refs.filter(s=>s!==r)}))}>移除</Button></div>)}
                     {chosen.length<role.max&&<div className="flex gap-1"><select aria-label={role.role} className={selectClass} disabled={locked} value={selected[role.role]??''} onChange={e=>setSelected(s=>({...s,[role.role]:e.target.value}))}><option value="">选择画布素材</option>{refs.filter(r=>r.kind===role.kind&&!config.refs.some(x=>x.nodeId===r.nodeId)).map(r=><option key={r.nodeId} value={r.nodeId}>{r.title}</option>)}</select><Button size="sm" disabled={locked||!selected[role.role]} onClick={()=>add(role.role,selected[role.role])}>添加</Button></div>}
                 </fieldset>
