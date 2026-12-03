@@ -314,7 +314,7 @@ test("actual Qwen registry descriptor, ordered distinct assets, LoRA and native 
     await f.stop(host.child);
 });
 
-for(const family of ["Qwen","Krea2","Qwen-outpaint","Qwen-edit","Qwen-t2i","Qwen-mask-export","H3-ref2va","H3-frames","H3-t2v","H3-fast"] as const) test("optional actual browser: native ComfyUI plugin "+family+" parameters, refs, result and re-open", {timeout:60000,skip:!process.env.WAR169_BROWSER_TEST||(family==="Krea2"&&!process.env.WAR169_KREA_FIXTURE)||family.startsWith("H3-")&&!process.env.WAR169_H3_FIXTURE}, async t=>{
+for(const family of ["Qwen","Krea2","Qwen-outpaint","Qwen-edit","Qwen-t2i","Qwen-mask-export","H3-ref2va","H3-frames","H3-t2v","H3-fast"] as const) test("optional actual browser: native ComfyUI plugin "+family+" parameters, refs, result and re-open", {timeout:process.env.WAR169_LONG_BROWSER_TEST?120000:60000,skip:!process.env.WAR169_BROWSER_TEST||(family==="Krea2"&&!process.env.WAR169_KREA_FIXTURE)||family.startsWith("H3-")&&!process.env.WAR169_H3_FIXTURE}, async t=>{
     const f=await fixture(t);
     const root=fileURLToPath(new URL("../../../../",import.meta.url));
     const pluginDir=join(f.workspace,"plugins","canvas-lab-gateway");
@@ -479,6 +479,12 @@ for(const family of ["Qwen","Krea2","Qwen-outpaint","Qwen-edit","Qwen-t2i","Qwen
         }
         await page.getByRole("button",{name:"执行本地工作流",exact:true}).click();
         await f.until(f.counts,v=>v.prompts===1);
+        if(process.env.WAR169_LONG_BROWSER_TEST){
+            // Hold the original task beyond the former 120×500ms cap.
+            await new Promise(resolve=>setTimeout(resolve,70000));
+            assert.equal(f.counts().prompts,1);
+            console.log("LONG_TASK_STILL_SINGLE_SUBMIT",70000);
+        }
         f.complete();
         await page.getByRole("button",{name:"插入原生素材节点",exact:true}).waitFor();
         if(isH3){

@@ -58,14 +58,19 @@ async function exclusive(ctx:CanvasNodeContext,fn:()=>Promise<void>){
     active.add(key);try{await fn()}finally{active.delete(key)}
 }
 async function poll(ctx:CanvasNodeContext,r:Run,report:(m:string)=>void){
-    for(let i=0;i<120;i++){
+    // Video inference may take minutes. Observe the original task until it
+    // reaches a different state or this node/project scope closes. The
+    // server owns execution and leases; observation never re-submits.
+    while(true){
         check(ctx,r);
         const s=await nativeRequest<Snapshot>(taskPath(r),signalOf(ctx));
-        r=await read(ctx,r,s);report('任务 '+r.phase);
+        assertReceipt(r,s);
+        if(s.status!=='running'||r.phase!=='running'||r.error!==(s.message||s.code)){
+            r=await read(ctx,r,s);report('任务 '+r.phase);
+        }
         if(r.phase!=='running')return;
-        await new Promise(resolve=>setTimeout(resolve,500));
+        await new Promise(resolve=>setTimeout(resolve,1000));
     }
-    report('已停止等待；任务在服务端继续，可查询原任务');
 }
 export async function readNativeImage(key:string,signal:AbortSignal) {
     const res=await fetch(assetUrl({collection:'images',key,mimeType:'image/png'}),{credentials:'same-origin',redirect:'error',signal});
