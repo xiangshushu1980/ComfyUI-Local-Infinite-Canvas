@@ -515,6 +515,33 @@ for(const family of ["Qwen","Krea2","Qwen-outpaint","Qwen-edit","Qwen-t2i","Qwen
     await f.stop(host.child);
 });
 
+test("catalog shares concurrent reads, exposes timeout diagnostics, and resolves against fresh resources", {timeout:15000}, async t=>{
+    const f=await fixture(t);
+    const storage=await FsStorage.open(f.workspace);
+    try{
+        let calls=0, offline=false;
+        const catalog=createWorkflowCatalog({directory:f.workflowDir,objectInfo:async()=>{
+            calls++;await sleep(100);
+            if(offline)throw new DOMException("timeout","TimeoutError");
+            return f.info;
+        }});
+        const [a,b]=await Promise.all([catalog.list(),catalog.list()]);
+        assert.equal(calls,1);assert.deepEqual(a,b);
+        const d=a.find(x=>x.id==="image-qwen21:t2i")!;
+        assert.equal(d.resourceState,"ready");
+        offline=true;
+        const c=await catalog.list();assert.equal(calls,2);
+        assert.equal(c.length,a.length);
+        assert.equal(c.find(x=>x.id===d.id)!.resourceState,"unknown");
+        assert.match(c.find(x=>x.id===d.id)!.missingResources.join(";"),/超时/);
+        await assert.rejects(()=>catalog.resolve({workflowId:d.id,revision:d.revision,parameters:{prompt:"test",seed:42},inputs:[]},{runId:randomUUID(),storage}),/超时/);
+        assert.equal(calls,3);
+        offline=false;
+        assert.equal((await catalog.list()).find(x=>x.id===d.id)!.resourceState,"ready");
+        assert.equal(calls,4);
+    }finally{await storage.close()}
+});
+
 test("Qwen plan variants and an added registry parameter require no new panel code; missing resources block", {timeout:15000}, async t=>{
     const f=await fixture(t);
     const storage=await FsStorage.open(f.workspace);

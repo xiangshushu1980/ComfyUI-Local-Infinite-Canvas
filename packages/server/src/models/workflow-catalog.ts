@@ -159,12 +159,29 @@ export function createWorkflowCatalog(options:{directory:string; objectInfo?:()=
         const f=await store();return {sources:await f.listSources(),imported:await f.list({archived:false}),enabled:true};
     };
 
-    async function entries() {
+    // Share only concurrent read-only catalog metadata requests. No settled
+    // cache: a later refresh and every submission resolve read fresh metadata.
+    type InfoResult = {info?:ResourceInfo; diagnostic?:string};
+    async function loadInfo():Promise<InfoResult> {
+        try {
+            const raw=await options.objectInfo?.();
+            if(raw&&typeof raw==="object"&&!Array.isArray(raw)&&Object.keys(raw).length)return {info:raw as ResourceInfo};
+            return {diagnostic:"ComfyUI 资源状态未知：目录为空或未配置"};
+        } catch(error) {
+            const timedOut=error instanceof Error && (error.name==="TimeoutError"||error.name==="AbortError");
+            return {diagnostic:timedOut?"ComfyUI 资源状态未知：元数据查询超时":"ComfyUI 资源状态未知：元数据查询失败"};
+        }
+    }
+    let listInfo:Promise<InfoResult>|undefined;
+    function readListInfo(){
+        if(!listInfo)listInfo=loadInfo().finally(()=>{listInfo=undefined});
+        return listInfo;
+    }
+    async function entries(fresh=false) {
         await access(path.join(options.directory,"registry.json")); // do not create a missing registry
         const registry=createRegistry({dir:options.directory});
         await registry.load();
-        let info: ResourceInfo | undefined;
-        try { const raw=await options.objectInfo?.(); if(raw&&typeof raw==="object"&&!Array.isArray(raw)&&Object.keys(raw).length)info=raw as ResourceInfo; } catch { /* offline is unknown, not an empty catalog */ }
+        const {info,diagnostic}=await (fresh?loadInfo():readListInfo());
         const out: Entry[]=[];
         for(const listed of registry.list()) {
             if(listed.hidden)continue;
@@ -207,16 +224,17 @@ export function createWorkflowCatalog(options:{directory:string; objectInfo?:()=
                 }
             }
         }
+        if(diagnostic)for(const item of out)if(item.descriptor.resourceState==="unknown")item.descriptor.missingResources.push(diagnostic);
         return out;
     }
     return {
         management,manage,
         list: async()=> (await entries()).map(e=>e.descriptor),
         async resolve(request: LocalWorkflowRequest, context:{runId:string;storage:FsStorage}): Promise<LocalWorkflowPlan> {
-            const item=(await entries()).find(e=>e.descriptor.id===request.workflowId);
+            const item=(await entries(true)).find(e=>e.descriptor.id===request.workflowId);
             if(!item||item.descriptor.revision!==request.revision)throw invalid("工作流不存在或版本已变化，请刷新配置");
             const {entry,descriptor,mode}=item;
-            if(descriptor.resourceState==="unknown")throw invalid("ComfyUI 资源状态未知，请刷新");
+            if(descriptor.resourceState==="unknown")throw invalid(descriptor.missingResources.join("；")||"ComfyUI 资源状态未知，请刷新");
             if(descriptor.resourceState==="missing")throw invalid("缺少工作流资源："+descriptor.missingResources.join("；"));
             const values=normalize(descriptor.parameters,request.parameters);
             if(mode==="outpaint"){
