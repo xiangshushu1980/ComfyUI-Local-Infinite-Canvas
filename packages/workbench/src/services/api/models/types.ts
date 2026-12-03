@@ -1,4 +1,5 @@
-import type { ModelTask, ModelTaskTarget } from "@infinite-canvas/shared/model-http";
+import type { NativeWorkflowCatalog, NativeWorkflowRequest } from "@infinite-canvas/shared/local-workflow";
+import { ModelExecutionError, type ModelTask, type ModelTaskTarget } from "@infinite-canvas/shared/model-http";
 import type { ModelCallUpstream } from "@infinite-canvas/shared/model-calls";
 import type { AudioModelRequest, ImageModelRequest, ModelExecutionConfig, ModelTextEvent, TextAgentProtocol, TextModelRequest, VideoModelRequest, VideoTaskIdentity, VideoTaskQuery } from "@infinite-canvas/shared/model-execution";
 
@@ -19,6 +20,10 @@ export type VideoGenerationTaskState = { status: "pending" } | { status: "comple
  * 页面使用的模型执行接口。取消信号、回调和媒体对象由各实现处理。
  */
 export interface ModelAdapter {
+    localWorkflows?: {
+        catalog: (signal?: AbortSignal) => Promise<NativeWorkflowCatalog>;
+        submit: (request: NativeWorkflowRequest, options: ModelRequestOptions & { taskId: string; target: ModelTaskTarget }) => Promise<ModelTask>;
+    };
     tasks?: {
         read: (taskId: string, signal?: AbortSignal) => Promise<ModelTask>;
         wait: (taskId: string, options?: ModelTaskWaitOptions) => Promise<ModelTask>;
@@ -30,4 +35,8 @@ export interface ModelAdapter {
     createVideoTask(request: VideoModelRequest, options?: ModelRequestOptions): Promise<VideoTaskSubmission>;
     queryVideoTask(request: VideoTaskQuery, options?: ModelRequestOptions): Promise<VideoGenerationTaskState>;
     fetchText(config: ModelExecutionConfig, protocol: TextAgentProtocol, url: string, init?: RequestInit): Promise<Response>;
+}
+
+export class LocalWorkflowNotAdmitted extends ModelExecutionError {
+    readonly admitted = false;
 }

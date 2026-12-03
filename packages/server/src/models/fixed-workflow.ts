@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import { isApiWorkflow, type Graph, type Parameter } from "../../../../comfyui-gateway/src/local-workflow-runtime.js";
+import { h3PromptIssue } from "@infinite-canvas/shared/local-workflow";
 import { ModelExecutionError } from "@infinite-canvas/shared/model-http";
 const invalid=(m:string)=>new ModelExecutionError("MODEL_CONFIG_MISSING",m);
 const hash=(b:Buffer)=>createHash("sha256").update(b).digest("hex");
@@ -26,7 +27,6 @@ const definition=z.object({
  models:z.array(target),
 });
 export type FixedWorkflow={graph:Graph;fields:(Parameter&{required?:boolean})[];definition:z.infer<typeof definition>;revision:string};
-const sections=["subject_definitions","summary","retention_analysis","detailed_description","overall_soundscape","non_diegetic_music"];
 /** Read the versioned shared-skill snapshot, not a mutable external runner.
  * The shared executor retains its own resource authorization and lifecycle. */
 export async function readFixedWorkflow(directory:string):Promise<FixedWorkflow|null>{
@@ -59,11 +59,8 @@ export async function readFixedWorkflow(directory:string):Promise<FixedWorkflow|
 }
 export function bindFixedWorkflow(f:FixedWorkflow,values:Record<string,unknown>,filenames:string[],runId:string):Graph{
  const d=f.definition,prompt=String(values.prompt);
- const headings=[...prompt.matchAll(new RegExp("^("+sections.join("|")+"):\\s*","gm"))].map(m=>m[1]);
- if(headings.join("|")!==sections.join("|"))throw invalid("H3 Ref2VA 需要六段式有序提示词");
- const indices=[...prompt.matchAll(/<Picture (\d+)>/g)].map(m=>Number(m[1]));
- if(indices.some(i=>!Number.isSafeInteger(i)||i<1||i>filenames.length))throw invalid("提示词包含越界参考图编号");
- for(let i=0;i<filenames.length;i++)if(!indices.includes(i+1))throw invalid("提示词缺少有序参考图 <Picture "+(i+1)+">");
+ const issue=h3PromptIssue(prompt,filenames.length);
+ if(issue)throw invalid(issue);
  const graph=structuredClone(f.graph);
  for(const [key,spec] of Object.entries(d.parameters)){
   const [node,field]=spec.target;

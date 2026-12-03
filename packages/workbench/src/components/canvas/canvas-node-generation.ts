@@ -1,3 +1,4 @@
+import { ModelExecutionError } from "@infinite-canvas/shared/model-http";
 import type { AiTextMessage } from "@infinite-canvas/shared/model-execution";
 
 import { imageReferenceLabel } from "@workbench/lib/image-reference-prompt";
@@ -42,11 +43,11 @@ type NodeGenerationGroupInput = {
 
 export type NodeGenerationInput = NodeGenerationResourceInput | NodeGenerationGroupInput;
 
-export function buildNodeGenerationContext(nodeId: string, nodes: readonly ReadonlyCanvasNode[], connections: readonly ReadonlyCanvasConnection[], prompt: string, binding?: ScopeBinding): NodeGenerationContext {
+export function buildNodeGenerationContext(nodeId: string, nodes: readonly ReadonlyCanvasNode[], connections: readonly ReadonlyCanvasConnection[], prompt: string, binding?: ScopeBinding, native = false): NodeGenerationContext {
     const inputs = buildNodeGenerationInputs(nodeId, nodes, connections, "execute", binding);
     const tokens = parseComposerTokens(prompt);
     if (tokens.some((token) => token.type === "reference")) {
-        return buildComposerGenerationContext(inputs, tokens);
+        return buildComposerGenerationContext(inputs, tokens, native);
     }
 
     const resourceInputs = flattenGenerationInputs(inputs);
@@ -69,7 +70,7 @@ export function buildNodeGenerationContext(nodeId: string, nodes: readonly Reado
     };
 }
 
-function buildComposerGenerationContext(inputs: NodeGenerationInput[], tokens: ReturnType<typeof parseComposerTokens>): NodeGenerationContext {
+function buildComposerGenerationContext(inputs: NodeGenerationInput[], tokens: ReturnType<typeof parseComposerTokens>, native: boolean): NodeGenerationContext {
     const inputByNodeId = new Map(inputs.map((input) => [input.nodeId, input]));
     const selectedInputs: NodeGenerationResourceInput[] = [];
     const labelByNodeId = new Map<string, string>();
@@ -88,7 +89,8 @@ function buildComposerGenerationContext(inputs: NodeGenerationInput[], tokens: R
             const labels = flattenGenerationInputs([input]).map((resource) => {
                 let label = labelByNodeId.get(resource.nodeId);
                 if (!label) {
-                    label = generationLabel(resource.type, counts[resource.type]++);
+                    const index = counts[resource.type]++;
+                    label = native && resource.type === "image" ? `<Picture ${index + 1}>` : generationLabel(resource.type, index);
                     labelByNodeId.set(resource.nodeId, label);
                     signals.push(resource.signal);
                     if (resource.type === "text") textBlocks.push(textBlock(label, resource.text || ""));
@@ -97,6 +99,8 @@ function buildComposerGenerationContext(inputs: NodeGenerationInput[], tokens: R
                 return resource.type === "text" ? `【${label}】` : label;
             });
             nextPrompt += labels.join("、");
+        } else if (native) {
+            throw new ModelExecutionError("MODEL_REFERENCE_MISSING", "提示词中的引用未连接到当前节点。");
         }
     }
 

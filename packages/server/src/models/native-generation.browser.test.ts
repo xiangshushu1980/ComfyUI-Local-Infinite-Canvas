@@ -1,0 +1,404 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { Readable } from "node:stream";
+import { setTimeout as delay } from "node:timers/promises";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import type { NativeWorkflowDescriptor } from "@infinite-canvas/shared/local-workflow";
+import { FsStorage } from "../storage/fs-storage.js";
+
+const qwen = "image-qwen21:t2i", h3 = "h3-fast-v1";
+const projectId = "ng3-browser";
+const projectPath = "/api/storage/projects/" + projectId;
+const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAAAAABX3VL4AAAADklEQVR4nGOwsWGwsQEAAtYA8YC9I4oAAAAASUVORK5CYII=", "base64");
+const img = (n: number) => ({ key: key(n), mimeType: "image/png", collection: "images" });
+const vid = (n: number) => ({ key: key(n), mimeType: "video/mp4", collection: "media" });
+const key = (n: number) => "comfy-" + n.toString(16).padStart(48, "0");
+const env = process.env;
+const enabled = !!(env.WAR169_PLAYWRIGHT && env.WAR169_CHROMIUM && env.WAR169_UI_DIR && env.WAR169_NG3_VIDEO);
+
+function descriptor(kind: "image" | "video", revision: string): NativeWorkflowDescriptor {
+    const image = kind === "image";
+    return {
+        id: image ? qwen : h3, label: image ? "Qwen fixture" : "H3 fixture", description: "", revision,
+        ...(!image && { promptFormat: "h3-ref2va" as const }),
+        nativeGeneration: { enabled: true, kind, label: image ? "Qwen fixture" : "H3 fixture" },
+        parameters: [
+            { key: "prompt", type: "textarea", required: true },
+            { key: "seed", label: "种子", type: "number", min: 0, max: 4294967295, step: 1 },
+            { key: "width", label: "宽度", type: "number", min: 256, max: 1024, step: 32, ...(!image && { default: 768 }) },
+            { key: "height", label: "高度", type: "number", min: 256, max: 1024, step: 32, ...(!image && { default: 512 }) },
+            ...(image ? [{ key: "cfg", label: "CFG", type: "number" as const, min: 1, max: revision === "v1" ? 4 : 2, default: 1 }]
+                : [{ key: "length", label: "帧数", type: "number" as const, min: 96, max: 355, step: 1, default: 121 }]),
+            ...(revision === "v2" ? [{ key: "shift", label: "位移", type: "number" as const, min: 0, max: 3, default: 2 }] : []),
+        ],
+        inputs: image ? [] : [{ role: "reference", kind: "image", min: 0, max: 4 }],
+        output: { kind, nodeId: "17", field: "images" },
+        loras: [], resourceState: "ready", missingResources: [],
+    };
+}
+
+async function eventually<T>(action: () => Promise<T>, accept: (value: T) => boolean, ms = 12000): Promise<T> {
+    const end = Date.now() + ms;
+    do {
+        const value = await action();
+        if (accept(value)) return value;
+        await delay(75);
+    } while (Date.now() < end);
+    throw new Error("fixture condition did not settle");
+}
+
+test("NG3 browser native generation against isolated host and mocked model HTTP", { skip: !enabled, timeout: 240_000 }, async t => {
+    const temp = await mkdtemp(join(tmpdir(), "canvas-ng3-browser-"));
+    let closeBrowser: (() => Promise<void>) | undefined;
+    const data = join(temp, "workspace");
+    const video = await readFile(env.WAR169_NG3_VIDEO!);
+    const store = await FsStorage.open(data);
+    const now = new Date().toISOString();
+    const node = (id: string, type: string, x: number, y: number, metadata = {}) => ({
+        id, type, title: id, position: { x, y }, width: 225, height: 170, metadata,
+    });
+    const project = (id: string, nodes: unknown[], connections: unknown[] = []) => ({
+        schemaVersion: 1, id, title: id, createdAt: now, updatedAt: now, nodes, connections,
+    });
+    try {
+        await store.save("projects", projectId, project(projectId, [
+            node("image-node", "image", 170, 85, { model: "fixture-group::cloud-image", size: "1024x1024", quality: "high", count: 1 }),
+            node("video-node", "video", 670, 85, { model: "fixture-group::cloud-video", size: "16:9", seconds: "6" }),
+            node("missing-key", "image", 425, 85, { model: "no-key::missing-image" }),
+        ], [{ id: "image-to-video", fromNodeId: "image-node", toNodeId: "video-node" }]), "fixture");
+        await store.save("projects", "other-project", project("other-project", [node("image-node", "image", 170, 85)]), "fixture");
+        await store.save("privateChannels", "channels", [{
+            id: "synthetic-siwc", name: "SIWC fixture", baseUrl: "https://invalid.example",
+            groups: [
+                { id: "fixture-group", name: "Fixture group", apiKey: "synthetic-key", models: [
+                    { name: "cloud-image", capability: "image", scriptId: "openai-image" },
+                    { name: "cloud-video", capability: "video", scriptId: "openai-video" },
+                    { name: "cloud-chat", capability: "text", scriptId: "openai-chat" },
+                ] },
+                { id: "no-key", name: "No key", apiKey: "", models: [{ name: "missing-image", capability: "image", scriptId: "openai-image" }] },
+            ],
+        }], "fixture");
+        for (let n = 1; n <= 14; n++) await store.saveAsset("images", key(n), Readable.from(png), "image/png", "fixture");
+        for (const n of [30, 31]) await store.saveAsset("media", key(n), Readable.from(video), "video/mp4", "fixture");
+    } finally { await store.close(); }
+
+    // Disabled executor. All model HTTP is intercepted before it can reach the server.
+    const child = spawn(process.execPath, ["--import", import.meta.resolve("tsx"),
+        fileURLToPath(new URL("./fixtures/local-workflow-host.mts", import.meta.url)),
+        data, join(temp, "journal"), env.WAR169_UI_DIR!, "http://127.0.0.1:1", "disabled",
+    ], { stdio: ["ignore", "pipe", "inherit"] });
+    t.after(async () => {
+        try { await closeBrowser?.(); }
+        finally {
+            if (child.exitCode === null && child.signalCode === null) {
+                const exited = once(child, "exit");
+                child.kill("SIGKILL");
+                await exited;
+            }
+            await rm(temp, { recursive: true, force: true });
+        }
+    });
+    let output = "";
+    child.stdout!.on("data", chunk => { output += chunk; });
+    const line = await eventually(async () => output.match(/^HOST (http:\/\/127\.0\.0\.1:\d+)/m), Boolean);
+    const origin = line![1];
+    const get = async (path: string) => (await fetch(origin + path)).json();
+    const metadata = async (nodeId: string, path = projectPath) =>
+        (await get(path))?.value?.nodes.find((item: { id: string }) => item.id === nodeId)?.metadata;
+    const initialChannels = await get("/api/channels");
+    const { chromium } = createRequire(import.meta.url)(env.WAR169_PLAYWRIGHT!);
+    const browser = await chromium.launch({
+        executablePath: env.WAR169_CHROMIUM, headless: true,
+        args: ["--disable-gpu", "--disable-background-networking", "--no-first-run", "--disable-sync"],
+    });
+    closeBrowser = () => browser.close();
+    const context = await browser.newContext({ viewport: { width: 1550, height: 1000 }, serviceWorkers: "block" });
+
+    type Submission = { taskId: string; target: { projectId: string; nodeId: string; slotId?: string; page: string }; request: any };
+    const local: Submission[] = [], cloud: Submission[] = [], reads: string[] = [], resumes: string[] = [];
+    const snapshots = new Map<string, any>();
+    const errors: unknown[] = [];
+    let revision = "v1", available = true, offline = false, cancelled = 0, channelsPut = 0;
+    let mode: "complete" | "reject" | "drop" | "hold" | "bad-result" = "complete";
+    let failAsset = false, holdSave = false;
+    let savingBinding = false;
+    const releaseSave = Promise.withResolvers<void>();
+    let expectedApplyKey: string | undefined;
+    const mediaWrites: string[] = [];
+    const complete = (id: string, result?: unknown) => {
+        const original = snapshots.get(id)!;
+        snapshots.set(id, { ...original, status: "completed", revision: "finished", result: result ?? original.result });
+    };
+    await context.route("**/*", async (route: any) => {
+        const request = route.request(), url = new URL(request.url());
+        if (url.origin !== origin) {
+            if (["blob:", "data:", "about:"].includes(url.protocol)) return route.continue();
+            return route.abort();
+        }
+        const path = url.pathname, method = request.method();
+        const json = (value: unknown, status = 200) => route.fulfill({ json: value, status });
+        try {
+            if (path === "/api/channels" && method === "PUT") {
+                channelsPut++;
+                return json({ error: { code: "STORAGE_INVALID" } }, 400);
+            }
+            if (path === projectPath && method === "PUT" && holdSave &&
+                request.postDataJSON().value?.nodes.some((item: any) => item.metadata?.tasks?.some((binding: any) => binding.local))) {
+                holdSave = false;
+                savingBinding = true;
+                await releaseSave.promise;
+                return route.continue();
+            }
+            if (/^\/api\/assets\/(images|media)\//.test(path) && method === "PUT") mediaWrites.push(path);
+            if (failAsset && expectedApplyKey && path.endsWith("/" + expectedApplyKey)) return json({}, 503);
+            if (!path.startsWith("/api/models/")) {
+                if (path === "/api/channels/models" || path.startsWith("/api/network")) return route.abort();
+                return route.continue();
+            }
+            if (path === "/api/models/local-workflow/catalog") return offline
+                ? json({ error: { code: "MODEL_UNAVAILABLE" } }, 503)
+                : json({ executionAvailable: available, catalog: [descriptor("image", revision), descriptor("video", "v1")] });
+            if (path === "/api/models/local-workflow/task" || path === "/api/models/task") {
+                const body: Submission = request.postDataJSON();
+                const isLocal = path.includes("local-workflow");
+                const list = isLocal ? local : cloud;
+                list.push(body);
+                const meta = await metadata(body.target.nodeId);
+                assert.equal(body.target.page, "canvas");
+                assert.equal(body.target.projectId, projectId);
+                assert(!("sourceId" in body.target));
+                const binding = meta.tasks.find((binding: any) => binding.taskId === body.taskId);
+                assert(binding, "POST must observe saved binding in the real host");
+                const action = isLocal ? (body.request.workflowId === qwen ? "image" : "video") : body.request.action;
+                if (action === "image") assert(meta.images.some((slot: any) => slot.id === body.target.slotId));
+                if (isLocal) {
+                    assert.equal(binding.local, action);
+                    const frozen = action === "image" ? meta.images.find((slot: any) => slot.id === body.target.slotId).localWorkflowRequest : meta.localWorkflowRequest;
+                    assert.deepEqual(frozen, body.request);
+                    if (action === "video") assert(!("slotId" in body.target));
+                    if (mode === "reject") return json({ admitted: false, error: { code: "MODEL_CONFIG_MISSING", message: "fixture admission denied" } }, 400);
+                }
+                const asset = action === "image" ? img(isLocal ? list.length : 14) : vid(isLocal ? 30 : 31);
+                const result = action === "image" ? [asset] : asset;
+                const snapshot = {
+                    taskId: body.taskId, action, target: body.target, model: isLocal ? body.request.workflowId : body.request.call.model,
+                    status: !isLocal || mode === "complete" || mode === "bad-result" ? "completed" : "running",
+                    revision: "start", createdAt: Date.now(), updatedAt: Date.now(),
+                    result: isLocal && mode === "bad-result" ? [asset, asset] : result,
+                };
+                snapshots.set(body.taskId, snapshot);
+                if (isLocal && mode === "drop") return route.abort("connectionreset");
+                return json(snapshot, 202);
+            }
+            if (path === "/api/models/task/changes") {
+                const watchers = request.postDataJSON();
+                const changed = await eventually(async () => watchers.map((item: any) => snapshots.get(item.taskId)).find((item: any) => item && watchers.find((w: any) => w.taskId === item.taskId).revision !== item.revision), Boolean, 80000);
+                return json(changed);
+            }
+            const [, id, operation] = path.match(/^\/api\/models\/task\/([^/]+)(?:\/([^/]+))?$/) ?? [];
+            if (id) {
+                if (operation === "cancel") { cancelled++; return json({ status: "waiting-only" }, 202); }
+                if (operation === "resume") { resumes.push(id); complete(id); return json({}, 202); }
+                reads.push(id);
+                return snapshots.has(id) ? json(snapshots.get(id)) : json({ error: { code: "MODEL_TASK_MISSING" } }, 404);
+            }
+            throw Error("Unexpected model route " + path);
+        } catch (error) {
+            errors.push(error);
+            return json({ error: { code: "MODEL_UNAVAILABLE" } }, 500);
+        }
+    });
+
+    const page = await context.newPage();
+    page.setDefaultTimeout(12000);
+    page.on("pageerror", (error: Error) => errors.push(error));
+    const button = (name: string) => page.getByRole("button", { name, exact: true });
+    const selectNode = async (id: string) => page.locator(`[data-node-id="${id}"]`).click();
+    const fillPrompt = async (text: string) => page.locator('[role="textbox"][aria-multiline="true"]').fill(text);
+    const choose = async (label: string, previous: string) => {
+        await button(previous).click();
+        await page.getByRole("option", { name: new RegExp(label) }).click();
+    };
+    const ui = {
+        generate: () => button("生成").click(),
+        param: () => button("本地工作流参数").click(),
+        close: () => page.keyboard.press("Escape"),
+        waitAsset: (id: string, assetKey: string) => eventually(() => metadata(id), meta => meta?.storageKey === assetKey && !meta.tasks?.length),
+        waitError: (id: string, message: RegExp) => eventually(() => metadata(id), meta => message.test(meta?.errorDetails ?? "")),
+        waitPost: (n: number) => eventually(async () => local.at(n - 1), Boolean),
+    };
+    const open = async (id: string) => {
+        await page.goto(origin + "/canvas/" + projectId);
+        await selectNode(id);
+        await button("生成").waitFor();
+    };
+    console.log("NG3 fixture HOST", origin);
+    await open("image-node");
+    console.log("NG3 browser loaded canvas and editor");
+    await choose("Qwen fixture", "cloud-image");
+    await ui.param();
+    assert.equal(await page.getByLabel("CFG", { exact: true }).inputValue(), "1");
+    await page.getByLabel("种子", { exact: true }).fill("42");
+    await page.getByLabel("CFG", { exact: true }).fill("3");
+    await ui.close();
+    await choose("cloud-image", "Qwen fixture");
+    await choose("Qwen fixture", "cloud-image");
+    await ui.param();
+    assert.equal(await page.getByLabel("种子", { exact: true }).inputValue(), "42");
+    revision = "v2";
+    await button("刷新工作流目录").click();
+    await page.getByText("请重设参数 cfg", { exact: true }).waitFor();
+    await button("重设失效参数并确认").click();
+    assert.equal(await page.getByLabel("位移", { exact: true }).inputValue(), "2");
+    assert.equal(await page.getByLabel("CFG", { exact: true }).inputValue(), "1");
+    await page.getByLabel("宽度", { exact: true }).fill("769");
+    await page.getByLabel("高度", { exact: true }).fill("512");
+    await ui.close();
+    await fillPrompt("first image");
+    await ui.generate();
+    await page.getByText("工作流参数无效，请检查并重设。", { exact: true }).waitFor();
+    assert.equal(local.length, 0);
+    await ui.param();
+    await page.getByLabel("宽度", { exact: true }).fill("768");
+    await ui.close();
+
+    console.log("NG3 browser validated settings and invalid parameter");
+    mode = "reject";
+    holdSave = true;
+    await ui.generate();
+    await eventually(async () => savingBinding, Boolean);
+    assert.equal(local.length, 0, "submission ahead of save response");
+    releaseSave.resolve();
+    await ui.waitPost(1);
+    await ui.waitError("image-node", /fixture admission denied/);
+    assert.equal((await metadata("image-node")).tasks.length, 0);
+
+    mode = "drop";
+    await ui.generate();
+    const lost = (await ui.waitPost(2))!;
+    await ui.waitError("image-node", /不可用|失败|暂时/);
+    assert.equal(await button("生成").isDisabled(), true);
+    assert.equal((await metadata("image-node")).tasks[0].taskId, lost.taskId);
+    assert.equal(cloud.length, 0);
+    snapshots.set(lost.taskId, { ...snapshots.get(lost.taskId), status: "paused", revision: "paused", code: "MODEL_TASK_PAUSED" });
+    await open("image-node");
+    await button("查询原任务").last().click();
+    await ui.waitAsset("image-node", key(2));
+    assert.deepEqual(resumes, [lost.taskId]);
+    const image = await metadata("image-node");
+    assert.equal(image.images.find((slot: any) => slot.id === lost.target.slotId).storageKey, key(2));
+    assert.equal(image.naturalWidth, 2);
+    assert.equal(image.bytes, png.length);
+    assert.equal(image.localWorkflow.values.seed, 42);
+    assert.equal(image.model, "fixture-group::cloud-image");
+    console.log("PASS save-before-submit, explicit rejection, lost ACK, refresh/resume original ID, image key and metadata");
+
+    mode = "bad-result";
+    await ui.generate();
+    const malformed = (await ui.waitPost(3))!;
+    await ui.waitError("image-node", /结果/);
+    assert.equal((await metadata("image-node")).tasks[0].taskId, malformed.taskId);
+    complete(malformed.taskId, [img(3)]);
+    failAsset = true;
+    expectedApplyKey = key(3);
+    await button("查询原任务").last().click();
+    await delay(180);
+    assert.equal((await metadata("image-node")).tasks[0].taskId, malformed.taskId);
+    failAsset = false;
+    await button("查询原任务").last().click();
+    await ui.waitAsset("image-node", key(3));
+
+    await ui.param();
+    await page.getByLabel("种子", { exact: true }).fill("99");
+    await ui.close();
+    await fillPrompt("current settings prompt");
+    mode = "complete";
+    await button("按上次参数重跑").click();
+    const rerun = (await ui.waitPost(4))!;
+    assert.equal(rerun.request.parameters.seed, 42);
+    assert.equal(rerun.request.parameters.prompt, "first image");
+    assert.equal(rerun.target.slotId, malformed.target.slotId);
+    await ui.waitAsset("image-node", key(4));
+    await ui.generate();
+    const current = (await ui.waitPost(5))!;
+    assert.equal(current.request.parameters.seed, 99);
+    assert.equal(current.request.parameters.prompt, "current settings prompt");
+    assert.notEqual(current.target.slotId, rerun.target.slotId);
+    await ui.waitAsset("image-node", key(5));
+    console.log("PASS dynamic schema, local/online settings persistence, result rejection/recovery, saved rerun vs current generate");
+
+    await selectNode("video-node");
+    await choose("H3 fixture", "cloud-video");
+    await fillPrompt("subject_definitions: <Picture 1>\nsummary: fixture\nretention_analysis: preserve\ndetailed_description: motion\noverall_soundscape: test\nnon_diegetic_music: none");
+    mode = "hold";
+    await ui.generate();
+    const long = (await ui.waitPost(6))!;
+    assert.deepEqual(long.request.inputs, [{ kind: "image", role: "reference", collection: "images", key: key(5) }]);
+    assert.equal(long.request.parameters.length, 121);
+    await button("停止等待").click();
+    const confirmation = page.getByRole("dialog", { name: "停止等待？" });
+    await confirmation.getByRole("button", { name: "停止等待", exact: true }).click();
+    await ui.waitError("video-node", /已停止等待/);
+    assert.equal(cancelled, 0);
+    const stopped = await metadata("video-node");
+    assert.equal(stopped.tasks[0].taskId, long.taskId);
+    assert.equal(stopped.tasks[0].waitingStopped, true);
+    const start = Date.now();
+    await button("查询原任务").last().click();
+    await eventually(async () => reads.filter(id => id === long.taskId).length, count => count >= 2);
+    await delay(env.WAR169_NG3_LONG === "1" ? 62_000 : 250);
+    assert.equal(local.length, 6);
+    assert.equal((await metadata("video-node")).tasks[0].taskId, long.taskId);
+    complete(long.taskId);
+    const actual = await ui.waitAsset("video-node", key(30));
+    assert.equal(actual.naturalWidth, 64);
+    assert.equal(actual.naturalHeight, 48);
+    assert.equal(actual.bytes, video.length);
+    assert(actual.durationMs >= 900 && actual.durationMs <= 1200);
+    await open("video-node");
+    assert.equal((await metadata("video-node")).storageKey, key(30));
+    const library = (await get("/api/storage/library/state")).value.state.assets;
+    assert.equal(library.filter((asset: any) => asset.data.storageKey === key(30)).length, 1);
+    assert.equal(library.find((asset: any) => asset.data.storageKey === key(30)).metadata.durationMs, actual.durationMs);
+    assert.equal(library.filter((asset: any) => asset.data.storageKey === key(2)).length, 1);
+    assert.deepEqual(mediaWrites, []);
+    console.log("PASS whole-video target, ordered input, waiting-only stop, resume, duration, single asset key", Date.now() - start, "ms");
+
+    await choose("cloud-video", "H3 fixture");
+    await fillPrompt("online video test");
+    await ui.generate();
+    await ui.waitAsset("video-node", key(31));
+    await selectNode("image-node");
+    await choose("cloud-image", "Qwen fixture");
+    await fillPrompt("online image test");
+    await ui.generate();
+    await eventually(async () => cloud.length, count => count === 2);
+    const online = cloud.map(body => body.request);
+    assert.deepEqual(online.map(request => [request.action, request.call.groupId, request.call.model, request.call.scriptId]), [
+        ["video", "fixture-group", "cloud-video", "openai-video"],
+        ["image", "fixture-group", "cloud-image", "openai-image"],
+    ]);
+    assert.equal(online[0].options.seconds, 6);
+    assert.equal(online[1].options.quality, "high");
+    assert.equal(online[1].options.size, "1024x1024");
+    await eventually(async () => {
+        const doc = (await get(projectPath)).value;
+        return doc.nodes.find((item: any) => item.metadata?.storageKey === key(14));
+    }, Boolean);
+    await selectNode("missing-key");
+    await fillPrompt("missing key test");
+    await ui.generate();
+    await page.getByRole("dialog").last().waitFor();
+    assert.equal(cloud.length, 2);
+    assert.equal(local.length, 6);
+    assert.equal(channelsPut, 0);
+    assert.deepEqual(await get("/api/channels"), initialChannels);
+    assert.deepEqual(errors, []);
+    console.log("PASS cloud image/video request and result, missing key, fixture SIWC channels unchanged");
+});

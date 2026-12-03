@@ -1,3 +1,4 @@
+import type { NativeWorkflowCatalog } from "@infinite-canvas/shared/local-workflow";
 import { createParser } from "eventsource-parser";
 import { assertModelTaskTarget, modelAssetUrl, modelErrorMessages, ModelExecutionError, type LocalModelRequest, type ModelAsset, type ModelErrorCode, type ModelMediaInput, type ModelSource, type ModelStreamEvent, type ModelTask } from "@infinite-canvas/shared/model-http";
 import type { ModelCall, ModelTextEvent } from "@infinite-canvas/shared/model-execution";
@@ -6,14 +7,17 @@ import { storedAssetFromUrl } from "@workbench/lib/media-source";
 import { channelWrites } from "@workbench/stores/use-config-store";
 import { workspaceConfigWrites } from "@workbench/stores/use-workspace-config-store";
 import { callScriptsSaved } from "@workbench/stores/use-call-script-store";
-import type { ModelAdapter, ModelRequestOptions } from "./types";
+import { LocalWorkflowNotAdmitted, type ModelAdapter, type ModelRequestOptions } from "./types";
 import { observeModels } from "./observe";
 
-async function taskRequest(url: string, init: RequestInit) {
+async function taskRequest(url: string, init: RequestInit, local = false) {
     try {
         const response = await fetch(url, init);
         if (response.ok) return response;
-        const { error } = await response.json();
+        const { error, admitted } = await response.json();
+        if (local && admitted === false) {
+            throw new LocalWorkflowNotAdmitted(Object.hasOwn(modelErrorMessages, error?.code) ? error.code : "MODEL_UNAVAILABLE", error?.message);
+        }
         throw Object.hasOwn(modelErrorMessages, error.code) ? new ModelExecutionError(error.code, error.message) : new ModelExecutionError("MODEL_UNAVAILABLE");
     } catch (error) {
         init.signal?.throwIfAborted();
@@ -21,8 +25,8 @@ async function taskRequest(url: string, init: RequestInit) {
     }
 }
 
-async function readTaskResponse(url: string, init: RequestInit): Promise<ModelTask> {
-    const response = await taskRequest(url, init);
+async function readTaskResponse(url: string, init: RequestInit, local = false): Promise<ModelTask> {
+    const response = await taskRequest(url, init, local);
     return response.json().catch(() => {
         init.signal?.throwIfAborted();
         throw new ModelExecutionError("MODEL_UNAVAILABLE");
@@ -209,6 +213,26 @@ export function createHttpModels(): ModelAdapter {
     }
     return observeModels({
         tasks,
+        localWorkflows: {
+            async catalog(signal) {
+                const response = await taskRequest("/api/models/local-workflow/catalog", { signal });
+                return await response.json() as NativeWorkflowCatalog;
+            },
+            async submit(request, options) {
+                await options.beforeSubmit?.();
+                options.signal?.throwIfAborted();
+                const { taskId, target } = options;
+                const submission = readTaskResponse("/api/models/local-workflow/task", {
+                    method: "POST", headers: { "content-type": "application/json" },
+                    body: JSON.stringify({ taskId, target, request }),
+                }, true).then(snapshot => {
+                    assertModelTaskTarget(snapshot, taskId, target);
+                    return snapshot;
+                });
+                options.onTaskSubmission?.(submission);
+                return submission;
+            },
+        },
         async generateImages(request, options) {
             const images = await Promise.all(request.images.map((image) => source(image, "images", options?.signal)));
             return (await execute<ModelAsset[]>("image", request.call, { prompt: request.prompt, images, options: request.options }, options)).map(modelAssetUrl);

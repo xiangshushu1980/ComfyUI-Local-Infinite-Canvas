@@ -1,5 +1,5 @@
 import { modelCapabilityLabels } from "@workbench/constant/labels";
-import { CheckIcon, ChevronDownIcon } from "lucide-react";
+import { CheckIcon, ChevronDownIcon, Workflow } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 
 import { ModelIcon } from "@workbench/components/model-icon";
@@ -19,9 +19,14 @@ type ModelPickerProps = {
     fullWidth?: boolean;
     placeholder?: string;
     onMissingConfig?: () => void;
+    additional?: {
+        options: readonly { id: string; label: string }[];
+        selected?: { id: string; label: string };
+        onChange: (id: string) => void;
+    };
 };
 
-export function ModelPicker({ id, config, value, onChange, capability, className, fullWidth = false, placeholder, onMissingConfig }: ModelPickerProps) {
+export function ModelPicker({ id, config, value, onChange, capability, className, fullWidth = false, placeholder, onMissingConfig, additional }: ModelPickerProps) {
     const pickerId = useId();
     const triggerRef = useRef<HTMLButtonElement>(null);
     const searchInput = useRef<HTMLInputElement>(null);
@@ -31,11 +36,16 @@ export function ModelPicker({ id, config, value, onChange, capability, className
     const [align, setAlign] = useState<"start" | "end">("start");
     const [search, setSearch] = useState("");
     const [activeIndex, setActiveIndex] = useState(0);
-    const options = useMemo(() => Array.from(new Set([...(config.channelMode === "local" && !capability ? [value] : []), ...selectableModelsByCapability(config, capability)].filter((model): model is string => Boolean(model)))), [capability, config, value]);
+    const online = useMemo(() => Array.from(new Set([...(config.channelMode === "local" && !capability ? [value] : []), ...selectableModelsByCapability(config, capability)].filter((model): model is string => Boolean(model)))), [capability, config, value]);
+    const options = [
+        ...(additional?.options.map(option => ({ ...option, provider: "ComfyUI", local: true })) ?? []),
+        ...online.map(id => ({ id, label: modelOptionName(id), provider: modelProviderLabel(config, id), local: false })),
+    ];
+    const current = additional?.selected?.id ?? value ?? "";
+    const isSelected = (option: typeof options[number]) => option.id === current && option.local === Boolean(additional?.selected);
+    const selected = additional?.selected?.id ?? (online.includes(current) ? current : "");
     const keyword = search.toLowerCase();
-    const visibleOptions = useMemo(() => keyword ? options.filter((model) => `${modelOptionName(model)} ${modelProviderLabel(config, model)}`.toLowerCase().includes(keyword)) : options, [config, keyword, options]);
-    const current = value || "";
-    const selected = current && options.includes(current) ? current : "";
+    const visibleOptions = keyword ? options.filter(option => `${option.label} ${option.provider}`.toLowerCase().includes(keyword)) : options;
     const pickerPlaceholder = placeholder || "选择模型";
 
     useEffect(() => {
@@ -46,8 +56,9 @@ export function ModelPicker({ id, config, value, onChange, capability, className
         return () => window.removeEventListener("model-picker-open", closeOtherPicker);
     }, [pickerId]);
 
-    const choose = (model: string) => {
-        onChange(model);
+    const choose = (option: typeof options[number]) => {
+        if (option.local) additional?.onChange(option.id);
+        else onChange(option.id);
         setOpen(false);
     };
     const moveActive = (delta: number) => {
@@ -61,11 +72,11 @@ export function ModelPicker({ id, config, value, onChange, capability, className
         <Popover
             open={open}
             onOpenChange={(nextOpen) => {
-                if (nextOpen && !options.length && config.channelMode === "local") onMissingConfig?.();
+                if (nextOpen && !options.length && !additional && config.channelMode === "local") onMissingConfig?.();
                 if (nextOpen) {
                     window.dispatchEvent(new CustomEvent("model-picker-open", { detail: pickerId }));
                     setSearch("");
-                    setActiveIndex(Math.max(options.indexOf(current), 0));
+                    setActiveIndex(Math.max(options.findIndex(isSelected), 0));
                     const rect = triggerRef.current?.getBoundingClientRect();
                     if (rect) {
                         // 打开时确定方向，之后筛选不再触发翻转。
@@ -90,10 +101,10 @@ export function ModelPicker({ id, config, value, onChange, capability, className
                     )}
                     onMouseDown={(event) => event.stopPropagation()}
                     onPointerDown={(event) => event.stopPropagation()}
-                    title={selected ? modelOptionLabel(config, selected) : pickerPlaceholder}
+                    title={additional?.selected ? `${additional.selected.label} · ComfyUI` : selected ? modelOptionLabel(config, selected) : pickerPlaceholder}
                 >
-                    <ModelIcon model={selected} />
-                    <span className="min-w-0 flex-1 truncate text-left">{selected ? modelOptionName(selected) : current ? "请先选择模型" : pickerPlaceholder}</span>
+                    {additional?.selected ? <Workflow className="size-4" /> : <ModelIcon model={selected} />}
+                    <span className="min-w-0 flex-1 truncate text-left">{additional?.selected?.label ?? (selected ? modelOptionName(selected) : current ? "请先选择模型" : pickerPlaceholder)}</span>
                     <ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground" />
                 </button>
             </PopoverTrigger>
@@ -141,20 +152,20 @@ export function ModelPicker({ id, config, value, onChange, capability, className
                 <div ref={list} role="listbox" aria-label="模型列表" className="thin-scrollbar max-h-[min(18rem,calc(var(--radix-popover-content-available-height)_-_3rem))] overflow-y-auto overscroll-contain p-1">
                     {visibleOptions.map((model, index) => (
                         <button
-                            key={model}
+                            key={`${model.local}:${model.id}`}
                             type="button"
                             role="option"
-                            aria-selected={model === current}
+                            aria-selected={isSelected(model)}
                             className={cn("flex w-full items-center gap-2 rounded-md px-1.5 py-1.5 text-left text-sm outline-none", index === activeIndex ? "bg-accent text-accent-foreground" : "hover:bg-accent hover:text-accent-foreground")}
                             onMouseEnter={() => setActiveIndex(index)}
                             onClick={() => choose(model)}
                         >
-                            <ModelIcon model={model} />
+                            {model.local ? <Workflow className="size-4" /> : <ModelIcon model={model.id} />}
                             <span className="min-w-0 flex-1">
-                                <span className="block truncate">{modelOptionName(model)}</span>
-                                {modelProviderLabel(config, model) ? <span className="block truncate text-xs text-muted-foreground">{modelProviderLabel(config, model)}</span> : null}
+                                <span className="block truncate">{model.label}</span>
+                                {model.provider ? <span className="block truncate text-xs text-muted-foreground">{model.provider}</span> : null}
                             </span>
-                            {model === current ? <CheckIcon className="size-4 shrink-0" /> : null}
+                            {isSelected(model) ? <CheckIcon className="size-4 shrink-0" /> : null}
                         </button>
                     ))}
                     {visibleOptions.length ? null : <div className="px-2 py-3 text-sm text-muted-foreground">{options.length ? "没有匹配的模型" : emptyModelLabel(config, capability)}</div>}

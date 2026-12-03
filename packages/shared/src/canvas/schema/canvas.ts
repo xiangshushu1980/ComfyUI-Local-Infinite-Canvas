@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { nativeWorkflowSelectionSchema } from "../../local-workflow.js";
+import { nativeWorkflowRequestSchema, nativeWorkflowSelectionSchema } from "../../local-workflow.js";
 import { pluginJsonSchema, projectDomainDeclarationSchema, type PluginJsonValue } from "../../plugins.js";
 
 export enum CanvasNodeType {
@@ -15,6 +15,7 @@ export type CanvasGenerationMode = z.infer<typeof generationModeSchema>;
 export type CanvasImageGenerationType = "generation" | "edit";
 export const nodeImageSchema = z.object({
     id: z.string(), status: nodeStatusSchema, errorDetails: z.string().optional(), content: z.string(),
+    localWorkflowRequest: nativeWorkflowRequestSchema.optional(),
     storageKey: z.string().optional(), naturalWidth: z.number(), naturalHeight: z.number(), bytes: z.number(), mimeType: z.string(),
 });
 export type CanvasNodeImage = z.infer<typeof nodeImageSchema>;
@@ -52,6 +53,7 @@ export const nodeMetadataSchema = z.object({
     generationType: z.enum(["generation", "edit"]).optional(),
     model: z.string().optional(),
     localWorkflow: nativeWorkflowSelectionSchema.optional(),
+    localWorkflowRequest: nativeWorkflowRequestSchema.optional(),
     reasoningEffort: z.enum(["auto", "low", "medium", "high", "xhigh"]).optional(),
     size: z.string().optional(),
     quality: z.string().optional(),
@@ -81,7 +83,9 @@ export const nodeMetadataSchema = z.object({
     mimeType: z.string().optional(),
     bytes: z.number().optional(),
     durationMs: z.number().optional(),
-    tasks: z.array(z.object({ taskId: z.string(), projectId: z.string(), nodeId: z.string(), slotId: z.string().optional(), sourceId: z.string() })).optional(),
+    tasks: z.array(z.object({ taskId: z.string(), projectId: z.string(), nodeId: z.string(), slotId: z.string().optional(), sourceId: z.string(),
+        local: z.enum(["image", "video"]).optional(), waitingStopped: z.boolean().optional(),
+    })).optional(),
     webVideoSubmissionId: z.string().min(1).optional(),
     webVideoTask: webVideoTaskSchema.optional(),
     groupId: z.string().optional(),
@@ -90,7 +94,10 @@ export const nodeMetadataSchema = z.object({
 export type CanvasNodeMetadata = z.infer<typeof nodeMetadataSchema>;
 export type CanvasTaskBinding = NonNullable<CanvasNodeMetadata["tasks"]>[number];
 
-export function isCanvasTaskBinding(projectId: string | undefined, node: { id: string; metadata?: { images?: readonly { id: string }[]; texts?: readonly { id: string }[] } }, binding: CanvasTaskBinding): boolean {
+export function isCanvasTaskBinding(projectId: string | undefined, node: { id: string; type: string; metadata?: { images?: readonly { id: string }[]; texts?: readonly { id: string }[] } }, binding: CanvasTaskBinding): boolean {
+    if (binding.local && binding.local !== node.type) return false;
+    if (binding.local === "image" && !node.metadata?.images?.some((item) => item.id === binding.slotId)) return false;
+    if (binding.local === "video" && binding.slotId !== undefined) return false;
     return binding.projectId === projectId && binding.nodeId === node.id && (binding.slotId === undefined || !!node.metadata?.images?.some((item) => item.id === binding.slotId) || !!node.metadata?.texts?.some((item) => item.id === binding.slotId));
 }
 

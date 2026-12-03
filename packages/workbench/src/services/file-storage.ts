@@ -31,17 +31,17 @@ export async function uploadMediaFile(input: string | Blob, prefix = "file", sig
     return { storageKey, bytes: blob.size, mimeType: blob.type || "application/octet-stream", ...meta };
 }
 
-export async function mediaBlobMetadata(blob: Blob, signal?: AbortSignal): Promise<Pick<UploadedFile, "width" | "height" | "durationMs">> {
-    const { poster: _poster, ...meta } = await readMediaInfo(blob, signal);
+export async function mediaBlobMetadata(blob: Blob, signal?: AbortSignal, strictVideo = false): Promise<Pick<UploadedFile, "width" | "height" | "durationMs">> {
+    const { poster: _poster, ...meta } = await readMediaInfo(blob, signal, strictVideo);
     return meta;
 }
 
-async function readMediaInfo(blob: Blob, signal?: AbortSignal): Promise<Pick<UploadedFile, "width" | "height" | "durationMs"> & { poster?: Blob }> {
+async function readMediaInfo(blob: Blob, signal?: AbortSignal, strictVideo = false): Promise<Pick<UploadedFile, "width" | "height" | "durationMs"> & { poster?: Blob }> {
     signal?.throwIfAborted();
     const read = blob.type.startsWith("video/") ? readVideoMeta : blob.type.startsWith("audio/") ? readAudioMeta : undefined;
     if (!read) return {};
     const url = URL.createObjectURL(blob);
-    try { return await read(url, signal); }
+    try { return await read(url, signal, strictVideo); }
     finally { URL.revokeObjectURL(url); }
 }
 
@@ -62,7 +62,7 @@ export async function readMediaBlob(storageKey: string | undefined, url: string 
     } finally { signal?.throwIfAborted(); }
 }
 
-function readVideoMeta(url: string, signal?: AbortSignal) {
+function readVideoMeta(url: string, signal?: AbortSignal, strict = false) {
     signal?.throwIfAborted();
     return new Promise<{ width: number; height: number; durationMs?: number; poster?: Blob }>((resolve, reject) => {
         const video = document.createElement("video");
@@ -92,11 +92,23 @@ function readVideoMeta(url: string, signal?: AbortSignal) {
         signal?.addEventListener("abort", abort, { once: true });
         video.muted = true;
         video.onloadedmetadata = () => {
+            if (strict) {
+                if (!video.videoWidth || !video.videoHeight || !Number.isFinite(video.duration) || video.duration <= 0) {
+                    clear();
+                    reject(new ModelExecutionError("MODEL_RESULT_MISSING"));
+                    return;
+                }
+                return done();
+            }
             if (!video.videoWidth) return done();
             video.onseeked = capture;
             video.currentTime = Math.min(0.1, (video.duration || 0.2) / 2);
         };
-        video.onerror = () => done();
+        video.onerror = () => {
+            if (!strict) return done();
+            clear();
+            reject(new ModelExecutionError("MODEL_RESULT_MISSING"));
+        };
         video.src = url;
     });
 }

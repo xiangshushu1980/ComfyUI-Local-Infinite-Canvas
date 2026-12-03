@@ -5,26 +5,28 @@ import { Readable } from "node:stream";
 import { setTimeout as delay } from "node:timers/promises";
 import { z } from "zod";
 import { ModelExecutionError, type ModelAsset, type ModelTaskTarget } from "@infinite-canvas/shared/model-http";
+import { localWorkflowRequestSchema, nativeWorkflowRequestSchema, type LocalWorkflowRequest } from "@infinite-canvas/shared/local-workflow";
 import { browserVideo } from "./video-delivery.js";
 import type { FsStorage } from "../storage/fs-storage.js";
 import { createExecutionJournal, createHiveExecutionGate, createComfyClient, lockStandaloneHiveJournal, type Graph, type Provider, type JournalRecord, type ComfyHistory, type ComfyFile } from "../../../../comfyui-gateway/src/local-workflow-runtime.js";
 
 const identifier = z.string().min(1).max(200);
-export const localWorkflowRequestSchema = z.object({
-    workflowId: identifier, revision: identifier, entryPoint: z.literal("native").optional(),
-    parameters: z.record(z.unknown()).default({}),
-    inputs: z.array(z.object({ kind: z.enum(["image", "video", "audio"]), role: identifier, collection: z.enum(["images", "media"]), key: identifier }).strict()).default([]),
-}).strict();
 export const localWorkflowSubmissionSchema = z.object({
     taskId: identifier,
-    request: localWorkflowRequestSchema,
-    target: z.object({ page: z.literal("canvas"), projectId: identifier, nodeId: identifier, slotId: identifier }).strict(),
+    request: localWorkflowRequestSchema.refine(request => request.entryPoint !== "native" || nativeWorkflowRequestSchema.safeParse(request).success),
+    target: z.object({ page: z.literal("canvas"), projectId: identifier, nodeId: identifier, slotId: identifier.optional() }).strict(),
 }).strict();
 export class LocalWorkflowAdmissionError extends ModelExecutionError {
     readonly admitted = false;
     constructor(code: ConstructorParameters<typeof ModelExecutionError>[0], detail?: string) { super(code, detail); }
 }
-export type LocalWorkflowRequest = z.infer<typeof localWorkflowRequestSchema>;
+export type { LocalWorkflowRequest };
+
+export function validLocalTarget(target: ModelTaskTarget | undefined, request: LocalWorkflowRequest, kind: "image" | "video") {
+    if (target?.page !== "canvas" || !target.projectId || !target.nodeId) return false;
+    if (request.entryPoint === "native" && kind === "video") return target.slotId === undefined;
+    return !!target.slotId || kind === "video";
+}
 export type FrozenWorkflowInput = { source: LocalWorkflowRequest["inputs"][number]; filename: string; sha256: string; mime: string };
 export type LocalWorkflowPlan = { uploads?: FrozenWorkflowInput[]; graph: Graph; output: { kind: "image" | "video"; nodeId: string; field: string } };
 export type LocalWorkflowRun = { runId: string; baseUrl: string; request: LocalWorkflowRequest; plan: LocalWorkflowPlan; graphSha: string };
@@ -109,7 +111,7 @@ export class LocalWorkflowExecutor {
     async execute(run: LocalWorkflowRun, taskId: string, target: ModelTaskTarget | undefined, signal: AbortSignal, recovering: boolean): Promise<ModelAsset[] | ModelAsset> {
         if (!this.unlock || this.busy || this.preparedRun && this.preparedRun !== run.runId) throw paused(this.disabledReason ?? "本地执行权当前不可用");
         this.releasePreparation(run.runId);
-        if (run.baseUrl !== this.config.baseUrl || run.graphSha !== graphSha(run.plan.graph) || target?.page !== "canvas" || !target.slotId) throw paused("本地任务原始绑定不可验证");
+        if (run.baseUrl !== this.config.baseUrl || run.graphSha !== graphSha(run.plan.graph) || !validLocalTarget(target, run.request, run.plan.output.kind)) throw paused("本地任务原始绑定不可验证");
         this.busy = true;
         let uploadInstance: string | undefined;
         const provider = { ...this.config.provider, instance: async () => {

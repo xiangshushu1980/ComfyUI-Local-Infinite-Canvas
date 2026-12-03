@@ -6,7 +6,7 @@ import type { FsStorage } from "../storage/fs-storage.js";
 import { logger } from "../utils/logger.js";
 import { toModelError } from "@infinite-canvas/model-runtime/execute";
 import { executeModel, type RemoteVideo } from "./execute.js";
-import { LocalWorkflowAdmissionError, type LocalWorkflowExecutor, type LocalWorkflowRequest, type LocalWorkflowRun } from "./local-workflows.js";
+import { LocalWorkflowAdmissionError, validLocalTarget, type LocalWorkflowExecutor, type LocalWorkflowRequest, type LocalWorkflowRun } from "./local-workflows.js";
 
 type TaskRecord = { snapshot: ModelTask; fingerprint: string; remote?: RemoteVideo; local?: LocalWorkflowRun };
 type Worker = { controller: AbortController; started: Promise<void>; done: Promise<void> };
@@ -98,8 +98,6 @@ export class ModelTasks {
     }
     async submitLocal(taskId: string, request: LocalWorkflowRequest, target: ModelTaskTarget): Promise<ModelTask> {
         await this.ready;
-        if (this.closing || !this.localWorkflows) throw new LocalWorkflowAdmissionError("MODEL_UNAVAILABLE");
-        if (target.page !== "canvas" || !target.slotId) throw new LocalWorkflowAdmissionError("MODEL_CONFIG_MISSING");
         const fingerprint = createHash("sha256").update(JSON.stringify(["local-workflow", request, target])).digest("hex");
         const opening = this.opening.get(taskId);
         if (opening) await opening;
@@ -109,12 +107,18 @@ export class ModelTasks {
                 if (!existing.value.local || existing.value.fingerprint !== fingerprint) throw new ModelExecutionError("MODEL_TASK_CONFLICT");
                 return existing.value.snapshot;
             }
+            if (this.closing || !this.localWorkflows) throw new LocalWorkflowAdmissionError("MODEL_UNAVAILABLE");
+            if (target.page !== "canvas") throw new LocalWorkflowAdmissionError("MODEL_CONFIG_MISSING");
             let local: LocalWorkflowRun;
             try { local = await this.localWorkflows!.prepare(request); }
             catch (error) {
                 // No task record or remote request exists at this point.
                 if (error instanceof ModelExecutionError) throw new LocalWorkflowAdmissionError(error.code, error.detail);
                 throw new LocalWorkflowAdmissionError("MODEL_CONFIG_MISSING", "工作流配置无法解析，请刷新");
+            }
+            if (!validLocalTarget(target, request, local.plan.output.kind)) {
+                this.localWorkflows.releasePreparation(local.runId);
+                throw new LocalWorkflowAdmissionError("MODEL_CONFIG_MISSING", "工作流输出与画布目标不匹配");
             }
             const createdAt = Date.now();
             const snapshot: ModelTask = { taskId, action: local.plan.output.kind, status: "running", model: request.workflowId, target, createdAt, updatedAt: createdAt, revision: randomUUID() };

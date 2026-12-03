@@ -1,3 +1,5 @@
+import type { NativeWorkflowRequest } from "@infinite-canvas/shared/local-workflow";
+import { buildNativeWorkflowRequest, resolveNativeWorkflow } from "@workbench/lib/canvas/native-workflow-request";
 import { computeMediaSize, inferMediaScale } from "@workbench/lib/media-size";
 import { commitHostTransaction } from "@workbench/lib/canvas/host-transaction";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from "react";
@@ -316,9 +318,10 @@ export function useNodeGeneration(session: CanvasSession, { setDialogNodeId, cap
     useEffect(() => {
         if (models.tasks) {
             for (const node of nodesRef.current) {
-                const bindings = node.metadata?.tasks?.filter((binding) => isCanvasTaskBinding(projectId, node, binding));
+                const bindings = node.metadata?.tasks?.filter((binding) => !binding.waitingStopped && isCanvasTaskBinding(projectId, node, binding));
                 if (!bindings?.length) continue;
                 const controller = startGenerationRequest(node.id, bindings[0].sourceId);
+                generationRequestsRef.current.get(node.id)!.local = Boolean(bindings[0].local);
                 void task.restore({ ...node, metadata: { ...node.metadata, tasks: bindings } }, controller).catch((error) => {
                     if (!controller.signal.aborted) toast.error(generationErrorMessage(error), workbenchMessageOptions.error);
                 }).finally(() => finishGenerationRequest(node.id, controller));
@@ -346,6 +349,37 @@ export function useNodeGeneration(session: CanvasSession, { setDialogNodeId, cap
     }, [session]);
 
 
+    const generateLocal = useCallback(async (
+        node: CanvasNodeData, mode: CanvasNodeGenerationMode, prompt: string, command: CommandContext,
+        saved?: NativeWorkflowRequest, slotId?: string,
+    ) => {
+        if (!(mode === "image" && node.type === CanvasNodeType.Image || mode === "video" && node.type === CanvasNodeType.Video)) {
+            throw new ModelExecutionError("MODEL_CONFIG_MISSING", "此命令不支持当前本地工作流。");
+        }
+        if (!models.localWorkflows || !models.tasks) {
+            throw new ModelExecutionError("MODEL_UNAVAILABLE", "本地工作流需要在本地工作台执行。");
+        }
+        if (node.metadata?.tasks?.length || generationRequestsRef.current.has(node.id)) {
+            throw new ModelExecutionError("MODEL_TASK_CONFLICT", "请查询原任务，确认结果后再生成。");
+        }
+        const context = saved ? undefined : buildNodeGenerationContext(node.id, nodesRef.current, connectionsRef.current, prompt, command.scope, true);
+        const controller = startGenerationRequest(node.id, node.id, node.id, new AbortController(), AbortSignal.any([command.signal, ...(context ? [context.signal] : [])]));
+        generationRequestsRef.current.get(node.id)!.local = true;
+        setRunningNodeId(node.id);
+        try {
+            const catalog = await models.localWorkflows.catalog(controller.signal);
+            const current = nodesRef.current.find(entry => entry.id === node.id);
+            if (!current || slotId !== undefined && !current.metadata?.images?.some(image => image.id === slotId)) throw new ModelExecutionError("MODEL_TASK_CANCELLED");
+            if (saved) resolveNativeWorkflow(catalog, mode, saved.workflowId, saved.revision);
+            const request = saved ?? buildNativeWorkflowRequest(catalog, mode, node.metadata!.localWorkflow!, context!);
+            const applied = await task.submitLocal(node.id, mode, request, controller.signal, mode === "image" ? slotId ?? nanoid() : undefined);
+            controller.signal.throwIfAborted();
+            if (!applied) throw new ModelExecutionError("MODEL_FAILED", nodesRef.current.find(entry => entry.id === node.id)?.metadata?.errorDetails);
+        } finally {
+            if (finishGenerationRequest(node.id, controller)) setRunningNodeId(current => current === node.id ? null : current);
+        }
+    }, [finishGenerationRequest, startGenerationRequest, task.submitLocal]);
+
     const handleGenerateNode = useCallback(
         async (nodeId: string, mode: CanvasNodeGenerationMode, prompt: string, commandContext: CommandContext) => {
             const commitCanvas = (ops: CanvasDocumentOp[], nodeIds?: string[]) => commitHostTransaction(commandContext.canvas!, ops, nodeIds ? { selection: { nodeIds, connectionId: null } } : undefined);
@@ -353,6 +387,10 @@ export function useNodeGeneration(session: CanvasSession, { setDialogNodeId, cap
             if (!sourceNode) throw new PluginError("PLUGIN_NOT_FOUND");
             const definition = getNodeDefinition(sourceNode.type);
             if ((definition?.useBuiltinPanel && definition.useBuiltinPanel.mode !== mode) || sourceNode.type === CanvasNodeType.Group) throw new PluginError("PLUGIN_OPERATION_FAILED");
+            if (sourceNode.metadata?.tasks?.some(binding => binding.local)) {
+                throw new ModelExecutionError("MODEL_TASK_CONFLICT", "请查询原任务，确认结果后再生成。");
+            }
+            if (sourceNode.metadata?.localWorkflow?.enabled) return generateLocal(sourceNode, mode, prompt, commandContext);
             const generationConfig = buildGenerationConfig(effectiveConfig, sourceNode, mode);
             if (!isAiConfigReady(generationConfig, generationConfig.model)) {
                 openConfigDialog(true, "builtin:channels", generationConfig.model);
@@ -522,7 +560,7 @@ export function useNodeGeneration(session: CanvasSession, { setDialogNodeId, cap
 
                 if (mode === "video") {
                     const metadata = {
-                        webVideoSubmissionId, webVideoTask: undefined, model: generationConfig.model, size: generationConfig.size,
+                        webVideoSubmissionId, webVideoTask: undefined, localWorkflowRequest: undefined, model: generationConfig.model, size: generationConfig.size,
                         seconds: generationConfig.videoSeconds, vquality: generationConfig.vquality, generateAudio: generationConfig.videoGenerateAudio,
                         watermark: generationConfig.videoWatermark, videoMode: generationConfig.videoMode, references: generationReferences(generationContext),
                     };
@@ -636,7 +674,7 @@ export function useNodeGeneration(session: CanvasSession, { setDialogNodeId, cap
                 if (finishGenerationRequest(nodeId, controller)) setRunningNodeId((current) => current === nodeId ? null : current);
             }
         },
-        [applyImageResult, capturePanel, completeAudioNodeTask, completeVideoNodeTask, effectiveConfig, finishGenerationRequest, isAiConfigReady, openConfigDialog, startGenerationRequest],
+        [applyImageResult, capturePanel, completeAudioNodeTask, completeVideoNodeTask, effectiveConfig, finishGenerationRequest, generateLocal, isAiConfigReady, openConfigDialog, startGenerationRequest],
     );
 
     const handleRetryNode = useCallback(
@@ -646,16 +684,31 @@ export function useNodeGeneration(session: CanvasSession, { setDialogNodeId, cap
             if (retryTarget.kind === "tasks") {
                 if (generationRequestsRef.current.has(node.id)) throw new PluginError("PLUGIN_INACTIVE");
                 const controller = startGenerationRequest(node.id, retryTarget.bindings[0].sourceId, node.id, new AbortController(), commandContext.signal);
+                generationRequestsRef.current.get(node.id)!.local = Boolean(retryTarget.bindings[0].local);
+                setRunningNodeId(node.id);
                 try {
                     const restored = await task.restore({ ...node, metadata: { ...node.metadata, tasks: retryTarget.bindings } }, controller, true);
                     controller.signal.throwIfAborted();
                     if (!restored) throw new PluginError("PLUGIN_OPERATION_FAILED");
-                } finally { finishGenerationRequest(node.id, controller); }
+                } finally {
+                    if (finishGenerationRequest(node.id, controller)) setRunningNodeId(current => current === node.id ? null : current);
+                }
                 return;
             }
             if (retryTarget.kind === "video") {
                 await pollVideoNodeTask(node, false, commandContext.signal);
                 return;
+            }
+            if (node.metadata?.tasks?.some(binding => binding.local)) {
+                throw new ModelExecutionError("MODEL_TASK_CONFLICT", "请查询原任务，确认结果后再生成。");
+            }
+            const localSlot = node.type === CanvasNodeType.Image
+                ? node.metadata?.images?.find(image => image.id === (imageId ?? node.metadata?.primaryImageId))
+                : undefined;
+            const localSnapshot = localSlot?.localWorkflowRequest ?? (node.type === CanvasNodeType.Video ? node.metadata?.localWorkflowRequest : undefined);
+            if (localSnapshot || node.metadata?.localWorkflow?.enabled) {
+                const mode = node.type === CanvasNodeType.Video ? "video" : "image";
+                return generateLocal(node, mode, node.metadata?.composerContent ?? node.metadata?.prompt ?? "", commandContext, localSnapshot, localSlot?.id ?? imageId);
             }
             if (node.type === CanvasNodeType.Text && !imageId && (node.metadata?.textCount || 1) > 1) {
                 await handleGenerateNode(node.id, "text", node.metadata?.composerContent ?? node.metadata?.prompt ?? "", commandContext);
@@ -810,7 +863,7 @@ export function useNodeGeneration(session: CanvasSession, { setDialogNodeId, cap
                 if (finishGenerationRequest(node.id, controller)) setRunningNodeId((current) => current === node.id ? null : current);
             }
         },
-        [applyImageResult, completeAudioNodeTask, completeVideoNodeTask, effectiveConfig, finishGenerationRequest, handleGenerateNode, isAiConfigReady, openConfigDialog, pollVideoNodeTask, startGenerationRequest],
+        [applyImageResult, completeAudioNodeTask, completeVideoNodeTask, effectiveConfig, finishGenerationRequest, generateLocal, handleGenerateNode, isAiConfigReady, openConfigDialog, pollVideoNodeTask, startGenerationRequest],
     );
 
 

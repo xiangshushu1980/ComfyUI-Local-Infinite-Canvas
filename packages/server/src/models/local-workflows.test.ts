@@ -785,3 +785,32 @@ test("fixed H3 SaveVideo native HTTP delivery and restart", {timeout:30000,skip:
     console.log("H3_FIXED_HTTP_PASS",JSON.stringify({...f.counts(),uploads:f.uploads.length,bytes:bytes.length}));
     await f.stop(reopened.child);
 });
+
+test("native local target follows resolved output, releases rejected preparation, and reuses task identity", { timeout: 20000 }, async t => {
+    const f = await fixture(t);
+    const host = await f.start();
+    const { slotId: _slot, ...wholeNode } = f.submission.target;
+    const request = { ...f.submission.request, entryPoint: "native" };
+    const submit = (workflowId: string, target: object) => host.request(f.route, {
+        ...f.submission, request: { ...request, workflowId }, target,
+    });
+    for (const [workflowId, target] of [
+        ["fixture-only", wholeNode], ["fixture-video", f.submission.target],
+        ["fixture-video", { ...wholeNode, sourceId: "foreign" }],
+    ] as const) {
+        const rejected = await submit(workflowId, target);
+        assert.equal(rejected.status, 400);
+        assert.equal((await rejected.json()).admitted, false);
+        assert.equal((await host.request("/api/models/task/" + f.submission.taskId)).status, 404);
+    }
+    assert.equal(f.counts().prompts, 0);
+    const accepted = await submit("fixture-video", wholeNode);
+    assert.equal(accepted.status, 202, await accepted.clone().text());
+    f.complete();
+    const done = await f.until(() => f.snapshot(host), task => task.status === "completed");
+    assert.deepEqual(done.target, wholeNode);
+    assert.equal(done.result.collection, "media");
+    assert.equal((await submit("fixture-video", wholeNode)).status, 202);
+    assert.equal(f.counts().prompts, 1);
+    await f.stop(host.child);
+});

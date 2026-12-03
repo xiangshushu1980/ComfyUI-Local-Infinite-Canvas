@@ -1,3 +1,6 @@
+import { ModelExecutionError } from "@infinite-canvas/shared/model-http";
+import { CanvasLocalWorkflowSettings, useNativeWorkflowCatalog } from "./canvas-local-workflow-settings";
+import { reconcileNativeValues } from "@infinite-canvas/shared/local-workflow";
 import { useEffect, useState } from "react";
 import { ArrowUp, LoaderCircle, Maximize2, Square } from "lucide-react";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
@@ -20,9 +23,9 @@ import { CanvasVideoSettingsPopover } from "./canvas-video-settings-popover";
 import { CanvasTextSettingsPopover } from "./canvas-text-settings-popover";
 import { type CanvasGenerationMode, type CanvasNodeData } from "@infinite-canvas/shared/canvas/schema/canvas";
 import type { CanvasNodeContext, ReadonlyCanvasNode } from "@infinite-canvas/plugin-sdk";
-import { canvasApply, nodeGenerate, nodeStop } from "@infinite-canvas/plugin-sdk/builtin";
+import { canvasApply, nodeGenerate, nodeRetry, nodeStop } from "@infinite-canvas/plugin-sdk/builtin";
 import { hostActions } from "@workbench/lib/canvas/host-actions";
-import { getPluginErrorMessage } from "@infinite-canvas/shared/plugins";
+import { getPluginErrorMessage, PluginError } from "@infinite-canvas/shared/plugins";
 import { buildNodeMentionReferences } from "@workbench/lib/canvas/canvas-resource-references";
 import { applyNodeConfigPatch } from "@workbench/lib/canvas/canvas-node-factory";
 import { isNodeGenerationStopped } from "@workbench/lib/canvas/confirm-node-stop";
@@ -44,16 +47,25 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
     const globalConfig = useEffectiveConfig();
     const openConfigDialog = useConfigStore((state) => state.openConfigDialog);
     const theme = canvasThemes[useThemeStore((state) => state.theme)];
+    const nativeKind = (mode === "image" || mode === "video") && node.type === mode ? mode : undefined;
+    const selection = nativeKind ? node.metadata?.localWorkflow : undefined;
+    const local = selection?.enabled ? selection : undefined;
+    const catalog = useNativeWorkflowCatalog(nativeKind, local);
+    const pendingLocal = node.metadata?.tasks?.some(task => task.local);
+    const lastLocal = mode === "video" ? node.metadata?.localWorkflowRequest : node.metadata?.images?.find(image => image.id === node.metadata?.primaryImageId)?.localWorkflowRequest;
     const fixedRatio = mode === "image" ? getNodeDefinition(node.type)?.useBuiltinPanel?.imageAspectRatio : undefined;
-    const nodeConfig = buildNodeConfig(globalConfig, node, mode);
-    // 固定宽高比的节点只保留分辨率选择，尺寸统一按该比例换算，一次生成一张。
-    const config = fixedRatio ? { ...nodeConfig, size: computeMediaSize(inferMediaScale(nodeConfig.size) === "auto" ? "2k" : inferMediaScale(nodeConfig.size), fixedRatio), count: "1" } : nodeConfig;
+    const nodeConfig = local ? globalConfig : buildNodeConfig(globalConfig, node, mode);
+    const config = !local && fixedRatio ? { ...nodeConfig, size: computeMediaSize(inferMediaScale(nodeConfig.size) === "auto" ? "2k" : inferMediaScale(nodeConfig.size), fixedRatio), count: "1" } : nodeConfig;
     const hasTextContent = mode === "text" && Boolean(node.metadata?.content);
     const hasImageContent = mode === "image" && Boolean(node.metadata?.storageKey || node.metadata?.content);
     const canUseReferences = mentionReferences.some((reference) => reference.nodeId !== node.id && (mode === "audio" ? reference.kind === "text" : mode !== "text" || reference.kind === "text" || reference.kind === "image"));
     const [prompt, setPrompt] = useState(node.metadata?.composerContent ?? node.metadata?.prompt ?? "");
     const [expanded, setExpanded] = useState(false);
-    const report = (error: unknown) => { if (!ctx.scope.signal.aborted) void toast.error(getPluginErrorMessage(error), workbenchMessageOptions.error); };
+    const report = (error: unknown, native = false) => {
+        if (ctx.scope.signal.aborted) return;
+        const cause = error instanceof PluginError ? error.cause : error;
+        void toast.error(native && cause instanceof ModelExecutionError ? cause.message : getPluginErrorMessage(error), workbenchMessageOptions.error);
+    };
     const onConfigChange = (nodeId: string, patch: Partial<CanvasNodeData["metadata"]>) => {
         const current = ctx.getNode(nodeId);
         if (!current) return;
@@ -61,6 +73,20 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
         const size = next.width !== current.width || next.height !== current.height ? { width: next.width, height: next.height, position: next.position } : undefined;
         void ctx.commands.execute(canvasApply, { ops: [{ type: "update_node", id: nodeId, metadata: patch, patch: size }] }, { scope: ctx.scope }).catch(report);
     };
+    const chooseOnline = (model: string) => onConfigChange(node.id, {
+        model, ...(selection && { localWorkflow: { ...selection, enabled: false } }),
+    });
+    const additional = nativeKind && (catalog.options.length > 0 || local) ? {
+        options: catalog.options.map(item => ({ id: item.id, label: item.nativeGeneration!.label })),
+        selected: local ? { id: local.workflowId, label: catalog.descriptor?.nativeGeneration?.label ?? local.workflowId } : undefined,
+        onChange: (id: string) => {
+            const descriptor = catalog.options.find(item => item.id === id);
+            if (!descriptor) return;
+            onConfigChange(node.id, { localWorkflow: selection?.workflowId === id
+                ? { ...selection, enabled: true }
+                : { enabled: true, workflowId: id, revision: descriptor.revision, values: reconcileNativeValues(descriptor.parameters, {}).values } });
+        },
+    } : undefined;
     const onStartReferenceSelection = (nodeId: string) => { void hostActions.nodeSelectReferences({ nodeId }, ctx.scope.signal).catch(report); };
     const onDisconnectReference = (fromNodeId: string, toNodeId: string) => {
         const ids = ctx.getConnections().filter((edge) => edge.fromNodeId === fromNodeId && edge.toNodeId === toNodeId).map((edge) => edge.id);
@@ -80,9 +106,9 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
 
     const submit = () => {
         const text = prompt;
-        if ((!text && !canUseReferences) || isRunning) return;
+        if ((!text && !canUseReferences) || isRunning || pendingLocal) return;
         void ctx.commands.execute(nodeGenerate, { nodeId: node.id, mode, prompt: text }, { scope: ctx.scope }).catch((error) => {
-            if (!isNodeGenerationStopped(error)) report(error);
+            if (!isNodeGenerationStopped(error)) report(error, Boolean(local || pendingLocal || lastLocal));
         });
     };
 
@@ -90,7 +116,7 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
         setExpanded(true);
     };
 
-    const promptPlaceholder = ({ "image": "描述要生成的图片内容", "video": "描述要生成的视频内容", "audio": "描述要生成的音频内容", "text": "请输入你想要生成的文本内容", "editImage": "请输入你想要把这张图修改成什么", "editText": "请输入你想要将本段文本修改成什么" } as Record<string, string>)[mode === "image" && hasImageContent ? "editImage" : mode === "text" && hasTextContent ? "editText" : mode];
+    const promptPlaceholder = ({ "image": "描述要生成的图片内容", "video": "描述要生成的视频内容", "audio": "描述要生成的音频内容", "text": "请输入你想要生成的文本内容", "editImage": "请输入你想要把这张图修改成什么", "editText": "请输入你想要将本段文本修改成什么" } as Record<string, string>)[mode === "image" && hasImageContent && !local ? "editImage" : mode === "text" && hasTextContent ? "editText" : mode];
 
     return (
         <div
@@ -120,8 +146,8 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
                     <CanvasPromptLibrary onSelect={updatePrompt} />
                     {mode === "image" ? (
                         <>
-                            <ModelPicker config={config} value={config.model} onChange={(model) => onConfigChange(node.id, { model })} capability="image" onMissingConfig={() => openConfigDialog(true)} className="max-w-[190px]" />
-                            <CanvasImageSettingsPopover
+                            <ModelPicker config={config} value={local ? node.metadata?.model : config.model} onChange={chooseOnline} additional={additional} capability="image" onMissingConfig={() => openConfigDialog(true)} className="max-w-[190px]" />
+                            {local ? <CanvasLocalWorkflowSettings selection={local} catalog={catalog} onChange={localWorkflow => onConfigChange(node.id, { localWorkflow })} /> : <CanvasImageSettingsPopover
                                 config={config}
                                 fixedRatio={fixedRatio}
                                 placement="topLeft"
@@ -129,12 +155,12 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
                                 onConfigChange={(key, value) => onConfigChange(node.id, key === "count" ? { count: Number(value) || 1 } : { [key]: value })}
                                 onMissingConfig={() => openConfigDialog(true)}
                                 onOpenChange={onImageSettingsOpenChange}
-                            />
+                            />}
                         </>
                     ) : mode === "video" ? (
                         <>
-                            <ModelPicker config={config} value={config.model} onChange={(model) => onConfigChange(node.id, { model })} capability="video" onMissingConfig={() => openConfigDialog(true)} className="max-w-[190px]" />
-                            <CanvasVideoSettingsPopover config={config} buttonClassName="!h-10 !max-w-[220px] !justify-start !rounded-full !px-3" onConfigChange={(key, value) => onConfigChange(node.id, videoConfigPatch(key, value))} />
+                            <ModelPicker config={config} value={local ? node.metadata?.model : config.model} onChange={chooseOnline} additional={additional} capability="video" onMissingConfig={() => openConfigDialog(true)} className="max-w-[190px]" />
+                            {local ? <CanvasLocalWorkflowSettings selection={local} catalog={catalog} onChange={localWorkflow => onConfigChange(node.id, { localWorkflow })} /> : <CanvasVideoSettingsPopover config={config} buttonClassName="!h-10 !max-w-[220px] !justify-start !rounded-full !px-3" onConfigChange={(key, value) => onConfigChange(node.id, videoConfigPatch(key, value))} />}
                         </>
                     ) : mode === "audio" ? (
                         <>
@@ -151,16 +177,16 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
                 <Button
                     type="button" variant={isRunning ? "destructive" : "default"}
                     className="h-10 min-w-16 shrink-0 rounded-full px-3"
-                    disabled={!isRunning && !prompt && !canUseReferences}
+                    disabled={!isRunning && (pendingLocal || !prompt && !canUseReferences)}
                     onClick={() => (isRunning ? void ctx.commands.execute(nodeStop, { nodeId: node.id, confirm: true }, { scope: ctx.scope }).catch(report) : submit())}
-                    aria-label={(isRunning ? "停止生成" : "生成")}
+                    aria-label={isRunning ? pendingLocal || local ? "停止等待" : "停止生成" : "生成"}
                 >
                     <span className="flex items-center gap-1.5">
                         {isRunning ? (
                             <>
                                 <LoaderCircle className="size-4 animate-spin" />
                                 <Square className="size-3.5 fill-current" />
-                                <span className="text-xs font-medium">停止</span>
+                                <span className="text-xs font-medium">{pendingLocal || local ? "停止等待" : "停止"}</span>
                             </>
                         ) : (
                             <ArrowUp className="size-4" />
@@ -168,6 +194,12 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
                     </span>
                 </Button>
             </div>
+            {((local && catalog.status) || (pendingLocal && node.metadata?.errorDetails)) && <p role="status" className="mt-2 text-xs text-muted-foreground">{pendingLocal && node.metadata?.errorDetails || catalog.status}</p>}
+            {!isRunning && (pendingLocal || lastLocal) && <Button type="button" variant="ghost" size="sm" className="mt-1" onClick={() => {
+                void ctx.commands.execute(nodeRetry, { nodeId: node.id }, { scope: ctx.scope }).catch(error => {
+                    if (!isNodeGenerationStopped(error)) report(error, Boolean(local || pendingLocal || lastLocal));
+                });
+            }}>{pendingLocal ? "查询原任务" : "按上次参数重跑"}</Button>}
             <CanvasDialog title="编辑提示词" open={expanded} width={760} onClose={() => setExpanded(false)}>
                 <div data-canvas-no-zoom className="pt-2" onWheelCapture={(event) => event.stopPropagation()}>
                     <CanvasNodeReferenceBar nodeId={node.id} scope={ctx.scope} nodes={nodes} connectedNodes={connectedNodes} onDisconnect={onDisconnectReference} onStartSelection={(nodeId) => { setExpanded(false); onStartReferenceSelection?.(nodeId); }} />

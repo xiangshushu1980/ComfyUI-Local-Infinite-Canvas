@@ -1,0 +1,98 @@
+import { useQuery } from "@tanstack/react-query";
+import { RefreshCw, SlidersHorizontal } from "lucide-react";
+import {
+    nativeWorkflowOptions, reconcileNativeValues, validWorkflowValue,
+    type NativeWorkflowCatalog, type NativeWorkflowSelection, type WorkflowField, type WorkflowValue,
+} from "@infinite-canvas/shared/local-workflow";
+import { Popover, PopoverContent, PopoverTrigger } from "@infinite-canvas/plugin-sdk/ui/popover";
+import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
+import { models } from "@workbench/services/api/models/runtime";
+
+export function useNativeWorkflowCatalog(kind: "image" | "video" | undefined, selection: NativeWorkflowSelection | undefined) {
+    const query = useQuery({
+        queryKey: ["native-workflow-catalog"],
+        enabled: !!kind && !!models.localWorkflows,
+        queryFn: ({ signal }) => models.localWorkflows!.catalog(signal),
+        retry: false,
+    });
+    const options = kind ? nativeWorkflowOptions(query.data, kind) : [];
+    const descriptor = options.find(item => item.id === selection?.workflowId);
+    return { query, options, descriptor, status: workflowStatus(query.data, descriptor, query.isError, query.isFetching) };
+}
+
+function workflowStatus(
+    catalog: NativeWorkflowCatalog | undefined,
+    descriptor: ReturnType<typeof nativeWorkflowOptions>[number] | undefined,
+    failed: boolean, loading: boolean,
+) {
+    if (!models.localWorkflows) return "本地工作流需要在本地工作台执行。";
+    if (failed) return "无法读取本地工作流目录。";
+    if (!catalog && loading) return "正在读取本地工作流目录…";
+    if (!descriptor) return "所选工作流已停用或不可用。";
+    if (!catalog?.executionAvailable) return "本地工作流执行当前不可用。";
+    if (descriptor.resourceState !== "ready") return descriptor.missingResources.join("；") || "工作流资源未就绪。";
+}
+
+export function CanvasLocalWorkflowSettings({ selection, catalog, onChange }: {
+    selection: NativeWorkflowSelection;
+    catalog: ReturnType<typeof useNativeWorkflowCatalog>;
+    onChange: (selection: NativeWorkflowSelection) => void;
+}) {
+    const { descriptor, status, query } = catalog;
+    const fields = descriptor?.parameters.filter(field => field.key !== "prompt") ?? [];
+    const compatible = reconcileNativeValues(fields, selection.values);
+    const incompatible = [...compatible.incompatible, ...compatible.removed];
+    const changed = descriptor && descriptor.revision !== selection.revision;
+    const promptHelp = descriptor?.parameters.find(field => field.key === "prompt")?.description;
+    const update = (key: string, value?: WorkflowValue) => {
+        const values = { ...selection.values };
+        if (value === undefined) delete values[key];
+        else values[key] = value;
+        onChange({ ...selection, values });
+    };
+
+    return <Popover>
+        <PopoverTrigger asChild>
+            <Button type="button" variant="ghost" className="shrink-0" aria-label="本地工作流参数" title={status}>
+                <SlidersHorizontal className="size-4" />参数
+            </Button>
+        </PopoverTrigger>
+        <PopoverContent data-canvas-no-zoom side="top" className="z-[1200] w-72 space-y-2 overflow-y-auto max-h-[min(65dvh,var(--radix-popover-content-available-height))]"
+            onPointerDown={event => event.stopPropagation()} onMouseDown={event => event.stopPropagation()} onWheel={event => event.stopPropagation()}>
+            <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-medium">本地工作流参数</span>
+                {models.localWorkflows && <Button type="button" variant="ghost" size="icon-sm" aria-label="刷新工作流目录" disabled={query.isFetching} onClick={() => void query.refetch()}>
+                    <RefreshCw className="size-4" />
+                </Button>}
+            </div>
+            {status && <p role="status" className="text-xs text-muted-foreground">{status}</p>}
+            {changed && <p role="status" className="text-xs text-muted-foreground">工作流版本已更新，请确认参数。</p>}
+            {incompatible.length > 0 && <p role="alert" className="text-xs text-destructive">请重设参数 {incompatible.join("、")}</p>}
+            {descriptor && (changed || incompatible.length > 0) && <Button type="button" size="sm" variant="outline" onClick={() => {
+                const reset = reconcileNativeValues(fields, compatible.values);
+                onChange({ ...selection, revision: descriptor.revision, values: reset.values });
+            }}>{incompatible.length ? "重设失效参数并确认" : "保留兼容值并确认"}</Button>}
+            {descriptor?.inputs.map(role => <p key={role.role} className="text-xs text-muted-foreground">{role.label ?? (role.kind === "image" ? "参考图片" : role.role)} {role.min}–{role.max} 张，按引用顺序编号</p>)}
+            {promptHelp && <p className="text-xs text-muted-foreground">{promptHelp}</p>}
+            {fields.map(field => <WorkflowParameter key={field.key} field={field} value={selection.values[field.key] ?? field.default} onChange={value => update(field.key, value)} />)}
+        </PopoverContent>
+    </Popover>;
+}
+
+function WorkflowParameter({ field, value, onChange }: { field: WorkflowField; value?: WorkflowValue; onChange: (value?: WorkflowValue) => void }) {
+    const fieldClass = "w-full rounded border border-input bg-background px-2 py-1 text-sm";
+    const invalid = value !== undefined && !validWorkflowValue(field, value);
+    return <label className="block space-y-1 text-xs">
+        <span>{field.label ?? field.key}</span>
+        {field.type === "select" ? <select className={fieldClass} value={field.options?.indexOf(value!) ?? -1}
+            onChange={event => onChange(field.options?.[Number(event.target.value)])} aria-invalid={invalid}>
+            <option value={-1} disabled>请选择</option>
+            {field.options?.map((option, index) => <option value={index} key={index}>{String(option)}</option>)}
+        </select> : field.type === "boolean" ? <input type="checkbox" className="ml-2" checked={value === true} onChange={event => onChange(event.target.checked)} />
+            : field.type === "textarea" ? <textarea className={fieldClass} value={String(value ?? "")} onChange={event => onChange(event.target.value)} aria-invalid={invalid} />
+            : <input className={fieldClass} value={String(value ?? "")} type={field.type} min={field.min} max={field.max} step={field.step ?? "any"}
+                onChange={event => onChange(field.type === "number" ? event.target.value === "" ? undefined : event.target.valueAsNumber : event.target.value)}
+                aria-invalid={invalid} />}
+        {field.description && <span className="block text-muted-foreground">{field.description}</span>}
+    </label>;
+}

@@ -1235,11 +1235,11 @@ function InfiniteCanvasPage({ project, session }: { project: CanvasProject; sess
                     </div>
                 </CanvasDialog>
 
-                {stopConfirmation && <CanvasDialog key={stopConfirmation.id} title="停止生成？" description="当前生成请求会被中断，已经生成完成的内容会保留。" open onClose={stopConfirmation.cancel}>
+                {stopConfirmation && <CanvasDialog key={stopConfirmation.id} title={stopConfirmation.waitingOnly ? "停止等待？" : "停止生成？"} description={stopConfirmation.waitingOnly ? "已提交的本地任务会继续运行，可以查询原任务。" : "当前生成请求会被中断，已经生成完成的内容会保留。"} open onClose={stopConfirmation.cancel}>
                     <footer className="mt-3 flex justify-end gap-2">
-                        <Button type="button" variant="outline" size="sm" data-cancel disabled={stopConfirmation.pending} onClick={stopConfirmation.cancel}>继续生成</Button>
+                        <Button type="button" variant="outline" size="sm" data-cancel disabled={stopConfirmation.pending} onClick={stopConfirmation.cancel}>{stopConfirmation.waitingOnly ? "继续等待" : "继续生成"}</Button>
                         <Button type="button" variant="destructive" size="sm" aria-busy={stopConfirmation.pending} disabled={stopConfirmation.pending} onClick={() => void stopConfirmation.accept()}>
-                            {stopConfirmation.pending && <LoaderCircle className="size-4 animate-spin" />}停止
+                            {stopConfirmation.pending && <LoaderCircle className="size-4 animate-spin" />}{stopConfirmation.waitingOnly ? "停止等待" : "停止"}
                         </Button>
                     </footer>
                 </CanvasDialog>}

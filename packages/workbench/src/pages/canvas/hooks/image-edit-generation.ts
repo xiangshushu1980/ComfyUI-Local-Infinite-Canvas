@@ -53,6 +53,9 @@ export function createImageEditCommands(generation: ImageEditGeneration) {
         const mask = "maskDataUrl" in input ? input : undefined;
         const generate = mask ? mask.generate : true;
         const { node, resource } = source(nodeId, context);
+        if (generate && (node.metadata?.localWorkflow?.enabled || node.metadata?.tasks?.some(task => task.local))) {
+            throw new ModelExecutionError("MODEL_CONFIG_MISSING", "本地工作流不支持此图片编辑命令，请主动切换到线上模型。");
+        }
         const config = generate ? { ...buildGenerationConfig(generation.getConfig(), node, "image"), count: "1", ...(mask ? { size: node.metadata?.size || "auto" } : {}) } : undefined;
         if (config && !useConfigStore.getState().isAiConfigReady(config, config.model)) {
             const settings = useConfigStore.getState();

@@ -9,6 +9,28 @@ export const nativeWorkflowSelectionSchema=z.object({
 }).strict();
 export type NativeWorkflowSelection=z.infer<typeof nativeWorkflowSelectionSchema>;
 
+export const localWorkflowInputSchema = z.object({
+    kind: z.enum(["image", "video", "audio"]),
+    role: identifier,
+    collection: z.enum(["images", "media"]),
+    key: identifier,
+}).strict();
+export const localWorkflowRequestSchema = z.object({
+    workflowId: identifier,
+    revision: identifier,
+    entryPoint: z.literal("native").optional(),
+    parameters: z.record(z.unknown()).default({}),
+    inputs: z.array(localWorkflowInputSchema).default([]),
+}).strict();
+export type LocalWorkflowRequest = z.infer<typeof localWorkflowRequestSchema>;
+
+export const nativeWorkflowRequestSchema = localWorkflowRequestSchema.extend({
+    entryPoint: z.literal("native"),
+    parameters: z.record(workflowValueSchema),
+    inputs: z.array(localWorkflowInputSchema),
+});
+export type NativeWorkflowRequest = z.infer<typeof nativeWorkflowRequestSchema>;
+
 export type WorkflowField={
     key:string;label?:string;description?:string;type:"number"|"text"|"textarea"|"select"|"boolean";
     default?:WorkflowValue;min?:number;max?:number;step?:number;options?:WorkflowValue[];required?:boolean;
@@ -17,7 +39,7 @@ export type WorkflowRole={role:string;kind:"image"|"video"|"audio";min:number;ma
 export type NativeWorkflowDescriptor={
     id:string;revision:string;label:string;description:string;
     nativeGeneration?:{enabled:boolean;kind:"image"|"video";label:string};
-    parameters:WorkflowField[];inputs:WorkflowRole[];
+    parameters:WorkflowField[];inputs:WorkflowRole[];promptFormat?:"h3-ref2va";
     output:{kind:"image"|"video";nodeId:string;field:string};
     loras:string[];resourceState:"unknown"|"ready"|"missing";missingResources:string[];configurationError?:string;
 };
@@ -51,4 +73,17 @@ export function reconcileNativeValues(fields:readonly WorkflowField[],previous:R
     }
     for(const key of Object.keys(previous))if(key!=="prompt"&&!fields.some(f=>f.key===key))removed.push(key);
     return {values,incompatible,removed};
+}
+
+const h3PromptSections = ["subject_definitions", "summary", "retention_analysis", "detailed_description", "overall_soundscape", "non_diegetic_music"];
+const h3Headings = new RegExp("^(" + h3PromptSections.join("|") + "):\\s*", "gm");
+
+export function h3PromptIssue(prompt: string, referenceCount: number) {
+    const headings = [...prompt.matchAll(h3Headings)].map(match => match[1]);
+    if (headings.join("|") !== h3PromptSections.join("|")) return "H3 Ref2VA 需要六段式有序提示词";
+    const indices = [...prompt.matchAll(/<Picture (\d+)>/g)].map(match => Number(match[1]));
+    if (indices.some(index => !Number.isSafeInteger(index) || index < 1 || index > referenceCount)) return "提示词包含越界参考图编号";
+    for (let index = 1; index <= referenceCount; index++) {
+        if (!indices.includes(index)) return `提示词缺少有序参考图 <Picture ${index}>`;
+    }
 }

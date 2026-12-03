@@ -6,7 +6,7 @@ export function isNodeGenerationStopped(error: unknown) {
     return error instanceof PluginError && error.code === "PLUGIN_OPERATION_FAILED" && error.cause instanceof DOMException && error.cause.name === "AbortError" && error.cause.message === "task-stop";
 }
 
-export type NodeStopConfirmation = { accept: () => Promise<void>; cancel: () => void };
+export type NodeStopConfirmation = { accept: () => Promise<void>; cancel: () => void; waitingOnly: boolean };
 
 export async function confirmNodeStop(present: (confirmation: NodeStopConfirmation) => () => void, signal: AbortSignal, requests: ReadonlyMap<string, CanvasGenerationRequest>, nodeId: string, stop: (controllers: ReadonlySet<AbortController>) => Promise<void>) {
     signal.throwIfAborted();
@@ -16,6 +16,7 @@ export async function confirmNodeStop(present: (confirmation: NodeStopConfirmati
     const receipt = Promise.withResolvers<void>();
     let decided = false;
     const dismiss = present({
+        waitingOnly: original.every(item => item.local),
         accept: async () => {
             if (decided) return;
             decided = true;

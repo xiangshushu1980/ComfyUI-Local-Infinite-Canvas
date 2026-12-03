@@ -72,6 +72,7 @@ export type MediaAssetInput = {
     height: number;
     bytes: number;
     mimeType: string;
+    durationMs?: number;
     title?: string;
     source?: string;
     folderId?: string;
@@ -115,7 +116,7 @@ async function registerMediaAssetOnce(input: MediaAssetInput): Promise<string | 
         title: input.title?.trim() || (input.kind === "image" ? "画布图片" : input.kind === "video" ? "画布视频" : "画布音频"),
         coverUrl: "", source: input.source ?? "上传",
         ...(input.folderId && { folderId: input.folderId }),
-        ...(input.metadata && { metadata: input.metadata }),
+        ...(input.metadata || input.durationMs !== undefined ? { metadata: { ...input.metadata, ...(input.durationMs !== undefined && { durationMs: input.durationMs }) } } : {}),
     };
     const asset: GeneratedAsset = input.kind === "image"
         ? { ...common, kind: "image", data: { storageKey: input.storageKey, dataUrl: input.url, width: input.width, height: input.height, bytes: input.bytes, mimeType: input.mimeType } }

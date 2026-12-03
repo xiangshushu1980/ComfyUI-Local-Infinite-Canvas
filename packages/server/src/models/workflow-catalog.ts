@@ -22,7 +22,7 @@ function publication(id:string,kind:"image"|"video",raw:unknown):NativeGeneratio
     if(p.kind!==kind||!["image-qwen21:t2i","h3-fast-v1"].includes(id))throw invalid("工作流原生发布用途不匹配");
     return p;
 }
-type Descriptor = { configurationError?:string; nativeGeneration?:NativeGeneration; id: string; revision: string; label: string; description: string; parameters: Field[]; inputs: Role[]; output: LocalWorkflowPlan["output"]; loras: string[]; resourceState: "unknown" | "ready" | "missing"; missingResources: string[] };
+type Descriptor = { promptFormat?:"h3-ref2va"; configurationError?:string; nativeGeneration?:NativeGeneration; id: string; revision: string; label: string; description: string; parameters: Field[]; inputs: Role[]; output: LocalWorkflowPlan["output"]; loras: string[]; resourceState: "unknown" | "ready" | "missing"; missingResources: string[] };
 const H3_IDS = new Set(["video-h3-t2v-novdn","video-h3-frames-novdn","video-h3-ref2va-novdn"]);
 type Entry = { descriptor: Descriptor; entry?: RegistryEntry; mode: string; free?: FreePlan; fixed?:FixedWorkflow };
 function invalidEntry(id:string,kind:"image"|"video",label:string,error:unknown):Entry{
@@ -225,7 +225,7 @@ export function createWorkflowCatalog(options:{directory:string; objectInfo?:()=
                 }
                 if(!info.LoadImage)missingResources.push("节点 LoadImage");
             }
-            out.push({fixed,mode:"fixed",descriptor:{id:def.id,revision:fixed.revision,nativeGeneration:publication(def.id,"video",def.nativeGeneration),label:"H3 PDD8 快车道（图像参考）",description:def.description,parameters:fixed.fields.map(p=>fieldSchema.parse(p)),inputs:[{role:"reference",kind:"image",min:def.references.minimum??0,max:def.references.maximum}],output:{kind:"video",nodeId:def.output.node,field:def.output.field},loras:[],resourceState:info?(missingResources.length?"missing":"ready"):"unknown",missingResources}});
+            out.push({fixed,mode:"fixed",descriptor:{id:def.id,revision:fixed.revision,nativeGeneration:publication(def.id,"video",def.nativeGeneration),label:"H3 PDD8 快车道（图像参考）",description:def.description,promptFormat:def.parameters.prompt.format,parameters:fixed.fields.map(p=>fieldSchema.parse(p)),inputs:[{role:"reference",kind:"image",min:def.references.minimum??0,max:def.references.maximum}],output:{kind:"video",nodeId:def.output.node,field:def.output.field},loras:[],resourceState:info?(missingResources.length?"missing":"ready"):"unknown",missingResources}});
         }
         }catch(e){out.push(invalidEntry("h3-fast-v1","video","H3 PDD8 快车道（图像参考）",e))}
         if(options.free){
@@ -258,6 +258,9 @@ export function createWorkflowCatalog(options:{directory:string; objectInfo?:()=
             const {entry,descriptor,mode}=item;
             if(descriptor.resourceState==="unknown")throw invalid(descriptor.missingResources.join("；")||"ComfyUI 资源状态未知，请刷新");
             if(descriptor.resourceState==="missing")throw invalid("缺少工作流资源："+descriptor.missingResources.join("；"));
+            if (request.entryPoint === "native" && Object.keys(request.parameters).some(key => !descriptor.parameters.some(field => field.key === key))) {
+                throw invalid("存在未登记的原生工作流参数");
+            }
             const values=normalize(descriptor.parameters,request.parameters);
             if(mode==="outpaint"){
                 if(["left","top","right","bottom"].every(k=>values[k]===0))throw invalid("至少扩展一个方向");

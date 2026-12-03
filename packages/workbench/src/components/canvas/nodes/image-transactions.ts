@@ -34,7 +34,10 @@ export function buildImageSlotSelection(node: ReadonlyCanvasNode, slotId: string
 export function buildImageSlotRemoval(node: ReadonlyCanvasNode, slotId: string): CanvasDocumentOp {
     const current = node.metadata?.images;
     if (!current?.some((image) => image.id === slotId)) throw new PluginError("PLUGIN_NOT_FOUND");
-    const images = current.filter((image) => image.id !== slotId).map((image) => ({ ...image }));
+    const images = current.filter((image) => image.id !== slotId).map(image => ({
+        ...image,
+        localWorkflowRequest: image.localWorkflowRequest && { ...image.localWorkflowRequest, inputs: image.localWorkflowRequest.inputs.map(input => ({ ...input })) },
+    }));
     const removedPrimary = (node.metadata?.primaryImageId || current[0]?.id) === slotId;
     return { type: "update_node", id: node.id, metadata: {
         images,
