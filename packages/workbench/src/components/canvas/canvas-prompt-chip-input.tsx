@@ -349,7 +349,13 @@ function serializeNodes(nodes: NodeListOf<ChildNode>) {
         const label = node.dataset.refLabel;
         if (label) result += label;
         else if (node.tagName === "BR") result += "\n";
-        else result += serializeNodes(node.childNodes);
+        else if (node.tagName === "DIV" || node.tagName === "P") {
+            // Chromium wraps pasted/entered lines in blocks; preserve their boundaries and reference chips.
+            if (result && !result.endsWith("\n")) result += "\n";
+            const emptyLine = node.childNodes.length === 1 && node.firstChild instanceof HTMLBRElement;
+            result += emptyLine ? "\n" : serializeNodes(node.childNodes);
+            if (node.nextSibling && !result.endsWith("\n")) result += "\n";
+        } else result += serializeNodes(node.childNodes);
     });
     return result;
 }

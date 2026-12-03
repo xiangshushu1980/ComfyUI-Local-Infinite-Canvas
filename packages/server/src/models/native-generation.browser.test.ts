@@ -56,6 +56,7 @@ async function eventually<T>(action: () => Promise<T>, accept: (value: T) => boo
 test("NG3 browser native generation against isolated host and mocked model HTTP", { skip: !enabled, timeout: 240_000 }, async t => {
     const temp = await mkdtemp(join(tmpdir(), "canvas-ng3-browser-"));
     let closeBrowser: (() => Promise<void>) | undefined;
+    let closing = false;
     const data = join(temp, "workspace");
     const video = await readFile(env.WAR169_NG3_VIDEO!);
     const store = await FsStorage.open(data);
@@ -94,6 +95,7 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
         data, join(temp, "journal"), env.WAR169_UI_DIR!, "http://127.0.0.1:1", "disabled",
     ], { stdio: ["ignore", "pipe", "inherit"] });
     t.after(async () => {
+        closing = true;
         try { await closeBrowser?.(); }
         finally {
             if (child.exitCode === null && child.signalCode === null) {
@@ -126,7 +128,7 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
     const errors: unknown[] = [];
     let revision = "v1", available = true, offline = false, cancelled = 0, channelsPut = 0;
     let mode: "complete" | "reject" | "drop" | "hold" | "bad-result" = "complete";
-    let failAsset = false, holdSave = false;
+    let failAsset = false, holdSave = false, failedAssetReads = 0;
     let savingBinding = false;
     const releaseSave = Promise.withResolvers<void>();
     let expectedApplyKey: string | undefined;
@@ -156,7 +158,7 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
                 return route.continue();
             }
             if (/^\/api\/assets\/(images|media)\//.test(path) && method === "PUT") mediaWrites.push(path);
-            if (failAsset && expectedApplyKey && path.endsWith("/" + expectedApplyKey)) return json({}, 503);
+            if (failAsset && expectedApplyKey && path.endsWith("/" + expectedApplyKey)) { failedAssetReads++; return json({}, 503); }
             if (!path.startsWith("/api/models/")) {
                 if (path === "/api/channels/models" || path.startsWith("/api/network")) return route.abort();
                 return route.continue();
@@ -198,7 +200,8 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
             }
             if (path === "/api/models/task/changes") {
                 const watchers = request.postDataJSON();
-                const changed = await eventually(async () => watchers.map((item: any) => snapshots.get(item.taskId)).find((item: any) => item && watchers.find((w: any) => w.taskId === item.taskId).revision !== item.revision), Boolean, 80000);
+                const changed = await eventually(async () => closing || watchers.map((item: any) => snapshots.get(item.taskId)).find((item: any) => item && watchers.find((w: any) => w.taskId === item.taskId).revision !== item.revision), Boolean, 80000);
+                if (closing) return;
                 return json(changed);
             }
             const [, id, operation] = path.match(/^\/api\/models\/task\/([^/]+)(?:\/([^/]+))?$/) ?? [];
@@ -210,6 +213,7 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
             }
             throw Error("Unexpected model route " + path);
         } catch (error) {
+            if (closing) return;
             errors.push(error);
             return json({ error: { code: "MODEL_UNAVAILABLE" } }, 500);
         }
@@ -236,7 +240,10 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
     const open = async (id: string) => {
         await page.goto(origin + "/canvas/" + projectId);
         await selectNode(id);
-        await button("生成").waitFor();
+        await button("生成").waitFor().catch(async (error: unknown) => {
+            console.log("Reopen diagnostics", id, await page.locator("[data-node-id]").count(), await page.getByRole("button").allTextContents());
+            throw error;
+        });
     };
     console.log("NG3 fixture HOST", origin);
     await open("image-node");
@@ -282,7 +289,10 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
     mode = "drop";
     await ui.generate();
     const lost = (await ui.waitPost(2))!;
-    await ui.waitError("image-node", /不可用|失败|暂时/);
+    const unknown = await ui.waitError("image-node", /提交回执未知.*查询原任务/);
+    assert.equal(unknown.images.find((slot: any) => slot.id === lost.target.slotId).status, "error");
+    assert.match(unknown.images.find((slot: any) => slot.id === lost.target.slotId).errorDetails, /提交回执未知/);
+    await button("生成").waitFor();
     assert.equal(await button("生成").isDisabled(), true);
     assert.equal((await metadata("image-node")).tasks[0].taskId, lost.taskId);
     assert.equal(cloud.length, 0);
@@ -308,7 +318,9 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
     failAsset = true;
     expectedApplyKey = key(3);
     await button("查询原任务").last().click();
-    await delay(180);
+    await eventually(async () => failedAssetReads, count => count > 0);
+    await ui.waitError("image-node", /暂时无法读取生成结果/);
+    await button("生成").waitFor();
     assert.equal((await metadata("image-node")).tasks[0].taskId, malformed.taskId);
     failAsset = false;
     await button("查询原任务").last().click();
@@ -335,14 +347,22 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
 
     await selectNode("video-node");
     await choose("H3 fixture", "cloud-video");
-    await fillPrompt("subject_definitions: <Picture 1>\nsummary: fixture\nretention_analysis: preserve\ndetailed_description: motion\noverall_soundscape: test\nnon_diegetic_music: none");
+    const h3Prompt = "subject_definitions: <Picture 1>\nsummary: fixture\nretention_analysis: preserve\ndetailed_description: motion\noverall_soundscape: test\nnon_diegetic_music: none";
+    await fillPrompt(h3Prompt);
+    await eventually(() => metadata("video-node"), meta => meta?.composerContent === h3Prompt);
     mode = "hold";
+    console.log("H3 prompt before generate", JSON.stringify(await page.locator('[role="textbox"][aria-multiline="true"]').innerHTML()));
     await ui.generate();
-    const long = (await ui.waitPost(6))!;
+    const long = (await ui.waitPost(6).catch(async error => {
+        console.log("H3 diagnostics", JSON.stringify(await metadata("video-node")), await page.locator('[data-sonner-toast]').allTextContents(), errors);
+        throw error;
+    }))!;
     assert.deepEqual(long.request.inputs, [{ kind: "image", role: "reference", collection: "images", key: key(5) }]);
     assert.equal(long.request.parameters.length, 121);
+    assert.equal(long.request.parameters.prompt, h3Prompt);
+    await eventually(async () => reads.includes(long.taskId), Boolean);
     await button("停止等待").click();
-    const confirmation = page.getByRole("dialog", { name: "停止等待？" });
+    const confirmation = page.getByRole("alertdialog", { name: "停止等待？" });
     await confirmation.getByRole("button", { name: "停止等待", exact: true }).click();
     await ui.waitError("video-node", /已停止等待/);
     assert.equal(cancelled, 0);

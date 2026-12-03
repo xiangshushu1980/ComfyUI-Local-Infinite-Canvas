@@ -56,7 +56,9 @@ function updateRecovered(node: CanvasNodeData, binding: Binding, patch: CanvasNo
     const slots = images ?? texts ?? [];
     const primaryId = images ? meta.primaryImageId : meta.primaryTextId;
     const selected = slots.find((item) => item.id === primaryId);
-    const primary = selected && selected.status !== "error" ? selected : slots.find((item) => item.status === "success");
+    // 本地单成品恢复成功时，将原任务槽重新设为主图；错误期间可能已回退显示旧图。
+    const recovered = binding.local === "image" && patch.status === "success" ? images?.find((item) => item.id === binding.slotId) : undefined;
+    const primary = recovered ?? (selected && selected.status !== "error" ? selected : slots.find((item) => item.status === "success"));
     const success = patch.status === "success" || slots.some((item) => item.status === "success");
     const status = tasks?.length && !keep ? "loading" : success ? "success" : "error";
     const metadata: CanvasNodeMetadata = { ...meta, ...(!binding.slotId ? patch : {}), images, texts, tasks, status, errorDetails: status === "error" || binding.local ? patch.errorDetails : undefined };
@@ -208,8 +210,13 @@ export function useCanvasTasks(session: CanvasSession, cancel: (signal: AbortSig
         } catch (error) {
             const item = live.current.get(taskId);
             if (item && !signal.aborted && !session.signal.aborted && hasBinding(session.getSnapshot().nodes, projectId, item.binding)) {
-                publishFailure(item, signal, error, !!item.submission && !(error instanceof LocalWorkflowNotAdmitted));
+                const unknownAdmission = !!item.submission && !(error instanceof LocalWorkflowNotAdmitted);
+                const failure = unknownAdmission
+                    ? new ModelExecutionError("MODEL_UNAVAILABLE", "提交回执未知，任务可能已接纳。请查询原任务，不要重新生成。")
+                    : error;
+                publishFailure(item, signal, failure, unknownAdmission);
                 await session.flush();
+                throw failure;
             }
             throw error;
         }
