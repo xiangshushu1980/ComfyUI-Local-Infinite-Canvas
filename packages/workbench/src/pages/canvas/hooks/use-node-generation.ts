@@ -972,6 +972,20 @@ export function useNodeGeneration(session: CanvasSession, { setDialogNodeId, cap
             ...createImageEditCommands({ session, getConfig: () => handlers.current.effectiveConfig, startGenerationRequest, finishGenerationRequest, task, applyImageResult, setRunningNodeId }),
             nodeCreateImageFromText: ({ nodeId }, context) => handlers.current.generateImageFromTextNode(getNode(nodeId, context), context),
             nodeSaveAsset: ({ nodeId }, context) => handlers.current.saveNodeAsset(getNode(nodeId, context), context),
+            nodeGenerateLocal: async ({ projectId, nodeId, mode, prompt }, context) => {
+                if (projectId !== session.projectId) throw new PluginError("PLUGIN_PROJECT_CHANGED");
+                const node = getNode(nodeId, context);
+                if (!node.metadata?.localWorkflow?.enabled || node.type !== mode) throw new ModelExecutionError("MODEL_CONFIG_MISSING", "本地工作流选择已变化，请重新确认。");
+                await handlers.current.handleGenerateNode(nodeId, mode, prompt, context);
+            },
+            nodeRetryLocal: async ({ projectId, nodeId }, context) => {
+                if (projectId !== session.projectId) throw new PluginError("PLUGIN_PROJECT_CHANGED");
+                const node = getNode(nodeId, context);
+                const meta = node.metadata;
+                const primary = meta?.images?.find(image => image.id === meta.primaryImageId);
+                if (!meta?.tasks?.some(binding => binding.local) && !meta?.localWorkflow?.enabled && !meta?.localWorkflowRequest && !primary?.localWorkflowRequest) throw new ModelExecutionError("MODEL_CONFIG_MISSING");
+                await handlers.current.handleRetryNode(node, context);
+            },
             nodeSelectReferences: ({ nodeId }, context) => {
                 getNode(nodeId, context);
                 context.canvas!.setSelection({ nodeIds: [nodeId], connectionId: null });

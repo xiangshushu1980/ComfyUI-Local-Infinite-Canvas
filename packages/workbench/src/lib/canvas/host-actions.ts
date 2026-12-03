@@ -10,6 +10,9 @@ type Media = { nodeId?: string; position?: Position };
 export type HostActionMap = {
     nodeSaveAsset: [Nodes, void];
     nodeSelectReferences: [Nodes, void];
+    // Built-in native tasks belong to the project, not the transient prompt panel.
+    nodeGenerateLocal: [Nodes & { projectId: string; mode: "image" | "video"; prompt: string }, void];
+    nodeRetryLocal: [Nodes & { projectId: string }, void];
     nodeTogglePanel: [Nodes, void];
     nodeCreateImageFromText: [Nodes, CanvasSnapshot];
     nodeDownloadResource: [Nodes & { slotId?: string }, void];

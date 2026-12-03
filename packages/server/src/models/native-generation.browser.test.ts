@@ -22,6 +22,7 @@ const vid = (n: number) => ({ key: key(n), mimeType: "video/mp4", collection: "m
 const key = (n: number) => "comfy-" + n.toString(16).padStart(48, "0");
 const env = process.env;
 const focused = env.WAR169_NG3_FOCUS === "1";
+const human = env.WAR169_NG5_HUMAN === "1";
 const enabled = !!(env.WAR169_PLAYWRIGHT && env.WAR169_CHROMIUM && env.WAR169_UI_DIR && env.WAR169_NG3_VIDEO);
 
 function descriptor(kind: "image" | "video", revision: string): NativeWorkflowDescriptor {
@@ -269,6 +270,46 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
     console.log("NG3 fixture HOST", origin);
     await open("image-node");
     console.log("NG3 browser loaded canvas and editor");
+    if (human) {
+        await choose("Qwen fixture", "cloud-image");
+        await fillPrompt("human acceptance: leave the panel during a running task");
+        mode = "hold";
+        await ui.generate();
+        const submitted = (await ui.waitPost(1))!;
+        await button("停止等待").waitFor();
+        await selectNode("video-node");
+        await delay(500);
+        complete(submitted.taskId);
+        console.log("HUMAN fixture completed after switching node", submitted.taskId);
+        await ui.waitAsset("image-node", key(1));
+        assert.equal(local.length, 1);
+        assert.equal(cancelled, 0);
+        console.log("PASS local result applies without open source panel or reload");
+        await choose("H3 fixture", "cloud-video");
+        await ui.generate();
+        await page.getByRole("alert").filter({ hasText: "请输入提示词，再生成本地工作流。" }).waitFor();
+        assert.equal(local.length, 1);
+        await fillPrompt("short invalid prompt");
+        await ui.generate();
+        await page.getByRole("alert").filter({ hasText: "H3 Ref2VA 需要六段式有序提示词" }).waitFor();
+        assert.equal(local.length, 1);
+        console.log("PASS empty and invalid video prompts explain rejection; no submission");
+        const valid = "subject_definitions: <Picture 1>\nsummary: fixture\nretention_analysis: preserve\ndetailed_description: motion\noverall_soundscape: test\nnon_diegetic_music: none";
+        await fillPrompt(valid);
+        await ui.generate();
+        const submittedVideo = (await ui.waitPost(2))!;
+        await button("停止等待").waitFor();
+        await selectNode("image-node");
+        await delay(500);
+        complete(submittedVideo.taskId);
+        await ui.waitAsset("video-node", key(30));
+        assert.equal(local.length, 2);
+        assert.equal(cancelled, 0);
+        assert.equal(cloud.length, 0);
+        assert.deepEqual(errors, []);
+        console.log("PASS video result applies without open panel or reload");
+        return;
+    }
     if (focused) {
         await page.waitForFunction(() => !!(window as any).__ng3Probe);
         const models = await page.evaluate(async () => {

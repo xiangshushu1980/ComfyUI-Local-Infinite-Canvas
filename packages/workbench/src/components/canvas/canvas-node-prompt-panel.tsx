@@ -61,10 +61,13 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
     const canUseReferences = mentionReferences.some((reference) => reference.nodeId !== node.id && (mode === "audio" ? reference.kind === "text" : mode !== "text" || reference.kind === "text" || reference.kind === "image"));
     const [prompt, setPrompt] = useState(node.metadata?.composerContent ?? node.metadata?.prompt ?? "");
     const [expanded, setExpanded] = useState(false);
+    const [localError, setLocalError] = useState<string>();
     const report = (error: unknown, native = false) => {
         if (ctx.scope.signal.aborted) return;
         const cause = error instanceof PluginError ? error.cause : error;
-        void toast.error(native && cause instanceof ModelExecutionError ? cause.message : getPluginErrorMessage(error), workbenchMessageOptions.error);
+        const message = native && cause instanceof ModelExecutionError ? cause.message : getPluginErrorMessage(error);
+        if (native) setLocalError(message);
+        void toast.error(message, workbenchMessageOptions.error);
     };
     const onConfigChange = (nodeId: string, patch: Partial<CanvasNodeData["metadata"]>) => {
         const current = ctx.getNode(nodeId);
@@ -96,18 +99,33 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
     // Restore prompts only when switching nodes; preserve the current input after generation on the same node.
     useEffect(() => {
         setPrompt(node.metadata?.composerContent ?? node.metadata?.prompt ?? "");
+        setLocalError(undefined);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [node.id]);
 
     const updatePrompt = (value: string) => {
         setPrompt(value);
+        setLocalError(undefined);
         onConfigChange(node.id, { composerContent: value });
     };
 
     const submit = () => {
         const text = prompt;
-        if ((!text && !canUseReferences) || isRunning || pendingLocal) return;
-        void ctx.commands.execute(nodeGenerate, { nodeId: node.id, mode, prompt: text }, { scope: ctx.scope }).catch((error) => {
+        if (isRunning || pendingLocal) return;
+        if (local && !text.trim()) {
+            setLocalError("请输入提示词，再生成本地工作流。");
+            return;
+        }
+        if (!text && !canUseReferences) return;
+        setLocalError(undefined);
+        // Do not give a durable native job the lifetime of the transient panel.
+        // Capture the currently active project synchronously; the host binds the
+        // request to that project's session and checks the original node/selection.
+        if (ctx.scope.signal.aborted) return;
+        const operation = local && nativeKind
+            ? hostActions.nodeGenerateLocal({ projectId: ctx.scope.projectId!, nodeId: node.id, mode: nativeKind, prompt: text })
+            : ctx.commands.execute(nodeGenerate, { nodeId: node.id, mode, prompt: text }, { scope: ctx.scope });
+        void operation.catch((error) => {
             if (!isNodeGenerationStopped(error)) report(error, Boolean(local || pendingLocal || lastLocal));
         });
     };
@@ -177,7 +195,7 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
                 <Button
                     type="button" variant={isRunning ? "destructive" : "default"}
                     className="h-10 min-w-16 shrink-0 rounded-full px-3"
-                    disabled={!isRunning && (pendingLocal || !prompt && !canUseReferences)}
+                    disabled={!isRunning && (pendingLocal || !local && !prompt && !canUseReferences)}
                     onClick={() => (isRunning ? void ctx.commands.execute(nodeStop, { nodeId: node.id, confirm: true }, { scope: ctx.scope }).catch(report) : submit())}
                     aria-label={isRunning ? pendingLocal || local ? "停止等待" : "停止生成" : "生成"}
                 >
@@ -194,9 +212,12 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
                     </span>
                 </Button>
             </div>
+            {localError && <p role="alert" className="mt-2 text-xs text-destructive">{localError}</p>}
             {((local && catalog.status) || (pendingLocal && node.metadata?.errorDetails)) && <p role="status" className="mt-2 text-xs text-muted-foreground">{pendingLocal && node.metadata?.errorDetails || catalog.status}</p>}
             {!isRunning && (pendingLocal || lastLocal) && <Button type="button" variant="ghost" size="sm" className="mt-1" onClick={() => {
-                void ctx.commands.execute(nodeRetry, { nodeId: node.id }, { scope: ctx.scope }).catch(error => {
+                if (ctx.scope.signal.aborted) return;
+                setLocalError(undefined);
+                void hostActions.nodeRetryLocal({ projectId: ctx.scope.projectId!, nodeId: node.id }).catch(error => {
                     if (!isNodeGenerationStopped(error)) report(error, Boolean(local || pendingLocal || lastLocal));
                 });
             }}>{pendingLocal ? "查询原任务" : "按上次参数重跑"}</Button>}
