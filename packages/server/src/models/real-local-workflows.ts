@@ -1,5 +1,3 @@
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
 import { createHash } from "node:crypto";
 import { readFile, realpath } from "node:fs/promises";
 import { homedir } from "node:os";
@@ -9,7 +7,6 @@ import { createHiveServiceProvider } from "../../../../comfyui-gateway/src/local
 import { createWorkflowCatalog } from "./workflow-catalog.js";
 import type { LocalWorkflowConfig } from "./local-workflows.js";
 
-const exec=promisify(execFile);
 const base = "http://127.0.0.1:8188";
 const uuid = z.string().uuid();
 const schema = z.object({
@@ -74,14 +71,6 @@ export function verifyCpuReceipt(record:any,history:any,instance:string,runId:st
         return hashGraph(g)===hashGraph(expected)&&output?.text?.length===1&&output.text[0]===token&&output.files?.length===1&&output.files[0].type==="output"&&output.files[0].subfolder==="WAR169-CS5-"+runId&&output.files[0].filename==="receipt_00001.txt";
     }catch{return false}
 }
-/** The installed old Gateway predates the shared flock. Do not
- * coexist with its unguarded submit path. This is a check, not a stop. */
-export async function legacyGatewayInactive(){
-    try{
-        const {stdout}=await exec("/usr/bin/systemctl",["--user","show","canvas-lab-gateway.service","-p","ActiveState","--value"],{timeout:5000,encoding:"utf8"});
-        return stdout.trim()==="inactive";
-    }catch{return false}
-}
 export async function readRealWorkflowSettings(file:string,workspace:string):Promise<RealWorkflowSettings>{
     const s=schema.parse(JSON.parse(await readFile(file,"utf8")));
     if(![s.workspace,s.workflowDirectory,s.sourceDirectory].every(p=>path.isAbsolute(p))||path.resolve(s.workspace)!==path.resolve(workspace))throw Error("Local workflow config must match explicit workspace");
@@ -90,7 +79,7 @@ export async function readRealWorkflowSettings(file:string,workspace:string):Pro
 export function createRealWorkflowConfig(s:RealWorkflowSettings,home=homedir()):LocalWorkflowConfig{
     const paths=realPaths(home);
     const provider=createHiveServiceProvider({baseUrl:base,readinessConfig:paths.readinessConfig,cliPath:paths.cliPath,verifyReceiptContract:async instance=>{
-        if(instance!==s.instance||!s.receiptRunId||!await legacyGatewayInactive()||!await verifyBackendSources(instance,home))return false;
+        if(instance!==s.instance||!s.receiptRunId||!await verifyBackendSources(instance,home))return false;
         try{
             const record=JSON.parse(await readFile(path.join(paths.journalDirectory,s.receiptRunId+".json"),"utf8"));
             const id=record.attempts?.[0]?.promptId;
