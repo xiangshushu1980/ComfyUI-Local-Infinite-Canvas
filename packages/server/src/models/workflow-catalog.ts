@@ -77,8 +77,8 @@ function descriptors(entry: RegistryEntry, mode: string, info?: ResourceInfo): E
     }
     if (entry.outputSize && mode!=="outpaint") fields.push({key:"width",label:"输出宽度（可选）",type:"number",min:256,max:4096,step:32},{key:"height",label:"输出高度（可选）",type:"number",min:256,max:4096,step:32});
     if(mode==="t2i"){
-        const resolution=fields.find(p=>p.key==="resolution");
-        if(resolution){resolution.label="基础分辨率";resolution.description="未显式指定宽高时使用的基础生成分辨率";}
+        const index=fields.findIndex(p=>p.key==="resolution");
+        if(index>=0) fields[index]={...fields[index],label:"基础分辨率",description:"未显式指定宽高时使用的基础生成分辨率"};
     }
     const parameters = fields.map(p=>fieldSchema.parse(p));
     const inputs: Role[] = mode==="inpaint" ? [{role:"source",kind:"image",min:1,max:1},{role:"mask",kind:"image",min:1,max:1}] : mode==="edit" ? [{role:"source",kind:"image",min:1,max:1},{role:"reference",kind:"image",min:0,max:3}] : mode==="outpaint"?[{role:"source",kind:"image",min:1,max:1}]:[];
