@@ -51,3 +51,5 @@ export function createFreeWorkflowStore(options:{dataDir:string;comfyWorkflowsDi
  load():Promise<void>; listSources():Promise<FreeSource[]>; list(options?:{archived?:boolean}):Promise<FreePublic[]>; get(id:string):FreeEntry|null; importSource(relative:string):Promise<FreeEntry>; sync(id:string):Promise<{changed:boolean;entry:FreeEntry}>;
 };
 export function detectFreeBindings(graph:Graph, info?:unknown):FreeBindings;
+
+export function createHiveServiceProvider(options:{baseUrl:string;readinessConfig:string;cliPath:string;verifyReceiptContract?:(instance:string)=>Promise<boolean>}):Provider & {canCancelScoped(instance:string):Promise<boolean>;canConfirmFree():Promise<boolean>};

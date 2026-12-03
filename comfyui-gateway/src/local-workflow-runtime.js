@@ -8,3 +8,5 @@ export { applyLoraChain } from "./lora-chain.js";
 
 export { createFreeWorkflowStore } from "./free-workflows.js";
 export { detectFreeBindings } from "./ui-workflow.js";
+
+export { createHiveServiceProvider } from "./hive-service-provider.js";
