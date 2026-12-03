@@ -284,6 +284,7 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
     console.log("NG3 browser loaded canvas and editor");
     if (human) {
         await choose("Qwen fixture", "cloud-image");
+        await page.getByText(/无图片、视频或音频输入/).waitFor();
         await fillPrompt("human acceptance: leave the panel during a running task");
         mode = "hold";
         await ui.generate();
@@ -321,10 +322,17 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
         await page.getByRole("alert").filter({ hasText: "H3 Ref2VA 需要六段式有序提示词" }).waitFor();
         assert.equal(local.length, 1);
         console.log("PASS empty and invalid video prompts explain rejection; no submission");
-        const valid = "subject_definitions: <Picture 1>\nsummary: fixture\nretention_analysis: preserve\ndetailed_description: motion\noverall_soundscape: test\nnon_diegetic_music: none";
+        await page.getByText(/image-node · 参考图片 1 · <Picture 1>/).waitFor();
+        await button("补齐 H3 六段结构").click();
+        const template = (await eventually(() => metadata("video-node"), meta => meta?.composerContent?.includes("non_diegetic_music:"))).composerContent;
+        assert.match(template, /subject_definitions: <Picture 1>/);
+        assert.match(template, /summary: short invalid prompt/);
+        const valid = template.replace("summary: short invalid prompt", "summary: edited fixture");
         await fillPrompt(valid);
         await ui.generate();
         const submittedVideo = (await ui.waitPost(2))!;
+        assert.equal(submittedVideo.request.parameters.prompt, valid);
+        assert.deepEqual(submittedVideo.request.inputs, [{ kind: "image", role: "reference", collection: "images", key: key(1) }]);
         await button("停止等待").waitFor();
         await selectNode("image-node");
         await delay(500);

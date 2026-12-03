@@ -1,6 +1,6 @@
 import {
-    h3PromptIssue, nativeWorkflowOptions, reconcileNativeValues, validWorkflowValue,
-    type NativeWorkflowCatalog, type NativeWorkflowRequest, type NativeWorkflowSelection, type WorkflowValue,
+    h3PromptIssue, h3PromptSections, nativeWorkflowOptions, reconcileNativeValues, validWorkflowValue,
+    type NativeWorkflowCatalog, type NativeWorkflowDescriptor, type WorkflowRole, type NativeWorkflowRequest, type NativeWorkflowSelection, type WorkflowValue,
 } from "@infinite-canvas/shared/local-workflow";
 import { ModelExecutionError } from "@infinite-canvas/shared/model-http";
 import type { NodeGenerationContext } from "@workbench/components/canvas/canvas-node-generation";
@@ -29,29 +29,68 @@ export function buildNativeWorkflowRequest(
         throw new ModelExecutionError("MODEL_CONFIG_MISSING", "宽高必须同时设置。");
     }
 
-    const sources = { image: context.referenceImages, video: context.referenceVideos, audio: context.referenceAudios };
-    for (const mediaKind of ["image", "video", "audio"] as const) {
-        if (sources[mediaKind].length && !descriptor.inputs.some(role => role.kind === mediaKind)) {
-            throw new ModelExecutionError("MODEL_CONFIG_MISSING", "此工作流不支持所选参考素材类型。");
-        }
-    }
-    const inputs = descriptor.inputs.flatMap(role => {
-        const items = sources[role.kind];
-        if (items.length < role.min || items.length > role.max) {
-            throw new ModelExecutionError("MODEL_CONFIG_MISSING", `参考素材「${role.label ?? role.role}」需要 ${role.min}–${role.max} 个。`);
-        }
+    const media = nativeWorkflowMedia(context);
+    const issue = nativeInputIssue(descriptor, media);
+    if (issue) throw new ModelExecutionError("MODEL_CONFIG_MISSING", issue);
+    const inputs = descriptor.inputs.flatMap(role => media[role.kind].map(item => {
         const collection = role.kind === "image" ? "images" : "media";
-        return items.map(item => {
-            const url = "dataUrl" in item ? item.dataUrl : "url" in item ? item.url : undefined;
-            const stored = url ? storedAssetFromUrl(url) : undefined;
-            const key = item.storageKey ?? (stored?.collection === collection ? stored.key : undefined);
-            if (!key) throw new ModelExecutionError("MODEL_REFERENCE_MISSING", "参考素材需先保存到本地工作区。");
-            return { kind: role.kind, role: role.role, collection, key } as const;
-        });
-    });
+        const key = nativeInputKey(item, collection);
+        if (!key) throw new ModelExecutionError("MODEL_REFERENCE_MISSING", "参考素材需先保存到本地工作区。");
+        return { kind: role.kind, role: role.role, collection, key } as const;
+    }));
     if (descriptor.promptFormat === "h3-ref2va") {
         const issue = h3PromptIssue(context.prompt.trim(), inputs.length);
         if (issue) throw new ModelExecutionError("MODEL_CONFIG_MISSING", issue);
     }
     return { entryPoint: "native", workflowId: descriptor.id, revision: descriptor.revision, parameters, inputs };
+}
+
+const mediaLabels = { image: "图片", video: "视频", audio: "音频" };
+export function nativeRoleLabel(role: WorkflowRole) {
+    return role.label ?? (role.role === "reference" ? "参考" + mediaLabels[role.kind] : role.role);
+}
+
+export function nativeWorkflowMedia(context?: NodeGenerationContext) {
+    return { image: context?.referenceImages ?? [], video: context?.referenceVideos ?? [], audio: context?.referenceAudios ?? [] };
+}
+
+export function nativeInputIssue(descriptor: NativeWorkflowDescriptor, sources: ReturnType<typeof nativeWorkflowMedia>) {
+    for (const kind of ["image", "video", "audio"] as const) {
+        const roles = descriptor.inputs.filter(role => role.kind === kind);
+        const count = sources[kind].length;
+        if (roles.length > 1) return "此工作流需要为同类型素材明确选择角色，当前节点暂不支持。";
+        const role = roles[0];
+        if (!role && count) return `此工作流不支持所选参考素材类型（${mediaLabels[kind]}）。`;
+        if (role && (count < role.min || count > role.max)) {
+            return `参考素材「${nativeRoleLabel(role)}」需要 ${role.min}–${role.max} 个（已选择 ${count} 个）。`;
+        }
+    }
+}
+
+export function nativeInputKey(item: { storageKey?: string; url?: string; dataUrl?: string }, collection: "images" | "media") {
+    const url = item.dataUrl ?? item.url;
+    const stored = url ? storedAssetFromUrl(url) : undefined;
+    return item.storageKey ?? (stored?.collection === collection ? stored.key : undefined);
+}
+
+export function createH3PromptTemplate(referenceCount: number, draft: string) {
+    const pictures = Array.from({ length: referenceCount }, (_, index) => `<Picture ${index + 1}>`).join("、");
+    const headings = [...draft.matchAll(new RegExp(`^(${h3PromptSections.join("|")}):[ \t]*`, "gm"))];
+    const existing = new Map<string, string>();
+    headings.forEach((heading, index) => {
+        const section = heading[1];
+        const body = draft.slice(heading.index + heading[0].length, headings[index + 1]?.index).trim();
+        if (body) existing.set(section, [existing.get(section), body].filter(Boolean).join("\n"));
+    });
+    const preamble = draft.slice(0, headings[0]?.index).trim();
+    if (preamble) existing.set("summary", [preamble, existing.get("summary")].filter(Boolean).join("\n"));
+    const example = [
+        pictures ? `${pictures}：逐一说明参考图中的主体与场景。` : "描述主角、道具和场景。",
+        "一句话概括视频内容。",
+        "说明要保留的人物外观、背景及构图。",
+        "按时间描述动作、镜头变化和场景过渡。",
+        "描述环境音、音效及对白。无对白时直接说明。",
+        "描述背景音乐风格，或填写无。",
+    ];
+    return h3PromptSections.map((section, index) => `${section}: ${existing.get(section) ?? example[index]}`).join("\n");
 }

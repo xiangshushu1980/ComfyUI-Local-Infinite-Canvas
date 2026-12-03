@@ -1,6 +1,6 @@
 import { ModelExecutionError } from "@infinite-canvas/shared/model-http";
 import { CanvasLocalWorkflowSettings, useNativeWorkflowCatalog } from "./canvas-local-workflow-settings";
-import { reconcileNativeValues } from "@infinite-canvas/shared/local-workflow";
+import { h3PromptIssue, reconcileNativeValues } from "@infinite-canvas/shared/local-workflow";
 import { useEffect, useState } from "react";
 import { ArrowUp, LoaderCircle, Maximize2, Square } from "lucide-react";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
@@ -29,6 +29,9 @@ import { getPluginErrorMessage, PluginError } from "@infinite-canvas/shared/plug
 import { buildNodeMentionReferences } from "@workbench/lib/canvas/canvas-resource-references";
 import { applyNodeConfigPatch } from "@workbench/lib/canvas/canvas-node-factory";
 import { isNodeGenerationStopped } from "@workbench/lib/canvas/confirm-node-stop";
+import { buildNodeGenerationContext, type NodeGenerationContext } from "./canvas-node-generation";
+import { CanvasNativeInputSummary } from "./canvas-native-input-summary";
+import { createH3PromptTemplate, nativeInputIssue, nativeWorkflowMedia } from "@workbench/lib/canvas/native-workflow-request";
 import { CanvasNodeReferenceBar } from "./canvas-node-reference-bar";
 
 export type CanvasNodeGenerationMode = CanvasGenerationMode;
@@ -43,7 +46,8 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
     const { node, isGenerating: isRunning } = ctx;
     const nodes = ctx.getNodes();
     const connectedNodes = ctx.getUpstream();
-    const mentionReferences = buildNodeMentionReferences(node, nodes, ctx.getConnections(), ctx.scope);
+    const connections = ctx.getConnections();
+    const mentionReferences = buildNodeMentionReferences(node, nodes, connections, ctx.scope);
     const globalConfig = useEffectiveConfig();
     const openConfigDialog = useConfigStore((state) => state.openConfigDialog);
     const theme = canvasThemes[useThemeStore((state) => state.theme)];
@@ -62,6 +66,18 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
     const [prompt, setPrompt] = useState(node.metadata?.composerContent ?? node.metadata?.prompt ?? "");
     const [expanded, setExpanded] = useState(false);
     const [localError, setLocalError] = useState<string>();
+    const descriptor = local ? catalog.descriptor : undefined;
+    let preview: NodeGenerationContext | undefined;
+    let inputError: string | undefined;
+    if (descriptor) {
+        try { preview = buildNodeGenerationContext(node.id, nodes, connections, prompt, ctx.scope, true, "render"); }
+        catch (error) { if (error instanceof ModelExecutionError) inputError = error.message; }
+    }
+    const media = nativeWorkflowMedia(preview);
+    if (descriptor && preview) inputError = nativeInputIssue(descriptor, media);
+    const h3 = descriptor?.promptFormat === "h3-ref2va";
+    const h3Issue = h3 && preview && prompt.trim() ? h3PromptIssue(preview.prompt.trim(), media.image.length) : undefined;
+    const preflight = inputError ?? h3Issue;
     const report = (error: unknown, native = false) => {
         if (ctx.scope.signal.aborted) return;
         const cause = error instanceof PluginError ? error.cause : error;
@@ -116,6 +132,10 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
             setLocalError("请输入提示词，再生成本地工作流。");
             return;
         }
+        if (local && preflight) {
+            setLocalError(preflight);
+            return;
+        }
         if (!text && !canUseReferences) return;
         setLocalError(undefined);
         // Do not give a durable native job the lifetime of the transient panel.
@@ -130,6 +150,10 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
         });
     };
 
+    const templateButton = h3
+        ? <Button type="button" variant="ghost" size="sm" onClick={() => updatePrompt(createH3PromptTemplate(media.image.length, prompt))}>
+            {prompt.trim() ? "补齐 H3 六段结构" : "插入 H3 六段模板"}
+        </Button> : null;
     const openExpandedEditor = () => {
         setExpanded(true);
     };
@@ -146,6 +170,9 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
             onWheel={(event) => event.stopPropagation()}
         >
             <CanvasNodeReferenceBar nodeId={node.id} scope={ctx.scope} nodes={nodes} connectedNodes={connectedNodes} onDisconnect={onDisconnectReference} onStartSelection={onStartReferenceSelection} />
+            {descriptor && <CanvasNativeInputSummary descriptor={descriptor} nodeId={node.id} nodes={nodes}
+                connections={connections} scope={ctx.scope} prompt={prompt} media={media} />}
+            {templateButton}
             <CanvasPromptChipInput
                 value={prompt}
                 references={mentionReferences}
@@ -212,7 +239,7 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
                     </span>
                 </Button>
             </div>
-            {localError && <p role="alert" className="mt-2 text-xs text-destructive">{localError}</p>}
+            {(localError || preflight) && <p role="alert" className="mt-2 text-xs text-destructive">{localError ?? preflight}</p>}
             {((local && catalog.status) || (pendingLocal && node.metadata?.errorDetails)) && <p role="status" className="mt-2 text-xs text-muted-foreground">{pendingLocal && node.metadata?.errorDetails || catalog.status}</p>}
             {!isRunning && (pendingLocal || lastLocal) && <Button type="button" variant="ghost" size="sm" className="mt-1" onClick={() => {
                 if (ctx.scope.signal.aborted) return;
@@ -224,6 +251,8 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
             <CanvasDialog title="编辑提示词" open={expanded} width={760} onClose={() => setExpanded(false)}>
                 <div data-canvas-no-zoom className="pt-2" onWheelCapture={(event) => event.stopPropagation()}>
                     <CanvasNodeReferenceBar nodeId={node.id} scope={ctx.scope} nodes={nodes} connectedNodes={connectedNodes} onDisconnect={onDisconnectReference} onStartSelection={(nodeId) => { setExpanded(false); onStartReferenceSelection?.(nodeId); }} />
+                    {templateButton}
+                    {preflight && <p className="my-1 text-xs text-destructive">{preflight}</p>}
                     <CanvasPromptChipInput
                         value={prompt}
                         references={mentionReferences}

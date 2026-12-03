@@ -6,6 +6,7 @@ import {
 } from "@infinite-canvas/shared/local-workflow";
 import { Popover, PopoverContent, PopoverTrigger } from "@infinite-canvas/plugin-sdk/ui/popover";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
+import { nativeRoleLabel } from "@workbench/lib/canvas/native-workflow-request";
 import { models } from "@workbench/services/api/models/runtime";
 
 export function useNativeWorkflowCatalog(kind: "image" | "video" | undefined, selection: NativeWorkflowSelection | undefined) {
@@ -72,7 +73,12 @@ export function CanvasLocalWorkflowSettings({ selection, catalog, onChange }: {
                 const reset = reconcileNativeValues(fields, compatible.values);
                 onChange({ ...selection, revision: descriptor.revision, values: reset.values });
             }}>{incompatible.length ? "重设失效参数并确认" : "保留兼容值并确认"}</Button>}
-            {descriptor?.inputs.map(role => <p key={role.role} className="text-xs text-muted-foreground">{role.label ?? (role.kind === "image" ? "参考图片" : role.role)} {role.min}–{role.max} 张，按引用顺序编号</p>)}
+            {descriptor && <div className="space-y-1 border-b border-border pb-2 text-xs text-muted-foreground">
+                <p>提示词在节点中编辑{descriptor.parameters.find(field => field.key === "prompt")?.required ? "（必填）" : ""}</p>
+                {descriptor.inputs.length ? descriptor.inputs.map(role => <p key={role.role}>
+                    {nativeRoleLabel(role)} · {role.min}–{role.max} 个 · {role.min ? "必填" : "可选"}
+                </p>) : <p>文件输入无</p>}
+            </div>}
             {promptHelp && <p className="text-xs text-muted-foreground">{promptHelp}</p>}
             {fields.map(field => <WorkflowParameter key={field.key} field={field} value={selection.values[field.key] ?? field.default} onChange={value => update(field.key, value)} />)}
         </PopoverContent>
@@ -81,18 +87,25 @@ export function CanvasLocalWorkflowSettings({ selection, catalog, onChange }: {
 
 function WorkflowParameter({ field, value, onChange }: { field: WorkflowField; value?: WorkflowValue; onChange: (value?: WorkflowValue) => void }) {
     const fieldClass = "w-full rounded border border-input bg-background px-2 py-1 text-sm";
-    const invalid = value !== undefined && !validWorkflowValue(field, value);
+    const invalid = value === undefined ? field.required : !validWorkflowValue(field, value);
+    const name = field.label ?? field.key;
+    const limits = field.type === "number" ? [
+        field.min !== undefined ? `最小 ${field.min}` : "",
+        field.max !== undefined ? `最大 ${field.max}` : "",
+        field.step !== undefined ? `步进 ${field.step}` : "",
+    ].filter(Boolean) : [];
+    const help = [...limits, field.default !== undefined ? `默认 ${String(field.default)}` : "", field.description].filter(Boolean).join(" · ");
     return <label className="block space-y-1 text-xs">
-        <span>{field.label ?? field.key}</span>
-        {field.type === "select" ? <select className={fieldClass} value={field.options?.indexOf(value!) ?? -1}
+        <span>{name}{field.required && <span className="ml-1 text-muted-foreground">必填</span>}</span>
+        {field.type === "select" ? <select aria-label={name} className={fieldClass} value={field.options?.indexOf(value!) ?? -1}
             onChange={event => onChange(field.options?.[Number(event.target.value)])} aria-invalid={invalid}>
             <option value={-1} disabled>请选择</option>
             {field.options?.map((option, index) => <option value={index} key={index}>{String(option)}</option>)}
-        </select> : field.type === "boolean" ? <input type="checkbox" className="ml-2" checked={value === true} onChange={event => onChange(event.target.checked)} />
-            : field.type === "textarea" ? <textarea className={fieldClass} value={String(value ?? "")} onChange={event => onChange(event.target.value)} aria-invalid={invalid} />
-            : <input className={fieldClass} value={String(value ?? "")} type={field.type} min={field.min} max={field.max} step={field.step ?? "any"}
+        </select> : field.type === "boolean" ? <input aria-label={name} type="checkbox" className="ml-2" checked={value === true} onChange={event => onChange(event.target.checked)} />
+            : field.type === "textarea" ? <textarea aria-label={name} className={fieldClass} value={String(value ?? "")} onChange={event => onChange(event.target.value)} aria-invalid={invalid} />
+            : <input aria-label={name} className={fieldClass} value={String(value ?? "")} type={field.type} min={field.min} max={field.max} step={field.step ?? "any"}
                 onChange={event => onChange(field.type === "number" ? event.target.value === "" ? undefined : event.target.valueAsNumber : event.target.value)}
                 aria-invalid={invalid} />}
-        {field.description && <span className="block text-muted-foreground">{field.description}</span>}
+        {help && <span className="block text-muted-foreground">{help}</span>}
     </label>;
 }

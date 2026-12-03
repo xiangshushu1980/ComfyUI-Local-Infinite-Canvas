@@ -75,7 +75,7 @@ export function reconcileNativeValues(fields:readonly WorkflowField[],previous:R
     return {values,incompatible,removed};
 }
 
-const h3PromptSections = ["subject_definitions", "summary", "retention_analysis", "detailed_description", "overall_soundscape", "non_diegetic_music"];
+export const h3PromptSections = ["subject_definitions", "summary", "retention_analysis", "detailed_description", "overall_soundscape", "non_diegetic_music"] as const;
 const h3Headings = new RegExp("^(" + h3PromptSections.join("|") + "):\\s*", "gm");
 
 export function h3PromptIssue(prompt: string, referenceCount: number) {
