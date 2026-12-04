@@ -17,6 +17,9 @@ export function roleThreadId(projectId:string,role:TextRole){
     return h.slice(0,8)+"-"+h.slice(8,12)+"-4"+h.slice(13,16)+"-8"+h.slice(17,20)+"-"+h.slice(20,32);
 }
 const statusSchema=z.object({projectId:z.string(),threadId:z.string(),runId:z.string(),role:textRole,taskId:z.string().optional(),groupId:z.string(),model:z.string(),status:z.enum(["running","completed","failed","interrupted"]),skillSha:z.string().regex(/^[a-f0-9]{64}$/),toolCalls:z.array(z.object({file:z.string(),sha256:z.string()})).optional(),usage:z.unknown().optional()});
+export class NativeTextTerminalError extends Error {
+    constructor(readonly status:"failed"|"interrupted"){super("native text terminal: "+status);}
+}
 export function nativeTextExecutor(base="http://127.0.0.1:3000"):TextExecutor{
     return async job=>{
         const threadId=roleThreadId(job.canvasId,job.role),runId=job.attemptId;
@@ -41,6 +44,7 @@ export function nativeTextExecutor(base="http://127.0.0.1:3000"):TextExecutor{
             await new Promise(r=>setTimeout(r,500));
             const next=await get();if(!next)throw Error("native text state missing");state=next;check();
         }
+        if(state.status==="failed"||state.status==="interrupted")throw new NativeTextTerminalError(state.status);
         if(state.status!=="completed")throw Error("native text not completed: "+state.status);
         const archive=await fetch(base+"/api/storage/chats/"+threadId,{signal:AbortSignal.timeout(5000)});
         if(!archive.ok)throw Error("native archive unavailable");

@@ -10,7 +10,7 @@ import { resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { TakeManagerStore } from "../director-domain/take-manager.js";
 import { hash, id, type VersionRef } from "../director-domain/store.js";
-import type { AttemptIdentity, TaskSpec, TaskRow, AttemptRow } from "../director-domain/task-store.js";
+import type { AttemptIdentity, TaskSpec, TaskRow, AttemptRow, Receipt } from "../director-domain/task-store.js";
 import { TextDecoder, isDeepStrictEqual } from "node:util";
 import type { DirectorTurnRunner, DirectorEmit } from "./turn-runner.js";
 import { compileProfessional,verifyProfessionalHandoff,type WorkflowRunner } from "./professional-compiler.js";
@@ -23,7 +23,7 @@ import {verifyBlockingBundle,type BlockingIntent} from "./blocking-review.js";
 import {cameraWorkerSha,executeProfessionalFrame,verifyCameraEvidence,type CameraIntent,type CameraEvidenceRef} from "./professional-frame.js";
 import type { RoleBinding } from "../director-domain/authorized-store.js";
 import {scriptAnalysisPrompt,validateScriptCandidate} from "../director-domain/script-knowledge.js";
-import {textParameters,frozenTextParameters,roleThreadId,type TextExecutor,type TextParameters,type FrozenTextParameters} from "./professional-text.js";
+import {textParameters,frozenTextParameters,roleThreadId,NativeTextTerminalError,type TextExecutor,type TextParameters,type FrozenTextParameters} from "./professional-text.js";
 
 const contractRoot = fileURLToPath(new URL("../../director-contract/", import.meta.url));
 export function preflightDirector(python: string) {
@@ -106,7 +106,23 @@ export class ServiceStore extends TakeManagerStore {
         return null;
     }
     protected receiptApplicable(p:string,t:TaskRow,a:AttemptRow){
-        return super.receiptApplicable(p,t,a)&&(t.executor!=="h3-compiler-offline"||this.planGate(p,t));
+        if(!super.receiptApplicable(p,t,a)||(t.executor==="h3-compiler-offline"&&!this.planGate(p,t)))return false;
+        if(t.executor==="native-professional-text"&&t.role==="script"){
+            const params=frozenTextParameters.parse(JSON.parse(t.parameters));
+            if(params.sourceSha){
+                const canvasId=String(this.db.prepare("SELECT canvas_id FROM projects WHERE id=?").get(p)?.canvas_id);
+                const source=this.readScriptSource(p,canvasId);
+                return source?.sha256===params.sourceSha&&(this.latestScriptCandidate(p,canvasId)?.ref??null)===(params.expectedKnowledge??null);
+            }
+        }
+        return true;
+    }
+    protected afterReceiptSettled(r:Receipt,t:TaskRow,applicable:boolean){
+        super.afterReceiptSettled(r,t,applicable);
+        if(applicable&&t.executor==="native-professional-text"&&t.role==="script"&&frozenTextParameters.parse(JSON.parse(t.parameters)).sourceSha){
+            const canvasId=String(this.db.prepare("SELECT canvas_id FROM projects WHERE id=?").get(r.projectId)?.canvas_id);
+            this.persistScriptCandidateInTransaction(r.projectId,canvasId,r.attemptId);
+        }
     }
     protected readArtifactObservation(p:string,a:AttemptRow):Buffer {
         const bytes=super.readArtifactObservation(p,a);
@@ -847,13 +863,23 @@ export class DirectorRuntime {
                 // marks unknown and stops dispatch; it must not blindly resubmit.
                 const source=params.sourceSha?this.readScriptSource():null;
                 if(params.sourceSha&&(!source||source.sha256!==params.sourceSha||params.role!=="script"))throw Error("script source mismatch");
-                const output=await this.#fixture.professionalText({...params,...(source?{scriptSource:{ref:source.ref,sha256:source.sha256,text:source.text}}:{}),projectId:p,canvasId:s.canvasId,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha});
+                let output:Awaited<ReturnType<TextExecutor>>;
+                try{output=await this.#fixture.professionalText({...params,...(source?{scriptSource:{ref:source.ref,sha256:source.sha256,text:source.text}}:{}),projectId:p,canvasId:s.canvasId,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha});}catch(e){
+                    if(!(e instanceof NativeTextTerminalError))throw e;
+                    this.#store.recordAdapterReceipt(this.#resource,{...a,outcome:"failed",externalId:a.attemptId,evidence:"native_text_"+e.status});
+                    return true;
+                }
                 if(output.role!==m.role||output.projectId!==p||output.canvasId!==s.canvasId||output.taskId!==m.taskId||
                    output.attemptId!==a.attemptId||output.runId!==a.attemptId||output.requestSha!==a.requestSha||
                    output.threadId!==roleThreadId(s.canvasId,params.role)||output.model!==params.model||!output.text.trim())throw Error("professional result binding mismatch");
-                if(source)validateScriptCandidate(source,JSON.parse(output.text));
+                if(source){
+                    try{validateScriptCandidate(source,JSON.parse(output.text));}
+                    catch{
+                        this.#store.recordAdapterReceipt(this.#resource,{...a,outcome:"failed",externalId:output.runId,evidence:"invalid_script_candidate"});
+                        return true;
+                    }
+                }
                 this.#store.recordAdapterReceipt(this.#resource,{...a,outcome:"success",externalId:output.runId,evidence:"Native professional text archive",content:Buffer.from(JSON.stringify({...output,approved:false}))});
-                if(source)this.#store.persistScriptCandidate(p,s.canvasId,a.attemptId);
                 return true;
             }
             if(a.executor==="blender-camera-cpu"){

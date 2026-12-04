@@ -236,6 +236,9 @@ export class DomainStore {
     }
     /** Only accept an applicable successful script attempt. No Agent or owner can directly supply candidate bytes. */
     persistScriptCandidate(projectId:string,canvasId:string,attemptId:string){
+        return this.transaction(()=>this.persistScriptCandidateInTransaction(projectId,canvasId,attemptId));
+    }
+    protected persistScriptCandidateInTransaction(projectId:string,canvasId:string,attemptId:string){
         this.binding(projectId,canvasId);
         const attempt=this.db.prepare(`SELECT a.id,a.result_sha,a.state,a.disputed,a.applicable,a.task_id,t.role,t.executor,t.parameters,t.status,b.bytes
             FROM attempts a JOIN tasks t ON t.project_id=a.project_id AND t.id=a.task_id
@@ -248,7 +251,7 @@ export class DomainStore {
         if(receipt.role!=="script"||receipt.projectId!==projectId||receipt.canvasId!==canvasId||receipt.taskId!==attempt.task_id||receipt.attemptId!==attemptId||receipt.approved!==false)throw Error("script receipt mismatch");
         const candidate=validateScriptCandidate(source,JSON.parse(receipt.text));
         const blob=this.blobs.put(Buffer.from(JSON.stringify(candidate)));
-        return this.transaction(()=>{
+        {
             this.binding(projectId,canvasId);
             const current=this.db.prepare("SELECT a.applicable,a.disputed,t.status FROM attempts a JOIN tasks t ON t.project_id=a.project_id AND t.id=a.task_id WHERE a.project_id=? AND a.id=?").get(projectId,attemptId);
             if(!current||current.applicable!==1||current.disputed!==0||current.status!=="succeeded")throw Error("stale script attempt");
@@ -260,7 +263,7 @@ export class DomainStore {
             this.db.prepare("INSERT INTO blobs(sha256,bytes) VALUES (?,?) ON CONFLICT(sha256) DO NOTHING").run(blob.sha256,blob.bytes);
             this.db.prepare("INSERT INTO script_candidates(project_id,ordinal,source_sha,attempt_id,sha256) VALUES (?,?,?,?,?)").run(projectId,ordinal,source.sha256,attemptId,blob.sha256);
             return {ref:"N@"+ordinal,sha256:blob.sha256,approved:false as const};
-        });
+        }
     }
     latestScriptCandidate(projectId:string,canvasId:string){
         this.binding(projectId,canvasId);

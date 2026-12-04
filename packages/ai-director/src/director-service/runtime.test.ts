@@ -351,14 +351,16 @@ test("E0c three professional roles use existing Coordinator attempts and candida
 });
 
 test("WAR170 E1 controlled Script Process imports immutable source and persists N candidate without Plan",async()=>{
-    const {roleThreadId}=await import("./professional-text.js");
+    const {roleThreadId,NativeTextTerminalError}=await import("./professional-text.js");
     const root=mkdtempSync(join(tmpdir(),"war170-script-"));
     const scope={projectId:"script-story",canvasId:"script-canvas",sceneId:"script-scope"};
     const a={quote:"甲说你好。",start:0,end:5};
+    let mode:"valid"|"invalid"|"terminal"="valid";
     const service=new DirectorRuntime(join(root,"story"),scope,python,undefined,{professionalText:async job=>{
         assert.equal(job.scriptSource?.text,a.quote);
         assert.equal(job.sourceSha,job.scriptSource?.sha256);
-        const text=JSON.stringify({role:"script",domain:"N",sourceRef:"S@1",sourceSha:job.sourceSha,approved:false,
+        if(mode==="terminal")throw new NativeTextTerminalError("failed");
+        const text=mode==="invalid"?"not JSON":JSON.stringify({role:"script",domain:"N",sourceRef:"S@1",sourceSha:job.sourceSha,approved:false,
             overall:{story:"故事",theme:"主题候选",arc:"未知",structure:"单场",reveal:"问候"},
             chapters:[{ref:"C1",title:"章节",function:"开始",scenes:["SC1"]}],
             scenes:[{ref:"SC1",chapter:"C1",title:"场次",location:"未知",seconds:10,goal:"问候",conflict:"未知",turn:"说话",inState:"未知",outState:"已问候",continuity:"未知",evidence:[a]}],
@@ -377,5 +379,26 @@ test("WAR170 E1 controlled Script Process imports immutable source and persists 
         assert.equal(attempt.taskId,result.tasks[0].id);
         assert.equal(attempt.state,"success");
         assert.equal(service.readScriptCandidate("N@2"),null);
+        for(const [next,reason] of [["invalid","invalid_script_candidate"],["terminal","native_text_failed"]] as const){
+            mode=next;
+            const r=service.startScriptAnalysis({commandId:next,groupId:"fixture",model:"gpt-6-luna",sourceSha:source.sha256,expectedKnowledge:"N@1"});
+            const task=await wait(async()=>{const snapshot=service.snapshot();if(snapshot.fault)throw Error(snapshot.fault);return snapshot.tasks.find(t=>t.id===r.tasks[0].id&&t.status==="failed");});
+            assert.equal(task.reason,reason);
+            assert.equal(service.snapshot().attempts.find(t=>t.taskId===task.id)?.state,"failed");
+            assert.equal(service.readScriptCandidate("N@2"),null);
+        }
+        mode="valid";
+        // Simulate a SQLite failure during N insert, after receipt/task updates in the same transaction.
+        const db=new DatabaseSync(join(root,"story","domain.sqlite"));
+        try{db.exec("CREATE TRIGGER test_fail_n BEFORE INSERT ON script_candidates BEGIN SELECT RAISE(ABORT,'injected N insert failure'); END");}finally{db.close();}
+        const r=service.startScriptAnalysis({commandId:"rollback",groupId:"fixture",model:"gpt-6-luna",sourceSha:source.sha256,expectedKnowledge:"N@1"});
+        await wait(async()=>service.snapshot().fault||undefined);
+        const s=service.snapshot();
+        const failed=s.attempts.find(x=>x.taskId===r.tasks[0].id)!;
+        assert.equal(failed.state,"unknown");
+        assert.equal(failed.receiptRecorded,false);
+        assert.notEqual(s.tasks.find(x=>x.id===failed.taskId)?.status,"succeeded");
+        assert.equal(service.readScriptCandidate("N@2"),null);
+
     }finally{await service.stop();}
 });

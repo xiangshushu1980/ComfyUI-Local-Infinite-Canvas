@@ -473,6 +473,7 @@ export class TaskStore extends DomainStore {
     }
     /** A verified adapter supplies evidence; no inference from timeout/queue emptiness. Real adapter verification is I2/I3. */
     recordReceipt(r:Receipt){ return this.acceptReceipt(r); }
+    protected afterReceiptSettled(_r:Receipt,_t:TaskRow,_applicable:boolean):void {}
     protected acceptReceipt(r:Receipt,onAccepted?:(a:AttemptRow,canonical:string)=>void){
         if(!["success","failed","cancelled","notAccepted"].includes(r.outcome)||typeof r.evidence!=="string"||!r.evidence.trim()) throw new Error("invalid receipt evidence");
         if(r.externalId!==null&&(typeof r.externalId!=="string"||!r.externalId.trim())) throw new Error("invalid external id");
@@ -515,7 +516,8 @@ export class TaskStore extends DomainStore {
             this.settleAttempt(p,a,r.outcome);
             onAccepted?.(a,canonical);
             this.taskState(p,t.id,r.outcome==="success"?(applicable?"succeeded":"superseded"):r.outcome==="cancelled"?"cancelled":"failed",
-                r.outcome==="success"&&!applicable?"stale_result":"");
+                r.outcome==="success"&&!applicable?"stale_result":r.outcome==="failed"&&t.executor==="native-professional-text"?r.evidence:"");
+            this.afterReceiptSettled(r,t,applicable);
             return "recorded";
         });
     }
