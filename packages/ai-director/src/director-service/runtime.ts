@@ -473,9 +473,34 @@ export class DirectorRuntime {
     latestScriptCandidate(){const s=this.#scope;return this.#store.latestScriptCandidate(s.projectId,s.canvasId);}
     startScriptAnalysis(input:{commandId:string;groupId:string;model:TextParameters["model"];sourceSha:string;expectedKnowledge:string|null}){
         const source=this.readScriptSource();if(!source||source.sha256!==input.sourceSha)throw Error("stale source");
-        if((this.latestScriptCandidate()?.ref??null)!==input.expectedKnowledge)throw Error("stale knowledge parent");
-        if(this.#store.snapshot(this.#scope.projectId).tasks.some(t=>t.role==="script"&&["waiting","active"].includes(String(t.status))))throw Error("script task already pending");
+        const replay=this.#store.hasProcessCommand(this.#scope.projectId,input.commandId);
+        if((this.latestScriptCandidate()?.ref??null)!==input.expectedKnowledge&&!replay)throw Error("stale knowledge parent");
+        if(this.#store.snapshot(this.#scope.projectId).tasks.some(t=>t.role==="script"&&["waiting","active"].includes(String(t.status)))&&!replay)throw Error("script task already pending");
         return this.startFrozenText(input.commandId,frozenTextParameters.parse({role:"script",groupId:input.groupId,model:input.model,prompt:scriptAnalysisPrompt(source.sha256),sourceSha:source.sha256,expectedKnowledge:input.expectedKnowledge}));
+    }
+    /** User-requested revision from a current main conversation. The local
+     * Coordinator performs a new real task/attempt, with no model dispatch. */
+    startScriptRevision(input:{groupId:string;model:TextParameters["model"];sourceSha:string;expectedKnowledge:string;revision:NonNullable<FrozenTextParameters["interactiveRevision"]>}){
+        const s=this.#scope,p=s.projectId,source=this.readScriptSource();
+        if(!source||source.sha256!==input.sourceSha)throw Error("stale source");
+        if(input.revision.threadId!==roleThreadId(s.canvasId,"script"))throw Error("script main thread required");
+        const candidate=validateScriptCandidate(source,input.revision.candidate);
+        const commandId="revision-"+input.revision.runId;
+        const replay=this.#store.hasProcessCommand(p,commandId);
+        if(!replay){
+            if(this.latestScriptCandidate()?.ref!==input.expectedKnowledge)throw Error("stale knowledge parent");
+            const data=this.#store.snapshot(p);
+            if(data.tasks.some(t=>t.role==="script"&&["waiting","active"].includes(String(t.status)))||data.attempts.some(a=>a.executor==="native-professional-text"&&(a.disputed||a.state==="unknown")))throw Error("unresolved professional task");
+        }
+        return this.startFrozenText(commandId,frozenTextParameters.parse({role:"script",groupId:input.groupId,model:input.model,prompt:"显式交互修订：本地提交已验证候选，不调用模型",sourceSha:source.sha256,expectedKnowledge:input.expectedKnowledge,interactiveRevision:{...input.revision,candidate}}));
+    }
+    scriptReceipt(taskId:string){
+        const s=this.#scope,data=this.#store.snapshot(s.projectId),task=data.tasks.find(t=>t.id===taskId&&t.role==="script"&&t.executor==="native-professional-text");
+        if(!task)throw Error("script task not found");
+        const attempts=data.attempts.filter(a=>a.task_id===taskId),attempt=attempts.at(-1);
+        const entry=this.knowledgeCatalog().entries.find(e=>"attemptId" in e&&e.attemptId===attempt?.id);
+        if(entry&&entry.status==="candidate"&&task.status==="succeeded"&&!attempt?.disputed)return {status:"committed",taskId,attemptId:String(attempt?.id),ref:entry.ref,sha256:entry.sha256,approved:false};
+        return {status:attempt?.disputed?"disputed":attempt?.state==="unknown"?"unknown":task.status==="succeeded"?"unconfirmed":String(task.status),taskId,attemptId:attempt?String(attempt.id):null};
     }
     private startFrozenText(commandId:string,parameters:FrozenTextParameters){
         if(!this.#fixture.professionalText)throw Error("native professional text unavailable");
@@ -869,7 +894,14 @@ export class DirectorRuntime {
                 const source=params.sourceSha?this.readScriptSource():null;
                 if(params.sourceSha&&(!source||source.sha256!==params.sourceSha||params.role!=="script"))throw Error("script source mismatch");
                 let output:Awaited<ReturnType<TextExecutor>>;
-                try{output=await this.#fixture.professionalText({...params,...(source?{scriptSource:{ref:source.ref,sha256:source.sha256,text:source.text}}:{}),projectId:p,canvasId:s.canvasId,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha});}catch(e){
+                try{
+                    if(params.interactiveRevision){
+                        const r=params.interactiveRevision;
+                        if(!source||r.threadId!==roleThreadId(s.canvasId,"script"))throw Error("revision binding mismatch");
+                        const candidate=validateScriptCandidate(source,r.candidate),sha256=hash(JSON.stringify(candidate));
+                        const scriptDelivery={role:"script" as const,projectId:p,canvasId:s.canvasId,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha,threadId:r.threadId,runId:a.attemptId,sourceSha:source.sha256,expectedParent:params.expectedKnowledge??null,candidate,sha256};
+                        output={role:"script",projectId:p,canvasId:s.canvasId,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha,threadId:r.threadId,runId:a.attemptId,skillSha:r.skillSha,model:params.model,usage:{},toolCalls:[{file:"script_candidate_stage",sha256}],text:"用户显式修订的本地验证与提交",interactiveOrigin:{threadId:r.threadId,runId:r.runId},scriptDelivery};
+                    }else output=await this.#fixture.professionalText({...params,...(source?{scriptSource:{ref:source.ref,sha256:source.sha256,text:source.text}}:{}),projectId:p,canvasId:s.canvasId,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha});}catch(e){
                     if(!(e instanceof NativeTextTerminalError))throw e;
                     this.#store.recordAdapterReceipt(this.#resource,{...a,outcome:"failed",externalId:a.attemptId,evidence:"native_text_"+e.status});
                     return true;
@@ -878,7 +910,11 @@ export class DirectorRuntime {
                    output.attemptId!==a.attemptId||output.runId!==a.attemptId||output.requestSha!==a.requestSha||
                    output.threadId!==roleThreadId(s.canvasId,params.role)||output.model!==params.model||!output.text.trim())throw Error("professional result binding mismatch");
                 if(source){
-                    try{validateScriptCandidate(source,JSON.parse(output.text));}
+                    try{
+                        const delivery=output.scriptDelivery;
+                        if(!delivery||delivery.role!=="script"||delivery.projectId!==p||delivery.canvasId!==s.canvasId||delivery.threadId!==output.threadId||delivery.runId!==output.runId||delivery.taskId!==m.taskId||delivery.attemptId!==a.attemptId||delivery.requestSha!==a.requestSha||delivery.sourceSha!==source.sha256||delivery.expectedParent!==(params.expectedKnowledge??null)||delivery.sha256!==hash(JSON.stringify(delivery.candidate))||!output.toolCalls.some(c=>(c as {file?:string}).file==="script_candidate_stage"))throw Error("script tool delivery binding mismatch");
+                        validateScriptCandidate(source,delivery.candidate);
+                    }
                     catch{
                         this.#store.recordAdapterReceipt(this.#resource,{...a,outcome:"failed",externalId:output.runId,evidence:"invalid_script_candidate"});
                         return true;

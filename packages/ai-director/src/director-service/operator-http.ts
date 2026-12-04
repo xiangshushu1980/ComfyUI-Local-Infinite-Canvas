@@ -3,7 +3,7 @@
 import {z} from "zod";
 import {timingSafeEqual} from "node:crypto";
 import type {DirectorRuntime} from "./runtime.js";
-import {textParameters} from "./professional-text.js";
+import {textParameters,interactiveRevisionSchema} from "./professional-text.js";
 import {knowledgeRef,documentCommit} from "../director-domain/knowledge-documents.js";
 const identity=z.string().regex(/^[A-Za-z0-9_-]{1,128}$/);
 const digest=z.string().regex(/^[a-f0-9]{64}$/);
@@ -29,6 +29,8 @@ export const operatorRoutes={
     "/director/operator/script/import":route("owner",z.object({text:z.string().min(1).max(100000)}).strict(),(r,v)=>r.importScriptSource(v.text)),
     "/director/operator/script/source":route("read",empty,(r)=>r.readScriptSource()),
     "/director/operator/script/process":route("owner",z.object({commandId:identity,groupId:z.string().min(1),model:z.enum(["gpt-6-luna","gpt-6.1-terra"]),sourceSha:digest,expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/).nullable()}).strict(),(r,v)=>r.startScriptAnalysis(v)),
+    "/director/operator/script/revise":route("owner",z.object({groupId:z.string().min(1),model:z.enum(["gpt-6-luna","gpt-6.1-terra"]),sourceSha:digest,expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/),revision:interactiveRevisionSchema}).strict(),(r,v)=>r.startScriptRevision(v)),
+    "/director/operator/script/receipt":route("read",z.object({taskId:identity}).strict(),(r,v)=>r.scriptReceipt(v.taskId)),
     "/director/operator/script/latest":route("read",empty,(r)=>r.latestScriptCandidate()),
     "/director/operator/script/knowledge":route("read",z.object({ref:z.string().regex(/^N@[1-9][0-9]*$/)}).strict(),(r,v)=>r.readScriptCandidate(v.ref)),
     "/director/operator/professional-text/start":route("owner",textParameters.extend({commandId:identity}).strict(),(r,v)=>r.startProfessionalText(v)),

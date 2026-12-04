@@ -1,8 +1,8 @@
 import {z} from "zod";
 import skills from "./skills.json";
 import {defineCommand} from "@infinite-canvas/plugin-sdk";
-import type {PluginContext} from "@infinite-canvas/plugin-sdk";
-import {commands,agentTools} from "@infinite-canvas/plugin-sdk/builtin";
+import type {PluginContext,CanvasSessionCapability} from "@infinite-canvas/plugin-sdk";
+import {commands,agentTools,canvasSession} from "@infinite-canvas/plugin-sdk/builtin";
 import {connectionKey,listInput,refInput,inspectInput,listOutput,observation,readDirector} from "./client";
 export const list=defineCommand({id:"canvas-lab-director:list",scope:"project",input:listInput,output:listOutput});
 export const resolve=defineCommand({id:"canvas-lab-director:resolve",scope:"project",input:refInput,output:observation});
@@ -10,7 +10,16 @@ export const inspect=defineCommand({id:"canvas-lab-director:inspect",scope:"proj
 export const contextRead=defineCommand({id:"canvas-lab-director:context",scope:"project",input:z.object({kind:z.enum(["resume","source","version","gate","take"]),ref:z.string().min(1).max(160).optional()}).strict(),output:observation});
 const skillNames=["SKILL.md","references/knowledge-index.md","references/resume-context.md","references/review-method.md","stages/beat.md","stages/blocking.md","stages/intent.md","stages/shot-plan.md"] as const;
 const loadSkill=defineCommand({id:"canvas-lab-director:skill",scope:"project",input:z.object({file:z.enum(skillNames)}).strict(),output:z.object({file:z.string(),markdown:z.string(),sha256:z.string(),hostNote:z.string()}).strict()});
+import {presentScript} from "./operator";
+export const scriptPresent=defineCommand({id:"canvas-lab-director:script_present",scope:"project",input:z.object({ref:z.string().regex(/^N@[1-9][0-9]*$/),sha256:z.string().regex(/^[a-f0-9]{64}$/),mode:z.enum(["manual","auto"])}).strict(),output:z.object({status:z.string(),ref:z.string(),ops:z.number()})});
 export function registerTools(ctx:PluginContext){
+    ctx.extensions.contribute(commands,{id:scriptPresent.id,value:{command:scriptPresent,title:"呈现已保存剧本成果",run:async(input,context)=>{
+        const c=ctx.capabilities.get<CanvasSessionCapability>(canvasSession,context.scope);
+        if(!c||!context.scope.projectId)throw Error("画布未连接");
+        return presentScript(ctx,c,input,context.signal,context.scope.projectId);
+    }}});
+    ctx.extensions.contribute(agentTools,{id:scriptPresent.id,value:{command:scriptPresent,description:"按确切 N 引用与 SHA 呈现已保存剧本成果；不修改权威知识。手动使用 manual。",readOnly:false}});
+
     ctx.extensions.contribute(commands,{id:loadSkill.id,value:{command:loadSkill,title:"读取 Director Skill",run:(input,context)=>{
         const {file}=loadSkill.input.parse(input);
         context.signal.throwIfAborted();

@@ -9,6 +9,8 @@ import { toolInputSchemas, toolDescriptions } from "@infinite-canvas/shared/canv
 import type { CanvasSession } from "../canvas/session.js";
 import { createOpenAI } from "@ai-sdk/openai";
 import { z } from "zod";
+import { scriptCandidateSchema, validateScriptCandidate } from "../../../ai-director/src/director-domain/script-knowledge.js";
+import { documentCommit, knowledgeRef } from "../../../ai-director/src/director-domain/knowledge-documents.js";
 import { archiveThreadSchema, type ArchiveThread } from "@infinite-canvas/shared/chat";
 import { chatSyncBaseline, nextRecordUpdatedAt, storedChatSyncRecord } from "@infinite-canvas/shared/storage-data";
 import type { FsStorage } from "../storage/fs-storage.js";
@@ -37,6 +39,7 @@ export const directorTextRequest = z.object({
     scriptSource: z.object({ref:z.literal("S@1"),sha256:z.string().regex(/^[a-f0-9]{64}$/),text:z.string().min(1).max(100000)}).strict().optional(),
     interactive: z.boolean().optional(), allowCanvas: z.boolean().optional(),
     role: professionalRole.optional(), taskId: z.string().min(1).max(128).optional(),
+    execution: z.object({projectId:z.string().min(1),canvasId:z.string().min(1),taskId:z.string().min(1),attemptId:uuid,requestSha:z.string().regex(/^[a-f0-9]{64}$/),sourceSha:z.string().regex(/^[a-f0-9]{64}$/),expectedParent:z.string().regex(/^N@[1-9][0-9]*$/).nullable()}).strict().optional(),
 }).strict();
 type Input = z.infer<typeof directorTextRequest>;
 export type DirectorTextSkill = { markdown: string; sha256: string; agentsMarkdown?: string };
@@ -50,6 +53,9 @@ type Run = Omit<Input, "prompt" | "role" | "scriptSource"> & {
     reusedInputs?: { file: string; sha256: string }[];
     usage?: { inputTokens?: number; outputTokens?: number; totalTokens?: number; cacheReadTokens?: number };
     error?: string;
+    deliveryTaskId?:string;
+    revisionTaskId?:string;
+    stagedScript?: {candidate:unknown;sha256:string;execution:NonNullable<Input["execution"]>};
 };
 export class DirectorTextError extends Error {}
 function reject(code: string): never { throw new DirectorTextError(code); }
@@ -133,6 +139,8 @@ type SpawnInput=z.infer<typeof spawnProfessionalAgentRequest>;
 type ChatInput=z.infer<typeof professionalChatRequest>;
 export type DirectorInteractiveOptions={session?:CanvasSession;directorEndpoint?:string};
 export class DirectorTextRuns {
+    private projected=new Set<string>();
+    private presenting=new Set<string>();
     private workers = new Map<string, { controller: AbortController; done: Promise<void> }>();
     private queue: Promise<unknown> = Promise.resolve();
     private closing = false;
@@ -165,22 +173,78 @@ export class DirectorTextRuns {
         await this.ready;
         if (!(await this.storage.read("projects",projectId))?.value) reject("PROJECT_NOT_FOUND");
         const rows=await this.storage.list("privateConfig");
-        return rows.flatMap(row=>{
+        const agents=rows.flatMap(row=>{
             const r=row.value as Run|null;
             if(!r||row.key!==key(r.threadId)||r.projectId!==projectId||!r.role)return [];
             const live=this.live.get(r.threadId);
             return [{...r,activity:live?.activity??r.activity,liveItems:live?.items??[]}];
         }).sort((a,b)=>Number(!!a.parentThreadId)-Number(!!b.parentThreadId)||a.startedAt-b.startedAt);
+        return Promise.all(agents.map(async r=>{
+            const taskId=r.revisionTaskId??r.deliveryTaskId??(r.execution?r.taskId:undefined);
+            if(r.parentThreadId||!taskId)return r;
+            try{
+                const receipt=await this.directorCommand(r,"script/receipt",{taskId});
+                const v=z.object({status:z.string(),ref:z.string().optional(),sha256:z.string().optional()}).passthrough().parse(receipt.result);
+                if(v.status!=="committed"||!v.ref||!v.sha256)return {...r,...(r.status==="running"?{}:{activity:"知识提交状态 "+v.status}),deliveryStatus:v.status};
+                const id=r.projectId+":"+v.ref+":"+v.sha256;
+                let activity="已保存 "+v.ref+" · "+v.sha256.slice(0,8)+" · 待呈现";
+                if(r.revisionTaskId)activity="已保存 "+v.ref+" · "+v.sha256.slice(0,8)+" · 可按需呈现";
+                else if(this.projected.has(id))activity="已保存 "+v.ref+" · "+v.sha256.slice(0,8)+" · 已呈现";
+                else if(this.interactiveOptions.session?.hasProject(r.projectId)&&!this.presenting.has(id)){
+                    this.presenting.add(id);
+                    // Do not block NPC polling while a browser tool is in flight.
+                    void this.present(r.projectId,v.ref,v.sha256,"auto").then(result=>{
+                        if(result.status==="presented")this.projected.add(id);
+                    }).catch(()=>{}).finally(()=>this.presenting.delete(id));
+                }
+                return {...r,activity:r.status==="running"?r.activity:activity,deliveryStatus:activity};
+            }catch{return {...r,...(r.status==="running"?{}:{activity:"保存状态待核对"})};}
+        }));
     }
-    private async directorRead(projectId:string,route:"status"|"script/latest"|"script/source"){
+    private async present(projectId:string,ref:string,sha256:string,mode:"manual"|"auto",signal?:AbortSignal){
+        const session=this.interactiveOptions.session;
+        if(!session?.hasProject(projectId))throw Error("当前画布未连接，成果可在连接后呈现");
+        const result=await session.callProjectPluginTool(projectId,"plugin_call_canvas-lab-director_script_present",{ref,sha256,mode},signal);
+        return z.object({status:z.string(),ref:z.string(),ops:z.number()}).parse(result);
+    }
+    private async directorRead(projectId:string,route:"status"|"script/latest"|"script/source"|"knowledge/catalog"|"knowledge/read",input:Record<string,unknown>={}){
         const base=this.interactiveOptions.directorEndpoint;
         if(!base)return null;
         try{
-            const response=await fetch(base+"/director/operator/"+route,{method:"POST",headers:{"content-type":"application/json","origin":"http://canvas.localhost"},body:JSON.stringify({canvasId:projectId}),signal:AbortSignal.timeout(3000)});
+            const response=await fetch(base+"/director/operator/"+route,{method:"POST",headers:{"content-type":"application/json","origin":"http://canvas.localhost"},body:JSON.stringify({canvasId:projectId,...input}),signal:AbortSignal.timeout(3000)});
             if(!response.ok)return null;
             const body=await response.json() as {ok?:boolean;value?:{binding?:{canvasId?:string};result?:unknown}};
             return body.ok&&body.value?.binding?.canvasId===projectId?body.value.result:null;
         }catch{return null;}
+    }
+    private async knowledgeRead(projectId:string,ref?:string){
+        const base=this.interactiveOptions.directorEndpoint;
+        if(!base)return {status:"unavailable" as const};
+        try{
+            const response=await fetch(base+"/director/operator/"+(ref?"knowledge/read":"knowledge/catalog"),{method:"POST",headers:{"content-type":"application/json","origin":"http://canvas.localhost"},body:JSON.stringify({canvasId:projectId,...(ref?{ref}:{})}),signal:AbortSignal.timeout(3000)});
+            if(response.status===404)return {status:"unbound" as const};
+            if(!response.ok)return {status:"unavailable" as const};
+            const body=await response.json() as {ok?:boolean;value?:{binding?:{canvasId?:string};result?:unknown}};
+            if(!body.ok||body.value?.binding?.canvasId!==projectId)return {status:"binding_error" as const};
+            if(ref&&body.value.result===null)return {status:"not_found" as const,ref};
+            return {status:"available" as const,result:body.value.result};
+        }catch{return {status:"unavailable" as const};}
+    }
+    /** Only the managed host constructs write commands from a live main run.
+     * Never pass through caller-supplied identity, role, or inherited taskId. */
+    private async directorCommand(run:Run,route:"script/revise"|"script/receipt"|"knowledge/document/save",input:Record<string,unknown>){
+        const base=this.interactiveOptions.directorEndpoint;
+        if(!base)throw Error("Director unavailable");
+        const response=await fetch(base+"/director/operator/"+route,{method:"POST",headers:{"content-type":"application/json","origin":"http://canvas.localhost"},body:JSON.stringify({canvasId:run.projectId,...input}),signal:AbortSignal.timeout(5000)});
+        if(!response.ok)throw Error("Director command not confirmed: "+response.status);
+        const body=await response.json() as {ok?:boolean;value?:{binding?:{canvasId?:string;projectId?:string};result?:unknown}};
+        if(!body.ok||body.value?.binding?.canvasId!==run.projectId||!body.value.binding.projectId)throw Error("Director binding error");
+        return {businessProjectId:body.value.binding.projectId,result:body.value.result};
+    }
+    private async mainWrite(run:Run,signal:AbortSignal){
+        signal.throwIfAborted();
+        const current=(await this.storage.read<Run>("privateConfig",key(run.threadId)))?.value;
+        if(!run.interactive||run.parentThreadId||run.execution||run.threadId!==professionalMainThreadId(run.projectId,run.role)||current?.runId!==run.runId||current.status!=="running")throw Error("main interactive run required");
     }
     private async canvasSnapshot(projectId:string){
         const p=(await this.storage.read<CanvasDocument>("projects",projectId))?.value;
@@ -233,11 +297,11 @@ export class DirectorTextRuns {
     async chat(input:ChatInput){
         const prior=await this.read(input.projectId,input.threadId);
         if(prior.status==="running")reject("THREAD_BUSY");
-        if(input.allowCanvas&&!prior.parentThreadId)reject("SIDE_TALK_REQUIRED");
+
         const source=prior.role==="script"?await this.directorRead(input.projectId,"script/source"):null;
         const raw=source as {text?:string;sha256?:string;ref?:string}|null;
         const parsed=directorTextRequest.shape.scriptSource.safeParse(raw?{ref:"S@1",text:raw.text,sha256:raw.sha256}:undefined);
-        return this.submit({projectId:prior.projectId,threadId:prior.threadId,runId:randomUUID(),groupId:prior.groupId,model:prior.model,role:prior.role,taskId:prior.taskId,expectedRunId:prior.runId,prompt:input.prompt,interactive:true,allowCanvas:!!input.allowCanvas,...(parsed.success&&parsed.data?{scriptSource:parsed.data}:{})});
+        return this.submit({projectId:prior.projectId,threadId:prior.threadId,runId:randomUUID(),groupId:prior.groupId,model:prior.model,role:prior.role,taskId:prior.taskId,expectedRunId:prior.runId,prompt:input.prompt,interactive:true,allowCanvas:true,...(parsed.success&&parsed.data?{scriptSource:parsed.data}:{})});
     }
     submit(input: Input): Promise<Run> {
         const pending = this.queue.then(() => this.start(input));
@@ -253,6 +317,8 @@ export class DirectorTextRuns {
         const skill = this.skills[role];
         if (!skill) reject("ROLE_SKILL_UNAVAILABLE");
         const taskId = input.taskId;
+        if(input.execution&&(input.interactive||input.parentThreadId||threadId!==professionalMainThreadId(projectId,role)||role!=="script"||input.execution.canvasId!==projectId||input.execution.taskId!==taskId||input.execution.attemptId!==runId||!input.scriptSource||input.scriptSource.sha256!==input.execution.sourceSha))reject("EXECUTION_BINDING_MISMATCH");
+        if(!input.interactive&&role==="script"&&input.scriptSource&&!input.execution)reject("EXECUTION_BINDING_REQUIRED");
         if(input.scriptSource&&(role!=="script"||(!taskId&&!input.interactive)||input.scriptSource.sha256!==hash(input.scriptSource.text)))reject("SCRIPT_SOURCE_INVALID");
         if ((await this.storage.read("projects", projectId))?.value == null) reject("PROJECT_NOT_FOUND");
         const existing = (await this.storage.read<Run>("privateConfig", key(threadId)))?.value;
@@ -301,12 +367,12 @@ export class DirectorTextRuns {
                 forkRevision = hash(chatSyncBaseline(storedChatSyncRecord({ key: source.id, value: source })));
             }
         }
-        if(input.allowCanvas&&(!input.interactive||!(existing?.parentThreadId??parentThreadId)))reject("SIDE_TALK_REQUIRED");
+        if(input.allowCanvas&&!input.interactive)reject("INTERACTIVE_REQUIRED");
         if (source && (!completeTextContext(source.messages) || !completeTextContext(source.contextMessages ?? source.messages))) reject("INCOMPLETE_TEXT_CONTEXT");
         const baseline = current && hash(chatSyncBaseline(storedChatSyncRecord(current)));
         const reusedInputs = inheritedProfessionalInputs(source?.contextMessages ?? source?.messages ?? [], role, skill, input.scriptSource);
         const run: Run = { projectId, threadId, runId, groupId, model, parentThreadId: parentThreadId ?? existing?.parentThreadId,
-            expectedRunId, role, taskId, skillSha: skill.sha256, fingerprint, forkRevision, reusedInputs, interactive:input.interactive,allowCanvas:input.allowCanvas,title:existing?.title,status: "running", activity:input.interactive?"正在处理你的消息":"正在执行专业分析",startedAt: Date.now() };
+            expectedRunId, role, taskId, deliveryTaskId:input.execution?taskId:existing?.deliveryTaskId??(existing?.execution?existing.taskId:undefined),revisionTaskId:input.execution?undefined:existing?.revisionTaskId, execution:input.execution, skillSha: skill.sha256, fingerprint, forkRevision, reusedInputs, interactive:input.interactive,allowCanvas:input.allowCanvas,title:existing?.title,status: "running", activity:input.interactive?"正在处理你的消息":"正在执行专业分析",startedAt: Date.now() };
         await this.save(run);
         this.live.set(threadId,{activity:run.activity!,items:input.interactive?[{id:randomUUID(),role:"user",text:prompt}]:[]});
         const controller = new AbortController();
@@ -344,37 +410,76 @@ export class DirectorTextRuns {
                 return name==="canvas_get_state"?compactCanvasState(snapshot,toolInputSchemas.canvas_get_state.parse(input)):readCanvasNodes(snapshot,toolInputSchemas.canvas_get_nodes.parse(input).ids);
             };
             const namespace={openai:{namespace:{name:"canvas_1",description:"Current canvas tools"}}};
+            const knowledgeTools={
+                knowledge_catalog:tool({description:"查询当前作品知识目录，不读取正文；区分未绑定和不可用。",inputSchema:z.object({}),providerOptions:namespace,execute:()=>this.knowledgeRead(run.projectId)}),
+                knowledge_read:tool({description:"按精确引用读取 S@1、N@n 或 Markdown 文档版本；只读，区分不存在、未绑定、绑定错误和不可用。",inputSchema:z.object({ref:knowledgeRef}),providerOptions:namespace,execute:async({ref})=>this.knowledgeRead(run.projectId,ref)}),
+            };
             const interactiveTools=run.interactive?{
                 agent_context:tool({description:"查询当前项目、角色、真实任务进度、作品摘要及知识引用。",inputSchema:z.object({}),providerOptions:namespace,execute:()=>this.contextSummary(run.projectId,run.role)}),
-                script_knowledge:tool({description:"读取当前剧本专业知识候选 N，按场次或作品范围选择。不可写。",inputSchema:z.object({scene:z.string().optional()}),providerOptions:namespace,execute:async({scene})=>{
-                    const data=await this.directorRead(run.projectId,"script/latest") as {ref:string;sha256:string;candidate:Record<string,unknown>}|null;
-                    if(!data||!scene)return data;
-                    const c=data.candidate,select=(x:unknown)=>Array.isArray(x)?x.filter(y=>y?.scene===scene||y?.ref===scene):[];
-                    return {ref:data.ref,sha256:data.sha256,overall:c.overall,scenes:select(c.scenes),events:select(c.events),reveal:select(c.reveal),gaps:c.gaps};
-                }}),
+                ...(!run.parentThreadId?{
+                    knowledge_document_save:tool({description:"仅在用户明确要求保存/修订专业 Markdown 知识时调用。仅本角色主责、明确父版，正文单一权威，返回实际保存引用。",inputSchema:documentCommit.omit({owner:true,commandId:true}),providerOptions:namespace,execute:async(input)=>{
+                        await this.mainWrite(run,signal);
+                        const saved=await this.directorCommand(run,"knowledge/document/save",{...input,owner:run.role,commandId:"md-"+hash(JSON.stringify([run.runId,input.documentId])).slice(0,48)});
+                        const result=z.object({ref:knowledgeRef,sha256:z.string().regex(/^[a-f0-9]{64}$/),owner:z.literal(run.role)}).passthrough().parse(saved.result);
+                        return {status:"committed",result};
+                    }}),
+                    ...(run.role==="script"&&scriptSource?{
+                        script_candidate_revise:tool({description:"仅用户明确要求修订并保存 N 时调用，提供当前 N 父版及完整新候选。不会批准或调用第二个模型；返回确定性提交状态。",inputSchema:z.object({expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/),candidate:scriptCandidateSchema}).strict(),providerOptions:namespace,execute:async({expectedKnowledge,candidate})=>{
+                            await this.mainWrite(run,signal);
+                            const valid=validateScriptCandidate({projectId:"bound",canvasId:run.projectId,...scriptSource},candidate);
+                            const submitted=await this.directorCommand(run,"script/revise",{groupId:run.groupId,model:run.model,sourceSha:scriptSource.sha256,expectedKnowledge,revision:{threadId:run.threadId,runId:run.runId,skillSha:run.skillSha,candidate:valid}});
+                            const taskId=z.object({tasks:z.array(z.object({id:z.string()})).length(1)}).parse(submitted.result).tasks[0].id;
+                            run.revisionTaskId=taskId;await this.save(run);
+                            // This is a local Coordinator task; it never calls this model/thread.
+                            // If delayed, return a task reference rather than claim a save.
+                            for(let i=0;i<20;i++){
+                                signal.throwIfAborted();
+                                const receipt=await this.directorCommand(run,"script/receipt",{taskId});
+                                if(receipt.businessProjectId!==submitted.businessProjectId)throw Error("Director binding changed");
+                                const state=z.object({status:z.string()}).passthrough().parse(receipt.result);
+                                if(!["waiting","active"].includes(state.status))return state;
+                                await new Promise(r=>setTimeout(r,100));
+                            }
+                            return {status:"pending",taskId};
+                        }})
+                    }:{}),
+                }:{}),
                 canvas_get_state:tool({description:toolDescriptions.canvas_get_state,inputSchema:toolInputSchemas.canvas_get_state,providerOptions:namespace,execute:input=>canvasTool("canvas_get_state",input)}),
                 canvas_get_nodes:tool({description:toolDescriptions.canvas_get_nodes,inputSchema:toolInputSchemas.canvas_get_nodes,providerOptions:namespace,execute:input=>canvasTool("canvas_get_nodes",input)}),
-                ...(run.allowCanvas?{
+                ...{
                     canvas_create_text_nodes:tool({description:toolDescriptions.canvas_create_text_nodes+" 仅创建独立的子任务草稿，不修改既有专业成果。",inputSchema:toolInputSchemas.canvas_create_text_nodes,providerOptions:namespace,execute:input=>canvasTool("canvas_create_text_nodes",input)}),
                     canvas_apply_ops:tool({description:"执行明确授权的画布布局子任务，仅支持 move_nodes、group_nodes、ungroup_nodes、set_group_members、set_viewport、select_nodes。不可删除、修改内容或生成媒体。",inputSchema:toolInputSchemas.canvas_apply_ops,providerOptions:namespace,execute:input=>canvasTool("canvas_apply_ops",input)})
-                }:{}),
+                },
+                script_present:tool({description:"仅在用户明确要求呈现已保存剧本成果时调用，先精确读取 N 引用与 SHA。不会修改知识。",inputSchema:z.object({ref:z.string().regex(/^N@[1-9][0-9]*$/),sha256:z.string().regex(/^[a-f0-9]{64}$/)}),providerOptions:namespace,execute:({ref,sha256})=>this.present(run.projectId,ref,sha256,"manual",signal)}),
             }:{};
             const agent = new ToolLoopAgent({
                 model: createOpenAI({ baseURL: baseURL.replace(/\/$/, ""), apiKey }).responses(run.model),
-                instructions: "你是当前作品的" + config.title + "（" + config.domain + "）。自动接续当前专业会话。上下文中已包含当前版本的 Skill 或原文工具结果时直接使用，不要重复调用；缺失或版本变化时才读取相应工具。不执行业务权威数据写入。当前项目：" + run.projectId + (skill.agentsMarkdown?"\n"+skill.agentsMarkdown:"") + (run.interactive?"\n自然地与用户聊天；初始化信息是快照，工作进度和知识按需查询。"+(run.allowCanvas?"用户允许本次 Side Talk 创建独立文本草稿和调整画布布局。":"本次只读，不修改画布。"):"仅完成本次正式专业任务，遵守输出契约。"),
+                instructions: "你是当前作品的" + config.title + "（" + config.domain + "）。自动接续当前专业会话。上下文中已包含当前版本的 Skill 或原文工具结果时直接使用，不要重复调用；缺失或版本变化时才读取相应工具。正式任务只暂存；交互主会话仅在用户明确要求保存或修订时使用受控专业提交工具，Side Talk 不写权威知识。工具返回未确认、暂存或待处理时不得声称已保存。当前项目：" + run.projectId + (skill.agentsMarkdown?"\n"+skill.agentsMarkdown:"") + (run.interactive?"\n自然地与用户聊天；初始化信息是快照，工作进度和知识按需查询。"+"仅按用户明确要求创建独立文本草稿、调整画布布局或呈现已保存成果；普通讨论不修改画布。":(run.execution?"\n本次正式剧本任务必须调用 script_candidate_stage 提交完整结构化 N 候选。该工具只暂存；最终是否保存以系统回执为准。完成后用自然语言汇报，不要输出机器 JSON 代替工具交付。":"\n仅完成本次正式专业任务，遵守输出契约。")),
                 tools: { [config.skillTool]: tool({
                     description: "读取当前角色的专业 Skill；只读专业知识。",
                     inputSchema: z.object({ file: z.literal("SKILL.md") }),
                     providerOptions: { openai: { namespace: { name: "canvas_1", description: "Current canvas tools" } } },
                     execute: async ({file}) => { signal.throwIfAborted(); calls.push({file, sha256: skill.sha256}); return {file, ...skill}; },
-                }), ...(scriptSource?{script_source:tool({
+            }), ...(scriptSource?{script_source:tool({
                     description:"读取当前任务冻结的 S@1 原文和精确行范围。只读，不改变业务数据。",
                     inputSchema:z.object({ref:z.literal("S@1")}),
                     providerOptions: { openai: { namespace: { name: "canvas_1", description: "Current canvas tools" } } },
                     execute:async()=>{signal.throwIfAborted();calls.push({file:"S@1",sha256:scriptSource.sha256});
                         let start=0;const lines=scriptSource.text.split("\n").map(quote=>{const line={quote,start,end:start+quote.length};start=line.end+1;return line;});
                         return {...scriptSource,lines};}
-                })}:{}), ...interactiveTools },
+                })}:{}), ...(run.execution?{script_candidate_stage:tool({
+                    description:"提交本次正式运行的 N 结构化候选。只校验并暂存，绝不发布；必须含完整 Script 候选结构，工具回执表示已暂存而非已保存。",
+                    inputSchema:z.object({candidate:scriptCandidateSchema}).strict(),providerOptions:namespace,
+                    execute:async({candidate})=>{
+                        signal.throwIfAborted();
+                        if(run.role!=="script"||!run.execution||!scriptSource)throw Error("script execution binding missing");
+                        const validated=validateScriptCandidate({projectId:run.execution.projectId,canvasId:run.projectId,...scriptSource},candidate);
+                        const staged={candidate:validated,sha256:hash(JSON.stringify(validated)),execution:run.execution};
+                        if(run.stagedScript&&(run.stagedScript.sha256!==staged.sha256||JSON.stringify(run.stagedScript.execution)!==JSON.stringify(staged.execution)))throw Error("staged candidate conflict");
+                        run.stagedScript=staged;calls.push({file:"script_candidate_stage",sha256:staged.sha256});await this.save(run);
+                        return {status:"staged",runId:run.runId,attemptId:run.execution.attemptId,requestSha:run.execution.requestSha,sha256:staged.sha256,committed:false};
+                    }
+                })}:{}), ...knowledgeTools, ...interactiveTools },
                 providerOptions: { openai: { store: false, forceReasoning: true, systemMessageMode: "developer", reasoningEffort: "medium", reasoningSummary: "detailed" } },
                 stopWhen: stepCountIs(run.interactive?12:scriptSource?8:4), toolCallConcurrency: 1, maxRetries: 0, onError: () => {},
             });
@@ -408,6 +513,7 @@ export class DirectorTextRuns {
             if (await result.finishReason !== "stop" || !text.trim()) reject("TEXT_INCOMPLETE");
             const available = [...(run.reusedInputs ?? []), ...calls];
             if (!available.some(x => x.file === "SKILL.md" && x.sha256 === skill.sha256)) reject("SKILL_NOT_LOADED");
+            if (run.execution && !run.stagedScript) reject("SCRIPT_DELIVERY_MISSING");
             if (scriptSource && !run.interactive && !available.some(x => x.file === scriptSource.ref && x.sha256 === scriptSource.sha256)) reject("SCRIPT_SOURCE_NOT_LOADED");
             signal.throwIfAborted();
             const thread = archiveThreadSchema.parse({

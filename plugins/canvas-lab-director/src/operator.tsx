@@ -1,7 +1,7 @@
 /** Minimal compatibility UI for existing Director operations, not a new editor.
  * Owner/reviewer credentials stay in this mounted view, not plugin storage or Agent tools. */
 import {useEffect,useRef,useState} from "react";
-import type {PluginContext,CanvasSessionCapability} from "@infinite-canvas/plugin-sdk";
+import type {PluginContext,CanvasSessionCapability,CapabilityHandle} from "@infinite-canvas/plugin-sdk";
 import {canvasSession,canvasFocusNode} from "@infinite-canvas/plugin-sdk/builtin";
 import {projectScript,type ScriptKnowledge} from "./script-projection";
 import {connectionKey,directorConnection,localEndpoint} from "./client";
@@ -11,18 +11,40 @@ type Take={attemptId:string;shortId:string;sha256:string;selectable:boolean;curr
 type Status={profile:string;objects:Obj[];revision?:{editId:string;versionId:string;choice:string}|null;gate?:{wholePlan:boolean};takes:Take[];processes:{id:string;paused:boolean}[];tasks:{id:string;shortId?:string;status:string;processId:string;role?:string;executor?:string;reason?:string}[];attempts:{id:string;taskId:string;state:string;disputed:boolean;cancelRequested:boolean}[]};
 const btn="rounded border border-current/30 px-2 py-1 text-xs disabled:opacity-40";
 const field="w-full border rounded p-1";
-export async function request(ctx:PluginContext,route:string,body:object,authority?:string){
-    const canvasId=ctx.scope.projectId;if(!canvasId)throw Error("未绑定画布");
+export async function request(ctx:PluginContext,route:string,body:object,authority?:string,canvasId=ctx.scope.projectId,signal=ctx.signal){
+    if(!canvasId)throw Error("未绑定画布");
     ctx.signal.throwIfAborted();
     const c=directorConnection(await ctx.storage.get(connectionKey));
     ctx.signal.throwIfAborted();
-    const res=await fetch(localEndpoint(c.endpoint)+"/director/operator/"+route,{method:"POST",headers:{"content-type":"application/json",...(c.token?{"x-director-read-token":c.token}:{}),...(authority?{"x-director-authority":authority}:{})},body:JSON.stringify({...body,canvasId}),signal:ctx.signal,credentials:"omit",redirect:"error",cache:"no-store"});
+    const res=await fetch(localEndpoint(c.endpoint)+"/director/operator/"+route,{method:"POST",headers:{"content-type":"application/json",...(c.token?{"x-director-read-token":c.token}:{}),...(authority?{"x-director-authority":authority}:{})},body:JSON.stringify({...body,canvasId}),signal:AbortSignal.any([ctx.signal,signal]),credentials:"omit",redirect:"error",cache:"no-store"});
     ctx.signal.throwIfAborted();
     if(!res.ok)throw Error(res.status===403?"权限未通过":"操作未确认，请刷新核对");
     if(route==="take/media"){const blob=await res.blob();ctx.signal.throwIfAborted();return blob;}
     const data=await res.json();ctx.signal.throwIfAborted();
     if(data.ok!==true||data.value?.binding?.canvasId!==canvasId)throw Error("画布作用域不匹配");
     return data.value.result;
+}
+export async function presentScript(ctx:PluginContext,c:CapabilityHandle<CanvasSessionCapability>,input:{ref:string;sha256:string;mode:"manual"|"auto"},signal:AbortSignal=ctx.signal,canvasId=ctx.scope.projectId){
+    const read=(route:string,body:object)=>request(ctx,route,body,undefined,canvasId,signal);
+    const s=await read("script/source",{}),k=await read("knowledge/read",{ref:input.ref});
+    signal.throwIfAborted();ctx.signal.throwIfAborted();
+    if(!s||!k||k.kind!=="script"||k.ref!==input.ref||k.sha256!==input.sha256||k.sourceSha!==s.sha256)throw Error("知识引用或原文校验失败");
+    if(input.mode==="auto"&&(k.status!=="candidate"||(await read("script/latest",{}))?.ref!==input.ref))return {status:"skipped",ref:input.ref,ops:0};
+    signal.throwIfAborted();ctx.signal.throwIfAborted();
+    const snap=c.snapshot(undefined);if(snap.projectId!==canvasId)throw Error("画布作用域不匹配");
+    const sources=snap.nodes.filter(x=>x.metadata?.war170SourceSha===s.sha256&&x.metadata?.content===s.text&&!x.metadata?.war170Projection);
+    if(sources.length!==1)throw Error("原文节点缺失、重复或内容已修改");
+    const src=sources[0],marker=String(src.metadata?.war170AutoPresented??"");
+    if(input.mode==="auto"&&marker===input.ref+":"+input.sha256){await c.flush(undefined);return {status:"presented",ref:input.ref,ops:0};}
+    const ops=projectScript(snap,src.id,{ref:k.ref,sha256:k.sha256,status:k.status,candidate:k.body});
+    if(input.mode==="auto"||!marker||Number(marker.split(":")[0].slice(2))<=Number(input.ref.slice(2))){
+        const next=input.ref+":"+input.sha256;
+        if(marker!==next)ops.push({type:"update_node",id:src.id,metadata:{war170AutoPresented:next}});
+    }
+    signal.throwIfAborted();ctx.signal.throwIfAborted();
+    if(ops.length)await c.transact({ops});
+    await c.flush(undefined);
+    return {status:"presented",ref:input.ref,ops:ops.length};
 }
 export function Operator({ctx,onChange}:{ctx:PluginContext;onChange:()=>void}){
     const [status,setStatus]=useState<Status|null>(null),[owner,setOwner]=useState(""),[reviewer,setReviewer]=useState(""),[message,setMessage]=useState(""),[busy,setBusy]=useState(false);
@@ -41,9 +63,7 @@ export function Operator({ctx,onChange}:{ctx:PluginContext;onChange:()=>void}){
         await c.transact({ops:[{type:"update_node",id:n.id,metadata:{war170SourceRef:"S@1",war170SourceSha:imported.sha256}}]});
         await c.flush(undefined);setSource(imported);setMessage("已导入不可变 S@1");};
     const showKnowledge=async()=>{const {s,n}=await loadScript();if(!s||!n)throw Error("尚无专业知识候选");
-        const c=canvas(),snap=c.snapshot(undefined),src=snap.nodes.find(x=>x.metadata?.war170SourceSha===s.sha256&&x.metadata?.content===s.text);
-        if(!src)throw Error("原文节点缺失或内容已修改；请恢复原文");
-        const ops=projectScript(snap,src.id,n);if(ops.length){await c.transact({ops});await c.flush(undefined);}setMessage("已呈现 "+n.ref+" · "+ops.length+" 项画布操作");};
+        const r=await presentScript(ctx,canvas(),{ref:n.ref,sha256:n.sha256,mode:"manual"});setMessage("已呈现 "+r.ref+" · "+r.ops+" 项画布操作");};
     const focusSource=async()=>{const c=canvas(),n=c.snapshot(undefined).nodes.find(x=>x.metadata?.war170SourceSha===source?.sha256);
         if(!n)throw Error("原文节点缺失");c.select({nodeIds:[n.id],connectionId:null});await ctx.commands.execute(canvasFocusNode,{nodeId:n.id},{scope:ctx.scope,signal:ctx.signal});};
     const [candidate,setCandidate]=useState<{text:string;role:string;applicable:boolean}|null>(null);

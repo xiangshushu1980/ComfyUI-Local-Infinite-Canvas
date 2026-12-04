@@ -20,6 +20,7 @@ const active = "('claimed','intent','running','unknown')";
 
 /** Internal coordinator, trusted service entry only. No real executor invocation or approval authority in I1b. */
 export class TaskStore extends DomainStore {
+    hasProcessCommand(projectId:string,commandId:string){return !!this.db.prepare("SELECT 1 FROM processes WHERE project_id=? AND command_id=?").get(id(projectId),id(commandId));}
     protected managedMode():number { return 0; }
     protected processAccess(projectId:string,processId:string) {
         if(!this.revisionAware()&&this.db.prepare("SELECT 1 FROM revision_projects WHERE project_id=?").get(projectId)) throw new Error("revision-aware process required");

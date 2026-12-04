@@ -242,7 +242,7 @@ export class DomainStore {
     }
     protected persistScriptCandidateInTransaction(projectId:string,canvasId:string,attemptId:string){
         this.binding(projectId,canvasId);
-        const attempt=this.db.prepare(`SELECT a.id,a.result_sha,a.state,a.disputed,a.applicable,a.task_id,t.role,t.executor,t.parameters,t.status,b.bytes
+        const attempt=this.db.prepare(`SELECT a.id,a.result_sha,a.request_sha,a.state,a.disputed,a.applicable,a.task_id,t.role,t.executor,t.parameters,t.status,b.bytes
             FROM attempts a JOIN tasks t ON t.project_id=a.project_id AND t.id=a.task_id
             LEFT JOIN blobs b ON b.sha256=a.result_sha WHERE a.project_id=? AND a.id=?`).get(projectId,id(attemptId));
         if(!attempt||attempt.state!=="success"||attempt.disputed!==0||attempt.applicable!==1||attempt.role!=="script"||attempt.executor!=="native-professional-text"||attempt.status!=="succeeded"||typeof attempt.result_sha!=="string")throw Error("applicable script attempt required");
@@ -250,8 +250,13 @@ export class DomainStore {
         const params=JSON.parse(String(attempt.parameters));
         if(params.sourceSha!==source.sha256)throw Error("task source mismatch");
         const receipt=JSON.parse(this.blobs.read({sha256:attempt.result_sha,bytes:Number(attempt.bytes)}).toString("utf8"));
-        if(receipt.role!=="script"||receipt.projectId!==projectId||receipt.canvasId!==canvasId||receipt.taskId!==attempt.task_id||receipt.attemptId!==attemptId||receipt.approved!==false)throw Error("script receipt mismatch");
-        const candidate=validateScriptCandidate(source,JSON.parse(receipt.text));
+        if(receipt.role!=="script"||receipt.projectId!==projectId||receipt.canvasId!==canvasId||receipt.taskId!==attempt.task_id||receipt.attemptId!==attemptId||receipt.requestSha!==attempt.request_sha||receipt.approved!==false)throw Error("script receipt mismatch");
+        const delivery=receipt.scriptDelivery;
+        if(!delivery||delivery.role!=="script"||delivery.projectId!==projectId||delivery.canvasId!==canvasId||delivery.taskId!==attempt.task_id||delivery.attemptId!==attemptId||delivery.requestSha!==attempt.request_sha||delivery.sourceSha!==source.sha256||delivery.expectedParent!==(params.expectedKnowledge??null)||!/^([a-f0-9]{64})$/.test(delivery.sha256)||hash(JSON.stringify(delivery.candidate))!==delivery.sha256)throw Error("script tool delivery mismatch");
+        const threadId=hash(JSON.stringify([canvasId,"script","professional-main"]));
+        const expectedThread=threadId.slice(0,8)+"-"+threadId.slice(8,12)+"-4"+threadId.slice(13,16)+"-8"+threadId.slice(17,20)+"-"+threadId.slice(20,32);
+        if(delivery.threadId!==expectedThread||delivery.runId!==attemptId)throw Error("script tool run mismatch");
+        const candidate=validateScriptCandidate(source,delivery.candidate);
         const blob=this.blobs.put(Buffer.from(JSON.stringify(candidate)));
         {
             this.binding(projectId,canvasId);

@@ -87,6 +87,14 @@ export class CanvasSession {
         if(!clientId)throw Error("CANVAS_PROJECT_NOT_CONNECTED");
         return this.callTool(name,input,clientId,projectId,signal);
     }
+    async callProjectPluginTool(projectId:string,name:string,input:unknown,signal?:AbortSignal){
+        const matches=[...this.states.entries()].filter(([,s])=>s.projectId===projectId).map(([id])=>id);
+        const clientId=matches.includes(this.activeClientId)?this.activeClientId:matches.length===1?matches[0]:undefined;
+        if(!clientId)throw Error("CANVAS_PROJECT_NOT_CONNECTED");
+        const descriptor=(await this.listPluginTools(clientId,projectId,signal)).find(d=>d.name===name);
+        if(!descriptor||this.states.get(clientId)?.projectId!==projectId)throw Error("CANVAS_PLUGIN_NOT_CONNECTED");
+        return this.callTool(name,{binding:descriptor.binding,input},clientId,projectId,signal);
+    }
     async callTool(name: string, rawInput: unknown, clientId = this.activeClientId, projectId?: string, signal?: AbortSignal) {
         if (agentToolNameSchema.safeParse(name).success) {
             if (!this.pluginClients.has(clientId)) throw new Error("UNKNOWN_TOOL");

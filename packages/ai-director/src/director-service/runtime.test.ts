@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import {randomUUID} from "node:crypto";
 import assert from "node:assert/strict";
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { mkdtempSync, readFileSync, mkdirSync, writeFileSync, unlinkSync, existsSync } from "node:fs";
@@ -25,6 +26,11 @@ async function wait<T>(fn:()=>Promise<T|undefined>,timeout=15000) {
     while(Date.now()<deadline){const value=await fn();if(value!==undefined)return value;await new Promise(r=>setTimeout(r,50));}
     throw new Error("condition timed out");
 }
+function fixtureScriptCandidate(sourceSha:string,evidence:{quote:string;start:number;end:number}){return {role:"script",domain:"N",sourceRef:"S@1",sourceSha,approved:false,
+    overall:{story:"fixture",theme:"fixture",arc:"fixture",structure:"fixture",reveal:"fixture"},
+    chapters:[{ref:"C1",title:"fixture",function:"fixture",scenes:["SC1"]}],
+    scenes:[{ref:"SC1",chapter:"C1",title:"fixture",location:"fixture",seconds:10,goal:"fixture",conflict:"fixture",turn:"fixture",inState:"fixture",outState:"fixture",continuity:"fixture",evidence:[evidence]}],
+    events:[{ref:"E1",kind:"fact",text:"fixture",scene:"SC1",causes:[],evidence:[evidence]}],reveal:[],gaps:[],analysis:[]};}
 test("I2c controlled adapter success, exact byte input, durable session reuse and unknown no resend",async()=>{
     const root=mkdtempSync(join(tmpdir(),"war42-i2c-controlled-"));
     const cwd=join(root,"compiler");mkdirSync(cwd);
@@ -355,18 +361,16 @@ test("WAR170 E1 controlled Script Process imports immutable source and persists 
     const root=mkdtempSync(join(tmpdir(),"war170-script-"));
     const scope={projectId:"script-story",canvasId:"script-canvas",sceneId:"script-scope"};
     const a={quote:"甲说你好。",start:0,end:5};
-    let mode:"valid"|"invalid"|"terminal"="valid";
+    let mode:"valid"|"invalid"|"terminal"|"missing"="valid";
+    let calls=0;
     const service=new DirectorRuntime(join(root,"story"),scope,python,undefined,{professionalText:async job=>{
+        ++calls;
         assert.equal(job.scriptSource?.text,a.quote);
         assert.equal(job.sourceSha,job.scriptSource?.sha256);
         if(mode==="terminal")throw new NativeTextTerminalError("failed");
-        const text=mode==="invalid"?"not JSON":JSON.stringify({role:"script",domain:"N",sourceRef:"S@1",sourceSha:job.sourceSha,approved:false,
-            overall:{story:"故事",theme:"主题候选",arc:"未知",structure:"单场",reveal:"问候"},
-            chapters:[{ref:"C1",title:"章节",function:"开始",scenes:["SC1"]}],
-            scenes:[{ref:"SC1",chapter:"C1",title:"场次",location:"未知",seconds:10,goal:"问候",conflict:"未知",turn:"说话",inState:"未知",outState:"已问候",continuity:"未知",evidence:[a]}],
-            events:[{ref:"E1",kind:"fact",text:"甲说你好",scene:"SC1",causes:[],evidence:[a]}],reveal:[],gaps:[],analysis:[]});
+        const candidate=fixtureScriptCandidate(mode==="invalid"?"0".repeat(64):job.sourceSha!,a);
         return {role:job.role,projectId:job.projectId,canvasId:job.canvasId,taskId:job.taskId,attemptId:job.attemptId,requestSha:job.requestSha,
-            threadId:roleThreadId(job.canvasId,job.role),runId:job.attemptId,skillSha:"a".repeat(64),model:job.model,usage:{},toolCalls:[],text};
+            threadId:roleThreadId(job.canvasId,job.role),runId:job.attemptId,skillSha:"a".repeat(64),model:job.model,usage:{},toolCalls:[{file:"script_candidate_stage",sha256:hash(JSON.stringify(candidate))}],text:"已完成分析并提交候选工具。",scriptDelivery:mode==="missing"?undefined:{role:"script",projectId:job.projectId,canvasId:job.canvasId,threadId:roleThreadId(job.canvasId,job.role),runId:job.attemptId,taskId:job.taskId,attemptId:job.attemptId,requestSha:job.requestSha,sourceSha:job.sourceSha!,expectedParent:job.expectedKnowledge??null,candidate,sha256:hash(JSON.stringify(candidate))}};
     }});
     try{
         service.initialize();
@@ -379,7 +383,7 @@ test("WAR170 E1 controlled Script Process imports immutable source and persists 
         assert.equal(attempt.taskId,result.tasks[0].id);
         assert.equal(attempt.state,"success");
         assert.equal(service.readScriptCandidate("N@2"),null);
-        for(const [next,reason] of [["invalid","invalid_script_candidate"],["terminal","native_text_failed"]] as const){
+        for(const [next,reason] of [["invalid","invalid_script_candidate"],["missing","invalid_script_candidate"],["terminal","native_text_failed"]] as const){
             mode=next;
             const r=service.startScriptAnalysis({commandId:next,groupId:"fixture",model:"gpt-6-luna",sourceSha:source.sha256,expectedKnowledge:"N@1"});
             const task=await wait(async()=>{const snapshot=service.snapshot();if(snapshot.fault)throw Error(snapshot.fault);return snapshot.tasks.find(t=>t.id===r.tasks[0].id&&t.status==="failed");});
@@ -387,18 +391,31 @@ test("WAR170 E1 controlled Script Process imports immutable source and persists 
             assert.equal(service.snapshot().attempts.find(t=>t.taskId===task.id)?.state,"failed");
             assert.equal(service.readScriptCandidate("N@2"),null);
         }
+        const beforeRevision=calls;
+        const revise={groupId:"fixture",model:"gpt-6-luna" as const,sourceSha:source.sha256,expectedKnowledge:"N@1",revision:{threadId:roleThreadId(scope.canvasId,"script"),runId:randomUUID(),skillSha:"a".repeat(64),candidate:{...knowledge.candidate,overall:{...knowledge.candidate.overall,theme:"revised"}}}};
+        assert.throws(()=>service.startScriptRevision({...revise,revision:{...revise.revision,threadId:randomUUID()}}),/main thread/);
+        const changed=service.startScriptRevision(revise);
+        const receipt=await wait(async()=>{const r=service.scriptReceipt(String(changed.tasks[0].id));return r.status==="committed"?r:undefined;});
+        assert.equal(receipt.ref,"N@2");assert.equal(receipt.approved,false);
+        assert.equal(service.readScriptCandidate("N@2")?.candidate.overall.theme,"revised");
+        assert.equal(calls,beforeRevision);
+        const replay=service.startScriptRevision(revise);
+        assert.equal(replay.tasks[0].id,changed.tasks[0].id);
+        assert.equal(service.scriptReceipt(String(replay.tasks[0].id)).sha256,receipt.sha256);
+        assert.throws(()=>service.startScriptRevision({...revise,revision:{...revise.revision,runId:randomUUID()}}),/stale knowledge parent/);
+        assert.equal(service.readScriptCandidate("N@3"),null);
         mode="valid";
         // Simulate a SQLite failure during N insert, after receipt/task updates in the same transaction.
         const db=new DatabaseSync(join(root,"story","domain.sqlite"));
         try{db.exec("CREATE TRIGGER test_fail_n BEFORE INSERT ON script_candidates BEGIN SELECT RAISE(ABORT,'injected N insert failure'); END");}finally{db.close();}
-        const r=service.startScriptAnalysis({commandId:"rollback",groupId:"fixture",model:"gpt-6-luna",sourceSha:source.sha256,expectedKnowledge:"N@1"});
+        const r=service.startScriptAnalysis({commandId:"rollback",groupId:"fixture",model:"gpt-6-luna",sourceSha:source.sha256,expectedKnowledge:"N@2"});
         await wait(async()=>service.snapshot().fault||undefined);
         const s=service.snapshot();
         const failed=s.attempts.find(x=>x.taskId===r.tasks[0].id)!;
         assert.equal(failed.state,"unknown");
         assert.equal(failed.receiptRecorded,false);
         assert.notEqual(s.tasks.find(x=>x.id===failed.taskId)?.status,"succeeded");
-        assert.equal(service.readScriptCandidate("N@2"),null);
+        assert.equal(service.readScriptCandidate("N@3"),null);
 
     }finally{await service.stop();}
 });
@@ -413,13 +430,9 @@ test("E1c migration retains two legacy N versions and original receipt bytes",as
         assert.equal(job.scriptSource?.text,a.quote);
         assert.equal(job.sourceSha,job.scriptSource?.sha256);
         if(mode==="terminal")throw new NativeTextTerminalError("failed");
-        const text=mode==="invalid"?"not JSON":JSON.stringify({role:"script",domain:"N",sourceRef:"S@1",sourceSha:job.sourceSha,approved:false,
-            overall:{story:"故事",theme:"主题候选",arc:"未知",structure:"单场",reveal:"问候"},
-            chapters:[{ref:"C1",title:"章节",function:"开始",scenes:["SC1"]}],
-            scenes:[{ref:"SC1",chapter:"C1",title:"场次",location:"未知",seconds:10,goal:"问候",conflict:"未知",turn:"说话",inState:"未知",outState:"已问候",continuity:"未知",evidence:[a]}],
-            events:[{ref:"E1",kind:"fact",text:"甲说你好",scene:"SC1",causes:[],evidence:[a]}],reveal:[],gaps:[],analysis:[]});
+        const candidate=fixtureScriptCandidate(mode==="invalid"?"0".repeat(64):job.sourceSha!,a);
         return {role:job.role,projectId:job.projectId,canvasId:job.canvasId,taskId:job.taskId,attemptId:job.attemptId,requestSha:job.requestSha,
-            threadId:roleThreadId(job.canvasId,job.role),runId:job.attemptId,skillSha:"a".repeat(64),model:job.model,usage:{},toolCalls:[],text};
+            threadId:roleThreadId(job.canvasId,job.role),runId:job.attemptId,skillSha:"a".repeat(64),model:job.model,usage:{},toolCalls:[{file:"script_candidate_stage",sha256:hash(JSON.stringify(candidate))}],text:"已完成分析并提交候选工具。",scriptDelivery:{role:"script",projectId:job.projectId,canvasId:job.canvasId,threadId:roleThreadId(job.canvasId,job.role),runId:job.attemptId,taskId:job.taskId,attemptId:job.attemptId,requestSha:job.requestSha,sourceSha:job.sourceSha!,expectedParent:job.expectedKnowledge??null,candidate,sha256:hash(JSON.stringify(candidate))}};
     }});
     try{
         service.initialize();

@@ -4,7 +4,8 @@ import {useEffect,useRef,useState} from "react";
 import type {PluginMenu,PluginMenuItemContentProps} from "@infinite-canvas/plugin-sdk";
 import {Dialog,DialogTrigger,DialogContent,DialogTitle,DialogDescription} from "@infinite-canvas/plugin-sdk/ui/dialog";
 import {request} from "./operator";
-import {projectScript,type ScriptKnowledge} from "./script-projection";
+import type {ScriptKnowledge} from "./script-projection";
+import {scriptPresent} from "./tools";
 
 const type="multi-format-renderer:document";
 type Source={text:string;sha256:string};
@@ -30,10 +31,9 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
         const k:ScriptKnowledge|null=await request(ctx,"script/latest",{});
         const state:Status=await request(ctx,"status",{});
         setSource(s);setKnowledge(k);setStatus(state);
-        if(project&&s&&k&&currentText()===s.text&&node()?.metadata?.war170SourceSha===s.sha256){
-            const ops=projectScript(canvas.getSnapshot(),id,k);
-            if(ops.length){await canvas.transact(ops);await canvas.flush();}
-            setMessage("已呈现 "+k.ref+" · 未批准候选");
+        if(project&&s&&k){
+            const r=await ctx.commands.execute(scriptPresent,{ref:k.ref,sha256:k.sha256,mode:"manual"},{scope:ctx.scope,signal:ctx.signal});
+            setMessage("已呈现 "+r.ref+" · "+r.ops+" 项画布操作");
         }
         return {s,k,state};
     }
@@ -58,12 +58,12 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
     const selected=models.find(m=>JSON.stringify([m.groupId,m.model])===model);
     useEffect(()=>{
         if(!open)return;
-        void guard(async()=>{await refresh(true);await modelsRead();});
+        void guard(async()=>{await refresh(false);await modelsRead();});
         // The popup is a view of the current node. A closed view never starts work.
     },[open]);
     useEffect(()=>{
         if(!open||!active)return;
-        const timer=setInterval(()=>{if(!pending.current&&!ctx.signal.aborted)void guard(async()=>{await refresh(true);});},3000);
+        const timer=setInterval(()=>{if(!pending.current&&!ctx.signal.aborted)void guard(async()=>{await refresh(false);});},3000);
         return()=>clearInterval(timer);
     },[open,active]);
     const start=()=>void guard(async()=>{
@@ -80,7 +80,7 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
         submitted.current=true;
         try{
             await request(ctx,"script/process",{commandId:crypto.randomUUID(),groupId:selected.groupId,model:selected.model,sourceSha:imported.sha256,expectedKnowledge:k?.ref??null});
-            await refresh(true);submitted.current=false;setMessage("已提交剧本分析 · Agent 后台执行");
+            await refresh(false);submitted.current=false;setMessage("已提交剧本分析 · Agent 后台执行");
         }catch{throw Error("提交未确认；请核对任务状态，不要重复提交");}
     });
     return <Dialog open={open} onOpenChange={setOpen}>
@@ -91,7 +91,7 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
                 {tasks.slice(-3).map(t=><p key={t.id}>{t.shortId??"剧本任务"} · {t.status}{t.reason?" · "+t.reason:""}</p>)}
                 <label className="block">模型<select aria-label="剧本分析模型" className="mt-1 w-full rounded border p-2" value={model} onChange={e=>setModel(e.target.value)}><option value="">选择模型</option>{models.map(m=><option key={JSON.stringify([m.groupId,m.model])} value={JSON.stringify([m.groupId,m.model])}>{m.label}</option>)}</select></label>
                 <div className="flex flex-wrap gap-2"><button type="button" className={button+" bg-primary text-primary-foreground"} disabled={busy||!status||!selected||active||!!disputed||submitted.current} onClick={start}>开始分析</button>
-                    <button type="button" className={button} disabled={busy} onClick={()=>void guard(async()=>{await refresh(true);await modelsRead();})}>刷新状态</button>
+                    <button type="button" className={button} disabled={busy} onClick={()=>void guard(async()=>{await refresh(false);await modelsRead();})}>刷新状态</button>
                     <button type="button" className={button} disabled={busy||!knowledge} onClick={()=>void guard(async()=>{await refresh(true);})}>呈现成果</button></div>
                 <p role="status">{message}</p>
             </div>
