@@ -1,3 +1,5 @@
+import { mountDirectorText } from "./director-text.js";
+import type { DirectorTextRuns } from "../models/director-text.js";
 import { ModelTasks } from "../models/tasks.js";
 import type { PluginManager } from "../plugins/manager.js";
 import { mountPlugins } from "./plugins.js";
@@ -19,7 +21,7 @@ import { logger } from "../utils/logger.js";
 import { createCanvasMcpServer } from "./mcp.js";
 import { canvasToolError } from "@infinite-canvas/shared/canvas/tools/errors";
 
-export function createCanvasHttpApp(config: ServerConfig, session: CanvasSession, options?: { storage: FsStorage; tasks?: ModelTasks; web?: RequestHandler; plugins?: PluginManager }) {
+export function createCanvasHttpApp(config: ServerConfig, session: CanvasSession, options?: { storage: FsStorage; tasks?: ModelTasks; web?: RequestHandler; plugins?: PluginManager; directorText?: DirectorTextRuns }) {
     const app = express();
     app.disable("x-powered-by");
     app.use((req, res, next) => {
@@ -46,6 +48,7 @@ export function createCanvasHttpApp(config: ServerConfig, session: CanvasSession
     app.use(express.json({ limit: "30mb" }));
     if (options?.plugins) mountPlugins(app, options.plugins);
     if (options) mountModels(app, options.storage, options.tasks ?? new ModelTasks(options.storage));
+    if (options?.directorText) mountDirectorText(app, options.directorText);
     if (options) mountWorkspaceConfig(app, options.storage);
     app.get("/health", (_req, res) => res.json(session.health()));
     app.get("/config", (_req, res) => res.json({ ok: true, protocolVersion: AGENT_PROTOCOL_VERSION, url: config.url, mcp: config.mcp }));

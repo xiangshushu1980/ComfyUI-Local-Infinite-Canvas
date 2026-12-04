@@ -1,3 +1,4 @@
+import { DirectorTextRuns, type DirectorTextSkill } from "./models/director-text.js";
 import { ModelTasks } from "./models/tasks.js";
 import { LocalWorkflowExecutor, type LocalWorkflowConfig } from "./models/local-workflows.js";
 import { PluginManager } from "./plugins/manager.js";
@@ -15,11 +16,12 @@ import { logger } from "./utils/logger.js";
 export type WebHost = { middleware: RequestHandler; close: () => Promise<void> };
 export type LocalWeb = { directory: string } | { create: (http: Server) => Promise<WebHost> };
 
-export async function startLocalServer(options: { dataDirectory: string; web: LocalWeb; port: number; skipThirdPartyPlugins?: boolean; mcp?: ServerConfig["mcp"]; localWorkflows?: LocalWorkflowConfig }) {
+export async function startLocalServer(options: { dataDirectory: string; web: LocalWeb; port: number; skipThirdPartyPlugins?: boolean; mcp?: ServerConfig["mcp"]; localWorkflows?: LocalWorkflowConfig; directorTextSkill?: DirectorTextSkill }) {
     if ("directory" in options.web) await access(path.join(options.web.directory, "index.html"));
     const storage = await FsStorage.open(options.dataDirectory);
     const plugins = new PluginManager(storage, options.skipThirdPartyPlugins);
     let tasks: ModelTasks | undefined;
+    let directorText: DirectorTextRuns | undefined;
     let localWorkflows: LocalWorkflowExecutor | undefined;
     const config: ServerConfig = { url: `http://127.0.0.1:${options.port}`, mcp: options.mcp };
     const http = createServer();
@@ -29,7 +31,7 @@ export async function startLocalServer(options: { dataDirectory: string; web: Lo
         const closed = new Promise<void>((resolve) => http.close(() => resolve()));
         try {
             try {
-                try { await tasks?.close(); } finally { localWorkflows?.close(); }
+                try { await directorText?.close(); } finally { try { await tasks?.close(); } finally { localWorkflows?.close(); } }
             } finally {
                 try {
                     await plugins.close();
@@ -49,9 +51,10 @@ export async function startLocalServer(options: { dataDirectory: string; web: Lo
         catch { logger.warn("Local workflow executor unavailable"); }
         tasks = new ModelTasks(storage, localWorkflows);
         await tasks.ready;
+        if (options.directorTextSkill) { directorText = new DirectorTextRuns(storage, options.directorTextSkill); await directorText.ready; }
         const middleware = "directory" in options.web ? createStaticWeb(options.web.directory) : (web = await options.web.create(http)).middleware;
         const session = new CanvasSession();
-        http.on("request", createCanvasHttpApp(config, session, { storage, web: middleware, plugins, tasks }));
+        http.on("request", createCanvasHttpApp(config, session, { storage, web: middleware, plugins, tasks, directorText }));
         mountEventSockets(http, session, storage);
         await new Promise<void>((resolve, reject) => {
             http.once("error", reject);

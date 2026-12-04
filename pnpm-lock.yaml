@@ -486,6 +486,9 @@ importers:
 
   packages/server:
     dependencies:
+      '@ai-sdk/openai':
+        specifier: 4.0.104
+        version: 4.0.104(zod@3.25.76)
       '@infinite-canvas/model-runtime':
         specifier: workspace:*
         version: link:../model-runtime
@@ -495,6 +498,9 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.2
         version: 1.32.2(supports-color@7.2.0)(zod@3.25.76)
+      ai:
+        specifier: 7.0.155
+        version: 7.0.155(zod@3.25.76)
       axios:
         specifier: ^1.16.0
         version: 1.20.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)

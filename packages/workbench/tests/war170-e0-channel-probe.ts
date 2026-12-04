@@ -40,7 +40,7 @@ try {
         toolCallConcurrency: 1,
         maxRetries: 0,
         onError: () => {},
-        maxOutputTokens: 1024,
+        // Subscription bridge accepts the native CallScript fields only.
     });
     const result = await agent.stream({
         messages: [{ role: "user", content: "请调用 director_skill 读取 SKILL.md，随后仅用两句中文说明导演 Intent 与 Beat 的区别。不要执行任何写操作。" }],
