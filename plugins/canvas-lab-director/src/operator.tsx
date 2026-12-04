@@ -11,7 +11,7 @@ type Take={attemptId:string;shortId:string;sha256:string;selectable:boolean;curr
 type Status={profile:string;objects:Obj[];revision?:{editId:string;versionId:string;choice:string}|null;gate?:{wholePlan:boolean};takes:Take[];processes:{id:string;paused:boolean}[];tasks:{id:string;shortId?:string;status:string;processId:string;role?:string;executor?:string;reason?:string}[];attempts:{id:string;taskId:string;state:string;disputed:boolean;cancelRequested:boolean}[]};
 const btn="rounded border border-current/30 px-2 py-1 text-xs disabled:opacity-40";
 const field="w-full border rounded p-1";
-async function request(ctx:PluginContext,route:string,body:object,authority?:string){
+export async function request(ctx:PluginContext,route:string,body:object,authority?:string){
     const canvasId=ctx.scope.projectId;if(!canvasId)throw Error("未绑定画布");
     ctx.signal.throwIfAborted();
     const c=connectionSchema.parse(await ctx.storage.get(connectionKey));
@@ -35,7 +35,7 @@ export function Operator({ctx,onChange}:{ctx:PluginContext;onChange:()=>void}){
     const canvas=()=>{const c=ctx.capabilities.get<CanvasSessionCapability>(canvasSession,ctx.scope);if(!c)throw Error("画布会话不可用");return c;};
     const loadScript=async()=>{const s=await request(ctx,"script/source",{}),n=await request(ctx,"script/latest",{});setSource(s);setKnowledge(n);return {s,n};};
     const importSelected=async()=>{const c=canvas(),snap=c.snapshot(undefined),id=snap.selection.nodeIds[0];const n=snap.nodes.find(n=>n.id===id);
-        if(snap.selection.nodeIds.length!==1||n?.type!=="text"||!n.metadata?.content?.trim())throw Error("请选择一个包含完整原文的文本节点");
+        if(snap.selection.nodeIds.length!==1||(!n||!(n.type==="text"||n.type==="multi-format-renderer:document"&&n.metadata?.format==="markdown"))||!n.metadata?.content?.trim())throw Error("请选择一个包含完整原文的文本节点");
         if(!owner)throw Error("请输入 owner 令牌");
         const imported=await request(ctx,"script/import",{text:n.metadata.content},owner);
         await c.transact({ops:[{type:"update_node",id:n.id,metadata:{war170SourceRef:"S@1",war170SourceSha:imported.sha256}}]});
@@ -83,7 +83,7 @@ export function Operator({ctx,onChange}:{ctx:PluginContext;onChange:()=>void}){
             <button className={btn} disabled={!version||busy} onClick={showPlan}>编辑已有 Plan</button>
             {draft&&<><textarea aria-label="Plan 草稿" className={field} rows={8} value={draft.raw} onChange={e=>setDraft({...draft,raw:e.target.value})}/><button className={btn} disabled={busy||!owner||draft.parent!==version} onClick={save}>正式提交（仅保存）</button><button className={btn} onClick={()=>setDraft(null)}>取消草稿</button></>}
             <details open><summary>剧本分析 E1（开发入口）</summary>
-                <p>选择原生文本节点导入 S@1；Process 由剧本 Agent 独立执行，N 为未批准候选。</p>
+                <p>选择文本或 Markdown 剧本节点导入 S@1；Process 由剧本 Agent 独立执行，N 为未批准候选。</p>
                 <button className={btn} disabled={busy||!owner} onClick={()=>void guard(importSelected)}>导入选中原文 S@1</button>
                 <button className={btn} disabled={busy} onClick={()=>void guard(async()=>{await loadScript();await refresh();})}>刷新剧本状态</button>
                 <p>{source?"S@1 · "+source.sha256.slice(0,8):"尚未读取原文"} · {knowledge?.ref??"暂无候选"}</p>
