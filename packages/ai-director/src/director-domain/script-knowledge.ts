@@ -55,5 +55,26 @@ export function validateScriptCandidate(source:ScriptSource,raw:unknown):ScriptC
 
 /** Only method and output shape; source content comes from the scoped source tool. */
 export function scriptAnalysisPrompt(sourceSha:string){
-  return `先调用 script_skill 读取专业方法，再调用 script_source 读取 S@1（SHA256: ${sourceSha}）。仅依据原文自主进行剧本分析，不注入既有示例答案。返回一个严格 JSON 对象，不使用 Markdown 代码围栏。字段：role="script",domain="N",sourceRef="S@1",sourceSha="${sourceSha}",approved=false；overall={story,theme,arc,structure,reveal}；chapters=[{ref,title,function,scenes:[场次ref]}]；scenes=[{ref,chapter,title,location,seconds,goal,conflict,turn,inState,outState,continuity,evidence}]；events=[{ref,kind,text,scene,causes:[事件ref],evidence}]；reveal=[{ref,kind,text,scene,evidence}]；gaps 和 analysis=[{ref,kind,text,evidence}]。kind 只能为 fact/inference/candidate/unknown。每条 evidence 为 {quote,start,end}，使用 script_source 返回的行全文和起止 UTF-16 偏移，必须完全匹配。事实必须有原文证据；候选和未知不要冒充事实。稳定且不重复的短引用，章节与场次按原文顺序，causes 仅引用已有事件；详细写出依据、因果、揭示与缺口。`;
+  const anchor={quote:"原文行全文",start:0,end:1};
+  const claim={ref:"G1",kind:"unknown",text:"字符串",evidence:[anchor]};
+  // Type/shape example only: never provide frozen example conclusions.
+  const shape={
+    role:"script",domain:"N",sourceRef:"S@1",sourceSha,approved:false,
+    overall:{story:"字符串",theme:"字符串",arc:"字符串",structure:"字符串",reveal:"字符串"},
+    chapters:[{ref:"CH1",title:"字符串",function:"字符串",scenes:["SC1"]}],
+    scenes:[{ref:"SC1",chapter:"CH1",title:"字符串",location:"字符串",seconds:1,goal:"字符串",conflict:"字符串",turn:"字符串",inState:"字符串",outState:"字符串",continuity:"字符串",evidence:[anchor]}],
+    events:[{...claim,ref:"EV1",kind:"fact",scene:"SC1",causes:[]}],
+    reveal:[{...claim,ref:"RV1",scene:"SC1"}],
+    gaps:[claim],analysis:[{...claim,ref:"AN1",kind:"inference"}]
+  };
+  return [
+    "先调用 script_skill 读取专业方法，再调用 script_source 读取 S@1（SHA256: "+sourceSha+"）。仅依据原文自主分析，不注入冻结示例答案。",
+    "若上下文含之前的分析草稿，保留正确的专业分析，纠正其交付格式与依据，不需要重复推演。",
+    "交付必须是一个完整、可由 JSON.parse 解析的 JSON 对象；无 Markdown 围栏、无前言后记。下面是严格的字段及类型模板（占位内容不是答案，不得原样复制）：",
+    JSON.stringify(shape),
+    "overall 的五个字段、chapter.function 以及 scene.goal/conflict/turn/inState/outState/continuity 必须是 JSON 字符串，不能写成 kind/text/evidence 对象或数组。可在字符串内用简短的“事实：”“推断：”“候选：”“未知：”区分语义。",
+    "仅 events/reveal/gaps/analysis 使用 kind/text/evidence 对象；scenes 的 evidence 是独立数组。kind 只允许 fact/inference/candidate/unknown，事实必须有至少一条原文证据。evidence 的 quote/start/end 必须逐字复制 script_source 给出的行全文和 UTF-16 起止偏移，不自行重算。",
+    "章节与场次按原文顺序，保留原文时长；ref 全局唯一，causes 仅引用已有事件。避免因果猜测，未知不得冒充事实。每条分析简明，重复依据优先引用场次或事件短引用，除必需证据外不在所有字段重复原文。覆盖完整章场、关键事件、信息揭示、缺口和分析依据，不写冗长重复说明。",
+    "输出前核对字段类型、引用、证据位置、数组及括号闭合；只输出一个完整合法的 JSON 对象。"
+  ].join("\n");
 }
