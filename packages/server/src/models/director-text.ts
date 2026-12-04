@@ -47,7 +47,7 @@ export type ProfessionalTextSkills = Partial<Record<ProfessionalRole, DirectorTe
 type Run = Omit<Input, "prompt" | "role" | "scriptSource"> & {
     role: ProfessionalRole; skillSha: string; fingerprint: string;
     status: "idle" | "running" | "completed" | "failed" | "interrupted";
-    activity?: string; title?: string;
+    activity?: string; title?: string; archived?: boolean;
     forkRevision?: string; startedAt: number; finishedAt?: number;
     toolCalls?: { file: string; sha256: string }[];
     reusedInputs?: { file: string; sha256: string }[];
@@ -135,6 +135,8 @@ type LiveItem = {id:string;role:"user"|"assistant"|"tool"|"notice"|"error";text:
 const initPrefix="【Agent 工作初始化】";
 export const spawnProfessionalAgentRequest=z.object({projectId:z.string().min(1).max(128),role:professionalRole,parentThreadId:uuid.optional(),groupId:z.string().optional(),model:z.enum(["gpt-6-luna","gpt-6.1-terra"]).optional()}).strict();
 export const professionalChatRequest=z.object({projectId:z.string().min(1).max(128),threadId:uuid,prompt:z.string().trim().min(1).max(16000),allowCanvas:z.boolean().optional()}).strict();
+export const professionalManageRequest=z.object({projectId:z.string().min(1).max(128),threadId:uuid,expectedRunId:uuid,action:z.enum(["replace","delete"])}).strict();
+type ManageInput=z.infer<typeof professionalManageRequest>;
 type SpawnInput=z.infer<typeof spawnProfessionalAgentRequest>;
 type ChatInput=z.infer<typeof professionalChatRequest>;
 export type DirectorInteractiveOptions={session?:CanvasSession;directorEndpoint?:string};
@@ -181,7 +183,7 @@ export class DirectorTextRuns {
         }).sort((a,b)=>Number(!!a.parentThreadId)-Number(!!b.parentThreadId)||a.startedAt-b.startedAt);
         return Promise.all(agents.map(async r=>{
             const taskId=r.revisionTaskId??r.deliveryTaskId??(r.execution?r.taskId:undefined);
-            if(r.parentThreadId||!taskId)return r;
+            if(r.archived||r.parentThreadId||!taskId)return r;
             try{
                 const receipt=await this.directorCommand(r,"script/receipt",{taskId});
                 const v=z.object({status:z.string(),ref:z.string().optional(),sha256:z.string().optional()}).passthrough().parse(receipt.result);
@@ -260,6 +262,69 @@ export class DirectorTextRuns {
             scriptKnowledge:n?{ref:n.ref,sha256:n.sha256,overall:n.candidate?.overall,chapters:n.candidate?.chapters,approved:n.candidate?.approved??false}:null,
             note:"画布为已保存快照；需要实时对象或正文时调用工具，专业知识以权威数据为准。"};
     }
+    manage(input:ManageInput):Promise<Run|null>{
+        const pending=this.queue.then(()=>this.manageInternal(input));
+        this.queue=pending.catch(()=>{});
+        return pending;
+    }
+    private async manageInternal(input:ManageInput):Promise<Run|null>{
+        await this.ready;
+        if(this.closing)reject("HOST_CLOSING");
+        const prior=await this.read(input.projectId,input.threadId);
+        if(prior.runId!==input.expectedRunId)reject("STALE_OR_INCOMPATIBLE_THREAD");
+        const isMain=!prior.archived&&!prior.parentThreadId&&prior.threadId===professionalMainThreadId(prior.projectId,prior.role);
+        if(input.action==="replace"&&!isMain)reject("MAIN_THREAD_REQUIRED");
+        const raw=await this.storage.read<ArchiveThread>("chats",prior.threadId);
+        const rows=await this.storage.list("privateConfig");
+        const related:Run[]=[];
+        const ids=new Set([prior.threadId]);
+        // Preserve legacy nested forks as history; new forks are one level only.
+        for(let changed=true;changed;){
+            changed=false;
+            for(const row of rows){
+                const r=row.value as Run|null;
+                if(r&&row.key===key(r.threadId)&&r.projectId===prior.projectId&&r.role===prior.role&&!r.archived&&r.parentThreadId&&ids.has(r.parentThreadId)&&!ids.has(r.threadId)){
+                    ids.add(r.threadId);related.push(r);changed=true;
+                }
+            }
+        }
+        if([prior,...related].some(r=>r.status==="running"||this.workers.has(r.threadId)))reject("THREAD_BUSY");
+        // The Coordinator must consume a completed model delivery before its stable slot is replaced.
+        const taskId=prior.revisionTaskId??prior.deliveryTaskId??(prior.execution?prior.taskId:undefined);
+        if(isMain&&taskId){
+            const receipt=await this.directorCommand(prior,"script/receipt",{taskId}).catch(()=>null);
+            const status=(receipt?.result as {status?:string}|undefined)?.status;
+            if(!status||!["committed","failed","cancelled","skipped"].includes(status))reject("DELIVERY_PENDING");
+        }
+        const before=raw?hash(chatSyncBaseline(storedChatSyncRecord(raw))):null;
+        let archivedId:string|undefined;
+        let replacement:ArchiveThread|undefined;
+        let fresh:Run|undefined;
+        if(input.action==="replace"){
+            const skill=this.skills[prior.role];if(!skill)reject("ROLE_SKILL_UNAVAILABLE");
+            const seed=initPrefix+"\n"+JSON.stringify(await this.contextSummary(prior.projectId,prior.role));
+            const title=professionalRoles[prior.role].title+" · 主会话";
+            replacement=archiveThreadSchema.parse({id:prior.threadId,projectId:prior.projectId,title,managedRole:prior.role,updatedAt:nextRecordUpdatedAt(raw?.value?.updatedAt??raw?.deletedAt),items:[{id:randomUUID(),role:"notice",text:"新主对话 · 已重新加载作品上下文，不继承旧聊天。"}],messages:[{role:"user",content:seed}],contextMessages:[{role:"user",content:seed}]});
+            fresh={projectId:prior.projectId,role:prior.role,threadId:prior.threadId,runId:randomUUID(),groupId:prior.groupId,model:prior.model,skillSha:skill.sha256,fingerprint:hash(JSON.stringify(input)),status:"idle",startedAt:Date.now(),title,activity:"新主对话 · 等待消息"};
+            if(raw?.value){
+                archivedId=randomUUID();
+                const old=archiveThreadSchema.parse({...raw.value,id:archivedId,title:professionalRoles[prior.role].title+" · 历史主对话"});
+                if(await this.storage.writeManagedChat(archivedId,storedChatSyncRecord({key:archivedId,value:old}),null)===false)reject("CHAT_CHANGED");
+                await this.save({...prior,threadId:archivedId,title:old.title,archived:true});
+            }
+        }
+        for(const r of related)await this.save({...r,archived:true,parentThreadId:r.parentThreadId===prior.threadId?(archivedId??prior.threadId):r.parentThreadId});
+        if(replacement&&fresh){
+            if(await this.storage.writeManagedChat(prior.threadId,storedChatSyncRecord({key:prior.threadId,value:replacement}),before)===false)reject("CHAT_CHANGED");
+            await this.save(fresh);
+            return fresh;
+        }
+        if(raw?.value){
+            if(await this.storage.writeManagedChat(prior.threadId,{id:prior.threadId,projectId:prior.projectId,updatedAt:nextRecordUpdatedAt(raw.value.updatedAt),thread:null},before)===false)reject("CHAT_CHANGED");
+        }
+        await this.storage.save("privateConfig",key(prior.threadId),null,"director-text");
+        return null;
+    }
     spawn(input:SpawnInput):Promise<Run>{
         const pending=this.queue.then(()=>this.spawnInternal(input));
         this.queue=pending.catch(()=>{});
@@ -276,6 +341,7 @@ export class DirectorTextRuns {
         if(prior){if(prior.projectId!==projectId||prior.role!==role)reject("PROJECT_MISMATCH");return prior;}
         const parent=parentThreadId?await this.read(projectId,parentThreadId):undefined;
         if(parent&&(parent.role!==role||parent.skillSha!==skill.sha256))reject("FORK_CONFIG_MISMATCH");
+        if(parent&&(parent.archived||parent.parentThreadId||parent.threadId!==professionalMainThreadId(projectId,role)))reject("MAIN_THREAD_REQUIRED");
         const old=parentThreadId?(await this.storage.read<ArchiveThread>("chats",parentThreadId))?.value:undefined;
         if(old&&(!completeTextContext(old.messages)||!completeTextContext(old.contextMessages??old.messages)))reject("INCOMPLETE_TEXT_CONTEXT");
         const channels=(await this.storage.read<ModelChannel[]>("privateChannels","channels"))?.value??[];
@@ -289,13 +355,16 @@ export class DirectorTextRuns {
         const items:ArchiveThread["items"]=old?[...old.items,{id:randomUUID(),role:"notice",text:"Side Talk · 从主会话最近一次完整归档分叉；后续独立。"}]:[{id:randomUUID(),role:"notice",text:parentThreadId?"主会话尚无完整归档；按当前角色初始化。":"已初始化角色、画布及工作上下文；等待你的消息。"}];
         const messages=old?old.messages:[{role:"user" as const,content:seed!}];
         const contextMessages=old?(old.contextMessages??old.messages):messages;
-        const archive=archiveThreadSchema.parse({id:threadId,projectId,title,updatedAt:nextRecordUpdatedAt(old?.updatedAt),managedRole:role,items,messages,contextMessages});
-        if(await this.storage.writeManagedChat(threadId,storedChatSyncRecord({key:threadId,value:archive}),null)===false)reject("CHAT_CHANGED");
+        const previous=await this.storage.read<ArchiveThread>("chats",threadId);
+        if(previous?.value)reject("THREAD_CONFLICT");
+        const archive=archiveThreadSchema.parse({id:threadId,projectId,title,updatedAt:nextRecordUpdatedAt(previous?.deletedAt??old?.updatedAt),managedRole:role,items,messages,contextMessages});
+        if(await this.storage.writeManagedChat(threadId,storedChatSyncRecord({key:threadId,value:archive}),previous?hash(chatSyncBaseline(storedChatSyncRecord(previous))):null)===false)reject("CHAT_CHANGED");
         await this.save(run);
         return run;
     }
     async chat(input:ChatInput){
         const prior=await this.read(input.projectId,input.threadId);
+        if(prior.archived)reject("ARCHIVED_THREAD");
         if(prior.status==="running")reject("THREAD_BUSY");
 
         const source=prior.role==="script"?await this.directorRead(input.projectId,"script/source"):null;
@@ -323,6 +392,7 @@ export class DirectorTextRuns {
         if ((await this.storage.read("projects", projectId))?.value == null) reject("PROJECT_NOT_FOUND");
         const existing = (await this.storage.read<Run>("privateConfig", key(threadId)))?.value;
         if (existing && existing.projectId !== projectId) reject("PROJECT_MISMATCH");
+        if(existing?.archived)reject("ARCHIVED_THREAD");
         if (existing?.runId === runId) {
             if (existing.fingerprint !== fingerprint) reject("RUN_CONFLICT");
             return existing;
@@ -357,9 +427,10 @@ export class DirectorTextRuns {
             source = current?.value ?? undefined;
             forkRevision = existing.forkRevision;
         } else {
-            if (expectedRunId || current) reject("THREAD_CONFLICT");
+            if (expectedRunId || current?.value) reject("THREAD_CONFLICT");
             if (parentThreadId) {
                 const parent = await this.read(projectId, parentThreadId);
+                if(parent.archived||parent.parentThreadId)reject("MAIN_THREAD_REQUIRED");
                 if (parent.groupId !== groupId || parent.model !== model || parent.role !== role ||
                     parent.taskId !== taskId || parent.skillSha !== skill.sha256) reject("FORK_CONFIG_MISMATCH");
                 source = (await this.storage.read<ArchiveThread>("chats", parentThreadId))?.value ?? undefined;

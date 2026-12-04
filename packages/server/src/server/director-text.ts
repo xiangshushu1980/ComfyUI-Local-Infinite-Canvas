@@ -1,5 +1,5 @@
 import type { Express } from "express";
-import { DirectorTextError, directorTextRequest, spawnProfessionalAgentRequest, professionalChatRequest, type DirectorTextRuns } from "../models/director-text.js";
+import { DirectorTextError, directorTextRequest, spawnProfessionalAgentRequest, professionalChatRequest, professionalManageRequest, type DirectorTextRuns } from "../models/director-text.js";
 
 export function mountDirectorText(app: Express, runs: DirectorTextRuns) {
     app.get("/api/models/director-agents/:projectId",async(req,res)=>{
@@ -9,6 +9,11 @@ export function mountDirectorText(app: Express, runs: DirectorTextRuns) {
         const input=spawnProfessionalAgentRequest.safeParse(req.body);
         if(!input.success)return void res.status(400).json({error:"INVALID_AGENT_REQUEST"});
         try{res.status(201).json(await runs.spawn(input.data));}catch(error){res.status(409).json({error:error instanceof DirectorTextError?error.message:"SPAWN_FAILED"});}
+    });
+    app.post("/api/models/director-agents/manage",async(req,res)=>{
+        const input=professionalManageRequest.safeParse(req.body);
+        if(!input.success)return void res.status(400).json({error:"INVALID_MANAGE_REQUEST"});
+        try{res.json(await runs.manage(input.data));}catch(error){res.status(409).json({error:error instanceof DirectorTextError?error.message:"MANAGE_FAILED"});}
     });
     app.post("/api/models/director-agents/chat",async(req,res)=>{
         const input=professionalChatRequest.safeParse(req.body);

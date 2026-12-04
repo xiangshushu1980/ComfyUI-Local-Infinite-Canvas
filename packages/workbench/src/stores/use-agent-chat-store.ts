@@ -293,6 +293,10 @@ export async function refreshManagedChat(projectId:string,threadId:string){
         const previous=useAgentChatStore.getState().threads.find(t=>t.id===threadId);
         if(!previous||previous.updatedAt!==thread.updatedAt)receiveThread(threadId,portableAgentThread(thread));
     }
+    if(!thread) {
+        const previous=useAgentChatStore.getState().threads.find(t=>t.id===threadId);
+        if(previous?.projectId===projectId&&previous.managedRole)receiveThread(threadId,null);
+    }
     return thread;
 }
 

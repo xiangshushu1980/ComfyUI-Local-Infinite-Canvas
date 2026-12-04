@@ -251,5 +251,49 @@ test("Spawn creates one main conversation per role; native chat and unlimited Si
         assert.equal((await runs.listAgents(projectId)).length,7);
         assert.equal((await runs.spawn({projectId,role:"script"})).threadId,main.threadId);
         assert.equal((await runs.read(projectId,branch.threadId)).status,"completed");
+        // One active role slot; management changes only native chat archives, never model calls.
+        const current=await runs.read(projectId,main.threadId);
+        const count=payloads.length;
+        await assert.rejects(runs.spawn({projectId,role:"script",parentThreadId:branch.threadId}),/MAIN_THREAD_REQUIRED/);
+        await assert.rejects(runs.manage({projectId:"other-project",threadId:main.threadId,expectedRunId:current.runId,action:"replace"}),/RUN_NOT_FOUND/);
+        await assert.rejects(runs.manage({projectId,threadId:main.threadId,expectedRunId:main.runId,action:"replace"}),/STALE_OR_INCOMPATIBLE_THREAD/);
+        const replacement=await runs.manage({projectId,threadId:main.threadId,expectedRunId:current.runId,action:"replace"});
+        assert.equal(replacement?.threadId,main.threadId);
+        assert.equal(replacement?.status,"idle");
+        const clean=(await storage.read<ArchiveThread>("chats",main.threadId))!.value!;
+        assert.doesNotMatch(JSON.stringify(clean.contextMessages),/first question|follow-up question/);
+        assert.match(JSON.stringify(clean.contextMessages),/Fixture script project/);
+        const listing=await runs.listAgents(projectId);
+        const oldMain=listing.find(r=>r.role==="script"&&r.archived&&!r.parentThreadId)!;
+        assert.ok(oldMain);
+        const history=(await storage.read<ArchiveThread>("chats",oldMain.threadId))!.value!;
+        assert.match(JSON.stringify(history.contextMessages),/first question|follow-up question/);
+        const oldBranches=listing.filter(r=>r.parentThreadId===oldMain.threadId);
+        assert.equal(oldBranches.length,4);
+        assert.ok(oldBranches.every(r=>r.archived));
+        await assert.rejects(runs.chat({projectId,threadId:oldMain.threadId,prompt:"should not run"}),/ARCHIVED_THREAD/);
+        await assert.rejects(runs.spawn({projectId,role:"script",parentThreadId:oldMain.threadId}),/MAIN_THREAD_REQUIRED/);
+        const newFork=await runs.spawn({projectId,role:"script",parentThreadId:main.threadId});
+        const newForkArchive=(await storage.read<ArchiveThread>("chats",newFork.threadId))!.value!;
+        assert.deepEqual(newForkArchive.contextMessages,clean.contextMessages);
+        assert.doesNotMatch(JSON.stringify(newForkArchive.contextMessages),/first question|follow-up question/);
+        await runs.manage({projectId,threadId:newFork.threadId,expectedRunId:newFork.runId,action:"delete"});
+        assert.equal((await storage.read<ArchiveThread>("chats",newFork.threadId))!.value,null);
+        await assert.rejects(runs.read(projectId,newFork.threadId),/RUN_NOT_FOUND/);
+        await runs.manage({projectId,threadId:oldMain.threadId,expectedRunId:oldMain.runId,action:"delete"});
+        assert.equal((await storage.read<ArchiveThread>("chats",oldMain.threadId))!.value,null);
+        // Deleting a parent does not delete its independently saved branch.
+        assert.ok((await storage.read<ArchiveThread>("chats",branch.threadId))!.value);
+        await runs.manage({projectId,threadId:main.threadId,expectedRunId:replacement!.runId,action:"delete"});
+        assert.equal((await storage.read<ArchiveThread>("chats",main.threadId))!.value,null);
+        const respawn=await runs.spawn({projectId,role:"script"});
+        assert.equal(respawn.threadId,main.threadId);
+        assert.equal(respawn.status,"idle");
+        assert.equal(payloads.length,count);
+        await runs.close();runs=new DirectorTextRuns(storage,skills,{session:session as any});await runs.ready;
+        assert.equal((await runs.listAgents(projectId)).filter(r=>r.role==="script"&&!r.archived).length,1);
+        assert.equal((await runs.read(projectId,branch.threadId)).archived,true);
+        assert.equal((await runs.read(projectId,main.threadId)).runId,respawn.runId);
+
     }finally{await runs?.close();await storage.close();server.closeAllConnections();await new Promise<void>(r=>server.close(()=>r()));await rm(dir,{recursive:true,force:true});}
 });

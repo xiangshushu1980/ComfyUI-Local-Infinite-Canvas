@@ -122,5 +122,19 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         const bad=service.startScriptAnalysis({...cmd,commandId:"missing",expectedKnowledge:"N@2"});
         await until(async()=>service!.snapshot().tasks.find(t=>t.id===bad.tasks[0].id&&t.status==="failed"));
         assert.equal(service.readScriptCandidate("N@3"),null);
+        const beforeCatalog=service.knowledgeCatalog();
+        const beforeManage=requests;
+        const current=await runs.read(canvasId,threadId);
+        const result=await fetch(hostUrl+"/api/models/director-agents/manage",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({projectId:canvasId,threadId,expectedRunId:current.runId,action:"replace"})});
+        assert.equal(result.status,200,await result.clone().text());
+        assert.equal((await result.json()).status,"idle");
+        assert.deepEqual(service.knowledgeCatalog(),beforeCatalog);
+        assert.equal(service.readScriptCandidate("N@2")?.candidate.overall.theme,"revised");
+        assert.equal(service.readKnowledge("MD-note@1")?.body,"# Revision note");
+        const newMain=(await storage.read<ArchiveThread>("chats",threadId))!.value!;
+        assert.doesNotMatch(JSON.stringify(newMain.items),/讨论，不保存|请修改主题|请读目录/);
+        assert.match(JSON.stringify(newMain.contextMessages),/N@2/);
+        assert.equal(requests,beforeManage);
+
     }finally{await service?.stop();await runs?.close();await Promise.all([close(model),close(host),close(domain)]);await storage.close();await rm(root,{recursive:true,force:true});}
 });

@@ -87,7 +87,7 @@ export function AgentChat() {
     const send = () => {
         const history = useAgentChatStore.getState();
         if(managed){
-            if(!threadId||!professional||!prompt.trim()||managedBusy)return;
+            if(!threadId||!professional||professional.archived||!prompt.trim()||managedBusy)return;
             const text=prompt;
             setNotice(undefined);
             void sendProfessionalMessage(projectId,threadId,text,true).then(()=>setPrompt(p=>p===text?"":p)).catch(e=>setNotice({threadId:draftThread,text:e instanceof Error?e.message:"发送未确认"}));
@@ -122,7 +122,7 @@ export function AgentChat() {
 
     return (
         <>
-            {managed&&professional?<div className="shrink-0 border-b px-4 py-2 text-xs"><strong>{professionalAgentRoles[professional.role].title}{professional.parentThreadId?" · Side Talk":" · 主会话"}</strong><span className="ml-2 opacity-70">{professional.model}</span><p className="mt-1 opacity-70" role="status">{professional.activity??"等待对话"}{professional.error?" · "+professional.error:""}</p><button type="button" className="mt-1 underline underline-offset-2" onClick={()=>void spawnProfessionalAgent(projectId,professional.role,professional.threadId).catch(()=>{})}>开启 Side Talk</button></div>:null}
+            {managed&&professional?<div className="shrink-0 border-b px-4 py-2 text-xs"><strong>{professionalAgentRoles[professional.role].title}{professional.archived?" · 历史对话":professional.parentThreadId?" · Side Talk":" · 主会话"}</strong><span className="ml-2 opacity-70">{professional.model}</span><p className="mt-1 opacity-70" role="status">{professional.activity??"等待对话"}{professional.error?" · "+professional.error:""}</p>{!professional.archived&&!professional.parentThreadId?<button type="button" className="mt-1 underline underline-offset-2" onClick={()=>void spawnProfessionalAgent(projectId,professional.role,professional.threadId).catch(()=>{})}>开启 Side Talk</button>:null}</div>:null}
             {!items?.length ? (
                 <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 px-5 text-center">
                     <h3 className="text-sm font-medium">描述你想在画布上完成的事情</h3>
@@ -180,10 +180,10 @@ export function AgentChat() {
                 ) : null}
                 {imageError || adding ? <p role="status" className="mb-2 text-xs" style={{ color: theme.node.muted }}>{adding ? "正在添加图片…" : imageError}</p> : null}
                 {managed ? <div className="rounded-2xl border px-3 pb-2 pt-2" style={{borderColor:theme.node.stroke}}>
-                    <Textarea className="agent-chat-input" rows={3} value={prompt} onChange={e=>setPrompt(e.target.value)} placeholder={professional?.parentThreadId?"在此 Side Talk 聊天或提出子任务…":"与当前专业 Agent 对话…"} aria-label="聊天内容" onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();send();}}}/>
+                    <Textarea className="agent-chat-input" rows={3} readOnly={Boolean(professional?.archived)} value={prompt} onChange={e=>setPrompt(e.target.value)} placeholder={professional?.archived?"历史会话（只读）":professional?.parentThreadId?"在此 Side Talk 聊天或提出子任务…":"与当前专业 Agent 对话…"} aria-label="聊天内容" onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();send();}}}/>
                     <div className="mt-2 flex items-center gap-2">
                         <span className="text-xs opacity-60">{professional?.parentThreadId?"Side Talk":"专业主会话"}</span>
-                        <div className="flex-1"/><Button type="button" variant="ghost" size="icon-sm" className="agent-panel-action" aria-label="发送消息" disabled={managedBusy||!professional||!prompt.trim()} onClick={send}><ArrowUp className="size-4"/></Button>
+                        <div className="flex-1"/><Button type="button" variant="ghost" size="icon-sm" className="agent-panel-action" aria-label="发送消息" disabled={managedBusy||!professional||professional.archived||!prompt.trim()} onClick={send}><ArrowUp className="size-4"/></Button>
                     </div>
                 </div> : <div className="rounded-2xl border px-3 pb-2 pt-2" style={{ borderColor: theme.node.stroke }} onDragOver={(event) => { if (event.dataTransfer.types.includes("Files")) { event.preventDefault(); event.stopPropagation(); } }} onDrop={(event) => { if (event.dataTransfer.files.length) { event.preventDefault(); event.stopPropagation(); void addImages(Array.from(event.dataTransfer.files)); } }} onPaste={(event) => { const files = Array.from(event.clipboardData.files).filter((file) => file.type.startsWith("image/")); if (files.length) { event.preventDefault(); event.stopPropagation(); void addImages(files); } }}>
                     {images.length ? <AgentChatImages key={`${projectId}:${threadId}`} images={images} activePreview={activeImagePreview} onRemove={removeImage} removeDisabled={saving} /> : null}

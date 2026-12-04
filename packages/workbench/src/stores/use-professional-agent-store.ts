@@ -12,7 +12,7 @@ export const professionalAgentRoles={
 } as const;
 export type ProfessionalAgent={
     projectId:string;threadId:string;runId:string;role:ProfessionalRole;parentThreadId?:string;
-    title?:string;model:string;groupId:string;status:"idle"|"running"|"completed"|"failed"|"interrupted";
+    title?:string;archived?:boolean;model:string;groupId:string;status:"idle"|"running"|"completed"|"failed"|"interrupted";
     activity?:string;error?:string;liveItems?:AgentChatItem[];startedAt:number;finishedAt?:number;
 };
 type State={projectId:string;available:boolean;agents:ProfessionalAgent[];pending:string[];error:string;};
@@ -20,6 +20,9 @@ export const useProfessionalAgentStore=create<State>(()=>({projectId:"",availabl
 const store=useProfessionalAgentStore;
 const base="/api/models/director-agents";
 const errors:Record<string,string>={
+    MAIN_THREAD_REQUIRED:"请从当前主对话开启 Side Talk。",
+    ARCHIVED_THREAD:"这段历史对话已归档。",
+    DELIVERY_PENDING:"专业任务成果尚未确认保存，请稍后再管理对话。",
     THREAD_BUSY:"该 Agent 正在工作，请等待或开启 Side Talk。",
     TEXT_SLOTS_BUSY:"当前执行槽已满，可稍后发送。",
     ROLE_SKILL_UNAVAILABLE:"该角色尚未配置 Skill。",
@@ -49,7 +52,8 @@ export async function refreshProfessionalAgents(projectId:string){
         return a.status!=="running"&&(!previous||previous.runId!==a.runId||previous.status!==a.status);
     });
     store.setState({available:true,agents,error:""});
-    await Promise.all(changed.map(a=>refreshManagedChat(projectId,a.threadId).catch(()=>{})));
+    const removed=current.agents.filter(a=>!agents.some(b=>b.threadId===a.threadId));
+    await Promise.all([...changed,...removed].map(a=>refreshManagedChat(projectId,a.threadId).catch(()=>{})));
 }
 export async function openProfessionalAgent(agent:ProfessionalAgent){
     await refreshManagedChat(agent.projectId,agent.threadId);
@@ -84,4 +88,19 @@ export async function sendProfessionalMessage(projectId:string,threadId:string,p
         // A submitted run belongs to the native server and is not cancelled by changing panels.
         void refreshProfessionalAgents(projectId).catch(()=>{});
     }finally{if(store.getState().projectId===projectId)store.setState(s=>({pending:s.pending.filter(x=>x!==threadId)}));}
+}
+
+export async function manageProfessionalConversation(agent:ProfessionalAgent,action:"replace"|"delete"){
+    const current=store.getState();if(current.projectId!==agent.projectId||current.pending.includes(agent.threadId))return;
+    store.setState({pending:[...current.pending,agent.threadId],error:""});
+    try{
+        await useCanvasStore.getState().flush(agent.projectId);
+        const result=await request<ProfessionalAgent|null>(base+"/manage",{projectId:agent.projectId,threadId:agent.threadId,expectedRunId:agent.runId,action});
+        await refreshProfessionalAgents(agent.projectId);
+        await refreshManagedChat(agent.projectId,agent.threadId);
+        if(result)await openProfessionalAgent(result);
+        else if(store.getState().projectId===agent.projectId)useAgentStore.getState().setAgentState({activeTab:"history"});
+        return result;
+    }catch(error){if(store.getState().projectId===agent.projectId)store.setState({error:error instanceof Error?error.message:"会话管理未确认"});throw error;}
+    finally{if(store.getState().projectId===agent.projectId)store.setState(s=>({pending:s.pending.filter(x=>x!==agent.threadId)}));}
 }
