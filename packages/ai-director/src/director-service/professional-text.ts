@@ -1,0 +1,52 @@
+// Existing DirectorRuntime owns tasks/attempts; the native host owns LLM calls/archive.
+// This adapter has no model credentials and never writes domain objects.
+import {createHash} from "node:crypto";
+import {z} from "zod";
+
+export const textRole=z.enum(["script","entity","director"]);
+export type TextRole=z.infer<typeof textRole>;
+export const textParameters=z.object({role:textRole,groupId:z.string().min(1),model:z.enum(["gpt-6-luna","gpt-6.1-terra"]),prompt:z.string().trim().min(1).max(14000)}).strict();
+export type TextParameters=z.infer<typeof textParameters>;
+export type TextJob=TextParameters & {canvasId:string;projectId:string;taskId:string;attemptId:string;requestSha:string};
+export type TextResult={role:TextRole;projectId:string;canvasId:string;taskId:string;attemptId:string;requestSha:string;threadId:string;runId:string;skillSha:string;model:string;usage:unknown;toolCalls:unknown[];text:string};
+export type TextExecutor=(job:TextJob)=>Promise<TextResult>;
+export function roleThreadId(projectId:string,role:TextRole){
+    const h=createHash("sha256").update(JSON.stringify([projectId,role,"professional-main"])).digest("hex");
+    return h.slice(0,8)+"-"+h.slice(8,12)+"-4"+h.slice(13,16)+"-8"+h.slice(17,20)+"-"+h.slice(20,32);
+}
+const statusSchema=z.object({projectId:z.string(),threadId:z.string(),runId:z.string(),role:textRole,taskId:z.string().optional(),groupId:z.string(),model:z.string(),status:z.enum(["running","completed","failed","interrupted"]),skillSha:z.string().regex(/^[a-f0-9]{64}$/),toolCalls:z.array(z.object({file:z.string(),sha256:z.string()})).optional(),usage:z.unknown().optional()});
+export function nativeTextExecutor(base="http://127.0.0.1:3000"):TextExecutor{
+    return async job=>{
+        const threadId=roleThreadId(job.canvasId,job.role),runId=job.attemptId;
+        const path="/api/models/director-text/"+encodeURIComponent(job.canvasId)+"/"+threadId;
+        const get=async()=>{
+            const res=await fetch(base+path,{signal:AbortSignal.timeout(5000)});
+            if(res.status===404)return null;
+            if(!res.ok)throw Error("native text state unavailable");
+            return statusSchema.parse(await res.json());
+        };
+        const prior=await get();
+        if(prior&&(prior.role!==job.role||prior.groupId!==job.groupId||prior.model!==job.model||prior.status!=="completed"))throw Error("native main thread unavailable");
+        const res=await fetch(base+"/api/models/director-text",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({projectId:job.canvasId,threadId,runId,taskId:job.taskId,role:job.role,groupId:job.groupId,model:job.model,prompt:job.prompt,...(prior?{expectedRunId:prior.runId}:{})}),signal:AbortSignal.timeout(5000)});
+        if(!res.ok)throw Error("native text submit rejected: "+res.status);
+        let state=statusSchema.parse(await res.json());
+        const check=()=>{
+            if(!state||state.projectId!==job.canvasId||state.role!==job.role||state.taskId!==job.taskId||state.threadId!==threadId||state.runId!==runId||state.groupId!==job.groupId||state.model!==job.model)throw Error("native text task mismatch");
+        };
+        check();
+        const deadline=Date.now()+130000;
+        while(state.status==="running"&&Date.now()<deadline){
+            await new Promise(r=>setTimeout(r,500));
+            const next=await get();if(!next)throw Error("native text state missing");state=next;check();
+        }
+        if(state.status!=="completed")throw Error("native text not completed: "+state.status);
+        const archive=await fetch(base+"/api/storage/chats/"+threadId,{signal:AbortSignal.timeout(5000)});
+        if(!archive.ok)throw Error("native archive unavailable");
+        const thread=z.object({value:z.object({id:z.string(),projectId:z.string(),managedRole:textRole,items:z.array(z.object({role:z.string(),text:z.string()}))})}).parse(await archive.json()).value;
+        const last=thread.items.at(-1);
+        if(thread.id!==threadId||thread.projectId!==job.canvasId||thread.managedRole!==job.role||last?.role!=="assistant"||!last.text.trim())throw Error("native archive mismatch");
+        const calls=state.toolCalls??[];
+        if(!prior&&!calls.some(c=>c.file==="SKILL.md"&&c.sha256===state.skillSha))throw Error("role Skill was not actually read");
+        return {role:job.role,projectId:job.projectId,canvasId:job.canvasId,taskId:job.taskId,attemptId:job.attemptId,requestSha:job.requestSha,threadId,runId,skillSha:state.skillSha,model:state.model,usage:state.usage,toolCalls:calls,text:last.text};
+    };
+}

@@ -6,7 +6,7 @@ const chatItem = z.object({ id, role: z.enum(["user", "assistant", "tool", "erro
 const message = z.object({ role: z.enum(["system", "user", "assistant", "tool"]), content: z.union([z.string(), z.array(z.object({ type: id }).passthrough())]) }).passthrough();
 export const archiveThreadSchema = z.object({
     id, projectId: id, title: z.string(), updatedAt: z.string().datetime({ offset: true }).refine((value) => Number.isFinite(Date.parse(value))), items: z.array(chatItem), messages: z.array(message),
-    contextMessages: z.array(message).optional(), contextTokens: z.number().optional(),
+    contextMessages: z.array(message).optional(), contextTokens: z.number().optional(), managedRole: z.enum(["script", "entity", "director"]).optional(),
 }).strict();
 export type ArchiveThread = z.infer<typeof archiveThreadSchema>;
 

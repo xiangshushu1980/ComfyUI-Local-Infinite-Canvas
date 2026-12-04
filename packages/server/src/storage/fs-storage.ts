@@ -260,8 +260,21 @@ export class FsStorage {
     }
 
     writeChat(key: string, next: ChatSyncRecord | null, clientId: string, expected?: string | null) {
+        return this.writeChatInternal(key, next, clientId, expected, false);
+    }
+
+    writeManagedChat(key: string, next: ChatSyncRecord, expected: string | null) {
+        return this.writeChatInternal(key, next, "director-text", expected, true);
+    }
+
+    private writeChatInternal(key: string, next: ChatSyncRecord | null, clientId: string, expected: string | null | undefined, managedWriter: boolean) {
         if (next && next.id !== key) throw new StorageError("STORAGE_INVALID");
         return this.commit(async () => {
+            const managed = await this.read("privateConfig", "director-text-" + key);
+            if (managed?.value && !managedWriter) {
+                if (expected !== undefined) return false;
+                throw new StorageError("STORAGE_INVALID");
+            }
             const raw = await this.read("chats", key);
             const current = raw && storedChatSyncRecord(raw);
             let record = next;

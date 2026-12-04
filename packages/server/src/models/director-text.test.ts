@@ -5,6 +5,7 @@ import {mkdtemp, rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import type {ArchiveThread} from "@infinite-canvas/shared/chat";
+import {storedChatSyncRecord} from "@infinite-canvas/shared/storage-data";
 import {FsStorage} from "../storage/fs-storage.js";
 import {completeTextContext, DirectorTextRuns} from "./director-text.js";
 
@@ -47,8 +48,36 @@ test("Director text host recovers interrupted status without retry; project, for
         const fork={...parent,threadId:randomUUID(),runId:randomUUID(),parentThreadId:parent.threadId,prompt:"fork"};
         await assert.rejects(runs.submit(fork),/FORK_NO_COMPLETE_CONTEXT/);
         await assert.rejects(runs.submit({...fork,projectId:otherProject}),/RUN_NOT_FOUND/);
-        await storage.save("chats",parent.threadId,{id:parent.threadId,projectId,title:"incomplete",updatedAt:now,items:[],messages:full.slice(0,2)},"test");
+        await storage.writeManagedChat(parent.threadId,storedChatSyncRecord({key:parent.threadId,value:{id:parent.threadId,projectId,title:"incomplete",updatedAt:now,items:[],messages:full.slice(0,2)}}),null);
         await assert.rejects(runs.submit(fork),/INCOMPLETE_TEXT_CONTEXT/);
         assert.equal(await storage.read("privateConfig","director-text-"+fork.threadId),null);
+        await assert.rejects(storage.save("chats",parent.threadId,{id:parent.threadId,projectId,title:"ordinary writer",updatedAt:now,items:[],messages:full},"director-text"),{code:"STORAGE_INVALID"});
+    }finally{await runs?.close();await storage.close();await rm(dir,{recursive:true,force:true})}
+});
+
+test("Professional role snapshots reject wrong Skill, role and fork task; all roles retain native archive",async()=>{
+    const dir=await mkdtemp(join(tmpdir(),"canvas-professional-role-test-"));
+    const storage=await FsStorage.open(dir);
+    let runs:DirectorTextRuns|undefined;
+    try{
+        const roles=["script","entity","director"] as const;
+        const skills=Object.fromEntries(roles.map(role=>[role,{markdown:role,sha256:createHash("sha256").update(role).digest("hex")}]));
+        assert.throws(()=>new DirectorTextRuns(storage,{script:{markdown:"script",sha256:"wrong"}}),/SCRIPT_SKILL_SHA_MISMATCH/);
+        const projectId="professional-test",groupId="fixture",now=new Date().toISOString();
+        await storage.save("projects",projectId,{id:projectId,schemaVersion:1,title:projectId,createdAt:now,updatedAt:now,nodes:[],connections:[]},"test");
+        await storage.save("privateChannels","channels",[{id:"fixture",name:"fixture",baseUrl:"http://127.0.0.1:1",groups:[{id:groupId,name:"fixture",apiKey:"fixture",models:[{name:"gpt-6-luna",capability:"text",scriptId:"canvas-lab-siwc-preview"}]}]}],"test");
+        runs=new DirectorTextRuns(storage,skills);await runs.ready;
+        for(const role of roles){
+            const input={projectId,groupId,model:"gpt-6-luna" as const,role,taskId:"task-"+role,threadId:randomUUID(),runId:randomUUID(),prompt:"probe"};
+            const {prompt:_,...base}=input;
+            const sha256=skills[role].sha256;
+            await storage.save("privateConfig","director-text-"+input.threadId,{...base,status:"completed",fingerprint:createHash("sha256").update(JSON.stringify(input)).digest("hex"),skillSha:sha256,startedAt:Date.now()},"test");
+            await storage.writeManagedChat(input.threadId,storedChatSyncRecord({key:input.threadId,value:{id:input.threadId,projectId,title:role,updatedAt:now,managedRole:role,items:[],messages:full}}),null);
+            assert.equal((await runs.read(projectId,input.threadId)).role,role);
+            const fork={...input,threadId:randomUUID(),runId:randomUUID(),parentThreadId:input.threadId};
+            await assert.rejects(runs.submit({...fork,role:role==="script"?"entity":"script"}),/FORK_CONFIG_MISMATCH/);
+            await assert.rejects(runs.submit({...fork,taskId:"wrong"}),/FORK_CONFIG_MISMATCH/);
+            await assert.rejects(runs.submit({...input,runId:randomUUID(),expectedRunId:input.runId,role:role==="script"?"entity":"script"}),/STALE_OR_INCOMPATIBLE_THREAD/);
+        }
     }finally{await runs?.close();await storage.close();await rm(dir,{recursive:true,force:true})}
 });

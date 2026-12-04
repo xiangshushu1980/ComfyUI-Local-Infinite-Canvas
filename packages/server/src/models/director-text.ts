@@ -12,16 +12,25 @@ import { findChannelGroup } from "./channels.js";
 const hash = (value: string) => createHash("sha256").update(value).digest("hex");
 const key = (id: string) => "director-text-" + id;
 const uuid = z.string().uuid();
+export const professionalRole = z.enum(["script", "entity", "director"]);
+export type ProfessionalRole = z.infer<typeof professionalRole>;
+export const professionalRoles = {
+    script: { domain: "N", title: "剧本 Agent", skillTool: "script_skill" },
+    entity: { domain: "W", title: "实体 Agent", skillTool: "entity_skill" },
+    director: { domain: "D", title: "导演 Agent", skillTool: "director_skill" },
+} as const;
 export const directorTextRequest = z.object({
     projectId: z.string().min(1).max(128), threadId: uuid, runId: uuid,
     groupId: z.string().min(1), model: z.enum(["gpt-6-luna", "gpt-6.1-terra"]),
     prompt: z.string().trim().min(1).max(16000),
     expectedRunId: uuid.optional(), parentThreadId: uuid.optional(),
+    role: professionalRole.optional(), taskId: z.string().min(1).max(128).optional(),
 }).strict();
 type Input = z.infer<typeof directorTextRequest>;
 export type DirectorTextSkill = { markdown: string; sha256: string };
-type Run = Omit<Input, "prompt"> & {
-    role: "director"; skillSha: string; fingerprint: string;
+export type ProfessionalTextSkills = Partial<Record<ProfessionalRole, DirectorTextSkill>>;
+type Run = Omit<Input, "prompt" | "role"> & {
+    role: ProfessionalRole; skillSha: string; fingerprint: string;
     status: "running" | "completed" | "failed" | "interrupted";
     forkRevision?: string; startedAt: number; finishedAt?: number;
     toolCalls?: { file: string; sha256: string }[];
@@ -58,8 +67,12 @@ export class DirectorTextRuns {
     private queue: Promise<unknown> = Promise.resolve();
     private closing = false;
     readonly ready: Promise<void>;
-    constructor(private storage: FsStorage, private skill: DirectorTextSkill) {
-        if (hash(skill.markdown) !== skill.sha256) throw Error("DIRECTOR_SKILL_SHA_MISMATCH");
+    private readonly skills: ProfessionalTextSkills;
+    constructor(private storage: FsStorage, skill: DirectorTextSkill | ProfessionalTextSkills) {
+        this.skills = "markdown" in skill ? {director: skill} : skill;
+        for (const [role, entry] of Object.entries(this.skills)) {
+            if (hash(entry.markdown) !== entry.sha256) throw Error(role.toUpperCase() + "_SKILL_SHA_MISMATCH");
+        }
         this.ready = this.restore();
     }
     private async restore() {
@@ -86,6 +99,10 @@ export class DirectorTextRuns {
         if (this.closing) reject("HOST_CLOSING");
         const { projectId, threadId, runId, groupId, model, prompt, expectedRunId, parentThreadId } = input;
         const fingerprint = hash(JSON.stringify(input));
+        const role = input.role ?? "director";
+        const skill = this.skills[role];
+        if (!skill) reject("ROLE_SKILL_UNAVAILABLE");
+        const taskId = input.taskId;
         if ((await this.storage.read("projects", projectId))?.value == null) reject("PROJECT_NOT_FOUND");
         const existing = (await this.storage.read<Run>("privateConfig", key(threadId)))?.value;
         if (existing && existing.projectId !== projectId) reject("PROJECT_MISMATCH");
@@ -106,7 +123,8 @@ export class DirectorTextRuns {
         let forkRevision: string | undefined;
         if (existing) {
             if (expectedRunId !== existing.runId || parentThreadId || existing.status !== "completed" ||
-                existing.model !== model || existing.groupId !== groupId || existing.skillSha !== this.skill.sha256 ||
+                existing.model !== model || existing.groupId !== groupId || existing.role !== role ||
+                (existing.parentThreadId !== undefined && existing.taskId !== taskId) || existing.skillSha !== skill.sha256 ||
                 !current?.value || current.value.projectId !== projectId) reject("STALE_OR_INCOMPATIBLE_THREAD");
             source = current.value;
             forkRevision = existing.forkRevision;
@@ -114,7 +132,8 @@ export class DirectorTextRuns {
             if (expectedRunId || current) reject("THREAD_CONFLICT");
             if (parentThreadId) {
                 const parent = await this.read(projectId, parentThreadId);
-                if (parent.groupId !== groupId || parent.model !== model || parent.skillSha !== this.skill.sha256) reject("FORK_CONFIG_MISMATCH");
+                if (parent.groupId !== groupId || parent.model !== model || parent.role !== role ||
+                    parent.taskId !== taskId || parent.skillSha !== skill.sha256) reject("FORK_CONFIG_MISMATCH");
                 source = (await this.storage.read<ArchiveThread>("chats", parentThreadId))?.value ?? undefined;
                 if (!source || source.projectId !== projectId) reject("FORK_NO_COMPLETE_CONTEXT");
                 forkRevision = hash(chatSyncBaseline(storedChatSyncRecord({ key: source.id, value: source })));
@@ -123,7 +142,7 @@ export class DirectorTextRuns {
         if (source && (!completeTextContext(source.messages) || !completeTextContext(source.contextMessages ?? source.messages))) reject("INCOMPLETE_TEXT_CONTEXT");
         const baseline = current && hash(chatSyncBaseline(storedChatSyncRecord(current)));
         const run: Run = { projectId, threadId, runId, groupId, model, parentThreadId: parentThreadId ?? existing?.parentThreadId,
-            expectedRunId, role: "director", skillSha: this.skill.sha256, fingerprint, forkRevision, status: "running", startedAt: Date.now() };
+            expectedRunId, role, taskId, skillSha: skill.sha256, fingerprint, forkRevision, status: "running", startedAt: Date.now() };
         await this.save(run);
         const controller = new AbortController();
         const done = this.execute(run, prompt, source && structuredClone(source), baseline ?? null, address.href, group.apiKey, controller.signal)
@@ -135,18 +154,20 @@ export class DirectorTextRuns {
     }
     private async execute(run: Run, prompt: string, source: ArchiveThread | undefined, baseline: string | null, baseURL: string, apiKey: string, signal: AbortSignal) {
         const calls: NonNullable<Run["toolCalls"]> = [];
+        const config = professionalRoles[run.role];
+        const skill = this.skills[run.role]!;
         try {
             const user = { role: "user" as const, content: prompt };
             const messages = [...(source?.messages ?? []), user];
             const context = [...(source?.contextMessages ?? source?.messages ?? []), user];
             const agent = new ToolLoopAgent({
                 model: createOpenAI({ baseURL: baseURL.replace(/\/$/, ""), apiKey }).responses(run.model),
-                instructions: "你是当前作品的导演角色。仅使用提供的只读专业知识工具，不执行业务写入。当前项目：" + run.projectId,
-                tools: { director_skill: tool({
-                    description: "读取已有 Director Skill；只读专业知识。",
+                instructions: "你是当前作品的" + config.title + "（" + config.domain + "）。先读取所属专业 Skill；仅使用提供的只读专业知识工具，不执行业务写入。当前项目：" + run.projectId + (run.taskId ? "；任务：" + run.taskId : ""),
+                tools: { [config.skillTool]: tool({
+                    description: "读取当前角色的专业 Skill；只读专业知识。",
                     inputSchema: z.object({ file: z.literal("SKILL.md") }),
                     providerOptions: { openai: { namespace: { name: "canvas_1", description: "Current canvas tools" } } },
-                    execute: async ({file}) => { signal.throwIfAborted(); calls.push({file, sha256: this.skill.sha256}); return {file, ...this.skill}; },
+                    execute: async ({file}) => { signal.throwIfAborted(); calls.push({file, sha256: skill.sha256}); return {file, ...skill}; },
                 }) },
                 providerOptions: { openai: { store: false, forceReasoning: true, systemMessageMode: "developer", reasoningEffort: "medium", reasoningSummary: "detailed" } },
                 stopWhen: stepCountIs(4), toolCallConcurrency: 1, maxRetries: 0, onError: () => {},
@@ -157,14 +178,14 @@ export class DirectorTextRuns {
             if (await result.finishReason !== "stop" || !text.trim()) reject("TEXT_INCOMPLETE");
             signal.throwIfAborted();
             const thread = archiveThreadSchema.parse({
-                id: run.threadId, projectId: run.projectId, title: source?.id === run.threadId ? source.title : run.parentThreadId ? "Director · Side Talk" : "Director · 主会话",
+                id: run.threadId, projectId: run.projectId, managedRole: run.role, title: source?.id === run.threadId ? source.title : config.title + (run.parentThreadId ? " · Side Talk" : " · 主会话"),
                 updatedAt: nextRecordUpdatedAt(source?.updatedAt),
                 items: [...(source?.items ?? []), {id:randomUUID(),role:"user",text:prompt},
                     ...calls.map(c => ({id:randomUUID(),role:"tool",text:"读取 " + c.file + " · " + c.sha256.slice(0,8)})), {id:randomUUID(),role:"assistant",text}],
                 messages: [...messages, ...response], contextMessages: [...context, ...response], contextTokens: usage.inputTokens === undefined || usage.outputTokens === undefined ? undefined : usage.inputTokens + usage.outputTokens,
             });
             if (!completeTextContext(thread.messages) || !completeTextContext(thread.contextMessages!)) reject("INCOMPLETE_TEXT_CONTEXT");
-            if (await this.storage.writeChat(run.threadId, storedChatSyncRecord({key:run.threadId,value:thread}), "director-text", baseline) === false) reject("CHAT_CHANGED");
+            if (await this.storage.writeManagedChat(run.threadId, storedChatSyncRecord({key:run.threadId,value:thread}), baseline) === false) reject("CHAT_CHANGED");
             await this.save({ ...run, status: "completed", finishedAt: Date.now(), toolCalls: calls,
                 usage: { inputTokens: usage.inputTokens, outputTokens: usage.outputTokens, totalTokens: usage.totalTokens, cacheReadTokens: usage.inputTokenDetails.cacheReadTokens } });
         } catch (error) {

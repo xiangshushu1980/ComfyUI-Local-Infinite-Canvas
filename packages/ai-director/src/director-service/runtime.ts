@@ -22,6 +22,7 @@ import {executeLocalLens,verifyLocalLensEvidence} from "./blocking-local-executi
 import {verifyBlockingBundle,type BlockingIntent} from "./blocking-review.js";
 import {cameraWorkerSha,executeProfessionalFrame,verifyCameraEvidence,type CameraIntent,type CameraEvidenceRef} from "./professional-frame.js";
 import type { RoleBinding } from "../director-domain/authorized-store.js";
+import {textParameters,roleThreadId,type TextExecutor,type TextParameters} from "./professional-text.js";
 
 const contractRoot = fileURLToPath(new URL("../../director-contract/", import.meta.url));
 export function preflightDirector(python: string) {
@@ -40,7 +41,7 @@ type Scope = { projectId:string; canvasId:string; sceneId:string };
 type StartInput = { commandId:string; shot1Version:string; shot2Version:string; segmentParent:string|null; takeParent:string|null };
 type FrozenInput = VersionRef & {sha256:string;bytes:number};
 type FrozenDependency = {taskId:string;attemptId:string;result:{sha256:string;bytes:number};version?:VersionRef};
-type FixtureOptions={storyWorkspace?:string;cameraCPU?:string;cameraLocalCPU?:string;nativeH3?:NativeH3Config;professional?:boolean;workflowRunner?:WorkflowRunner;takeReviewFixture?:boolean;frameDelayMs?:number;receiptCut?:(cut:"before-receipt"|"after-receipt")=>void};
+type FixtureOptions={professionalText?:TextExecutor;storyWorkspace?:string;cameraCPU?:string;cameraLocalCPU?:string;nativeH3?:NativeH3Config;professional?:boolean;workflowRunner?:WorkflowRunner;takeReviewFixture?:boolean;frameDelayMs?:number;receiptCut?:(cut:"before-receipt"|"after-receipt")=>void};
 type FrozenRequest = AttemptIdentity & { taskId:string; role:string; policy:string; parameters:string; inputs:FrozenInput[]; dependencies:FrozenDependency[] };
 const SEGMENT = "segment-main", TAKE = "take-main";
 const baseBindings:RoleBinding[] = [
@@ -365,7 +366,7 @@ export class DirectorRuntime {
             const scopeJson=JSON.stringify({...this.#scope,...(codex?{executor:"codex",model:codex.model,effort:codex.effort,cwd:resolve(codex.cwd)}:{}),...(fixture.takeReviewFixture?{takeReviewFixture:true}:{}),...(fixture.professional?{professional:true,workflowRunner:fixture.workflowRunner}:{}) ,...(fixture.nativeH3?{nativeH3:fixture.nativeH3}:{}),...(fixture.cameraCPU?{cameraCPU:fixture.cameraCPU}:{}) ,...(fixture.cameraLocalCPU?{cameraLocalCPU:fixture.cameraLocalCPU}:{})});
             if(existsSync(marker)){if(readFileSync(marker,"utf8")!==scopeJson) throw new Error("director storage scope mismatch");}
             else {if(existsSync(join(dir,"domain.sqlite"))) throw new Error("existing unmarked director database refused");writeFileSync(marker,scopeJson,{flag:"wx",mode:0o600});}
-            const bindings=baseBindings.map(b=>codex&&b.executor==="cpu-compiler"?{...b,executor:"codex-compiler"}:fixture.nativeH3&&b.executor==="h3-disabled"?{...b,executor:"h3-native"}:b);
+            const bindings=[...baseBindings,...(fixture.professionalText?["script","entity","director"].map(role=>({role,executor:"native-professional-text",policy:"local" as const,targetKind:"scene" as const,resultKind:"receipt" as const})):[])].map(b=>codex&&b.executor==="cpu-compiler"?{...b,executor:"codex-compiler"}:fixture.nativeH3&&b.executor==="h3-disabled"?{...b,executor:"h3-native"}:b);
             store=new ServiceStore(dir,{user:this.#user,reviewer:this.#reviewer,resource:this.#resource},adapter,{bindings,simulation:false,...(fixture.nativeH3?{realResource:{verify:l=>verifyHiveLease(fixture.nativeH3!,l)}}:{})});
             if(fixture.takeReviewFixture)store.enableFixtureSelectionForTest();
             this.#store=store;
@@ -436,6 +437,28 @@ export class DirectorRuntime {
         // Explicit start approves only this fixed workflow, not Gate or GPU batch/lease.
         this.#store.approveWorkflow(this.#user,p,s.canvasId,result.processId,String(process.digest),result.tasks.map(t=>String(t.id)),"local-owner");
         this.notify();this.kick();return result;
+    }
+    /** Explicit owner-started text-only proof, against this already-bound Story.
+     * Result bytes are a candidate receipt, never a Plan publication. */
+    startProfessionalText(input:TextParameters & {commandId:string}){
+        if(!this.#fixture.professionalText)throw Error("native professional text unavailable");
+        const {commandId,...params}=input;
+        const parameters=textParameters.parse(params),s=this.#scope,p=s.projectId;
+        this.#store.assertScope(s);
+        const plan=this.#store.current(p,s.sceneId);
+        if(!plan)throw Error("current target required");
+        const result=this.#store.startProcess({projectId:p,canvasId:s.canvasId,commandId,tasks:[{
+            key:parameters.role,role:parameters.role,executor:"native-professional-text",targetId:s.sceneId,
+            expectedParent:plan.versionId,policy:"local",parameters:JSON.stringify(parameters),inputs:[],dependencies:[],dependencyMode:"exact",resultKind:"receipt"
+        }]});
+        const process=this.#store.snapshot(p).processes.find(r=>r.id===result.processId)!;
+        this.#store.approveWorkflow(this.#user,p,s.canvasId,result.processId,String(process.digest),result.tasks.map(t=>String(t.id)),"local-owner");
+        this.notify();this.kick();return result;
+    }
+    readProfessionalText(attemptId:string){
+        const p=this.#scope.projectId,s=this.#store.snapshot(p),a=s.attempts.find(r=>r.id===attemptId);
+        if(!a||a.executor!=="native-professional-text"||a.state!=="success"||a.disputed)throw Error("professional result unavailable");
+        return {candidate:JSON.parse(this.#store.readAttemptResult(p,id(attemptId)).toString("utf8")),applicable:a.applicable===1,approved:false};
     }
     private planRef(versionId:string):VersionRef{
         if(!this.#fixture.professional)throw Error("professional mode required");
@@ -801,6 +824,19 @@ export class DirectorRuntime {
             const request=this.#store.beginSend(a);
             if(request===null) continue;
             this.notify();
+            if(a.executor==="native-professional-text"){
+                if(!this.#fixture.professionalText)throw Error("native professional text unavailable");
+                const {m}=this.frozen(a,request),params=textParameters.parse(JSON.parse(m.parameters));
+                if(m.role!==params.role||row.role!==params.role||row.result_kind!=="receipt")throw Error("professional role mismatch");
+                // A transport failure after send intent is ambiguous: the existing loop
+                // marks unknown and stops dispatch; it must not blindly resubmit.
+                const output=await this.#fixture.professionalText({...params,projectId:p,canvasId:s.canvasId,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha});
+                if(output.role!==m.role||output.projectId!==p||output.canvasId!==s.canvasId||output.taskId!==m.taskId||
+                   output.attemptId!==a.attemptId||output.runId!==a.attemptId||output.requestSha!==a.requestSha||
+                   output.threadId!==roleThreadId(s.canvasId,params.role)||output.model!==params.model||!output.text.trim())throw Error("professional result binding mismatch");
+                this.#store.recordAdapterReceipt(this.#resource,{...a,outcome:"success",externalId:output.runId,evidence:"Native professional text archive",content:Buffer.from(JSON.stringify({...output,approved:false}))});
+                return true;
+            }
             if(a.executor==="blender-camera-cpu"){
                 let output:Buffer;
                 try{

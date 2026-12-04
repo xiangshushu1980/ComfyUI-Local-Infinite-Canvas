@@ -321,3 +321,31 @@ test("unintegrated historical camera adapter refuses initialization before stora
     assert.throws(()=>new DirectorRuntime(storage,scope,python,undefined,{professional:true,workflowRunner:{script,sha256:hash(readFileSync(script))},cameraCPU:"1".repeat(64)}),/camera adapter not integrated/);
     assert.equal(existsSync(storage),false);
 });
+
+test("E0c three professional roles use existing Coordinator attempts and candidate receipts",async()=>{
+    const {roleThreadId}=await import("./professional-text.js");
+    const root=mkdtempSync(join(tmpdir(),"war170-e0c-"));
+    const scope={projectId:"e0c-story",canvasId:"e0c-canvas",sceneId:"SC-RIVER"};
+    let sends=0;
+    const service=new DirectorRuntime(join(root,"story"),scope,python,undefined,{professionalText:async job=>{
+        ++sends;
+        assert.equal(job.projectId,scope.projectId);assert.equal(job.canvasId,scope.canvasId);
+        return {...job,threadId:roleThreadId(job.canvasId,job.role),runId:job.attemptId,skillSha:"a".repeat(64),usage:{},toolCalls:[],text:"controlled "+job.role};
+    }});
+    try{
+        service.initialize();service.savePlan("plan",null,raw);
+        const publications=service.snapshot().publications.length;
+        const threads=new Set<string>();
+        for(const role of ["script","entity","director"] as const){
+            const result=service.startProfessionalText({commandId:"text-"+role,role,groupId:"fixture",model:"gpt-6-luna",prompt:"controlled test"});
+            const completed=await wait(async()=>{const s=service.snapshot();if(s.fault)throw Error(s.fault);return s.tasks.filter(t=>t.status==="succeeded").length===sends&&sends===threads.size+1?s:undefined;});
+            const attempt=completed.attempts.find(a=>a.taskId===result.tasks[0].id)!;
+            assert.equal(attempt.state,"success");
+            const receipt=service.readProfessionalText(attempt.id);
+            assert.equal(receipt.approved,false);assert.equal(receipt.applicable,true);
+            assert.equal(receipt.candidate.role,role);assert.equal(receipt.candidate.taskId,attempt.taskId);
+            assert.equal(receipt.candidate.runId,attempt.id);threads.add(receipt.candidate.threadId);
+        }
+        assert.equal(sends,3);assert.equal(threads.size,3);assert.equal(service.snapshot().publications.length,publications);
+    }finally{await service.stop();}
+});

@@ -40,6 +40,10 @@ export async function sendAgentMessage(projectId: string, prompt: string, option
     const context = agent.canvasContext;
     const history = useAgentChatStore.getState();
     const selected = history.activeThreadIds[projectId];
+    if (selected && history.threads.find(t => t.id === selected)?.managedRole) {
+        options.onSaveError?.(new Error("专业会话由 Coordinator 托管，请通过专业任务入口继续。"));
+        return;
+    }
     if ((!prompt && !options.images?.length && !options.compact) || history.run || agent.runningThreadId || history.receiving.has(selected) || history.deletions.has(selected) || !useCanvasStore.getState().openProject(projectId)) return;
     if (!context || context.snapshot.projectId !== projectId || context.signal.aborted || options.signal?.aborted) return;
     const submission = options.compact ? undefined : options.submission ?? createChatSubmission(projectId, prompt, options.images);

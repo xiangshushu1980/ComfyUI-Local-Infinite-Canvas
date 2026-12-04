@@ -3,6 +3,7 @@
 import {z} from "zod";
 import {timingSafeEqual} from "node:crypto";
 import type {DirectorRuntime} from "./runtime.js";
+import {textParameters} from "./professional-text.js";
 const identity=z.string().regex(/^[A-Za-z0-9_-]{1,128}$/);
 const digest=z.string().regex(/^[a-f0-9]{64}$/);
 const media=z.object({attemptId:identity,sha256:digest});
@@ -20,6 +21,8 @@ function route<T>(role:"owner"|"reviewer"|"read",schema:z.ZodType<T>,run:(runtim
     return {role,parse:(input:unknown)=>schema.parse(input),run:(runtime:DirectorRuntime,input:unknown)=>run(runtime,schema.parse(input))};
 }
 export const operatorRoutes={
+    "/director/operator/professional-text/start":route("owner",textParameters.extend({commandId:identity}).strict(),(r,v)=>r.startProfessionalText(v)),
+    "/director/operator/professional-text/read":route("read",z.object({attemptId:identity}).strict(),(r,v)=>r.readProfessionalText(v.attemptId)),
     "/director/operator/plan/read":route("read",gate.strict(),(r,v)=>{
         const s=r.snapshot();return {versionId:v.versionId,raw:r.readVersion({projectId:s.projectId,objectId:s.sceneId,versionId:v.versionId}).toString("utf8")};
     }),

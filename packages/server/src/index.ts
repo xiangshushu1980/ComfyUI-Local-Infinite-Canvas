@@ -1,4 +1,4 @@
-import { DirectorTextRuns, type DirectorTextSkill } from "./models/director-text.js";
+import { DirectorTextRuns, type DirectorTextSkill, type ProfessionalTextSkills } from "./models/director-text.js";
 import { ModelTasks } from "./models/tasks.js";
 import { LocalWorkflowExecutor, type LocalWorkflowConfig } from "./models/local-workflows.js";
 import { PluginManager } from "./plugins/manager.js";
@@ -16,7 +16,7 @@ import { logger } from "./utils/logger.js";
 export type WebHost = { middleware: RequestHandler; close: () => Promise<void> };
 export type LocalWeb = { directory: string } | { create: (http: Server) => Promise<WebHost> };
 
-export async function startLocalServer(options: { dataDirectory: string; web: LocalWeb; port: number; skipThirdPartyPlugins?: boolean; mcp?: ServerConfig["mcp"]; localWorkflows?: LocalWorkflowConfig; directorTextSkill?: DirectorTextSkill }) {
+export async function startLocalServer(options: { dataDirectory: string; web: LocalWeb; port: number; skipThirdPartyPlugins?: boolean; mcp?: ServerConfig["mcp"]; localWorkflows?: LocalWorkflowConfig; directorTextSkill?: DirectorTextSkill | ProfessionalTextSkills }) {
     if ("directory" in options.web) await access(path.join(options.web.directory, "index.html"));
     const storage = await FsStorage.open(options.dataDirectory);
     const plugins = new PluginManager(storage, options.skipThirdPartyPlugins);
