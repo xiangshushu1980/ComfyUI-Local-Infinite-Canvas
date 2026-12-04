@@ -4,7 +4,7 @@ import {useEffect,useRef,useState} from "react";
 import type {PluginContext,CanvasSessionCapability} from "@infinite-canvas/plugin-sdk";
 import {canvasSession,canvasFocusNode} from "@infinite-canvas/plugin-sdk/builtin";
 import {projectScript,type ScriptKnowledge} from "./script-projection";
-import {connectionKey,connectionSchema,localEndpoint} from "./client";
+import {connectionKey,directorConnection,localEndpoint} from "./client";
 type Authority="owner"|"reviewer";
 type Obj={kind:string;versionId:string|null;versionShortId?:string;shortId?:string;shotId?:string};
 type Take={attemptId:string;shortId:string;sha256:string;selectable:boolean;currentChoice?:{commandId:string;verdict:string;applicable:boolean}|null};
@@ -14,9 +14,9 @@ const field="w-full border rounded p-1";
 export async function request(ctx:PluginContext,route:string,body:object,authority?:string){
     const canvasId=ctx.scope.projectId;if(!canvasId)throw Error("未绑定画布");
     ctx.signal.throwIfAborted();
-    const c=connectionSchema.parse(await ctx.storage.get(connectionKey));
+    const c=directorConnection(await ctx.storage.get(connectionKey));
     ctx.signal.throwIfAborted();
-    const res=await fetch(localEndpoint(c.endpoint)+"/director/operator/"+route,{method:"POST",headers:{"content-type":"application/json","x-director-read-token":c.token,...(authority?{"x-director-authority":authority}:{})},body:JSON.stringify({...body,canvasId}),signal:ctx.signal,credentials:"omit",redirect:"error",cache:"no-store"});
+    const res=await fetch(localEndpoint(c.endpoint)+"/director/operator/"+route,{method:"POST",headers:{"content-type":"application/json",...(c.token?{"x-director-read-token":c.token}:{}),...(authority?{"x-director-authority":authority}:{})},body:JSON.stringify({...body,canvasId}),signal:ctx.signal,credentials:"omit",redirect:"error",cache:"no-store"});
     ctx.signal.throwIfAborted();
     if(!res.ok)throw Error(res.status===403?"权限未通过":"操作未确认，请刷新核对");
     if(route==="take/media"){const blob=await res.blob();ctx.signal.throwIfAborted();return blob;}

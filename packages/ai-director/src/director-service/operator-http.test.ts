@@ -62,3 +62,21 @@ test("existing owner and reviewer contracts through optional local adapter; no d
     assert.equal((await call("generation/dispatch",{},owner)).status,404);
     assert.equal(runtime.snapshot().attempts.length,0);
 });
+
+test("explicit personal local mode needs no user credentials; keeps origin and canvas binding",async(t)=>{
+    const origin="http://canvas.localhost",id="local-test";
+    let imports=0;
+    const runtime={bindingForCanvas:()=>({canvasId:id}),importScriptSource:(text:string)=>{imports++;return {text}}} as unknown as DirectorRuntime;
+    const lookup=(canvas:string)=>canvas===id?runtime:undefined;
+    const server=createDirectorReadServer({token:"",localPersonal:true,origin,lookup,operator:{owner:"",reviewer:"",lookup}});
+    server.listen(0,"127.0.0.1");await once(server,"listening");
+    t.after(async()=>{server.closeAllConnections();await new Promise<void>(r=>server.close(()=>r()));});
+    const base="http://127.0.0.1:"+(server.address() as {port:number}).port;
+    const call=(where:string|undefined,canvasId=id)=>fetch(base+"/director/operator/script/import",{method:"POST",headers:{"content-type":"application/json",...(where?{origin:where}:{})},body:JSON.stringify({canvasId,text:"local test"})});
+    assert.equal((await call(undefined)).status,403);
+    assert.equal((await call("http://example.org")).status,403);
+    assert.equal((await call(origin,"unbound")).status,404);
+    assert.equal(imports,0);
+    const result=await call(origin);assert.equal(result.status,200);
+    assert.equal(imports,1);
+});

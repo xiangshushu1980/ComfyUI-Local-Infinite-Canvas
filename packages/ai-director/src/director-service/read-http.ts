@@ -15,10 +15,12 @@ const routes={
     "/director/read/inspect":businessInspectInput.omit({projectId:true,sceneId:true}),
     "/director/read/context":z.object({canvasId,kind:z.enum(["resume","source","version","gate","take"]),ref:z.string().min(1).max(160).optional()}).strict(),
 } as const;
-export function createDirectorReadServer(options:{token:string;origin:string;lookup:(canvasId:string)=>ReadRuntime|undefined;operator?:OperatorConfig;contextReader?:(canvasId:string,input:{kind:"resume"|"source"|"version"|"gate"|"take";ref?:string})=>unknown}){
+export function createDirectorReadServer(options:{token:string;localPersonal?:boolean;origin:string;lookup:(canvasId:string)=>ReadRuntime|undefined;operator?:OperatorConfig;contextReader?:(canvasId:string,input:{kind:"resume"|"source"|"version"|"gate"|"take";ref?:string})=>unknown}){
     const {token,origin,lookup,operator}=options;
-    if(operator)validateOperatorConfig(operator,token);
-    if(!/^[A-Za-z0-9_-]{32,128}$/.test(token))throw Error("invalid Director read token");
+    if(!options.localPersonal){
+        if(operator)validateOperatorConfig(operator,token);
+        if(!/^[A-Za-z0-9_-]{32,128}$/.test(token))throw Error("invalid Director read token");
+    }
     const u=new URL(origin);
     if(u.origin!==origin||!["http:","https:"].includes(u.protocol)||!["127.0.0.1","localhost","canvas.localhost","[::1]"].includes(u.hostname))throw Error("invalid local Canvas origin");
     const secret=Buffer.from(token);
@@ -28,7 +30,7 @@ export function createDirectorReadServer(options:{token:string;origin:string;loo
             res.end(JSON.stringify(value));
         };
         if(!["127.0.0.1","::1","::ffff:127.0.0.1"].includes(req.socket.remoteAddress??"")){reply(403,{ok:false,error:"LOCAL_ONLY"});return;}
-        if(req.headers.origin!==undefined&&req.headers.origin!==origin){reply(403,{ok:false,error:"ORIGIN_DENIED"});return;}
+        if((options.localPersonal||req.headers.origin!==undefined)&&req.headers.origin!==origin){reply(403,{ok:false,error:"ORIGIN_DENIED"});return;}
         if(req.headers.origin===origin){
             res.setHeader("access-control-allow-origin",origin);
             res.setHeader("access-control-allow-headers","content-type,x-director-read-token,x-director-authority");
@@ -40,8 +42,8 @@ export function createDirectorReadServer(options:{token:string;origin:string;loo
         if(req.method==="OPTIONS"){res.writeHead(204);res.end();return;}
         if(req.method!=="POST"){reply(405,{ok:false,error:"METHOD_DENIED"});return;}
         const supplied=Buffer.from(typeof req.headers["x-director-read-token"]==="string"?req.headers["x-director-read-token"]:"");
-        if(supplied.length!==secret.length||!timingSafeEqual(supplied,secret)){reply(401,{ok:false,error:"READ_AUTH_REQUIRED"});return;}
-        if(op&&(!operator||!operatorAuthorized(operator,op.role,req.headers["x-director-authority"]))){reply(403,{ok:false,error:"AUTHORITY_REQUIRED"});return;}
+        if(!options.localPersonal&&(supplied.length!==secret.length||!timingSafeEqual(supplied,secret))){reply(401,{ok:false,error:"READ_AUTH_REQUIRED"});return;}
+        if(!options.localPersonal&&op&&(!operator||!operatorAuthorized(operator,op.role,req.headers["x-director-authority"]))){reply(403,{ok:false,error:"AUTHORITY_REQUIRED"});return;}
         try {
             if(req.headers["content-type"]?.split(";")[0]!=="application/json")throw Error("invalid content type");
             const chunks:Buffer[]=[];let size=0;

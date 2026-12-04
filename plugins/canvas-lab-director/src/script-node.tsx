@@ -1,11 +1,9 @@
 /** Canvas-first E1 entry. Source representation stays a native renderer node.
- * Explicit owner submission uses the existing operator protocol. Owner authorization is loaded
- * only from local plugin settings on explicit user submission. */
+ * Explicit local user submission uses the existing operator protocol. */
 import {useEffect,useRef,useState} from "react";
 import type {PluginMenu,PluginMenuItemContentProps} from "@infinite-canvas/plugin-sdk";
 import {Dialog,DialogTrigger,DialogContent,DialogTitle,DialogDescription} from "@infinite-canvas/plugin-sdk/ui/dialog";
 import {request} from "./operator";
-import {savedOwner} from "./client";
 import {projectScript,type ScriptKnowledge} from "./script-projection";
 
 const type="multi-format-renderer:document";
@@ -16,7 +14,7 @@ type Model={groupId:string;model:string;label:string};
 const button="rounded-md border px-3 py-1.5 text-sm disabled:opacity-40";
 function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
     const id=target.location==="canvas.nodeToolbar"?target.nodeId:"";
-    const [open,setOpen]=useState(false),[busy,setBusy]=useState(false),[authorized,setAuthorized]=useState(false);
+    const [open,setOpen]=useState(false),[busy,setBusy]=useState(false);
     const [models,setModels]=useState<Model[]>([]),[model,setModel]=useState("");
     const [source,setSource]=useState<Source|null>(null),[knowledge,setKnowledge]=useState<ScriptKnowledge|null>(null);
     const [status,setStatus]=useState<Status|null>(null),[message,setMessage]=useState("");
@@ -60,7 +58,7 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
     const selected=models.find(m=>JSON.stringify([m.groupId,m.model])===model);
     useEffect(()=>{
         if(!open)return;
-        void guard(async()=>{setAuthorized(!!await savedOwner(ctx.storage));await refresh(true);await modelsRead();});
+        void guard(async()=>{await refresh(true);await modelsRead();});
         // The popup is a view of the current node. A closed view never starts work.
     },[open]);
     useEffect(()=>{
@@ -69,20 +67,19 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
         return()=>clearInterval(timer);
     },[open,active]);
     const start=()=>void guard(async()=>{
-        const owner=await savedOwner(ctx.storage);
-        if(!selected||!owner||submitted.current)throw Error("请先在插件设置中保存本地授权");
+        if(!selected||submitted.current)throw Error("请选择模型并核对当前任务");
         const text=currentText();
         const {s,k,state}=await refresh(false);
         const related=state.tasks.filter(t=>t.role==="script"&&t.executor==="native-professional-text");
         if(related.some(t=>["waiting","active"].includes(t.status))||state.attempts.some(a=>related.some(t=>t.id===a.taskId)&&(a.disputed||a.state==="unknown")))throw Error("已有未结任务，请先核对状态");
         if(s&&s.text!==text)throw Error("原文已修改；当前 S@1 不可覆盖");
-        const imported:Source=await request(ctx,"script/import",{text},owner);
+        const imported:Source=await request(ctx,"script/import",{text});
         if(currentText()!==text)throw Error("导入后原文发生变化，请核对");
         await canvas.transact([{type:"update_node",id,metadata:{war170SourceRef:"S@1",war170SourceSha:imported.sha256}}]);
         await canvas.flush();setSource(imported);
         submitted.current=true;
         try{
-            await request(ctx,"script/process",{commandId:crypto.randomUUID(),groupId:selected.groupId,model:selected.model,sourceSha:imported.sha256,expectedKnowledge:k?.ref??null},owner);
+            await request(ctx,"script/process",{commandId:crypto.randomUUID(),groupId:selected.groupId,model:selected.model,sourceSha:imported.sha256,expectedKnowledge:k?.ref??null});
             await refresh(true);submitted.current=false;setMessage("已提交剧本分析 · Agent 后台执行");
         }catch{throw Error("提交未确认；请核对任务状态，不要重复提交");}
     });
@@ -93,9 +90,8 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
                 <p>{source?"原文 S@1 · "+source.sha256.slice(0,8):"未导入原文"} {knowledge?" · "+knowledge.ref+" 未批准":""}</p>
                 {tasks.slice(-3).map(t=><p key={t.id}>{t.shortId??"剧本任务"} · {t.status}{t.reason?" · "+t.reason:""}</p>)}
                 <label className="block">模型<select aria-label="剧本分析模型" className="mt-1 w-full rounded border p-2" value={model} onChange={e=>setModel(e.target.value)}><option value="">选择模型</option>{models.map(m=><option key={JSON.stringify([m.groupId,m.model])} value={JSON.stringify([m.groupId,m.model])}>{m.label}</option>)}</select></label>
-                {!authorized&&<p role="alert">首次使用：请在「配置 → 插件 → Canvas Lab AI Director → 设置」保存本地授权。</p>}
-                <div className="flex flex-wrap gap-2"><button type="button" className={button+" bg-primary text-primary-foreground"} disabled={busy||!status||!authorized||!selected||active||!!disputed||submitted.current} onClick={start}>开始分析</button>
-                    <button type="button" className={button} disabled={busy} onClick={()=>void guard(async()=>{setAuthorized(!!await savedOwner(ctx.storage));await refresh(true);await modelsRead();})}>刷新状态</button>
+                <div className="flex flex-wrap gap-2"><button type="button" className={button+" bg-primary text-primary-foreground"} disabled={busy||!status||!selected||active||!!disputed||submitted.current} onClick={start}>开始分析</button>
+                    <button type="button" className={button} disabled={busy} onClick={()=>void guard(async()=>{await refresh(true);await modelsRead();})}>刷新状态</button>
                     <button type="button" className={button} disabled={busy||!knowledge} onClick={()=>void guard(async()=>{await refresh(true);})}>呈现成果</button></div>
                 <p role="status">{message}</p>
             </div>
