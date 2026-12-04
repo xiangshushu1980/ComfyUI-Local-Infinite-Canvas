@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Canvas Lab autonomous Director domain and service (Node only)",
   "scripts": {
-    "test": "node --import tsx --test src/director-domain/store.test.ts src/director-domain/task-store.test.ts src/director-domain/gate-store.test.ts src/director-domain/authorized-store.test.ts src/director-domain/revision-store.test.ts src/director-domain/artifact-store.test.ts src/director-domain/business-id.test.ts src/director-domain/business-recovery.test.ts src/director-service/runtime.test.ts src/director-service/blocking-local-contract.test.ts src/director-service/blocking-pair.test.ts",
+    "test": "node --import tsx --test src/director-domain/store.test.ts src/director-domain/task-store.test.ts src/director-domain/gate-store.test.ts src/director-domain/authorized-store.test.ts src/director-domain/revision-store.test.ts src/director-domain/artifact-store.test.ts src/director-domain/business-id.test.ts src/director-domain/business-recovery.test.ts src/director-service/runtime.test.ts src/director-service/professional-text.test.ts src/director-service/blocking-local-contract.test.ts src/director-service/blocking-pair.test.ts",
     "test:offline-h3": "node --import tsx --test src/director-service/compiler-offline.test.ts src/director-service/native-h3.test.ts && python3 -B director-contract/test_native_h3.py"
   },
   "dependencies": {

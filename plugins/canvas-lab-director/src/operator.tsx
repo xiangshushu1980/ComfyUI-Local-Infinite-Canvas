@@ -6,7 +6,7 @@ import {connectionKey,connectionSchema,localEndpoint} from "./client";
 type Authority="owner"|"reviewer";
 type Obj={kind:string;versionId:string|null;versionShortId?:string;shortId?:string;shotId?:string};
 type Take={attemptId:string;shortId:string;sha256:string;selectable:boolean;currentChoice?:{commandId:string;verdict:string;applicable:boolean}|null};
-type Status={profile:string;objects:Obj[];revision?:{editId:string;versionId:string;choice:string}|null;gate?:{wholePlan:boolean};takes:Take[];processes:{id:string;paused:boolean}[];tasks:{id:string;shortId?:string;status:string;processId:string}[];attempts:{id:string;taskId:string;state:string;disputed:boolean;cancelRequested:boolean}[]};
+type Status={profile:string;objects:Obj[];revision?:{editId:string;versionId:string;choice:string}|null;gate?:{wholePlan:boolean};takes:Take[];processes:{id:string;paused:boolean}[];tasks:{id:string;shortId?:string;status:string;processId:string;role?:string;executor?:string;reason?:string}[];attempts:{id:string;taskId:string;state:string;disputed:boolean;cancelRequested:boolean}[]};
 const btn="rounded border border-current/30 px-2 py-1 text-xs disabled:opacity-40";
 const field="w-full border rounded p-1";
 async function request(ctx:PluginContext,route:string,body:object,authority?:string){
@@ -26,6 +26,21 @@ export function Operator({ctx,onChange}:{ctx:PluginContext;onChange:()=>void}){
     const [status,setStatus]=useState<Status|null>(null),[owner,setOwner]=useState(""),[reviewer,setReviewer]=useState(""),[message,setMessage]=useState(""),[busy,setBusy]=useState(false);
     const [draft,setDraft]=useState<{parent:string;raw:string;commandId:string}|null>(null),[review,setReview]=useState(''),[notes,setNotes]=useState(""),[media,setMedia]=useState<{attemptId:string;url:string}|null>(null);
     const pending=useRef(false),commandIds=useRef(new Map<string,string>());
+    const [role,setRole]=useState<"script"|"entity"|"director">("script"),[textPrompt,setTextPrompt]=useState("");
+    const [textModels,setTextModels]=useState<{groupId:string;model:string;label:string}[]>([]),[textModel,setTextModel]=useState("");
+    const [candidate,setCandidate]=useState<{text:string;role:string;applicable:boolean}|null>(null);
+    const textOptions=async()=>{
+        const response=await fetch("/api/channels",{signal:ctx.signal,cache:"no-store"});
+        if(!response.ok)throw Error("读取已有模型渠道失败");
+        const data=await response.json();
+        const options:{groupId:string;model:string;label:string}[]=[];
+        for(const c of data?.channels??[])for(const g of c.groups??[])if(g.hasApiKey)for(const m of g.models??[]){
+            if(m.capability==="text"&&m.scriptId==="canvas-lab-siwc-preview"&&["gpt-6-luna","gpt-6.1-terra"].includes(m.name))options.push({groupId:g.id,model:m.name,label:g.name+" · "+m.name});
+        }
+        setTextModels(options);
+        setTextModel(v=>options.some(o=>JSON.stringify([o.groupId,o.model])===v)?v:options.length?JSON.stringify([options[0].groupId,options[0].model]):"");
+    };
+    const selectedTextModel=textModels.find(o=>JSON.stringify([o.groupId,o.model])===textModel);
     useEffect(()=>{return()=>{if(media)URL.revokeObjectURL(media.url);};},[media]);
     const refresh=async()=>{const s=await request(ctx,"status",{});setStatus(s as Status);return s as Status;};
     const guard=async(fn:()=>Promise<void>)=>{if(pending.current||ctx.signal.aborted)return;pending.current=true;setBusy(true);setMessage("");try{await fn();}catch(e){if(!ctx.signal.aborted)setMessage(e instanceof Error?e.message:"操作未确认");}finally{pending.current=false;if(!ctx.signal.aborted)setBusy(false);}};
@@ -49,6 +64,19 @@ export function Operator({ctx,onChange}:{ctx:PluginContext;onChange:()=>void}){
             <p>Plan {plan?.versionShortId??"未初始化"} · {status.revision?.choice??"无修订"} · Gate {status.gate?.wholePlan?"通过":"未通过"}</p>
             <button className={btn} disabled={!version||busy} onClick={showPlan}>编辑已有 Plan</button>
             {draft&&<><textarea aria-label="Plan 草稿" className={field} rows={8} value={draft.raw} onChange={e=>setDraft({...draft,raw:e.target.value})}/><button className={btn} disabled={busy||!owner||draft.parent!==version} onClick={save}>正式提交（仅保存）</button><button className={btn} onClick={()=>setDraft(null)}>取消草稿</button></>}
+            <details><summary>专业文本任务（开发验证）</summary>
+                <p className="text-xs">由现有 Coordinator 分派；只读专业方法、候选回执，不发布创作版本。</p>
+                <label>专业角色<select className={field} value={role} onChange={e=>setRole(e.target.value as typeof role)}><option value="script">剧本 Agent</option><option value="entity">实体 Agent</option><option value="director">导演 Agent</option></select></label>
+                <button className={btn} disabled={busy} onClick={()=>void guard(textOptions)}>读取已配置模型</button>
+                <select aria-label="专业文本模型" className={field} value={textModel} onChange={e=>setTextModel(e.target.value)}><option value="">选择模型</option>{textModels.map(o=><option key={JSON.stringify([o.groupId,o.model])} value={JSON.stringify([o.groupId,o.model])}>{o.label}</option>)}</select>
+                <textarea aria-label="专业文本任务" className={field} rows={4} value={textPrompt} onChange={e=>setTextPrompt(e.target.value)} placeholder="输入专业任务"/>
+                <button className={btn} disabled={busy||!owner||!version||!selectedTextModel||!textPrompt.trim()} onClick={()=>{if(selectedTextModel){setCandidate(null);run("professional-text/start",{role,groupId:selectedTextModel.groupId,model:selectedTextModel.model,prompt:textPrompt},"owner",true);}}}>提交专业任务</button>
+                {status.tasks.filter(t=>t.executor==="native-professional-text").map(t=>{
+                    const a=status.attempts.find(a=>a.taskId===t.id&&a.state==="success"&&!a.disputed);
+                    return <div key={t.id} className="border rounded p-1">{t.role} · {t.shortId??"Task"} · {t.status}{t.reason?" · "+t.reason:""} {a&&<button className={btn} disabled={busy} onClick={()=>void guard(async()=>{const result=await request(ctx,"professional-text/read",{attemptId:a.id});setCandidate({text:result.candidate.text,role:result.candidate.role,applicable:result.applicable});})}>查看候选</button>}</div>;
+                })}
+                {candidate&&<section className="border rounded p-2"><p>{candidate.role} · 未批准候选 · {candidate.applicable?"当前适用":"历史结果"}</p><pre className="whitespace-pre-wrap break-words text-xs">{candidate.text}</pre></section>}
+            </details>
             {status.revision&&["hold","pending"].includes(status.revision.choice)&&<button className={btn} disabled={busy||!owner} onClick={()=>run("revision/choose",{editId:status.revision!.editId,versionId:status.revision!.versionId,choice:"queue"},"owner")}>保留并排队</button>}
             {version&&status.profile==="professional"&&<details><summary>已有 Gate 审阅 / 审批接口</summary><p>使用已有 Gate 检查记录或决定 JSON；不自动批准。</p><textarea aria-label="Gate 记录" className={field} rows={4} value={review} onChange={e=>setReview(e.target.value)}/><button className={btn} disabled={busy||!reviewer} onClick={()=>{try{const v=JSON.parse(review);run("gate/review",{versionId:version,assessments:v.assessments,risks:v.risks},"reviewer");}catch{setMessage("检查记录 JSON 无效");}}}>提交审阅</button><button className={btn} disabled={busy||!owner} onClick={()=>{try{run("gate/decision",{versionId:version,decision:JSON.parse(review)},"owner");}catch{setMessage("决定 JSON 无效");}}}>提交决定</button></details>}
             {status.takes.map(t=><div className="border rounded p-1 space-y-1" key={t.attemptId}><p>{t.shortId??"Take"} · {t.currentChoice?.applicable?t.currentChoice.verdict:"未选择"}</p><button className={btn} disabled={busy} onClick={()=>openMedia(t)}>播放 Take</button><button className={btn} disabled={busy||!owner} onClick={()=>run("take/technical",{attemptId:t.attemptId,sha256:t.sha256},"owner")}>技术审阅</button>{media?.attemptId===t.attemptId&&<video controls src={media.url} className="w-full"/>}<input className={field} placeholder="导演审阅说明" value={notes} onChange={e=>setNotes(e.target.value)}/>{(["pass","fail"] as const).map(verdict=><button key={verdict} className={btn} disabled={busy||!reviewer||!notes.trim()} onClick={()=>run("take/director",{attemptId:t.attemptId,sha256:t.sha256,verdict,notes},"reviewer",true)}>{verdict==="pass"?"审阅通过":"审阅不通过"}</button>)}<button className={btn} disabled={busy||!owner||!t.selectable} onClick={()=>run("take/choice",{attemptId:t.attemptId,sha256:t.sha256,expectedChoice:t.currentChoice?.commandId??null,verdict:"selected"},"owner",true)}>选择 Take</button></div>)}

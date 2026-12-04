@@ -42,9 +42,9 @@ export function nativeTextExecutor(base="http://127.0.0.1:3000"):TextExecutor{
         if(state.status!=="completed")throw Error("native text not completed: "+state.status);
         const archive=await fetch(base+"/api/storage/chats/"+threadId,{signal:AbortSignal.timeout(5000)});
         if(!archive.ok)throw Error("native archive unavailable");
-        const thread=z.object({value:z.object({id:z.string(),projectId:z.string(),managedRole:textRole,items:z.array(z.object({role:z.string(),text:z.string()}))})}).parse(await archive.json()).value;
+        const thread=z.object({value:z.object({id:z.string(),projectId:z.string(),managedRole:textRole,items:z.array(z.object({role:z.string(),text:z.string(),managedRunId:z.string().optional(),managedTaskId:z.string().optional()}))})}).parse(await archive.json()).value;
         const last=thread.items.at(-1);
-        if(thread.id!==threadId||thread.projectId!==job.canvasId||thread.managedRole!==job.role||last?.role!=="assistant"||!last.text.trim())throw Error("native archive mismatch");
+        if(thread.id!==threadId||thread.projectId!==job.canvasId||thread.managedRole!==job.role||last?.role!=="assistant"||last.managedRunId!==runId||last.managedTaskId!==job.taskId||!last.text.trim())throw Error("native archive mismatch");
         const calls=state.toolCalls??[];
         if(!prior&&!calls.some(c=>c.file==="SKILL.md"&&c.sha256===state.skillSha))throw Error("role Skill was not actually read");
         return {role:job.role,projectId:job.projectId,canvasId:job.canvasId,taskId:job.taskId,attemptId:job.attemptId,requestSha:job.requestSha,threadId,runId,skillSha:state.skillSha,model:state.model,usage:state.usage,toolCalls:calls,text:last.text};

@@ -458,7 +458,7 @@ export class DirectorRuntime {
     readProfessionalText(attemptId:string){
         const p=this.#scope.projectId,s=this.#store.snapshot(p),a=s.attempts.find(r=>r.id===attemptId);
         if(!a||a.executor!=="native-professional-text"||a.state!=="success"||a.disputed)throw Error("professional result unavailable");
-        return {candidate:JSON.parse(this.#store.readAttemptResult(p,id(attemptId)).toString("utf8")),applicable:a.applicable===1,approved:false};
+        return {candidate:JSON.parse(this.#store.readAttemptResult(p,id(attemptId)).toString("utf8")),applicable:a.applicable===1&&s.tasks.some(t=>t.id===a.task_id&&t.status==="succeeded"),approved:false};
     }
     private planRef(versionId:string):VersionRef{
         if(!this.#fixture.professional)throw Error("professional mode required");

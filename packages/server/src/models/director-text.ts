@@ -181,7 +181,7 @@ export class DirectorTextRuns {
                 id: run.threadId, projectId: run.projectId, managedRole: run.role, title: source?.id === run.threadId ? source.title : config.title + (run.parentThreadId ? " · Side Talk" : " · 主会话"),
                 updatedAt: nextRecordUpdatedAt(source?.updatedAt),
                 items: [...(source?.items ?? []), {id:randomUUID(),role:"user",text:prompt},
-                    ...calls.map(c => ({id:randomUUID(),role:"tool",text:"读取 " + c.file + " · " + c.sha256.slice(0,8)})), {id:randomUUID(),role:"assistant",text}],
+                    ...calls.map(c => ({id:randomUUID(),role:"tool",toolName:config.skillTool,text:"读取 " + c.file + " · " + c.sha256.slice(0,8)})), {id:randomUUID(),role:"assistant",text,managedRunId:run.runId,managedTaskId:run.taskId}],
                 messages: [...messages, ...response], contextMessages: [...context, ...response], contextTokens: usage.inputTokens === undefined || usage.outputTokens === undefined ? undefined : usage.inputTokens + usage.outputTokens,
             });
             if (!completeTextContext(thread.messages) || !completeTextContext(thread.contextMessages!)) reject("INCOMPLETE_TEXT_CONTEXT");
