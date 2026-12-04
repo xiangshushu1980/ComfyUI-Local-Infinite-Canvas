@@ -60,6 +60,22 @@ test("existing owner and reviewer contracts through optional local adapter; no d
     assert.equal((await call("task/cancel-unsent",{taskId:"missing",expectedAttemptId:null},owner)).status,409);
     assert.equal((await call("task/pause",{processId:"missing",paused:true},owner)).status,409);
     assert.equal((await call("generation/dispatch",{},owner)).status,404);
+    const source=await call("script/import",{text:"甲😀说你好。"},owner);
+    assert.equal(source.status,200);
+    const doc={documentId:"MD-script-notes",commandId:"notes",owner:"script",expectedParent:null,title:"剧本研究",markdown:"# 原文观察",status:"working",sources:[{ref:"S@1",sha256:source.body.value.result.sha256,anchor:{start:1,end:3,quote:"😀"}}]};
+    assert.equal((await call("knowledge/document/save",doc)).status,403);
+    assert.equal((await call("knowledge/document/save",doc,reviewer)).status,403);
+    assert.equal((await call("knowledge/document/save",doc,owner,"foreign")).status,404);
+    const saved=await call("knowledge/document/save",doc,owner);
+    assert.equal(saved.status,200,JSON.stringify(saved));
+    assert.equal(saved.body.value.result.ref,"MD-script-notes@1");
+    const directory=await call("knowledge/catalog");
+    assert.equal(directory.status,200);
+    assert.deepEqual(directory.body.value.result.entries.map((e:any)=>e.ref),["S@1","MD-script-notes@1"]);
+    assert.equal((await call("knowledge/read",{ref:"MD-script-notes@1"})).body.value.result.body,doc.markdown);
+    assert.equal((await call("knowledge/read",{ref:"MD-script-notes@2"})).body.value.result,null);
+    assert.equal((await call("knowledge/read",{ref:"S@1"})).body.value.result.body,"甲😀说你好。");
+    assert.equal((await call("knowledge/document/save",{...doc,commandId:"other-role",owner:"entity"},owner)).status,409);
     assert.equal(runtime.snapshot().attempts.length,0);
 });
 

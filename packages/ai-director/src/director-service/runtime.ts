@@ -465,6 +465,11 @@ export class DirectorRuntime {
     importScriptSource(text:string){const s=this.#scope;return this.#store.importScriptSource(s.projectId,s.canvasId,text);}
     readScriptSource(){const s=this.#scope;return this.#store.readScriptSource(s.projectId,s.canvasId);}
     readScriptCandidate(ref:string){const s=this.#scope;return this.#store.readScriptCandidate(s.projectId,s.canvasId,ref);}
+    knowledgeCatalog(){const s=this.#scope;return this.#store.knowledgeCatalog(s.projectId,s.canvasId);}
+    readKnowledge(ref:string){const s=this.#scope;return this.#store.readKnowledge(s.projectId,s.canvasId,ref);}
+    saveKnowledgeDocument(actor:import("../director-domain/knowledge-documents.js").KnowledgeRole,input:import("../director-domain/knowledge-documents.js").DocumentCommit){
+        const s=this.#scope;return this.#store.saveKnowledgeDocument(s.projectId,s.canvasId,actor,input);
+    }
     latestScriptCandidate(){const s=this.#scope;return this.#store.latestScriptCandidate(s.projectId,s.canvasId);}
     startScriptAnalysis(input:{commandId:string;groupId:string;model:TextParameters["model"];sourceSha:string;expectedKnowledge:string|null}){
         const source=this.readScriptSource();if(!source||source.sha256!==input.sourceSha)throw Error("stale source");

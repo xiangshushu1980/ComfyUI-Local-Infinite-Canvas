@@ -24,7 +24,7 @@ function inventory(root:Root,b:Binding,heldLocks=false){
  const d=new DatabaseSync(file,{readOnly:true});
  try{
   d.exec("PRAGMA query_only=ON; BEGIN");
-  if(d.prepare("PRAGMA user_version").get()?.user_version!==12)throw Error("recovery requires migrated V12 candidate; older schemas must remain isolated");
+  if(d.prepare("PRAGMA user_version").get()?.user_version!==13)throw Error("recovery requires migrated V13 candidate; older schemas must remain isolated");
   if(d.prepare("PRAGMA quick_check").get()?.quick_check!=="ok"||d.prepare("PRAGMA foreign_key_check").all().length)throw Error("recovery database integrity mismatch");
   const projects=d.prepare("SELECT id,canvas_id FROM projects ORDER BY id").all();
   if(projects.length!==1||projects[0].id!==b.projectId||projects[0].canvas_id!==b.canvasId)throw Error("recovery binding mismatch");
@@ -36,6 +36,9 @@ function inventory(root:Root,b:Binding,heldLocks=false){
    business:"SELECT project_id,kind,scope,target_id,ordinal FROM business_ids ORDER BY project_id,kind,scope,ordinal",
    scriptSources:"SELECT * FROM script_sources ORDER BY project_id",
    scriptCandidates:"SELECT * FROM script_candidates ORDER BY project_id,ordinal",
+   knowledgeDocuments:"SELECT * FROM knowledge_documents ORDER BY project_id,id",
+   knowledgeDocumentVersions:"SELECT * FROM knowledge_document_versions ORDER BY project_id,document_id,ordinal",
+   knowledgeDocumentCommands:"SELECT * FROM knowledge_document_commands ORDER BY project_id,command_id",
    blocking:"SELECT * FROM blocking_ids ORDER BY project_id,ordinal",
    objects:"SELECT project_id,id,kind,parent_id FROM objects ORDER BY project_id,id",
    versions:"SELECT * FROM versions ORDER BY project_id,object_id,id",

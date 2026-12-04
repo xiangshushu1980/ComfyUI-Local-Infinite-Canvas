@@ -17,6 +17,7 @@ import { evidenceSchema,validatePublicationHistory } from "./business-evidence-s
 import { evidence,registerBlocking } from "./business-evidence.js";
 import {scriptSource,validateScriptCandidate,type ScriptSource} from "./script-knowledge.js";
 import {scriptKnowledgeSchema} from "./script-knowledge-schema.js";
+import {knowledgeDocumentSchema,documentCommit,knowledgeRef,knowledgeRole,type DocumentCommit,type KnowledgeRole} from "./knowledge-documents.js";
 
 export type ObjectKind = "entity" | "scene" | "shot" | "segment" | "take";
 export type VersionRef = { projectId: string; objectId: string; versionId: string };
@@ -129,7 +130,7 @@ export class DomainStore {
         try {
             if (this.readOnly) {
                 this.db.exec("PRAGMA query_only=ON; PRAGMA busy_timeout=5000;");
-                if (Number(this.db.prepare("PRAGMA user_version").get()?.user_version)!==12) throw Error("read-only Story requires current schema");
+                if (Number(this.db.prepare("PRAGMA user_version").get()?.user_version)!==13) throw Error("read-only Story requires current schema");
                 return;
             }
             this.db.exec("PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;");
@@ -144,13 +145,14 @@ export class DomainStore {
                 if (version >= 0 && version <= 6) this.db.exec(conflictScopeSchema);
                 if (version >= 0 && version <= 7) this.db.exec(takeReviewSchema);
                 if (version >= 0 && version <= 8) this.db.exec(realResourceSchema);
-                else if (version !== 9 && version !== 10 && version !== 11 && version !== 12) throw new Error("unsupported domain schema version");
+                else if (version !== 9 && version !== 10 && version !== 11 && version !== 12 && version !== 13) throw new Error("unsupported domain schema version");
                 if (version >= 0 && version <= 9) {
                     this.db.exec(shortSchema);
                     backfillShort(this.db,(projectId,objectId,versionId)=>this.readVersion({projectId,objectId,versionId}));
                 }
                 if(version>=0&&version<=10){validatePublicationHistory(this.db);this.db.exec(evidenceSchema);}
                 if(version>=0&&version<=11)this.db.exec(scriptKnowledgeSchema);
+                if(version>=0&&version<=12)this.db.exec(knowledgeDocumentSchema);
             });
         } catch (e) { this.db.close(); throw e; }
     }
@@ -278,6 +280,72 @@ export class DomainStore {
         const source=this.readScriptSource(projectId,canvasId);
         if(!source||source.sha256!==row.source_sha)throw Error("candidate source mismatch");
         return {ref,attemptId:String(row.attempt_id),sha256:String(row.sha256),approved:false as const,candidate:validateScriptCandidate(source,JSON.parse(this.blobs.read({sha256:String(row.sha256),bytes:Number(row.bytes)}).toString("utf8")))};
+    }
+    /** Project-scoped directory, without loading any authoritative bodies. */
+    knowledgeCatalog(projectId:string,canvasId:string){
+        this.binding(projectId,canvasId);
+        const source=this.db.prepare("SELECT sha256 FROM script_sources WHERE project_id=?").get(projectId);
+        const candidates=this.db.prepare(`SELECT c.ordinal,c.sha256,c.source_sha,c.attempt_id,a.disputed,a.applicable,t.status
+            FROM script_candidates c JOIN attempts a ON a.project_id=c.project_id AND a.id=c.attempt_id
+            JOIN tasks t ON t.project_id=a.project_id AND t.id=a.task_id WHERE c.project_id=? ORDER BY c.ordinal`).all(projectId);
+        const documents=this.db.prepare(`SELECT v.document_id,v.ordinal,v.parent_ordinal,v.title,v.sha256,v.sources,v.status,d.owner
+            FROM knowledge_document_versions v JOIN knowledge_documents d ON d.project_id=v.project_id AND d.id=v.document_id
+            WHERE v.project_id=? ORDER BY v.document_id,v.ordinal`).all(projectId);
+        return {projectId,canvasId,entries:[
+            ...(source?[{ref:"S@1",kind:"source",format:"text",sha256:String(source.sha256),status:"immutable"}]:[]),
+            ...candidates.map(c=>({ref:"N@"+c.ordinal,kind:"script",format:"json",owner:"script",sha256:String(c.sha256),
+                sourceSha:String(c.source_sha),attemptId:String(c.attempt_id),status:c.disputed?"disputed":c.applicable===1&&c.status==="succeeded"?"candidate":"superseded",approved:false})),
+            ...documents.map(d=>({ref:d.document_id+"@"+d.ordinal,kind:"document",format:"markdown",owner:String(d.owner),title:String(d.title),
+                sha256:String(d.sha256),parent:d.parent_ordinal===null?null:d.document_id+"@"+d.parent_ordinal,sources:JSON.parse(String(d.sources)),status:String(d.status)}))
+        ]};
+    }
+    readKnowledge(projectId:string,canvasId:string,ref:string){
+        knowledgeRef.parse(ref);
+        const entry=this.knowledgeCatalog(projectId,canvasId).entries.find(e=>e.ref===ref);
+        if(!entry)return null;
+        if(ref==="S@1")return {...entry,body:this.readScriptSource(projectId,canvasId)!.text};
+        if(ref.startsWith("N@"))return {...entry,body:this.readScriptCandidate(projectId,canvasId,ref)!.candidate};
+        const at=ref.lastIndexOf("@");
+        const row=this.db.prepare(`SELECT b.bytes FROM knowledge_document_versions v JOIN blobs b ON b.sha256=v.sha256
+            WHERE v.project_id=? AND v.document_id=? AND v.ordinal=?`).get(projectId,ref.slice(0,at),Number(ref.slice(at+1)));
+        if(!row)throw Error("knowledge document missing");
+        return {...entry,body:this.blobs.read({sha256:entry.sha256,bytes:Number(row.bytes)}).toString("utf8")};
+    }
+    /** Trusted caller supplies the authenticated role separately from payload.
+     * Agent run authorization is attached in E1c-2, not inferred from inherited taskId. */
+    saveKnowledgeDocument(projectId:string,canvasId:string,actor:KnowledgeRole,raw:DocumentCommit){
+        this.binding(projectId,canvasId);
+        knowledgeRole.parse(actor);
+        const v=documentCommit.parse(raw);
+        if(v.owner!==actor)throw Error("knowledge owner mismatch");
+        const digest=hash(JSON.stringify([canvasId,actor,v]));
+        return this.transaction(()=>{
+            this.binding(projectId,canvasId);
+            const prior=this.db.prepare("SELECT * FROM knowledge_document_commands WHERE project_id=? AND command_id=?").get(projectId,v.commandId);
+            if(prior){
+                if(prior.digest!==digest)throw Error("knowledge command conflict");
+                return this.readKnowledge(projectId,canvasId,prior.document_id+"@"+prior.ordinal)!;
+            }
+            const doc=this.db.prepare("SELECT owner FROM knowledge_documents WHERE project_id=? AND id=?").get(projectId,v.documentId);
+            if(doc&&doc.owner!==actor)throw Error("knowledge owner mismatch");
+            const latest=this.db.prepare("SELECT max(ordinal) AS ordinal FROM knowledge_document_versions WHERE project_id=? AND document_id=?").get(projectId,v.documentId);
+            const ordinal=Number(latest?.ordinal??0)+1;
+            if(v.expectedParent!==(ordinal===1?null:v.documentId+"@"+(ordinal-1)))throw Error("stale knowledge document parent");
+            for(const source of v.sources){
+                const data=this.readKnowledge(projectId,canvasId,source.ref);
+                if(!data||data.sha256!==source.sha256)throw Error("knowledge source mismatch");
+                if(source.anchor){
+                    const {start,end,quote}=source.anchor;
+                    if(typeof data.body!=="string"||start>=end||end>data.body.length||data.body.slice(start,end)!==quote)throw Error("knowledge source anchor mismatch");
+                }
+            }
+            const blob=this.blobs.put(Buffer.from(v.markdown));
+            this.db.prepare("INSERT INTO blobs(sha256,bytes) VALUES (?,?) ON CONFLICT(sha256) DO NOTHING").run(blob.sha256,blob.bytes);
+            this.db.prepare("INSERT INTO knowledge_documents(project_id,id,owner) VALUES (?,?,?) ON CONFLICT(project_id,id) DO NOTHING").run(projectId,v.documentId,actor);
+            this.db.prepare("INSERT INTO knowledge_document_versions VALUES (?,?,?,?,?,?,?,?)").run(projectId,v.documentId,ordinal,ordinal===1?null:ordinal-1,v.title,blob.sha256,JSON.stringify(v.sources),v.status);
+            this.db.prepare("INSERT INTO knowledge_document_commands VALUES (?,?,?,?,?)").run(projectId,v.commandId,digest,v.documentId,ordinal);
+            return this.readKnowledge(projectId,canvasId,v.documentId+"@"+ordinal)!;
+        });
     }
     /** Trusted user command only. Stage verified bytes before CAS; orphan bytes are not accepted results. */
     saveEntity(command: EntityCommit): CommitResult {

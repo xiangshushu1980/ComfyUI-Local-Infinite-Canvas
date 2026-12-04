@@ -402,3 +402,56 @@ test("WAR170 E1 controlled Script Process imports immutable source and persists 
 
     }finally{await service.stop();}
 });
+
+test("E1c migration retains two legacy N versions and original receipt bytes",async()=>{
+    const {roleThreadId,NativeTextTerminalError}=await import("./professional-text.js");
+    const root=mkdtempSync(join(tmpdir(),"war170-script-"));
+    const scope={projectId:"script-story",canvasId:"script-canvas",sceneId:"script-scope"};
+    const a={quote:"甲说你好。",start:0,end:5};
+    let mode:"valid"|"invalid"|"terminal"="valid";
+    const service=new DirectorRuntime(join(root,"story"),scope,python,undefined,{professionalText:async job=>{
+        assert.equal(job.scriptSource?.text,a.quote);
+        assert.equal(job.sourceSha,job.scriptSource?.sha256);
+        if(mode==="terminal")throw new NativeTextTerminalError("failed");
+        const text=mode==="invalid"?"not JSON":JSON.stringify({role:"script",domain:"N",sourceRef:"S@1",sourceSha:job.sourceSha,approved:false,
+            overall:{story:"故事",theme:"主题候选",arc:"未知",structure:"单场",reveal:"问候"},
+            chapters:[{ref:"C1",title:"章节",function:"开始",scenes:["SC1"]}],
+            scenes:[{ref:"SC1",chapter:"C1",title:"场次",location:"未知",seconds:10,goal:"问候",conflict:"未知",turn:"说话",inState:"未知",outState:"已问候",continuity:"未知",evidence:[a]}],
+            events:[{ref:"E1",kind:"fact",text:"甲说你好",scene:"SC1",causes:[],evidence:[a]}],reveal:[],gaps:[],analysis:[]});
+        return {role:job.role,projectId:job.projectId,canvasId:job.canvasId,taskId:job.taskId,attemptId:job.attemptId,requestSha:job.requestSha,
+            threadId:roleThreadId(job.canvasId,job.role),runId:job.attemptId,skillSha:"a".repeat(64),model:job.model,usage:{},toolCalls:[],text};
+    }});
+    try{
+        service.initialize();
+        const source=service.importScriptSource(a.quote);
+        for(let i=1;i<=2;i++){
+            service.startScriptAnalysis({commandId:"legacy"+i,groupId:"fixture",model:"gpt-6-luna",sourceSha:source.sha256,expectedKnowledge:i===1?null:"N@1"});
+            await wait(async()=>{const snap=service.snapshot();if(snap.fault)throw Error(snap.fault);return service.readScriptCandidate("N@"+i)??undefined;});
+        }
+        const expected=[service.readScriptCandidate("N@1"),service.readScriptCandidate("N@2")];
+        const storePath=join(root,"story");
+        await service.stop();
+        const db=new DatabaseSync(join(storePath,"domain.sqlite"));
+        const before=db.prepare("SELECT * FROM script_candidates ORDER BY ordinal").all();
+        const receipts=db.prepare("SELECT id,result_sha FROM attempts ORDER BY id").all();
+        const bodies=before.map(r=>readFileSync(join(storePath,"blobs",String(r.sha256))));
+        db.exec("DROP TABLE knowledge_document_commands; DROP TABLE knowledge_document_versions; DROP TABLE knowledge_documents; PRAGMA user_version=12");
+        db.close();
+        const {DomainStore}=await import("../director-domain/store.js");
+        const migrated=new DomainStore(storePath);migrated.close();
+        const reader=new DomainStore(storePath,{readOnly:true});
+        try{
+            assert.deepEqual(reader.readScriptSource(scope.projectId,scope.canvasId),source);
+            assert.deepEqual(["N@1","N@2"].map(ref=>reader.readScriptCandidate(scope.projectId,scope.canvasId,ref)),expected);
+            assert.deepEqual(reader.knowledgeCatalog(scope.projectId,scope.canvasId).entries.map(e=>e.ref),["S@1","N@1","N@2"]);
+            assert.deepEqual(reader.readKnowledge(scope.projectId,scope.canvasId,"N@2")?.body,expected[1]?.candidate);
+        }finally{reader.close();}
+        const checked=new DatabaseSync(join(storePath,"domain.sqlite"),{readOnly:true});
+        try{
+            assert.deepEqual(checked.prepare("SELECT * FROM script_candidates ORDER BY ordinal").all(),before);
+            assert.deepEqual(checked.prepare("SELECT id,result_sha FROM attempts ORDER BY id").all(),receipts);
+            assert.deepEqual(before.map(r=>readFileSync(join(storePath,"blobs",String(r.sha256)))),bodies);
+            assert.deepEqual(checked.prepare("PRAGMA foreign_key_check").all(),[]);
+        }finally{checked.close();}
+    }finally{await service.stop();}
+});

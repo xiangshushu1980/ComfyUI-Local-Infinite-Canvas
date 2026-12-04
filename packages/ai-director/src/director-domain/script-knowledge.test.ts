@@ -25,6 +25,7 @@ test("facts require exact source anchors and valid chapter/event refs",()=>{
   assert.throws(()=>validateScriptCandidate(source,{...c,gaps:[{...c.gaps[0],ref:"E1"}]}),/duplicate/);
 });
 import {DomainStore} from "./store.js";
+import {DatabaseSync} from "node:sqlite";
 import {mkdtempSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
@@ -44,5 +45,51 @@ test("S@1 persists, is idempotent, immutable, scoped and reopens",()=>{
     }finally{store.close();}
     store=new DomainStore(root,{readOnly:true});
     try{assert.deepEqual(store.readScriptSource("story","canvas"),source);assert.equal(store.readScriptCandidate("story","canvas","N@1"),null);}finally{store.close();}
+  }finally{rmSync(root,{recursive:true,force:true});}
+});
+
+test("E1c V12 migration, Markdown authority, exact version and role/project boundaries",()=>{
+  const root=mkdtempSync(join(tmpdir(),"war170-document-"));
+  try{
+    let store=new DomainStore(root);
+    store.createProject("story","canvas");store.createProject("other","canvas2");
+    const original=store.importScriptSource("story","canvas","甲😀说你好。");
+    store.close();
+    // Recreate the V12 layout; no new documents exist at this point.
+    const db=new DatabaseSync(join(root,"domain.sqlite"));
+    db.exec("DROP TABLE knowledge_document_commands; DROP TABLE knowledge_document_versions; DROP TABLE knowledge_documents; PRAGMA user_version=12");
+    const before=db.prepare("SELECT * FROM script_sources").all();db.close();
+    store=new DomainStore(root);
+    try{
+      assert.deepEqual(store.readScriptSource("story","canvas"),original);
+      const input={documentId:"MD-script-notes",commandId:"note1",owner:"script" as const,expectedParent:null,
+          title:"场次研究",markdown:"# 观察\n你好。",status:"working" as const,sources:[{ref:"S@1",sha256:original.sha256,anchor:{start:1,end:3,quote:"😀"}}]};
+      const one=store.saveKnowledgeDocument("story","canvas","script",input);
+      assert.equal(one.ref,"MD-script-notes@1");assert.equal(one.body,input.markdown);
+      assert.deepEqual(store.saveKnowledgeDocument("story","canvas","script",input),one);
+      assert.throws(()=>store.saveKnowledgeDocument("story","canvas","script",{...input,markdown:"冲突"}),/command conflict/);
+      assert.throws(()=>store.saveKnowledgeDocument("story","canvas","entity",input),/owner mismatch/);
+      assert.throws(()=>store.saveKnowledgeDocument("story","canvas","entity",{...input,owner:"entity",commandId:"different"}),/owner mismatch/);
+      assert.throws(()=>store.saveKnowledgeDocument("story","canvas","script",{...input,commandId:"stale"}),/stale/);
+      assert.throws(()=>store.saveKnowledgeDocument("story","canvas","script",{...input,commandId:"bad",expectedParent:one.ref,sources:[{...input.sources[0],anchor:{start:1,end:2,quote:"😀"}}]}),/anchor mismatch/);
+      assert.throws(()=>store.saveKnowledgeDocument("story","canvas","script",{...input,commandId:"badsha",expectedParent:one.ref,sources:[{...input.sources[0],sha256:"0".repeat(64)}]}),/source mismatch/);
+      const two=store.saveKnowledgeDocument("story","canvas","script",{...input,commandId:"note2",expectedParent:one.ref,markdown:"# 修订",status:"candidate"});
+      assert.equal(two.ref,"MD-script-notes@2");assert.equal(two.body,"# 修订");
+      assert.deepEqual(store.readKnowledge("story","canvas",one.ref),one);
+      assert.equal(store.readKnowledge("other","canvas2",one.ref),null);
+      assert.throws(()=>store.readKnowledge("story","canvas2",one.ref),/mismatch/);
+      assert.throws(()=>store.saveKnowledgeDocument("other","canvas2","script",{...input,commandId:"other"}),/source mismatch/);
+      const catalog=store.knowledgeCatalog("story","canvas");
+      assert.deepEqual(catalog.entries.map(e=>e.ref),["S@1",one.ref,two.ref]);
+      assert.ok(catalog.entries.every(e=>!("body" in e)));
+    }finally{store.close();}
+    const checked=new DatabaseSync(join(root,"domain.sqlite"),{readOnly:true});
+    assert.equal(checked.prepare("PRAGMA user_version").get()?.user_version,13);
+    assert.deepEqual(checked.prepare("SELECT * FROM script_sources").all(),before);
+    assert.deepEqual(checked.prepare("PRAGMA foreign_key_check").all(),[]);checked.close();
+    store=new DomainStore(root,{readOnly:true});
+    try{assert.equal(store.readKnowledge("story","canvas","MD-script-notes@1")?.body,"# 观察\n你好。");
+        assert.equal(store.readKnowledge("story","canvas","MD-script-notes@2")?.body,"# 修订");}
+    finally{store.close();}
   }finally{rmSync(root,{recursive:true,force:true});}
 });
