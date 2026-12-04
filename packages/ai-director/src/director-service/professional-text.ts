@@ -31,7 +31,8 @@ export function nativeTextExecutor(base="http://127.0.0.1:3000"):TextExecutor{
             return statusSchema.parse(await res.json());
         };
         const prior=await get();
-        if(prior&&(prior.role!==job.role||prior.groupId!==job.groupId||prior.model!==job.model||prior.status!=="completed"))throw Error("native main thread unavailable");
+        const recoverFailedScript=job.role==="script"&&!!job.scriptSource&&prior?.status==="failed"&&prior.taskId!==job.taskId;
+        if(prior&&(prior.role!==job.role||prior.groupId!==job.groupId||prior.model!==job.model||(prior.status!=="completed"&&!recoverFailedScript)))throw Error("native main thread unavailable");
         const res=await fetch(base+"/api/models/director-text",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({projectId:job.canvasId,threadId,runId,taskId:job.taskId,role:job.role,groupId:job.groupId,model:job.model,prompt:job.prompt,...(job.scriptSource?{scriptSource:job.scriptSource}:{}),...(prior?{expectedRunId:prior.runId}:{})}),signal:AbortSignal.timeout(5000)});
         if(!res.ok)throw Error("native text submit rejected: "+res.status);
         let state=statusSchema.parse(await res.json());

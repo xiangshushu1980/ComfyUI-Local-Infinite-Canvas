@@ -124,11 +124,19 @@ export class DirectorTextRuns {
         let source: ArchiveThread | undefined;
         let forkRevision: string | undefined;
         if (existing) {
-            if (expectedRunId !== existing.runId || parentThreadId || existing.status !== "completed" ||
+            // Explicit new script task may recover a failed first run with no committed chat.
+            // Do not replay interrupted or partially archived runs, or change role/model.
+            const emptyFailedScript = role === "script" && !!input.scriptSource && !!taskId &&
+                existing.status === "failed" && !current?.value && !existing.parentThreadId &&
+                existing.taskId !== taskId;
+            if (expectedRunId !== existing.runId || parentThreadId ||
                 existing.model !== model || existing.groupId !== groupId || existing.role !== role ||
                 (existing.parentThreadId !== undefined && existing.taskId !== taskId) || existing.skillSha !== skill.sha256 ||
-                !current?.value || current.value.projectId !== projectId) reject("STALE_OR_INCOMPATIBLE_THREAD");
-            source = current.value;
+                (!emptyFailedScript && (existing.status !== "completed" || !current?.value || current.value.projectId !== projectId))) reject("STALE_OR_INCOMPATIBLE_THREAD");
+            if (emptyFailedScript) {
+                await this.storage.save("privateConfig", "director-text-history-" + existing.runId, existing, "director-text");
+            }
+            source = current?.value ?? undefined;
             forkRevision = existing.forkRevision;
         } else {
             if (expectedRunId || current) reject("THREAD_CONFLICT");
@@ -173,6 +181,7 @@ export class DirectorTextRuns {
                 }), ...(scriptSource?{script_source:tool({
                     description:"读取当前任务冻结的 S@1 原文和精确行范围。只读，不改变业务数据。",
                     inputSchema:z.object({ref:z.literal("S@1")}),
+                    providerOptions: { openai: { namespace: { name: "canvas_1", description: "Current canvas tools" } } },
                     execute:async()=>{signal.throwIfAborted();calls.push({file:"S@1",sha256:scriptSource.sha256});
                         let start=0;const lines=scriptSource.text.split("\n").map(quote=>{const line={quote,start,end:start+quote.length};start=line.end+1;return line;});
                         return {...scriptSource,lines};}
@@ -197,8 +206,13 @@ export class DirectorTextRuns {
             await this.save({ ...run, status: "completed", finishedAt: Date.now(), toolCalls: calls,
                 usage: { inputTokens: usage.inputTokens, outputTokens: usage.outputTokens, totalTokens: usage.totalTokens, cacheReadTokens: usage.inputTokenDetails.cacheReadTokens } });
         } catch (error) {
+            // Record only bounded diagnostic metadata, not provider bodies, headers or credentials.
+            const e = error as {statusCode?:unknown;name?:unknown;data?:{error?:{code?:unknown;type?:unknown}}};
+            const status = typeof e?.statusCode === "number" && Number.isInteger(e.statusCode) && e.statusCode >= 400 && e.statusCode <= 599 ? e.statusCode : undefined;
+            const category = typeof e?.name === "string" && /^[A-Za-z_]{1,80}$/.test(e.name) ? e.name : undefined;
+            console.warn("DIRECTOR_TEXT_FAILURE", JSON.stringify({runId:run.runId,status,category}));
             await this.save({ ...run, status: signal.aborted ? "interrupted" : "failed", finishedAt: Date.now(), toolCalls: calls,
-                error: error instanceof DirectorTextError ? error.message : signal.aborted ? "HOST_STOPPED" : "MODEL_FAILED" });
+                error: error instanceof DirectorTextError ? error.message : signal.aborted ? "HOST_STOPPED" : status ? "MODEL_HTTP_" + status : "MODEL_FAILED" });
         }
     }
     async close() {

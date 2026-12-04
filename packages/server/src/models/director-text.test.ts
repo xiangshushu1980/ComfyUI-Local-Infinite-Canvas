@@ -81,3 +81,41 @@ test("Professional role snapshots reject wrong Skill, role and fork task; all ro
         }
     }finally{await runs?.close();await storage.close();await rm(dir,{recursive:true,force:true})}
 });
+
+test("failed first script run can explicitly start a new task; both tools share native namespace",async()=>{
+    const {createServer}=await import("node:http");
+    const {once}=await import("node:events");
+    const dir=await mkdtemp(join(tmpdir(),"canvas-script-recovery-"));
+    const storage=await FsStorage.open(dir);
+    const payloads:any[]=[];
+    const server=createServer(async(req,res)=>{
+        const chunks=[];for await(const c of req)chunks.push(c);
+        payloads.push(JSON.parse(Buffer.concat(chunks).toString()));
+        res.writeHead(400,{"content-type":"application/json"});res.end(JSON.stringify({error:{message:"fixture failure",type:"invalid_request_error"}}));
+    });
+    server.listen(0,"127.0.0.1");await once(server,"listening");
+    let runs:DirectorTextRuns|undefined;
+    try{
+        const projectId="script-recovery",groupId="fixture",now=new Date().toISOString();
+        const markdown="Fixture script skill",sha256=createHash("sha256").update(markdown).digest("hex");
+        const text="fixture source";
+        const scriptSource={ref:"S@1" as const,sha256:createHash("sha256").update(text).digest("hex"),text};
+        await storage.save("projects",projectId,{id:projectId,schemaVersion:1,title:projectId,createdAt:now,updatedAt:now,nodes:[],connections:[]},"test");
+        await storage.save("privateChannels","channels",[{id:"fixture",name:"fixture",baseUrl:"http://127.0.0.1:"+(server.address() as {port:number}).port,groups:[{id:groupId,name:"fixture",apiKey:"fixture",models:[{name:"gpt-6-luna",capability:"text",scriptId:"canvas-lab-siwc-preview"}]}]}],"test");
+        runs=new DirectorTextRuns(storage,{script:{markdown,sha256}});await runs.ready;
+        const input={projectId,groupId,model:"gpt-6-luna" as const,role:"script" as const,taskId:"first",threadId:randomUUID(),runId:randomUUID(),prompt:"probe",scriptSource};
+        await runs.submit(input);
+        const terminal=async()=>{for(let i=0;i<100;i++){const state=await runs!.read(projectId,input.threadId);if(state.status!=="running")return state;await new Promise(r=>setTimeout(r,20));}throw Error("timeout");};
+        const first=await terminal();assert.equal(first.status,"failed");assert.equal(first.error,"MODEL_HTTP_400");
+        assert.equal(payloads.length,1);
+        const ns=payloads[0].tools.find((x:any)=>x.type==="namespace"&&x.name==="canvas_1");
+        assert.deepEqual(ns.tools.map((x:any)=>x.name).sort(),["script_skill","script_source"]);
+        const next={...input,runId:randomUUID(),taskId:"second",expectedRunId:input.runId};
+        await assert.rejects(runs.submit({...next,taskId:input.taskId}),/STALE_OR_INCOMPATIBLE_THREAD/);
+        await runs.submit(next);const second=await terminal();assert.equal(second.runId,next.runId);
+        assert.equal(payloads.length,2);
+        const history=await storage.read<any>("privateConfig","director-text-history-"+input.runId);
+        assert.equal(history?.value.runId,input.runId);assert.equal(history?.value.status,"failed");
+        assert.equal(await storage.read("chats",input.threadId),null);
+    }finally{await runs?.close();await storage.close();server.closeAllConnections();await new Promise<void>(r=>server.close(()=>r()));await rm(dir,{recursive:true,force:true});}
+});
