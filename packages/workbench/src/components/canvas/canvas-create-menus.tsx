@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ChevronRight, Puzzle } from "lucide-react";
+import { ProfessionalSpawnMenu } from "@workbench/components/agent/professional-agent-layer";
 import { getNodePluginId, listNodeDefinitions } from "@workbench/lib/canvas/node-registry";
 
 import { canvasThemes } from "@workbench/lib/canvas-theme";
@@ -34,7 +35,7 @@ export function ConnectionCreateMenu({ pending, scale = 1, onClose }: { pending:
     );
 }
 
-export function NodeCreateMenu({ position, scale = 1, onClose }: { position: Position; scale?: number; onClose: () => void }) {
+export function NodeCreateMenu({ position, scale = 1, onClose, projectId }: { position: Position; scale?: number; onClose: () => void;projectId?:string }) {
     const theme = canvasThemes[useThemeStore((state) => state.theme)];
 
     const menuRef = useRef<HTMLDivElement>(null);
@@ -84,6 +85,7 @@ export function NodeCreateMenu({ position, scale = 1, onClose }: { position: Pos
         >
             <div className={`${panelClass} relative`} style={panelStyle}>
                 <CanvasMenuContent title="选择节点" target={{ location: "canvas.create", position, extensions: false }} items={[]} onClose={onClose} />
+                {projectId?<ProfessionalSpawnMenu projectId={projectId} onClose={onClose}/>:null}
                 {hasExtensions ? <button ref={rowRef} type="button" className={`mt-0.5 flex min-h-14 w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-black/5 dark:hover:bg-white/10 ${extensions ? "bg-black/5 dark:bg-white/10" : ""}`} onClick={() => setExtensions(!extensions)}>
                     <span className="grid size-5 shrink-0 place-items-center [&>svg]:size-4" style={{ color: theme.node.muted }}><Puzzle /></span>
                     <span className="min-w-0 flex-1">

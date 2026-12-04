@@ -8,7 +8,7 @@ import { ArrowDownLeft, ArrowUp, ArrowUpRight, ChartPie, Gauge, ImagePlus, Squar
 import { Conversation, ConversationContent, ConversationScrollButton } from "@workbench/components/ai-elements/conversation";
 import { Message, MessageContent, MessageResponse } from "@workbench/components/ai-elements/message";
 import { Shimmer } from "@workbench/components/ai-elements/shimmer";
-import { Tool, ToolHeader } from "@workbench/components/ai-elements/tool";
+import { Tool, ToolHeader, ToolContent, ToolInput, ToolOutput } from "@workbench/components/ai-elements/tool";
 
 import { ModelPicker } from "@workbench/components/model-picker";
 import { canvasThemes } from "@workbench/lib/canvas-theme";
@@ -18,6 +18,7 @@ import { findGroupModel, useConfigStore } from "@workbench/stores/use-config-sto
 import { useAgentStore } from "@workbench/stores/use-agent-store";
 import { holdChatDraft, useAgentChatStore, type ChatSubmission } from "@workbench/stores/use-agent-chat-store";
 import { createChatSubmission, sendAgentMessage } from "@workbench/services/api/agent-chat";
+import { sendProfessionalMessage, useProfessionalAgentStore, professionalAgentRoles, spawnProfessionalAgent } from "@workbench/stores/use-professional-agent-store";
 import { AgentChatSettings } from "./agent-chat-settings";
 import { AgentChatImages } from "./agent-chat-images";
 import { useAgentImages } from "./use-agent-images";
@@ -41,7 +42,11 @@ export function AgentChat() {
     const updateConfig = useConfigStore((state) => state.updateConfig);
     const threadId = useAgentChatStore((state) => state.activeThreadIds[projectId]);
     const thread = useAgentChatStore((state) => state.threads.find((item) => item.id === threadId));
-    const managed = Boolean(thread?.managedRole);
+    const professional=useProfessionalAgentStore(s=>s.projectId===projectId?s.agents.find(a=>a.threadId===threadId):undefined);
+    const submittingProfessional=useProfessionalAgentStore(s=>!!threadId&&s.pending.includes(threadId));
+    const managed = Boolean(thread?.managedRole||professional);
+    const managedBusy=professional?.status==="running"||submittingProfessional;
+    const [allowCanvas,setAllowCanvas]=useState(false);
     const storageError = useAgentChatStore((state) => state.storageError);
     const threadLocked = useAgentChatStore((state) => state.receiving.has(threadId) || state.deletions.has(threadId));
     const run = useAgentChatStore((state) => state.run);
@@ -59,7 +64,7 @@ export function AgentChat() {
     const hasDraft = Boolean(prompt || images.length || adding);
     useLayoutEffect(() => { if (threadId && hasDraft) return holdChatDraft(threadId); }, [threadId, hasDraft]);
     const ready = useAgentChatStore((state) => state.ready);
-    const items = runningThreadId === threadId ? liveItems : thread?.items;
+    const items = managed ? [...(thread?.items??[]),...(professional?.status==="running"?(professional.liveItems??[]):[])] : runningThreadId === threadId ? liveItems : thread?.items;
     const busy = Boolean(run || runningThreadId);
     const localRun = run && run.projectId === projectId && (run.threadId === threadId || pending.current?.threadId === run.threadId) ? run : null;
     const saving = Boolean(localRun && !runningThreadId);
@@ -77,12 +82,19 @@ export function AgentChat() {
     useLayoutEffect(() => {
         pending.current = undefined;
         setNotice((current) => current?.threadId === draftThread ? current : undefined);
-        setPrompt("");
+        setPrompt("");setAllowCanvas(false);
     }, [projectId, draftThread]);
 
     const send = () => {
         const history = useAgentChatStore.getState();
-        if (managed || (!prompt && !images.length) || busy || adding || !ready || history.run || history.receiving.has(threadId) || history.deletions.has(threadId) || history.activeThreadIds[projectId] !== threadId) return;
+        if(managed){
+            if(!threadId||!professional||!prompt.trim()||managedBusy)return;
+            const text=prompt;
+            setNotice(undefined);
+            void sendProfessionalMessage(projectId,threadId,text,allowCanvas).then(()=>setPrompt(p=>p===text?"":p)).catch(e=>setNotice({threadId:draftThread,text:e instanceof Error?e.message:"发送未确认"}));
+            return;
+        }
+        if ((!prompt && !images.length) || busy || adding || !ready || history.run || history.receiving.has(threadId) || history.deletions.has(threadId) || history.activeThreadIds[projectId] !== threadId) return;
         const batch = capture();
         if (!batch) return;
         const previous = pending.current;
@@ -111,6 +123,7 @@ export function AgentChat() {
 
     return (
         <>
+            {managed&&professional?<div className="shrink-0 border-b px-4 py-2 text-xs"><strong>{professionalAgentRoles[professional.role].title}{professional.parentThreadId?" · Side Talk":" · 主会话"}</strong><span className="ml-2 opacity-70">{professional.model}</span><p className="mt-1 opacity-70" role="status">{professional.activity??"等待对话"}{professional.error?" · "+professional.error:""}</p><button type="button" className="mt-1 underline underline-offset-2" onClick={()=>void spawnProfessionalAgent(projectId,professional.role,professional.threadId).catch(()=>{})}>开启 Side Talk</button></div>:null}
             {!items?.length ? (
                 <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 px-5 text-center">
                     <h3 className="text-sm font-medium">描述你想在画布上完成的事情</h3>
@@ -123,6 +136,7 @@ export function AgentChat() {
                     {items.map((item) => item.role === "tool" ? (
                         <Tool key={item.id} className="mb-0" title={item.text}>
                             <ToolHeader type={`tool-${item.toolName}`} state={item.status === "running" ? "input-available" : item.status === "failed" ? "output-error" : "output-available"} title={toolLabels[item.toolName!] ?? item.text ?? "画布操作"} />
+                            {managed?<ToolContent><p className="text-xs">{item.text}</p>{item.toolInput!==undefined?<ToolInput input={item.toolInput}/>:null}{item.toolOutput!==undefined?<ToolOutput output={item.toolOutput} errorText={undefined}/>:null}</ToolContent>:null}
                         </Tool>
                     ) : item.role === "user" ? (
                         <Message key={item.id} from="user" className="max-w-[85%]">
@@ -136,6 +150,7 @@ export function AgentChat() {
                             <MessageResponse className="agent-streamdown" isAnimating={item.status === "running"} lineNumbers={false} controls={{ code: { copy: true, download: false }, table: { copy: true, download: false, fullscreen: false } }} translations={{ copyCode: "复制代码", copied: "已复制", copyLink: "复制链接" }}>{item.text}</MessageResponse>
                         </Message>
                     ) : null)}
+                    {managedBusy?<div role="status" className="text-xs opacity-70"><Shimmer className="text-sm">{professional?.activity??"正在提交…"}</Shimmer></div>:null}
                     {thinking ? <div role="status" aria-live="polite"><Shimmer className="text-sm">{compacting ? "正在压缩上下文…" : "正在思考…"}</Shimmer></div> : null}
                 </ConversationContent>
                 <ConversationScrollButton aria-label="回到最新消息" />
@@ -165,7 +180,13 @@ export function AgentChat() {
                     </div>
                 ) : null}
                 {imageError || adding ? <p role="status" className="mb-2 text-xs" style={{ color: theme.node.muted }}>{adding ? "正在添加图片…" : imageError}</p> : null}
-                {managed ? <p role="status" className="text-xs px-1 py-2" style={{color:theme.node.muted}}>专业会话由 Coordinator 托管；通过 AI Director 专业任务入口继续。</p> : <div className="rounded-2xl border px-3 pb-2 pt-2" style={{ borderColor: theme.node.stroke }} onDragOver={(event) => { if (event.dataTransfer.types.includes("Files")) { event.preventDefault(); event.stopPropagation(); } }} onDrop={(event) => { if (event.dataTransfer.files.length) { event.preventDefault(); event.stopPropagation(); void addImages(Array.from(event.dataTransfer.files)); } }} onPaste={(event) => { const files = Array.from(event.clipboardData.files).filter((file) => file.type.startsWith("image/")); if (files.length) { event.preventDefault(); event.stopPropagation(); void addImages(files); } }}>
+                {managed ? <div className="rounded-2xl border px-3 pb-2 pt-2" style={{borderColor:theme.node.stroke}}>
+                    <Textarea className="agent-chat-input" rows={3} value={prompt} onChange={e=>setPrompt(e.target.value)} placeholder={professional?.parentThreadId?"在此 Side Talk 聊天或提出子任务…":"与当前专业 Agent 对话…"} aria-label="聊天内容" onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();send();}}}/>
+                    <div className="mt-2 flex items-center gap-2">
+                        {professional?.parentThreadId?<label className="flex items-center gap-1 text-xs"><input type="checkbox" checked={allowCanvas} disabled={managedBusy} onChange={e=>setAllowCanvas(e.target.checked)}/>子任务（允许草稿/布局）</label>:<span className="text-xs opacity-60">专业主会话</span>}
+                        <div className="flex-1"/><Button type="button" variant="ghost" size="icon-sm" className="agent-panel-action" aria-label="发送消息" disabled={managedBusy||!professional||!prompt.trim()} onClick={send}><ArrowUp className="size-4"/></Button>
+                    </div>
+                </div> : <div className="rounded-2xl border px-3 pb-2 pt-2" style={{ borderColor: theme.node.stroke }} onDragOver={(event) => { if (event.dataTransfer.types.includes("Files")) { event.preventDefault(); event.stopPropagation(); } }} onDrop={(event) => { if (event.dataTransfer.files.length) { event.preventDefault(); event.stopPropagation(); void addImages(Array.from(event.dataTransfer.files)); } }} onPaste={(event) => { const files = Array.from(event.clipboardData.files).filter((file) => file.type.startsWith("image/")); if (files.length) { event.preventDefault(); event.stopPropagation(); void addImages(files); } }}>
                     {images.length ? <AgentChatImages key={`${projectId}:${threadId}`} images={images} activePreview={activeImagePreview} onRemove={removeImage} removeDisabled={saving} /> : null}
                     <Textarea className="agent-chat-input" rows={3} readOnly={threadLocked || saving} value={prompt} onChange={(event) => setPrompt(event.target.value)} placeholder="告诉我你想做什么…" aria-label="聊天内容" onKeyDown={(event) => {
                         if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); send(); }

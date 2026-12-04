@@ -39,7 +39,7 @@ export function AgentHistoryView() {
                         <div className="mt-1 text-xs" style={{ color: theme.node.muted }}>{dayjs(thread.updatedAt).format("YYYY-MM-DD HH:mm:ss")}</div>
                         {deletion || notice?.id === thread.id ? <div role="status" className="mt-1 text-xs">{deletion === "pending" ? "正在删除对话…" : deletion ? "删除未完成，请重试。" : notice?.text}</div> : null}
                     </button>
-                    <Popover open={panelOpen && confirmation?.id === thread.id} onOpenChange={(open) => open ? setConfirmation({ id: thread.id }) : close()}>
+                    {!thread.managedRole?<Popover open={panelOpen && confirmation?.id === thread.id} onOpenChange={(open) => open ? setConfirmation({ id: thread.id }) : close()}>
                         <PopoverTrigger asChild>
                             <Button type="button" size="icon-sm" variant="ghost" className="agent-panel-action" disabled={disabled || deletion === "pending"} aria-label={`${deletion === "error" ? "重试删除对话" : "删除对话"}：${thread.title}`}><Trash2 className="size-3.5" /></Button>
                         </PopoverTrigger>
@@ -69,7 +69,7 @@ export function AgentHistoryView() {
                             </div>
                             <PopoverPrimitive.Arrow width={14} height={7} className="fill-[var(--workbench-elevated-panel)]" />
                         </PopoverContent>
-                    </Popover>
+                    </Popover>:null}
                 </div>;
             }) : <div className="py-10 text-center text-sm" style={{ color: theme.node.muted }}>还没有聊天记录</div>}
         </div>

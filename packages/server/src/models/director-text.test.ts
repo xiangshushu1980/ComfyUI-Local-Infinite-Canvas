@@ -147,3 +147,108 @@ test("native continuation reuses exact Skill and script tool results, not prose 
     assert.deepEqual(inheritedProfessionalInputs(wrongLines,"script",skill,scriptSource),expected.slice(0,1));
     assert.deepEqual(inheritedProfessionalInputs(context,"entity",skill),[]);
 });
+
+test("Spawn creates one main conversation per role; native chat and unlimited Side Talk snapshots use the same host",async()=>{
+    const {createServer}=await import("node:http");
+    const {once}=await import("node:events");
+    const dir=await mkdtemp(join(tmpdir(),"canvas-npc-interactive-"));
+    const storage=await FsStorage.open(dir);
+    const payloads:any[]=[];
+    const writes:{projectId:string;name:string;input:unknown}[]=[];
+    const server=createServer(async(req,res)=>{
+        const chunks=[];for await(const c of req)chunks.push(c);
+        const payload=JSON.parse(Buffer.concat(chunks).toString());payloads.push(payload);
+        const seq=payloads.length;
+        const input=JSON.stringify(payload.input);
+        const toolOutput=payload.input.some((x:any)=>x.type==="function_call_output");
+        const hasCanvasTool=payload.tools.some((x:any)=>x.type==="namespace"&&x.tools?.some((t:any)=>t.name==="canvas_create_text_nodes"));
+        const didDraft=payload.input.some((x:any)=>x.type==="function_call"&&x.name==="canvas_create_text_nodes");
+        const needsSkill=!toolOutput;
+        const name=needsSkill?"script_skill":hasCanvasTool&&!didDraft?"canvas_create_text_nodes":undefined;
+        const text="fixture reply "+seq;
+        const response={id:"resp_"+seq,created_at:Math.floor(Date.now()/1000),model:"gpt-6-luna"};
+        res.writeHead(200,{"content-type":"text/event-stream","cache-control":"no-cache"});
+        const send=(event:object)=>res.write("data: "+JSON.stringify(event)+"\n\n");
+        send({type:"response.created",response});
+        await new Promise(r=>setTimeout(r,35));
+        if(name){
+            const args=JSON.stringify(name==="script_skill"?{file:"SKILL.md"}:{items:[{title:"Fixture draft",text:"test"}]});
+            const item={type:"function_call",id:"fc_"+seq,call_id:"call_"+seq,name,namespace:"canvas_1",arguments:""};
+            send({type:"response.output_item.added",output_index:0,item});
+            send({type:"response.function_call_arguments.delta",item_id:item.id,output_index:0,delta:args});
+            send({type:"response.function_call_arguments.done",item_id:item.id,output_index:0,arguments:args});
+            send({type:"response.output_item.done",output_index:0,item:{...item,arguments:args,status:"completed"}});
+        }else{
+            const item={type:"message",id:"msg_"+seq};
+            send({type:"response.output_item.added",output_index:0,item});
+            send({type:"response.output_text.delta",item_id:item.id,output_index:0,delta:text});
+            send({type:"response.output_item.done",output_index:0,item});
+        }
+        send({type:"response.completed",response:{usage:{input_tokens:17,output_tokens:4,total_tokens:21,input_tokens_details:{cached_tokens:0},output_tokens_details:{reasoning_tokens:0}}}});
+        res.end();
+    });
+    server.listen(0,"127.0.0.1");await once(server,"listening");
+    let runs:DirectorTextRuns|undefined;
+    try{
+        const projectId="npc-fixture",groupId="fixture",now=new Date().toISOString();
+        const roles=["script","entity","director"] as const;
+        const skills=Object.fromEntries(roles.map(role=>[role,{markdown:"skill "+role,sha256:createHash("sha256").update("skill "+role).digest("hex"),agentsMarkdown:"AGENTS.md "+role}]));
+        await storage.save("projects",projectId,{id:projectId,schemaVersion:1,title:"Fixture script project",createdAt:now,updatedAt:now,nodes:[{id:"source-node",type:"text",title:"Script source",position:{x:0,y:0},width:300,height:200,metadata:{content:"Fixture original",war170ScriptRole:"source"}}],connections:[]},"test");
+        await storage.save("privateChannels","channels",[{id:"fixture",name:"fixture",baseUrl:"http://127.0.0.1:"+(server.address() as {port:number}).port,groups:[{id:groupId,name:"fixture",apiKey:"fixture",models:[{name:"gpt-6-luna",capability:"text",scriptId:"canvas-lab-siwc-preview"}]}]}],"test");
+        const session={hasProject:(id:string)=>id===projectId,callProjectTool:async(id:string,name:string,input:unknown)=>{writes.push({projectId:id,name,input});return {projectId:id,createdNodeIds:["fixture-draft"]};}};
+        runs=new DirectorTextRuns(storage,skills,{session:session as any});await runs.ready;
+        const mains=await Promise.all(roles.map(role=>runs!.spawn({projectId,role})));
+        assert.equal(new Set(mains.map(r=>r.threadId)).size,3);
+        const main=mains[0];
+        assert.equal(main.status,"idle");assert.equal((await runs.spawn({projectId,role:"script"})).threadId,main.threadId);
+        assert.equal(payloads.length,0);
+        assert.equal((await runs.listAgents(projectId)).length,3);
+        const initial=(await storage.read<ArchiveThread>("chats",main.threadId))!.value!;
+        assert.equal(initial.managedRole,"script");
+        assert.match(JSON.stringify(initial.contextMessages),/Fixture script project/);
+        assert.match(JSON.stringify(initial.contextMessages),/source-node/);
+        const wait=async(id:string)=>{
+            for(let i=0;i<200;i++){const r=await runs!.read(projectId,id);if(r.status!=="running")return r;await new Promise(r=>setTimeout(r,15));}
+            throw Error("fixture run timeout");
+        };
+        const first=await runs.chat({projectId,threadId:main.threadId,prompt:"first question"});
+        assert.equal(first.status,"running");
+        assert.equal((await runs.read(projectId,main.threadId)).liveItems?.[0].text,"first question");
+        const terminal=await wait(main.threadId);
+        assert.equal(terminal.status,"completed",terminal.error);
+        assert.equal(terminal.toolCalls?.[0].file,"SKILL.md");
+        assert.match(JSON.stringify(payloads[0].input),/AGENTS.md script/);
+        assert.match(JSON.stringify(payloads[0].input),/Fixture script project/);
+        const saved=(await storage.read<ArchiveThread>("chats",main.threadId))!.value!;
+        assert.equal(saved.items.at(-1)?.role,"assistant");
+        assert.equal(saved.items.some(i=>i.role==="tool"&&i.toolName==="script_skill"),true);
+        const branches=await Promise.all(Array.from({length:4},()=>runs!.spawn({projectId,role:"script",parentThreadId:main.threadId})));
+        assert.equal(new Set(branches.map(r=>r.threadId)).size,4);
+        const branch=branches[0];
+        const branchArchive=(await storage.read<ArchiveThread>("chats",branch.threadId))!.value!;
+        assert.deepEqual(branchArchive.contextMessages,saved.contextMessages);
+        assert.equal((await runs.listAgents(projectId)).length,7);
+        await assert.rejects(runs.chat({projectId,threadId:main.threadId,prompt:"not allowed",allowCanvas:true}),/SIDE_TALK_REQUIRED/);
+        const b=await runs.chat({projectId,threadId:branch.threadId,prompt:"create independent draft",allowCanvas:true});
+        assert.equal(b.parentThreadId,main.threadId);
+        const done=await wait(branch.threadId);
+        assert.equal(done.status,"completed",done.error);
+        assert.equal(done.reusedInputs?.some(x=>x.file==="SKILL.md"),true);
+        assert.equal(done.toolCalls?.length,0);
+        assert.equal(writes.length,1);
+        assert.equal(writes[0].name,"canvas_create_text_nodes");
+        assert.deepEqual((await storage.read<ArchiveThread>("chats",main.threadId))!.value,saved);
+        const newBranch=(await storage.read<ArchiveThread>("chats",branch.threadId))!.value!;
+        assert.equal(newBranch.items.some(i=>i.toolName==="canvas_create_text_nodes"),true);
+        assert.match(JSON.stringify(newBranch.contextMessages),/create independent draft/);
+        assert.doesNotMatch(JSON.stringify(saved.contextMessages),/create independent draft/);
+        const follow=await runs.chat({projectId,threadId:main.threadId,prompt:"follow-up question"});
+        assert.equal(follow.threadId,main.threadId);
+        assert.equal((await wait(main.threadId)).status,"completed");
+        assert.equal((await runs.read(projectId,main.threadId)).reusedInputs?.[0].file,"SKILL.md");
+        await runs.close();runs=new DirectorTextRuns(storage,skills,{session:session as any});await runs.ready;
+        assert.equal((await runs.listAgents(projectId)).length,7);
+        assert.equal((await runs.spawn({projectId,role:"script"})).threadId,main.threadId);
+        assert.equal((await runs.read(projectId,branch.threadId)).status,"completed");
+    }finally{await runs?.close();await storage.close();server.closeAllConnections();await new Promise<void>(r=>server.close(()=>r()));await rm(dir,{recursive:true,force:true});}
+});

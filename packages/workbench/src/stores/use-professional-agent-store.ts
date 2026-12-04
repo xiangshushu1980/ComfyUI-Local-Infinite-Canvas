@@ -1,0 +1,87 @@
+// Canvas activity view of the native managed conversation host. No duplicate chat persistence.
+import { create } from "zustand";
+import { useAgentStore } from "./use-agent-store";
+import { useAgentChatStore, refreshManagedChat, type AgentChatItem } from "./use-agent-chat-store";
+import { decodeGroupModel, useConfigStore } from "./use-config-store";
+import { useCanvasStore } from "./canvas/use-canvas-store";
+export type ProfessionalRole="script"|"entity"|"director";
+export const professionalAgentRoles={
+    script:{title:"剧本 Agent",color:"#38a169"},
+    entity:{title:"实体 Agent",color:"#3182ce"},
+    director:{title:"导演 Agent",color:"#9f7aea"},
+} as const;
+export type ProfessionalAgent={
+    projectId:string;threadId:string;runId:string;role:ProfessionalRole;parentThreadId?:string;
+    title?:string;model:string;groupId:string;status:"idle"|"running"|"completed"|"failed"|"interrupted";
+    activity?:string;error?:string;liveItems?:AgentChatItem[];startedAt:number;finishedAt?:number;
+};
+type State={projectId:string;available:boolean;agents:ProfessionalAgent[];pending:string[];error:string;};
+export const useProfessionalAgentStore=create<State>(()=>({projectId:"",available:false,agents:[],pending:[],error:""}));
+const store=useProfessionalAgentStore;
+const base="/api/models/director-agents";
+const errors:Record<string,string>={
+    THREAD_BUSY:"该 Agent 正在工作，请等待或开启 Side Talk。",
+    TEXT_SLOTS_BUSY:"当前执行槽已满，可稍后发送。",
+    ROLE_SKILL_UNAVAILABLE:"该角色尚未配置 Skill。",
+    CHANNEL_UNSUPPORTED:"请先配置可用的 Luna 或 Terra 文本模型。",
+    STALE_OR_INCOMPATIBLE_THREAD:"会话配置或状态已经改变，请核对 Agent 记录。",
+    FORK_CONFIG_MISMATCH:"当前会话与角色配置不匹配。",
+    PROJECT_NOT_FOUND:"当前画布不存在或尚未保存。",
+};
+async function request<T>(url:string,body?:object):Promise<T>{
+    const response=await fetch(url,{...(body?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}:{}),cache:"no-store",signal:AbortSignal.timeout(15000)});
+    if(!response.ok){
+        const data=await response.json().catch(()=>null);
+        throw Error(errors[data?.error]??("操作未确认："+(data?.error??response.status)));
+    }
+    return response.json();
+}
+export function resetProfessionalAgents(projectId:string){
+    store.setState({projectId,available:false,agents:[],pending:[],error:""});
+}
+export async function refreshProfessionalAgents(projectId:string){
+    const agents=await request<ProfessionalAgent[]>(base+"/"+encodeURIComponent(projectId));
+    const current=store.getState();
+    if(current.projectId!==projectId)return;
+    // Read the native archive after a new run finishes, even if its chat panel is closed.
+    const changed=agents.filter(a=>{
+        const previous=current.agents.find(p=>p.threadId===a.threadId);
+        return a.status!=="running"&&(!previous||previous.runId!==a.runId||previous.status!==a.status);
+    });
+    store.setState({available:true,agents,error:""});
+    await Promise.all(changed.map(a=>refreshManagedChat(projectId,a.threadId).catch(()=>{})));
+}
+export async function openProfessionalAgent(agent:ProfessionalAgent){
+    await refreshManagedChat(agent.projectId,agent.threadId);
+    if(store.getState().projectId!==agent.projectId)return;
+    useAgentChatStore.getState().selectThread(agent.projectId,agent.threadId);
+    const ui=useAgentStore.getState();
+    ui.setAgentState({activeTab:"chat"});ui.openPanel();
+}
+export async function spawnProfessionalAgent(projectId:string,role:ProfessionalRole,parentThreadId?:string){
+    const current=store.getState();if(current.projectId!==projectId)return;
+    const pending=parentThreadId??role;
+    if(current.pending.includes(pending))return;
+    store.setState({pending:[...current.pending,pending],error:""});
+    try{
+        await useCanvasStore.getState().flush(projectId);
+        const selected=decodeGroupModel(useConfigStore.getState().config.textModel);
+        const agent=await request<ProfessionalAgent>(base+"/spawn",{projectId,role,parentThreadId,...(selected&&["gpt-6-luna","gpt-6.1-terra"].includes(selected.model)?selected:{})});
+        await refreshProfessionalAgents(projectId);
+        await openProfessionalAgent(agent);
+        return agent;
+    }catch(error){if(store.getState().projectId===projectId)store.setState({error:error instanceof Error?error.message:"创建 Agent 未确认"});throw error;}
+    finally{if(store.getState().projectId===projectId)store.setState(s=>({pending:s.pending.filter(x=>x!==pending)}));}
+}
+export async function sendProfessionalMessage(projectId:string,threadId:string,prompt:string,allowCanvas:boolean){
+    const current=store.getState();
+    if(current.projectId!==projectId||current.pending.includes(threadId))throw Error("会话正在提交");
+    store.setState({pending:[...current.pending,threadId],error:""});
+    try{
+        await useCanvasStore.getState().flush(projectId);
+        const agent=await request<ProfessionalAgent>(base+"/chat",{projectId,threadId,prompt,allowCanvas});
+        if(store.getState().projectId===projectId)store.setState(s=>({agents:s.agents.map(a=>a.threadId===threadId?{...agent,liveItems:[{id:agent.runId,role:"user",text:prompt}]}:a)}));
+        // A submitted run belongs to the native server and is not cancelled by changing panels.
+        void refreshProfessionalAgents(projectId).catch(()=>{});
+    }finally{if(store.getState().projectId===projectId)store.setState(s=>({pending:s.pending.filter(x=>x!==threadId)}));}
+}

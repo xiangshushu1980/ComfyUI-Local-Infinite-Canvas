@@ -16,7 +16,7 @@ export function roleThreadId(projectId:string,role:TextRole){
     const h=createHash("sha256").update(JSON.stringify([projectId,role,"professional-main"])).digest("hex");
     return h.slice(0,8)+"-"+h.slice(8,12)+"-4"+h.slice(13,16)+"-8"+h.slice(17,20)+"-"+h.slice(20,32);
 }
-const statusSchema=z.object({projectId:z.string(),threadId:z.string(),runId:z.string(),role:textRole,taskId:z.string().optional(),groupId:z.string(),model:z.string(),status:z.enum(["running","completed","failed","interrupted"]),skillSha:z.string().regex(/^[a-f0-9]{64}$/),toolCalls:z.array(z.object({file:z.string(),sha256:z.string()})).optional(),reusedInputs:z.array(z.object({file:z.string(),sha256:z.string()})).optional(),usage:z.unknown().optional()});
+const statusSchema=z.object({projectId:z.string(),threadId:z.string(),runId:z.string(),role:textRole,taskId:z.string().optional(),groupId:z.string(),model:z.string(),status:z.enum(["idle","running","completed","failed","interrupted"]),skillSha:z.string().regex(/^[a-f0-9]{64}$/),interactive:z.boolean().optional(),toolCalls:z.array(z.object({file:z.string(),sha256:z.string()})).optional(),reusedInputs:z.array(z.object({file:z.string(),sha256:z.string()})).optional(),usage:z.unknown().optional()});
 export class NativeTextTerminalError extends Error {
     constructor(readonly status:"failed"|"interrupted"){super("native text terminal: "+status);}
 }
@@ -31,8 +31,8 @@ export function nativeTextExecutor(base="http://127.0.0.1:3000"):TextExecutor{
             return statusSchema.parse(await res.json());
         };
         const prior=await get();
-        const recoverFailedScript=job.role==="script"&&!!job.scriptSource&&prior?.status==="failed"&&prior.taskId!==job.taskId;
-        if(prior&&(prior.role!==job.role||prior.groupId!==job.groupId||prior.model!==job.model||(prior.status!=="completed"&&!recoverFailedScript)))throw Error("native main thread unavailable");
+        const recoverFailedScript=prior?.status==="failed"&&prior.taskId!==job.taskId&&(!!prior.interactive||job.role==="script"&&!!job.scriptSource);
+        if(prior&&(prior.role!==job.role||prior.groupId!==job.groupId||prior.model!==job.model||(prior.status!=="completed"&&prior.status!=="idle"&&!recoverFailedScript)))throw Error("native main thread unavailable");
         const res=await fetch(base+"/api/models/director-text",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({projectId:job.canvasId,threadId,runId,taskId:job.taskId,role:job.role,groupId:job.groupId,model:job.model,prompt:job.prompt,...(job.scriptSource?{scriptSource:job.scriptSource}:{}),...(prior?{expectedRunId:prior.runId}:{})}),signal:AbortSignal.timeout(5000)});
         if(!res.ok)throw Error("native text submit rejected: "+res.status);
         let state=statusSchema.parse(await res.json());

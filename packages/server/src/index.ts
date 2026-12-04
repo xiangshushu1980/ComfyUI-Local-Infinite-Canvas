@@ -16,7 +16,7 @@ import { logger } from "./utils/logger.js";
 export type WebHost = { middleware: RequestHandler; close: () => Promise<void> };
 export type LocalWeb = { directory: string } | { create: (http: Server) => Promise<WebHost> };
 
-export async function startLocalServer(options: { dataDirectory: string; web: LocalWeb; port: number; skipThirdPartyPlugins?: boolean; mcp?: ServerConfig["mcp"]; localWorkflows?: LocalWorkflowConfig; directorTextSkill?: DirectorTextSkill | ProfessionalTextSkills }) {
+export async function startLocalServer(options: { dataDirectory: string; web: LocalWeb; port: number; skipThirdPartyPlugins?: boolean; mcp?: ServerConfig["mcp"]; localWorkflows?: LocalWorkflowConfig; directorTextSkill?: DirectorTextSkill | ProfessionalTextSkills; directorEndpoint?:string }) {
     if ("directory" in options.web) await access(path.join(options.web.directory, "index.html"));
     const storage = await FsStorage.open(options.dataDirectory);
     const plugins = new PluginManager(storage, options.skipThirdPartyPlugins);
@@ -25,6 +25,7 @@ export async function startLocalServer(options: { dataDirectory: string; web: Lo
     let localWorkflows: LocalWorkflowExecutor | undefined;
     const config: ServerConfig = { url: `http://127.0.0.1:${options.port}`, mcp: options.mcp };
     const http = createServer();
+    const session = new CanvasSession();
     let web: WebHost | undefined;
     let stopping: Promise<void> | undefined;
     const close = () => stopping ??= (async () => {
@@ -51,9 +52,8 @@ export async function startLocalServer(options: { dataDirectory: string; web: Lo
         catch { logger.warn("Local workflow executor unavailable"); }
         tasks = new ModelTasks(storage, localWorkflows);
         await tasks.ready;
-        if (options.directorTextSkill) { directorText = new DirectorTextRuns(storage, options.directorTextSkill); await directorText.ready; }
+        if (options.directorTextSkill) { directorText = new DirectorTextRuns(storage, options.directorTextSkill,{session,directorEndpoint:options.directorEndpoint}); await directorText.ready; }
         const middleware = "directory" in options.web ? createStaticWeb(options.web.directory) : (web = await options.web.create(http)).middleware;
-        const session = new CanvasSession();
         http.on("request", createCanvasHttpApp(config, session, { storage, web: middleware, plugins, tasks, directorText }));
         mountEventSockets(http, session, storage);
         await new Promise<void>((resolve, reject) => {

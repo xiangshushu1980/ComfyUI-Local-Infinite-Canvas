@@ -1,5 +1,6 @@
 import { models } from "@workbench/services/api/models/runtime";
 import { PluginPanels } from "@workbench/components/plugins/plugin-contributions";
+import { ProfessionalAgentLayer } from "@workbench/components/agent/professional-agent-layer";
 import { getPluginErrorMessage, PluginError } from "@infinite-canvas/shared/plugins";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type SetStateAction } from "react";
 import type { DragEvent as ReactDragEvent, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from "react";
@@ -1071,10 +1072,12 @@ function InfiniteCanvasPage({ project, session }: { project: CanvasProject; sess
     );
 
     const preventCanvasContextMenu = useCallback((event: ReactMouseEvent) => {
-        if ((event.target as HTMLElement).closest("[data-node-id]")) return;
+        const target=event.target instanceof Element?event.target:null;
+        if (!target||target.closest("[data-node-id],[data-connection-id],[data-canvas-no-zoom],[role=dialog],[role=menu]")) return;
         event.preventDefault();
         setContextMenu(null);
-    }, []);
+        if(!referencePickerNodeId)setNodeCreatePosition(screenToCanvas(event.clientX,event.clientY));
+    }, [referencePickerNodeId,screenToCanvas]);
 
     const handleAssetInsert = useCallback(async (asset: CanvasAssetInput, signal: AbortSignal) => {
         await executeCommand(canvasInsertAsset, { asset, position: getCanvasCenter!() }, { ...commandOptions, signal });
@@ -1197,11 +1200,13 @@ function InfiniteCanvasPage({ project, session }: { project: CanvasProject; sess
                     {nodeCreatePosition ? (
                         <NodeCreateMenu
                             position={nodeCreatePosition}
+                            projectId={projectId}
                             scale={viewport.k}
                             onClose={() => setNodeCreatePosition(null)}
                         />
                     ) : null}
                 </InfiniteCanvas>
+                <ProfessionalAgentLayer projectId={projectId}/>
 
                 {referencePickerNodeId ? <button type="button" className="absolute left-1/2 top-4 z-[90] -translate-x-1/2 rounded-full border px-4 py-2 text-sm font-medium shadow-lg backdrop-blur" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border }} onClick={exitNodeReferenceSelection}>从画布选择参考 · ESC 返回输入框</button> : null}
 
