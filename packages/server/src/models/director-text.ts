@@ -189,7 +189,7 @@ export class DirectorTextRuns {
                 providerOptions: { openai: { store: false, forceReasoning: true, systemMessageMode: "developer", reasoningEffort: "medium", reasoningSummary: "detailed" } },
                 stopWhen: stepCountIs(scriptSource?8:4), toolCallConcurrency: 1, maxRetries: 0, onError: () => {},
             });
-            const result = await agent.stream({ messages: context as ModelMessage[], abortSignal: AbortSignal.any([signal, AbortSignal.timeout(120000)]) });
+            const result = await agent.stream({ messages: context as ModelMessage[], abortSignal: AbortSignal.any([signal, AbortSignal.timeout(scriptSource ? 300000 : 120000)]) });
             for await (const event of result.fullStream) if (event.type === "error") throw event.error;
             const text = await result.text, response = await result.responseMessages, usage = await result.totalUsage;
             if (await result.finishReason !== "stop" || !text.trim()) reject("TEXT_INCOMPLETE");
@@ -212,7 +212,7 @@ export class DirectorTextRuns {
             const category = typeof e?.name === "string" && /^[A-Za-z_]{1,80}$/.test(e.name) ? e.name : undefined;
             console.warn("DIRECTOR_TEXT_FAILURE", JSON.stringify({runId:run.runId,status,category}));
             await this.save({ ...run, status: signal.aborted ? "interrupted" : "failed", finishedAt: Date.now(), toolCalls: calls,
-                error: error instanceof DirectorTextError ? error.message : signal.aborted ? "HOST_STOPPED" : status ? "MODEL_HTTP_" + status : "MODEL_FAILED" });
+                error: error instanceof DirectorTextError ? error.message : signal.aborted ? "HOST_STOPPED" : category === "TimeoutError" ? "MODEL_TIMEOUT" : status ? "MODEL_HTTP_" + status : "MODEL_FAILED" });
         }
     }
     async close() {

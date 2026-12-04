@@ -40,7 +40,8 @@ export function nativeTextExecutor(base="http://127.0.0.1:3000"):TextExecutor{
             if(!state||state.projectId!==job.canvasId||state.role!==job.role||state.taskId!==job.taskId||state.threadId!==threadId||state.runId!==runId||state.groupId!==job.groupId||state.model!==job.model)throw Error("native text task mismatch");
         };
         check();
-        const deadline=Date.now()+130000;
+        // Allow the native host to finish its script-analysis deadline and persist the terminal receipt.
+        const deadline=Date.now()+(job.scriptSource?315000:130000);
         while(state.status==="running"&&Date.now()<deadline){
             await new Promise(r=>setTimeout(r,500));
             const next=await get();if(!next)throw Error("native text state missing");state=next;check();
