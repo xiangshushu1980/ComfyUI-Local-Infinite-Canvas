@@ -10,13 +10,13 @@ export type TextParameters=z.infer<typeof textParameters>;
 export const frozenTextParameters=textParameters.extend({sourceSha:z.string().regex(/^[a-f0-9]{64}$/).optional(),expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/).nullable().optional()}).strict();
 export type FrozenTextParameters=z.infer<typeof frozenTextParameters>;
 export type TextJob=FrozenTextParameters & {scriptSource?:{ref:"S@1";sha256:string;text:string};canvasId:string;projectId:string;taskId:string;attemptId:string;requestSha:string};
-export type TextResult={role:TextRole;projectId:string;canvasId:string;taskId:string;attemptId:string;requestSha:string;threadId:string;runId:string;skillSha:string;model:string;usage:unknown;toolCalls:unknown[];text:string};
+export type TextResult={role:TextRole;projectId:string;canvasId:string;taskId:string;attemptId:string;requestSha:string;threadId:string;runId:string;skillSha:string;model:string;usage:unknown;toolCalls:unknown[];reusedInputs?:unknown[];text:string};
 export type TextExecutor=(job:TextJob)=>Promise<TextResult>;
 export function roleThreadId(projectId:string,role:TextRole){
     const h=createHash("sha256").update(JSON.stringify([projectId,role,"professional-main"])).digest("hex");
     return h.slice(0,8)+"-"+h.slice(8,12)+"-4"+h.slice(13,16)+"-8"+h.slice(17,20)+"-"+h.slice(20,32);
 }
-const statusSchema=z.object({projectId:z.string(),threadId:z.string(),runId:z.string(),role:textRole,taskId:z.string().optional(),groupId:z.string(),model:z.string(),status:z.enum(["running","completed","failed","interrupted"]),skillSha:z.string().regex(/^[a-f0-9]{64}$/),toolCalls:z.array(z.object({file:z.string(),sha256:z.string()})).optional(),usage:z.unknown().optional()});
+const statusSchema=z.object({projectId:z.string(),threadId:z.string(),runId:z.string(),role:textRole,taskId:z.string().optional(),groupId:z.string(),model:z.string(),status:z.enum(["running","completed","failed","interrupted"]),skillSha:z.string().regex(/^[a-f0-9]{64}$/),toolCalls:z.array(z.object({file:z.string(),sha256:z.string()})).optional(),reusedInputs:z.array(z.object({file:z.string(),sha256:z.string()})).optional(),usage:z.unknown().optional()});
 export class NativeTextTerminalError extends Error {
     constructor(readonly status:"failed"|"interrupted"){super("native text terminal: "+status);}
 }
@@ -53,9 +53,11 @@ export function nativeTextExecutor(base="http://127.0.0.1:3000"):TextExecutor{
         const thread=z.object({value:z.object({id:z.string(),projectId:z.string(),managedRole:textRole,items:z.array(z.object({role:z.string(),text:z.string(),managedRunId:z.string().optional(),managedTaskId:z.string().optional()}))})}).parse(await archive.json()).value;
         const last=thread.items.at(-1);
         if(thread.id!==threadId||thread.projectId!==job.canvasId||thread.managedRole!==job.role||last?.role!=="assistant"||last.managedRunId!==runId||last.managedTaskId!==job.taskId||!last.text.trim())throw Error("native archive mismatch");
-        const calls=state.toolCalls??[];
-        if((!prior||job.scriptSource)&&!calls.some(c=>c.file==="SKILL.md"&&c.sha256===state.skillSha))throw Error("role Skill was not actually read");
-        if(job.scriptSource&&!calls.some(c=>c.file==="S@1"&&c.sha256===job.scriptSource!.sha256))throw Error("script source was not actually read");
-        return {role:job.role,projectId:job.projectId,canvasId:job.canvasId,taskId:job.taskId,attemptId:job.attemptId,requestSha:job.requestSha,threadId,runId,skillSha:state.skillSha,model:state.model,usage:state.usage,toolCalls:calls,text:last.text};
+        const calls=state.toolCalls??[],reusedInputs=state.reusedInputs??[];
+        if(!prior&&reusedInputs.length)throw Error("unexpected inherited input for new main thread");
+        const available=[...calls,...reusedInputs];
+        if(!available.some(c=>c.file==="SKILL.md"&&c.sha256===state.skillSha))throw Error("role Skill not available in native context");
+        if(job.scriptSource&&!available.some(c=>c.file==="S@1"&&c.sha256===job.scriptSource!.sha256))throw Error("script source not available in native context");
+        return {role:job.role,projectId:job.projectId,canvasId:job.canvasId,taskId:job.taskId,attemptId:job.attemptId,requestSha:job.requestSha,threadId,runId,skillSha:state.skillSha,model:state.model,usage:state.usage,toolCalls:calls,reusedInputs,text:last.text};
     };
 }

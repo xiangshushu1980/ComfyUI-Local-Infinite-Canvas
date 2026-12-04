@@ -6,7 +6,7 @@ import {randomUUID} from "node:crypto";
 import {nativeTextExecutor,roleThreadId,type TextJob} from "./professional-text.js";
 
 test("E0c native HTTP adapter binds role, task, attempt, archive and rejects mismatched receipt",async()=>{
-    const states=new Map<string,any>();let submissions=0;let wrongArchive=false;
+    const states=new Map<string,any>();let submissions=0;let wrongArchive=false;let missingSource=false;
     const server=createServer(async(req,res)=>{
         const reply=(status:number,data:unknown)=>{res.writeHead(status,{"content-type":"application/json"});res.end(JSON.stringify(data));};
         if(req.method==="POST"){
@@ -16,7 +16,8 @@ test("E0c native HTTP adapter binds role, task, attempt, archive and rejects mis
             assert.equal(input.expectedRunId,prior?.runId);
             assert.equal(input.threadId,roleThreadId(input.projectId,input.role));
             ++submissions;
-            const state={...input,status:"completed",skillSha:"b".repeat(64),toolCalls:[{file:"SKILL.md",sha256:"b".repeat(64)}],usage:{inputTokens:7}};
+            const knowledge=[{file:"SKILL.md",sha256:"b".repeat(64)},...(input.scriptSource&&!missingSource?[{file:"S@1",sha256:input.scriptSource.sha256}]:[])];
+            const state={...input,status:"completed",skillSha:"b".repeat(64),toolCalls:prior?[]:knowledge,reusedInputs:prior?knowledge:[],usage:{inputTokens:7}};
             states.set(input.threadId,state);reply(202,state);return;
         }
         const id=req.url!.split("/").at(-1)!;const s=states.get(id);
@@ -37,7 +38,15 @@ test("E0c native HTTP adapter binds role, task, attempt, archive and rejects mis
         }
         assert.equal(threads.size,3);
         const followup=job("script"),r=await run(followup);assert.equal(r.threadId,roleThreadId(base.canvasId,"script"));
+        assert.equal(r.toolCalls.length,0);
+        assert.deepEqual(r.reusedInputs,[{file:"SKILL.md",sha256:"b".repeat(64)}]);
+        const scriptJob={...job("script"),scriptSource:{ref:"S@1" as const,sha256:"a".repeat(64),text:"fixture"}};
+        const continued=await run(scriptJob);
+        assert.equal(continued.toolCalls.length,0);
+        assert.deepEqual(continued.reusedInputs,[{file:"SKILL.md",sha256:"b".repeat(64)},{file:"S@1",sha256:"a".repeat(64)}]);
+        missingSource=true;
+        await assert.rejects(run({...scriptJob,taskId:randomUUID(),attemptId:randomUUID()}),/script source not available/);
         wrongArchive=true;await assert.rejects(run(job("entity")),/native archive mismatch/);
-        assert.equal(submissions,5);
+        assert.equal(submissions,7);
     }finally{server.closeAllConnections();await new Promise<void>(resolve=>server.close(()=>resolve()));}
 });

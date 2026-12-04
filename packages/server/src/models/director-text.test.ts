@@ -7,7 +7,7 @@ import {join} from "node:path";
 import type {ArchiveThread} from "@infinite-canvas/shared/chat";
 import {storedChatSyncRecord} from "@infinite-canvas/shared/storage-data";
 import {FsStorage} from "../storage/fs-storage.js";
-import {completeTextContext, DirectorTextRuns} from "./director-text.js";
+import {completeTextContext, inheritedProfessionalInputs, DirectorTextRuns} from "./director-text.js";
 
 const call = {role:"assistant" as const,content:[{type:"tool-call",toolCallId:"c1",toolName:"director_skill",input:{file:"SKILL.md"}}]};
 const result = {role:"tool" as const,content:[{type:"tool-result",toolCallId:"c1",toolName:"director_skill",output:{type:"text",value:"skill"}}]};
@@ -118,4 +118,32 @@ test("failed first script run can explicitly start a new task; both tools share 
         assert.equal(history?.value.runId,input.runId);assert.equal(history?.value.status,"failed");
         assert.equal(await storage.read("chats",input.threadId),null);
     }finally{await runs?.close();await storage.close();server.closeAllConnections();await new Promise<void>(r=>server.close(()=>r()));await rm(dir,{recursive:true,force:true});}
+});
+
+test("native continuation reuses exact Skill and script tool results, not prose or stale/partial context",()=>{
+    const markdown="Fixture Skill",skill={markdown,sha256:createHash("sha256").update(markdown).digest("hex")};
+    const text="甲说你好。\n乙回答。",scriptSource={ref:"S@1" as const,text,sha256:createHash("sha256").update(text).digest("hex")};
+    const lines=[{quote:"甲说你好。",start:0,end:5},{quote:"乙回答。",start:6,end:10}];
+    const pair=(toolName:string,id:string,input:object,value:object):ArchiveThread["messages"]=>[
+        {role:"assistant",content:[{type:"tool-call",toolName,toolCallId:id,input}]},
+        {role:"tool",content:[{type:"tool-result",toolName,toolCallId:id,output:{type:"json",value}}]}
+    ] as ArchiveThread["messages"];
+    const context:ArchiveThread["messages"]=[
+        {role:"user",content:"first"},
+        ...pair("script_skill","a",{file:"SKILL.md"},{file:"SKILL.md",...skill}),
+        ...pair("script_source","b",{ref:"S@1"},{...scriptSource,lines}),
+        {role:"assistant",content:"completed"}
+    ];
+    const expected=[{file:"SKILL.md",sha256:skill.sha256},{file:"S@1",sha256:scriptSource.sha256}];
+    assert.deepEqual(inheritedProfessionalInputs(context,"script",skill,scriptSource),expected);
+    assert.deepEqual(inheritedProfessionalInputs([...context,...pair("script_skill","c",{file:"SKILL.md"},{file:"SKILL.md",...skill})],"script",skill,scriptSource),expected);
+    assert.deepEqual(inheritedProfessionalInputs([], "script",skill,scriptSource),[]);
+    assert.deepEqual(inheritedProfessionalInputs(context.slice(0,4),"script",skill,scriptSource),[]);
+    assert.deepEqual(inheritedProfessionalInputs(context,"script",{...skill,markdown:"changed",sha256:"0".repeat(64)},scriptSource),expected.slice(1));
+    assert.deepEqual(inheritedProfessionalInputs(context,"script",skill,{...scriptSource,text:"changed",sha256:"1".repeat(64)}),expected.slice(0,1));
+    assert.deepEqual(inheritedProfessionalInputs([{role:"assistant",content:JSON.stringify(expected)}],"script",skill,scriptSource),[]);
+    const wrongLines=structuredClone(context);
+    (wrongLines[4] as any).content[0].output.value.lines[0].end=4;
+    assert.deepEqual(inheritedProfessionalInputs(wrongLines,"script",skill,scriptSource),expected.slice(0,1));
+    assert.deepEqual(inheritedProfessionalInputs(context,"entity",skill),[]);
 });

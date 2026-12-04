@@ -68,8 +68,8 @@ export function scriptAnalysisPrompt(sourceSha:string){
     gaps:[claim],analysis:[{...claim,ref:"AN1",kind:"inference"}]
   };
   return [
-    "先调用 script_skill 读取专业方法，再调用 script_source 读取 S@1（SHA256: "+sourceSha+"）。仅依据原文自主分析，不注入冻结示例答案。",
-    "若上下文含之前的分析草稿，保留正确的专业分析，纠正其交付格式与依据，不需要重复推演。",
+    "使用当前专业会话中的 Script Skill 与 S@1（SHA256: "+sourceSha+"）。已读取且版本匹配时直接复用上下文；缺失时调用 script_skill 或 script_source。仅依据原文自主分析，不注入冻结示例答案。",
+    "首次任务独立分析；后续任务自动接续当前专业会话，根据本次要求继续工作，不重复已完成的工作。",
     "交付必须是一个完整、可由 JSON.parse 解析的 JSON 对象；无 Markdown 围栏、无前言后记。下面是严格的字段及类型模板（占位内容不是答案，不得原样复制）：",
     JSON.stringify(shape),
     "overall 的五个字段、chapter.function 以及 scene.goal/conflict/turn/inState/outState/continuity 必须是 JSON 字符串，不能写成 kind/text/evidence 对象或数组。可在字符串内用简短的“事实：”“推断：”“候选：”“未知：”区分语义。",

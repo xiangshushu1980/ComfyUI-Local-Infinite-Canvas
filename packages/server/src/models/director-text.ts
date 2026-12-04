@@ -35,6 +35,7 @@ type Run = Omit<Input, "prompt" | "role" | "scriptSource"> & {
     status: "running" | "completed" | "failed" | "interrupted";
     forkRevision?: string; startedAt: number; finishedAt?: number;
     toolCalls?: { file: string; sha256: string }[];
+    reusedInputs?: { file: string; sha256: string }[];
     usage?: { inputTokens?: number; outputTokens?: number; totalTokens?: number; cacheReadTokens?: number };
     error?: string;
 };
@@ -62,6 +63,55 @@ export function completeTextContext(messages: ArchiveThread["messages"]): boolea
         }
     }
     return pending.size === 0;
+}
+/** Reuse only exact tool results already present in the effective native context.
+ * The full conversation remains unchanged, including complete tool pairs.
+ * A hash in old assistant prose or a previous run receipt alone is not sufficient.
+ */
+export function inheritedProfessionalInputs(
+    messages: ArchiveThread["messages"], role: ProfessionalRole,
+    skill: DirectorTextSkill, scriptSource?: Input["scriptSource"],
+): NonNullable<Run["reusedInputs"]> {
+    if (!completeTextContext(messages)) return [];
+    const calls = new Map<string, string>();
+    const inputs: NonNullable<Run["reusedInputs"]> = [];
+    const add = (file: string, sha256: string) => {
+        if (!inputs.some(x => x.file === file && x.sha256 === sha256)) inputs.push({file, sha256});
+    };
+    const skillTool = professionalRoles[role].skillTool;
+    for (const message of messages) {
+        if (typeof message.content === "string") continue;
+        for (const part of message.content) {
+            if (typeof part.toolCallId !== "string" || typeof part.toolName !== "string") continue;
+            if (message.role === "assistant" && part.type === "tool-call")
+                calls.set(part.toolCallId, part.toolName);
+            if (message.role !== "tool" || part.type !== "tool-result" ||
+                calls.get(part.toolCallId) !== part.toolName) continue;
+            const output = z.object({type:z.literal("json"),value:z.unknown()}).safeParse(part.output);
+            if (!output.success) continue;
+            const value = output.data.value;
+            if (!value || typeof value !== "object" || Array.isArray(value)) continue;
+            const v = value as Record<string, unknown>;
+            if (part.toolName === skillTool && v.file === "SKILL.md" &&
+                v.sha256 === skill.sha256 && v.markdown === skill.markdown)
+                add("SKILL.md", skill.sha256);
+            if (role === "script" && scriptSource && part.toolName === "script_source" &&
+                v.ref === scriptSource.ref && v.sha256 === scriptSource.sha256 &&
+                v.text === scriptSource.text) {
+                // The original line-offset evidence must be present too.
+                let start = 0;
+                const lines = scriptSource.text.split("\n").map(quote => {
+                    const line = {quote, start, end: start + quote.length};
+                    start = line.end + 1; return line;
+                });
+                const schema = z.array(z.object({quote:z.string(),start:z.number(),end:z.number()}).strict());
+                const parsed = schema.safeParse(v.lines);
+                if (parsed.success && JSON.stringify(parsed.data) === JSON.stringify(lines))
+                    add(scriptSource.ref, scriptSource.sha256);
+            }
+        }
+    }
+    return inputs;
 }
 export class DirectorTextRuns {
     private workers = new Map<string, { controller: AbortController; done: Promise<void> }>();
@@ -151,8 +201,9 @@ export class DirectorTextRuns {
         }
         if (source && (!completeTextContext(source.messages) || !completeTextContext(source.contextMessages ?? source.messages))) reject("INCOMPLETE_TEXT_CONTEXT");
         const baseline = current && hash(chatSyncBaseline(storedChatSyncRecord(current)));
+        const reusedInputs = inheritedProfessionalInputs(source?.contextMessages ?? source?.messages ?? [], role, skill, input.scriptSource);
         const run: Run = { projectId, threadId, runId, groupId, model, parentThreadId: parentThreadId ?? existing?.parentThreadId,
-            expectedRunId, role, taskId, skillSha: skill.sha256, fingerprint, forkRevision, status: "running", startedAt: Date.now() };
+            expectedRunId, role, taskId, skillSha: skill.sha256, fingerprint, forkRevision, reusedInputs, status: "running", startedAt: Date.now() };
         await this.save(run);
         const controller = new AbortController();
         const done = this.execute(run, prompt, source && structuredClone(source), baseline ?? null, address.href, group.apiKey, controller.signal, input.scriptSource)
@@ -172,7 +223,7 @@ export class DirectorTextRuns {
             const context = [...(source?.contextMessages ?? source?.messages ?? []), user];
             const agent = new ToolLoopAgent({
                 model: createOpenAI({ baseURL: baseURL.replace(/\/$/, ""), apiKey }).responses(run.model),
-                instructions: "你是当前作品的" + config.title + "（" + config.domain + "）。先读取所属专业 Skill；仅使用提供的只读专业知识工具，不执行业务写入。当前项目：" + run.projectId + (run.taskId ? "；任务：" + run.taskId : ""),
+                instructions: "你是当前作品的" + config.title + "（" + config.domain + "）。自动接续当前专业会话。上下文中已包含当前版本的 Skill 或原文工具结果时直接使用，不要重复调用；缺失或版本变化时才读取相应工具。仅使用提供的只读专业知识工具，不执行业务写入。当前项目：" + run.projectId,
                 tools: { [config.skillTool]: tool({
                     description: "读取当前角色的专业 Skill；只读专业知识。",
                     inputSchema: z.object({ file: z.literal("SKILL.md") }),
@@ -193,6 +244,9 @@ export class DirectorTextRuns {
             for await (const event of result.fullStream) if (event.type === "error") throw event.error;
             const text = await result.text, response = await result.responseMessages, usage = await result.totalUsage;
             if (await result.finishReason !== "stop" || !text.trim()) reject("TEXT_INCOMPLETE");
+            const available = [...(run.reusedInputs ?? []), ...calls];
+            if (!available.some(x => x.file === "SKILL.md" && x.sha256 === skill.sha256)) reject("SKILL_NOT_LOADED");
+            if (scriptSource && !available.some(x => x.file === scriptSource.ref && x.sha256 === scriptSource.sha256)) reject("SCRIPT_SOURCE_NOT_LOADED");
             signal.throwIfAborted();
             const thread = archiveThreadSchema.parse({
                 id: run.threadId, projectId: run.projectId, managedRole: run.role, title: source?.id === run.threadId ? source.title : config.title + (run.parentThreadId ? " · Side Talk" : " · 主会话"),
