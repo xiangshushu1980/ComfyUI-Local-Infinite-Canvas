@@ -1,6 +1,22 @@
 import {z} from "zod";
+import type {PluginStorage} from "@infinite-canvas/plugin-sdk";
 export const connectionKey="directorReadConnection";
 export const connectionSchema=z.object({endpoint:z.string(),token:z.string().regex(/^[A-Za-z0-9_-]{32,128}$/)}).strict();
+export const ownerKey="directorOwnerAuthorization";
+const ownerSchema=z.object({endpoint:z.string(),token:z.string().regex(/^[A-Za-z0-9_-]{32,128}$/)}).strict();
+/** Local plugin settings only; never return this value from an Agent command. */
+export async function savedOwner(storage:PluginStorage):Promise<string|null>{
+    const read=connectionSchema.safeParse(await storage.get(connectionKey));
+    const owner=ownerSchema.safeParse(await storage.get(ownerKey));
+    if(!read.success||!owner.success||read.data.token===owner.data.token)return null;
+    try{return localEndpoint(read.data.endpoint)===localEndpoint(owner.data.endpoint)?owner.data.token:null;}catch{return null;}
+}
+export async function saveOwner(storage:PluginStorage,token:string){
+    const read=connectionSchema.parse(await storage.get(connectionKey));
+    const owner=ownerSchema.parse({endpoint:localEndpoint(read.endpoint),token:token.trim()});
+    if(owner.token===read.token)throw Error("请使用 Owner 令牌，而不是只读令牌");
+    await storage.set(ownerKey,owner);
+}
 export const kind=z.enum(["story","scene","plan","shot","segment","task","attempt","take","batch","blocking"]);
 export const listInput=z.object({kind:kind.optional(),history:z.boolean().optional(),offset:z.number().int().min(0).max(100000).optional(),limit:z.number().int().min(1).max(100).optional()}).strict();
 export const refInput=z.object({ref:z.string().min(1).max(128),expected:kind.optional()}).strict();
