@@ -7,7 +7,9 @@ export const textRole=z.enum(["script","entity","director"]);
 export type TextRole=z.infer<typeof textRole>;
 export const textParameters=z.object({role:textRole,groupId:z.string().min(1),model:z.enum(["gpt-6-luna","gpt-6.1-terra"]),prompt:z.string().trim().min(1).max(14000)}).strict();
 export type TextParameters=z.infer<typeof textParameters>;
-export type TextJob=TextParameters & {canvasId:string;projectId:string;taskId:string;attemptId:string;requestSha:string};
+export const frozenTextParameters=textParameters.extend({sourceSha:z.string().regex(/^[a-f0-9]{64}$/).optional(),expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/).nullable().optional()}).strict();
+export type FrozenTextParameters=z.infer<typeof frozenTextParameters>;
+export type TextJob=FrozenTextParameters & {scriptSource?:{ref:"S@1";sha256:string;text:string};canvasId:string;projectId:string;taskId:string;attemptId:string;requestSha:string};
 export type TextResult={role:TextRole;projectId:string;canvasId:string;taskId:string;attemptId:string;requestSha:string;threadId:string;runId:string;skillSha:string;model:string;usage:unknown;toolCalls:unknown[];text:string};
 export type TextExecutor=(job:TextJob)=>Promise<TextResult>;
 export function roleThreadId(projectId:string,role:TextRole){
@@ -27,7 +29,7 @@ export function nativeTextExecutor(base="http://127.0.0.1:3000"):TextExecutor{
         };
         const prior=await get();
         if(prior&&(prior.role!==job.role||prior.groupId!==job.groupId||prior.model!==job.model||prior.status!=="completed"))throw Error("native main thread unavailable");
-        const res=await fetch(base+"/api/models/director-text",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({projectId:job.canvasId,threadId,runId,taskId:job.taskId,role:job.role,groupId:job.groupId,model:job.model,prompt:job.prompt,...(prior?{expectedRunId:prior.runId}:{})}),signal:AbortSignal.timeout(5000)});
+        const res=await fetch(base+"/api/models/director-text",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({projectId:job.canvasId,threadId,runId,taskId:job.taskId,role:job.role,groupId:job.groupId,model:job.model,prompt:job.prompt,...(job.scriptSource?{scriptSource:job.scriptSource}:{}),...(prior?{expectedRunId:prior.runId}:{})}),signal:AbortSignal.timeout(5000)});
         if(!res.ok)throw Error("native text submit rejected: "+res.status);
         let state=statusSchema.parse(await res.json());
         const check=()=>{
@@ -46,7 +48,8 @@ export function nativeTextExecutor(base="http://127.0.0.1:3000"):TextExecutor{
         const last=thread.items.at(-1);
         if(thread.id!==threadId||thread.projectId!==job.canvasId||thread.managedRole!==job.role||last?.role!=="assistant"||last.managedRunId!==runId||last.managedTaskId!==job.taskId||!last.text.trim())throw Error("native archive mismatch");
         const calls=state.toolCalls??[];
-        if(!prior&&!calls.some(c=>c.file==="SKILL.md"&&c.sha256===state.skillSha))throw Error("role Skill was not actually read");
+        if((!prior||job.scriptSource)&&!calls.some(c=>c.file==="SKILL.md"&&c.sha256===state.skillSha))throw Error("role Skill was not actually read");
+        if(job.scriptSource&&!calls.some(c=>c.file==="S@1"&&c.sha256===job.scriptSource!.sha256))throw Error("script source was not actually read");
         return {role:job.role,projectId:job.projectId,canvasId:job.canvasId,taskId:job.taskId,attemptId:job.attemptId,requestSha:job.requestSha,threadId,runId,skillSha:state.skillSha,model:state.model,usage:state.usage,toolCalls:calls,text:last.text};
     };
 }

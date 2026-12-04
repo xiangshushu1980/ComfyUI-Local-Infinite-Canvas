@@ -349,3 +349,33 @@ test("E0c three professional roles use existing Coordinator attempts and candida
         assert.equal(sends,3);assert.equal(threads.size,3);assert.equal(service.snapshot().publications.length,publications);
     }finally{await service.stop();}
 });
+
+test("WAR170 E1 controlled Script Process imports immutable source and persists N candidate without Plan",async()=>{
+    const {roleThreadId}=await import("./professional-text.js");
+    const root=mkdtempSync(join(tmpdir(),"war170-script-"));
+    const scope={projectId:"script-story",canvasId:"script-canvas",sceneId:"script-scope"};
+    const a={quote:"甲说你好。",start:0,end:5};
+    const service=new DirectorRuntime(join(root,"story"),scope,python,undefined,{professionalText:async job=>{
+        assert.equal(job.scriptSource?.text,a.quote);
+        assert.equal(job.sourceSha,job.scriptSource?.sha256);
+        const text=JSON.stringify({role:"script",domain:"N",sourceRef:"S@1",sourceSha:job.sourceSha,approved:false,
+            overall:{story:"故事",theme:"主题候选",arc:"未知",structure:"单场",reveal:"问候"},
+            chapters:[{ref:"C1",title:"章节",function:"开始",scenes:["SC1"]}],
+            scenes:[{ref:"SC1",chapter:"C1",title:"场次",location:"未知",seconds:10,goal:"问候",conflict:"未知",turn:"说话",inState:"未知",outState:"已问候",continuity:"未知",evidence:[a]}],
+            events:[{ref:"E1",kind:"fact",text:"甲说你好",scene:"SC1",causes:[],evidence:[a]}],reveal:[],gaps:[],analysis:[]});
+        return {role:job.role,projectId:job.projectId,canvasId:job.canvasId,taskId:job.taskId,attemptId:job.attemptId,requestSha:job.requestSha,
+            threadId:roleThreadId(job.canvasId,job.role),runId:job.attemptId,skillSha:"a".repeat(64),model:job.model,usage:{},toolCalls:[],text};
+    }});
+    try{
+        service.initialize();
+        const source=service.importScriptSource(a.quote);
+        assert.throws(()=>service.startScriptAnalysis({commandId:"bad",groupId:"fixture",model:"gpt-6-luna",sourceSha:"0".repeat(64),expectedKnowledge:null}),/stale source/);
+        const result=service.startScriptAnalysis({commandId:"script1",groupId:"fixture",model:"gpt-6-luna",sourceSha:source.sha256,expectedKnowledge:null});
+        const knowledge=await wait(async()=>{const s=service.snapshot();if(s.fault)throw Error(s.fault);return service.readScriptCandidate("N@1")??undefined;});
+        assert.equal(knowledge.candidate.sourceSha,source.sha256);assert.equal(knowledge.approved,false);
+        const attempt=service.snapshot().attempts.find(x=>x.id===knowledge.attemptId)!;
+        assert.equal(attempt.taskId,result.tasks[0].id);
+        assert.equal(attempt.state,"success");
+        assert.equal(service.readScriptCandidate("N@2"),null);
+    }finally{await service.stop();}
+});

@@ -1,7 +1,9 @@
 /** Minimal compatibility UI for existing Director operations, not a new editor.
  * Owner/reviewer credentials stay in this mounted view, not plugin storage or Agent tools. */
 import {useEffect,useRef,useState} from "react";
-import type {PluginContext} from "@infinite-canvas/plugin-sdk";
+import type {PluginContext,CanvasSessionCapability} from "@infinite-canvas/plugin-sdk";
+import {canvasSession,canvasFocusNode} from "@infinite-canvas/plugin-sdk/builtin";
+import {projectScript,type ScriptKnowledge} from "./script-projection";
 import {connectionKey,connectionSchema,localEndpoint} from "./client";
 type Authority="owner"|"reviewer";
 type Obj={kind:string;versionId:string|null;versionShortId?:string;shortId?:string;shotId?:string};
@@ -28,6 +30,22 @@ export function Operator({ctx,onChange}:{ctx:PluginContext;onChange:()=>void}){
     const pending=useRef(false),commandIds=useRef(new Map<string,string>());
     const [role,setRole]=useState<"script"|"entity"|"director">("script"),[textPrompt,setTextPrompt]=useState("");
     const [textModels,setTextModels]=useState<{groupId:string;model:string;label:string}[]>([]),[textModel,setTextModel]=useState("");
+    const [source,setSource]=useState<{sha256:string;text:string}|null>(null);
+    const [knowledge,setKnowledge]=useState<ScriptKnowledge|null>(null);
+    const canvas=()=>{const c=ctx.capabilities.get<CanvasSessionCapability>(canvasSession,ctx.scope);if(!c)throw Error("画布会话不可用");return c;};
+    const loadScript=async()=>{const s=await request(ctx,"script/source",{}),n=await request(ctx,"script/latest",{});setSource(s);setKnowledge(n);return {s,n};};
+    const importSelected=async()=>{const c=canvas(),snap=c.snapshot(undefined),id=snap.selection.nodeIds[0];const n=snap.nodes.find(n=>n.id===id);
+        if(snap.selection.nodeIds.length!==1||n?.type!=="text"||!n.metadata?.content?.trim())throw Error("请选择一个包含完整原文的文本节点");
+        if(!owner)throw Error("请输入 owner 令牌");
+        const imported=await request(ctx,"script/import",{text:n.metadata.content},owner);
+        await c.transact({ops:[{type:"update_node",id:n.id,metadata:{war170SourceRef:"S@1",war170SourceSha:imported.sha256}}]});
+        await c.flush(undefined);setSource(imported);setMessage("已导入不可变 S@1");};
+    const showKnowledge=async()=>{const {s,n}=await loadScript();if(!s||!n)throw Error("尚无专业知识候选");
+        const c=canvas(),snap=c.snapshot(undefined),src=snap.nodes.find(x=>x.metadata?.war170SourceSha===s.sha256&&x.metadata?.content===s.text);
+        if(!src)throw Error("原文节点缺失或内容已修改；请恢复原文");
+        const ops=projectScript(snap,src.id,n);if(ops.length){await c.transact({ops});await c.flush(undefined);}setMessage("已呈现 "+n.ref+" · "+ops.length+" 项画布操作");};
+    const focusSource=async()=>{const c=canvas(),n=c.snapshot(undefined).nodes.find(x=>x.metadata?.war170SourceSha===source?.sha256);
+        if(!n)throw Error("原文节点缺失");c.select({nodeIds:[n.id],connectionId:null});await ctx.commands.execute(canvasFocusNode,{nodeId:n.id},{scope:ctx.scope,signal:ctx.signal});};
     const [candidate,setCandidate]=useState<{text:string;role:string;applicable:boolean}|null>(null);
     const textOptions=async()=>{
         const response=await fetch("/api/channels",{signal:ctx.signal,cache:"no-store"});
@@ -64,6 +82,18 @@ export function Operator({ctx,onChange}:{ctx:PluginContext;onChange:()=>void}){
             <p>Plan {plan?.versionShortId??"未初始化"} · {status.revision?.choice??"无修订"} · Gate {status.gate?.wholePlan?"通过":"未通过"}</p>
             <button className={btn} disabled={!version||busy} onClick={showPlan}>编辑已有 Plan</button>
             {draft&&<><textarea aria-label="Plan 草稿" className={field} rows={8} value={draft.raw} onChange={e=>setDraft({...draft,raw:e.target.value})}/><button className={btn} disabled={busy||!owner||draft.parent!==version} onClick={save}>正式提交（仅保存）</button><button className={btn} onClick={()=>setDraft(null)}>取消草稿</button></>}
+            <details open><summary>剧本分析 E1（开发入口）</summary>
+                <p>选择原生文本节点导入 S@1；Process 由剧本 Agent 独立执行，N 为未批准候选。</p>
+                <button className={btn} disabled={busy||!owner} onClick={()=>void guard(importSelected)}>导入选中原文 S@1</button>
+                <button className={btn} disabled={busy} onClick={()=>void guard(async()=>{await loadScript();await refresh();})}>刷新剧本状态</button>
+                <p>{source?"S@1 · "+source.sha256.slice(0,8):"尚未读取原文"} · {knowledge?.ref??"暂无候选"}</p>
+                <button className={btn} disabled={busy} onClick={()=>void guard(textOptions)}>读取模型</button>
+                <select aria-label="剧本分析模型" className={field} value={textModel} onChange={e=>setTextModel(e.target.value)}><option value="">选择模型</option>{textModels.map(o=><option key={JSON.stringify([o.groupId,o.model])} value={JSON.stringify([o.groupId,o.model])}>{o.label}</option>)}</select>
+                <button className={btn} disabled={busy||!source||!owner||!selectedTextModel} onClick={()=>{if(source&&selectedTextModel)run("script/process",{groupId:selectedTextModel.groupId,model:selectedTextModel.model,sourceSha:source.sha256,expectedKnowledge:knowledge?.ref??null},"owner",true);}}>Process · 剧本分析</button>
+                <button className={btn} disabled={busy} onClick={()=>void guard(showKnowledge)}>呈现 / 更新画布</button>
+                <button className={btn} disabled={busy||!source} onClick={()=>void guard(focusSource)}>定位原文 S@1</button>
+                {knowledge?.candidate.chapters.map(ch=><details key={ch.ref}><summary>{ch.ref} · {ch.title}</summary>{ch.scenes.map(ref=><p key={ref}>{ref} · {knowledge.candidate.scenes.find(s=>s.ref===ref)?.title}</p>)}</details>)}
+            </details>
             <details><summary>专业文本任务（开发验证）</summary>
                 <p className="text-xs">由现有 Coordinator 分派；只读专业方法、候选回执，不发布创作版本。</p>
                 <label>专业角色<select className={field} value={role} onChange={e=>setRole(e.target.value as typeof role)}><option value="script">剧本 Agent</option><option value="entity">实体 Agent</option><option value="director">导演 Agent</option></select></label>

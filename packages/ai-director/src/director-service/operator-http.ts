@@ -21,6 +21,11 @@ function route<T>(role:"owner"|"reviewer"|"read",schema:z.ZodType<T>,run:(runtim
     return {role,parse:(input:unknown)=>schema.parse(input),run:(runtime:DirectorRuntime,input:unknown)=>run(runtime,schema.parse(input))};
 }
 export const operatorRoutes={
+    "/director/operator/script/import":route("owner",z.object({text:z.string().min(1).max(100000)}).strict(),(r,v)=>r.importScriptSource(v.text)),
+    "/director/operator/script/source":route("read",empty,(r)=>r.readScriptSource()),
+    "/director/operator/script/process":route("owner",z.object({commandId:identity,groupId:z.string().min(1),model:z.enum(["gpt-6-luna","gpt-6.1-terra"]),sourceSha:digest,expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/).nullable()}).strict(),(r,v)=>r.startScriptAnalysis(v)),
+    "/director/operator/script/latest":route("read",empty,(r)=>r.latestScriptCandidate()),
+    "/director/operator/script/knowledge":route("read",z.object({ref:z.string().regex(/^N@[1-9][0-9]*$/)}).strict(),(r,v)=>r.readScriptCandidate(v.ref)),
     "/director/operator/professional-text/start":route("owner",textParameters.extend({commandId:identity}).strict(),(r,v)=>r.startProfessionalText(v)),
     "/director/operator/professional-text/read":route("read",z.object({attemptId:identity}).strict(),(r,v)=>r.readProfessionalText(v.attemptId)),
     "/director/operator/plan/read":route("read",gate.strict(),(r,v)=>{

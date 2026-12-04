@@ -24,12 +24,13 @@ export const directorTextRequest = z.object({
     groupId: z.string().min(1), model: z.enum(["gpt-6-luna", "gpt-6.1-terra"]),
     prompt: z.string().trim().min(1).max(16000),
     expectedRunId: uuid.optional(), parentThreadId: uuid.optional(),
+    scriptSource: z.object({ref:z.literal("S@1"),sha256:z.string().regex(/^[a-f0-9]{64}$/),text:z.string().min(1).max(100000)}).strict().optional(),
     role: professionalRole.optional(), taskId: z.string().min(1).max(128).optional(),
 }).strict();
 type Input = z.infer<typeof directorTextRequest>;
 export type DirectorTextSkill = { markdown: string; sha256: string };
 export type ProfessionalTextSkills = Partial<Record<ProfessionalRole, DirectorTextSkill>>;
-type Run = Omit<Input, "prompt" | "role"> & {
+type Run = Omit<Input, "prompt" | "role" | "scriptSource"> & {
     role: ProfessionalRole; skillSha: string; fingerprint: string;
     status: "running" | "completed" | "failed" | "interrupted";
     forkRevision?: string; startedAt: number; finishedAt?: number;
@@ -103,6 +104,7 @@ export class DirectorTextRuns {
         const skill = this.skills[role];
         if (!skill) reject("ROLE_SKILL_UNAVAILABLE");
         const taskId = input.taskId;
+        if(input.scriptSource&&(role!=="script"||!taskId||input.scriptSource.sha256!==hash(input.scriptSource.text)))reject("SCRIPT_SOURCE_INVALID");
         if ((await this.storage.read("projects", projectId))?.value == null) reject("PROJECT_NOT_FOUND");
         const existing = (await this.storage.read<Run>("privateConfig", key(threadId)))?.value;
         if (existing && existing.projectId !== projectId) reject("PROJECT_MISMATCH");
@@ -145,14 +147,14 @@ export class DirectorTextRuns {
             expectedRunId, role, taskId, skillSha: skill.sha256, fingerprint, forkRevision, status: "running", startedAt: Date.now() };
         await this.save(run);
         const controller = new AbortController();
-        const done = this.execute(run, prompt, source && structuredClone(source), baseline ?? null, address.href, group.apiKey, controller.signal)
+        const done = this.execute(run, prompt, source && structuredClone(source), baseline ?? null, address.href, group.apiKey, controller.signal, input.scriptSource)
             .finally(() => this.workers.delete(threadId));
         this.workers.set(threadId, { controller, done });
         // Handle unexpected storage failures without claiming completion.
         void done.catch(() => {});
         return run;
     }
-    private async execute(run: Run, prompt: string, source: ArchiveThread | undefined, baseline: string | null, baseURL: string, apiKey: string, signal: AbortSignal) {
+    private async execute(run: Run, prompt: string, source: ArchiveThread | undefined, baseline: string | null, baseURL: string, apiKey: string, signal: AbortSignal, scriptSource?:Input["scriptSource"]) {
         const calls: NonNullable<Run["toolCalls"]> = [];
         const config = professionalRoles[run.role];
         const skill = this.skills[run.role]!;
@@ -168,9 +170,15 @@ export class DirectorTextRuns {
                     inputSchema: z.object({ file: z.literal("SKILL.md") }),
                     providerOptions: { openai: { namespace: { name: "canvas_1", description: "Current canvas tools" } } },
                     execute: async ({file}) => { signal.throwIfAborted(); calls.push({file, sha256: skill.sha256}); return {file, ...skill}; },
-                }) },
+                }), ...(scriptSource?{script_source:tool({
+                    description:"读取当前任务冻结的 S@1 原文和精确行范围。只读，不改变业务数据。",
+                    inputSchema:z.object({ref:z.literal("S@1")}),
+                    execute:async()=>{signal.throwIfAborted();calls.push({file:"S@1",sha256:scriptSource.sha256});
+                        let start=0;const lines=scriptSource.text.split("\n").map(quote=>{const line={quote,start,end:start+quote.length};start=line.end+1;return line;});
+                        return {...scriptSource,lines};}
+                })}:{}) },
                 providerOptions: { openai: { store: false, forceReasoning: true, systemMessageMode: "developer", reasoningEffort: "medium", reasoningSummary: "detailed" } },
-                stopWhen: stepCountIs(4), toolCallConcurrency: 1, maxRetries: 0, onError: () => {},
+                stopWhen: stepCountIs(scriptSource?8:4), toolCallConcurrency: 1, maxRetries: 0, onError: () => {},
             });
             const result = await agent.stream({ messages: context as ModelMessage[], abortSignal: AbortSignal.any([signal, AbortSignal.timeout(120000)]) });
             for await (const event of result.fullStream) if (event.type === "error") throw event.error;
@@ -181,7 +189,7 @@ export class DirectorTextRuns {
                 id: run.threadId, projectId: run.projectId, managedRole: run.role, title: source?.id === run.threadId ? source.title : config.title + (run.parentThreadId ? " · Side Talk" : " · 主会话"),
                 updatedAt: nextRecordUpdatedAt(source?.updatedAt),
                 items: [...(source?.items ?? []), {id:randomUUID(),role:"user",text:prompt},
-                    ...calls.map(c => ({id:randomUUID(),role:"tool",toolName:config.skillTool,text:"读取 " + c.file + " · " + c.sha256.slice(0,8)})), {id:randomUUID(),role:"assistant",text,managedRunId:run.runId,managedTaskId:run.taskId}],
+                    ...calls.map(c => ({id:randomUUID(),role:"tool",toolName:c.file==="S@1"?"script_source":config.skillTool,text:"读取 " + c.file + " · " + c.sha256.slice(0,8)})), {id:randomUUID(),role:"assistant",text,managedRunId:run.runId,managedTaskId:run.taskId}],
                 messages: [...messages, ...response], contextMessages: [...context, ...response], contextTokens: usage.inputTokens === undefined || usage.outputTokens === undefined ? undefined : usage.inputTokens + usage.outputTokens,
             });
             if (!completeTextContext(thread.messages) || !completeTextContext(thread.contextMessages!)) reject("INCOMPLETE_TEXT_CONTEXT");

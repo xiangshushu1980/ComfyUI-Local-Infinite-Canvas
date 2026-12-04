@@ -22,7 +22,8 @@ import {executeLocalLens,verifyLocalLensEvidence} from "./blocking-local-executi
 import {verifyBlockingBundle,type BlockingIntent} from "./blocking-review.js";
 import {cameraWorkerSha,executeProfessionalFrame,verifyCameraEvidence,type CameraIntent,type CameraEvidenceRef} from "./professional-frame.js";
 import type { RoleBinding } from "../director-domain/authorized-store.js";
-import {textParameters,roleThreadId,type TextExecutor,type TextParameters} from "./professional-text.js";
+import {scriptAnalysisPrompt,validateScriptCandidate} from "../director-domain/script-knowledge.js";
+import {textParameters,frozenTextParameters,roleThreadId,type TextExecutor,type TextParameters,type FrozenTextParameters} from "./professional-text.js";
 
 const contractRoot = fileURLToPath(new URL("../../director-contract/", import.meta.url));
 export function preflightDirector(python: string) {
@@ -443,13 +444,27 @@ export class DirectorRuntime {
     startProfessionalText(input:TextParameters & {commandId:string}){
         if(!this.#fixture.professionalText)throw Error("native professional text unavailable");
         const {commandId,...params}=input;
-        const parameters=textParameters.parse(params),s=this.#scope,p=s.projectId;
+        return this.startFrozenText(commandId,textParameters.parse(params));
+    }
+    importScriptSource(text:string){const s=this.#scope;return this.#store.importScriptSource(s.projectId,s.canvasId,text);}
+    readScriptSource(){const s=this.#scope;return this.#store.readScriptSource(s.projectId,s.canvasId);}
+    readScriptCandidate(ref:string){const s=this.#scope;return this.#store.readScriptCandidate(s.projectId,s.canvasId,ref);}
+    latestScriptCandidate(){const s=this.#scope;return this.#store.latestScriptCandidate(s.projectId,s.canvasId);}
+    startScriptAnalysis(input:{commandId:string;groupId:string;model:TextParameters["model"];sourceSha:string;expectedKnowledge:string|null}){
+        const source=this.readScriptSource();if(!source||source.sha256!==input.sourceSha)throw Error("stale source");
+        if((this.latestScriptCandidate()?.ref??null)!==input.expectedKnowledge)throw Error("stale knowledge parent");
+        if(this.#store.snapshot(this.#scope.projectId).tasks.some(t=>t.role==="script"&&["waiting","active"].includes(String(t.status))))throw Error("script task already pending");
+        return this.startFrozenText(input.commandId,frozenTextParameters.parse({role:"script",groupId:input.groupId,model:input.model,prompt:scriptAnalysisPrompt(source.sha256),sourceSha:source.sha256,expectedKnowledge:input.expectedKnowledge}));
+    }
+    private startFrozenText(commandId:string,parameters:FrozenTextParameters){
+        if(!this.#fixture.professionalText)throw Error("native professional text unavailable");
+        const s=this.#scope,p=s.projectId;
         this.#store.assertScope(s);
         const plan=this.#store.current(p,s.sceneId);
-        if(!plan)throw Error("current target required");
+        if(!plan&&!parameters.sourceSha)throw Error("current target required");
         const result=this.#store.startProcess({projectId:p,canvasId:s.canvasId,commandId,tasks:[{
             key:parameters.role,role:parameters.role,executor:"native-professional-text",targetId:s.sceneId,
-            expectedParent:plan.versionId,policy:"local",parameters:JSON.stringify(parameters),inputs:[],dependencies:[],dependencyMode:"exact",resultKind:"receipt"
+            expectedParent:plan?.versionId??null,policy:"local",parameters:JSON.stringify(parameters),inputs:[],dependencies:[],dependencyMode:"exact",resultKind:"receipt"
         }]});
         const process=this.#store.snapshot(p).processes.find(r=>r.id===result.processId)!;
         this.#store.approveWorkflow(this.#user,p,s.canvasId,result.processId,String(process.digest),result.tasks.map(t=>String(t.id)),"local-owner");
@@ -826,15 +841,19 @@ export class DirectorRuntime {
             this.notify();
             if(a.executor==="native-professional-text"){
                 if(!this.#fixture.professionalText)throw Error("native professional text unavailable");
-                const {m}=this.frozen(a,request),params=textParameters.parse(JSON.parse(m.parameters));
+                const {m}=this.frozen(a,request),params=frozenTextParameters.parse(JSON.parse(m.parameters));
                 if(m.role!==params.role||row.role!==params.role||row.result_kind!=="receipt")throw Error("professional role mismatch");
                 // A transport failure after send intent is ambiguous: the existing loop
                 // marks unknown and stops dispatch; it must not blindly resubmit.
-                const output=await this.#fixture.professionalText({...params,projectId:p,canvasId:s.canvasId,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha});
+                const source=params.sourceSha?this.readScriptSource():null;
+                if(params.sourceSha&&(!source||source.sha256!==params.sourceSha||params.role!=="script"))throw Error("script source mismatch");
+                const output=await this.#fixture.professionalText({...params,...(source?{scriptSource:{ref:source.ref,sha256:source.sha256,text:source.text}}:{}),projectId:p,canvasId:s.canvasId,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha});
                 if(output.role!==m.role||output.projectId!==p||output.canvasId!==s.canvasId||output.taskId!==m.taskId||
                    output.attemptId!==a.attemptId||output.runId!==a.attemptId||output.requestSha!==a.requestSha||
                    output.threadId!==roleThreadId(s.canvasId,params.role)||output.model!==params.model||!output.text.trim())throw Error("professional result binding mismatch");
+                if(source)validateScriptCandidate(source,JSON.parse(output.text));
                 this.#store.recordAdapterReceipt(this.#resource,{...a,outcome:"success",externalId:output.runId,evidence:"Native professional text archive",content:Buffer.from(JSON.stringify({...output,approved:false}))});
+                if(source)this.#store.persistScriptCandidate(p,s.canvasId,a.attemptId);
                 return true;
             }
             if(a.executor==="blender-camera-cpu"){
