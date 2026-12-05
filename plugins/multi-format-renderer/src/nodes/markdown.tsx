@@ -37,7 +37,7 @@ function renderMarkdown(source: string): string {
 
 // 预览态:用 ref 手动写 innerHTML,且仅在 html 真正变化时写入。
 // 这样宿主的任何重渲染(点击、移动视角、选中态变化等)都不会触碰已渲染的 DOM,图片不会重新加载。
-export function MarkdownPreview({ ctx }: CanvasNodeContentProps) {
+export function MarkdownPreview({ ctx, sourceOverride }: CanvasNodeContentProps & {sourceOverride?:string}) {
     const [, force] = useState(0);
     const ref = useRef<HTMLDivElement>(null);
     const lastHtml = useRef<string | null>(null);
@@ -52,7 +52,7 @@ export function MarkdownPreview({ ctx }: CanvasNodeContentProps) {
         };
     }, []);
 
-    const source = (ctx.node.metadata?.content as string | undefined) || "";
+    const source = sourceOverride ?? ((ctx.node.metadata?.content as string | undefined) || "");
     const html = renderMarkdown(source);
 
     useEffect(() => {

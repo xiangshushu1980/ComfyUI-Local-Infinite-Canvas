@@ -245,7 +245,7 @@ export class DirectorTextRuns {
         return Promise.all(agents.map(async original=>{
             const formal=original.role==="script"&&!original.parentThreadId&&!original.archived&&currentTask;
             const target=currentTask?.id===original.revisionTaskId?(original.focusTarget??"script:overall"):"source:S";
-            const r={...original,...(original.role==="script"&&!original.parentThreadId?{responsibilities}:{}),...(formal?{operationStatus:"working",operationTargets:[...new Set([target,...original.operationTargets])],focusTarget:original.focusTarget??target,activity:original.status==="running"?original.activity:(target==="source:S"?"剧本分析":"剧本修订")+" · "+(formal.status==="waiting"?"等待执行":"正在提交成果")}:{})};
+            const r={...original,...(original.role==="script"&&!original.parentThreadId?{responsibilities,knowledgeVersion:latest?.ref}:{}),...(formal?{operationStatus:"working",operationTargets:[...new Set([target,...original.operationTargets])],focusTarget:original.focusTarget??target,activity:original.status==="running"?original.activity:(target==="source:S"?"剧本分析":"剧本修订")+" · "+(formal.status==="waiting"?"等待执行":"正在提交成果")}:{})};
             const taskId=r.revisionTaskId??r.deliveryTaskId??(r.execution?r.taskId:undefined);
             if(r.archived||r.parentThreadId||!taskId)return r;
             try{
@@ -450,6 +450,15 @@ export class DirectorTextRuns {
         const source=prior.role==="script"?await this.directorRead(input.projectId,"script/source"):null;
         const raw=source as {text?:string;sha256?:string;ref?:string}|null;
         const parsed=directorTextRequest.shape.scriptSource.safeParse(raw?{ref:"S@1",text:raw.text,sha256:raw.sha256}:undefined);
+        if(prior.role==="script"){
+            const tokens=[...input.prompt.matchAll(/(?:^|\s)@((?:N@[1-9][0-9]*:[A-Za-z][A-Za-z0-9.]*|S@1|MD-[A-Za-z0-9_-]+@[1-9][0-9]*))(?=$|[\s，。；、！？])/g)].map(m=>m[1]);
+            for(const token of new Set(tokens)){
+                const [ref,object]=token.split(":");
+                const read=await this.knowledgeRead(input.projectId,ref);
+                if(read.status!=="available")reject("REFERENCE_UNAVAILABLE");
+                if(object&&!scriptObjectView(scriptCandidateSchema.parse((read.result as {body:unknown}).body),object))reject("REFERENCE_UNAVAILABLE");
+            }
+        }
         return this.submit({projectId:prior.projectId,threadId:prior.threadId,runId:randomUUID(),groupId:prior.groupId,model:prior.model,role:prior.role,taskId:prior.taskId,expectedRunId:prior.runId,prompt:input.prompt,interactive:true,allowCanvas:true,...(parsed.success&&parsed.data?{scriptSource:parsed.data}:{})});
     }
     submit(input: Input): Promise<Run> {
@@ -600,6 +609,10 @@ export class DirectorTextRuns {
                             const base=await this.knowledgeRead(run.projectId,expectedKnowledge);
                             if(base.status!=="available")throw Error("knowledge parent unavailable");
                             const valid=applyScriptPatch({projectId:"bound",canvasId:run.projectId,...scriptSource},(base.result as {body:unknown}).body,patches);
+                            const latest=await this.directorRead(run.projectId,"script/latest") as {ref?:string}|null;
+                            if(latest?.ref!==expectedKnowledge)throw Error("父版已变化，请重新读取最新版本");
+                            if(JSON.stringify(valid)===JSON.stringify(scriptCandidateSchema.parse((base.result as {body:unknown}).body)))return {status:"unchanged",ref:expectedKnowledge};
+
                             signal.throwIfAborted();if(progress)progress.commitInProgress=true;
                             const submitted=await this.directorCommand(run,"script/revise",{groupId:run.groupId,model:run.model,sourceSha:scriptSource.sha256,expectedKnowledge,revision:{threadId:run.threadId,runId:run.runId,skillSha:run.skillSha,candidate:valid}});
                             const taskId=z.object({tasks:z.array(z.object({id:z.string()})).length(1)}).parse(submitted.result).tasks[0].id;
@@ -628,7 +641,7 @@ export class DirectorTextRuns {
             }:{};
             const agent = new ToolLoopAgent({
                 model: createOpenAI({ baseURL: baseURL.replace(/\/$/, ""), apiKey }).responses(run.model),
-                instructions: "你是当前作品的" + config.title + "（" + config.domain + "）。自动接续当前专业会话。上下文中已包含当前版本的 Skill 或原文工具结果时直接使用，不要重复调用；缺失或版本变化时才读取相应工具。正式任务只暂存；交互主会话仅在用户明确要求保存或修订时使用受控专业提交工具，Side Talk 不写权威知识。工具返回未确认、暂存或待处理时不得声称已保存。当前作品已由宿主绑定。" + (skill.agentsMarkdown?"\n"+skill.agentsMarkdown:"") + (run.interactive?"\n自然地与用户聊天；初始化信息是快照，工作进度和知识按需查询。"+"仅按用户明确要求创建独立文本草稿、调整画布布局、按明确节点 ID 删除画布视图或呈现已保存成果；普通讨论不修改画布。":(run.execution?"\n本次正式剧本任务必须调用 script_candidate_stage 提交完整结构化 N 候选。该工具只暂存；最终是否保存以系统回执为准。完成后用自然语言汇报，不要输出机器 JSON 代替工具交付。":"\n仅完成本次正式专业任务，遵守输出契约。")),
+                instructions: "你是当前作品的" + config.title + "（" + config.domain + "）。自动接续当前专业会话。上下文中已包含当前版本的 Skill 或原文工具结果时直接使用，不要重复调用；缺失或版本变化时才读取相应工具。正式任务只暂存；交互主会话仅在用户明确要求保存或修订时使用受控专业提交工具，Side Talk 不写权威知识。工具返回未确认、暂存或待处理时不得声称已保存。当前作品已由宿主绑定。" + (skill.agentsMarkdown?"\n"+skill.agentsMarkdown:"") + (run.interactive?"\n自然地与用户聊天；初始化信息是快照，工作进度和知识按需查询。用户消息 @N@版本:对象、@S@1、@MD-文档@版本 是固定引用，必须按该版本读取；历史只读，修订前重新查询最新父版，冲突请说明。"+"仅按用户明确要求创建独立文本草稿、调整画布布局、按明确节点 ID 删除画布视图或呈现已保存成果；普通讨论不修改画布。":(run.execution?"\n本次正式剧本任务必须调用 script_candidate_stage 提交完整结构化 N 候选。该工具只暂存；最终是否保存以系统回执为准。完成后用自然语言汇报，不要输出机器 JSON 代替工具交付。":"\n仅完成本次正式专业任务，遵守输出契约。")),
                 tools: { [config.skillTool]: tool({
                     description: "读取当前角色的专业 Skill；只读专业知识。",
                     inputSchema: z.object({ file: z.literal("SKILL.md") }),

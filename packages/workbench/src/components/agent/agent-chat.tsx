@@ -19,7 +19,8 @@ import { findGroupModel, useConfigStore } from "@workbench/stores/use-config-sto
 import { useAgentStore } from "@workbench/stores/use-agent-store";
 import { holdChatDraft, useAgentChatStore, refreshManagedChat, type ChatSubmission } from "@workbench/stores/use-agent-chat-store";
 import { createChatSubmission, sendAgentMessage } from "@workbench/services/api/agent-chat";
-import { sendProfessionalMessage, useProfessionalAgentStore, professionalAgentRoles, spawnProfessionalAgent } from "@workbench/stores/use-professional-agent-store";
+import { sendProfessionalMessage, useProfessionalAgentStore, professionalAgentRoles, spawnProfessionalAgent, stopProfessionalAgent, professionalNodeRef, readProfessionalDraft, writeProfessionalDraft, openProfessionalAgent } from "@workbench/stores/use-professional-agent-store";
+import { CanvasResourceMentionTextarea } from "../canvas/canvas-resource-mention-textarea";
 import { AgentChatSettings } from "./agent-chat-settings";
 import { AgentChatImages } from "./agent-chat-images";
 import { useAgentImages } from "./use-agent-images";
@@ -50,7 +51,9 @@ export function AgentChat() {
     const professional=useProfessionalAgentStore(s=>s.projectId===projectId?s.agents.find(a=>a.threadId===threadId):undefined);
     const submittingProfessional=useProfessionalAgentStore(s=>!!threadId&&s.pending.includes(threadId));
     const managed = Boolean(thread?.managedRole||professional);
-    const managedBusy=professional?.status==="running"||submittingProfessional;
+    const managedBusy=professional?.status==="running"||professional?.operationStatus==="working"||submittingProfessional;
+    const canvasContext=useAgentStore(s=>s.canvasContext);
+    const main=useProfessionalAgentStore(s=>s.agents.find(a=>a.role==="script"&&!a.parentThreadId&&!a.archived));
     const storageError = useAgentChatStore((state) => state.storageError);
     const threadLocked = useAgentChatStore((state) => state.receiving.has(threadId) || state.deletions.has(threadId));
     const run = useAgentChatStore((state) => state.run);
@@ -62,6 +65,39 @@ export function AgentChat() {
     const fileRef = useRef<HTMLInputElement>(null);
     const activeImagePreview = useRef<(() => void) | null>(null);
     const [prompt, setPrompt] = useState("");
+    const [handoff,setHandoff]=useState("");
+    const [handoffStatus,setHandoffStatus]=useState("");
+    const [handoffBusy,setHandoffBusy]=useState(false);
+    const snapshot=canvasContext?.snapshot.projectId===projectId?canvasContext.snapshot:undefined;
+    const selectedRefs=(snapshot?.nodes??[]).filter(n=>snapshot?.selectedNodeIds.includes(n.id)).map(professionalNodeRef).filter((r):r is string=>!!r);
+    const references=useMemo(()=>{
+        if(!canvasContext||canvasContext.snapshot.projectId!==projectId)return [];
+        const entries=new Map<string,{ref:string;title:string}>();
+        for(const n of canvasContext.snapshot.nodes){const ref=professionalNodeRef(n);if(ref)entries.set(ref,{ref,title:n.title});}
+        for(const o of main?.responsibilities??[]){
+            const ref=o.target.startsWith("script:")&&main?.knowledgeVersion?main.knowledgeVersion+":"+o.target.slice(7):o.target.startsWith("document:")?o.ref:undefined;
+            if(ref&&!entries.has(ref))entries.set(ref,{ref,title:o.label});
+        }
+        return [...entries.values()].map(x=>({id:x.ref,nodeId:x.ref,kind:"text" as const,label:"@"+x.ref,title:x.title,signal:canvasContext.signal,active:true}));
+    },[canvasContext,projectId,main?.responsibilities,main?.knowledgeVersion]);
+    const handoffKey="professional-handoff:"+projectId+":"+threadId;
+    useEffect(()=>{setHandoff(localStorage.getItem(handoffKey)??"");setHandoffStatus("");},[handoffKey]);
+    useEffect(()=>{
+        const receive=(e:Event)=>{const d=(e as CustomEvent).detail;if(d?.projectId===projectId&&d.threadId===threadId)setPrompt(d.text);};
+        window.addEventListener("canvas-lab:professional-draft",receive);
+        return()=>window.removeEventListener("canvas-lab:professional-draft",receive);
+    },[projectId,threadId]);
+    const updateManagedPrompt=(text:string)=>{setPrompt(text);if(threadId)writeProfessionalDraft(projectId,threadId,text);};
+    const transfer=async()=>{
+        if(!professional?.parentThreadId||!main||!handoff.trim()||handoffBusy)return;
+        const current=handoff.trim();
+        if(main.status==="running"||main.operationStatus==="working"){setHandoffStatus("主会话忙，内容已保留，空闲后可发送");return;}
+        setHandoffBusy(true);
+        try{await sendProfessionalMessage(projectId,main.threadId,current,true);localStorage.removeItem(handoffKey);setHandoff("");setHandoffStatus("已由主会话接收（不代表已保存成果）");}
+        catch(e){setHandoffStatus("未确认："+(e instanceof Error?e.message:String(e)));}
+        finally{setHandoffBusy(false);}
+    };
+
     const pending = useRef<ChatSubmission | undefined>(undefined);
     const [notice, setNotice] = useState<{ threadId?: string; text: string }>();
     const saveError = notice?.threadId === draftThread ? notice?.text : undefined;
@@ -113,7 +149,7 @@ export function AgentChat() {
     useLayoutEffect(() => {
         pending.current = undefined;
         setNotice((current) => current?.threadId === draftThread ? current : undefined);
-        setPrompt("");
+        setPrompt(threadId?readProfessionalDraft(projectId,threadId):"");
     }, [projectId, draftThread]);
 
     const send = () => {
@@ -122,7 +158,7 @@ export function AgentChat() {
             if(!threadId||!professional||professional.archived||!prompt.trim()||managedBusy)return;
             const text=prompt;
             setNotice(undefined);
-            void sendProfessionalMessage(projectId,threadId,text,true).then(()=>setPrompt(p=>p===text?"":p)).catch(e=>setNotice({threadId:draftThread,text:e instanceof Error?e.message:"发送未确认"}));
+            void sendProfessionalMessage(projectId,threadId,text,true).then(()=>{if(readProfessionalDraft(projectId,threadId)===text)writeProfessionalDraft(projectId,threadId,"");setPrompt(p=>p===text?"":p);}).catch(e=>setNotice({threadId:draftThread,text:e instanceof Error?e.message:"发送未确认"}));
             return;
         }
         if ((!prompt && !images.length) || busy || adding || !ready || history.run || history.receiving.has(threadId) || history.deletions.has(threadId) || history.activeThreadIds[projectId] !== threadId) return;
@@ -212,10 +248,12 @@ export function AgentChat() {
                 ) : null}
                 {imageError || adding ? <p role="status" className="mb-2 text-xs" style={{ color: theme.node.muted }}>{adding ? "正在添加图片…" : imageError}</p> : null}
                 {managed ? <div className="rounded-2xl border px-3 pb-2 pt-2" style={{borderColor:theme.node.stroke}}>
-                    <Textarea className="agent-chat-input" rows={3} readOnly={Boolean(professional?.archived)} value={prompt} onChange={e=>setPrompt(e.target.value)} placeholder={professional?.archived?"历史会话（只读）":professional?.parentThreadId?"在此 Side Talk 聊天或提出子任务…":"与当前专业 Agent 对话…"} aria-label="聊天内容" onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();send();}}}/>
+                    {professional?.role==="script"&&selectedRefs.length&&!professional.archived?<button className="mb-1 text-xs underline" onClick={()=>updateManagedPrompt(prompt+" "+[...new Set(selectedRefs)].map(r=>"@"+r).join(" ")+" ")}>引用选中节点（{selectedRefs.length}）</button>:null}
+                    <CanvasResourceMentionTextarea className="agent-chat-input w-full resize-none bg-transparent" rows={3} readOnly={Boolean(professional?.archived)} value={prompt} onChange={updateManagedPrompt} references={professional?.role==="script"?references:[]} placeholder={professional?.archived?"历史会话（只读）":"输入 @ 引用节点或短号，提出问题…"} aria-label="聊天内容" onSubmit={send}/>
+                    {professional?.parentThreadId&&professional.role==="script"&&!professional.archived?<details className="mt-2 text-xs"><summary>转交主会话</summary><Textarea rows={3} value={handoff} onChange={e=>{setHandoff(e.target.value);localStorage.setItem(handoffKey,e.target.value);}} placeholder="填写明确任务、@版本:对象及依据；不合并聊天记录" aria-label="转交任务"/><button className="mt-1 underline" onClick={()=>{const v=[...new Set(selectedRefs)].map(r=>"@"+r).join(" ");setHandoff(handoff+" "+v+" ");localStorage.setItem(handoffKey,handoff+" "+v+" ");}}>加入选中引用</button><button className="ml-2 underline disabled:opacity-40" disabled={!handoff.trim()||!main||handoffBusy} onClick={()=>void transfer()}>发送至主会话</button>{handoffStatus?<p role="status">{handoffStatus}</p>:handoff?<p role="status">未发送 · 草稿已保留</p>:null}</details>:null}
                     <div className="mt-2 flex items-center gap-2">
                         <span className="text-xs opacity-60">{professional?.parentThreadId?"Side Talk":"专业主会话"}</span>
-                        <div className="flex-1"/><Button type="button" variant="ghost" size="icon-sm" className="agent-panel-action" aria-label="发送消息" disabled={managedBusy||!professional||professional.archived||!prompt.trim()} onClick={send}><ArrowUp className="size-4"/></Button>
+                        <div className="flex-1"/>{professional?.canStop?<Button type="button" variant="ghost" size="icon-sm" aria-label="停止当前轮" onClick={()=>void stopProfessionalAgent(professional)}><Square className="size-4"/></Button>:null}<Button type="button" variant="ghost" size="icon-sm" className="agent-panel-action" aria-label="发送消息" disabled={managedBusy||!professional||professional.archived||!prompt.trim()} onClick={send}><ArrowUp className="size-4"/></Button>
                     </div>
                 </div> : <div className="rounded-2xl border px-3 pb-2 pt-2" style={{ borderColor: theme.node.stroke }} onDragOver={(event) => { if (event.dataTransfer.types.includes("Files")) { event.preventDefault(); event.stopPropagation(); } }} onDrop={(event) => { if (event.dataTransfer.files.length) { event.preventDefault(); event.stopPropagation(); void addImages(Array.from(event.dataTransfer.files)); } }} onPaste={(event) => { const files = Array.from(event.clipboardData.files).filter((file) => file.type.startsWith("image/")); if (files.length) { event.preventDefault(); event.stopPropagation(); void addImages(files); } }}>
                     {images.length ? <AgentChatImages key={`${projectId}:${threadId}`} images={images} activePreview={activeImagePreview} onRemove={removeImage} removeDisabled={saving} /> : null}

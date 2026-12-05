@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Bot, GitBranch, LoaderCircle, Plus, Crosshair, Layers, Square } from "lucide-react";
-import { openProfessionalAgent, professionalAgentRoles, refreshProfessionalAgents, resetProfessionalAgents, spawnProfessionalAgent, stopProfessionalAgent, useProfessionalAgentStore, type ProfessionalAgent, type ProfessionalRole } from "@workbench/stores/use-professional-agent-store";
+import { openProfessionalAgent, professionalAgentRoles, refreshProfessionalAgents, resetProfessionalAgents, spawnProfessionalAgent, stopProfessionalAgent, openNodeQuestion, useProfessionalAgentStore, type ProfessionalAgent, type ProfessionalRole } from "@workbench/stores/use-professional-agent-store";
 import { useThemeStore } from "@workbench/stores/use-theme-store";
 import { canvasThemes } from "@workbench/lib/canvas-theme";
 import {projectionIdentity} from "@infinite-canvas/shared/canvas/ops/projection";
@@ -29,7 +29,7 @@ export function ProfessionalSpawnMenu({projectId,onClose}:{projectId:string;onCl
         })}
     </div>;
 }
-function AgentNPC({agent,all,nodes,expanded,onToggle,onFocus,notice}:{agent:ProfessionalAgent;all:ProfessionalAgent[];nodes:CanvasNodeData[];expanded:string[];onToggle:(id:string)=>void;onFocus:(id:string)=>void;notice?:Notice}){
+function AgentNPC({agent,all,nodes,expanded,onToggle,onFocus,onOwnedFocus,notice}:{agent:ProfessionalAgent;all:ProfessionalAgent[];nodes:CanvasNodeData[];expanded:string[];onToggle:(id:string)=>void;onFocus:(id:string)=>void;onOwnedFocus:(id:string)=>void;notice?:Notice}){
     const targets=activeNodes(agent,nodes),shown=expanded.includes(agent.threadId),busy=working(agent);
     const ownedShown=expanded.includes("owned:"+agent.threadId);
     const actual=busy?(agent.operationTargets??[]):[];
@@ -58,17 +58,19 @@ function AgentNPC({agent,all,nodes,expanded,onToggle,onFocus,notice}:{agent:Prof
         {shown&&actual.length?<div className="mt-1 max-h-40 overflow-y-auto rounded-md border p-1 shadow-sm" style={{background:theme.node.panel,borderColor:theme.node.stroke,color:theme.node.text}}>{targets.map(n=><button key={n.id} type="button" title={n.title} className="block w-full truncate rounded px-2 py-1 text-left text-xs hover:bg-black/5 dark:hover:bg-white/10" onClick={()=>onFocus(n.id)}>{n.title}</button>)}{missing.map((r,i)=><p key={r} className="px-2 py-1 text-xs opacity-70">{shortTarget(r)} · 未呈现</p>)}</div>:null}
         {ownedShown?<div className="mt-1 max-h-48 overflow-y-auto rounded-md border p-1 shadow-sm" style={{background:theme.node.panel,borderColor:theme.node.stroke,color:theme.node.text}}>
             <p className="px-2 py-1 text-xs font-semibold">负责对象</p>
-            {agent.responsibilities===undefined?<p className="px-2 py-1 text-xs">状态未确认</p>:agent.responsibilities.length===0?<p className="px-2 py-1 text-xs">尚无专业成果</p>:agent.responsibilities.map(o=>{const n=nodes.find(x=>projectionIdentity(x)===o.target);return <button key={o.target} className="block w-full truncate rounded px-2 py-1 text-left text-xs disabled:opacity-60" disabled={!n} onClick={()=>n&&onFocus(n.id)}>{o.ref} · {o.label}{!n?" · 未呈现":""}</button>;})}
+            {agent.responsibilities===undefined?<p className="px-2 py-1 text-xs">状态未确认</p>:agent.responsibilities.length===0?<p className="px-2 py-1 text-xs">尚无专业成果</p>:agent.responsibilities.map(o=>{const ref=o.target.startsWith("script:")&&agent.knowledgeVersion?agent.knowledgeVersion+":"+o.target.slice(7):o.ref;const n=nodes.find(x=>projectionIdentity(x)===o.target&&x.metadata?.projectionStatus!=="absent"&&x.metadata?.projectionVersion===(o.target.startsWith("script:")?agent.knowledgeVersion:o.ref));return <button key={o.target} className="block w-full truncate rounded px-2 py-1 text-left text-xs hover:bg-black/5 dark:hover:bg-white/10" title={n?"定位负责对象":"引用未呈现对象，打开 Side Talk"} onClick={()=>n?onOwnedFocus(n.id):void openNodeQuestion(agent.projectId,[ref]).catch(()=>{})}>{o.ref} · {o.label}{!n?" · 未呈现":""}</button>;})}
         </div>:null}
-        {branches.map(b=><AgentNPC key={b.threadId} agent={b} all={all} nodes={nodes} expanded={expanded} onToggle={onToggle} onFocus={onFocus}/>)}
+        {branches.map(b=><AgentNPC key={b.threadId} agent={b} all={all} nodes={nodes} expanded={expanded} onToggle={onToggle} onFocus={onFocus} onOwnedFocus={onOwnedFocus}/>)}
     </div>;
 }
 export function ProfessionalAgentLayer({projectId,nodes,viewport,size,onFocus}:LayerProps){
     const {agents,error,available}=useProfessionalAgentStore();
-    const [expanded,setExpanded]=useState<string[]>([]),[notice,setNotice]=useState<Notice>();
+    const [ownedId,setOwnedId]=useState<string>(),[expanded,setExpanded]=useState<string[]>([]),[notice,setNotice]=useState<Notice>();
     useEffect(()=>{
-        resetProfessionalAgents(projectId);setExpanded([]);setNotice(undefined);
+        resetProfessionalAgents(projectId);setExpanded([]);setNotice(undefined);setOwnedId(undefined);
         let active=true,busy=false;
+        const question=(event:Event)=>{const d=(event as CustomEvent).detail;if(d?.projectId===projectId&&Array.isArray(d.refs)&&d.refs.every((r:unknown)=>typeof r==="string"))void openNodeQuestion(projectId,d.refs).catch(e=>setNotice({role:"script",message:String(e.message??e)}));};
+        window.addEventListener("canvas-lab:professional-question",question);
         const receive=(event:Event)=>{const d=(event as CustomEvent).detail;if(d?.projectId===projectId&&Object.hasOwn(professionalAgentRoles,d.role)&&typeof d.message==="string")setNotice({role:d.role,message:d.message});};
         window.addEventListener("canvas-lab:professional-notice",receive);
         const poll=async()=>{
@@ -77,14 +79,14 @@ export function ProfessionalAgentLayer({projectId,nodes,viewport,size,onFocus}:L
             finally{busy=false;}
         };
         void poll();const timer=setInterval(()=>void poll(),1500);
-        return ()=>{active=false;clearInterval(timer);window.removeEventListener("canvas-lab:professional-notice",receive);if(useProfessionalAgentStore.getState().projectId===projectId)resetProfessionalAgents("");};
+        return ()=>{active=false;clearInterval(timer);window.removeEventListener("canvas-lab:professional-notice",receive);window.removeEventListener("canvas-lab:professional-question",question);if(useProfessionalAgentStore.getState().projectId===projectId)resetProfessionalAgents("");};
     },[projectId]);
     useEffect(()=>{
         if(notice&&agents.some(a=>a.role===notice.role&&!a.parentThreadId&&working(a)))setNotice(undefined);
     },[agents,notice]);
     useEffect(()=>{setExpanded(v=>v.filter(id=>agents.some(a=>id==="owned:"+a.threadId||a.threadId===id&&working(a))));},[agents]);
     const current=agents.filter(a=>!a.archived);
-    const highlighted=current.flatMap(a=>expanded.includes("owned:"+a.threadId)?nodes.filter(n=>a.responsibilities?.some(o=>o.target===projectionIdentity(n))).map(n=>({a,n})):[]);
+    const highlighted=current.flatMap(a=>expanded.includes("owned:"+a.threadId)?nodes.filter(n=>n.id===ownedId&&a.responsibilities?.some(o=>o.target===projectionIdentity(n))).map(n=>({a,n})):[]);
     const placements=current.flatMap(a=>{
         const targets=activeNodes(a,nodes);
         const anchor=targets.find(n=>n.id===a.focusTarget||projectionIdentity(n)===a.focusTarget)??targets[0];
@@ -99,7 +101,7 @@ export function ProfessionalAgentLayer({projectId,nodes,viewport,size,onFocus}:L
     const dock=current.filter(a=>!attached.has(a.threadId)&&!a.parentThreadId);
     const unattached=current.filter(a=>!attached.has(a.threadId));
     const toggle=(id:string)=>setExpanded(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
-    const render=(a:ProfessionalAgent)=><AgentNPC key={a.threadId} agent={a} all={unattached} nodes={nodes} expanded={expanded} onToggle={toggle} onFocus={onFocus} notice={notice}/>;
+    const render=(a:ProfessionalAgent)=><AgentNPC key={a.threadId} agent={a} all={unattached} nodes={nodes} expanded={expanded} onToggle={toggle} onFocus={onFocus} onOwnedFocus={id=>{setOwnedId(id);onFocus(id);}} notice={notice}/>;
     if(!current.length&&!error&&!notice)return null;
     return <div className="absolute inset-0 z-40 pointer-events-none" aria-label="Agent 活动层">
         {current.filter(a=>expanded.includes(a.threadId)).flatMap(a=>activeNodes(a,nodes).map(n=><div key={a.threadId+":"+n.id} data-agent-target={n.id} className="absolute rounded-md border-2 pointer-events-none" style={{left:viewport.x+n.position.x*viewport.k-4,top:viewport.y+n.position.y*viewport.k-4,width:n.width*viewport.k+8,height:n.height*viewport.k+8,borderColor:professionalAgentRoles[a.role].color,boxShadow:"0 0 12px "+professionalAgentRoles[a.role].color+"80"}}/>))}

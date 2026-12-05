@@ -60,7 +60,7 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
         }catch(e){if(!ctx.signal.aborted)window.dispatchEvent(new CustomEvent("canvas-lab:professional-notice",{detail:{projectId:canvas.projectId,role:"script",message:e instanceof Error?e.message:"提交未确认，请核对任务"}}));}
         finally{pending.current=false;if(!ctx.signal.aborted)setBusy(false);}
     };
-    return <button type="button" className={button} aria-label="小说 Process" disabled={busy||!status||unresolved(status)||mainRunning} onClick={()=>void start()}>▶ Process</button>;
+    return <>{canvas.getNodes().find(n=>n.id===id)?.metadata?.war170SourceRef==="S@1"?<button type="button" className={button} onClick={()=>window.dispatchEvent(new CustomEvent("canvas-lab:professional-question",{detail:{projectId:canvas.projectId,refs:["S@1"]}}))}>问剧本 Agent</button>:null}<button type="button" className={button} aria-label="小说 Process" disabled={busy||!status||unresolved(status)||mainRunning} onClick={()=>void start()}>▶ Process</button></>;
 }
 function ProjectionControls({ctx,canvas,target}:PluginMenuItemContentProps){
     const id=target.location==="canvas.nodeToolbar"?target.nodeId:"",node=canvas.getNodes().find(n=>n.id===id);
@@ -85,7 +85,7 @@ function ProjectionControls({ctx,canvas,target}:PluginMenuItemContentProps){
     const expanded=summary?.metadata?.scriptExpandedChapters as string[]|undefined;
     const isChapter=typeof businessRef==="string"&&/^(?:CH|C)[1-9][0-9]*$/.test(businessRef);
     const branchOpen=businessRef==="overall"?!!summary?.metadata?.projectionExpanded:!!expanded?.includes(String(businessRef));
-    return <>{!doc&&(businessRef==="overall"||isChapter)?<button className={button} type="button" disabled={busy} onClick={()=>void run(version||undefined,{ref:String(businessRef),action:branchOpen?"collapse":"expand"})}>{branchOpen?"收合":"展开"}{businessRef==="overall"?"章节":"场次"}</button>:null}<select aria-label={doc?"文档呈现版本":"剧本呈现版本"} title="选择任意版本（含当前版本）即可重新呈现，不修改权威数据" className="mx-1 h-8 rounded border px-1 text-xs" disabled={busy} value="" onChange={e=>void run(e.target.value==="latest"?doc:e.target.value)}>
+    return <><button type="button" className={button} disabled={!version||node?.metadata?.projectionStatus==="absent"} onClick={()=>window.dispatchEvent(new CustomEvent("canvas-lab:professional-question",{detail:{projectId:canvas.projectId,refs:[doc?version:version+":"+businessRef]}}))}>问剧本 Agent</button>{!doc&&(businessRef==="overall"||isChapter)?<button className={button} type="button" disabled={busy} onClick={()=>void run(version||undefined,{ref:String(businessRef),action:branchOpen?"collapse":"expand"})}>{branchOpen?"收合":"展开"}{businessRef==="overall"?"章节":"场次"}</button>:null}<select aria-label={doc?"文档呈现版本":"剧本呈现版本"} title="选择任意版本（含当前版本）即可重新呈现，不修改权威数据" className="mx-1 h-8 rounded border px-1 text-xs" disabled={busy} value="" onChange={e=>void run(e.target.value==="latest"?doc:e.target.value)}>
         <option value="" disabled>{version||"版本"} ▾</option>
         <option value="latest">最新版本</option>
         {!versions.includes(version)&&version?<option value={version}>{version}</option>:null}

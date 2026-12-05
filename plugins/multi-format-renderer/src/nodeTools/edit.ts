@@ -7,7 +7,7 @@ import { formats, formatOf } from "../nodes/format";
 export const toggleEdit: NodeToolContribution = {
     resolve: (ctx) => {
         const { node } = ctx;
-        if (node.type !== renderer.type) return null;
+        if (node.type !== renderer.type || node.metadata?.war170Projection || (node.metadata?.businessProjection && node.metadata?.businessProjection!=="source:S") || node.metadata?.war170SourceRef==="S@1") return null;
         const editing = Boolean(node.metadata?.editing);
         return {
             title: editing ? "预览渲染结果" : `编辑 ${formats[formatOf(node)]} 源码`,

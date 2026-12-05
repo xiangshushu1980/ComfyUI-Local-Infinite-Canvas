@@ -28,7 +28,7 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         chapters:[{ref:"NewC1",title:"fixture",function:"fixture",scenes:["NewS1"]}],
         scenes:[{ref:"NewS1",chapter:"NewC1",title:"fixture",location:"fixture",seconds:10,goal:"fixture",conflict:"fixture",turn:"fixture",inState:"fixture",outState:"fixture",continuity:"fixture",evidence:[{quote:text,start:0,end:text.length}]}],
         events:[{ref:"NewE1",kind:"fact",text:"fixture",scene:"NewS1",causes:[],evidence:[{quote:text,start:0,end:text.length}]}],reveal:[],gaps:[],analysis:[]};
-    let phase:"formal"|"missing"|"revision"|"markdown"|"side"="formal",step=0,requests=0,connected=false;
+    let phase:"formal"|"missing"|"revision"|"noop"|"markdown"|"side"|"stop"|"resume"="formal",step=0,requests=0,connected=false;
     let runs:DirectorTextRuns|undefined,service:DirectorRuntime|undefined;
     const presentCalls:unknown[]=[];
     const payloads:any[]=[];
@@ -41,8 +41,8 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
             if(index===0){name="script_skill";args={file:"SKILL.md"};}
             if(index===1){name="script_source";args={ref:"S@1"};}
             if(index===2||index===3){name="script_candidate_stage";args={candidate:(({role,domain,sourceRef,sourceSha,approved,...body})=>body)(candidate)};}
-        }else if(phase==="revision"&&index===0){
-            name="script_candidate_revise";args={expectedKnowledge:"N@1",patches:[{kind:"overall",changes:{theme:"revised"}}]};
+        }else if((phase==="revision"||phase==="noop")&&index===0){
+            name="script_candidate_revise";args={expectedKnowledge:phase==="noop"?"N@2":"N@1",patches:[{kind:"overall",changes:{theme:"revised"}}]};
         }
         if(phase==="markdown"){
             if(index===0){name="knowledge_catalog";args={};}
@@ -50,6 +50,8 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
             if(index===2||index===3){name="knowledge_document_save";args={documentId:"MD-New",expectedParent:null,title:"note",markdown:"# Revision note",sources:[{ref:"S@1"}],status:"working"};}
             if(index===4){name="knowledge_read";args={ref:"MD-1@1"};}
         }
+        if(phase==="stop")await new Promise(r=>setTimeout(r,600));
+        if(phase==="resume"&&index===0){name="script_candidate_stage";args={candidate:(({role,domain,sourceRef,sourceSha,approved,...body})=>body)(candidate)};}
         res.writeHead(200,{"content-type":"text/event-stream","cache-control":"no-cache"});
         const send=(event:object)=>res.write("data: "+JSON.stringify(event)+"\n\n");
         send({type:"response.created",response:{id:"resp_"+seq,created_at:Math.floor(Date.now()/1000),model:"gpt-6-luna"}});
@@ -110,6 +112,14 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         assert.equal(requests-countAfterFormal,2);
         assert.match((await runs.listAgents(canvasId))[0].activity!,/已保存 N@2/);
         await until(async()=>{await runs!.listAgents(canvasId);return presentCalls.some(x=>(x as any).ref==="N@2")?true:undefined;});
+        phase="noop";step=0;
+        const countBeforeNoop=requests;
+        await assert.rejects(runs.chat({projectId:canvasId,threadId,prompt:"@N@2:SC999 核对"}),/REFERENCE_UNAVAILABLE/);
+        assert.equal(requests,countBeforeNoop);
+        await runs.chat({projectId:canvasId,threadId,prompt:"@N@1:SC1 主题无需变化，核对后保存。"});
+        await until(async()=>{const r=await runs!.read(canvasId,threadId);if(r.status==="failed")throw Error(r.error);return r.status==="completed"?r:undefined;});
+        assert.equal(service.readScriptCandidate("N@3"),null);
+        assert.match(JSON.stringify((await storage.read<ArchiveThread>("chats",threadId))!.value!.items.at(-2)),/unchanged/);
         phase="markdown";step=0;
         await runs.chat({projectId:canvasId,threadId,prompt:"请读目录及 N@2，保存专业 Markdown 笔记。"});
         await until(async()=>{const r=await runs!.read(canvasId,threadId);if(r.status==="failed")throw Error(r.error);return r.status==="completed"?r:undefined;});
@@ -124,10 +134,22 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         const names=payloads.at(-1).tools.flatMap((x:any)=>x.tools??[]).map((x:any)=>x.name);
         assert.ok(!names.includes("script_candidate_revise")&&!names.includes("knowledge_document_save")&&!names.includes("script_candidate_stage"));
         assert.ok(names.includes("script_present")&&names.includes("canvas_create_text_nodes"));
-        phase="missing";step=0;
-        const bad=service.startScriptAnalysis({...cmd,commandId:"missing",expectedKnowledge:"N@2"});
-        await until(async()=>service!.snapshot().tasks.find(t=>t.id===bad.tasks[0].id&&t.status==="failed"));
+        phase="stop";step=0;
+        const stopping=service.startScriptAnalysis({...cmd,commandId:"stop-formal",expectedKnowledge:"N@2"});
+        const active=await until(async()=>{const r=await runs!.read(canvasId,threadId);return r.status==="running"&&r.taskId===stopping.tasks[0].id?r:undefined;});
+        assert.equal((await runs.stop({projectId:canvasId,threadId,expectedRunId:active.runId})).status,"stop_requested");
+        await until(async()=>service!.snapshot().tasks.find(t=>t.id===stopping.tasks[0].id&&t.status==="failed"));
         assert.equal(service.readScriptCandidate("N@3"),null);
+        assert.equal((await runs.read(canvasId,threadId)).error,"USER_STOPPED");
+        // Retry as a fresh formal task, preserving the old source/knowledge; no silent replay.
+        phase="resume";step=0;
+        const retry=service.startScriptAnalysis({...cmd,commandId:"resume-formal",expectedKnowledge:"N@2"});
+        await until(async()=>{const r=service!.scriptReceipt(String(retry.tasks[0].id));if(r.status==="failed")throw Error(JSON.stringify(await runs!.read(canvasId,threadId)));return r.status==="committed"?r:undefined;});
+        assert.equal(service.readScriptCandidate("N@3")?.candidate.scenes.length,1);
+        phase="missing";step=0;
+        const bad=service.startScriptAnalysis({...cmd,commandId:"missing",expectedKnowledge:"N@3"});
+        await until(async()=>service!.snapshot().tasks.find(t=>t.id===bad.tasks[0].id&&t.status==="failed"));
+        assert.equal(service.readScriptCandidate("N@4"),null);
         const beforeCatalog=service.knowledgeCatalog();
         const beforeManage=requests;
         const current=await runs.read(canvasId,threadId);
@@ -139,7 +161,7 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         assert.equal(service.readKnowledge("MD-1@1")?.body,"# Revision note");
         const newMain=(await storage.read<ArchiveThread>("chats",threadId))!.value!;
         assert.doesNotMatch(JSON.stringify(newMain.items),/讨论，不保存|请修改主题|请读目录/);
-        assert.match(JSON.stringify(newMain.contextMessages),/N@2/);
+        assert.match(JSON.stringify(newMain.contextMessages),/N@3/);
         assert.equal(requests,beforeManage);
 
     }finally{await service?.stop();await runs?.close();await Promise.all([close(model),close(host),close(domain)]);await storage.close();await rm(root,{recursive:true,force:true});}

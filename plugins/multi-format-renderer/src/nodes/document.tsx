@@ -31,7 +31,7 @@ function DocumentContent({ ctx }: CanvasNodeContentProps) {
     const content = (ctx.node.metadata?.content as string | undefined) || "";
     if (ctx.node.metadata?.status === "loading") return <p role="status">正在生成…</p>;
     if (ctx.node.metadata?.status === "error") return <p>内容未生成，请重试。</p>;
-    if (ctx.node.metadata?.editing) {
+    if (ctx.node.metadata?.editing && !ctx.node.metadata?.war170Projection && !(ctx.node.metadata?.businessProjection && ctx.node.metadata?.businessProjection!=="source:S") && ctx.node.metadata?.war170SourceRef!=="S@1") {
         const editor = format === "html" ? <HtmlEditor ctx={ctx} value={content} /> : format === "markdown" ? <MarkdownEditor ctx={ctx} /> : <SvgEditor ctx={ctx} />;
         return (
             <div style={{ display: "flex", flexDirection: "column", height: "100%", width: "100%", overflow: "hidden", borderRadius: 16, background: ctx.theme.node.fill, border: `1px solid ${ctx.theme.node.stroke}`, boxSizing: "border-box" }}>

@@ -13,7 +13,7 @@ export const professionalAgentRoles={
 export type ProfessionalAgent={
     projectId:string;threadId:string;runId:string;role:ProfessionalRole;parentThreadId?:string;
     title?:string;archived?:boolean;model:string;groupId:string;status:"idle"|"running"|"completed"|"failed"|"interrupted";
-    canStop?:boolean;responsibilities?:{ref:string;label:string;target:string}[];operationStatus?:"working";operationTargets?:string[];focusTarget?:string;activity?:string;error?:string;liveItems?:AgentChatItem[];startedAt:number;finishedAt?:number;
+    knowledgeVersion?:string;canStop?:boolean;responsibilities?:{ref:string;label:string;target:string}[];operationStatus?:"working";operationTargets?:string[];focusTarget?:string;activity?:string;error?:string;liveItems?:AgentChatItem[];startedAt:number;finishedAt?:number;
 };
 type State={projectId:string;available:boolean;agents:ProfessionalAgent[];pending:string[];error:string;};
 export const useProfessionalAgentStore=create<State>(()=>({projectId:"",available:false,agents:[],pending:[],error:""}));
@@ -23,6 +23,7 @@ const errors:Record<string,string>={
     MAIN_THREAD_REQUIRED:"请从当前主对话开启 Side Talk。",
     ARCHIVED_THREAD:"这段历史对话已归档。",
     DELIVERY_PENDING:"专业任务成果尚未确认保存，请稍后再管理对话。",
+    REFERENCE_UNAVAILABLE:"引用对象或版本不存在，请重新选择。",
     RUN_NOT_STOPPABLE:"当前执行已结束或不可停止。",
     THREAD_BUSY:"该 Agent 正在工作，请等待或开启 Side Talk。",
     TEXT_SLOTS_BUSY:"当前执行槽已满，可稍后发送。",
@@ -80,7 +81,7 @@ export async function spawnProfessionalAgent(projectId:string,role:ProfessionalR
 }
 export async function sendProfessionalMessage(projectId:string,threadId:string,prompt:string,allowCanvas:boolean){
     const current=store.getState();
-    if(current.projectId!==projectId||current.pending.includes(threadId))throw Error("会话正在提交");
+    if(current.projectId!==projectId||current.pending.includes(threadId)||current.agents.some(a=>a.threadId===threadId&&(a.status==="running"||a.operationStatus==="working")))throw Error("会话正在工作或结算");
     store.setState({pending:[...current.pending,threadId],error:""});
     try{
         await useCanvasStore.getState().flush(projectId);
@@ -110,4 +111,30 @@ export async function stopProfessionalAgent(agent:ProfessionalAgent){
     if(store.getState().projectId!==agent.projectId||!agent.canStop)return;
     try{await request(base+"/stop",{projectId:agent.projectId,threadId:agent.threadId,expectedRunId:agent.runId});await refreshProfessionalAgents(agent.projectId);}
     catch(error){if(store.getState().projectId===agent.projectId)store.setState({error:error instanceof Error?error.message:"停止未确认"});}
+}
+
+// Draft only: no automatic model invocation when a node is selected.
+export function professionalNodeRef(node:{metadata?:Record<string,unknown>}):string|undefined{
+ const m=node.metadata;
+ if(!m||m.projectionStatus==="absent")return;
+ const v=String(m.projectionVersion??m.war170Knowledge??"");
+ if(m.war170SourceRef==="S@1")return "S@1";
+ if(/^N@[1-9][0-9]*$/.test(v)&&typeof m.war170Projection==="string")return v+":"+m.war170Projection;
+ if(/^MD-[A-Za-z0-9_-]+@[1-9][0-9]*$/.test(v))return v;
+}
+const draftKey=(projectId:string,threadId:string)=>"professional-draft:"+projectId+":"+threadId;
+export function readProfessionalDraft(projectId:string,threadId:string){return localStorage.getItem(draftKey(projectId,threadId))??"";}
+export function writeProfessionalDraft(projectId:string,threadId:string,text:string){
+ if(text)localStorage.setItem(draftKey(projectId,threadId),text);else localStorage.removeItem(draftKey(projectId,threadId));
+}
+export async function openNodeQuestion(projectId:string,refs:string[]){
+ if(store.getState().projectId!==projectId||!refs.length)return;
+ let main=store.getState().agents.find(a=>a.role==="script"&&!a.parentThreadId&&!a.archived);
+ if(!main)main=await spawnProfessionalAgent(projectId,"script");
+ if(!main)throw Error("主会话未确认");
+ const branch=await spawnProfessionalAgent(projectId,"script",main.threadId);
+ if(!branch)throw Error("Side Talk 未确认");
+ const draft=refs.map(r=>"@"+r).join(" ")+" ";
+ writeProfessionalDraft(projectId,branch.threadId,draft);
+ window.dispatchEvent(new CustomEvent("canvas-lab:professional-draft",{detail:{projectId,threadId:branch.threadId,text:draft}}));
 }
