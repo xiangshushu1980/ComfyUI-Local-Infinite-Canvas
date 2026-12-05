@@ -581,9 +581,9 @@ export class DirectorTextRuns {
                 knowledge_read:tool({description:"按精确版本读取；N 支持 object=directory（短引用目录）、overall 或具体对象短号，按需读取，省略 object 才返回完整正文。",inputSchema:z.object({ref:knowledgeRef,object:z.string().optional()}),providerOptions:namespace,execute:async({ref,object})=>{
                     const read=await this.knowledgeRead(run.projectId,ref);
                     if(read.status!=="available")return read;
-                    const v=read.result as {ref:string;kind:string;status:string;title?:string;owner?:string;body:unknown};
+                    const v=read.result as {ref:string;kind:string;status:string;title?:string;owner?:string;body:unknown;recycledAt?:number};
                     const body=ref.startsWith("N@")?(object?scriptObjectView(scriptCandidateSchema.parse(v.body),object):(({role,domain,sourceRef,sourceSha,approved,...body})=>body)(scriptCandidateSchema.parse(v.body))):v.body;
-                    return body===null?{status:"not_found",ref,object}:{status:"available",result:{ref:v.ref,kind:v.kind,status:v.status,title:v.title,owner:v.owner,body}};
+                    return body===null?{status:"not_found",ref,object}:{status:"available",result:{ref:v.ref,kind:v.kind,status:v.recycledAt?"recycled":v.status,title:v.title,owner:v.owner,body}};
                 }}),
             };
             const interactiveTools=run.interactive?{

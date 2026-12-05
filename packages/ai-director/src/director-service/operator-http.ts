@@ -22,6 +22,8 @@ function route<T>(role:"owner"|"reviewer"|"read",schema:z.ZodType<T>,run:(runtim
     return {role,parse:(input:unknown)=>schema.parse(input),run:(runtime:DirectorRuntime,input:unknown)=>run(runtime,schema.parse(input))};
 }
 export const operatorRoutes={
+    "/director/operator/recycle/list":route("read",empty,(r)=>r.listRecycleItems()),
+    "/director/operator/recycle/change":route("owner",z.object({kind:z.literal("knowledge-version"),ref:knowledgeRef,action:z.enum(["recycle","restore"])}).strict(),(r,v)=>r.recycleKnowledgeVersion(v.ref,v.action)),
     "/director/operator/knowledge/catalog":route("read",empty,(r)=>r.knowledgeCatalog()),
     "/director/operator/knowledge/read":route("read",z.object({ref:knowledgeRef}).strict(),(r,v)=>r.readKnowledge(v.ref)),
     // Explicit trusted owner route only. Professional Agent write grants follow in E1c-2.

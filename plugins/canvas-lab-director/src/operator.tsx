@@ -32,6 +32,7 @@ export async function presentScript(ctx:PluginContext,c:CapabilityHandle<CanvasS
     if(input.mode==="auto"&&latest?.ref!==ref)return {status:"skipped",ref,ops:0};
     const s=await read("script/source",{}),k=await read("knowledge/read",{ref});
     signal.throwIfAborted();ctx.signal.throwIfAborted();
+    if(k?.recycledAt)throw Error("该版本已移入回收站，请先恢复");
     if(!s||!k||k.kind!=="script"||k.ref!==ref||(input.sha256&&k.sha256!==input.sha256)||k.sourceSha!==s.sha256)throw Error("知识引用或原文校验失败");
     if(input.mode==="auto"&&k.status!=="candidate")return {status:"skipped",ref,ops:0};
     let snap=c.snapshot(undefined);if(snap.projectId!==canvasId)throw Error("画布作用域不匹配");
@@ -77,7 +78,8 @@ async function presentKnowledgeUnlocked(ctx:PluginContext,c:CapabilityHandle<Can
     const ref=input.ref.includes("@")?input.ref:latest?.ref;
     if(!ref)return {status:"empty",ref:"",ops:0};
     if(input.mode==="auto"&&ref!==latest?.ref)return {status:"skipped",ref,ops:0};
-    const k:DocumentKnowledge&{kind:string}=await read("knowledge/read",{ref});
+    const k:DocumentKnowledge&{kind:string;recycledAt?:number}=await read("knowledge/read",{ref});
+    if(k?.recycledAt)throw Error("该版本已移入回收站，请先恢复");
     if(!k||k.kind!=="document"||k.ref!==ref||typeof k.body!=="string"||(input.sha256&&input.sha256!==k.sha256))throw Error("文档引用校验失败");
     signal.throwIfAborted();ctx.signal.throwIfAborted();
     const snap=c.snapshot(undefined);if(snap.projectId!==canvasId)throw Error("画布作用域不匹配");

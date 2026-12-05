@@ -76,6 +76,19 @@ test("existing owner and reviewer contracts through optional local adapter; no d
     assert.equal((await call("knowledge/read",{ref:"MD-script-notes@2"})).body.value.result,null);
     assert.equal((await call("knowledge/read",{ref:"S@1"})).body.value.result.body,"甲😀说你好。");
     assert.equal((await call("knowledge/document/save",{...doc,commandId:"other-role",owner:"entity"},owner)).status,409);
+    const change={kind:"knowledge-version",ref:"MD-script-notes@1",action:"recycle"};
+    assert.equal((await call("recycle/change",change)).status,403);
+    assert.equal((await call("recycle/change",change,reviewer)).status,403);
+    assert.equal((await call("recycle/change",change,owner,"foreign")).status,404);
+    assert.equal((await call("recycle/change",change,owner)).status,409);
+    const second=await call("knowledge/document/save",{...doc,commandId:"notes2",expectedParent:change.ref,markdown:"# 修订"},owner);
+    assert.equal(second.status,200);
+    assert.equal((await call("recycle/change",change,owner)).status,200);
+    assert.deepEqual((await call("knowledge/catalog")).body.value.result.entries.map((e:any)=>e.ref),["S@1","MD-script-notes@2"]);
+    assert.equal((await call("recycle/list")).body.value.result[0].ref,change.ref);
+    assert.ok((await call("knowledge/read",{ref:change.ref})).body.value.result.recycledAt);
+    assert.equal((await call("recycle/change",{...change,action:"restore"},owner)).status,200);
+    assert.deepEqual((await call("recycle/list")).body.value.result,[]);
     assert.equal(runtime.snapshot().attempts.length,0);
 });
 

@@ -467,6 +467,8 @@ export class DirectorRuntime {
     readScriptSource(){const s=this.#scope;return this.#store.readScriptSource(s.projectId,s.canvasId);}
     readScriptCandidate(ref:string){const s=this.#scope;return this.#store.readScriptCandidate(s.projectId,s.canvasId,ref);}
     knowledgeCatalog(){const s=this.#scope;return this.#store.knowledgeCatalog(s.projectId,s.canvasId);}
+    listRecycleItems(){const s=this.#scope;return this.#store.listRecycleItems(s.projectId,s.canvasId);}
+    recycleKnowledgeVersion(ref:string,action:"recycle"|"restore"){const s=this.#scope;return this.#store.recycleKnowledgeVersion(s.projectId,s.canvasId,ref,action);}
     readKnowledge(ref:string){const s=this.#scope;return this.#store.readKnowledge(s.projectId,s.canvasId,ref);}
     saveKnowledgeDocument(actor:import("../director-domain/knowledge-documents.js").KnowledgeRole,input:import("../director-domain/knowledge-documents.js").DocumentCommit){
         const s=this.#scope;return this.#store.saveKnowledgeDocument(s.projectId,s.canvasId,actor,input);
@@ -499,7 +501,7 @@ export class DirectorRuntime {
         const s=this.#scope,data=this.#store.snapshot(s.projectId),task=data.tasks.find(t=>t.id===taskId&&t.role==="script"&&t.executor==="native-professional-text");
         if(!task)throw Error("script task not found");
         const attempts=data.attempts.filter(a=>a.task_id===taskId),attempt=attempts.at(-1);
-        const entry=this.knowledgeCatalog().entries.find(e=>"attemptId" in e&&e.attemptId===attempt?.id);
+        const entry=this.#store.knowledgeCatalog(s.projectId,s.canvasId,true).entries.find(e=>"attemptId" in e&&e.attemptId===attempt?.id);
         if(entry&&entry.status==="candidate"&&task.status==="succeeded"&&!attempt?.disputed)return {status:"committed",taskId,attemptId:String(attempt?.id),ref:entry.ref,sha256:entry.sha256,approved:false};
         return {status:attempt?.disputed?"disputed":attempt?.state==="unknown"?"unknown":task.status==="succeeded"?"unconfirmed":String(task.status),taskId,attemptId:attempt?String(attempt.id):null};
     }

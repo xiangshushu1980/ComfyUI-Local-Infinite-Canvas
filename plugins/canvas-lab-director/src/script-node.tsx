@@ -8,6 +8,7 @@ import {request} from "./operator";
 import type {ScriptKnowledge} from "./script-projection";
 import {documentIdOf} from "./document-projection";
 import {scriptPresent} from "./tools";
+import {changeRecycle,RecycleGlyph,recycleEvent} from "./recycle";
 const type="multi-format-renderer:document";
 type Source={text:string;sha256:string};
 type Task={id:string;role?:string;executor?:string;status:string;shortId?:string;reason?:string};
@@ -75,9 +76,11 @@ function ProjectionControls({ctx,canvas,target}:PluginMenuItemContentProps){
     useEffect(()=>{
         let active=true;
         if(!doc&&node?.metadata?.war170Projection!=="overall")return;
-        request(ctx,"knowledge/catalog",{}).then(c=>{if(active)setVersions(c.entries.filter((e:any)=>doc?e.kind==="document"&&documentIdOf(e.ref)===doc:e.kind==="script").map((e:any)=>e.ref).reverse());}).catch(()=>{});
-        return()=>{active=false;};
-    },[ctx.scope.projectId,node?.metadata?.projectionLatest,node?.metadata?.projectionVersion]);
+        const refresh=()=>request(ctx,"knowledge/catalog",{}).then(c=>{if(active)setVersions(c.entries.filter((e:any)=>doc?e.kind==="document"&&documentIdOf(e.ref)===doc:e.kind==="script").map((e:any)=>e.ref).reverse());}).catch(()=>{});
+        const change=(event:Event)=>{if((event as CustomEvent).detail?.projectId===ctx.scope.projectId)void refresh();};
+        void refresh();window.addEventListener(recycleEvent,change);
+        return()=>{active=false;window.removeEventListener(recycleEvent,change);};
+    },[ctx.scope.projectId,node?.metadata?.projectionLatest,node?.metadata?.projectionVersion,versionOpen]);
     const run=async(ref?:string,branch?:{ref:string;action:"expand"|"collapse"})=>{
         if(pending.current)return;pending.current=true;setBusy(true);
         try{
@@ -92,18 +95,32 @@ function ProjectionControls({ctx,canvas,target}:PluginMenuItemContentProps){
     const isChapter=node?.metadata?.scriptObjectKind==="chapter"||typeof businessRef==="string"&&/^(?:CH|C)[1-9][0-9]*$/.test(businessRef);
     const branchOpen=businessRef==="overall"?!!summary?.metadata?.projectionExpanded:!!expanded?.includes(String(businessRef));
     const versionLabel=doc?"文档呈现版本":"剧本呈现版本";
-    const versionChoices=[...new Set([...(version?[version]:[]),...versions])];
+    const versionChoices=versions;
     const branchLabel=(branchOpen?"收合":"展开")+(businessRef==="overall"?"章节":"场次");
     const choose=(ref?:string)=>{setVersionOpen(false);void run(ref);};
+    const recycle=async(ref:string)=>{
+        if(pending.current||!versions.includes(ref)||ref===versions[0])return;
+        pending.current=true;setBusy(true);
+        try{
+            if(ref===version){
+                const result=await ctx.commands.execute(scriptPresent,{ref:doc,mode:"manual"},{scope:ctx.scope,signal:ctx.signal});
+                if(result.status!=="presented"||result.ref===ref)throw Error("未能切换到最新版本");
+            }
+            await changeRecycle(ctx,ref,"recycle");
+            setVersions(v=>v.filter(x=>x!==ref));
+            // If a new version was selected, toolbar may remount; the server receipt remains authoritative.
+        }catch(e){if(!ctx.signal.aborted)window.dispatchEvent(new CustomEvent("canvas-lab:professional-notice",{detail:{projectId:canvas.projectId,role:"script",message:e instanceof Error?e.message:"回收未确认"}}));}
+        finally{pending.current=false;if(!ctx.signal.aborted)setBusy(false);}
+    };
     return <>
       <IconAction label="问剧本 Agent" disabled={!version||node?.metadata?.projectionStatus==="absent"} onClick={()=>ask(canvas.projectId,[doc?version:version+":"+businessRef])}><Glyph name="chat"/></IconAction>
       {!doc&&(businessRef==="overall"||isChapter)?<IconAction label={branchLabel} disabled={busy||node?.metadata?.projectionStatus==="absent"} onClick={()=>void run(version||undefined,{ref:String(businessRef),action:branchOpen?"collapse":"expand"})}><Glyph name={branchOpen?"collapse":"expand"}/></IconAction>:null}
       {doc||businessRef==="overall"?<Popover open={versionOpen} onOpenChange={setVersionOpen}>
         <Tooltip><TooltipTrigger asChild><PopoverTrigger asChild><button type="button" aria-label={versionLabel} disabled={busy} className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-40"><Glyph name="history"/></button></PopoverTrigger></TooltipTrigger><TooltipContent>{versionLabel} · {version||"未选择"}</TooltipContent></Tooltip>
-        <PopoverContent align="center" side="bottom" className="w-44 p-2" data-canvas-no-zoom data-canvas-shortcuts-ignore onMouseDown={e=>e.stopPropagation()} onPointerDown={e=>e.stopPropagation()}>
+        <PopoverContent align="center" side="bottom" className="w-60 p-2" data-canvas-no-zoom data-canvas-shortcuts-ignore onMouseDown={e=>e.stopPropagation()} onPointerDown={e=>e.stopPropagation()}>
           <p className="px-2 py-1 text-xs opacity-70">当前：{version||"未选择"}</p>
           <button type="button" className="w-full rounded px-2 py-2 text-left text-xs hover:bg-accent" onClick={()=>choose(doc)}>最新版本</button>
-          {versionChoices.map(v=><button key={v} type="button" aria-label={v} className="flex w-full items-center justify-between rounded px-2 py-2 text-left text-xs hover:bg-accent" onClick={()=>choose(v)}>{v}{v===version?<Glyph name="check"/>:null}</button>)}
+          {versionChoices.map(v=><div key={v} className="flex items-center gap-1"><button type="button" aria-label={v} className="flex flex-1 items-center justify-between rounded px-2 py-2 text-left text-xs hover:bg-accent" disabled={busy} onClick={()=>choose(v)}>{v}{v===version?<Glyph name="check"/>:null}</button>{v!==versions[0]?<IconAction label={"删除 "+v} disabled={busy} onClick={()=>void recycle(v)}><RecycleGlyph name="trash"/></IconAction>:<span className="w-9 text-center text-xs text-muted-foreground" title="最新版本不可回收">最新</span>}</div>)}
         </PopoverContent>
       </Popover>:null}
     </>;

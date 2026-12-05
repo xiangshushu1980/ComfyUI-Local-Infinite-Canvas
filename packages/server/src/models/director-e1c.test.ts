@@ -146,6 +146,20 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         const retry=service.startScriptAnalysis({...cmd,commandId:"resume-formal",expectedKnowledge:"N@2"});
         await until(async()=>{const r=service!.scriptReceipt(String(retry.tasks[0].id));if(r.status==="failed")throw Error(JSON.stringify(await runs!.read(canvasId,threadId)));return r.status==="committed"?r:undefined;});
         assert.equal(service.readScriptCandidate("N@3")?.candidate.scenes.length,1);
+        const oldKnowledge=service.readKnowledge("N@1")!;
+        const oldReceipt=service.scriptReceipt(String(job.tasks[0].id));
+        assert.throws(()=>service!.recycleKnowledgeVersion("N@3","recycle"),/最新版本/);
+        service.recycleKnowledgeVersion("N@1","recycle");
+        assert.equal(service.knowledgeCatalog().entries.some(e=>e.ref==="N@1"),false);
+        assert.equal(service.listRecycleItems()[0].ref,"N@1");
+        assert.equal(service.readKnowledge("N@1")?.sha256,oldKnowledge.sha256);
+        assert.ok("recycledAt" in service.readKnowledge("N@1")!);
+        assert.deepEqual(service.scriptReceipt(String(job.tasks[0].id)),oldReceipt);
+        assert.equal(service.latestScriptCandidate()?.ref,"N@3");
+        service.recycleKnowledgeVersion("N@1","restore");
+        assert.deepEqual(service.readKnowledge("N@1"),oldKnowledge);
+        assert.equal(service.listRecycleItems().length,0);
+
         phase="missing";step=0;
         const bad=service.startScriptAnalysis({...cmd,commandId:"missing",expectedKnowledge:"N@3"});
         await until(async()=>service!.snapshot().tasks.find(t=>t.id===bad.tasks[0].id&&t.status==="failed"));

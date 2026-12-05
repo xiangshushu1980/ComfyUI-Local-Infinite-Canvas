@@ -3,6 +3,7 @@ import { mkdirSync, openSync, writeFileSync, fsyncSync, closeSync, linkSync, unl
 import { join } from "node:path";
 import { realpathSync, constants, fstatSync, lstatSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
+import { recycleSchema } from "./recycle-schema.js";
 import { taskSchema } from "./task-schema.js";
 import { gateSchema } from "./gate-schema.js";
 import { authSchema } from "./auth-schema.js";
@@ -131,7 +132,7 @@ export class DomainStore {
         try {
             if (this.readOnly) {
                 this.db.exec("PRAGMA query_only=ON; PRAGMA busy_timeout=5000;");
-                if (Number(this.db.prepare("PRAGMA user_version").get()?.user_version)!==14) throw Error("read-only Story requires current schema");
+                if (Number(this.db.prepare("PRAGMA user_version").get()?.user_version)!==15) throw Error("read-only Story requires current schema");
                 return;
             }
             this.db.exec("PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;");
@@ -146,7 +147,7 @@ export class DomainStore {
                 if (version >= 0 && version <= 6) this.db.exec(conflictScopeSchema);
                 if (version >= 0 && version <= 7) this.db.exec(takeReviewSchema);
                 if (version >= 0 && version <= 8) this.db.exec(realResourceSchema);
-                else if (version !== 9 && version !== 10 && version !== 11 && version !== 12 && version !== 13 && version !== 14) throw new Error("unsupported domain schema version");
+                else if (version !== 9 && version !== 10 && version !== 11 && version !== 12 && version !== 13 && version !== 14 && version !== 15) throw new Error("unsupported domain schema version");
                 if (version >= 0 && version <= 9) {
                     this.db.exec(shortSchema);
                     backfillShort(this.db,(projectId,objectId,versionId)=>this.readVersion({projectId,objectId,versionId}));
@@ -155,6 +156,7 @@ export class DomainStore {
                 if(version>=0&&version<=11)this.db.exec(scriptKnowledgeSchema);
                 if(version>=0&&version<=12)this.db.exec(knowledgeDocumentSchema);
                 if(version>=0&&version<=13)this.db.exec(professionalIdentitySchema);
+                if(version>=0&&version<=14)this.db.exec(recycleSchema);
             });
         } catch (e) { this.db.close(); throw e; }
     }
@@ -297,7 +299,7 @@ export class DomainStore {
         return {ref,attemptId:String(row.attempt_id),sha256:String(row.sha256),approved:false as const,candidate:validateScriptCandidate(source,JSON.parse(this.blobs.read({sha256:String(row.sha256),bytes:Number(row.bytes)}).toString("utf8")))};
     }
     /** Project-scoped directory, without loading any authoritative bodies. */
-    knowledgeCatalog(projectId:string,canvasId:string){
+    knowledgeCatalog(projectId:string,canvasId:string,includeRecycled=false){
         this.binding(projectId,canvasId);
         const source=this.db.prepare("SELECT sha256 FROM script_sources WHERE project_id=?").get(projectId);
         const candidates=this.db.prepare(`SELECT c.ordinal,c.sha256,c.source_sha,c.attempt_id,a.disputed,a.applicable,t.status
@@ -306,17 +308,18 @@ export class DomainStore {
         const documents=this.db.prepare(`SELECT v.document_id,v.ordinal,v.parent_ordinal,v.title,v.sha256,v.sources,v.status,d.owner
             FROM knowledge_document_versions v JOIN knowledge_documents d ON d.project_id=v.project_id AND d.id=v.document_id
             WHERE v.project_id=? ORDER BY v.document_id,v.ordinal`).all(projectId);
+        const recycled=new Map(this.db.prepare("SELECT ref,deleted_at FROM recycle_items WHERE project_id=? AND kind='knowledge-version'").all(projectId).map(r=>[String(r.ref),Number(r.deleted_at)]));
         return {projectId,canvasId,entries:[
             ...(source?[{ref:"S@1",kind:"source",format:"text",sha256:String(source.sha256),status:"immutable"}]:[]),
             ...candidates.map(c=>({ref:"N@"+c.ordinal,kind:"script",format:"json",owner:"script",sha256:String(c.sha256),
                 sourceSha:String(c.source_sha),attemptId:String(c.attempt_id),status:c.disputed?"disputed":c.applicable===1&&c.status==="succeeded"?"candidate":"superseded",approved:false})),
             ...documents.map(d=>({ref:d.document_id+"@"+d.ordinal,kind:"document",format:"markdown",owner:String(d.owner),title:String(d.title),
                 sha256:String(d.sha256),parent:d.parent_ordinal===null?null:d.document_id+"@"+d.parent_ordinal,sources:JSON.parse(String(d.sources)),status:String(d.status)}))
-        ]};
+        ].filter(e=>includeRecycled||!recycled.has(e.ref)).map(e=>recycled.has(e.ref)?{...e,recycledAt:recycled.get(e.ref)}:e)};
     }
     readKnowledge(projectId:string,canvasId:string,ref:string){
         knowledgeRef.parse(ref);
-        const entry=this.knowledgeCatalog(projectId,canvasId).entries.find(e=>e.ref===ref);
+        const entry=this.knowledgeCatalog(projectId,canvasId,true).entries.find(e=>e.ref===ref);
         if(!entry)return null;
         if(ref==="S@1")return {...entry,body:this.readScriptSource(projectId,canvasId)!.text};
         if(ref.startsWith("N@"))return {...entry,body:this.readScriptCandidate(projectId,canvasId,ref)!.candidate};
@@ -325,6 +328,29 @@ export class DomainStore {
             WHERE v.project_id=? AND v.document_id=? AND v.ordinal=?`).get(projectId,ref.slice(0,at),Number(ref.slice(at+1)));
         if(!row)throw Error("knowledge document missing");
         return {...entry,body:this.blobs.read({sha256:entry.sha256,bytes:Number(row.bytes)}).toString("utf8")};
+    }
+    listRecycleItems(projectId:string,canvasId:string){
+        this.binding(projectId,canvasId);
+        const entries=new Map(this.knowledgeCatalog(projectId,canvasId,true).entries.map(e=>[e.ref,e]));
+        return this.db.prepare("SELECT kind,ref,deleted_at FROM recycle_items WHERE project_id=? ORDER BY deleted_at DESC,kind,ref").all(projectId).map(row=>{
+            const ref=String(row.ref),entry=entries.get(ref);
+            return {kind:String(row.kind),ref,deletedAt:Number(row.deleted_at),objectType:entry?.kind??"unknown",title:entry&&"title" in entry?entry.title:ref.startsWith("N@")?"剧本分析":ref};
+        });
+    }
+    recycleKnowledgeVersion(projectId:string,canvasId:string,ref:string,action:"recycle"|"restore"){
+        knowledgeRef.parse(ref);
+        return this.transaction(()=>{
+            this.binding(projectId,canvasId);
+            const all=this.knowledgeCatalog(projectId,canvasId,true).entries;
+            const item=all.find(e=>e.ref===ref);
+            if(!item||item.kind==="source")throw Error("仅可回收历史知识版本");
+            if(action==="recycle"){
+                const latest=item.kind==="script"?all.filter(e=>e.kind==="script").at(-1):all.filter(e=>e.kind==="document"&&e.ref.slice(0,e.ref.lastIndexOf("@"))===ref.slice(0,ref.lastIndexOf("@"))).at(-1);
+                if(latest?.ref===ref)throw Error("最新版本不可回收");
+                this.db.prepare("INSERT INTO recycle_items(project_id,kind,ref,deleted_at) VALUES (?,'knowledge-version',?,?) ON CONFLICT(project_id,kind,ref) DO NOTHING").run(projectId,ref,Date.now());
+            }else this.db.prepare("DELETE FROM recycle_items WHERE project_id=? AND kind='knowledge-version' AND ref=?").run(projectId,ref);
+            return {kind:"knowledge-version",ref,status:action==="recycle"?"recycled":"restored"};
+        });
     }
     /** Trusted caller supplies the authenticated role separately from payload.
      * Agent run authorization is attached in E1c-2, not inferred from inherited taskId. */

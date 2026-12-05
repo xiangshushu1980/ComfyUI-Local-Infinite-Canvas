@@ -84,7 +84,7 @@ test("E1c V12 migration, Markdown authority, exact version and role/project boun
       assert.ok(catalog.entries.every(e=>!("body" in e)));
     }finally{store.close();}
     const checked=new DatabaseSync(join(root,"domain.sqlite"),{readOnly:true});
-    assert.equal(checked.prepare("PRAGMA user_version").get()?.user_version,14);
+    assert.equal(checked.prepare("PRAGMA user_version").get()?.user_version,15);
     assert.deepEqual(checked.prepare("SELECT * FROM script_sources").all(),before);
     assert.deepEqual(checked.prepare("PRAGMA foreign_key_check").all(),[]);checked.close();
     store=new DomainStore(root,{readOnly:true});
@@ -125,4 +125,38 @@ test("ADC project/type uint32 allocation, rollback, aliases and exhaustion",asyn
   reserveProfessionalId(db,"a","events",UINT32_MAX);
   assert.throws(()=>allocate("events"),/exhausted/);
  }finally{db.close();}
+});
+
+test("Recycle registry hides old MD versions, preserves references, protects newest, restores exact ID after reopen",()=>{
+ const root=mkdtempSync(join(tmpdir(),"war170-recycle-"));
+ try{
+  let store=new DomainStore(root);
+  store.createProject("story","canvas");store.createProject("other","canvas2");
+  const src=store.importScriptSource("story","canvas",source.text);
+  const input={documentId:"MD-New",commandId:"doc1",owner:"script" as const,expectedParent:null,title:"原文笔记",markdown:"first",status:"working" as const,sources:[{ref:"S@1",sha256:src.sha256}]};
+  const one=store.saveKnowledgeDocument("story","canvas","script",input);
+  const two=store.saveKnowledgeDocument("story","canvas","script",{...input,documentId:"MD-1",commandId:"doc2",expectedParent:one.ref,markdown:"second",sources:[{ref:one.ref,sha256:one.sha256}]});
+  assert.throws(()=>store.recycleKnowledgeVersion("story","canvas",two.ref,"recycle"),/最新版本/);
+  assert.throws(()=>store.recycleKnowledgeVersion("story","canvas","S@1","recycle"),/历史/);
+  assert.throws(()=>store.recycleKnowledgeVersion("story","canvas2",one.ref,"recycle"),/mismatch/);
+  assert.throws(()=>store.recycleKnowledgeVersion("other","canvas2",one.ref,"recycle"),/历史/);
+  assert.equal(store.recycleKnowledgeVersion("story","canvas",one.ref,"recycle").status,"recycled");
+  store.recycleKnowledgeVersion("story","canvas",one.ref,"recycle");
+  assert.deepEqual(store.knowledgeCatalog("story","canvas").entries.map(x=>x.ref),["S@1",two.ref]);
+  const deleted=store.readKnowledge("story","canvas",one.ref)!;
+  assert.equal(deleted.body,"first");assert.equal(deleted.sha256,one.sha256);assert.ok("recycledAt" in deleted);
+  assert.deepEqual(store.readKnowledge("story","canvas",two.ref),two);
+  assert.equal(store.listRecycleItems("story","canvas").length,1);
+  assert.equal(store.listRecycleItems("other","canvas2").length,0);
+  store.close();
+  store=new DomainStore(root);
+  try{
+   assert.equal(store.listRecycleItems("story","canvas")[0].ref,one.ref);
+   const three=store.saveKnowledgeDocument("story","canvas","script",{...input,documentId:"MD-1",commandId:"doc3",expectedParent:two.ref,markdown:"third"});
+   assert.equal(three.ref,"MD-1@3");
+   assert.equal(store.recycleKnowledgeVersion("story","canvas",one.ref,"restore").status,"restored");
+   assert.deepEqual(store.readKnowledge("story","canvas",one.ref),one);
+   assert.deepEqual(store.listRecycleItems("story","canvas"),[]);
+  }finally{store.close();}
+ }finally{rmSync(root,{recursive:true,force:true});}
 });
