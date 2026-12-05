@@ -4,7 +4,8 @@ import { saveSource } from "./save-source";
 //   画布任何重渲染都不会重新解析或重载 Markdown 里的图片。
 import { useEffect, useRef, useState } from "react";
 import DOMPurify from "dompurify";
-import type { CanvasNodeContentProps } from "@infinite-canvas/plugin-sdk";
+import { isProfessionalView } from "./professional";
+import type { CanvasNodeContentProps, ReadonlyCanvasNode } from "@infinite-canvas/plugin-sdk";
 
 type Marked = { parse: (src: string) => string };
 
@@ -69,6 +70,10 @@ function renderMarkdown(source: string,terms:SemanticTerm[]=[]): string {
 // 预览态:用 ref 手动写 innerHTML,且仅在 html 真正变化时写入。
 // 这样宿主的任何重渲染(点击、移动视角、选中态变化等)都不会触碰已渲染的 DOM,图片不会重新加载。
 export function MarkdownPreview({ ctx, sourceOverride }: CanvasNodeContentProps & {sourceOverride?:string}) {
+    return <MarkdownReadOnly node={ctx.node} color={ctx.theme.node.text} sourceOverride={sourceOverride}/>;
+}
+/** Shared read-only body for the canvas card and explicit toolbar detail. */
+export function MarkdownReadOnly({node,color,sourceOverride}:{node:ReadonlyCanvasNode;color:string;sourceOverride?:string}) {
     const [, force] = useState(0);
     const ref = useRef<HTMLDivElement>(null);
     const lastHtml = useRef<string | null>(null);
@@ -83,9 +88,9 @@ export function MarkdownPreview({ ctx, sourceOverride }: CanvasNodeContentProps 
         };
     }, []);
 
-    const source = sourceOverride ?? ((ctx.node.metadata?.content as string | undefined) || "");
-    const managed=typeof ctx.node.metadata?.businessProjection==="string"||typeof ctx.node.metadata?.war170Projection==="string"||ctx.node.metadata?.war170ScriptRole==="source";
-    const raw=ctx.node.metadata?.scriptSemanticTerms;
+    const source = sourceOverride ?? ((node.metadata?.content as string | undefined) || "");
+    const managed=isProfessionalView(node);
+    const raw=node.metadata?.scriptSemanticTerms;
     const terms=managed?[...semanticLabels,...(Array.isArray(raw)?raw.filter(t=>t&&typeof t==="object"&&typeof t.text==="string"&&typeof t.kind==="string") as SemanticTerm[]:[])]:[];
     const html = renderMarkdown(source,terms);
 
@@ -96,7 +101,7 @@ export function MarkdownPreview({ ctx, sourceOverride }: CanvasNodeContentProps 
         lastHtml.current = html;
     }, [html]);
 
-    return <div ref={ref} className={"cnv-md"+(managed?" cnv-md-business":"")} data-canvas-no-zoom onWheel={(e) => e.stopPropagation()} style={{ height: "100%", width: "100%", color: ctx.theme.node.text }} />;
+    return <div ref={ref} className={"cnv-md"+(managed?" cnv-md-business":"")} data-canvas-no-zoom onWheel={(e) => e.stopPropagation()} style={{ height: "100%", width: "100%", color }} />;
 }
 
 export function MarkdownEditor({ ctx }: CanvasNodeContentProps) {

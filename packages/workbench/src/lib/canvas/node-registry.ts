@@ -26,7 +26,7 @@ function definitionFor(entry: RegisteredContribution<CanvasNodeDefinition>): Can
     if (cached) return cached;
     const def = entry.value;
     const context = getPluginContext(entry.pluginId);
-    const { forceInteractive, keepAspectRatio, appearance, onDoubleClick } = def;
+    const { forceInteractive, keepAspectRatio, appearance, onDoubleClick, hidePanel } = def;
     const invoke = <T>(callback: string, action: () => T): T => {
         entry.assertActive();
         if (!context) throw new PluginError("PLUGIN_INACTIVE");
@@ -41,6 +41,7 @@ function definitionFor(entry: RegisteredContribution<CanvasNodeDefinition>): Can
         ...def,
         defaultSize: { ...def.defaultSize },
         defaultMetadata: def.defaultMetadata && structuredClone(def.defaultMetadata),
+        hidePanel: typeof hidePanel === "function" ? (node) => invoke("hidePanel", () => Boolean(hidePanel(readonlySnapshot(node)))) : hidePanel,
         forceInteractive: forceInteractive && ((node) => invoke("forceInteractive", () => forceInteractive(readonlySnapshot(node)))),
         keepAspectRatio: keepAspectRatio && ((node) => invoke("keepAspectRatio", () => keepAspectRatio(readonlySnapshot(node)))),
         appearance: typeof appearance === "function" ? (node) => invoke("appearance", () => readonlySnapshot(nodeAppearanceSchema.parse(appearance(readonlySnapshot(node))))) : appearance,
@@ -56,6 +57,12 @@ function definitionFor(entry: RegisteredContribution<CanvasNodeDefinition>): Can
 export function getNodeDefinition(type: string) {
     const entry = pluginRegistry.getSnapshot(nodes).find((item) => item.value.type === type);
     return entry && definitionFor(entry);
+}
+
+/** One policy for automatic, explicit and rendered panels. */
+export function isNodePanelHidden(node: ReadonlyCanvasNode, definition=getNodeDefinition(node.type)): boolean {
+    try { return typeof definition?.hidePanel === "function" ? definition.hidePanel(node) : definition?.hidePanel === true; }
+    catch { return true; }
 }
 
 export function readNodeResource(node: ReadonlyCanvasNode, mode: "render" | "execute" | "export" = "render", binding: ScopeBinding | null | undefined = pluginProjectBinding, slotId?: string) {

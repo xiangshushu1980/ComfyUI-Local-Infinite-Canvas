@@ -73,7 +73,7 @@ import {
     isAudioFile,
     resetInterruptedGeneration,
 } from "@workbench/lib/canvas/canvas-generation-helpers";
-import { getNodeDefinition, useNodeRegistryVersion } from "@workbench/lib/canvas/node-registry";
+import { getNodeDefinition, useNodeRegistryVersion, isNodePanelHidden } from "@workbench/lib/canvas/node-registry";
 import { registerBuiltinNodes } from "@workbench/components/canvas/nodes/builtin-nodes";
 import { CanvasRefreshShell } from "@workbench/components/canvas/canvas-refresh-shell";
 import { ConnectionCreateMenu, NodeCreateMenu, type PendingConnectionCreate } from "@workbench/components/canvas/canvas-create-menus";
@@ -491,7 +491,7 @@ function InfiniteCanvasPage({ project, session }: { project: CanvasProject; sess
     const singleSelectedNodeId = selectedNodeIds.size === 1 ? Array.from(selectedNodeIds)[0] : null;
     const toolbarNode = (toolbarNodeId ? nodeById.get(toolbarNodeId) || null : null) || (singleSelectedNodeId ? nodeById.get(singleSelectedNodeId) || null : null);
     const panelNode = dialogNodeId ? nodeById.get(dialogNodeId) : undefined;
-    const fullscreenNode = panelNode && getNodeDefinition(panelNode.type)?.panelPresentation === "fullscreen" ? panelNode : null;
+    const fullscreenNode = panelNode && !isNodePanelHidden(panelNode) && getNodeDefinition(panelNode.type)?.panelPresentation === "fullscreen" ? panelNode : null;
     const infoNode = nodeInfo ? nodeById.get(nodeInfo.nodeId) || null : null;
     const hasMultipleSelectedNodes = selectedNodeIds.size > 1;
     const selectedNodes = useMemo(() => nodes.filter((node) => selectedNodeIds.has(node.id)), [nodes, selectedNodeIds]);
@@ -797,7 +797,9 @@ function InfiniteCanvasPage({ project, session }: { project: CanvasProject; sess
         if (wasClick && clickedNodeId) {
             const clickedNode = nodesRef.current.find((node) => node.id === clickedNodeId);
             const clickedDefinition = clickedNode ? getNodeDefinition(clickedNode.type) : undefined;
-            if (clickedDefinition?.hidePanel || clickedDefinition?.panelPresentation === "fullscreen") {
+            if (clickedNode && isNodePanelHidden(clickedNode, clickedDefinition)) {
+                setDialogNodeId(null);
+            } else if (clickedDefinition?.panelPresentation === "fullscreen") {
                 // Clicking a display-only plugin node selects it without opening a lower panel.
                 setDialogNodeId((current) => (current === clickedNodeId ? current : null));
             } else if (clickedNode?.type !== CanvasNodeType.Group) {
@@ -1164,7 +1166,7 @@ function InfiniteCanvasPage({ project, session }: { project: CanvasProject; sess
                             isConnectionTarget={connectionTargetNodeId === node.id}
                             isConnecting={Boolean(connectingParams)}
                             referenceSelectionState={!referenceConnectedNodeIds ? undefined : node.id === referencePickerNodeId ? "target" : referenceConnectedNodeIds.has(node.id) || !isCanvasReferenceNode(node, nodes) ? "disabled" : "available"}
-                            showPanel={!fullscreenNode && !isNodeResizing && dialogNodeId === node.id && !selectionBox && !getNodeDefinition(node.type)?.hidePanel}
+                            showPanel={!fullscreenNode && !isNodeResizing && dialogNodeId === node.id && !selectionBox && !isNodePanelHidden(node)}
                             isGroupDropTarget={dropTargetGroupId === node.id}
                             pluginHost={pluginHost}
                             registryVersion={nodeRegistryVersion}

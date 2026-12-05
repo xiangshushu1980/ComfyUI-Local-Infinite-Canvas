@@ -5,6 +5,7 @@ import { PluginError } from "@infinite-canvas/shared/plugins";
 import { nanoid } from "nanoid";
 import { executeCommand } from "@workbench/lib/plugins/commands";
 import { builtinPlugin, pluginRegistry } from "@workbench/lib/plugins/registry";
+import { isNodePanelHidden } from "./node-registry";
 import { createCanvasNode } from "./canvas-node-factory";
 import { normalizeConnection } from "./canvas-node-geometry";
 import type { CanvasSession } from "./canvas-session";
@@ -47,7 +48,7 @@ export function registerCanvasNodeCreation(session: CanvasSession) {
                 committed = true;
                 checkTargets();
                 const definition = entry.value;
-                const wantsPanel = !definition.hidePanel && (definition.Panel ? Boolean(definition.autoOpenPanel) : Boolean(definition.useBuiltinPanel)) && (!input.connection || input.type !== CanvasNodeType.Text && input.type !== CanvasNodeType.Audio);
+                const wantsPanel = !isNodePanelHidden(node) && (definition.Panel ? Boolean(definition.autoOpenPanel) : Boolean(definition.useBuiltinPanel)) && (!input.connection || input.type !== CanvasNodeType.Text && input.type !== CanvasNodeType.Audio);
                 if (wantsPanel) await executeCommand(nodeOpenPanel, { nodeId: node.id }, { scope: context.scope, signal, session });
                 checkTargets();
                 return context.canvas!.getSnapshot();

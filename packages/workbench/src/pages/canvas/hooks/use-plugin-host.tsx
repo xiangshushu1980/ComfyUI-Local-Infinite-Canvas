@@ -4,7 +4,7 @@ import { PluginBoundary } from "@workbench/components/plugins/plugin-contributio
 import { usePluginViewScope } from "@workbench/hooks/use-plugin-view-scope";
 import { canvasNeighbors } from "@workbench/lib/canvas/graph-index";
 import { buildNodeContext } from "@workbench/lib/canvas/plugin-node-context";
-import { getNodeDefinition, getNodePluginId, resolveNodeTools } from "@workbench/lib/canvas/node-registry";
+import { getNodeDefinition, getNodePluginId, resolveNodeTools, isNodePanelHidden } from "@workbench/lib/canvas/node-registry";
 import { setPluginCanvas } from "@workbench/lib/plugins/runtime";
 import { canvasThemes } from "@workbench/lib/canvas-theme";
 import type { CanvasNodeDefinition, CanvasNodeToolbarItem, CanvasPluginHost } from "@infinite-canvas/plugin-sdk";
@@ -19,7 +19,9 @@ export function createNodePanelSelection(session: CanvasSession, publish: (panel
     const setNodeId: Dispatch<SetStateAction<string | null>> = (update) => {
         const previous = current;
         const previousId = previous?.nodeId ?? null;
-        const nodeId = typeof update === "function" ? update(previousId) : update;
+        const requestedId = typeof update === "function" ? update(previousId) : update;
+        const node = requestedId ? session.getSnapshot().nodes.find(n => n.id === requestedId) : undefined;
+        const nodeId = node && !isNodePanelHidden(node) ? requestedId : null;
         if (nodeId === previousId) return;
         if (nodeId === null) current = null;
         else {
@@ -70,7 +72,7 @@ export function usePluginHost({ session, theme, dialogPanel, setDialogNodeId, is
     }, [session]);
     const renderPluginPanel = useCallback((panelNode: CanvasNodeData) => {
         const definition = getNodeDefinition(panelNode.type);
-        if (dialogPanel?.nodeId !== panelNode.id || !definition || (!definition.Panel && !definition.useBuiltinPanel)) return null;
+        if (dialogPanel?.nodeId !== panelNode.id || !definition || isNodePanelHidden(panelNode,definition) || (!definition.Panel && !definition.useBuiltinPanel)) return null;
         return <PluginBoundary key={panelNode.id} remountOnReset resetKey={definition} pluginId={getNodePluginId(panelNode.type)} contributionId={panelNode.type} callbackName="Panel">
             <NodePanel node={panelNode} definition={definition} record={dialogPanel} host={pluginHost} theme={theme} onImageSettingsOpenChange={onImageSettingsOpenChange} />
         </PluginBoundary>;

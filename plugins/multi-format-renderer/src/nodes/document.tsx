@@ -2,6 +2,7 @@
 import { FileCode, FileText, BookOpen, Layers, Clapperboard, NotebookText } from "lucide-react";
 import type { CanvasNodeContentProps, CanvasNodeDefinition } from "@infinite-canvas/plugin-sdk";
 import { formatOf, formats, type Format } from "./format";
+import { isProfessionalView } from "./professional";
 import { RendererPanel } from "./panel";
 import { HtmlEditor, HtmlPreview } from "./html";
 import { MarkdownEditor, MarkdownPreview } from "./markdown";
@@ -66,6 +67,7 @@ export const renderer: CanvasNodeDefinition = {
     minimapColor: "#6366f1",
     // 单击节点即打开下方对话框，用文本模型生成当前格式的内容
     autoOpenPanel: true,
+    hidePanel: isProfessionalView,
     Panel: RendererPanel,
     // SVG 背景与边框透明,矢量图直接融入画布
     appearance: (node) => formatOf(node) === "svg" ? { background: "transparent", border: "none", bottomGradient: false } : { background: "fill", border: "normal", bottomGradient: true },

@@ -1,10 +1,9 @@
 import { useRef, useState } from "react";
-import { ArrowUp, Square, BookOpen, BookX } from "lucide-react";
-import {IconAction} from "@infinite-canvas/plugin-sdk/ui/icon-action";
+import { ArrowUp, Square } from "lucide-react";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
 import { Textarea } from "@infinite-canvas/plugin-sdk/ui/textarea";
 import type { CanvasNodePanelProps } from "@infinite-canvas/plugin-sdk";
-import { MarkdownPreview } from "./markdown";
+import { isProfessionalView } from "./professional";
 import { formatOf, formats, type Format } from "./format";
 
 const systems: Record<Format, string> = {
@@ -23,18 +22,7 @@ export function RendererPanel({ ctx }: CanvasNodePanelProps) {
     const [running, setRunning] = useState(false);
     const [error, setError] = useState("");
     const controller = useRef<AbortController | null>(null);
-    const [detailOpen,setDetailOpen]=useState(false);
-    const professional=ctx.node.metadata?.businessProjection;
-    if(typeof professional==="string"&&!professional.startsWith("source:")){
-        const detail=typeof ctx.node.metadata?.scriptDetail==="string"?ctx.node.metadata.scriptDetail:content;
-        return <div data-canvas-no-zoom data-canvas-shortcuts-ignore className="rounded-xl border p-2 shadow-lg" style={{background:ctx.theme.toolbar.panel,borderColor:ctx.theme.toolbar.border,color:ctx.theme.node.text}} onMouseDown={e=>e.stopPropagation()} onPointerDown={e=>e.stopPropagation()} onWheel={e=>e.stopPropagation()}>
-            <IconAction label={detailOpen?"收起详情":"阅读详情与依据"} aria-expanded={detailOpen} onClick={()=>setDetailOpen(v=>!v)}>{detailOpen?<BookX/>:<BookOpen/>}</IconAction>
-            <span className="ml-2 text-xs opacity-60">只读 · {String(ctx.node.metadata?.projectionVersion??"")}</span>
-            {detailOpen?<div style={{height:340,maxWidth:600,overflow:"auto"}}><MarkdownPreview ctx={ctx} sourceOverride={detail}/><p className="px-2 text-xs opacity-70">专业角色：{String(ctx.node.metadata?.projectionOwner??"未知")} · 生成依据见原文引用；未记录的专业过程不作推断。</p></div>:null}
-        </div>;
-    }
-    if(professional==="source:S"&&ctx.node.metadata?.war170SourceRef==="S@1")return <div className="rounded border p-2 text-xs" style={{background:ctx.theme.toolbar.panel,color:ctx.theme.node.text}}>S@1 已导入 · 原文只读参考；正式分析使用 Process。</div>;
-
+    if(isProfessionalView(ctx.node))return null;
 
     const run = async () => {
         if (!prompt.trim() || running) return;

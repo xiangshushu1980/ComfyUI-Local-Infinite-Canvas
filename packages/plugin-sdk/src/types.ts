@@ -284,7 +284,7 @@ export type CanvasNodeDefinition = {
     minimapColor?: string;
     showInCreateMenu?: boolean; // 默认 true
     hasSourceHandle?: boolean; // 右侧输出连接点,默认 true
-    hidePanel?: boolean; // 为 true 时:点击/新建不弹出下方面板(含内置生图面板),纯展示型节点用
+    hidePanel?: boolean | ((node: ReadonlyCanvasNode) => boolean); // true 或按节点判断：不打开下方 Panel，纯展示型节点用
     // 整体省略时使用主题填充、普通边框与底部渐变；函数同步读取只读节点。
     appearance?: CanvasNodeAppearance | ((node: ReadonlyCanvasNode) => CanvasNodeAppearance);
     contentOverflow?: "hidden" | "visible";
