@@ -607,7 +607,7 @@ export class DirectorTextRuns {
             const interactiveTools=run.interactive?{
                 agent_context:tool({description:"查询当前项目、角色、真实任务进度、作品摘要及知识引用。",inputSchema:z.object({}),providerOptions:namespace,execute:()=>this.contextSummary(run.projectId,run.role)}),
                 ...(run.role==="script"?{
-                    professional_work_save:tool({description:"按需保存独立工作分析 WK 或创作候选 CP，主/Side Talk 共享。不写权威知识、不代表采用。新建 WK-New/CP-New 加批内唯一别名，expectedParent=null；细化已有对象需精确最新父版；派生新候选时 sources 列出多个精确来源并标 relation=derived，关联 N 对象时指定 object 和 relation=target。程序分配短号并保存；刷新后可重新呈现。",inputSchema:workCommit.omit({owner:true,originThread:true,commandId:true,sources:true}).extend({sources:z.array(knowledgeSource.omit({sha256:true})).min(1).max(100)}),providerOptions:namespace,execute:async(input)=>{
+                    professional_work_save:tool({description:"按需保存独立工作分析 WK 或创作候选 CP，主/Side Talk 共享。不写权威知识、不代表采用。每个独立可选择方案只对应一个 CP；多个方案须分别创建 CP，不能将 A/B/C 合并成一个 CP；比较可写 WK。回复逐项给出真实短引用。新建 WK-New/CP-New 加批内唯一别名，expectedParent=null；细化已有对象需精确最新父版；派生新候选时 sources 列出多个精确来源并标 relation=derived，关联 N 对象时指定 object 和 relation=target。程序分配短号并保存；刷新后可重新呈现。",inputSchema:workCommit.omit({owner:true,originThread:true,commandId:true,sources:true}).extend({sources:z.array(knowledgeSource.omit({sha256:true})).min(1).max(100)}),providerOptions:namespace,execute:async(input)=>{
                         await this.workWrite(run,signal);
                         if(input.expectedParent===null&&!/^(WK|CP)-New[A-Za-z0-9_-]*$/.test(input.documentId))throw Error("新工作对象需要 New 临时别名");
                         const sources=await Promise.all(input.sources.map(async source=>{
