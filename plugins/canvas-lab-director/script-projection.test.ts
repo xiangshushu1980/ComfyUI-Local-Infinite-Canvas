@@ -12,12 +12,19 @@ const chapters=[1,2].map(n=>({ref:"C"+n,title:"chapter "+n,function:"function",s
 const scenes=chapters.flatMap(c=>c.scenes.map(ref=>({ref,chapter:c.ref,title:ref,location:"house",seconds:5,goal:"goal",conflict:"conflict",turn:"turn",inState:"in",outState:"out",continuity:"continuity",evidence:[{quote:"原文",start:0,end:2}]})));
 const k:ScriptKnowledge={ref:"N@2",sha256:"b".repeat(64),candidate:{overall:{story:"story",theme:"theme",arc:"arc",structure:"structure",reveal:"reveal"},chapters,scenes,events:[],reveal:[],gaps:[],analysis:[]}};
 const apply=(s:CanvasSnapshot,ops:ReturnType<typeof projectScript>)=>applyOps(s as any,ops) as CanvasSnapshot;
-test("E1c-3 real native ops: seven cards/two groups, exact ref/SHA, idempotence, manual partial/all restoration",()=>{
+test("E1c-3 real native ops: seven cards/seven native business edges, exact ref/SHA, idempotence, manual partial/all restoration",()=>{
     const ops=projectScript(initial,"source",k);
     assert.equal(ops.filter(x=>x.type==="add_node").length,7);
-    assert.equal(ops.filter(x=>x.type==="group_nodes").length,2);
+    assert.equal(ops.filter(x=>x.type==="group_nodes").length,0);
+    assert.equal(ops.filter(x=>x.type==="connect_nodes").length,7);
     const first=apply(initial,ops);
-    assert.equal(first.nodes.length,10);
+    assert.equal(first.nodes.length,8);
+    assert.equal(first.connections.length,7);
+    assert.ok(first.connections.every(e=>e.kind==="business"));
+    for(const e of first.connections){const a=first.nodes.find(n=>n.id===e.fromNodeId)!,b=first.nodes.find(n=>n.id===e.toNodeId)!;assert.ok(b.position.x>=a.position.x+a.width);}
+    const c1=first.nodes.find(n=>n.id===key("C1"))!,c2=first.nodes.find(n=>n.id===key("C2"))!;
+    assert.equal(c1.position.x,c2.position.x);assert.ok(c2.position.y>c1.position.y+c1.height);
+
     assert.equal(projectScript(first,"source",k).length,0);
     const moved=apply(first,[{type:"update_node",id:key("SC1"),patch:{position:{x:2500,y:2300},width:880,height:400}}]);
     const newer={...k,ref:"N@3",sha256:"c".repeat(64)};
@@ -28,12 +35,11 @@ test("E1c-3 real native ops: seven cards/two groups, exact ref/SHA, idempotence,
     assert.equal(apply(next,[{type:"delete_node",ids:[key("SC2")]}]).nodes.length,next.nodes.length-1);
     assert.equal(apply(next,[{type:"replace_graph",graph:{nodes:next.nodes.filter(n=>n.id!==key("SC2")),connections:[]}}]).nodes.length,next.nodes.length-1);
     // Simulate a missing legacy snapshot, not an allowed user deletion.
-    const partial={...next,nodes:next.nodes.filter(n=>n.id!==key("SC2"))} as CanvasSnapshot;
+    const partial=apply(next,[{type:"delete_node",ids:[key("SC2")]}]);
     const restored=apply(partial,projectScript(partial,"source",k));
-    assert.equal(restored.nodes.length,10);assert.equal(restored.nodes.find(n=>n.id===key("SC1"))?.metadata?.war170Knowledge,"N@2");
+    assert.equal(restored.nodes.length,8);assert.equal(restored.nodes.find(n=>n.id===key("SC1"))?.metadata?.war170Knowledge,"N@2");
     assert.equal(projectScript(restored,"source",k).length,0);
-    const deleted={...restored,nodes:restored.nodes.filter(n=>n.id==="source"),connections:[]} as CanvasSnapshot;
-    assert.equal(apply(deleted,projectScript(deleted,"source",k)).nodes.length,10);
+    assert.throws(()=>projectScript({...restored,nodes:restored.nodes.filter(n=>n.id!=="source"),connections:[]},"source",k),/找不到原文/);
 });
 test("E1c-3 preserves user group and rejects collisions",()=>{
     const first=apply(initial,projectScript(initial,"source",k));
@@ -49,11 +55,11 @@ test("R4 summary, expanded related projection, history, absent object and bindin
     const summary=apply(initial,projectScript(initial,"source",k,"existing"));
     assert.equal(summary.nodes.length,2);
     const expanded=apply(summary,projectScript(summary,"source",k,"related"));
-    assert.equal(expanded.nodes.length,10);
+    assert.equal(expanded.nodes.length,8);
     assert.equal(projectScript(expanded,"source",k).length,0);
     const nextKnowledge={...k,ref:"N@3",candidate:{...k.candidate,chapters:[k.candidate.chapters[0]],scenes:k.candidate.scenes.slice(0,2)}};
     const next=apply(expanded,projectScript(expanded,"source",nextKnowledge,"existing"));
-    assert.equal(next.nodes.length,10);
+    assert.equal(next.nodes.length,8);
     assert.equal(next.nodes.find(n=>n.id===key("SC4"))?.metadata?.projectionStatus,"absent");
     const previous=apply(next,projectScript(next,"source",k,"existing","N@3"));
     assert.equal(previous.nodes.find(n=>n.id===key("SC4"))?.metadata?.projectionStatus,"present");
@@ -85,7 +91,7 @@ test("D2 remembered range creates only requested chapter scenes and restores del
  assert.equal(chaptersOnly.nodes.length,4);
  const range=rangeAfterAction(ch,{ref:"C2",action:"expand"},k);
  const expanded=apply(chaptersOnly,projectScript(chaptersOnly,"source",k,"related",k.ref,range));
- assert.equal(expanded.nodes.length,7);assert.ok(!expanded.nodes.some(n=>n.id===key("SC1")));
+ assert.equal(expanded.nodes.length,6);assert.ok(!expanded.nodes.some(n=>n.id===key("SC1")));
  const deleted=apply(expanded,[{type:"delete_node",ids:[key("SC3")]}]);
  const restored=apply(deleted,projectScript(deleted,"source",k,"related",k.ref,range));
  assert.ok(restored.nodes.some(n=>n.id===key("SC3")));
@@ -93,4 +99,25 @@ test("D2 remembered range creates only requested chapter scenes and restores del
  const ids=collapsedScriptIds(restored,k,collapsed);
  const closed=apply(restored,[{type:"delete_node",ids}]);
  assert.equal(apply(closed,projectScript(closed,"source",k,"related",k.ref,collapsed)).nodes.length,4);
+});
+
+test("R1 migrates only legacy auto groups, preserves user edges and layouts after migration",()=>{
+ const first=apply(initial,projectScript(initial,"source",k));
+ const legacy=apply(first,[
+   ...first.nodes.filter(n=>n.metadata?.war170Projection).map(n=>({type:"update_node" as const,id:n.id,metadata:{scriptLayout:"old"}})),
+   {type:"group_nodes",ids:[key("C1"),key("SC1"),key("SC2")],id:key("group-C1"),title:"legacy"},
+   {type:"update_node",id:key("group-C1"),metadata:{war170ProjectionGroup:"C1"}},
+   {type:"connect_nodes",connection:{id:"manual-link",fromNodeId:"source",toNodeId:key("overall")}},
+ ]);
+ const next=apply(legacy,projectScript(legacy,"source",k));
+ assert.ok(!next.nodes.some(n=>n.id===key("group-C1")));
+ assert.equal(next.connections.filter(e=>e.kind==="business").length,7);
+ assert.ok(next.connections.some(e=>e.id==="manual-link"&&!e.kind));
+ assert.equal(projectScript(next,"source",k).length,0);
+ const moved=apply(next,[{type:"move_nodes",items:[{id:key("SC1"),dx:900,dy:400}]}]);
+ assert.deepEqual(apply(moved,projectScript(moved,"source",{...k,ref:"N@3"})).nodes.find(n=>n.id===key("SC1"))?.position,moved.nodes.find(n=>n.id===key("SC1"))?.position);
+ const userLinked=apply(legacy,[{type:"connect_nodes",connection:{id:"group-link",fromNodeId:key("group-C1"),toNodeId:key("C2")}}]);
+ const keep=apply(userLinked,projectScript(userLinked,"source",k));
+ assert.ok(keep.nodes.some(n=>n.id===key("group-C1")));
+ assert.ok(keep.connections.some(e=>e.id==="group-link"));
 });

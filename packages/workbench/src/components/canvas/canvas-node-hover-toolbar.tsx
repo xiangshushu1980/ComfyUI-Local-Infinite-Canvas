@@ -83,7 +83,7 @@ export function CanvasNodeHoverToolbar({ node, viewport, onKeep, onLeave, extraT
                 onMouseDown={(event) => event.stopPropagation()}
                 onPointerDown={(event) => event.stopPropagation()}
             >
-                <CanvasToolbarContent target={{ location: "canvas.nodeToolbar", nodeId: node.id }} items={toolbarTools} showLabels={!isImage || preferences.showLabels} />
+                <CanvasToolbarContent target={{ location: "canvas.nodeToolbar", nodeId: node.id }} items={toolbarTools} showLabels={!(node.metadata?.businessProjection||node.metadata?.war170Projection||node.metadata?.war170ScriptRole) && (!isImage || preferences.showLabels)} />
             </div>
             {isImage ? (
                 <ImageToolSettingsModal

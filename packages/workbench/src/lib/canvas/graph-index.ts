@@ -27,6 +27,7 @@ export function canvasNeighbors(graph: Pick<CanvasSnapshot, "nodes" | "connectio
     if (!adjacency) {
         adjacency = { upstream: new Map(), downstream: new Map() };
         for (const edge of graph.connections) {
+            if (edge.kind === "business") continue; // hierarchy is not a generation input
             addNeighbor(adjacency.upstream, edge.toNodeId, edge.fromNodeId);
             addNeighbor(adjacency.downstream, edge.fromNodeId, edge.toNodeId);
         }

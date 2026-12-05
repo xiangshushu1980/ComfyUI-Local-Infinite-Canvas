@@ -53,6 +53,7 @@ export function ConnectionPath({
                 stroke={active ? theme.node.activeStroke : theme.node.muted}
                 strokeWidth={active ? 3 : 2}
                 strokeOpacity={active ? 1 : 0.82}
+                strokeDasharray={connection.kind === "business" ? "6 4" : undefined}
                 fill="none"
                 style={{ filter: active ? `drop-shadow(0 0 8px color-mix(in srgb, ${theme.node.activeStroke} 40%, transparent))` : undefined, pointerEvents: "none" }}
             />

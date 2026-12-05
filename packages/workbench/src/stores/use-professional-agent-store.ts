@@ -132,9 +132,10 @@ export async function openNodeQuestion(projectId:string,refs:string[]){
  let main=store.getState().agents.find(a=>a.role==="script"&&!a.parentThreadId&&!a.archived);
  if(!main)main=await spawnProfessionalAgent(projectId,"script");
  if(!main)throw Error("主会话未确认");
- const branch=await spawnProfessionalAgent(projectId,"script",main.threadId);
- if(!branch)throw Error("Side Talk 未确认");
- const draft=refs.map(r=>"@"+r).join(" ")+" ";
- writeProfessionalDraft(projectId,branch.threadId,draft);
- window.dispatchEvent(new CustomEvent("canvas-lab:professional-draft",{detail:{projectId,threadId:branch.threadId,text:draft}}));
+ const existing=readProfessionalDraft(projectId,main.threadId);
+ const additions=[...new Set(refs)].map(r=>"@"+r).filter(r=>!existing.split(/\s+/).includes(r));
+ const draft=existing+(existing&&!/\s$/.test(existing)?" ":"")+additions.join(" ")+(additions.length?" ":"");
+ writeProfessionalDraft(projectId,main.threadId,draft);
+ await openProfessionalAgent(main);
+ window.dispatchEvent(new CustomEvent("canvas-lab:professional-draft",{detail:{projectId,threadId:main.threadId,text:draft}}));
 }

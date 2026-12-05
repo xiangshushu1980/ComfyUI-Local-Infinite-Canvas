@@ -89,7 +89,7 @@ export function applyOps<T extends CanvasGraph>(document: T, ops: CanvasDocument
                 const edge = op.connection;
                 if (!nodes.some((node) => node.id === edge.fromNodeId) || !nodes.some((node) => node.id === edge.toNodeId)) throw new Error("NODE_NOT_FOUND");
                 if (nodes.find((node) => node.id === edge.toNodeId)?.type === CanvasNodeType.Group) throw new Error("GROUP_CONNECTION_TARGET");
-                if (!connections.some((item) => item.fromNodeId === edge.fromNodeId && item.toNodeId === edge.toNodeId)) {
+                if (!connections.some((item) => item.fromNodeId === edge.fromNodeId && item.toNodeId === edge.toNodeId && item.kind === edge.kind)) {
                     if (connections.some((item) => item.id === edge.id)) throw new Error("CONNECTION_ID_EXISTS");
                     connections = [...connections, connectionSchema.parse(structuredClone(edge))];
                 }
@@ -131,7 +131,7 @@ export function applyOps<T extends CanvasGraph>(document: T, ops: CanvasDocument
     for (const edge of connections) {
         if (!byId.has(edge.fromNodeId) || !byId.has(edge.toNodeId)) throw new Error("NODE_NOT_FOUND");
         if (byId.get(edge.toNodeId)?.type === CanvasNodeType.Group) throw new Error("GROUP_CONNECTION_TARGET");
-        const key = JSON.stringify([edge.fromNodeId, edge.toNodeId]);
+        const key = JSON.stringify([edge.fromNodeId, edge.toNodeId, edge.kind??"data"]);
         if (links.has(key)) throw new Error("CONNECTION_ID_EXISTS");
         links.add(key);
     }

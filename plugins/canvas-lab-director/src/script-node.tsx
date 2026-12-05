@@ -1,5 +1,8 @@
 /** R4: Process is a direct action; presentation/version controls use one programmatic command. */
 import {useEffect,useRef,useState} from "react";
+import {IconAction} from "@infinite-canvas/plugin-sdk/ui/icon-action";
+import {Popover,PopoverTrigger,PopoverContent} from "@infinite-canvas/plugin-sdk/ui/popover";
+import {Tooltip,TooltipTrigger,TooltipContent} from "@infinite-canvas/plugin-sdk/ui/tooltip";
 import type {PluginMenu,PluginMenuItemContentProps} from "@infinite-canvas/plugin-sdk";
 import {request} from "./operator";
 import type {ScriptKnowledge} from "./script-projection";
@@ -10,7 +13,9 @@ type Source={text:string;sha256:string};
 type Task={id:string;role?:string;executor?:string;status:string;shortId?:string;reason?:string};
 type Status={tasks:Task[];attempts:{taskId:string;state:string;disputed:boolean}[]};
 type Model={groupId:string;model:string;label:string};
-const button="mx-1 h-9 rounded-lg px-2.5 text-sm hover:bg-accent disabled:opacity-40";
+const paths={play:"M8 5L19 12L8 19Z",chat:"M21 11.5a8 8 0 0 1-8 8H4l2.2-4A8 8 0 1 1 21 11.5Z",expand:"M6 6l6 6-6 6M13 6l6 6-6 6",collapse:"M18 6l-6 6 6 6M11 6l-6 6 6 6",history:"M3 12a9 9 0 1 1 2.6 6.4M3 5v7h7M12 7v5l3 2",check:"M5 12l4 4L19 6"} as const;
+function Glyph({name}:{name:keyof typeof paths}){return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d={paths[name]}/></svg>;}
+const ask=(projectId:string,refs:string[])=>window.dispatchEvent(new CustomEvent("canvas-lab:professional-question",{detail:{projectId,refs}}));
 const related=(s:Status)=>s.tasks.filter(t=>t.role==="script"&&t.executor==="native-professional-text");
 const unresolved=(s:Status)=>related(s).some(t=>["waiting","active"].includes(t.status))||s.attempts.some(a=>related(s).some(t=>t.id===a.taskId)&&(a.disputed||a.state==="unknown"));
 function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
@@ -60,15 +65,16 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
         }catch(e){if(!ctx.signal.aborted)window.dispatchEvent(new CustomEvent("canvas-lab:professional-notice",{detail:{projectId:canvas.projectId,role:"script",message:e instanceof Error?e.message:"提交未确认，请核对任务"}}));}
         finally{pending.current=false;if(!ctx.signal.aborted)setBusy(false);}
     };
-    return <>{canvas.getNodes().find(n=>n.id===id)?.metadata?.war170SourceRef==="S@1"?<button type="button" className={button} onClick={()=>window.dispatchEvent(new CustomEvent("canvas-lab:professional-question",{detail:{projectId:canvas.projectId,refs:["S@1"]}}))}>问剧本 Agent</button>:null}<button type="button" className={button} aria-label="小说 Process" disabled={busy||!status||unresolved(status)||mainRunning} onClick={()=>void start()}>▶ Process</button></>;
+    return <>{canvas.getNodes().find(n=>n.id===id)?.metadata?.war170SourceRef==="S@1"?<IconAction label="问剧本 Agent" onClick={()=>ask(canvas.projectId,["S@1"])}><Glyph name="chat"/></IconAction>:null}<IconAction label="小说 Process" disabled={busy||!status||unresolved(status)||mainRunning} onClick={()=>void start()}><Glyph name="play"/></IconAction></>;
 }
 function ProjectionControls({ctx,canvas,target}:PluginMenuItemContentProps){
     const id=target.location==="canvas.nodeToolbar"?target.nodeId:"",node=canvas.getNodes().find(n=>n.id===id);
     const doc=typeof node?.metadata?.businessProjection==="string"&&node.metadata.businessProjection.startsWith("document:")?node.metadata.businessProjection.slice(9):undefined;
-    const [busy,setBusy]=useState(false),[versions,setVersions]=useState<string[]>([]);
+    const [busy,setBusy]=useState(false),[versions,setVersions]=useState<string[]>([]),[versionOpen,setVersionOpen]=useState(false);
     const pending=useRef(false);
     useEffect(()=>{
         let active=true;
+        if(!doc&&node?.metadata?.war170Projection!=="overall")return;
         request(ctx,"knowledge/catalog",{}).then(c=>{if(active)setVersions(c.entries.filter((e:any)=>doc?e.kind==="document"&&documentIdOf(e.ref)===doc:e.kind==="script").map((e:any)=>e.ref).reverse());}).catch(()=>{});
         return()=>{active=false;};
     },[ctx.scope.projectId,node?.metadata?.projectionLatest,node?.metadata?.projectionVersion]);
@@ -83,14 +89,24 @@ function ProjectionControls({ctx,canvas,target}:PluginMenuItemContentProps){
     const businessRef=node?.metadata?.war170Projection;
     const summary=canvas.getNodes().find(n=>n.metadata?.war170Projection==="overall");
     const expanded=summary?.metadata?.scriptExpandedChapters as string[]|undefined;
-    const isChapter=typeof businessRef==="string"&&/^(?:CH|C)[1-9][0-9]*$/.test(businessRef);
+    const isChapter=node?.metadata?.scriptObjectKind==="chapter"||typeof businessRef==="string"&&/^(?:CH|C)[1-9][0-9]*$/.test(businessRef);
     const branchOpen=businessRef==="overall"?!!summary?.metadata?.projectionExpanded:!!expanded?.includes(String(businessRef));
-    return <><button type="button" className={button} disabled={!version||node?.metadata?.projectionStatus==="absent"} onClick={()=>window.dispatchEvent(new CustomEvent("canvas-lab:professional-question",{detail:{projectId:canvas.projectId,refs:[doc?version:version+":"+businessRef]}}))}>问剧本 Agent</button>{!doc&&(businessRef==="overall"||isChapter)?<button className={button} type="button" disabled={busy} onClick={()=>void run(version||undefined,{ref:String(businessRef),action:branchOpen?"collapse":"expand"})}>{branchOpen?"收合":"展开"}{businessRef==="overall"?"章节":"场次"}</button>:null}<select aria-label={doc?"文档呈现版本":"剧本呈现版本"} title="选择任意版本（含当前版本）即可重新呈现，不修改权威数据" className="mx-1 h-8 rounded border px-1 text-xs" disabled={busy} value="" onChange={e=>void run(e.target.value==="latest"?doc:e.target.value)}>
-        <option value="" disabled>{version||"版本"} ▾</option>
-        <option value="latest">最新版本</option>
-        {!versions.includes(version)&&version?<option value={version}>{version}</option>:null}
-        {versions.map(v=><option value={v} key={v}>{v}{v===versions[0]?" · 最新":""}</option>)}
-    </select></>;
+    const versionLabel=doc?"文档呈现版本":"剧本呈现版本";
+    const versionChoices=[...new Set([...(version?[version]:[]),...versions])];
+    const branchLabel=(branchOpen?"收合":"展开")+(businessRef==="overall"?"章节":"场次");
+    const choose=(ref?:string)=>{setVersionOpen(false);void run(ref);};
+    return <>
+      <IconAction label="问剧本 Agent" disabled={!version||node?.metadata?.projectionStatus==="absent"} onClick={()=>ask(canvas.projectId,[doc?version:version+":"+businessRef])}><Glyph name="chat"/></IconAction>
+      {!doc&&(businessRef==="overall"||isChapter)?<IconAction label={branchLabel} disabled={busy||node?.metadata?.projectionStatus==="absent"} onClick={()=>void run(version||undefined,{ref:String(businessRef),action:branchOpen?"collapse":"expand"})}><Glyph name={branchOpen?"collapse":"expand"}/></IconAction>:null}
+      {doc||businessRef==="overall"?<Popover open={versionOpen} onOpenChange={setVersionOpen}>
+        <Tooltip><TooltipTrigger asChild><PopoverTrigger asChild><button type="button" aria-label={versionLabel} disabled={busy} className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-40"><Glyph name="history"/></button></PopoverTrigger></TooltipTrigger><TooltipContent>{versionLabel} · {version||"未选择"}</TooltipContent></Tooltip>
+        <PopoverContent align="center" side="bottom" className="w-44 p-2" data-canvas-no-zoom data-canvas-shortcuts-ignore onMouseDown={e=>e.stopPropagation()} onPointerDown={e=>e.stopPropagation()}>
+          <p className="px-2 py-1 text-xs opacity-70">当前：{version||"未选择"}</p>
+          <button type="button" className="w-full rounded px-2 py-2 text-left text-xs hover:bg-accent" onClick={()=>choose(doc)}>最新版本</button>
+          {versionChoices.map(v=><button key={v} type="button" aria-label={v} className="flex w-full items-center justify-between rounded px-2 py-2 text-left text-xs hover:bg-accent" onClick={()=>choose(v)}>{v}{v===version?<Glyph name="check"/>:null}</button>)}
+        </PopoverContent>
+      </Popover>:null}
+    </>;
 }
 export const scriptMenu:PluginMenu={
     id:"canvas-lab-director:script-node",locations:["canvas.nodeToolbar","canvas.nodeContext"],

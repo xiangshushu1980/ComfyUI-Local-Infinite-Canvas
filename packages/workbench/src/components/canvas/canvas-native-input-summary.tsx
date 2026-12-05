@@ -18,7 +18,7 @@ export function CanvasNativeInputSummary({ descriptor, nodeId, nodes, connection
 }) {
     const tokens = parseComposerTokens(prompt);
     const mentions = tokens.flatMap(token => token.type === "reference" ? [token.nodeId] : []);
-    const links = connections.filter(connection => connection.toNodeId === nodeId).map(connection => {
+    const links = connections.filter(connection => connection.kind !== "business" && connection.toNodeId === nodeId).map(connection => {
         const node = nodes.find(item => item.id === connection.fromNodeId);
         return { connection, node };
     });

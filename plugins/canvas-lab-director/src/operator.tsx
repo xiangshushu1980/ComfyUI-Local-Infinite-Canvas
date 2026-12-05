@@ -44,7 +44,7 @@ export async function presentScript(ctx:PluginContext,c:CapabilityHandle<CanvasS
     }
     const src=sources[0],summary=snap.nodes.find(n=>n.id===scriptProjectionId("overall"));
     // The summary, not the source or model run, is the durable presentation cursor.
-    if(input.mode==="auto"&&!prefix.length&&summary?.metadata?.projectionAppliedLatest===ref+":"+k.sha256){await c.flush(undefined);return {status:"presented",ref,ops:0};}
+    if(input.mode==="auto"&&!prefix.length&&summary?.metadata?.projectionAppliedLatest===ref+":"+k.sha256&&(summary?.metadata?.scriptLayout==="right-v1"||summary?.metadata?.projectionVersion!==ref)){await c.flush(undefined);return {status:"presented",ref,ops:0};}
     const rangeKey="script-view-range:"+canvasId;
     const saved=await ctx.storage.get(rangeKey) as ScriptRange|undefined;
     const knowledge:ScriptKnowledge={ref:k.ref,sha256:k.sha256,status:k.status,candidate:k.body};
