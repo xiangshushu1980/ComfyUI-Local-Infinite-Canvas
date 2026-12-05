@@ -88,7 +88,7 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
         <DialogContent><DialogTitle>剧本分析</DialogTitle><DialogDescription>由剧本 Agent 独立分析当前原文；成果回到这张画布。</DialogDescription>
             <div className="space-y-3 text-sm">
                 <p>{source?"原文 S@1 · "+source.sha256.slice(0,8):"未导入原文"} {knowledge?" · "+knowledge.ref+" 未批准":""}</p>
-                {tasks.slice(-3).map(t=><p key={t.id}>{t.shortId??"剧本任务"} · {t.status}{t.reason?" · "+t.reason:""}</p>)}
+                {tasks.slice(-3).map(t=><p key={t.id}>{t.shortId??"剧本任务"} · {t.status}{t.reason?<> · {/^(MODEL_HTTP_401|CHATGPT_SUBSCRIPTION_RELOGIN_REQUIRED)$/.test(t.reason)?<>ChatGPT 订阅需要重新登录。 <a className="underline" href="http://127.0.0.1:17392/" target="_blank" rel="noopener noreferrer">重新登录 ChatGPT</a></>:t.reason}</>:""}</p>)}
                 <label className="block">模型<select aria-label="剧本分析模型" className="mt-1 w-full rounded border p-2" value={model} onChange={e=>setModel(e.target.value)}><option value="">选择模型</option>{models.map(m=><option key={JSON.stringify([m.groupId,m.model])} value={JSON.stringify([m.groupId,m.model])}>{m.label}</option>)}</select></label>
                 <div className="flex flex-wrap gap-2"><button type="button" className={button+" bg-primary text-primary-foreground"} disabled={busy||!status||!selected||active||!!disputed||submitted.current} onClick={start}>开始分析</button>
                     <button type="button" className={button} disabled={busy} onClick={()=>void guard(async()=>{await refresh(false);await modelsRead();})}>刷新状态</button>

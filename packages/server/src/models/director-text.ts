@@ -604,7 +604,7 @@ export class DirectorTextRuns {
             const status = typeof e?.statusCode === "number" && Number.isInteger(e.statusCode) && e.statusCode >= 400 && e.statusCode <= 599 ? e.statusCode : undefined;
             const category = typeof e?.name === "string" && /^[A-Za-z_]{1,80}$/.test(e.name) ? e.name : undefined;
             console.warn("DIRECTOR_TEXT_FAILURE", JSON.stringify({runId:run.runId,status,category}));
-            const reason=error instanceof DirectorTextError ? error.message : signal.aborted ? "HOST_STOPPED" : category === "TimeoutError" ? "MODEL_TIMEOUT" : status ? "MODEL_HTTP_" + status : "MODEL_FAILED";
+            const reason=error instanceof DirectorTextError ? error.message : signal.aborted ? "HOST_STOPPED" : category === "TimeoutError" ? "MODEL_TIMEOUT" : status === 401 ? "CHATGPT_SUBSCRIPTION_RELOGIN_REQUIRED" : status ? "MODEL_HTTP_" + status : "MODEL_FAILED";
             if(run.interactive&&source){
                 const thread=archiveThreadSchema.parse({...source,updatedAt:nextRecordUpdatedAt(source.updatedAt),items:[...source.items,{id:randomUUID(),role:"user",text:prompt},{id:randomUUID(),role:"error",text:"本轮未完成："+reason}]});
                 await this.storage.writeManagedChat(run.threadId,storedChatSyncRecord({key:run.threadId,value:thread}),baseline).catch(()=>{});

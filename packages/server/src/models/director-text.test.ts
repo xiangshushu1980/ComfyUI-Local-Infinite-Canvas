@@ -91,7 +91,7 @@ test("failed first script run can explicitly start a new task; both tools share 
     const server=createServer(async(req,res)=>{
         const chunks=[];for await(const c of req)chunks.push(c);
         payloads.push(JSON.parse(Buffer.concat(chunks).toString()));
-        res.writeHead(400,{"content-type":"application/json"});res.end(JSON.stringify({error:{message:"fixture failure",type:"invalid_request_error"}}));
+        res.writeHead(payloads.length===1?400:401,{"content-type":"application/json"});res.end(JSON.stringify({error:{message:"fixture failure",type:"invalid_request_error"}}));
     });
     server.listen(0,"127.0.0.1");await once(server,"listening");
     let runs:DirectorTextRuns|undefined;
@@ -114,7 +114,7 @@ test("failed first script run can explicitly start a new task; both tools share 
         const nextRunId=randomUUID();
         const next={...input,runId:nextRunId,taskId:"second",execution:{...input.execution,taskId:"second",attemptId:nextRunId},expectedRunId:input.runId};
         await assert.rejects(runs.submit({...next,taskId:input.taskId,execution:{...next.execution,taskId:input.taskId}}),/STALE_OR_INCOMPATIBLE_THREAD/);
-        await runs.submit(next);const second=await terminal();assert.equal(second.runId,next.runId);
+        await runs.submit(next);const second=await terminal();assert.equal(second.runId,next.runId);assert.equal(second.error,"CHATGPT_SUBSCRIPTION_RELOGIN_REQUIRED");
         assert.equal(payloads.length,2);
         const history=await storage.read<any>("privateConfig","director-text-history-"+input.runId);
         assert.equal(history?.value.runId,input.runId);assert.equal(history?.value.status,"failed");

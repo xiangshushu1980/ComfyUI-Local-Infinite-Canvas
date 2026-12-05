@@ -24,6 +24,11 @@ import { AgentChatImages } from "./agent-chat-images";
 import { useAgentImages } from "./use-agent-images";
 import "./agent-chat.css";
 
+const subscriptionLoginRequired=(value?:string)=>Boolean(value&&/^(?:本轮未完成：)?(?:MODEL_HTTP_401|CHATGPT_SUBSCRIPTION_RELOGIN_REQUIRED)$/.test(value));
+function SubscriptionError({value}:{value?:string}){
+    return subscriptionLoginRequired(value)?<span>ChatGPT 订阅需要重新登录。 <a className="underline underline-offset-2" href="http://127.0.0.1:17392/" target="_blank" rel="noopener noreferrer">重新登录 ChatGPT</a>，完成后重试当前对话。</span>:<>{value}</>;
+}
+
 const tokenCountFormat = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
 
 const starterPrompts = ["帮我整理当前画布上的节点", "根据画布内容写一段分镜文案", "用现有图片生成一组风格统一的新图"];
@@ -122,7 +127,7 @@ export function AgentChat() {
 
     return (
         <>
-            {managed&&professional?<div className="shrink-0 border-b px-4 py-2 text-xs"><strong>{professionalAgentRoles[professional.role].title}{professional.archived?" · 历史对话":professional.parentThreadId?" · Side Talk":" · 主会话"}</strong><span className="ml-2 opacity-70">{professional.model}</span><p className="mt-1 opacity-70" role="status">{professional.activity??"等待对话"}{professional.error?" · "+professional.error:""}</p>{!professional.archived&&!professional.parentThreadId?<button type="button" className="mt-1 underline underline-offset-2" onClick={()=>void spawnProfessionalAgent(projectId,professional.role,professional.threadId).catch(()=>{})}>开启 Side Talk</button>:null}</div>:null}
+            {managed&&professional?<div className="shrink-0 border-b px-4 py-2 text-xs"><strong>{professionalAgentRoles[professional.role].title}{professional.archived?" · 历史对话":professional.parentThreadId?" · Side Talk":" · 主会话"}</strong><span className="ml-2 opacity-70">{professional.model}</span><p className="mt-1 opacity-70" role="status">{professional.activity??"等待对话"}{professional.error?<> · <SubscriptionError value={professional.error}/></>:""}</p>{!professional.archived&&!professional.parentThreadId?<button type="button" className="mt-1 underline underline-offset-2" onClick={()=>void spawnProfessionalAgent(projectId,professional.role,professional.threadId).catch(()=>{})}>开启 Side Talk</button>:null}</div>:null}
             {!items?.length ? (
                 <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 px-5 text-center">
                     <h3 className="text-sm font-medium">描述你想在画布上完成的事情</h3>
@@ -143,7 +148,7 @@ export function AgentChat() {
                             {item.text ? <MessageContent className="whitespace-pre-wrap break-words leading-7">{item.text}</MessageContent> : null}
                         </Message>
                     ) : item.role === "error" || item.role === "notice" ? (
-                        <p key={item.id} role="status" className="text-sm leading-6" style={{ color: theme.node.muted }}>{item.text}</p>
+                        <p key={item.id} role="status" className="text-sm leading-6" style={{ color: theme.node.muted }}><SubscriptionError value={item.text}/></p>
                     ) : item.text ? (
                         <Message key={item.id} from="assistant" className="max-w-full">
                             <MessageResponse className="agent-streamdown" isAnimating={item.status === "running"} lineNumbers={false} controls={{ code: { copy: true, download: false }, table: { copy: true, download: false, fullscreen: false } }} translations={{ copyCode: "复制代码", copied: "已复制", copyLink: "复制链接" }}>{item.text}</MessageResponse>
