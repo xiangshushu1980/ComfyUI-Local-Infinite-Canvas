@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { telaPerformance, telaProfileIssue, telaWindowFrames, telaFrameChoices, telaProfileSelection } from "@infinite-canvas/shared/tela-performance";
+import { telaPerformance, telaProfileIssue, telaWindowFrames, telaFrameChoices, telaProfileSelection, h3SizePresets, h3SizeInfo, telaSizes } from "@infinite-canvas/shared/tela-performance";
 test("Tela performance boundary follows measured resident-layer cliff",()=>{
     assert.equal(telaPerformance({size:"1024x576",frames:243}).warning,undefined);
     assert.match(telaPerformance({size:"1024x576",frames:260}).warning!,/层卸载/);
@@ -26,4 +26,18 @@ test("resolution and mode radios choose measured defaults and keep admitted lega
     assert.equal(telaProfileSelection({size:"1344x736",frames:141,mode:"direct"},"mode","window").frames,345);
     assert.equal(telaProfileSelection({size:"1344x736",frames:345,mode:"window"},"size","1024x576").frames,481);
     assert.match(telaPerformance({size:"1344x736",frames:141}).summary,/141 帧/);
+});
+
+test("native ratio presets respect 32-pixel alignment and measured tier budget; new aspect timing is labeled",()=>{
+    for(const [tier,ratios] of Object.entries(h3SizePresets))for(const [ratio,size] of Object.entries(ratios)){
+        const [w,h]=size.split("x").map(Number);
+        assert.equal(w%32,0);assert.equal(h%32,0);
+        assert.ok(w*h<=(tier==="0.59"?1024*576:1344*736));
+        assert.equal(h3SizeInfo(size)?.ratio,ratio);
+    }
+    assert.equal(telaSizes.length,18);
+    assert.equal(telaWindowFrames("736x1344"),141);
+    assert.match(telaPerformance({size:"736x1344",frames:141}).warning!,/尚未实测/);
+    assert.match(telaPerformance({size:"736x1344",frames:141}).reference!,/同档横屏参考/);
+    assert.ok(telaProfileIssue("736x1344",362,"direct"));
 });

@@ -41,7 +41,7 @@
       "type": "integer",
       "default": 1024,
       "minimum": 256,
-      "maximum": 1344,
+      "maximum": 1536,
       "multipleOf": 32,
       "target": [
         "9",
@@ -52,7 +52,7 @@
       "type": "integer",
       "default": 576,
       "minimum": 256,
-      "maximum": 768,
+      "maximum": 1536,
       "multipleOf": 32,
       "target": [
         "9",

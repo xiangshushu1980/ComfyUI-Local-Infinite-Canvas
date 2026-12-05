@@ -19,6 +19,11 @@ test("Tela native model directory and strict ordered request conversion",()=>{
     assert.equal(nativeWorkflowOptions(catalog,"video")[0].id,telaWorkflowId);
     assert.equal(nativeWorkflowOptions(catalog,"image").length,0);
     assert.deepEqual(telaNativeRequest(request).refs,["b","a"]);
+    const vertical=telaNativeRequest({...request,parameters:{...request.parameters,size:"736x1344",frames:141}});
+    assert.equal(vertical.size,"736x1344");
+    assert.equal(vertical.frames,141);
+    assert.throws(()=>telaNativeRequest({...request,parameters:{...request.parameters,size:"736x1344",frames:362}}));
+    assert.throws(()=>telaNativeRequest({...request,parameters:{...request.parameters,size:"1536x1536"}}));
     assert.throws(()=>telaNativeRequest({...request,revision:"stale"}));
     assert.throws(()=>telaNativeRequest({...request,parameters:{...request.parameters,mode:"window"}}));
     assert.throws(()=>telaNativeRequest({...request,parameters:{...request.parameters,prompt:"bad"}}));

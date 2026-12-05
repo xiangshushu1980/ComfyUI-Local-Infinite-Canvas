@@ -694,6 +694,9 @@ test("fixed H3 shared definition, ordered reference binding, exact model checks 
         const req={workflowId:d.id,revision:d.revision,parameters:{prompt:fastPrompt,width:1024,height:576,length:192,seed:42},inputs:["a","b"].map(key=>({role:"reference",kind:"image" as const,collection:"images" as const,key}))};
         const context={storage,runId:randomUUID()};
         const plan=await catalog.resolve(req,context);
+        const vertical=await catalog.resolve({...req,parameters:{...req.parameters,width:736,height:1344,length:141}},context);
+        assert.equal(vertical.graph["9"].inputs.width,736);assert.equal(vertical.graph["9"].inputs.height,1344);
+        await assert.rejects(()=>catalog.resolve({...req,parameters:{...req.parameters,width:1536,height:1536}},context),/像素数/);
         assert.equal(plan.graph["9"].inputs.length,192);assert.equal(plan.graph["12"].inputs.noise_seed,42);assert.equal(plan.graph["6"].inputs.strength_model,1);assert.equal(plan.graph["19"].inputs.sigmas.split(",").length,9);
         assert.deepEqual(plan.graph["16"].inputs.audio,["18",0]);assert.deepEqual(plan.graph["9"].inputs["ref_images.ref_image_0"],["ref_0",0]);assert.equal(plan.graph.ref_0.inputs.image,plan.uploads![0].filename);
         assert.equal(plan.graph.ref_1.inputs.image,plan.uploads![1].filename);

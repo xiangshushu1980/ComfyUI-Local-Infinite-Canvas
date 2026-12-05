@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { telaFrameChoices, telaRecommendedFrames, telaProfileSelection, telaPerformance, telaSizes, telaWindowFrames } from "@infinite-canvas/shared/tela-performance";
+import { telaFrameChoices, telaRecommendedFrames, telaProfileSelection, telaPerformance, telaWindowFrames, h3SizeInfo, h3SizePresets, telaSelectedSize, type H3Tier, type H3Ratio } from "@infinite-canvas/shared/tela-performance";
 import { useQuery } from "@tanstack/react-query";
 import { RefreshCw, SlidersHorizontal } from "lucide-react";
 import {
@@ -51,7 +51,7 @@ export function CanvasLocalWorkflowSettings({ selection, catalog, onChange }: {
     const isTela=selection.workflowId==="tela-h3-ref2va";
     const comfy=selection.workflowId==="h3-fast-v1"?comfyH3Presets(fields,compatible.values):undefined;
     const performance=isTela?telaPerformance(compatible.values):undefined;
-    const telaSize=compatible.values.size==="1344x736"?"1344x736":"1024x576";
+    const telaSize=telaSelectedSize(compatible.values.size);
     const telaMode=compatible.values.mode==="window"?"window":"direct";
     const telaFrame=typeof compatible.values.frames==="number"?compatible.values.frames:243;
     const recommended=telaRecommendedFrames(telaSize,telaMode);
@@ -59,14 +59,13 @@ export function CanvasLocalWorkflowSettings({ selection, catalog, onChange }: {
         const choices=field.key==="frames"?telaFrameChoices(telaSize,telaMode,telaFrame).filter(v=>field.options?.includes(v)):field.options??[];
         return choices.map(value=>({
             value,
-            label:field.key==="size"?(value==="1344x736"?"0.99 MP · 1344×736":"0.59 MP · 1024×576")
-                :field.key==="frames"&&typeof value==="number"?value+" 帧（"+(value/24).toFixed(2)+"s）"+(value===recommended?" · 推荐":"")
+            label:field.key==="frames"&&typeof value==="number"?value+" 帧（"+(value/24).toFixed(2)+"s）"+(value===recommended?" · 推荐":"")
                 :field.key==="mode"?(value==="direct"?"直出":"固定窗口")
                 :String(value).toUpperCase(),
             warn:field.key==="frames"&&typeof value==="number"&&telaMode==="direct"&&value>telaWindowFrames(telaSize),
         }));
     };
-    const orderedFields=comfy?fields.filter(f=>!["width","height","length"].includes(f.key)):isTela?[...fields].sort((a,b)=>["size","mode","frames","text","seed"].indexOf(a.key)-["size","mode","frames","text","seed"].indexOf(b.key)):fields;
+    const orderedFields=comfy?fields.filter(f=>!["width","height","length"].includes(f.key)):isTela?[...fields].filter(f=>f.key!=="size").sort((a,b)=>["size","mode","frames","text","seed"].indexOf(a.key)-["size","mode","frames","text","seed"].indexOf(b.key)):fields;
     const promptHelp = descriptor?.parameters.find(field => field.key === "prompt")?.description;
     const update = (key: string, value?: WorkflowValue) => {
         if(isTela&&value!==undefined&&(key==="size"||key==="mode")){
@@ -108,18 +107,38 @@ export function CanvasLocalWorkflowSettings({ selection, catalog, onChange }: {
             </div>}
             {promptHelp && <p className="text-xs text-muted-foreground">{promptHelp}</p>}
             {performance && <p className="text-xs text-muted-foreground">{performance.summary}{performance.reference?" · "+performance.reference:""}{performance.warning&&<span className="block text-amber-600 dark:text-amber-400">{performance.warning}</span>}</p>}
-            {comfy && <>
-                <WorkflowRadio label="分辨率 / MP" value={comfy.selectedSize} options={comfy.sizes.map(value=>({value,label:comfyH3SizeLabel(value),warn:false}))} onChange={value=>{
-                    const [width,height]=String(value).split("x").map(Number);
-                    onChange({...selection,values:{...selection.values,width,height}});
-                }}/>
-                <WorkflowRadio label="帧数" value={comfy.selectedFrame} options={comfy.frames.map(value=>({value,label:comfyH3FrameLabel(value),warn:false}))} onChange={value=>update("length",value)}/>
-            </>}
+            {(comfy||isTela&&fields.some(f=>f.key==="size"))&&<H3SizeRadio
+                size={comfy?.selectedSize??telaSize}
+                sizes={comfy?.sizes??fields.find(f=>f.key==="size")?.options?.filter((v):v is string=>typeof v==="string")??[]}
+                onChange={value=>{
+                    if(isTela){
+                        const old=h3SizeInfo(telaSize),next=h3SizeInfo(value);
+                        if(old?.tier===next?.tier)onChange({...selection,values:{...selection.values,size:value}});
+                        else onChange({...selection,values:telaProfileSelection(compatible.values,"size",value)});
+                    }else{
+                        const [width,height]=value.split("x").map(Number);
+                        onChange({...selection,values:{...selection.values,width,height}});
+                    }
+                }}/>}
+            {comfy && <WorkflowRadio label="帧数" value={comfy.selectedFrame} options={comfy.frames.map(value=>({value,label:comfyH3FrameLabel(value),warn:false}))} onChange={value=>update("length",value)}/>}
             {orderedFields.map(field => (isTela||comfy)&&field.type==="select"
                 ? <WorkflowRadio key={field.key} label={field.key==="frames"?"帧数":field.label??field.key} value={compatible.values[field.key]??field.default} options={isTela?radioOptions(field):(field.options??[]).map(value=>({value,label:String(value),warn:false}))} onChange={value=>update(field.key,value)}/>
                 : <WorkflowParameter key={field.key} field={field} value={selection.values[field.key] ?? field.default} onChange={value => update(field.key, value)} />)}
         </PopoverContent>
     </Popover>;
+}
+
+function H3SizeRadio({size,sizes,onChange}:{size:string;sizes:readonly string[];onChange:(size:string)=>void}){
+    const current=h3SizeInfo(size);
+    const tier=current?.tier??"0.59",ratio=current?.ratio??"16:9";
+    const available=(t:H3Tier,r:H3Ratio)=>sizes.includes(h3SizePresets[t][r]);
+    const tiers=(Object.keys(h3SizePresets) as H3Tier[]).filter(t=>available(t,ratio));
+    const ratios=(Object.keys(h3SizePresets[tier]) as H3Ratio[]).filter(r=>available(tier,r));
+    return <div className="space-y-2">
+        <WorkflowRadio label="分辨率" value={current?.tier} options={tiers.map(value=>({value,label:value+" MP",warn:false}))} onChange={value=>onChange(h3SizePresets[value as H3Tier][ratio])}/>
+        <WorkflowRadio label="长宽比" value={current?.ratio} options={ratios.map(value=>({value,label:value,warn:false}))} onChange={value=>onChange(h3SizePresets[tier][value as H3Ratio])}/>
+        <p className="text-xs text-muted-foreground">{current?"实际输出 · ":"保留原尺寸 · "}{comfyH3SizeLabel(size)}</p>
+    </div>;
 }
 
 function WorkflowRadio({label,value,options,onChange}:{label:string;value?:WorkflowValue;options:{value:WorkflowValue;label:string;warn:boolean}[];onChange:(value:WorkflowValue)=>void}){
@@ -150,7 +169,7 @@ function WorkflowParameter({ field, value, onChange }: { field: WorkflowField; v
         {field.type === "select" ? <select aria-label={name} className={fieldClass} value={field.options?.indexOf(value!) ?? -1}
             onChange={event => onChange(field.options?.[Number(event.target.value)])} aria-invalid={invalid}>
             <option value={-1} disabled>请选择</option>
-            {field.options?.map((option, index) => <option value={index} key={index}>{field.key==="frames"&&typeof option==="number"?(option/24).toFixed(2)+"s ("+option+" 帧)":field.key==="size"&&typeof option==="string"&&(telaSizes as readonly string[]).includes(option)?option.replace("x","×")+" · "+(option==="1344x736"?"0.99":"0.59")+" MP":String(option)}</option>)}
+            {field.options?.map((option, index) => <option value={index} key={index}>{field.key==="frames"&&typeof option==="number"?(option/24).toFixed(2)+"s ("+option+" 帧)":String(option)}</option>)}
         </select> : field.type === "boolean" ? <input aria-label={name} type="checkbox" className="ml-2" checked={value === true} onChange={event => onChange(event.target.checked)} />
             : field.type === "textarea" ? <textarea aria-label={name} className={fieldClass} value={String(value ?? "")} onChange={event => onChange(event.target.value)} aria-invalid={invalid} />
             : <input aria-label={name} className={fieldClass} value={String(value ?? "")} type={field.type} min={field.min} max={field.max} step={field.step ?? "any"}

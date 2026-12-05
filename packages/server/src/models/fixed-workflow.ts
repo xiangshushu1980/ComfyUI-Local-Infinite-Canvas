@@ -59,6 +59,7 @@ export async function readFixedWorkflow(directory:string):Promise<FixedWorkflow|
 }
 export function bindFixedWorkflow(f:FixedWorkflow,values:Record<string,unknown>,filenames:string[],runId:string):Graph{
  const d=f.definition,prompt=String(values.prompt);
+ if(Number(values.width)*Number(values.height)>1344*768)throw invalid("H3 输出像素数超过约 1.03 MP 上限");
  const issue=h3PromptIssue(prompt,filenames.length);
  if(issue)throw invalid(issue);
  const graph=structuredClone(f.graph);

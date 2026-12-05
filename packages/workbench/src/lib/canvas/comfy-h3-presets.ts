@@ -6,7 +6,7 @@ export function comfyH3Presets(fields:readonly WorkflowField[],values:Record<str
     if(!width||!height||!length)return undefined;
     const validSize=(size:string)=>{
         const [w,h]=size.split("x").map(Number);
-        return validWorkflowValue(width,w)&&validWorkflowValue(height,h);
+        return validWorkflowValue(width,w)&&validWorkflowValue(height,h)&&w*h<=1344*768;
     };
     const selectedSize=values.width!==undefined&&values.height!==undefined?values.width+"x"+values.height:undefined;
     const sizes:string[]=telaSizes.filter(validSize);

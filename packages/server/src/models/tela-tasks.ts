@@ -8,7 +8,7 @@ import { z } from "zod";
 import { ModelExecutionError, type LocalTaskProgress, type ModelAsset, type ModelTaskTarget } from "@infinite-canvas/shared/model-http";
 import type { FsStorage } from "../storage/fs-storage.js";
 import { type TelaRender, type TelaProfile, telaDefaultProfile } from "./tela-protocol.js";
-import { telaSizes, telaSizeDefault, telaWindowFrames } from "@infinite-canvas/shared/tela-performance";
+import { telaSizes, telaSizeDefault, telaWindowFrames, telaSizeTier } from "@infinite-canvas/shared/tela-performance";
 import { browserVideo } from "./video-delivery.js";
 const sha = (v: string | Buffer) => createHash("sha256").update(v).digest("hex");
 const paused = (message: string) => new ModelExecutionError("MODEL_TASK_PAUSED", message);
@@ -21,7 +21,7 @@ export const telaRequestSchema = z.object({
     seed: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
     mode: z.enum(["direct", "window"]).default("direct"),
     text: z.enum(["int8", "int4"]).default("int8"),
-}).strict().refine(v => v.mode === "window" ? v.frames<=(v.size==="1344x736"?345:481) : v.frames <= (v.size==="1344x736"?243:362));
+}).strict().refine(v => v.mode === "window" ? v.frames<=(telaSizeTier(v.size)==="0.99"?345:481) : v.frames <= (telaSizeTier(v.size)==="0.99"?243:362));
 export type TelaTaskRequest = z.input<typeof telaRequestSchema>;
 type FrozenRef = { key: string; sha256: string; mime: string };
 export type TelaRun = { runId: string; request: z.output<typeof telaRequestSchema>; refs: FrozenRef[]; profile: TelaProfile; digest: string };
