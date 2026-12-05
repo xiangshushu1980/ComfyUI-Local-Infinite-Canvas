@@ -38,20 +38,14 @@
     }
   },
   "6": {
-    "class_type": "MiniMaxH3PDDAccApply",
+    "class_type": "LoraLoaderModelOnly",
     "inputs": {
       "model": [
         "5",
         0
       ],
-      "pdd_file": "minimax_h3_ref2va_pdd_acc_8step_comfyui.safetensors",
-      "nfe": "8",
-      "lora_strength": 1.0,
-      "head_strength": 1.0,
-      "on_off_grid": "error",
-      "partition": "",
-      "enabled": true,
-      "partition_check": "error"
+      "lora_name": "minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
+      "strength_model": 1.0
     }
   },
   "7": {
@@ -128,8 +122,8 @@
         0
       ],
       "sigmas": [
-        "6",
-        1
+        "19",
+        0
       ],
       "latent_image": [
         "9",
@@ -189,6 +183,12 @@
         "4",
         0
       ]
+    }
+  },
+  "19": {
+    "class_type": "ManualSigmas",
+    "inputs": {
+      "sigmas": "1.000000000,0.988235294,0.972972973,0.952380952,0.923076923,0.878048780,0.800000000,0.631578947,0.000000000"
     }
   }
 }

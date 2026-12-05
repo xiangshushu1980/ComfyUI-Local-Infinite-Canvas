@@ -1,19 +1,20 @@
 {
   "id": "h3-fast-v1",
-  "nativeGeneration": { "enabled": true, "kind": "video", "label": "H3 PDD8" },
+  "nativeGeneration": {
+    "enabled": true,
+    "kind": "video",
+    "label": "H3 LightX2V 8-step"
+  },
   "version": 1,
-  "description": "H3 Ref2VA PDD Acc full 8 steps + SageAttention; standard H3 video and audio VAE decode, muxed into MP4.",
+  "description": "H3 Ref2VA INT8 ConvRot + LightX2V Turbo 8-step v1.0 (1.0) + SageAttention Auto; Euler, shared shifted video sigma ladder, H3 video/audio VAE.",
   "validation": {
-    "offline": "2026-10-23: workflow.py list loaded the updated definition/template and validated API graph links. No test suite or live preflight run.",
-    "end_to_end": "2026-10-23: one 8-second h3-fast-v1 generation completed with standard H3 audio VAE decode and CreateVideo audio mux. ffprobe confirmed AAC stereo, 32 kHz, 8.000 s alongside 1088x608/24fps/192-frame video. Long-edge-1080 delivery (1080x608) retained the audio stream.",
-    "quality": "Not evaluated. Visual quality and VRAM limits remain unverified.",
-    "evidence": "/home/sean/projects/comfy-ops/experiments/h3_fast_audio_test_20261023/solar_oracle/run_003_h3_fast_v1_audio/QC.md",
-    "limits": "One sample verifies successful audio decoding and MP4 muxing with a non-silent stream; sound content has not been subjectively auditioned and audio/visual quality is not established. Visual quality and VRAM limits remain unverified. Schema accepts documented dimensions and lengths; unsupported combinations have no quality or VRAM guarantee."
+    "offline": "2026-12-05: Canvas native variant, same LoRA and eight-step video sigma ladder as verified Tela 0.4.4; live ComfyUI LightX2V graph validation pending.",
+    "limits": "Existing PDD benchmark no longer describes this graph. Quality and timing require new real samples."
   },
   "source": {
-    "path": "/home/sean/projects/comfy-ops/workflows/h3-fast_api.json",
-    "sha256": "62af878fde9e4e3637ddd7f9b788c00bbbfb9f765cf45ff1e027adbf92288108",
-    "evidence": "/home/sean/projects/comfy-ops/docs/34_ref2va_generation_guide.md"
+    "path": "Canvas Lab fixed/h3-fast-v1.api.json",
+    "sha256": "2ad6179aa7bfc440d2fd512fbd148d3c283902b7b82ee6833dd5599ff7e7eaf7",
+    "evidence": "WAR-171 E4c; tela-protocol.ts and local ComfyUI ManualSigmas / LoraLoaderModelOnly schema"
   },
   "template": "h3-fast-v1.api.json",
   "parameters": {
@@ -107,7 +108,7 @@
     ],
     [
       "6",
-      "pdd_file"
+      "lora_name"
     ]
   ]
 }

@@ -48,7 +48,7 @@ export async function readFixedWorkflow(directory:string):Promise<FixedWorkflow|
   targets.add(binding);
   if(key==="prompt")continue;
   if(!("default" in p))throw invalid("固定工作流标量缺少默认值");
-  if([d.output.prefix_target,...d.models, [d.references.node,d.references.input_prefix]].some(t=>t.join(":")===binding)|| (p.target[0]==="6"&&p.target[1]==="nfe") || (graph[p.target[0]].class_type==="CreateVideo"&&p.target[1]==="fps"))throw invalid("固定工作流参数不能覆盖固定输出/资源/步数/帧率");
+  if([d.output.prefix_target,...d.models, [d.references.node,d.references.input_prefix]].some(t=>t.join(":")===binding)|| (p.target[0]==="6"&&["nfe","strength_model"].includes(p.target[1])) || (graph[p.target[0]].class_type==="ManualSigmas"&&p.target[1]==="sigmas") || (graph[p.target[0]].class_type==="CreateVideo"&&p.target[1]==="fps"))throw invalid("固定工作流参数不能覆盖固定输出/资源/步数/帧率");
   if(p.type==="integer"||p.type==="number"){
    const max=Math.min(p.maximum,Number.MAX_SAFE_INTEGER);
    if(p.minimum>max||p.default<p.minimum||p.default>max)throw invalid("固定工作流参数范围无效 "+key);

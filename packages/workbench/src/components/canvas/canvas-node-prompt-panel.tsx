@@ -31,6 +31,7 @@ import { applyNodeConfigPatch } from "@workbench/lib/canvas/canvas-node-factory"
 import { isNodeGenerationStopped } from "@workbench/lib/canvas/confirm-node-stop";
 import { buildNodeGenerationContext, type NodeGenerationContext } from "./canvas-node-generation";
 import { CanvasNativeInputSummary } from "./canvas-native-input-summary";
+import { telaPerformance } from "@infinite-canvas/shared/tela-performance";
 import { createH3PromptTemplate, nativeInputIssue, nativeWorkflowMedia } from "@workbench/lib/canvas/native-workflow-request";
 import { CanvasNodeReferenceBar } from "./canvas-node-reference-bar";
 
@@ -75,6 +76,7 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
     }
     const media = nativeWorkflowMedia(preview);
     if (descriptor && preview) inputError = nativeInputIssue(descriptor, media);
+    const performance = local?.workflowId==="tela-h3-ref2va"?telaPerformance(local.values,media.image.length,catalog.query.data?.telaSamples):undefined;
     const h3 = descriptor?.promptFormat === "h3-ref2va";
     const h3Issue = h3 && preview && prompt.trim() ? h3PromptIssue(preview.prompt.trim(), media.image.length) : undefined;
     const preflight = inputError ?? h3Issue;
@@ -239,6 +241,8 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
                     </span>
                 </Button>
             </div>
+            {performance && <p data-tela-performance className="mt-2 text-xs text-muted-foreground">{performance.summary}{performance.reference?" · "+performance.reference:""}{performance.warning&&<span className="block text-amber-600 dark:text-amber-400">{performance.warning}</span>}</p>}
+            {mode==="video"&&local&&lastLocal?.workflowId===local.workflowId&&node.metadata?.generationTiming?.elapsedMs!==undefined&&<p className="mt-1 text-xs text-muted-foreground">上次生成用时 {Math.round(node.metadata.generationTiming.elapsedMs/1000)}s{node.metadata.generationTiming.ditMs!==undefined?" · DiT "+Math.round(node.metadata.generationTiming.ditMs/1000)+"s":""}</p>}
             {(localError || preflight) && <p role="alert" className="mt-2 text-xs text-destructive">{localError ?? preflight}</p>}
             {((local && catalog.status) || (pendingLocal && node.metadata?.errorDetails)) && <p role="status" className="mt-2 text-xs text-muted-foreground">{pendingLocal && node.metadata?.errorDetails || catalog.status}</p>}
             {!isRunning && (pendingLocal || lastLocal) && <Button type="button" variant="ghost" size="sm" className="mt-1" onClick={() => {

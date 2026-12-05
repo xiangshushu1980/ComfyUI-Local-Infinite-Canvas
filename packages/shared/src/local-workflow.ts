@@ -1,3 +1,4 @@
+import type { TelaTimingSample } from "./tela-performance.js";
 import { z } from "zod";
 
 export const telaWorkflowId = "tela-h3-ref2va";
@@ -45,7 +46,7 @@ export type NativeWorkflowDescriptor={
     output:{kind:"image"|"video";nodeId:string;field:string};
     loras:string[];startable?:boolean;resourceState:"unknown"|"ready"|"missing";missingResources:string[];configurationError?:string;
 };
-export type NativeWorkflowCatalog={executionAvailable:boolean;catalog:NativeWorkflowDescriptor[]};
+export type NativeWorkflowCatalog={executionAvailable:boolean;catalog:NativeWorkflowDescriptor[];telaSamples?:TelaTimingSample[]};
 export function nativeWorkflowOptions(catalog:NativeWorkflowCatalog|undefined,kind:"image"|"video"){
     return (catalog?.catalog??[]).filter(d=>d.nativeGeneration?.enabled&&d.nativeGeneration.kind===kind&&d.output.kind===kind&&!d.configurationError);
 }

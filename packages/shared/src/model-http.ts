@@ -139,6 +139,7 @@ export type ModelTask = {
     target?: ModelTaskTarget;
     text?: string;
     localProgress?: LocalTaskProgress;
+    generationTiming?: { elapsedMs?:number; renderMs?:number; ditMs?:number };
     result?: ModelAsset[] | ModelAsset | string;
     code?: ModelErrorCode;
     message?: string;

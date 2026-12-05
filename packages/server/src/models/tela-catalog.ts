@@ -1,20 +1,22 @@
 import { z } from "zod";
 import { h3PromptIssue, telaWorkflowId, type NativeWorkflowCatalog, type LocalWorkflowRequest } from "@infinite-canvas/shared/local-workflow";
 import { ModelExecutionError } from "@infinite-canvas/shared/model-http";
+import { telaSizes, telaSizeDefault, telaFrames, telaProfileIssue, type TelaTimingSample } from "@infinite-canvas/shared/tela-performance";
 import { telaRequestSchema, type TelaTaskRequest } from "./tela-tasks.js";
-export const telaRevision = "tela-v0.4.4-ref2va-v1";
-const frames = [124,192,243,260,294,362,481];
+export const telaRevision = "tela-v0.4.4-ref2va-v2";
+const frames = [...telaFrames];
 const invalid = (message:string) => new ModelExecutionError("MODEL_CONFIG_MISSING",message);
-export function telaCatalog():NativeWorkflowCatalog{
-    return {executionAvailable:true,catalog:[{
+export function telaCatalog(samples: TelaTimingSample[]=[]):NativeWorkflowCatalog{
+    return {executionAvailable:true,telaSamples:samples,catalog:[{
         id:telaWorkflowId,revision:telaRevision,label:"Tela H3 Ref2VA",
-        description:"INT8 DiT · LightX2V 8-step · 1024×576 · 24fps · 音频生成 · Auto VRAM",
+        description:"INT8 DiT · LightX2V 8-step · 0.59/0.99 MP · 24fps · 音频生成 · Auto VRAM",
         nativeGeneration:{enabled:true,kind:"video",label:"Tela H3 Ref2VA"},
         promptFormat:"h3-ref2va",
         parameters:[
             {key:"prompt",type:"textarea",label:"六段式提示词",required:true,description:"按 <Picture N> 引用有序图片。"},
-            {key:"frames",type:"select",label:"帧数（24fps）",options:frames,default:243,description:"243帧=10.125秒；481帧需固定窗口。"},
-            {key:"mode",type:"select",label:"生成模式",options:["direct","window"],default:"direct",description:"direct 完整序列；window 243帧窗口/39帧重叠，需选481帧。"},
+            {key:"size",type:"select",label:"分辨率 / MP",options:[...telaSizes],default:telaSizeDefault},
+            {key:"frames",type:"select",label:"视频时长（24fps）",options:frames,default:243,description:"按模型支持的帧数对齐，显示实际片长。"},
+            {key:"mode",type:"select",label:"生成模式",options:["direct","window"],default:"direct",description:"直出优先；固定窗口按分辨率使用 243 或 141 帧、39 帧重叠。"},
             {key:"text",type:"select",label:"文本编码器",options:["int8","int4"],default:"int8"},
             {key:"seed",type:"number",label:"随机种子",min:0,max:Number.MAX_SAFE_INTEGER,step:1,default:31021},
         ],
@@ -23,13 +25,13 @@ export function telaCatalog():NativeWorkflowCatalog{
         resourceState:"ready",missingResources:[],
     }]};
 }
-const parameters=z.object({prompt:z.string(),frames:z.number().int(),mode:z.enum(["direct","window"]),text:z.enum(["int8","int4"]),seed:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER)}).strict();
+const parameters=z.object({prompt:z.string(),size:z.enum(telaSizes).default(telaSizeDefault),frames:z.number().int(),mode:z.enum(["direct","window"]),text:z.enum(["int8","int4"]),seed:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER)}).strict();
 export function telaNativeRequest(request:LocalWorkflowRequest):TelaTaskRequest{
     if(request.workflowId!==telaWorkflowId||request.entryPoint!=="native"||request.revision!==telaRevision)throw invalid("Tela 模型版本或入口无效，请刷新");
     const parsed=parameters.safeParse(request.parameters);
     if(!parsed.success)throw invalid("Tela 参数无效");
     const p=parsed.data;
-    if(!frames.includes(p.frames)|| (p.mode==="window" ? p.frames!==481 : p.frames===481))throw invalid("481帧请选择固定窗口；其余已验证帧数请选择直出");
+    const profileIssue=telaProfileIssue(p.size,p.frames,p.mode);if(profileIssue)throw invalid(profileIssue);
     if(request.inputs.length<1||request.inputs.length>9||request.inputs.some(i=>i.kind!=="image"||i.role!=="reference"||i.collection!=="images"))throw invalid("Tela 需要1–9张本地有序参考图");
     const issue=h3PromptIssue(p.prompt.trim(),request.inputs.length);
     if(issue)throw invalid(issue);

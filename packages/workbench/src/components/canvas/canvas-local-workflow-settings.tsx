@@ -1,3 +1,4 @@
+import { telaPerformance, telaSizes } from "@infinite-canvas/shared/tela-performance";
 import { useQuery } from "@tanstack/react-query";
 import { RefreshCw, SlidersHorizontal } from "lucide-react";
 import {
@@ -45,6 +46,7 @@ export function CanvasLocalWorkflowSettings({ selection, catalog, onChange }: {
     const compatible = reconcileNativeValues(fields, selection.values);
     const incompatible = [...compatible.incompatible, ...compatible.removed];
     const changed = descriptor && descriptor.revision !== selection.revision;
+    const performance=selection.workflowId==="tela-h3-ref2va"?telaPerformance(compatible.values):undefined;
     const promptHelp = descriptor?.parameters.find(field => field.key === "prompt")?.description;
     const update = (key: string, value?: WorkflowValue) => {
         const values = { ...selection.values };
@@ -81,6 +83,7 @@ export function CanvasLocalWorkflowSettings({ selection, catalog, onChange }: {
                 </p>) : <p>文件输入无</p>}
             </div>}
             {promptHelp && <p className="text-xs text-muted-foreground">{promptHelp}</p>}
+            {performance && <p className="text-xs text-muted-foreground">{performance.summary}{performance.reference?" · "+performance.reference:""}{performance.warning&&<span className="block text-amber-600 dark:text-amber-400">{performance.warning}</span>}</p>}
             {fields.map(field => <WorkflowParameter key={field.key} field={field} value={selection.values[field.key] ?? field.default} onChange={value => update(field.key, value)} />)}
         </PopoverContent>
     </Popover>;
@@ -101,7 +104,7 @@ function WorkflowParameter({ field, value, onChange }: { field: WorkflowField; v
         {field.type === "select" ? <select aria-label={name} className={fieldClass} value={field.options?.indexOf(value!) ?? -1}
             onChange={event => onChange(field.options?.[Number(event.target.value)])} aria-invalid={invalid}>
             <option value={-1} disabled>请选择</option>
-            {field.options?.map((option, index) => <option value={index} key={index}>{String(option)}</option>)}
+            {field.options?.map((option, index) => <option value={index} key={index}>{field.key==="frames"&&typeof option==="number"?(option/24).toFixed(2)+"s ("+option+" 帧)":field.key==="size"&&typeof option==="string"&&(telaSizes as readonly string[]).includes(option)?option.replace("x","×")+" · "+(option==="1344x736"?"0.99":"0.59")+" MP":String(option)}</option>)}
         </select> : field.type === "boolean" ? <input aria-label={name} type="checkbox" className="ml-2" checked={value === true} onChange={event => onChange(event.target.checked)} />
             : field.type === "textarea" ? <textarea aria-label={name} className={fieldClass} value={String(value ?? "")} onChange={event => onChange(event.target.value)} aria-invalid={invalid} />
             : <input aria-label={name} className={fieldClass} value={String(value ?? "")} type={field.type} min={field.min} max={field.max} step={field.step ?? "any"}

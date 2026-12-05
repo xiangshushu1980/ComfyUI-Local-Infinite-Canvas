@@ -79,8 +79,8 @@ async function fixture(t: TestContext) {
                     else if(body.prompt["17"]?.class_type==="SaveVideo"){
                         const g=body.prompt;assert.equal(g["9"].inputs.prompt,fastPrompt);
                         assert.equal(g["9"].inputs.width,1024);assert.equal(g["9"].inputs.height,576);assert.equal(g["9"].inputs.length,192);
-                        assert.equal(g["12"].inputs.noise_seed,42);assert.equal(g["6"].inputs.nfe,"8");
-                        assert.deepEqual(g["16"].inputs.audio,["18",0]);assert.deepEqual(g["14"].inputs.sigmas,["6",1]);
+                        assert.equal(g["12"].inputs.noise_seed,42);assert.equal(g["6"].inputs.strength_model,1);assert.equal(g["19"].inputs.sigmas.split(",").length,9);
+                        assert.deepEqual(g["16"].inputs.audio,["18",0]);assert.deepEqual(g["14"].inputs.sigmas,["19",0]);
                         assert.equal(uploads.length,2);
                         for(let i=0;i<2;i++){assert.deepEqual(g["9"].inputs["ref_images.ref_image_"+i],["ref_"+i,0]);assert.equal(g["ref_"+i].inputs.image,uploads[i].name);}
                     }
@@ -694,7 +694,7 @@ test("fixed H3 shared definition, ordered reference binding, exact model checks 
         const req={workflowId:d.id,revision:d.revision,parameters:{prompt:fastPrompt,width:1024,height:576,length:192,seed:42},inputs:["a","b"].map(key=>({role:"reference",kind:"image" as const,collection:"images" as const,key}))};
         const context={storage,runId:randomUUID()};
         const plan=await catalog.resolve(req,context);
-        assert.equal(plan.graph["9"].inputs.length,192);assert.equal(plan.graph["12"].inputs.noise_seed,42);assert.equal(plan.graph["6"].inputs.nfe,"8");
+        assert.equal(plan.graph["9"].inputs.length,192);assert.equal(plan.graph["12"].inputs.noise_seed,42);assert.equal(plan.graph["6"].inputs.strength_model,1);assert.equal(plan.graph["19"].inputs.sigmas.split(",").length,9);
         assert.deepEqual(plan.graph["16"].inputs.audio,["18",0]);assert.deepEqual(plan.graph["9"].inputs["ref_images.ref_image_0"],["ref_0",0]);assert.equal(plan.graph.ref_0.inputs.image,plan.uploads![0].filename);
         assert.equal(plan.graph.ref_1.inputs.image,plan.uploads![1].filename);
         await assert.rejects(()=>catalog.resolve({...req,parameters:{...req.parameters,prompt:"bad"}},context),/六段式/);
@@ -702,11 +702,11 @@ test("fixed H3 shared definition, ordered reference binding, exact model checks 
         for(const params of [{length:95},{width:2048},{width:1025},{seed:9007199254740992},{steps:9},{length:121.5}]){
             await assert.rejects(()=>catalog.resolve({...req,parameters:{...req.parameters,...params}},context));
         }
-        const old=f.info.MiniMaxH3PDDAccApply.input.required.pdd_file[0];
-        f.info.MiniMaxH3PDDAccApply.input.required.pdd_file[0]=[];
+        const old=f.info.LoraLoaderModelOnly.input.required.lora_name[0];
+        f.info.LoraLoaderModelOnly.input.required.lora_name[0]=[];
         assert.equal((await catalog.list()).find(x=>x.id===d.id)?.resourceState,"missing");
         await assert.rejects(()=>catalog.resolve(req,context),/缺少工作流资源/);
-        f.info.MiniMaxH3PDDAccApply.input.required.pdd_file[0]=old;
+        f.info.LoraLoaderModelOnly.input.required.lora_name[0]=old;
         const graph=join(f.workflowDir,"fixed","h3-fast-v1.api.json");
         await writeFile(graph,(await readFile(graph,"utf8"))+" ");
         await assert.rejects(()=>catalog.resolve(req,context),/来源哈希/);

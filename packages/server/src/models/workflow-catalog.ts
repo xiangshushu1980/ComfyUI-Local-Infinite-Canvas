@@ -225,9 +225,9 @@ export function createWorkflowCatalog(options:{directory:string; objectInfo?:()=
                 }
                 if(!info.LoadImage)missingResources.push("节点 LoadImage");
             }
-            out.push({fixed,mode:"fixed",descriptor:{id:def.id,revision:fixed.revision,nativeGeneration:publication(def.id,"video",def.nativeGeneration),label:"H3 PDD8 快车道（图像参考）",description:def.description,promptFormat:def.parameters.prompt.format,parameters:fixed.fields.map(p=>fieldSchema.parse(p)),inputs:[{role:"reference",kind:"image",min:def.references.minimum??0,max:def.references.maximum}],output:{kind:"video",nodeId:def.output.node,field:def.output.field},loras:[],resourceState:info?(missingResources.length?"missing":"ready"):"unknown",missingResources}});
+            out.push({fixed,mode:"fixed",descriptor:{id:def.id,revision:fixed.revision,nativeGeneration:publication(def.id,"video",def.nativeGeneration),label:"H3 LightX2V 8-step（图像参考）",description:def.description,promptFormat:def.parameters.prompt.format,parameters:fixed.fields.map(p=>fieldSchema.parse(p)),inputs:[{role:"reference",kind:"image",min:def.references.minimum??0,max:def.references.maximum}],output:{kind:"video",nodeId:def.output.node,field:def.output.field},loras:[],resourceState:info?(missingResources.length?"missing":"ready"):"unknown",missingResources}});
         }
-        }catch(e){out.push(invalidEntry("h3-fast-v1","video","H3 PDD8 快车道（图像参考）",e))}
+        }catch(e){out.push(invalidEntry("h3-fast-v1","video","H3 LightX2V 8-step（图像参考）",e))}
         if(options.free){
             const f=await store();
             for(const saved of await f.list({archived:false})){

@@ -30,7 +30,7 @@ test("ModelTasks Tela freeze, ordered refs, real CPU media, idempotence and reco
         report({phase:"sampling"});
         await copyFile(fixture,input.out);
         if(lose)throw Error("lost HTTP reply");
-        return {out:input.out,width:1024,height:576,frames:48};
+        return {out:input.out,width:1024,height:576,frames:48,wall_ms:123,dit_ms:98};
     };
     const executor=new TelaTaskExecutor(storage,driver);
     const tasks=new ModelTasks(storage,undefined,executor);
@@ -46,6 +46,11 @@ test("ModelTasks Tela freeze, ordered refs, real CPU media, idempotence and reco
     const done=await terminal("ok");
     assert.equal(done.status,"completed");
     assert.equal(calls,1);
+    assert.equal(done.generationTiming?.renderMs,123);
+    assert.equal(done.generationTiming?.ditMs,98);
+    assert.ok(done.generationTiming?.elapsedMs!>0);
+    const samples=(await tasks.localCatalog()).telaSamples!;
+    assert.equal(samples.length,1);assert.equal(samples[0].size,"1024x576");assert.equal(samples[0].refs,2);
     assert.deepEqual(await tasks.submitTela("ok",request,target),done);
     await assert.rejects(tasks.submitTela("ok",{...request,seed:2},target));
     const record=await storage.read<any>("task","ok");

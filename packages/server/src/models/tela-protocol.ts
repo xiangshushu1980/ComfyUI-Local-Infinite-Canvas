@@ -6,6 +6,7 @@ export type TelaProfile = {
     text: "int8" | "int4";
     mode: "direct" | "window";
     budget: string;
+    windowFrames?: number;
     loras: readonly { name: string; strength: number }[];
 };
 export const telaDefaultProfile: TelaProfile = {
@@ -26,11 +27,11 @@ export function telaServeArgs(profile: TelaProfile, root = telaRoot) {
         "--preview", "off", "--sampler", "euler", "--knots", knots,
         "--lora", lightX + ":1.0", "--spark", "off",
         "--vram-budget", profile.budget, "--window-frames",
-        profile.mode === "window" ? "243" : "0",
+        profile.mode === "window" ? String(profile.windowFrames??243) : "0",
         "--listen", "127.0.0.1:18765",
     ];
     for (const lora of profile.loras) args.push("--lora", lora.name + ":" + lora.strength);
-    if (profile.mode === "window") args.push("--window-overlap", "39", "--window-blend", "auto", "--window-rope", "local");
+    if (profile.mode === "window") args.push("--window-overlap", "39", "--window-blend", profile.windowFrames===141?"pin":"auto", "--window-rope", "local");
     return args;
 }
 

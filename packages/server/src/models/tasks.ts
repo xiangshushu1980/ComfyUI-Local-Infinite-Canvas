@@ -13,6 +13,7 @@ import { disabledLocalWorkflowStatus } from "./local-workflow-status.js";
 import { type TelaRun, type TelaTaskRequest, type TelaTaskExecutor, validTelaTarget } from "./tela-tasks.js";
 
 import { readHiveGpuOccupancy, readTelaStatus } from "./tela-lifecycle.js";
+import { telaSizeDefault, type TelaTimingSample } from "@infinite-canvas/shared/tela-performance";
 import { telaCatalog, telaNativeRequest } from "./tela-catalog.js";
 import { telaWorkflowId, type NativeWorkflowDescriptor } from "@infinite-canvas/shared/local-workflow";
 
@@ -122,13 +123,23 @@ export class ModelTasks {
     }
 
     async localCatalog() {
-        const tela=this.tela?telaCatalog():undefined;
+        const samples:TelaTimingSample[]=[];
+        if(this.tela){
+            const rows=(await this.storage.list("task")).map(row=>row.value as TaskRecord)
+                .filter(r=>r.tela&&r.snapshot.status==="completed"&&r.snapshot.generationTiming?.elapsedMs)
+                .sort((a,b)=>b.snapshot.updatedAt-a.snapshot.updatedAt).slice(0,100);
+            for(const row of rows){
+                const r=row.tela!.request, timing=row.snapshot.generationTiming!;
+                samples.push({size:r.size??telaSizeDefault,frames:r.frames,mode:r.mode,text:r.text,refs:r.refs.length,elapsedMs:timing.elapsedMs!,renderMs:timing.renderMs,ditMs:timing.ditMs});
+            }
+        }
+        const tela=this.tela?telaCatalog(samples):undefined;
         if(!this.localWorkflows){
             if(tela)return tela;
             throw new ModelExecutionError("MODEL_UNAVAILABLE");
         }
         const comfy=await this.localWorkflows.catalog();
-        return {...comfy,executionAvailable:comfy.executionAvailable||!!tela?.executionAvailable,catalog:[...(comfy.catalog as NativeWorkflowDescriptor[]),...(tela?.catalog??[])]};
+        return {...comfy,telaSamples:tela?.telaSamples,executionAvailable:comfy.executionAvailable||!!tela?.executionAvailable,catalog:[...(comfy.catalog as NativeWorkflowDescriptor[]),...(tela?.catalog??[])]};
     }
 
     async manageLocal(action: {op:"import";source:string}|{op:"sync";id:string}) {
@@ -156,6 +167,7 @@ export class ModelTasks {
             if (this.closing || !this.localWorkflows) throw new LocalWorkflowAdmissionError("MODEL_UNAVAILABLE");
             if (target.page !== "canvas") throw new LocalWorkflowAdmissionError("MODEL_CONFIG_MISSING");
             this.claimLocal(taskId,"comfy");
+            const createdAt = Date.now();
             try {
                 let local: LocalWorkflowRun;
                 try { local = await this.localWorkflows!.prepare(request); }
@@ -168,7 +180,6 @@ export class ModelTasks {
                     this.localWorkflows.releasePreparation(local.runId);
                     throw new LocalWorkflowAdmissionError("MODEL_CONFIG_MISSING", "工作流输出与画布目标不匹配");
                 }
-                const createdAt = Date.now();
                 const snapshot: ModelTask = { taskId, action: local.plan.output.kind, status: "running", model: request.workflowId, target, createdAt, updatedAt: createdAt, revision: randomUUID() };
                 const record: TaskRecord = { snapshot, fingerprint, local };
                 try {
@@ -248,11 +259,13 @@ export class ModelTasks {
                 await started;
                 if (record.tela) {
                     if (!this.tela) throw new ModelExecutionError("MODEL_UNAVAILABLE");
+                    let timing:ModelTask["generationTiming"];
                     const result = await this.tela.execute(record.tela, taskId, record.snapshot.target, signal, !newLocal, value => {
                         this.localProgress.set(taskId, { revision: randomUUID(), value });
                         for (const wake of this.observers.get(taskId) ?? []) wake();
-                    });
-                    await save({ status: "completed", result, code: undefined, message: undefined });
+                    },value=>{timing=value;});
+                    const generationTiming={...record.snapshot.generationTiming,...timing,...(newLocal?{elapsedMs:Date.now()-record.snapshot.createdAt}:{})};
+                    await save({ status: "completed", result, code: undefined, message: undefined, generationTiming });
                     return;
                 }
                 if (record.local) {
@@ -264,7 +277,7 @@ export class ModelTasks {
                         this.localProgress.set(taskId, { revision: randomUUID(), value });
                         for (const wake of this.observers.get(taskId) ?? []) wake();
                     });
-                    await save({ status: "completed", result, code: undefined, message: undefined });
+                    await save({ status: "completed", result, code: undefined, message: undefined, ...(newLocal?{generationTiming:{elapsedMs:Date.now()-record.snapshot.createdAt}}:{}) });
                     return;
                 }
                 if (request) {

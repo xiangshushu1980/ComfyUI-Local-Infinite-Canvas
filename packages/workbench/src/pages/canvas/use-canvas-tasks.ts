@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { assertModelTaskTarget, ModelExecutionError, modelAssetUrl, type ModelTask, type ModelTaskTarget } from "@infinite-canvas/shared/model-http";
 import { CanvasNodeType, isCanvasTaskBinding, type CanvasNodeData, type CanvasNodeMetadata, type CanvasTaskBinding } from "@infinite-canvas/shared/canvas/schema/canvas";
 import { imageMetadata, audioMetadata, videoMetadata } from "@workbench/lib/canvas/canvas-node-factory";
@@ -84,6 +85,7 @@ function updateRecovered(node: CanvasNodeData, binding: Binding, patch: CanvasNo
 
 export function useCanvasTasks(session: CanvasSession, cancel: (signal: AbortSignal) => void) {
     const projectId = session.projectId;
+    const queryClient = useQueryClient();
     const live = useRef(new Map<string, LiveTask>());
     useEffect(() => session.subscribe(() => {
         const nodes = session.getSnapshot().nodes;
@@ -148,7 +150,8 @@ export function useCanvasTasks(session: CanvasSession, cancel: (signal: AbortSig
             }
         }
         catch (error) { return publishFailure(item, signal, error, true); }
-        publish(item, signal, { ...result, status: "success", errorDetails: undefined }, false, snapshot.action);
+        publish(item, signal, { ...result, ...(item.binding.local==="video"?{generationTiming:snapshot.generationTiming}:{}),status: "success", errorDetails: undefined }, false, snapshot.action);
+        if(item.binding.local==="video")void queryClient.invalidateQueries({queryKey:["native-workflow-catalog"]});
         return true;
     }
 
