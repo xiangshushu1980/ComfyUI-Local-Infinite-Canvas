@@ -76,7 +76,7 @@ export async function presentScript(ctx:PluginContext,c:CapabilityHandle<CanvasS
     return {status:"presented",ref,ops:ops.length,nodeIds:c.snapshot(undefined).nodes.filter(n=>n.metadata?.war170Projection&&n.metadata?.projectionVersion===ref&&n.metadata?.projectionStatus!=="absent").map(n=>n.id)};
 }
 async function presentKnowledgeUnlocked(ctx:PluginContext,c:CapabilityHandle<CanvasSessionCapability>,input:{ref?:string;sha256?:string;mode:"manual"|"auto";scope?:PresentationScope;branch?:{ref:string;action:"expand"|"collapse"}},signal:AbortSignal=ctx.signal,canvasId=ctx.scope.projectId){
-    if(!input.ref?.startsWith("MD-"))return presentScript(ctx,c,input,signal,canvasId);
+    if(!input.ref||!/^(MD|WK|CP)-/.test(input.ref))return presentScript(ctx,c,input,signal,canvasId);
     const read=(route:string,body:object)=>request(ctx,route,body,undefined,canvasId,signal);
     const docId=documentIdOf(input.ref);
     const catalog=await read("knowledge/catalog",{});
@@ -90,7 +90,7 @@ async function presentKnowledgeUnlocked(ctx:PluginContext,c:CapabilityHandle<Can
     signal.throwIfAborted();ctx.signal.throwIfAborted();
     const snap=c.snapshot(undefined);if(snap.projectId!==canvasId)throw Error("画布作用域不匹配");
     const old=snap.nodes.find(n=>n.metadata?.businessProjection==="document:"+docId);
-    if(input.mode==="auto"&&old?.metadata?.projectionAppliedLatest===ref+":"+k.sha256){await c.flush(undefined);return {status:"presented",ref,ops:0};}
+    if(input.mode==="auto"&&!k.workKind&&old?.metadata?.projectionAppliedLatest===ref+":"+k.sha256){await c.flush(undefined);return {status:"presented",ref,ops:0};}
     const ops=projectDocument(snap,k,latest?.ref??ref);
     if(ref===latest?.ref&&old?.metadata?.projectionAppliedLatest!==ref+":"+k.sha256)
         ops.push({type:"update_node",id:"war170-document-"+docId,metadata:{projectionAppliedLatest:ref+":"+k.sha256}});

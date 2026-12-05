@@ -473,6 +473,9 @@ export class DirectorRuntime {
     saveKnowledgeDocument(actor:import("../director-domain/knowledge-documents.js").KnowledgeRole,input:import("../director-domain/knowledge-documents.js").DocumentCommit){
         const s=this.#scope;return this.#store.saveKnowledgeDocument(s.projectId,s.canvasId,actor,input);
     }
+    saveProfessionalWork(actor:import("../director-domain/knowledge-documents.js").KnowledgeRole,input:import("../director-domain/knowledge-documents.js").WorkCommit){
+        const s=this.#scope;return this.#store.saveProfessionalWork(s.projectId,s.canvasId,actor,input);
+    }
     latestScriptCandidate(){const s=this.#scope;return this.#store.latestScriptCandidate(s.projectId,s.canvasId);}
     startScriptAnalysis(input:{commandId:string;groupId:string;model:TextParameters["model"];sourceSha:string;expectedKnowledge:string|null}){
         const source=this.readScriptSource();if(!source||source.sha256!==input.sourceSha)throw Error("stale source");

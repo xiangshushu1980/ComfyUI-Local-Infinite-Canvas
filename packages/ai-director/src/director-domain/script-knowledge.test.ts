@@ -84,7 +84,7 @@ test("E1c V12 migration, Markdown authority, exact version and role/project boun
       assert.ok(catalog.entries.every(e=>!("body" in e)));
     }finally{store.close();}
     const checked=new DatabaseSync(join(root,"domain.sqlite"),{readOnly:true});
-    assert.equal(checked.prepare("PRAGMA user_version").get()?.user_version,15);
+    assert.equal(checked.prepare("PRAGMA user_version").get()?.user_version,16);
     assert.deepEqual(checked.prepare("SELECT * FROM script_sources").all(),before);
     assert.deepEqual(checked.prepare("PRAGMA foreign_key_check").all(),[]);checked.close();
     store=new DomainStore(root,{readOnly:true});
@@ -157,6 +157,44 @@ test("Recycle registry hides old MD versions, preserves references, protects new
    assert.equal(store.recycleKnowledgeVersion("story","canvas",one.ref,"restore").status,"restored");
    assert.deepEqual(store.readKnowledge("story","canvas",one.ref),one);
    assert.deepEqual(store.listRecycleItems("story","canvas"),[]);
+  }finally{store.close();}
+ }finally{rmSync(root,{recursive:true,force:true});}
+});
+
+test("D4 work and candidates share durable versioned documents without changing S@1 or MD, validate role and parent",()=>{
+ const root=mkdtempSync(join(tmpdir(),"war170-d4-work-"));
+ try{
+  let store=new DomainStore(root);
+  store.createProject("story","canvas");
+  const src=store.importScriptSource("story","canvas",source.text);
+  const base={documentId:"WK-New",commandId:"work1",owner:"script" as const,originThread:"main",expectedParent:null,title:"结尾分析",markdown:"# 原文留白",status:"working" as const,sources:[{ref:"S@1",sha256:src.sha256}]};
+  const work=store.saveProfessionalWork("story","canvas","script",base);
+  assert.equal(work.ref,"WK-1@1");assert.equal(work.workKind,"work");
+  assert.equal(work.originThread,"main");
+  assert.deepEqual(store.saveProfessionalWork("story","canvas","script",base),work);
+  assert.throws(()=>store.saveProfessionalWork("story","canvas","script",{...base,markdown:"other"}),/command conflict/);
+  assert.throws(()=>store.saveProfessionalWork("story","canvas","entity",base),/owner mismatch/);
+  const cp={...base,documentId:"CP-NewA",commandId:"cp1",status:"candidate" as const,originThread:"side",title:"候选 A",markdown:"保留开放结尾"};
+  const one=store.saveProfessionalWork("story","canvas","script",cp);
+  assert.equal(one.ref,"CP-1@1");assert.equal(one.workKind,"candidate");
+  const two=store.saveProfessionalWork("story","canvas","script",{...cp,documentId:"CP-1",commandId:"cp2",expectedParent:one.ref,markdown:"细化 A",originThread:"main"});
+  assert.equal(two.ref,"CP-1@2");
+  assert.throws(()=>store.saveProfessionalWork("story","canvas","script",{...cp,documentId:"CP-1",commandId:"stale",expectedParent:one.ref}),/stale/);
+  const derived=store.saveProfessionalWork("story","canvas","script",{...cp,documentId:"CP-NewB",commandId:"cp3",sources:[{ref:one.ref,sha256:one.sha256,relation:"derived"},{ref:work.ref,sha256:work.sha256,relation:"derived"}]});
+  assert.equal(derived.ref,"CP-2@1");
+  assert.throws(()=>store.saveProfessionalWork("story","canvas","script",{...cp,documentId:"CP-99",commandId:"fake"}),/New alias/);
+  assert.throws(()=>store.saveKnowledgeDocument("story","canvas","script",{...base,documentId:"CP-1"} as any));
+  store.close();store=new DomainStore(root);
+  try{
+   assert.deepEqual(store.readKnowledge("story","canvas",one.ref),one);
+   assert.deepEqual(store.readKnowledge("story","canvas",derived.ref),derived);
+   assert.equal(store.readScriptSource("story","canvas")?.sha256,src.sha256);
+   assert.equal(store.latestScriptCandidate("story","canvas"),null);
+   const md=store.saveKnowledgeDocument("story","canvas","script",{documentId:"MD-New",commandId:"md1",owner:"script",expectedParent:null,title:"old",markdown:"ordinary",status:"working",sources:[]});
+   assert.equal(md.ref,"MD-1@1");
+   assert.equal(store.recycleKnowledgeVersion("story","canvas",one.ref,"recycle").status,"recycled");
+   assert.equal(store.recycleKnowledgeVersion("story","canvas",one.ref,"restore").status,"restored");
+   assert.deepEqual(store.readKnowledge("story","canvas",one.ref),one);
   }finally{store.close();}
  }finally{rmSync(root,{recursive:true,force:true});}
 });

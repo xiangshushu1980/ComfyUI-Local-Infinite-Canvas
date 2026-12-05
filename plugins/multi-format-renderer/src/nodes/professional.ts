@@ -5,21 +5,21 @@ export function isProfessionalView(node:ReadonlyCanvasNode){
     return typeof m?.businessProjection==="string"&&m.businessProjection.length>0||typeof m?.war170Projection==="string"||m?.war170ScriptRole==="source";
 }
 
-export type ProfessionalKind="source"|"overall"|"chapter"|"scene"|"document";
+export type ProfessionalKind="source"|"overall"|"chapter"|"scene"|"document"|"work"|"candidate";
 export function professionalKind(node:ReadonlyCanvasNode):ProfessionalKind|undefined{
     const m=node.metadata;
     if(m?.war170ScriptRole==="source"||m?.businessProjection==="source:S")return "source";
     if(m?.scriptObjectKind==="overall"||m?.war170Projection==="overall")return "overall";
     if(m?.scriptObjectKind==="chapter")return "chapter";
     if(m?.scriptObjectKind==="scene")return "scene";
-    if(typeof m?.businessProjection==="string"&&m.businessProjection.startsWith("document:"))return "document";
+    if(typeof m?.businessProjection==="string"&&m.businessProjection.startsWith("document:"))return m.workKind==="work"?"work":m.workKind==="candidate"?"candidate":"document";
 }
 export function professionalHeading(node:ReadonlyCanvasNode){
     const kind=professionalKind(node),m=node.metadata,version=String(m?.projectionVersion??"");
     const ref=kind==="chapter"||kind==="scene"?String(m?.war170Projection??""):version;
     let title=node.title.trim();
     if((kind==="chapter"||kind==="scene")&&ref&&title.startsWith(ref+" · "))title=title.slice(ref.length+3);
-    if(kind==="overall"||kind==="document")title=title.replace(/ · (最新|历史)$/,"");
+    if(kind==="overall"||kind==="document"||kind==="work"||kind==="candidate")title=title.replace(/ · (最新|历史)$/,"");
     if(version&&title.endsWith(" · "+version))title=title.slice(0,-version.length-3);
     if(kind==="source")title=title.replace(/ · 剧本原文$/,"");
     return {kind,title:title||node.title||"未命名",ref};

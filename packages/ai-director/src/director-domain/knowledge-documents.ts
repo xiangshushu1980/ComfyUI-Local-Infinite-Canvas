@@ -2,9 +2,9 @@ import {z} from "zod";
 export const knowledgeRole=z.enum(["script","entity","director"]);
 export type KnowledgeRole=z.infer<typeof knowledgeRole>;
 export const documentId=z.string().regex(/^MD-[A-Za-z0-9_-]{1,80}$/);
-export const knowledgeRef=z.string().regex(/^(?:S@1|N@[1-9][0-9]*|MD-[A-Za-z0-9_-]{1,80}@[1-9][0-9]*)$/);
+export const knowledgeRef=z.string().regex(/^(?:S@1|N@[1-9][0-9]*|(?:MD|WK|CP)-[A-Za-z0-9_-]{1,80}@[1-9][0-9]*)$/);
 export const knowledgeSource=z.object({ref:knowledgeRef,sha256:z.string().regex(/^[a-f0-9]{64}$/),
-    anchor:z.object({start:z.number().int().nonnegative(),end:z.number().int().positive(),quote:z.string().min(1)}).strict().optional()}).strict();
+    object:z.string().regex(/^[A-Za-z][A-Za-z0-9.]*$/).optional(),relation:z.enum(["target","derived","evidence"]).optional(),anchor:z.object({start:z.number().int().nonnegative(),end:z.number().int().positive(),quote:z.string().min(1)}).strict().optional()}).strict();
 export const documentCommit=z.object({
     documentId,commandId:z.string().regex(/^[A-Za-z0-9_-]{1,128}$/),
     owner:knowledgeRole,expectedParent:knowledgeRef.nullable(),
@@ -12,6 +12,21 @@ export const documentCommit=z.object({
     sources:z.array(knowledgeSource).max(100),status:z.enum(["working","candidate"])
 }).strict();
 export type DocumentCommit=z.infer<typeof documentCommit>;
+export const workCommit=documentCommit.extend({
+    documentId:z.string().regex(/^(?:WK|CP)-(?:New[A-Za-z0-9_-]*|[1-9][0-9]*)$/),
+    owner:z.literal("script"),
+    originThread:z.string().min(1).max(160),
+}).strict();
+export type WorkCommit=z.infer<typeof workCommit>;
+export const professionalWorkSchema=`
+CREATE TABLE IF NOT EXISTS professional_work_versions (
+ project_id TEXT NOT NULL, document_id TEXT NOT NULL, ordinal INTEGER NOT NULL,
+ origin_thread TEXT NOT NULL,
+ PRIMARY KEY(project_id,document_id,ordinal),
+ FOREIGN KEY(project_id,document_id,ordinal) REFERENCES knowledge_document_versions(project_id,document_id,ordinal)
+) STRICT;
+PRAGMA user_version=16;
+`;
 export const knowledgeDocumentSchema=`
 CREATE TABLE IF NOT EXISTS knowledge_documents (
  project_id TEXT NOT NULL REFERENCES projects(id), id TEXT NOT NULL,

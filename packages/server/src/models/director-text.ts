@@ -10,7 +10,7 @@ import type { CanvasSession } from "../canvas/session.js";
 import { createOpenAI } from "@ai-sdk/openai";
 import { z } from "zod";
 import { scriptCandidateSchema, bindScriptCandidate, applyScriptPatch, scriptCandidateInput, scriptPatchSchema, scriptObjectView } from "../../../ai-director/src/director-domain/script-knowledge.js";
-import { documentCommit, knowledgeRef, knowledgeSource } from "../../../ai-director/src/director-domain/knowledge-documents.js";
+import { documentCommit, workCommit, knowledgeRef, knowledgeSource } from "../../../ai-director/src/director-domain/knowledge-documents.js";
 import { archiveThreadSchema, type ArchiveThread } from "@infinite-canvas/shared/chat";
 import { chatSyncBaseline, nextRecordUpdatedAt, storedChatSyncRecord } from "@infinite-canvas/shared/storage-data";
 import type { FsStorage } from "../storage/fs-storage.js";
@@ -226,7 +226,7 @@ export class DirectorTextRuns {
                     }
                 }
             }
-            if(cached?.version===version)responsibilities=cached.objects.concat([...documents.values()].filter(e=>entries.some(d=>d.ref===e.ref&&(d as {owner?:string}).owner==="script")).map(e=>({ref:e.ref,label:"专业文档",target:"document:"+e.ref.slice(0,e.ref.lastIndexOf("@"))})));
+            if(cached?.version===version)responsibilities=cached.objects.concat([...documents.values()].filter(e=>entries.some(d=>d.ref===e.ref&&(d as {owner?:string}).owner==="script")).map(e=>({ref:e.ref,label:e.ref.startsWith("WK-")?"工作分析":e.ref.startsWith("CP-")?"创作候选":"专业文档",target:"document:"+e.ref.slice(0,e.ref.lastIndexOf("@"))})));
         }
         const versions=[...(latest?.status==="candidate"?[latest]:[]),...documents.values()];
         if(this.interactiveOptions.session?.hasProject(projectId)&&!this.presenting.has(projectId)){
@@ -289,7 +289,7 @@ export class DirectorTextRuns {
     }
     /** Only the managed host constructs write commands from a live main run.
      * Never pass through caller-supplied identity, role, or inherited taskId. */
-    private async directorCommand(run:Run,route:"script/revise"|"script/receipt"|"knowledge/document/save",input:Record<string,unknown>){
+    private async directorCommand(run:Run,route:"script/revise"|"script/receipt"|"knowledge/document/save"|"knowledge/work/save",input:Record<string,unknown>){
         const base=this.interactiveOptions.directorEndpoint;
         if(!base)throw Error("Director unavailable");
         const response=await fetch(base+"/director/operator/"+route,{method:"POST",headers:{"content-type":"application/json","origin":"http://canvas.localhost"},body:JSON.stringify({canvasId:run.projectId,...input}),signal:AbortSignal.timeout(5000)});
@@ -297,6 +297,11 @@ export class DirectorTextRuns {
         const body=await response.json() as {ok?:boolean;value?:{binding?:{canvasId?:string;projectId?:string};result?:unknown}};
         if(!body.ok||body.value?.binding?.canvasId!==run.projectId||!body.value.binding.projectId)throw Error("Director binding error");
         return {businessProjectId:body.value.binding.projectId,result:body.value.result};
+    }
+    private async workWrite(run:Run,signal:AbortSignal){
+        signal.throwIfAborted();
+        const current=(await this.storage.read<Run>("privateConfig",key(run.threadId)))?.value;
+        if(run.role!=="script"||!run.interactive||run.execution||current?.runId!==run.runId||current.status!=="running"||current.role!==run.role||current.projectId!==run.projectId||current.archived)throw Error("live script interactive run required");
     }
     private async mainWrite(run:Run,signal:AbortSignal){
         signal.throwIfAborted();
@@ -451,7 +456,7 @@ export class DirectorTextRuns {
         const raw=source as {text?:string;sha256?:string;ref?:string}|null;
         const parsed=directorTextRequest.shape.scriptSource.safeParse(raw?{ref:"S@1",text:raw.text,sha256:raw.sha256}:undefined);
         if(prior.role==="script"){
-            const tokens=[...input.prompt.matchAll(/(?:^|\s)@((?:N@[1-9][0-9]*:[A-Za-z][A-Za-z0-9.]*|S@1|MD-[A-Za-z0-9_-]+@[1-9][0-9]*))(?=$|[\s，。；、！？])/g)].map(m=>m[1]);
+            const tokens=[...input.prompt.matchAll(/(?:^|\s)@((?:N@[1-9][0-9]*:[A-Za-z][A-Za-z0-9.]*|S@1|(?:MD|WK|CP)-[A-Za-z0-9_-]+@[1-9][0-9]*))(?=$|[\s，。；、！？])/g)].map(m=>m[1]);
             for(const token of new Set(tokens)){
                 const [ref,object]=token.split(":");
                 const read=await this.knowledgeRead(input.projectId,ref);
@@ -581,13 +586,35 @@ export class DirectorTextRuns {
                 knowledge_read:tool({description:"按精确版本读取；N 支持 object=directory（短引用目录）、overall 或具体对象短号，按需读取，省略 object 才返回完整正文。",inputSchema:z.object({ref:knowledgeRef,object:z.string().optional()}),providerOptions:namespace,execute:async({ref,object})=>{
                     const read=await this.knowledgeRead(run.projectId,ref);
                     if(read.status!=="available")return read;
-                    const v=read.result as {ref:string;kind:string;status:string;title?:string;owner?:string;body:unknown;recycledAt?:number};
+                    const v=read.result as {ref:string;kind:string;status:string;title?:string;owner?:string;body:unknown;workKind?:string;sources?:unknown;decisionRef?:string;recycledAt?:number};
                     const body=ref.startsWith("N@")?(object?scriptObjectView(scriptCandidateSchema.parse(v.body),object):(({role,domain,sourceRef,sourceSha,approved,...body})=>body)(scriptCandidateSchema.parse(v.body))):v.body;
-                    return body===null?{status:"not_found",ref,object}:{status:"available",result:{ref:v.ref,kind:v.kind,status:v.recycledAt?"recycled":v.status,title:v.title,owner:v.owner,body}};
+                    return body===null?{status:"not_found",ref,object}:{status:"available",result:{ref:v.ref,kind:v.kind,status:v.recycledAt?"recycled":v.status,title:v.title,owner:v.owner,...(v.workKind?{workKind:v.workKind,sources:v.sources,decisionRef:v.decisionRef}:{}),body}};
                 }}),
             };
             const interactiveTools=run.interactive?{
                 agent_context:tool({description:"查询当前项目、角色、真实任务进度、作品摘要及知识引用。",inputSchema:z.object({}),providerOptions:namespace,execute:()=>this.contextSummary(run.projectId,run.role)}),
+                ...(run.role==="script"?{
+                    professional_work_save:tool({description:"按需保存独立工作分析 WK 或创作候选 CP，主/Side Talk 共享。不写权威知识、不代表采用。新建 WK-New/CP-New 加批内唯一别名，expectedParent=null；细化已有对象需精确最新父版；派生新候选时 sources 列出多个精确来源并标 relation=derived，关联 N 对象时指定 object 和 relation=target。程序分配短号并保存；刷新后可重新呈现。",inputSchema:workCommit.omit({owner:true,originThread:true,commandId:true,sources:true}).extend({sources:z.array(knowledgeSource.omit({sha256:true})).min(1).max(100)}),providerOptions:namespace,execute:async(input)=>{
+                        await this.workWrite(run,signal);
+                        if(input.expectedParent===null&&!/^(WK|CP)-New[A-Za-z0-9_-]*$/.test(input.documentId))throw Error("新工作对象需要 New 临时别名");
+                        const sources=await Promise.all(input.sources.map(async source=>{
+                            const r=await this.knowledgeRead(run.projectId,source.ref);
+                            if(r.status!=="available")throw Error("work source unavailable");
+                            const data=z.object({sha256:z.string().regex(/^[a-f0-9]{64}$/)}).parse(r.result);
+                            return {...source,sha256:data.sha256};
+                        }));
+                        await this.workWrite(run,signal);
+                        const commandId="wk-"+hash(JSON.stringify([run.runId,input.documentId,input.expectedParent])).slice(0,48);
+                        if(progress)progress.commitInProgress=true;
+                        try{
+                            const saved=await this.directorCommand(run,"knowledge/work/save",{...input,sources,owner:"script",originThread:run.threadId,commandId});
+                            const result=z.object({ref:knowledgeRef,sha256:z.string().regex(/^[a-f0-9]{64}$/),owner:z.literal("script")}).passthrough().parse(saved.result);
+                            let presentation="pending";
+                            try{const presented=await this.present(run.projectId,result.ref,result.sha256,"auto",signal);if(presented.status==="presented"){presentation="presented";track(presented.nodeIds??[],false);}}catch{}
+                            return {status:"committed",ref:result.ref,presentation};
+                        }finally{if(progress)progress.commitInProgress=false;}
+                    }})
+                }:{}),
                 ...(!run.parentThreadId?{
                     knowledge_document_save:tool({description:(run.role==="script"?"主会话可自主维护有依据的职责内专业 Markdown；创作方向不得擅自改变。":"仅用户明确要求保存/修订专业 Markdown 时调用。")+"新文档使用 MD-New 临时别名、expectedParent=null；已有文档用实际 MD-整数或旧文档短号及父版。程序解析来源校验值，返回实际保存引用。",inputSchema:documentCommit.omit({owner:true,commandId:true,sources:true}).extend({sources:z.array(knowledgeSource.omit({sha256:true})).max(100)}),providerOptions:namespace,execute:async(input)=>{
                         await this.mainWrite(run,signal);
@@ -637,11 +664,11 @@ export class DirectorTextRuns {
                     canvas_create_text_nodes:tool({description:toolDescriptions.canvas_create_text_nodes+" 仅创建独立的子任务草稿，不修改既有专业成果。",inputSchema:toolInputSchemas.canvas_create_text_nodes,providerOptions:namespace,execute:input=>canvasTool("canvas_create_text_nodes",input)}),
                     canvas_apply_ops:tool({description:"执行明确授权的画布布局子任务，支持 move_nodes、group_nodes、ungroup_nodes、set_group_members、set_viewport、select_nodes；delete_node 仅按明确节点 ID 删除视图，不删除权威知识。不可修改权威内容或生成媒体。",inputSchema:toolInputSchemas.canvas_apply_ops,providerOptions:namespace,execute:input=>canvasTool("canvas_apply_ops",input)})
                 },
-                script_present:tool({description:"用户要求呈现/刷新专业知识节点时调用。省略 ref 即最新剧本；N@版本或 MD-文档@版本查看历史，MD-文档名刷新最新文档；scope related 补齐关联节点，existing 更新已呈现节点。程序化执行，不分析或修改知识。",inputSchema:z.object({ref:z.string().regex(/^(?:N@[1-9][0-9]*|MD-[A-Za-z0-9_-]{1,80}(?:@[1-9][0-9]*)?)$/).optional(),scope:z.enum(["existing","related"]).optional()}),providerOptions:namespace,execute:async({ref,scope})=>{const r=await this.present(run.projectId,ref,undefined,"manual",signal,scope);track(r.nodeIds??[],false);return {status:r.status,ref:r.ref,ops:r.ops};}}),
+                script_present:tool({description:"用户要求呈现/刷新专业知识节点时调用。省略 ref 即最新剧本；N@版本或 MD-文档@版本查看历史，MD-文档名刷新最新文档；scope related 补齐关联节点，existing 更新已呈现节点。程序化执行，不分析或修改知识。",inputSchema:z.object({ref:z.string().regex(/^(?:N@[1-9][0-9]*|(?:MD|WK|CP)-[A-Za-z0-9_-]{1,80}(?:@[1-9][0-9]*)?)$/).optional(),scope:z.enum(["existing","related"]).optional()}),providerOptions:namespace,execute:async({ref,scope})=>{const r=await this.present(run.projectId,ref,undefined,"manual",signal,scope);track(r.nodeIds??[],false);return {status:r.status,ref:r.ref,ops:r.ops};}}),
             }:{};
             const agent = new ToolLoopAgent({
                 model: createOpenAI({ baseURL: baseURL.replace(/\/$/, ""), apiKey }).responses(run.model),
-                instructions: "你是当前作品的" + config.title + "（" + config.domain + "）。自动接续当前专业会话。上下文中已包含当前版本的 Skill 或原文工具结果时直接使用，不要重复调用；缺失或版本变化时才读取相应工具。正式任务只暂存；"+(run.role==="script"?"交互主会话可自主维护有证据支持的职责内专业分析，普通讨论无有效变化不写；创作探索与生效决定分离，不擅改原作、作者约束或创作决定。主动发现问题、解释依据与反证、给出建议，关键不确定时询问。":"交互主会话仅在用户明确要求保存或修订时使用受控专业提交工具。")+"Side Talk 不写权威知识。工具返回未确认、暂存或待处理时不得声称已保存。当前作品已由宿主绑定。" + (skill.agentsMarkdown?"\n"+skill.agentsMarkdown:"") + (run.interactive?"\n自然地与用户聊天；初始化信息是快照，工作进度和知识按需查询。用户消息 @N@版本:对象、@S@1、@MD-文档@版本 是固定引用，必须按该版本读取；历史只读，修订前重新查询最新父版，冲突请说明。"+"仅按用户明确要求创建独立文本草稿、调整画布布局、按明确节点 ID 删除画布视图或呈现已保存成果；普通讨论不修改画布。":(run.execution?"\n本次正式剧本任务必须调用 script_candidate_stage 提交完整结构化 N 候选。该工具只暂存；最终是否保存以系统回执为准。完成后用自然语言汇报，不要输出机器 JSON 代替工具交付。":"\n仅完成本次正式专业任务，遵守输出契约。")),
+                instructions: "你是当前作品的" + config.title + "（" + config.domain + "）。自动接续当前专业会话。上下文中已包含当前版本的 Skill 或原文工具结果时直接使用，不要重复调用；缺失或版本变化时才读取相应工具。正式任务只暂存；"+(run.role==="script"?"交互主会话可自主维护有证据支持的职责内专业分析，普通讨论无有效变化不写；创作探索与生效决定分离，不擅改原作、作者约束或创作决定。主动发现问题、解释依据与反证、给出建议，关键不确定时询问。":"交互主会话仅在用户明确要求保存或修订时使用受控专业提交工具。")+"Side Talk 不写权威知识。工具返回未确认、暂存或待处理时不得声称已保存。当前作品已由宿主绑定。" + (skill.agentsMarkdown?"\n"+skill.agentsMarkdown:"") + (run.interactive?"\n自然地与用户聊天；初始化信息是快照，工作进度和知识按需查询。用户消息 @N@版本:对象、@S@1、@MD-文档@版本、@WK-整数@版本、@CP-整数@版本 是固定引用，必须按该版本读取；历史只读，修订前重新查询最新父版，冲突请说明。"+"仅按用户明确要求创建独立文本草稿、调整画布布局、按明确节点 ID 删除画布视图或呈现已保存成果；普通讨论不修改权威数据；剧本 Agent 可自主创建独立持久工作/候选，使用 professional_work_save，不用临时画布草稿代替。":(run.execution?"\n本次正式剧本任务必须调用 script_candidate_stage 提交完整结构化 N 候选。该工具只暂存；最终是否保存以系统回执为准。完成后用自然语言汇报，不要输出机器 JSON 代替工具交付。":"\n仅完成本次正式专业任务，遵守输出契约。")),
                 tools: { [config.skillTool]: tool({
                     description: "读取当前角色的专业 Skill；只读专业知识。",
                     inputSchema: z.object({ file: z.literal("SKILL.md") }),
@@ -677,7 +704,7 @@ export class DirectorTextRuns {
                 if(event.type==="tool-call"){
                     const item:LiveItem={id:event.toolCallId,role:"tool",toolName:event.toolName,text:"调用 "+event.toolName,toolInput:event.input,status:"running"};
                     liveTools.push(item);
-                    if(progress){progress.items.push(item);progress.activity=({script_skill:"读取专业方法",script_source:"核对剧本原文",knowledge_catalog:"查询知识目录",knowledge_read:"读取专业资料",script_candidate_stage:"校验并暂存剧本分析",script_candidate_revise:"修订并提交剧本成果",knowledge_document_save:"保存专业文档",script_present:"呈现已保存成果"} as Record<string,string>)[event.toolName]??("正在调用 "+event.toolName);track(operationTargets(event.toolName,event.input));}
+                    if(progress){progress.items.push(item);progress.activity=({script_skill:"读取专业方法",script_source:"核对剧本原文",knowledge_catalog:"查询知识目录",knowledge_read:"读取专业资料",script_candidate_stage:"校验并暂存剧本分析",script_candidate_revise:"修订并提交剧本成果",knowledge_document_save:"保存专业文档",professional_work_save:"保存专业工作成果",script_present:"呈现已保存成果"} as Record<string,string>)[event.toolName]??("正在调用 "+event.toolName);track(operationTargets(event.toolName,event.input));}
                 }else if(event.type==="tool-result"){
                     const item=liveTools.find(x=>x.id===event.toolCallId);
                     if(item){item.status="done";const encoded=JSON.stringify(event.output);item.toolOutput=encoded&&encoded.length>16000?{truncated:true,preview:encoded.slice(0,16000)}:event.output;}

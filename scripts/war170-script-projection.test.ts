@@ -21,3 +21,26 @@ test("WAR170 projection business edges, preserves moved layout and is idempotent
  assert.deepEqual(updated.nodes.map(n=>n.position),reopened.nodes.map((n:any)=>n.position));
  assert.deepEqual(projectScript(updated as any,"source",{...k,ref:"N@2"}),[]);
 });
+
+import {projectDocument} from "../plugins/canvas-lab-director/src/document-projection.js";
+test("D4 work projection relates exact sources, preserves layout and restores views",()=>{
+ const scene={id:"scene",type:"multi-format-renderer:document",title:"SC4",position:{x:20,y:30},width:300,height:250,metadata:{war170Projection:"SC4"}};
+ const base={nodes:[scene],connections:[]};
+ const a={ref:"CP-1@1",sha256:"fixture",status:"candidate",owner:"script",title:"A",body:"方案 A",workKind:"candidate",sources:[{ref:"N@1",object:"SC4",relation:"target"}]};
+ const g=applyOps(base,projectDocument(base as any,a));
+ assert.equal(g.nodes.length,2);assert.equal(g.connections.length,1);
+ assert.equal(g.connections[0].kind,"business");
+ assert.deepEqual(projectDocument(g as any,a),[]);
+ const id="war170-document-CP-1";
+ const moved=applyOps(g,[{type:"move_nodes",items:[{id,dx:123,dy:456}]}]);
+ const b={...a,ref:"CP-1@2",body:"细化 A"};
+ const revised=applyOps(moved,projectDocument(moved as any,b));
+ assert.deepEqual(revised.nodes.find(n=>n.id===id)?.position,moved.nodes.find(n=>n.id===id)?.position);
+ const derived={...a,ref:"CP-2@1",title:"B",sources:[{ref:"CP-1@2",relation:"derived"},{ref:"N@1",object:"SC4",relation:"target"}]};
+ const g2=applyOps(revised,projectDocument(revised as any,derived));
+ assert.equal(g2.connections.length,3);
+ const deleted=applyOps(g2,[{type:"delete_node",ids:[id]}]);
+ const restored=applyOps(deleted,projectDocument(deleted as any,b));
+ assert.equal(restored.nodes.filter(n=>n.id===id).length,1);
+ assert.equal(restored.nodes.find(n=>n.id===id)?.metadata?.projectionVersion,"CP-1@2");
+});

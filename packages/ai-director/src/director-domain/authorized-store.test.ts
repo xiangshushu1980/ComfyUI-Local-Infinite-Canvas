@@ -236,7 +236,7 @@ test("v8 to v9 migration preserves nonempty simulated grants and reserved permit
     try{
         assert.deepEqual(reopened.budget(p,batch),{max:1,used:1});
         const d=new DatabaseSync(join(f.root,"domain.sqlite"),{readOnly:true});
-        try{assert.equal(d.prepare("PRAGMA user_version").get()?.user_version,15);assert.deepEqual(d.prepare("SELECT * FROM resource_grants").all(),before);assert.deepEqual(d.prepare("SELECT * FROM attempt_permits").all(),permits);assert.deepEqual(d.prepare("PRAGMA foreign_key_check").all(),[]);}finally{d.close();}
+        try{assert.equal(d.prepare("PRAGMA user_version").get()?.user_version,16);assert.deepEqual(d.prepare("SELECT * FROM resource_grants").all(),before);assert.deepEqual(d.prepare("SELECT * FROM attempt_permits").all(),permits);assert.deepEqual(d.prepare("PRAGMA foreign_key_check").all(),[]);}finally{d.close();}
         assert.equal(JSON.parse(reopened.beginSend(a)!).executionMode,"simulated");
     }finally{reopened.close();}
 }));

@@ -1,5 +1,5 @@
 // 内容渲染节点:同一个节点按 metadata.format 渲染 HTML、Markdown 或 SVG,格式在编辑态顶部切换。
-import { FileCode, FileText, BookOpen, Layers, Clapperboard, NotebookText } from "lucide-react";
+import { FileCode, FileText, BookOpen, Layers, Clapperboard, NotebookText, Lightbulb } from "lucide-react";
 import type { CanvasNodeContentProps, CanvasNodeDefinition } from "@infinite-canvas/plugin-sdk";
 import { formatOf, formats, type Format } from "./format";
 import { isProfessionalView, professionalHeading } from "./professional";
@@ -43,13 +43,13 @@ function DocumentContent({ ctx }: CanvasNodeContentProps) {
     }
     if (!content && format !== "svg") return <EmptyHint ctx={ctx} />;
     const {kind,title,ref}=professionalHeading(ctx.node);
-    const types={source:{name:"原文",color:"#64748b",Icon:FileText},overall:{name:"总览",color:"#8b5cf6",Icon:BookOpen},chapter:{name:"章节",color:"#2563eb",Icon:Layers},scene:{name:"场次",color:"#059669",Icon:Clapperboard},document:{name:"文档",color:"#d97706",Icon:NotebookText}} as const;
+    const types={source:{name:"原文",color:"#64748b",Icon:FileText},overall:{name:"总览",color:"#8b5cf6",Icon:BookOpen},chapter:{name:"章节",color:"#2563eb",Icon:Layers},scene:{name:"场次",color:"#059669",Icon:Clapperboard},document:{name:"文档",color:"#d97706",Icon:NotebookText},work:{name:"工作分析",color:"#0891b2",Icon:NotebookText},candidate:{name:"创作候选",color:"#c026d3",Icon:Lightbulb}} as const;
     if(kind&&format==="markdown"){
         const {name,color,Icon}=types[kind];
         return <div className="cnv-business-card" data-business-kind={kind} style={{display:"flex",flexDirection:"column",width:"100%",height:"100%",minHeight:0}}>
             <div data-professional-heading title={name+" · "+ctx.node.title} style={{display:"flex",alignItems:"center",gap:8,flex:"0 0 auto",padding:"10px 12px",borderBottom:"1px solid "+color+"50",background:color+"1c",color:ctx.theme.node.text,minWidth:0}}>
                 <Icon size={18} aria-label={name} style={{color,flexShrink:0}}/>
-                <span data-professional-title style={{fontSize:17,fontWeight:750,lineHeight:1.3,minWidth:0,flex:"1 1 auto",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{title}</span>
+                <span data-professional-title style={{fontSize:17,fontWeight:750,lineHeight:1.3,minWidth:0,flex:"1 1 auto",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{title}{kind==="candidate"&&ctx.node.metadata?.projectionDecision?" · 已采用":""}</span>
                 <span style={{fontSize:11,fontWeight:650,opacity:.75,flexShrink:0,whiteSpace:"nowrap"}}>{ref}</span>
             </div>
             <div style={{flex:"1 1 auto",minHeight:0,overflow:"hidden"}}><MarkdownPreview ctx={ctx} omitTitle/></div>

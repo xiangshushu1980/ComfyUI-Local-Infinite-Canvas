@@ -16,10 +16,10 @@ import { shortSchema,backfillShort,allocateShort,preferredNumber } from "./busin
 import { resolveShort,type ShortScope,type ShortResult } from "./business-resolver.js";
 import { evidenceSchema,validatePublicationHistory } from "./business-evidence-schema.js";
 import { evidence,registerBlocking } from "./business-evidence.js";
-import {scriptSource,validateScriptCandidate,type ScriptSource} from "./script-knowledge.js";
+import {scriptSource,validateScriptCandidate,scriptObjectView,type ScriptSource,type ScriptCandidate} from "./script-knowledge.js";
 import {professionalIdentitySchema,allocateProfessionalId,assignScriptIdentities,seedScriptIdentities,reserveProfessionalId} from "./professional-identities.js";
 import {scriptKnowledgeSchema} from "./script-knowledge-schema.js";
-import {knowledgeDocumentSchema,documentCommit,knowledgeRef,knowledgeRole,type DocumentCommit,type KnowledgeRole} from "./knowledge-documents.js";
+import {knowledgeDocumentSchema,professionalWorkSchema,documentCommit,workCommit,knowledgeRef,knowledgeRole,type DocumentCommit,type WorkCommit,type KnowledgeRole} from "./knowledge-documents.js";
 
 export type ObjectKind = "entity" | "scene" | "shot" | "segment" | "take";
 export type VersionRef = { projectId: string; objectId: string; versionId: string };
@@ -132,7 +132,7 @@ export class DomainStore {
         try {
             if (this.readOnly) {
                 this.db.exec("PRAGMA query_only=ON; PRAGMA busy_timeout=5000;");
-                if (Number(this.db.prepare("PRAGMA user_version").get()?.user_version)!==15) throw Error("read-only Story requires current schema");
+                if (Number(this.db.prepare("PRAGMA user_version").get()?.user_version)!==16) throw Error("read-only Story requires current schema");
                 return;
             }
             this.db.exec("PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;");
@@ -147,7 +147,7 @@ export class DomainStore {
                 if (version >= 0 && version <= 6) this.db.exec(conflictScopeSchema);
                 if (version >= 0 && version <= 7) this.db.exec(takeReviewSchema);
                 if (version >= 0 && version <= 8) this.db.exec(realResourceSchema);
-                else if (version !== 9 && version !== 10 && version !== 11 && version !== 12 && version !== 13 && version !== 14 && version !== 15) throw new Error("unsupported domain schema version");
+                else if (version !== 9 && version !== 10 && version !== 11 && version !== 12 && version !== 13 && version !== 14 && version !== 15 && version !== 16) throw new Error("unsupported domain schema version");
                 if (version >= 0 && version <= 9) {
                     this.db.exec(shortSchema);
                     backfillShort(this.db,(projectId,objectId,versionId)=>this.readVersion({projectId,objectId,versionId}));
@@ -157,6 +157,7 @@ export class DomainStore {
                 if(version>=0&&version<=12)this.db.exec(knowledgeDocumentSchema);
                 if(version>=0&&version<=13)this.db.exec(professionalIdentitySchema);
                 if(version>=0&&version<=14)this.db.exec(recycleSchema);
+                if(version>=0&&version<=15)this.db.exec(professionalWorkSchema);
             });
         } catch (e) { this.db.close(); throw e; }
     }
@@ -305,8 +306,9 @@ export class DomainStore {
         const candidates=this.db.prepare(`SELECT c.ordinal,c.sha256,c.source_sha,c.attempt_id,a.disputed,a.applicable,t.status
             FROM script_candidates c JOIN attempts a ON a.project_id=c.project_id AND a.id=c.attempt_id
             JOIN tasks t ON t.project_id=a.project_id AND t.id=a.task_id WHERE c.project_id=? ORDER BY c.ordinal`).all(projectId);
-        const documents=this.db.prepare(`SELECT v.document_id,v.ordinal,v.parent_ordinal,v.title,v.sha256,v.sources,v.status,d.owner
+        const documents=this.db.prepare(`SELECT v.document_id,v.ordinal,v.parent_ordinal,v.title,v.sha256,v.sources,v.status,d.owner,w.origin_thread
             FROM knowledge_document_versions v JOIN knowledge_documents d ON d.project_id=v.project_id AND d.id=v.document_id
+            LEFT JOIN professional_work_versions w ON w.project_id=v.project_id AND w.document_id=v.document_id AND w.ordinal=v.ordinal
             WHERE v.project_id=? ORDER BY v.document_id,v.ordinal`).all(projectId);
         const recycled=new Map(this.db.prepare("SELECT ref,deleted_at FROM recycle_items WHERE project_id=? AND kind='knowledge-version'").all(projectId).map(r=>[String(r.ref),Number(r.deleted_at)]));
         return {projectId,canvasId,entries:[
@@ -314,7 +316,7 @@ export class DomainStore {
             ...candidates.map(c=>({ref:"N@"+c.ordinal,kind:"script",format:"json",owner:"script",sha256:String(c.sha256),
                 sourceSha:String(c.source_sha),attemptId:String(c.attempt_id),status:c.disputed?"disputed":c.applicable===1&&c.status==="succeeded"?"candidate":"superseded",approved:false})),
             ...documents.map(d=>({ref:d.document_id+"@"+d.ordinal,kind:"document",format:"markdown",owner:String(d.owner),title:String(d.title),
-                sha256:String(d.sha256),parent:d.parent_ordinal===null?null:d.document_id+"@"+d.parent_ordinal,sources:JSON.parse(String(d.sources)),status:String(d.status)}))
+                ...(d.origin_thread?{workKind:String(d.document_id).startsWith("WK-")?"work":"candidate",originThread:String(d.origin_thread)}:{}),sha256:String(d.sha256),parent:d.parent_ordinal===null?null:d.document_id+"@"+d.parent_ordinal,sources:JSON.parse(String(d.sources)),status:String(d.status)}))
         ].filter(e=>includeRecycled||!recycled.has(e.ref)).map(e=>recycled.has(e.ref)?{...e,recycledAt:recycled.get(e.ref)}:e)};
     }
     readKnowledge(projectId:string,canvasId:string,ref:string){
@@ -358,6 +360,17 @@ export class DomainStore {
         this.binding(projectId,canvasId);
         knowledgeRole.parse(actor);
         const v=documentCommit.parse(raw);
+        return this.commitKnowledgeDocument(projectId,canvasId,actor,v);
+    }
+    saveProfessionalWork(projectId:string,canvasId:string,actor:KnowledgeRole,raw:WorkCommit){
+        const v=workCommit.parse(raw);
+        if(actor!=="script"||v.status!==(v.documentId.startsWith("CP-")?"candidate":"working"))throw Error("work kind/owner mismatch");
+        if(!v.sources.length)throw Error("work requires precise source");
+        return this.commitKnowledgeDocument(projectId,canvasId,actor,v);
+    }
+    private commitKnowledgeDocument(projectId:string,canvasId:string,actor:KnowledgeRole,v:DocumentCommit|WorkCommit){
+        this.binding(projectId,canvasId);
+        knowledgeRole.parse(actor);
         if(v.owner!==actor)throw Error("knowledge owner mismatch");
         const digest=hash(JSON.stringify([canvasId,actor,v]));
         return this.transaction(()=>{
@@ -368,7 +381,12 @@ export class DomainStore {
                 return this.readKnowledge(projectId,canvasId,prior.document_id+"@"+prior.ordinal)!;
             }
             let documentId=v.documentId;
-            if(/^MD-New[A-Za-z0-9_-]*$/.test(documentId)){
+            const work="originThread" in v;
+            if(work&&/^(WK|CP)-New[A-Za-z0-9_-]*$/.test(documentId)){
+                if(v.expectedParent!==null)throw Error("new work requires empty parent");
+                const prefix=documentId.slice(0,2);
+                documentId=prefix+"-"+allocateProfessionalId(this.db,projectId,prefix==="WK"?"work":"candidate");
+            }else if(/^MD-New[A-Za-z0-9_-]*$/.test(documentId)){
                 if(v.expectedParent!==null)throw Error("new document requires empty parent");
                 if(!this.db.prepare("SELECT 1 FROM professional_identity_counters WHERE project_id=? AND kind='document-seeded'").get(projectId)){
                     for(const row of this.db.prepare("SELECT id FROM knowledge_documents WHERE project_id=?").all(projectId)){
@@ -381,12 +399,16 @@ export class DomainStore {
             }
             const doc=this.db.prepare("SELECT owner FROM knowledge_documents WHERE project_id=? AND id=?").get(projectId,documentId);
             if(doc&&doc.owner!==actor)throw Error("knowledge owner mismatch");
+            if(work&&!doc&&!/^(WK|CP)-New/.test(v.documentId))throw Error("new work requires New alias");
+            if(work&&doc&&"recycledAt" in (this.readKnowledge(projectId,canvasId,v.expectedParent??documentId+"@1")??{}))throw Error("recycled work parent");
             const latest=this.db.prepare("SELECT max(ordinal) AS ordinal FROM knowledge_document_versions WHERE project_id=? AND document_id=?").get(projectId,documentId);
             const ordinal=Number(latest?.ordinal??0)+1;
             if(v.expectedParent!==(ordinal===1?null:documentId+"@"+(ordinal-1)))throw Error("stale knowledge document parent");
             for(const source of v.sources){
                 const data=this.readKnowledge(projectId,canvasId,source.ref);
                 if(!data||data.sha256!==source.sha256)throw Error("knowledge source mismatch");
+                if(source.object&&(!source.ref.startsWith("N@")||source.object==="directory"||!scriptObjectView(data.body as ScriptCandidate,source.object)))throw Error("knowledge source object mismatch");
+                if(source.relation==="derived"&&(!/^(WK|CP)-/.test(source.ref)||(!("owner" in data)||data.owner!==actor)))throw Error("work derivation source mismatch");
                 if(source.anchor){
                     const {start,end,quote}=source.anchor;
                     if(typeof data.body!=="string"||start>=end||end>data.body.length||data.body.slice(start,end)!==quote)throw Error("knowledge source anchor mismatch");
@@ -396,6 +418,7 @@ export class DomainStore {
             this.db.prepare("INSERT INTO blobs(sha256,bytes) VALUES (?,?) ON CONFLICT(sha256) DO NOTHING").run(blob.sha256,blob.bytes);
             this.db.prepare("INSERT INTO knowledge_documents(project_id,id,owner) VALUES (?,?,?) ON CONFLICT(project_id,id) DO NOTHING").run(projectId,documentId,actor);
             this.db.prepare("INSERT INTO knowledge_document_versions VALUES (?,?,?,?,?,?,?,?)").run(projectId,documentId,ordinal,ordinal===1?null:ordinal-1,v.title,blob.sha256,JSON.stringify(v.sources),v.status);
+            if(work)this.db.prepare("INSERT INTO professional_work_versions VALUES (?,?,?,?)").run(projectId,documentId,ordinal,v.originThread);
             this.db.prepare("INSERT INTO knowledge_document_commands VALUES (?,?,?,?,?)").run(projectId,v.commandId,digest,documentId,ordinal);
             return this.readKnowledge(projectId,canvasId,documentId+"@"+ordinal)!;
         });

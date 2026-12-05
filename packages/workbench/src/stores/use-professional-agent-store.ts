@@ -120,7 +120,7 @@ export function professionalNodeRef(node:{metadata?:Record<string,unknown>}):str
  const v=String(m.projectionVersion??m.war170Knowledge??"");
  if(m.war170SourceRef==="S@1")return "S@1";
  if(/^N@[1-9][0-9]*$/.test(v)&&typeof m.war170Projection==="string")return v+":"+m.war170Projection;
- if(/^MD-[A-Za-z0-9_-]+@[1-9][0-9]*$/.test(v))return v;
+ if(/^(?:MD|WK|CP)-[A-Za-z0-9_-]+@[1-9][0-9]*$/.test(v))return v;
 }
 const draftKey=(projectId:string,threadId:string)=>"professional-draft:"+projectId+":"+threadId;
 export function readProfessionalDraft(projectId:string,threadId:string){return localStorage.getItem(draftKey(projectId,threadId))??"";}
