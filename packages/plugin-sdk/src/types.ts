@@ -272,6 +272,8 @@ export type CanvasNodeAppearance = {
     border: "normal" | "none";
     // 是否呈现节点底部的主题渐变。
     bottomGradient: boolean;
+    /** 内容插件已经提供常显标题时，不重复绘制宿主的外部标题。 */
+    titlePresentation?: "native" | "content";
 };
 
 export type CanvasNodeDefinition = {

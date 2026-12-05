@@ -2,7 +2,7 @@
 import { FileCode, FileText, BookOpen, Layers, Clapperboard, NotebookText } from "lucide-react";
 import type { CanvasNodeContentProps, CanvasNodeDefinition } from "@infinite-canvas/plugin-sdk";
 import { formatOf, formats, type Format } from "./format";
-import { isProfessionalView } from "./professional";
+import { isProfessionalView, professionalHeading } from "./professional";
 import { RendererPanel } from "./panel";
 import { HtmlEditor, HtmlPreview } from "./html";
 import { MarkdownEditor, MarkdownPreview } from "./markdown";
@@ -42,16 +42,17 @@ function DocumentContent({ ctx }: CanvasNodeContentProps) {
         );
     }
     if (!content && format !== "svg") return <EmptyHint ctx={ctx} />;
-    const m=ctx.node.metadata;
-    const kind=m?.war170ScriptRole==="source"?"source":m?.scriptObjectKind==="overall"?"overall":m?.scriptObjectKind==="chapter"?"chapter":m?.scriptObjectKind==="scene"?"scene":typeof m?.businessProjection==="string"&&m.businessProjection.startsWith("document:")?"document":undefined;
+    const {kind,title,ref}=professionalHeading(ctx.node);
     const types={source:{name:"原文",color:"#64748b",Icon:FileText},overall:{name:"总览",color:"#8b5cf6",Icon:BookOpen},chapter:{name:"章节",color:"#2563eb",Icon:Layers},scene:{name:"场次",color:"#059669",Icon:Clapperboard},document:{name:"文档",color:"#d97706",Icon:NotebookText}} as const;
     if(kind&&format==="markdown"){
-        const {name,color,Icon}=types[kind],ref=kind==="chapter"||kind==="scene"?String(m?.war170Projection??""):String(m?.projectionVersion??"");
+        const {name,color,Icon}=types[kind];
         return <div className="cnv-business-card" data-business-kind={kind} style={{display:"flex",flexDirection:"column",width:"100%",height:"100%",minHeight:0}}>
-            <div style={{display:"flex",alignItems:"center",gap:8,flex:"0 0 auto",padding:"9px 14px",borderBottom:"1px solid "+color+"60",background:color+"19",color:ctx.theme.node.text,fontSize:14,fontWeight:700}}>
-                <Icon size={18} style={{color,flexShrink:0}}/><span>{name}</span><span style={{fontSize:12,fontWeight:500,opacity:.75,marginLeft:"auto"}}>{ref}</span>
+            <div data-professional-heading title={name+" · "+ctx.node.title} style={{display:"flex",alignItems:"center",gap:8,flex:"0 0 auto",padding:"10px 12px",borderBottom:"1px solid "+color+"50",background:color+"1c",color:ctx.theme.node.text,minWidth:0}}>
+                <Icon size={18} aria-label={name} style={{color,flexShrink:0}}/>
+                <span data-professional-title style={{fontSize:17,fontWeight:750,lineHeight:1.3,minWidth:0,flex:"1 1 auto",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{title}</span>
+                <span style={{fontSize:11,fontWeight:650,opacity:.75,flexShrink:0,whiteSpace:"nowrap"}}>{ref}</span>
             </div>
-            <div style={{flex:"1 1 auto",minHeight:0,overflow:"hidden"}}><MarkdownPreview ctx={ctx}/></div>
+            <div style={{flex:"1 1 auto",minHeight:0,overflow:"hidden"}}><MarkdownPreview ctx={ctx} omitTitle/></div>
         </div>;
     }
     return format === "html" ? <HtmlPreview ctx={ctx} /> : format === "markdown" ? <MarkdownPreview ctx={ctx} /> : <SvgPreview ctx={ctx} />;
@@ -70,7 +71,7 @@ export const renderer: CanvasNodeDefinition = {
     hidePanel: isProfessionalView,
     Panel: RendererPanel,
     // SVG 背景与边框透明,矢量图直接融入画布
-    appearance: (node) => formatOf(node) === "svg" ? { background: "transparent", border: "none", bottomGradient: false } : { background: "fill", border: "normal", bottomGradient: true },
+    appearance: (node) => professionalHeading(node).kind && formatOf(node)==="markdown" && !node.metadata?.editing && node.metadata?.content ? { background: "fill", border: "normal", bottomGradient: false, titlePresentation: "content" } : formatOf(node) === "svg" ? { background: "transparent", border: "none", bottomGradient: false } : { background: "fill", border: "normal", bottomGradient: true },
     // 宿主统一提供「交互 ⇄ 移动」开关;编辑态强制可交互并隐藏该开关
     interactionToggle: true,
     forceInteractive: (node) => Boolean(node.metadata?.editing),

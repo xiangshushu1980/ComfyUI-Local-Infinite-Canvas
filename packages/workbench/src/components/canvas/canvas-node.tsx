@@ -254,7 +254,7 @@ export const CanvasNode = React.memo(function CanvasNode({
             }}
         >
             {(data.type === CanvasNodeType.Image || data.type === CanvasNodeType.Video) && <CanvasNodeProgressRing node={data} session={session} />}
-            {!referenceSelectionState && (isSelected || hovered || isEditingTitle) && (
+            {appearance.titlePresentation !== "content" && !referenceSelectionState && (isSelected || hovered || isEditingTitle) && (
                 <div className="absolute left-3 top-[-28px] z-[65] max-w-[calc(100%-24px)]" onMouseDown={(event) => event.stopPropagation()} onPointerDown={(event) => event.stopPropagation()}>
                     {isEditingTitle ? (
                         <input

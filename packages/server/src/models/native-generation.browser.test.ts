@@ -180,6 +180,7 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
                 if (path === "/api/channels/models" || path.startsWith("/api/network")) return route.abort();
                 return route.continue();
             }
+            if (path === "/api/models/director-agents/"+projectId) return json([]);
             if (path === "/api/models/local-workflow/status") {
                 const state = statusStale ? "stale" : "available";
                 const at = "2026-12-03T01:00:00.000Z";
@@ -305,7 +306,9 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
         await firstRing.filter({ hasText: "进度未知" }).waitFor();
         assert.equal(await firstRing.getByRole("progressbar").count(), 0);
         statusStale = true;
-        await status.getByText(/ComfyUI 不可用.*已过期/).first().waitFor();
+        await status.getByLabel("ComfyUI 不可用",{exact:true}).waitFor();
+        await status.locator('[data-status="queue"]').getByText("~1/2",{exact:true}).waitFor();
+        await status.locator('[data-status="gpu"]').getByText("~8.0/16G",{exact:true}).waitFor();
         assert.equal(statusReads, 2);
         complete(submitted.taskId);
         console.log("HUMAN fixture completed after switching node", submitted.taskId);

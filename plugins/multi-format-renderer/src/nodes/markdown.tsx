@@ -4,7 +4,7 @@ import { saveSource } from "./save-source";
 //   画布任何重渲染都不会重新解析或重载 Markdown 里的图片。
 import { useEffect, useRef, useState } from "react";
 import DOMPurify from "dompurify";
-import { isProfessionalView } from "./professional";
+import { isProfessionalView, professionalBody } from "./professional";
 import type { CanvasNodeContentProps, ReadonlyCanvasNode } from "@infinite-canvas/plugin-sdk";
 
 type Marked = { parse: (src: string) => string };
@@ -69,11 +69,11 @@ function renderMarkdown(source: string,terms:SemanticTerm[]=[]): string {
 
 // 预览态:用 ref 手动写 innerHTML,且仅在 html 真正变化时写入。
 // 这样宿主的任何重渲染(点击、移动视角、选中态变化等)都不会触碰已渲染的 DOM,图片不会重新加载。
-export function MarkdownPreview({ ctx, sourceOverride }: CanvasNodeContentProps & {sourceOverride?:string}) {
-    return <MarkdownReadOnly node={ctx.node} color={ctx.theme.node.text} sourceOverride={sourceOverride}/>;
+export function MarkdownPreview({ ctx, sourceOverride, omitTitle }: CanvasNodeContentProps & {sourceOverride?:string;omitTitle?:boolean}) {
+    return <MarkdownReadOnly node={ctx.node} color={ctx.theme.node.text} sourceOverride={sourceOverride} omitTitle={omitTitle}/>;
 }
 /** Shared read-only body for the canvas card and explicit toolbar detail. */
-export function MarkdownReadOnly({node,color,sourceOverride}:{node:ReadonlyCanvasNode;color:string;sourceOverride?:string}) {
+export function MarkdownReadOnly({node,color,sourceOverride,omitTitle}:{node:ReadonlyCanvasNode;color:string;sourceOverride?:string;omitTitle?:boolean}) {
     const [, force] = useState(0);
     const ref = useRef<HTMLDivElement>(null);
     const lastHtml = useRef<string | null>(null);
@@ -92,7 +92,7 @@ export function MarkdownReadOnly({node,color,sourceOverride}:{node:ReadonlyCanva
     const managed=isProfessionalView(node);
     const raw=node.metadata?.scriptSemanticTerms;
     const terms=managed?[...semanticLabels,...(Array.isArray(raw)?raw.filter(t=>t&&typeof t==="object"&&typeof t.text==="string"&&typeof t.kind==="string") as SemanticTerm[]:[])]:[];
-    const html = renderMarkdown(source,terms);
+    const html = renderMarkdown(omitTitle?professionalBody(node,source):source,terms);
 
     useEffect(() => {
         const el = ref.current;

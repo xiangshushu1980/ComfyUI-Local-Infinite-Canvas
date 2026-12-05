@@ -23,7 +23,7 @@ function point<T>(name: string, scope: PluginScopeKind, schema: z.ZodType<T>) {
     return defineHostPoint<T>(`builtin:${name}`, scope, schema);
 }
 
-export const nodeAppearanceSchema: z.ZodType<CanvasNodeAppearance> = z.object({ background: z.enum(["fill", "transparent"]), border: z.enum(["normal", "none"]), bottomGradient: z.boolean() }).strict();
+export const nodeAppearanceSchema: z.ZodType<CanvasNodeAppearance> = z.object({ background: z.enum(["fill", "transparent"]), border: z.enum(["normal", "none"]), bottomGradient: z.boolean(), titlePresentation: z.enum(["native", "content"]).optional() }).strict();
 
 export const nodes = point<CanvasNodeDefinition>("nodes", "project", z.object({
     type: id, title, icon: z.unknown(), description: z.string().optional(),
