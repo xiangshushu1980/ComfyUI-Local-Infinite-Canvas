@@ -15,7 +15,8 @@ const related=(s:Status)=>s.tasks.filter(t=>t.role==="script"&&t.executor==="nat
 const unresolved=(s:Status)=>related(s).some(t=>["waiting","active"].includes(t.status))||s.attempts.some(a=>related(s).some(t=>t.id===a.taskId)&&(a.disputed||a.state==="unknown"));
 function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
     const id=target.location==="canvas.nodeToolbar"?target.nodeId:"";
-    const [busy,setBusy]=useState(false),[status,setStatus]=useState<Status|null>(null),[message,setMessage]=useState("");
+    const [busy,setBusy]=useState(false),[status,setStatus]=useState<Status|null>(null);
+    const [mainRunning,setMainRunning]=useState(false);
     const pending=useRef(false);
     const currentText=()=>{
         const n=canvas.getNodes().find(n=>n.id===id);
@@ -24,13 +25,13 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
     };
     useEffect(()=>{
         let active=true;
-        const poll=async()=>{try{const s:Status=await request(ctx,"status",{});if(active)setStatus(s);}catch{}};
+        const poll=async()=>{try{const [s,agents]=await Promise.all([request(ctx,"status",{}) as Promise<Status>,fetch("/api/models/director-agents/"+encodeURIComponent(canvas.projectId),{signal:ctx.signal,cache:"no-store"}).then(r=>r.ok?r.json():[])]);if(active){setStatus(s);setMainRunning(agents.some((a:any)=>a.role==="script"&&!a.parentThreadId&&!a.archived&&(a.status==="running"||a.operationStatus==="working")));}}catch{}};
         void poll();const timer=setInterval(()=>void poll(),3000);
         return()=>{active=false;clearInterval(timer);};
     },[ctx.scope.projectId]);
     const start=async()=>{
         if(pending.current)return;
-        pending.current=true;setBusy(true);setMessage("");
+        pending.current=true;setBusy(true);
         try{
             const text=currentText();
             const [s,k,state,channels,agents]=await Promise.all([
@@ -55,20 +56,16 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
             await canvas.transact([{type:"update_node",id,metadata:{war170SourceRef:"S@1",war170SourceSha:imported.sha256,businessProjection:"source:S",projectionOwner:"script",projectionVersion:"S@1"}}]);
             await canvas.flush();
             await request(ctx,"script/process",{commandId:crypto.randomUUID(),groupId:selected.groupId,model:selected.model,sourceSha:imported.sha256,expectedKnowledge:k?.ref??null});
-            setStatus(await request(ctx,"status",{}));setMessage("已提交 · "+selected.label);
-        }catch(e){if(!ctx.signal.aborted)setMessage(e instanceof Error?e.message:"提交未确认，请核对任务");}
+            setStatus(await request(ctx,"status",{}));
+        }catch(e){if(!ctx.signal.aborted)window.dispatchEvent(new CustomEvent("canvas-lab:professional-notice",{detail:{projectId:canvas.projectId,role:"script",message:e instanceof Error?e.message:"提交未确认，请核对任务"}}));}
         finally{pending.current=false;if(!ctx.signal.aborted)setBusy(false);}
     };
-    const task=status&&related(status).at(-1),active=status&&unresolved(status);
-    return <div className="flex items-center gap-1">
-        <button type="button" className={button} aria-label="小说 Process" disabled={busy||!!active} onClick={()=>void start()}>{busy?"提交中…":active?"分析中…":"▶ Process"}</button>
-        <span role="status" className="max-w-56 truncate text-xs opacity-70" title={message||task?.reason||task?.status}>{message||task?.status||""}</span>
-    </div>;
+    return <button type="button" className={button} aria-label="小说 Process" disabled={busy||!status||unresolved(status)||mainRunning} onClick={()=>void start()}>▶ Process</button>;
 }
 function ProjectionControls({ctx,canvas,target}:PluginMenuItemContentProps){
     const id=target.location==="canvas.nodeToolbar"?target.nodeId:"",node=canvas.getNodes().find(n=>n.id===id);
     const doc=typeof node?.metadata?.businessProjection==="string"&&node.metadata.businessProjection.startsWith("document:")?node.metadata.businessProjection.slice(9):undefined;
-    const [busy,setBusy]=useState(false),[message,setMessage]=useState(""),[versions,setVersions]=useState<string[]>([]);
+    const [busy,setBusy]=useState(false),[versions,setVersions]=useState<string[]>([]);
     const pending=useRef(false);
     useEffect(()=>{
         let active=true;
@@ -76,24 +73,19 @@ function ProjectionControls({ctx,canvas,target}:PluginMenuItemContentProps){
         return()=>{active=false;};
     },[ctx.scope.projectId,node?.metadata?.projectionLatest,node?.metadata?.projectionVersion]);
     const run=async(ref?:string,scope:"existing"|"related"="related")=>{
-        if(pending.current)return;pending.current=true;setBusy(true);setMessage("");
+        if(pending.current)return;pending.current=true;setBusy(true);
         try{
-            const r=await ctx.commands.execute(scriptPresent,{ref,mode:"manual",scope},{scope:ctx.scope,signal:ctx.signal});
-            setMessage(r.status==="presented"?"已呈现 "+r.ref:"尚无已保存成果");
-        }catch(e){if(!ctx.signal.aborted)setMessage(e instanceof Error?e.message:"呈现未确认");}
+            await ctx.commands.execute(scriptPresent,{ref,mode:"manual",scope},{scope:ctx.scope,signal:ctx.signal});
+        }catch(e){if(!ctx.signal.aborted)window.dispatchEvent(new CustomEvent("canvas-lab:professional-notice",{detail:{projectId:canvas.projectId,role:node?.metadata?.projectionOwner??"script",message:e instanceof Error?e.message:"呈现未确认"}}));}
         finally{pending.current=false;if(!ctx.signal.aborted)setBusy(false);}
     };
     const version=String(node?.metadata?.projectionVersion??node?.metadata?.war170Knowledge??"");
-    return <div className="flex items-center gap-1">
-        <button type="button" className={button} disabled={busy} onClick={()=>void run(version||doc)}>{doc?"呈现文档":"呈现关联"}</button>
-        <button type="button" className={button} disabled={busy} onClick={()=>void run(doc)}>刷新最新</button>
-        <select aria-label={doc?"文档呈现版本":"剧本呈现版本"} title="只切换显示版本，不回滚数据" className="h-8 rounded border px-1 text-xs" disabled={busy} value={version} onChange={e=>void run(e.target.value||doc,"existing")}>
-            <option value="">最新</option>
-            {!versions.includes(version)&&version?<option value={version}>{version}</option>:null}
-            {versions.map(v=><option value={v} key={v}>{v}{v===versions[0]?" · 最新":""}</option>)}
-        </select>
-        <span className="max-w-48 truncate text-xs" role="status" title={message}>{message}</span>
-    </div>;
+    return <select aria-label={doc?"文档呈现版本":"剧本呈现版本"} title="选择任意版本（含当前版本）即可重新呈现，不修改权威数据" className="mx-1 h-8 rounded border px-1 text-xs" disabled={busy} value="" onChange={e=>void run(e.target.value==="latest"?doc:e.target.value,"related")}>
+        <option value="" disabled>{version||"版本"} ▾</option>
+        <option value="latest">最新版本</option>
+        {!versions.includes(version)&&version?<option value={version}>{version}</option>:null}
+        {versions.map(v=><option value={v} key={v}>{v}{v===versions[0]?" · 最新":""}</option>)}
+    </select>;
 }
 export const scriptMenu:PluginMenu={
     id:"canvas-lab-director:script-node",locations:["canvas.nodeToolbar","canvas.nodeContext"],

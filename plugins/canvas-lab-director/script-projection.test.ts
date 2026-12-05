@@ -25,8 +25,8 @@ test("E1c-3 real native ops: seven cards/two groups, exact ref/SHA, idempotence,
     const old=moved.nodes.find(n=>n.id===key("SC1"))!,fresh=next.nodes.find(n=>n.id===old.id)!;
     assert.deepEqual(fresh.position,old.position);assert.equal(fresh.width,880);assert.equal(fresh.height,400);
     assert.equal(fresh.metadata?.war170Knowledge,"N@3");
-    assert.throws(()=>apply(next,[{type:"delete_node",ids:[key("SC2")]}]),/PROJECTION_PROTECTED/);
-    assert.throws(()=>apply(next,[{type:"replace_graph",graph:{nodes:next.nodes.filter(n=>n.id!==key("SC2")),connections:[]}}]),/PROJECTION_PROTECTED/);
+    assert.equal(apply(next,[{type:"delete_node",ids:[key("SC2")]}]).nodes.length,next.nodes.length-1);
+    assert.equal(apply(next,[{type:"replace_graph",graph:{nodes:next.nodes.filter(n=>n.id!==key("SC2")),connections:[]}}]).nodes.length,next.nodes.length-1);
     // Simulate a missing legacy snapshot, not an allowed user deletion.
     const partial={...next,nodes:next.nodes.filter(n=>n.id!==key("SC2"))} as CanvasSnapshot;
     const restored=apply(partial,projectScript(partial,"source",k));
@@ -61,7 +61,7 @@ test("R4 summary, expanded related projection, history, absent object and bindin
     assert.equal(new Set(previous.nodes.map(projectionIdentity).filter(Boolean)).size,7);
     const sc=previous.nodes.find(n=>n.id===key("SC1"))!;
     assert.throws(()=>apply(previous,[{type:"add_node",node:{...sc,id:"duplicate"}}]),/PROJECTION_ID_EXISTS/);
-    assert.throws(()=>apply(previous,[{type:"delete_node",ids:[key("SC1"),"source"]}]),/PROJECTION_PROTECTED/);
+    assert.equal(apply(previous,[{type:"delete_node",ids:[key("SC1"),"source"]}]).nodes.length,previous.nodes.length-2);
     assert.throws(()=>apply(previous,[{type:"update_node",id:sc.id,metadata:{businessProjection:"fake"}}]),/PROJECTION_PROTECTED/);
     assert.equal(projectionDataChanged(previous,apply(previous,[{type:"move_nodes",items:[{id:sc.id,dx:40}]}])),false);
     assert.equal(projectionDataChanged(previous,next),true);
@@ -72,5 +72,5 @@ test("R4 summary, expanded related projection, history, absent object and bindin
     assert.equal(updated.nodes.length,withDoc.nodes.length);
     assert.equal(updated.nodes.find(n=>n.id==="war170-document-MD-note")?.metadata?.projectionVersion,"MD-note@2");
     assert.equal(projectDocument(updated,doc2).length,0);
-    assert.throws(()=>apply(updated,[{type:"delete_node",ids:["war170-document-MD-note"]}]),/PROJECTION_PROTECTED/);
+    assert.equal(apply(updated,[{type:"delete_node",ids:["war170-document-MD-note"]}]).nodes.length,updated.nodes.length-1);
 });

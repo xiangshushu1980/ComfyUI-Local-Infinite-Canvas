@@ -11,7 +11,7 @@ export const contextRead=defineCommand({id:"canvas-lab-director:context",scope:"
 const skillNames=["SKILL.md","references/knowledge-index.md","references/resume-context.md","references/review-method.md","stages/beat.md","stages/blocking.md","stages/intent.md","stages/shot-plan.md"] as const;
 const loadSkill=defineCommand({id:"canvas-lab-director:skill",scope:"project",input:z.object({file:z.enum(skillNames)}).strict(),output:z.object({file:z.string(),markdown:z.string(),sha256:z.string(),hostNote:z.string()}).strict()});
 import {presentKnowledge} from "./operator";
-export const scriptPresent=defineCommand({id:"canvas-lab-director:script_present",scope:"project",input:z.object({ref:z.string().regex(/^(?:N@[1-9][0-9]*|MD-[A-Za-z0-9_-]{1,80}(?:@[1-9][0-9]*)?)$/).optional(),sha256:z.string().regex(/^[a-f0-9]{64}$/).optional(),mode:z.enum(["manual","auto"]),scope:z.enum(["summary","existing","related"]).optional()}).strict(),output:z.object({status:z.string(),ref:z.string(),ops:z.number()})});
+export const scriptPresent=defineCommand({id:"canvas-lab-director:script_present",scope:"project",input:z.object({ref:z.string().regex(/^(?:N@[1-9][0-9]*|MD-[A-Za-z0-9_-]{1,80}(?:@[1-9][0-9]*)?)$/).optional(),sha256:z.string().regex(/^[a-f0-9]{64}$/).optional(),mode:z.enum(["manual","auto"]),scope:z.enum(["summary","existing","related"]).optional()}).strict(),output:z.object({status:z.string(),ref:z.string(),ops:z.number(),nodeIds:z.array(z.string()).optional()})});
 export function registerTools(ctx:PluginContext){
     ctx.extensions.contribute(commands,{id:scriptPresent.id,value:{command:scriptPresent,title:"呈现或刷新专业知识",run:async(input,context)=>{
         const c=ctx.capabilities.get<CanvasSessionCapability>(canvasSession,context.scope);

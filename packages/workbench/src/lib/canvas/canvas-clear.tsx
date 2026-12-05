@@ -1,4 +1,3 @@
-import { projectionIdentity } from "@infinite-canvas/shared/canvas/ops/projection";
 import { Eraser } from "lucide-react";
 import type { CanvasSnapshot, PluginCommand } from "@infinite-canvas/plugin-sdk";
 import { canvasClear, commands, menus } from "@infinite-canvas/plugin-sdk/builtin";
@@ -11,7 +10,6 @@ export function registerCanvasClear(session: CanvasSession, onCleared: () => voi
     const value: PluginCommand<void, CanvasSnapshot> = {
         command: canvasClear,
         title: "清空画布",
-        enabled:()=>!session.getSnapshot().nodes.some(projectionIdentity),
         run: async (_, context) => {
             context.signal.throwIfAborted();
             if (session.signal.aborted || context.canvas?.projectId !== session.projectId) throw new PluginError("PLUGIN_PROJECT_CHANGED");
@@ -33,7 +31,7 @@ export function registerCanvasClear(session: CanvasSession, onCleared: () => voi
             transform: ({ canvas, target, items }) => {
                 if (target.location !== "canvas.toolbar" || session.signal.aborted || canvas.projectId !== session.projectId) return items;
                 return [...items, { id: "builtin:clear:separator", type: "separator" }, {
-                    id: "builtin:clear", type: "action", title: "清空画布", disabled:canvas.getSnapshot().nodes.some(projectionIdentity), icon: <Eraser />, danger: true,
+                    id: "builtin:clear", type: "action", title: "清空画布", icon: <Eraser />, danger: true,
                     run: () => hostActions.canvasOpenClearConfirmation(undefined, canvas.signal),
                 }];
             },

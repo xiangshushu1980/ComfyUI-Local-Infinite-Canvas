@@ -34,14 +34,19 @@ export async function presentScript(ctx:PluginContext,c:CapabilityHandle<CanvasS
     signal.throwIfAborted();ctx.signal.throwIfAborted();
     if(!s||!k||k.kind!=="script"||k.ref!==ref||(input.sha256&&k.sha256!==input.sha256)||k.sourceSha!==s.sha256)throw Error("知识引用或原文校验失败");
     if(input.mode==="auto"&&k.status!=="candidate")return {status:"skipped",ref,ops:0};
-    const snap=c.snapshot(undefined);if(snap.projectId!==canvasId)throw Error("画布作用域不匹配");
+    let snap=c.snapshot(undefined);if(snap.projectId!==canvasId)throw Error("画布作用域不匹配");
     const sources=snap.nodes.filter(x=>x.metadata?.war170SourceSha===s.sha256&&x.metadata?.content===s.text&&!x.metadata?.war170Projection);
-    if(sources.length!==1)throw Error("原文节点缺失、重复或内容已修改");
+    if(sources.length>1||(!sources.length&&snap.nodes.some(n=>n.metadata?.war170ScriptRole==="source")))throw Error("原文节点重复或内容已修改");
+    const prefix:Parameters<CanvasSessionCapability["transact"]>[0]["ops"]=[];
+    if(!sources.length){
+        const node={id:"war170-original",type:"multi-format-renderer:document",title:"小说 · S@1",position:{x:Math.min(0,...snap.nodes.map(n=>n.position.x))-520,y:0},width:420,height:350,metadata:{content:s.text,format:"markdown",war170ScriptRole:"source",war170SourceRef:"S@1",war170SourceSha:s.sha256,businessProjection:"source:S",projectionOwner:"script",projectionVersion:"S@1"}};
+        prefix.push({type:"add_node",node});snap={...snap,nodes:[...snap.nodes,node]};sources.push(node);
+    }
     const src=sources[0],summary=snap.nodes.find(n=>n.id===scriptProjectionId("overall"));
     // The summary, not the source or model run, is the durable presentation cursor.
-    if(input.mode==="auto"&&summary?.metadata?.projectionAppliedLatest===ref+":"+k.sha256){await c.flush(undefined);return {status:"presented",ref,ops:0};}
+    if(input.mode==="auto"&&!prefix.length&&summary?.metadata?.projectionAppliedLatest===ref+":"+k.sha256){await c.flush(undefined);return {status:"presented",ref,ops:0};}
     const scope=input.scope??(input.mode==="auto"?(summary?.metadata?.projectionExpanded?"related":"existing"):"related");
-    const ops=projectScript(snap,src.id,{ref:k.ref,sha256:k.sha256,status:k.status,candidate:k.body},scope,latest?.ref??ref);
+    const ops=[...prefix,...projectScript(snap,src.id,{ref:k.ref,sha256:k.sha256,status:k.status,candidate:k.body},scope,latest?.ref??ref)];
     const cursor:Record<string,unknown>={};
     if(ref===latest?.ref&&summary?.metadata?.projectionAppliedLatest!==ref+":"+k.sha256)cursor.projectionAppliedLatest=ref+":"+k.sha256;
     if(scope==="related"&&!summary?.metadata?.projectionExpanded)cursor.projectionExpanded=true;
@@ -49,7 +54,7 @@ export async function presentScript(ctx:PluginContext,c:CapabilityHandle<CanvasS
     signal.throwIfAborted();ctx.signal.throwIfAborted();
     if(ops.length)await c.transact({ops});
     await c.flush(undefined);
-    return {status:"presented",ref,ops:ops.length};
+    return {status:"presented",ref,ops:ops.length,nodeIds:c.snapshot(undefined).nodes.filter(n=>n.metadata?.war170Projection&&n.metadata?.projectionVersion===ref&&n.metadata?.projectionStatus!=="absent").map(n=>n.id)};
 }
 async function presentKnowledgeUnlocked(ctx:PluginContext,c:CapabilityHandle<CanvasSessionCapability>,input:{ref?:string;sha256?:string;mode:"manual"|"auto";scope?:PresentationScope},signal:AbortSignal=ctx.signal,canvasId=ctx.scope.projectId){
     if(!input.ref?.startsWith("MD-"))return presentScript(ctx,c,input,signal,canvasId);
@@ -71,7 +76,7 @@ async function presentKnowledgeUnlocked(ctx:PluginContext,c:CapabilityHandle<Can
         ops.push({type:"update_node",id:"war170-document-"+docId,metadata:{projectionAppliedLatest:ref+":"+k.sha256}});
     signal.throwIfAborted();ctx.signal.throwIfAborted();
     if(ops.length)await c.transact({ops});
-    await c.flush(undefined);return {status:"presented",ref,ops:ops.length};
+    await c.flush(undefined);return {status:"presented",ref,ops:ops.length,nodeIds:["war170-document-"+docId]};
 }
 const projectionQueues=new Map<string,Promise<unknown>>();
 export function presentKnowledge(ctx:PluginContext,c:CapabilityHandle<CanvasSessionCapability>,input:{ref?:string;sha256?:string;mode:"manual"|"auto";scope?:PresentationScope},signal:AbortSignal=ctx.signal,canvasId=ctx.scope.projectId){

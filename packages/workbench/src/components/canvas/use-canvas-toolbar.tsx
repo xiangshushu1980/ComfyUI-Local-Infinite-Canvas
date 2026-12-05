@@ -1,4 +1,3 @@
-import { projectionIdentity } from "@infinite-canvas/shared/canvas/ops/projection";
 import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { toast } from "sonner";
 import { workbenchMessageOptions } from "@workbench/components/ui/sonner";
@@ -58,7 +57,7 @@ export function registerCanvasToolbar(session: CanvasSession, view: CanvasViewCo
                 { id: "builtin:appearance:separator", type: "separator" },
                 { id: "builtin:appearance", type: "action", title: "画布外观", icon: <Palette />, active: panel === "appearance", run: () => setPanel(getPanel() === "appearance" ? null : "appearance") },
                 { id: "builtin:selection:separator", type: "separator", hidden: !snapshot.selection.nodeIds.length },
-                { id: "builtin:delete", type: "action", title: "删除选中", icon: <Trash2 />, hidden: !snapshot.selection.nodeIds.length, disabled: !snapshot.selection.nodeIds.length||snapshot.nodes.some(n=>snapshot.selection.nodeIds.includes(n.id)&&projectionIdentity(n)), danger: true, run: () => ctx.commands.execute(canvasDeleteNodes, { nodeIds: [...canvas.getSelectedIds()] }, options).catch((error) => failed(error, "暂时无法删除选中内容，请重试。")) },
+                { id: "builtin:delete", type: "action", title: "删除选中", icon: <Trash2 />, hidden: !snapshot.selection.nodeIds.length, disabled: !snapshot.selection.nodeIds.length, danger: true, run: () => ctx.commands.execute(canvasDeleteNodes, { nodeIds: [...canvas.getSelectedIds()] }, options).catch((error) => failed(error, "暂时无法删除选中内容，请重试。")) },
             ];
             return [...defaults, ...items, ...trailing];
         },

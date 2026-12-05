@@ -38,7 +38,7 @@ export function projectScript(snapshot:CanvasSnapshot,sourceNodeId:string,knowle
         }else ops.push({type:"add_node",node:{id,type:"multi-format-renderer:document",title,position:{x:x+dx,y:y+dy},width:420,height:350,metadata}});
     }
     const claims=(a:{ref:string;kind:string;text:string}[])=>a.map(e=>"- "+e.ref+" · "+e.kind+"："+e.text).join("\n");
-    card("overall","剧本分析 · "+knowledge.ref+(historical?" · 历史":" · 最新"),["# 剧本分析成果",label+" · 未批准 · S@1 · "+knowledge.ref+(historical?"（历史）":"（最新）"),k.chapters.length+" 章 · "+k.scenes.length+" 场 · "+k.events.length+" 个事件", "## 主题",k.overall.theme.slice(0,240),"## 故事摘要",k.overall.story.slice(0,500),"选择节点工具栏「呈现关联」「刷新最新」或「版本」。"].join("\n\n"),0,0);
+    card("overall","剧本分析 · "+knowledge.ref+(historical?" · 历史":" · 最新"),["# 剧本分析成果",label+" · 未批准 · S@1 · "+knowledge.ref+(historical?"（历史）":"（最新）"),k.chapters.length+" 章 · "+k.scenes.length+" 场 · "+k.events.length+" 个事件", "## 主题",k.overall.theme.slice(0,240),"## 故事摘要",k.overall.story.slice(0,500),"选择节点工具栏版本，即可呈现或刷新关联节点。"].join("\n\n"),0,0);
     k.chapters.forEach((ch,i)=>{
         const cx=520+i*540;
         card(ch.ref,ch.ref+" · "+ch.title+" · "+knowledge.ref,"# "+ch.title+"\n\n"+ch.function+"\n\n"+ch.scenes.join(" · "),cx,0);

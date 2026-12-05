@@ -1206,7 +1206,7 @@ function InfiniteCanvasPage({ project, session }: { project: CanvasProject; sess
                         />
                     ) : null}
                 </InfiniteCanvas>
-                <ProfessionalAgentLayer projectId={projectId}/>
+                <ProfessionalAgentLayer projectId={projectId} nodes={nodes} viewport={viewport} size={size} onFocus={focusNode}/>
 
                 {referencePickerNodeId ? <button type="button" className="absolute left-1/2 top-4 z-[90] -translate-x-1/2 rounded-full border px-4 py-2 text-sm font-medium shadow-lg backdrop-blur" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border }} onClick={exitNodeReferenceSelection}>从画布选择参考 · ESC 返回输入框</button> : null}
 

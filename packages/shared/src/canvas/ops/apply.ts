@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { CanvasNodeType, canvasGraphSchema, canvasNodeSchema, connectionSchema, nodeMetadataSchema, type CanvasGraph, type CanvasNodeData, type CanvasNodeMetadata, type CanvasConnection } from "../schema/canvas.js";
-import { assertProjectionIntegrity, projectionIdentity } from "./projection.js";
+import { assertProjectionIntegrity } from "./projection.js";
 import { applyGroupSelection, applyUngroupSelection, collectGroupMemberNodes, getGroupWrapRect, setGroupMembers } from "./groups.js";
 
 export type CanvasDocumentOp =
@@ -80,7 +80,6 @@ export function applyOps<T extends CanvasGraph>(document: T, ops: CanvasDocument
             case "delete_node": {
                 const ids = new Set(op.ids);
                 if (op.ids.some((id) => !nodes.some((node) => node.id === id))) throw new Error("NODE_NOT_FOUND");
-                if(nodes.some(node=>ids.has(node.id)&&projectionIdentity(node)))throw Error("PROJECTION_PROTECTED");
                 nodes = nodes.filter((node) => !ids.has(node.id)).map((node) => node.metadata?.groupId && ids.has(node.metadata.groupId) ? { ...node, metadata: { ...node.metadata, groupId: undefined } } : node);
                 connections = connections.filter((edge) => !ids.has(edge.fromNodeId) && !ids.has(edge.toNodeId));
                 break;

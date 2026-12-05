@@ -25,7 +25,7 @@ export function registerCanvasNodeActions(session: CanvasSession, onGroupedSelec
         {
             command: canvasDeleteNodes,
             title: "删除节点",
-            enabled: ({ nodeIds }, context) => {const {nodes,selected}=getTargets(nodeIds,context);return !nodes.some(n=>selected.has(n.id)&&projectionIdentity(n));},
+            enabled: ({ nodeIds }, context) => Boolean(getTargets(nodeIds, context)),
             run: async ({ nodeIds }, context) => {
                 getTargets(nodeIds, context);
                 return context.canvas!.transact([{ type: "delete_node", ids: nodeIds }], { selection: { nodeIds: [], connectionId: null } });

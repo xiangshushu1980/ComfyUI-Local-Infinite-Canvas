@@ -19,7 +19,7 @@ export function assertProjectionIntegrity(before:CanvasGraph,after:CanvasGraph){
     for(const n of before.nodes){
         const key=projectionIdentity(n);if(!key)continue;
         const current=next.get(n.id);
-        if(!current||projectionIdentity(current)!==key)throw Error("PROJECTION_PROTECTED");
+        if(current&&projectionIdentity(current)!==key)throw Error("PROJECTION_PROTECTED");
     }
 }
 /** A professional data change is not a layout undo operation. */

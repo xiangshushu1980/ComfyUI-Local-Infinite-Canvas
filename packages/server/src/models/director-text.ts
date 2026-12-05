@@ -15,6 +15,7 @@ import { archiveThreadSchema, type ArchiveThread } from "@infinite-canvas/shared
 import { chatSyncBaseline, nextRecordUpdatedAt, storedChatSyncRecord } from "@infinite-canvas/shared/storage-data";
 import type { FsStorage } from "../storage/fs-storage.js";
 import { findChannelGroup } from "./channels.js";
+import {operationTargets,operationResultTargets} from "./professional-activity.js";
 import {subscriptionLoginRequired,subscriptionRecoveryPrefix,subscriptionRecoveryText,type SubscriptionRecoveryStatus} from "@infinite-canvas/shared/subscription-status";
 
 const hash = (value: string) => createHash("sha256").update(value).digest("hex");
@@ -157,7 +158,7 @@ export class DirectorTextRuns {
     private workers = new Map<string, { controller: AbortController; done: Promise<void> }>();
     private queue: Promise<unknown> = Promise.resolve();
     private closing = false;
-    private live = new Map<string,{activity:string;items:LiveItem[]}>();
+    private live = new Map<string,{activity:string;items:LiveItem[];targets:string[];focusTarget?:string}>();
     readonly ready: Promise<void>;
     private readonly skills: ProfessionalTextSkills;
     constructor(private storage: FsStorage, skill: DirectorTextSkill | ProfessionalTextSkills, private interactiveOptions:DirectorInteractiveOptions={}) {
@@ -180,7 +181,7 @@ export class DirectorTextRuns {
         const run = (await this.storage.read<Run>("privateConfig", key(threadId)))?.value;
         if (!run || run.projectId !== projectId) reject("RUN_NOT_FOUND");
         const live=this.live.get(threadId);
-        return {...run,...(live?{activity:live.activity,liveItems:live.items}:{})};
+        return {...run,...(live?{activity:live.activity,liveItems:live.items,operationTargets:live.targets,focusTarget:live.focusTarget}:{})};
     }
     async listAgents(projectId:string){
         await this.ready;
@@ -190,7 +191,7 @@ export class DirectorTextRuns {
             const r=row.value as Run|null;
             if(!r||row.key!==key(r.threadId)||r.projectId!==projectId||!r.role)return [];
             const live=this.live.get(r.threadId);
-            return [{...r,activity:live?.activity??r.activity,liveItems:live?.items??[]}];
+            return [{...r,activity:live?.activity??r.activity,liveItems:live?.items??[],operationTargets:live?.targets??[],focusTarget:live?.focusTarget}];
         }).sort((a,b)=>Number(!!a.parentThreadId)-Number(!!b.parentThreadId)||a.startedAt-b.startedAt);
         // Presentation is driven by committed business versions, not by a
         // particular chat or task. Polling already exists for NPC state.
@@ -210,24 +211,30 @@ export class DirectorTextRuns {
                 }).catch(()=>{this.projectionRetry.set(id,Date.now()+5000);}).finally(()=>this.presenting.delete(projectId));
             }
         }
-        return Promise.all(agents.map(async r=>{
+        const taskState=z.object({tasks:z.array(z.object({id:z.string(),role:z.string().optional(),executor:z.string().optional(),status:z.string(),reason:z.string().optional().nullable()}))}).safeParse(await this.directorRead(projectId,"status"));
+        const scriptTasks=taskState.success?taskState.data.tasks.filter(t=>t.role==="script"&&t.executor==="native-professional-text"):[];
+        const currentTask=scriptTasks.find(t=>["waiting","active"].includes(t.status));
+        return Promise.all(agents.map(async original=>{
+            const formal=original.role==="script"&&!original.parentThreadId&&!original.archived&&currentTask;
+            const target=currentTask?.id===original.revisionTaskId?"script:overall":"source:S";
+            const r={...original,...(formal?{operationStatus:"working",operationTargets:[...new Set([target,...original.operationTargets])],focusTarget:original.focusTarget??target,activity:original.status==="running"?original.activity:(target==="source:S"?"剧本分析":"剧本修订")+" · "+(formal.status==="waiting"?"等待执行":"正在提交成果")}:{})};
             const taskId=r.revisionTaskId??r.deliveryTaskId??(r.execution?r.taskId:undefined);
             if(r.archived||r.parentThreadId||!taskId)return r;
             try{
                 const receipt=await this.directorCommand(r,"script/receipt",{taskId});
                 const v=z.object({status:z.string(),ref:z.string().optional(),sha256:z.string().optional()}).passthrough().parse(receipt.result);
-                if(v.status!=="committed"||!v.ref||!v.sha256)return {...r,...(r.status==="running"?{}:{activity:"知识提交状态 "+v.status}),deliveryStatus:v.status};
+                if(v.status!=="committed"||!v.ref||!v.sha256)return {...r,...(r.status==="running"||"operationStatus" in r?{}:{activity:"知识提交状态 "+v.status}),deliveryStatus:v.status};
                 const id=r.projectId+":"+v.ref+":"+v.sha256;
                 const activity="已保存 "+v.ref+" · "+v.sha256.slice(0,8)+(latest&&latest.ref!==v.ref?" · 已有更新版本":this.projected.has(id)?" · 已呈现":" · 待呈现");
-                return {...r,activity:r.status==="running"?r.activity:activity,deliveryStatus:activity};
-            }catch{return {...r,...(r.status==="running"?{}:{activity:"保存状态待核对"})};}
+                return {...r,activity:r.status==="running"||"operationStatus" in r?r.activity:activity,deliveryStatus:activity};
+            }catch{return {...r,...(r.status==="running"||"operationStatus" in r?{}:{activity:"保存状态待核对"})};}
         }));
     }
     private async present(projectId:string,ref:string|undefined,sha256:string|undefined,mode:"manual"|"auto",signal?:AbortSignal,scope?:"summary"|"existing"|"related"){
         const session=this.interactiveOptions.session;
         if(!session?.hasProject(projectId))throw Error("当前画布未连接，成果可在连接后呈现");
         const result=await session.callProjectPluginTool(projectId,"plugin_call_canvas-lab-director_script_present",{ref,sha256,mode,scope},signal);
-        return z.object({status:z.string(),ref:z.string(),ops:z.number()}).parse(result);
+        return z.object({status:z.string(),ref:z.string(),ops:z.number(),nodeIds:z.array(z.string()).optional()}).parse(result);
     }
     private async directorRead(projectId:string,route:"status"|"script/latest"|"script/source"|"knowledge/catalog"|"knowledge/read",input:Record<string,unknown>={}){
         const base=this.interactiveOptions.directorEndpoint;
@@ -490,7 +497,7 @@ export class DirectorTextRuns {
         const run: Run = { projectId, threadId, runId, groupId, model, parentThreadId: parentThreadId ?? existing?.parentThreadId,
             expectedRunId, role, taskId, deliveryTaskId:input.execution?taskId:existing?.deliveryTaskId??(existing?.execution?existing.taskId:undefined),revisionTaskId:input.execution?undefined:existing?.revisionTaskId, execution:input.execution, skillSha: skill.sha256, fingerprint, forkRevision, reusedInputs, interactive:input.interactive,allowCanvas:input.allowCanvas,title:existing?.title,status: "running", activity:input.interactive?"正在处理你的消息":"正在执行专业分析",startedAt: Date.now() };
         await this.save(run);
-        this.live.set(threadId,{activity:run.activity!,items:input.interactive?[{id:randomUUID(),role:"user",text:prompt}]:[]});
+        this.live.set(threadId,{activity:run.activity!,targets:input.execution?["source:S"]:[],focusTarget:input.execution?"source:S":undefined,items:input.interactive?[{id:randomUUID(),role:"user",text:prompt}]:[]});
         const controller = new AbortController();
         const done = this.execute(run, prompt, source && structuredClone(source), baseline ?? null, address.href, group.apiKey, controller.signal, input.scriptSource)
             .finally(() => {this.workers.delete(threadId);this.live.delete(threadId);});
@@ -512,13 +519,18 @@ export class DirectorTextRuns {
             const context = [...inherited, ...seed, user];
             const progress=this.live.get(run.threadId);
             const liveTools:LiveItem[]=[];
+            const track=(targets:string[],focus=true)=>{
+                if(!progress||!targets.length)return;
+                progress.targets=[...new Set([...progress.targets,...targets])];
+                if(focus)progress.focusTarget=targets[0];
+            };
             const canvasTool=async(name:"canvas_get_state"|"canvas_get_nodes"|"canvas_create_text_nodes"|"canvas_apply_ops",input:unknown)=>{
                 signal.throwIfAborted();
                 const session=this.interactiveOptions.session;
                 if(name==="canvas_apply_ops"){
                     const ops=toolInputSchemas.canvas_apply_ops.parse(input);
-                    const allowed=new Set(["move_nodes","group_nodes","ungroup_nodes","set_group_members","set_viewport","select_nodes"]);
-                    if(ops.ops.some(op=>!allowed.has(op.type)))throw Error("子任务仅允许普通布局操作；不修改权威内容或执行媒体生成");
+                    const allowed=new Set(["move_nodes","group_nodes","ungroup_nodes","set_group_members","set_viewport","select_nodes","delete_node"]);
+                    if(ops.ops.some(op=>!allowed.has(op.type)||op.type==="delete_node"&&!op.id&&!op.ids?.length))throw Error("仅允许布局或按明确节点 ID 删除画布视图；不修改权威内容或执行媒体生成");
                 }
                 if(session?.hasProject(run.projectId))return session.callProjectTool(run.projectId,name,input,signal);
                 if(name==="canvas_create_text_nodes"||name==="canvas_apply_ops")throw Error("当前画布未连接，无法执行子任务写入");
@@ -564,13 +576,13 @@ export class DirectorTextRuns {
                 canvas_get_nodes:tool({description:toolDescriptions.canvas_get_nodes,inputSchema:toolInputSchemas.canvas_get_nodes,providerOptions:namespace,execute:input=>canvasTool("canvas_get_nodes",input)}),
                 ...{
                     canvas_create_text_nodes:tool({description:toolDescriptions.canvas_create_text_nodes+" 仅创建独立的子任务草稿，不修改既有专业成果。",inputSchema:toolInputSchemas.canvas_create_text_nodes,providerOptions:namespace,execute:input=>canvasTool("canvas_create_text_nodes",input)}),
-                    canvas_apply_ops:tool({description:"执行明确授权的画布布局子任务，仅支持 move_nodes、group_nodes、ungroup_nodes、set_group_members、set_viewport、select_nodes。不可删除、修改内容或生成媒体。",inputSchema:toolInputSchemas.canvas_apply_ops,providerOptions:namespace,execute:input=>canvasTool("canvas_apply_ops",input)})
+                    canvas_apply_ops:tool({description:"执行明确授权的画布布局子任务，支持 move_nodes、group_nodes、ungroup_nodes、set_group_members、set_viewport、select_nodes；delete_node 仅按明确节点 ID 删除视图，不删除权威知识。不可修改权威内容或生成媒体。",inputSchema:toolInputSchemas.canvas_apply_ops,providerOptions:namespace,execute:input=>canvasTool("canvas_apply_ops",input)})
                 },
                 script_present:tool({description:"用户要求呈现/刷新专业知识节点时调用。省略 ref 即最新剧本；N@版本或 MD-文档@版本查看历史，MD-文档名刷新最新文档；scope related 补齐关联节点，existing 更新已呈现节点。程序化执行，不分析或修改知识。",inputSchema:z.object({ref:z.string().regex(/^(?:N@[1-9][0-9]*|MD-[A-Za-z0-9_-]{1,80}(?:@[1-9][0-9]*)?)$/).optional(),sha256:z.string().regex(/^[a-f0-9]{64}$/).optional(),scope:z.enum(["existing","related"]).optional()}),providerOptions:namespace,execute:({ref,sha256,scope})=>this.present(run.projectId,ref,sha256,"manual",signal,scope)}),
             }:{};
             const agent = new ToolLoopAgent({
                 model: createOpenAI({ baseURL: baseURL.replace(/\/$/, ""), apiKey }).responses(run.model),
-                instructions: "你是当前作品的" + config.title + "（" + config.domain + "）。自动接续当前专业会话。上下文中已包含当前版本的 Skill 或原文工具结果时直接使用，不要重复调用；缺失或版本变化时才读取相应工具。正式任务只暂存；交互主会话仅在用户明确要求保存或修订时使用受控专业提交工具，Side Talk 不写权威知识。工具返回未确认、暂存或待处理时不得声称已保存。当前项目：" + run.projectId + (skill.agentsMarkdown?"\n"+skill.agentsMarkdown:"") + (run.interactive?"\n自然地与用户聊天；初始化信息是快照，工作进度和知识按需查询。"+"仅按用户明确要求创建独立文本草稿、调整画布布局或呈现已保存成果；普通讨论不修改画布。":(run.execution?"\n本次正式剧本任务必须调用 script_candidate_stage 提交完整结构化 N 候选。该工具只暂存；最终是否保存以系统回执为准。完成后用自然语言汇报，不要输出机器 JSON 代替工具交付。":"\n仅完成本次正式专业任务，遵守输出契约。")),
+                instructions: "你是当前作品的" + config.title + "（" + config.domain + "）。自动接续当前专业会话。上下文中已包含当前版本的 Skill 或原文工具结果时直接使用，不要重复调用；缺失或版本变化时才读取相应工具。正式任务只暂存；交互主会话仅在用户明确要求保存或修订时使用受控专业提交工具，Side Talk 不写权威知识。工具返回未确认、暂存或待处理时不得声称已保存。当前项目：" + run.projectId + (skill.agentsMarkdown?"\n"+skill.agentsMarkdown:"") + (run.interactive?"\n自然地与用户聊天；初始化信息是快照，工作进度和知识按需查询。"+"仅按用户明确要求创建独立文本草稿、调整画布布局、按明确节点 ID 删除画布视图或呈现已保存成果；普通讨论不修改画布。":(run.execution?"\n本次正式剧本任务必须调用 script_candidate_stage 提交完整结构化 N 候选。该工具只暂存；最终是否保存以系统回执为准。完成后用自然语言汇报，不要输出机器 JSON 代替工具交付。":"\n仅完成本次正式专业任务，遵守输出契约。")),
                 tools: { [config.skillTool]: tool({
                     description: "读取当前角色的专业 Skill；只读专业知识。",
                     inputSchema: z.object({ file: z.literal("SKILL.md") }),
@@ -606,11 +618,11 @@ export class DirectorTextRuns {
                 if(event.type==="tool-call"){
                     const item:LiveItem={id:event.toolCallId,role:"tool",toolName:event.toolName,text:"调用 "+event.toolName,toolInput:event.input,status:"running"};
                     liveTools.push(item);
-                    if(progress){progress.items.push(item);progress.activity="正在调用 "+event.toolName;}
+                    if(progress){progress.items.push(item);progress.activity="正在调用 "+event.toolName;track(operationTargets(event.toolName,event.input));}
                 }else if(event.type==="tool-result"){
                     const item=liveTools.find(x=>x.id===event.toolCallId);
                     if(item){item.status="done";const encoded=JSON.stringify(event.output);item.toolOutput=encoded&&encoded.length>16000?{truncated:true,preview:encoded.slice(0,16000)}:event.output;}
-                    if(progress)progress.activity="正在分析工具返回";
+                    if(progress){progress.activity="正在分析工具返回";track(operationResultTargets(event.toolName,event.output),false);}
                 }else if(event.type==="tool-error"){
                     const item=liveTools.find(x=>x.id===event.toolCallId);
                     if(item){item.status="failed";item.text="工具调用失败："+event.toolName;}

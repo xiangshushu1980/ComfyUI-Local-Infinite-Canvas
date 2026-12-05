@@ -1,8 +1,19 @@
-import { useEffect } from "react";
-import { Bot, GitBranch, LoaderCircle, Plus } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Bot, GitBranch, LoaderCircle, Plus, Crosshair } from "lucide-react";
 import { openProfessionalAgent, professionalAgentRoles, refreshProfessionalAgents, resetProfessionalAgents, spawnProfessionalAgent, useProfessionalAgentStore, type ProfessionalAgent, type ProfessionalRole } from "@workbench/stores/use-professional-agent-store";
 import { useThemeStore } from "@workbench/stores/use-theme-store";
 import { canvasThemes } from "@workbench/lib/canvas-theme";
+import {projectionIdentity} from "@infinite-canvas/shared/canvas/ops/projection";
+import type {CanvasNodeData} from "@infinite-canvas/shared/canvas/schema/canvas";
+import type {ViewportTransform} from "@workbench/types/canvas";
+const working=(a:ProfessionalAgent)=>a.status==="running"||a.operationStatus==="working";
+type Notice={role:ProfessionalRole;message:string};
+type LayerProps={projectId:string;nodes:CanvasNodeData[];viewport:ViewportTransform;size:{width:number;height:number};onFocus:(id:string)=>void};
+function activeNodes(agent:ProfessionalAgent,nodes:CanvasNodeData[]){
+    if(!working(agent))return [];
+    const targets=new Set(agent.operationTargets??[]);
+    return nodes.filter(n=>targets.has(n.id)||targets.has(projectionIdentity(n)??"")||targets.has("source:S")&&n.metadata?.war170SourceRef==="S@1");
+}
 const states={idle:"待命",running:"工作中",completed:"已完成",failed:"失败",interrupted:"已中断"};
 export function ProfessionalSpawnMenu({projectId,onClose}:{projectId:string;onClose:()=>void}){
     const available=useProfessionalAgentStore(s=>s.projectId===projectId&&s.available);
@@ -18,44 +29,75 @@ export function ProfessionalSpawnMenu({projectId,onClose}:{projectId:string;onCl
         })}
     </div>;
 }
-function AgentNPC({agent,all}:{agent:ProfessionalAgent;all:ProfessionalAgent[]}){
+function AgentNPC({agent,all,nodes,expanded,onToggle,onFocus,notice}:{agent:ProfessionalAgent;all:ProfessionalAgent[];nodes:CanvasNodeData[];expanded:string[];onToggle:(id:string)=>void;onFocus:(id:string)=>void;notice?:Notice}){
+    const targets=activeNodes(agent,nodes),shown=expanded.includes(agent.threadId),busy=working(agent);
     const theme=canvasThemes[useThemeStore(s=>s.theme)];
     const pending=useProfessionalAgentStore(s=>s.pending.includes(agent.threadId));
     const meta=professionalAgentRoles[agent.role];
     const branch=!!agent.parentThreadId;
     const branches=all.filter(a=>a.parentThreadId===agent.threadId&&!a.archived);
-    const activity=agent.activity??(agent.status==="running"?"正在执行专业任务":agent.status==="completed"?"上一轮工作完成":agent.status==="failed"?"请查看失败原因":"等待对话");
+    const activity=notice?.role===agent.role&&!branch&&!busy?notice.message:agent.activity??(busy?"正在执行专业任务":agent.status==="completed"?"上一轮工作完成":agent.status==="failed"?"请查看失败原因":"等待对话");
     return <div className={branch?"ml-3 mt-1":"mb-2"} data-agent-thread={agent.threadId}>
         <div className="flex items-stretch rounded-lg border shadow-sm overflow-hidden" style={{background:theme.node.panel,borderColor:theme.node.stroke,borderLeftColor:meta.color,borderLeftWidth:3,color:theme.node.text}}>
             <button type="button" aria-label={branch?"打开 Side Talk":"打开 "+meta.title} className="flex min-w-0 flex-1 items-start gap-2 px-2.5 py-2 text-left hover:bg-black/5 dark:hover:bg-white/10" onClick={()=>void openProfessionalAgent(agent).catch(()=>{})}>
                 <span className="mt-0.5 shrink-0" style={{color:meta.color}}>{branch?<GitBranch className="size-4"/>:<Bot className="size-5"/>}</span>
                 <span className="min-w-0 flex-1">
-                    <span className="flex items-center gap-1 text-xs font-semibold">{branch?"Side Talk":meta.title}{agent.status==="running"?<LoaderCircle className="ml-auto size-3 animate-spin"/>:<span className="ml-auto font-normal opacity-65">{states[agent.status]}</span>}</span>
-                    <span className="mt-0.5 block truncate text-[11px] opacity-70" title={agent.error??activity}>{activity}</span>
+                    <span className="flex items-center gap-1 text-xs font-semibold">{branch?"Side Talk":meta.title}{busy?<LoaderCircle className="ml-auto size-3 animate-spin"/>:<span className="ml-auto font-normal opacity-65">{states[agent.status]}</span>}</span>
+                    <span className="mt-0.5 block truncate text-[11px] opacity-70" title={notice?.role===agent.role&&!branch&&!busy?notice.message:agent.error??activity}>{activity}</span>
                 </span>
             </button>
+            <button type="button" aria-label={(branch?"Side Talk":meta.title)+" 正在操作的节点"} title={targets.length?"显示 "+targets.length+" 个当前操作节点":"当前没有绑定操作节点"} className="px-1.5 hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-40" aria-pressed={shown} disabled={!targets.length} onClick={()=>onToggle(agent.threadId)}><Crosshair className="size-4" style={{color:shown?meta.color:undefined}}/></button>
             {!branch?<button type="button" aria-label={"为"+meta.title+"开启 Side Talk"} title="开启 Side Talk" className="px-2 hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-50" disabled={pending} onClick={()=>void spawnProfessionalAgent(agent.projectId,agent.role,agent.threadId).catch(()=>{})}><Plus className="size-4"/></button>:null}
         </div>
-        {branches.map(b=><AgentNPC key={b.threadId} agent={b} all={all}/>)}
+        {shown&&targets.length?<div className="mt-1 max-h-40 overflow-y-auto rounded-md border p-1 shadow-sm" style={{background:theme.node.panel,borderColor:theme.node.stroke,color:theme.node.text}}>{targets.map(n=><button key={n.id} type="button" title={n.title} className="block w-full truncate rounded px-2 py-1 text-left text-xs hover:bg-black/5 dark:hover:bg-white/10" onClick={()=>onFocus(n.id)}>{n.title}</button>)}</div>:null}
+        {branches.map(b=><AgentNPC key={b.threadId} agent={b} all={all} nodes={nodes} expanded={expanded} onToggle={onToggle} onFocus={onFocus}/>)}
     </div>;
 }
-export function ProfessionalAgentLayer({projectId}:{projectId:string}){
+export function ProfessionalAgentLayer({projectId,nodes,viewport,size,onFocus}:LayerProps){
     const {agents,error,available}=useProfessionalAgentStore();
+    const [expanded,setExpanded]=useState<string[]>([]),[notice,setNotice]=useState<Notice>();
     useEffect(()=>{
-        resetProfessionalAgents(projectId);
+        resetProfessionalAgents(projectId);setExpanded([]);setNotice(undefined);
         let active=true,busy=false;
+        const receive=(event:Event)=>{const d=(event as CustomEvent).detail;if(d?.projectId===projectId&&Object.hasOwn(professionalAgentRoles,d.role)&&typeof d.message==="string")setNotice({role:d.role,message:d.message});};
+        window.addEventListener("canvas-lab:professional-notice",receive);
         const poll=async()=>{
             if(!active||busy)return;busy=true;
             try{await refreshProfessionalAgents(projectId);}catch{if(active)useProfessionalAgentStore.setState(s=>s.projectId===projectId?{available:false,error:s.available?"Agent 状态暂不可用":s.error}:{});}
             finally{busy=false;}
         };
         void poll();const timer=setInterval(()=>void poll(),1500);
-        return ()=>{active=false;clearInterval(timer);if(useProfessionalAgentStore.getState().projectId===projectId)resetProfessionalAgents("");};
+        return ()=>{active=false;clearInterval(timer);window.removeEventListener("canvas-lab:professional-notice",receive);if(useProfessionalAgentStore.getState().projectId===projectId)resetProfessionalAgents("");};
     },[projectId]);
-    if(!agents.some(a=>!a.archived)&&!error)return null;
-    return <div className="absolute right-4 top-16 z-40 max-h-[65%] w-60 overflow-y-auto thin-scrollbar" data-canvas-no-zoom data-canvas-shortcuts-ignore aria-label="Agent 活动层">
-        {agents.filter(a=>!a.parentThreadId&&!a.archived).map(a=><AgentNPC key={a.threadId} agent={a} all={agents}/>)}
-        {error?<div role="status" className="rounded-md border bg-background p-2 text-xs">{error}</div>:null}
-        {!available&&agents.length>0?<p className="bg-background px-2 text-xs">状态暂不可用 · 保留上次记录</p>:null}
+    useEffect(()=>{
+        if(notice&&agents.some(a=>a.role===notice.role&&!a.parentThreadId&&working(a)))setNotice(undefined);
+    },[agents,notice]);
+    useEffect(()=>{setExpanded(v=>v.filter(id=>agents.some(a=>a.threadId===id&&working(a))));},[agents]);
+    const current=agents.filter(a=>!a.archived);
+    const placements=current.flatMap(a=>{
+        const targets=activeNodes(a,nodes);
+        const anchor=targets.find(n=>n.id===a.focusTarget||projectionIdentity(n)===a.focusTarget)??targets[0];
+        if(!anchor)return [];
+        const x=viewport.x+(anchor.position.x+anchor.width/2)*viewport.k;
+        const y=viewport.y+anchor.position.y*viewport.k-48;
+        // Do not pretend to be above a different node when the real anchor is off-screen.
+        if(x<120||x>size.width-120||y<55||y>size.height-40)return [];
+        return [{agent:a,anchor,x,y}];
+    });
+    const attached=new Set(placements.map(p=>p.agent.threadId));
+    const dock=current.filter(a=>!attached.has(a.threadId)&&!a.parentThreadId);
+    const unattached=current.filter(a=>!attached.has(a.threadId));
+    const toggle=(id:string)=>setExpanded(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
+    const render=(a:ProfessionalAgent)=><AgentNPC key={a.threadId} agent={a} all={unattached} nodes={nodes} expanded={expanded} onToggle={toggle} onFocus={onFocus} notice={notice}/>;
+    if(!current.length&&!error&&!notice)return null;
+    return <div className="absolute inset-0 z-40 pointer-events-none" aria-label="Agent 活动层">
+        {current.filter(a=>expanded.includes(a.threadId)).flatMap(a=>activeNodes(a,nodes).map(n=><div key={a.threadId+":"+n.id} data-agent-target={n.id} className="absolute rounded-md border-2 pointer-events-none" style={{left:viewport.x+n.position.x*viewport.k-4,top:viewport.y+n.position.y*viewport.k-4,width:n.width*viewport.k+8,height:n.height*viewport.k+8,borderColor:professionalAgentRoles[a.role].color,boxShadow:"0 0 12px "+professionalAgentRoles[a.role].color+"80"}}/>))}
+        {placements.map(({agent,anchor,x,y},i)=><div key={agent.threadId} data-agent-anchor={anchor.id} data-canvas-no-zoom data-canvas-shortcuts-ignore className="absolute w-60 -translate-x-1/2 -translate-y-full pointer-events-auto" style={{left:x,top:y-i*5}}>{render(agent)}</div>)}
+        <div className="absolute right-4 top-16 max-h-[65%] w-60 overflow-y-auto thin-scrollbar pointer-events-auto" data-canvas-no-zoom data-canvas-shortcuts-ignore>
+            {dock.map(render)}
+            {notice&&!current.some(a=>a.role===notice.role&&!a.parentThreadId)?<div role="status" className="rounded-md border bg-background p-2 text-xs">{professionalAgentRoles[notice.role].title} · {notice.message}</div>:null}
+            {error?<div role="status" className="rounded-md border bg-background p-2 text-xs">{error}</div>:null}
+            {!available&&agents.length>0?<p className="bg-background px-2 text-xs">状态暂不可用 · 保留上次记录</p>:null}
+        </div>
     </div>;
 }
