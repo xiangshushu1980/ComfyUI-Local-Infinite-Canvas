@@ -86,6 +86,33 @@ export const CanvasResourceMentionTextarea = forwardRef<HTMLTextAreaElement, Pro
     };
 
     const showOverlay = Boolean(activeLabels.length && !hasSelection);
+    // A decorative mirror must not change the native textarea's text metrics or wrap width.
+    // Match its actual client box (excluding scrollbar), including the case of long CJK text.
+    useLayoutEffect(() => {
+        const textarea = textareaRef.current;
+        const overlay = overlayRef.current;
+        if (!showOverlay || !textarea || !overlay) return;
+        const sync = () => {
+            const computed = window.getComputedStyle(textarea);
+            for (const prop of MIRROR_TEXT_STYLE_PROPS) overlay.style[prop] = computed[prop];
+            overlay.style.boxSizing = "border-box";
+            overlay.style.width = textarea.clientWidth + "px";
+            overlay.style.height = textarea.clientHeight + "px";
+            overlay.style.left = textarea.clientLeft + "px";
+            overlay.style.top = textarea.clientTop + "px";
+            overlay.style.border = "0";
+            overlay.style.minHeight = "0";
+            overlay.style.maxHeight = "none";
+            overlay.style.margin = "0";
+            overlay.style.background = "transparent";
+            overlay.style.scrollbarWidth = "none";
+            syncOverlayScroll();
+        };
+        sync();
+        const observer = new ResizeObserver(sync);
+        observer.observe(textarea);
+        return () => observer.disconnect();
+    }, [showOverlay, value, className, style]);
     const mergedStyle = {
         ...(style || {}),
         color: showOverlay ? "transparent" : style?.color,
@@ -99,7 +126,7 @@ export const CanvasResourceMentionTextarea = forwardRef<HTMLTextAreaElement, Pro
     return (
         <div className={`relative h-full w-full ${containerClassName || ""}`}>
             {showOverlay ? (
-                <div ref={overlayRef} className={`${className || ""} pointer-events-none absolute inset-0 overflow-hidden whitespace-pre-wrap break-words`} style={{ ...style, color: theme.node.text }}>
+                <div ref={overlayRef} className="pointer-events-none absolute overflow-hidden whitespace-pre-wrap break-words" aria-hidden="true" data-mention-highlight-overlay style={{ color: style?.color || theme.node.text }}>
                     <MentionHighlightText value={value || props.placeholder?.toString() || ""} labels={activeLabels} placeholder={!value} />
                 </div>
             ) : null}
@@ -203,7 +230,7 @@ function MentionHighlightText({ value, labels, placeholder }: { value: string; l
         <>
             {value.split(pattern).map((part, index) =>
                 labels.includes(part) ? (
-                    <span key={`${part}-${index}`} className="rounded-md bg-[#2f80ff]/16 px-1 py-0.5 font-medium text-[#2f80ff] ring-1 ring-[#2f80ff]/24">
+                    <span key={`${part}-${index}`} className="rounded-sm bg-[#2f80ff]/16 text-[#2f80ff]" data-mention-highlight>
                         {part}
                     </span>
                 ) : (
@@ -317,7 +344,8 @@ function clamp(value: number, min: number, max: number) {
 }
 
 // Mirror the textarea layout in a div to measure the caret at index in unscaled layout coordinates.
-const MIRROR_STYLE_PROPS = ["boxSizing", "width", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "fontStyle", "fontVariant", "fontWeight", "fontStretch", "fontSize", "lineHeight", "fontFamily", "textAlign", "textIndent", "letterSpacing", "wordSpacing", "tabSize", "textTransform"] as const;
+const MIRROR_TEXT_STYLE_PROPS = ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "fontStyle", "fontVariant", "fontWeight", "fontStretch", "fontSize", "lineHeight", "fontFamily", "fontKerning", "fontFeatureSettings", "fontVariationSettings", "textAlign", "textIndent", "letterSpacing", "wordSpacing", "tabSize", "textTransform", "whiteSpace", "overflowWrap", "wordBreak", "direction", "writingMode"] as const;
+const MIRROR_STYLE_PROPS = ["boxSizing", "width", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", ...MIRROR_TEXT_STYLE_PROPS] as const;
 
 function getCaretPoint(textarea: HTMLTextAreaElement, index: number) {
     const computed = window.getComputedStyle(textarea);
