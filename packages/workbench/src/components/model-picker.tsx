@@ -1,5 +1,5 @@
 import { modelCapabilityLabels } from "@workbench/constant/labels";
-import { CheckIcon, ChevronDownIcon, Workflow } from "lucide-react";
+import { CheckIcon, ChevronDownIcon, Workflow, Film } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 
 import { ModelIcon } from "@workbench/components/model-icon";
@@ -20,8 +20,8 @@ type ModelPickerProps = {
     placeholder?: string;
     onMissingConfig?: () => void;
     additional?: {
-        options: readonly { id: string; label: string }[];
-        selected?: { id: string; label: string };
+        options: readonly { id: string; label: string; provider?: string }[];
+        selected?: { id: string; label: string; provider?: string };
         onChange: (id: string) => void;
     };
 };
@@ -38,7 +38,7 @@ export function ModelPicker({ id, config, value, onChange, capability, className
     const [activeIndex, setActiveIndex] = useState(0);
     const online = useMemo(() => Array.from(new Set([...(config.channelMode === "local" && !capability ? [value] : []), ...selectableModelsByCapability(config, capability)].filter((model): model is string => Boolean(model)))), [capability, config, value]);
     const options = [
-        ...(additional?.options.map(option => ({ ...option, provider: "ComfyUI", local: true })) ?? []),
+        ...(additional?.options.map(option => ({ ...option, provider: option.provider ?? "本地", local: true })) ?? []),
         ...online.map(id => ({ id, label: modelOptionName(id), provider: modelProviderLabel(config, id), local: false })),
     ];
     const current = additional?.selected?.id ?? value ?? "";
@@ -101,9 +101,9 @@ export function ModelPicker({ id, config, value, onChange, capability, className
                     )}
                     onMouseDown={(event) => event.stopPropagation()}
                     onPointerDown={(event) => event.stopPropagation()}
-                    title={additional?.selected ? `${additional.selected.label} · ComfyUI` : selected ? modelOptionLabel(config, selected) : pickerPlaceholder}
+                    title={additional?.selected ? additional.selected.label : selected ? modelOptionLabel(config, selected) : pickerPlaceholder}
                 >
-                    {additional?.selected ? <Workflow className="size-4" /> : <ModelIcon model={selected} />}
+                    {additional?.selected ? (additional.selected.provider === "Tela" ? <Film className="size-4" /> : <Workflow className="size-4" />) : <ModelIcon model={selected} />}
                     <span className="min-w-0 flex-1 truncate text-left">{additional?.selected?.label ?? (selected ? modelOptionName(selected) : current ? "请先选择模型" : pickerPlaceholder)}</span>
                     <ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground" />
                 </button>
@@ -160,10 +160,10 @@ export function ModelPicker({ id, config, value, onChange, capability, className
                             onMouseEnter={() => setActiveIndex(index)}
                             onClick={() => choose(model)}
                         >
-                            {model.local ? <Workflow className="size-4" /> : <ModelIcon model={model.id} />}
+                            {model.local ? (model.provider === "Tela" ? <Film className="size-4" /> : <Workflow className="size-4" />) : <ModelIcon model={model.id} />}
                             <span className="min-w-0 flex-1">
                                 <span className="block truncate">{model.label}</span>
-                                {model.provider ? <span className="block truncate text-xs text-muted-foreground">{model.provider}</span> : null}
+                                {model.provider && (!model.local || !model.label.includes(model.provider)) ? <span className="block truncate text-xs text-muted-foreground">{model.provider}</span> : null}
                             </span>
                             {isSelected(model) ? <CheckIcon className="size-4 shrink-0" /> : null}
                         </button>

@@ -42,6 +42,7 @@ export type LocalWorkflowConfig = {
     manage?: (action: {op:"import";source:string}|{op:"sync";id:string}) => Promise<unknown>;
     pollMs?: number;
     verifyAdmission?: () => Promise<boolean>;
+    activate?: () => Promise<void>;
 };
 const sha = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
 const canonical = (value: unknown): unknown => Array.isArray(value) ? value.map(canonical) : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).sort().map(([key, item]) => [key, canonical(item)])) : value;
@@ -77,9 +78,10 @@ export class LocalWorkflowExecutor {
         catch (error) { this.close(); throw error; }
     }
     close() { this.unlock?.(); this.unlock = undefined; this.preparedRun = undefined; }
+    get inUse() { return this.busy || !!this.preparedRun || this.journal.unresolved().length > 0; }
     async catalog() {
         if (!this.config.catalog) throw invalid("本地工作流目录未配置");
-        return { executionAvailable: !!this.unlock && (!this.config.verifyAdmission || await this.config.verifyAdmission()), catalog: await this.config.catalog(), ...(this.config.management ? {management:await this.config.management()}:{}) };
+        return { executionAvailable: !!this.unlock && (!!this.config.activate || !this.config.verifyAdmission || await this.config.verifyAdmission()), catalog: await this.config.catalog(), ...(this.config.management ? {management:await this.config.management()}:{}) };
     }
     async manage(action: {op:"import";source:string}|{op:"sync";id:string}) {
         if(!this.unlock||!this.config.manage)throw invalid("自由工作流管理未启用");
@@ -97,6 +99,7 @@ export class LocalWorkflowExecutor {
         const runId = randomUUID();
         this.preparedRun = runId;
         try {
+            await this.config.activate?.();
             if(this.config.verifyAdmission&&!await this.config.verifyAdmission())throw invalid("当前 ComfyUI 实例回执未验证");
             const plan = JSON.parse(JSON.stringify(await this.config.resolve(request, { runId, storage: this.storage }))) as LocalWorkflowPlan;
             if (!plan?.graph || !Object.keys(plan.graph).length || !["image", "video"].includes(plan.output?.kind) || !plan.graph[plan.output.nodeId] || !plan.output.field) throw invalid("无有效工作流执行计划");

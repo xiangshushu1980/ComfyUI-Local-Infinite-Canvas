@@ -43,7 +43,7 @@ export type NativeWorkflowDescriptor={
     nativeGeneration?:{enabled:boolean;kind:"image"|"video";label:string};
     parameters:WorkflowField[];inputs:WorkflowRole[];promptFormat?:"h3-ref2va";
     output:{kind:"image"|"video";nodeId:string;field:string};
-    loras:string[];resourceState:"unknown"|"ready"|"missing";missingResources:string[];configurationError?:string;
+    loras:string[];startable?:boolean;resourceState:"unknown"|"ready"|"missing";missingResources:string[];configurationError?:string;
 };
 export type NativeWorkflowCatalog={executionAvailable:boolean;catalog:NativeWorkflowDescriptor[]};
 export function nativeWorkflowOptions(catalog:NativeWorkflowCatalog|undefined,kind:"image"|"video"){

@@ -14,7 +14,7 @@ import { type TelaRun, type TelaTaskRequest, type TelaTaskExecutor, validTelaTar
 
 import { readHiveGpuOccupancy, readTelaStatus } from "./tela-lifecycle.js";
 import { telaCatalog, telaNativeRequest } from "./tela-catalog.js";
-import { telaWorkflowId } from "@infinite-canvas/shared/local-workflow";
+import { telaWorkflowId, type NativeWorkflowDescriptor } from "@infinite-canvas/shared/local-workflow";
 
 type TaskRecord = { snapshot: ModelTask; fingerprint: string; remote?: RemoteVideo; local?: LocalWorkflowRun; tela?: TelaRun };
 type Worker = { controller: AbortController; started: Promise<void>; done: Promise<void> };
@@ -31,7 +31,12 @@ export class ModelTasks {
     private workers = new Map<string, Worker>();
     private opening = new Map<string, Promise<ModelTask>>();
     private closing = false;
-    private activeTelaTask?: string;
+    private activeLocalTask?: { id:string; backend:"comfy"|"tela" };
+    private claimLocal(id:string,backend:"comfy"|"tela"){
+        if(this.activeLocalTask && this.activeLocalTask.id!==id)throw new LocalWorkflowAdmissionError("MODEL_BUSY","本地生成任务正在执行，不排队");
+        this.activeLocalTask={id,backend};
+    }
+    private releaseLocal(id:string){if(this.activeLocalTask?.id===id)this.activeLocalTask=undefined;}
     private writeFailures = new Set<string>();
     private localProgress = new Map<string, { revision: string; value: LocalTaskProgress }>();
     private observers = new Map<string, Set<() => void>>();
@@ -103,16 +108,27 @@ export class ModelTasks {
     }
 
     async localStatus() {
-        if(this.tela)return readTelaStatus(!!this.activeTelaTask);
+        const active=this.activeLocalTask;
+        if(this.tela){
+            const [tela,comfy]=await Promise.all([readTelaStatus(active?.backend==="tela"),this.localWorkflows?.status()]);
+            if(tela.service==="running")return tela;
+            if(comfy?.comfy==="available")return {...comfy,backend:"comfy" as const,service:"running" as const,hive:tela.hive,gpu:tela.gpu,active:!!active};
+            if(active?.backend==="comfy")return {...tela,backend:"comfy" as const,service:"starting" as const,active:true,comfy:"unavailable" as const};
+            return tela;
+        }
         if(!this.localWorkflows)return disabledLocalWorkflowStatus();
         const [status,hive]=await Promise.all([this.localWorkflows.status(),readHiveGpuOccupancy()]);
-        return {...status,backend:"comfy" as const,hive};
+        return {...status,backend:"comfy" as const,hive,active:!!active};
     }
 
     async localCatalog() {
-        if (this.tela) return telaCatalog();
-        if (!this.localWorkflows) throw new ModelExecutionError("MODEL_UNAVAILABLE");
-        return this.localWorkflows.catalog();
+        const tela=this.tela?telaCatalog():undefined;
+        if(!this.localWorkflows){
+            if(tela)return tela;
+            throw new ModelExecutionError("MODEL_UNAVAILABLE");
+        }
+        const comfy=await this.localWorkflows.catalog();
+        return {...comfy,executionAvailable:comfy.executionAvailable||!!tela?.executionAvailable,catalog:[...(comfy.catalog as NativeWorkflowDescriptor[]),...(tela?.catalog??[])]};
     }
 
     async manageLocal(action: {op:"import";source:string}|{op:"sync";id:string}) {
@@ -139,28 +155,31 @@ export class ModelTasks {
             }
             if (this.closing || !this.localWorkflows) throw new LocalWorkflowAdmissionError("MODEL_UNAVAILABLE");
             if (target.page !== "canvas") throw new LocalWorkflowAdmissionError("MODEL_CONFIG_MISSING");
-            let local: LocalWorkflowRun;
-            try { local = await this.localWorkflows!.prepare(request); }
-            catch (error) {
-                // No task record or remote request exists at this point.
-                if (error instanceof ModelExecutionError) throw new LocalWorkflowAdmissionError(error.code, error.detail);
-                throw new LocalWorkflowAdmissionError("MODEL_CONFIG_MISSING", "工作流配置无法解析，请刷新");
-            }
-            if (!validLocalTarget(target, request, local.plan.output.kind)) {
-                this.localWorkflows.releasePreparation(local.runId);
-                throw new LocalWorkflowAdmissionError("MODEL_CONFIG_MISSING", "工作流输出与画布目标不匹配");
-            }
-            const createdAt = Date.now();
-            const snapshot: ModelTask = { taskId, action: local.plan.output.kind, status: "running", model: request.workflowId, target, createdAt, updatedAt: createdAt, revision: randomUUID() };
-            const record: TaskRecord = { snapshot, fingerprint, local };
+            this.claimLocal(taskId,"comfy");
             try {
-                await this.storage.save("task", taskId, record, "models");
-                this.launch(record, undefined, true);
-                return snapshot;
-            } catch (error) {
-                this.localWorkflows!.releasePreparation(local.runId);
-                throw error;
-            }
+                let local: LocalWorkflowRun;
+                try { local = await this.localWorkflows!.prepare(request); }
+                catch (error) {
+                    // No task record or remote request exists at this point.
+                    if (error instanceof ModelExecutionError) throw new LocalWorkflowAdmissionError(error.code, error.detail);
+                    throw new LocalWorkflowAdmissionError("MODEL_CONFIG_MISSING", "工作流配置无法解析，请刷新");
+                }
+                if (!validLocalTarget(target, request, local.plan.output.kind)) {
+                    this.localWorkflows.releasePreparation(local.runId);
+                    throw new LocalWorkflowAdmissionError("MODEL_CONFIG_MISSING", "工作流输出与画布目标不匹配");
+                }
+                const createdAt = Date.now();
+                const snapshot: ModelTask = { taskId, action: local.plan.output.kind, status: "running", model: request.workflowId, target, createdAt, updatedAt: createdAt, revision: randomUUID() };
+                const record: TaskRecord = { snapshot, fingerprint, local };
+                try {
+                    await this.storage.save("task", taskId, record, "models");
+                    this.launch(record, undefined, true);
+                    return snapshot;
+                } catch (error) {
+                    this.localWorkflows!.releasePreparation(local.runId);
+                    throw error;
+                }
+            } catch(error) { this.releaseLocal(taskId);throw error; }
         };
         const pending = create();
         this.opening.set(taskId, pending);
@@ -180,8 +199,8 @@ export class ModelTasks {
             }
             if (this.closing || !this.tela) throw new LocalWorkflowAdmissionError("MODEL_UNAVAILABLE");
             if (!validTelaTarget(target)) throw new LocalWorkflowAdmissionError("MODEL_CONFIG_MISSING");
-            if(this.activeTelaTask)throw new LocalWorkflowAdmissionError("MODEL_BUSY","Tela 正在生成视频，不排队");
-            this.activeTelaTask=taskId;
+            if(this.localWorkflows?.inUse)throw new LocalWorkflowAdmissionError("MODEL_BUSY","ComfyUI 正在执行或有待对账任务");
+            this.claimLocal(taskId,"tela");
             try {
                 let tela: TelaRun;
                 try { await this.tela.admit?.(); tela = await this.tela.prepare(request); }
@@ -192,7 +211,7 @@ export class ModelTasks {
                 await this.storage.save("task", taskId, record, "models");
                 this.launch(record, undefined, true);
                 return snapshot;
-            } catch(error) { if(this.activeTelaTask===taskId)this.activeTelaTask=undefined;throw error; }
+            } catch(error) { this.releaseLocal(taskId);throw error; }
         };
         const pending = create();
         this.opening.set(taskId, pending);
@@ -203,6 +222,7 @@ export class ModelTasks {
         const { taskId } = record.snapshot;
         const active = this.workers.get(taskId);
         if (active || this.closing) return active?.started;
+        if(record.local||record.tela)this.claimLocal(taskId,record.tela?"tela":"comfy");
         const controller = new AbortController();
         const { signal } = controller;
         const save = async (patch: Partial<ModelTask>) => {
@@ -300,7 +320,7 @@ export class ModelTasks {
         }).finally(() => {
             this.localProgress.delete(taskId);
             this.workers.delete(taskId);
-            if(newLocal && this.activeTelaTask===taskId)this.activeTelaTask=undefined;
+            if(record.local||record.tela)this.releaseLocal(taskId);
         });
         this.workers.set(taskId, { controller, started, done });
         return started;

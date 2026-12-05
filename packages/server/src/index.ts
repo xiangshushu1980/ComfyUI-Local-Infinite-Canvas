@@ -18,7 +18,6 @@ export type WebHost = { middleware: RequestHandler; close: () => Promise<void> }
 export type LocalWeb = { directory: string } | { create: (http: Server) => Promise<WebHost> };
 
 export async function startLocalServer(options: { dataDirectory: string; web: LocalWeb; port: number; skipThirdPartyPlugins?: boolean; mcp?: ServerConfig["mcp"]; localWorkflows?: LocalWorkflowConfig; tela?: { driver: TelaDriver; canCancel: boolean; admit?: () => Promise<void> }; directorTextSkill?: DirectorTextSkill | ProfessionalTextSkills; directorEndpoint?:string }) {
-    if (options.tela && options.localWorkflows) throw Error("Tela 与 ComfyUI 不能同时配置");
     if ("directory" in options.web) await access(path.join(options.web.directory, "index.html"));
     const storage = await FsStorage.open(options.dataDirectory);
     const plugins = new PluginManager(storage, options.skipThirdPartyPlugins);

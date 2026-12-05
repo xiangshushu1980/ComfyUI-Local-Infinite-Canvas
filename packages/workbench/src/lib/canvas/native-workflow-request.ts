@@ -8,7 +8,7 @@ import { storedAssetFromUrl } from "@workbench/lib/media-source";
 
 export function resolveNativeWorkflow(catalog: NativeWorkflowCatalog, kind: "image" | "video", workflowId: string, revision: string) {
     const descriptor = nativeWorkflowOptions(catalog, kind).find(item => item.id === workflowId);
-    if (!catalog.executionAvailable || !descriptor || descriptor.resourceState !== "ready") {
+    if (!catalog.executionAvailable || !descriptor || (descriptor.resourceState !== "ready" && !(descriptor.startable && descriptor.resourceState === "unknown"))) {
         throw new ModelExecutionError("MODEL_UNAVAILABLE", descriptor?.missingResources.join("；") || "本地工作流当前不可用，请刷新工作流目录。");
     }
     if (descriptor.revision !== revision) throw new ModelExecutionError("MODEL_CONFIG_MISSING", "工作流版本已变化，请刷新并确认参数。");

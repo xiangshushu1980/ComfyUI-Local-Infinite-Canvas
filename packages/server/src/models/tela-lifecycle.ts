@@ -215,3 +215,39 @@ export async function readTelaStatus(active:boolean):Promise<LocalWorkflowStatus
     const gpuReading:LocalWorkflowStatus["gpu"]=name&&Number.isFinite(u)&&Number.isFinite(t)&&t>0&&u>=0&&u<=t?{state:"available",at:checkedAt,value:{name,usedBytes:u*2**20,totalBytes:t*2**20}}:{state:"unavailable"};
     return {checkedAt,backend:"tela",service,hive:h,active,comfy:"disabled",queue:{state:"unavailable"},gpu:gpuReading,allocator:{state:"unavailable"}};
 }
+
+/** Start the existing ComfyUI systemd service only while holding a short
+ * startup lease. Actual ComfyUI prompt custody remains with its existing gate. */
+export async function ensureComfyForGeneration(){
+    await noTela();
+    if(await readHiveGpuOccupancy()!=="free")throw new ModelExecutionError("MODEL_BUSY","Hive GPU 当前不可用");
+    const before=await state(comfy);
+    if(before.ActiveState==="active"){
+        if(!await sockets("8188"))throw paused("ComfyUI 尚未就绪");
+        return;
+    }
+    if(!stopped(before)||await sockets("8188"))throw paused("ComfyUI 实例状态不确定");
+    const owner="canvas-lab-comfy-start-"+randomUUID();
+    const lease=verifyLease(await hive("/api/leases","POST",{owner,resources:["gpu:0"],kind:"job",ttlMs,metadata:{pid:process.pid,serviceId:"comfyui",caller:"canvas-lab"}}),owner);
+    let safe=false;
+    try{
+        verifyLease((await hive("/api/resources/occupancy")).leases?.[lease.id],owner);
+        await noTela();await noGpuProcess();
+        await systemctl("start",comfy);
+        for(let i=0;i<90;i++){
+            verifyLease((await hive("/api/resources/occupancy")).leases?.[lease.id],owner);
+            if(stopped(await state(comfy)))throw paused("ComfyUI 启动失败");
+            const q=await fetch("http://127.0.0.1:8188/queue",{signal:AbortSignal.timeout(2000)}).then(r=>r.ok?r.json():null).catch(()=>null);
+            if(Array.isArray(q?.queue_running)&&Array.isArray(q?.queue_pending)&&!q.queue_running.length&&!q.queue_pending.length){
+                await noTela();safe=true;return;
+            }
+            await delay(1000);
+        }
+        throw paused("ComfyUI 启动超时");
+    }finally{
+        if(!safe){
+            try {await stopComfy();await noGpuProcess();safe=true;}catch{}
+        }
+        if(safe){await hive("/api/leases/"+lease.id,"DELETE");if((await hive("/api/resources/occupancy")).leases?.[lease.id])throw paused("Hive 启动租约释放未确认");}
+    }
+}

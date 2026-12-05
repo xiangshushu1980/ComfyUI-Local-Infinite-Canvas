@@ -96,8 +96,8 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
         model, ...(selection && { localWorkflow: { ...selection, enabled: false } }),
     });
     const additional = nativeKind && (catalog.options.length > 0 || local) ? {
-        options: catalog.options.map(item => ({ id: item.id, label: item.nativeGeneration!.label })),
-        selected: local ? { id: local.workflowId, label: catalog.descriptor?.nativeGeneration?.label ?? local.workflowId } : undefined,
+        options: catalog.options.map(item => ({ id: item.id, label: item.nativeGeneration!.label, provider: item.id === "tela-h3-ref2va" ? "Tela" : "ComfyUI" })),
+        selected: local ? { id: local.workflowId, label: catalog.descriptor?.nativeGeneration?.label ?? local.workflowId, provider: local.workflowId === "tela-h3-ref2va" ? "Tela" : "ComfyUI" } : undefined,
         onChange: (id: string) => {
             const descriptor = catalog.options.find(item => item.id === id);
             if (!descriptor) return;

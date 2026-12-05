@@ -74,3 +74,34 @@ test("native HTTP catalog, task submission, asset and real cancellation contract
     assert.equal(cancel.status,204);
     assert.equal((await (await get("/api/models/task/cancel")).json()).status,"cancelled");
 });
+
+test("both native catalogs remain visible and share one admission slot across backends",async t=>{
+    const dir=await mkdtemp(join(tmpdir(),"dual-native-http-")),workspace=join(dir,"workspace"),web=join(dir,"web");
+    await mkdir(web);await writeFile(join(web,"index.html"),"<html></html>");
+    const entered=Promise.withResolvers<void>(),finish=Promise.withResolvers<void>();
+    let activation=0;
+    const descriptors=[
+        {...telaCatalog().catalog[0],id:"h3-fast-v1",nativeGeneration:{enabled:true,kind:"video",label:"H3 PDD8"},resourceState:"unknown",startable:true},
+        {...telaCatalog().catalog[0],id:"image-qwen21:t2i",nativeGeneration:{enabled:true,kind:"image",label:"Qwen Image 2.1"},output:{kind:"image",nodeId:"1",field:"images"},resourceState:"unknown",startable:true}
+    ];
+    const host=await startLocalServer({dataDirectory:workspace,web:{directory:web},port:0,skipThirdPartyPlugins:true,tela:{driver:async()=>{throw Error("must not dispatch")},canCancel:true},localWorkflows:{
+        baseUrl:"http://127.0.0.1:1",journalDirectory:join(dir,"journal"),
+        provider:{submissionContractFor:async()=>null} as any,
+        catalog:async()=>descriptors,activate:async()=>{activation++;entered.resolve();await finish.promise;throw Error("mock admission stop")},
+        resolve:async()=>{throw Error("must not resolve")}
+    }});
+    t.after(async()=>{finish.resolve();await host.close();await rm(dir,{recursive:true,force:true});});
+    const catalog=await (await fetch(host.url+"/api/models/local-workflow/catalog")).json();
+    assert.deepEqual(nativeWorkflowOptions(catalog,"video").map(d=>d.id),["h3-fast-v1",telaWorkflowId]);
+    assert.deepEqual(nativeWorkflowOptions(catalog,"image").map(d=>d.id),["image-qwen21:t2i"]);
+    assert.equal(activation,0);
+    const post=(taskId:string,req:unknown)=>fetch(host.url+"/api/models/local-workflow/task",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({taskId,request:req,target})});
+    const comfy=post("comfy",{...request,workflowId:"h3-fast-v1"});
+    await entered.promise;
+    try{
+        const rejected=await post("tela-busy",request);
+        assert.equal(rejected.status,409);assert.equal((await rejected.json()).admitted,false);
+        assert.equal(activation,1);
+    }finally{finish.resolve();}
+    assert.equal((await comfy).status,400);
+});

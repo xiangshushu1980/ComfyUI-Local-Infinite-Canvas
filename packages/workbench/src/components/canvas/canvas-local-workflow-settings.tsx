@@ -31,6 +31,7 @@ function workflowStatus(
     if (!catalog && loading) return "正在读取本地工作流目录…";
     if (!descriptor) return "所选工作流已停用或不可用。";
     if (!catalog?.executionAvailable) return "本地工作流执行当前不可用。";
+    if (descriptor.startable && descriptor.resourceState === "unknown") return "ComfyUI 按需启动，生成前核验资源。";
     if (descriptor.resourceState !== "ready") return descriptor.missingResources.join("；") || "工作流资源未就绪。";
 }
 
