@@ -10,7 +10,9 @@ import { LocalWorkflowAdmissionError, validLocalTarget, type LocalWorkflowExecut
 
 import { disabledLocalWorkflowStatus } from "./local-workflow-status.js";
 
-type TaskRecord = { snapshot: ModelTask; fingerprint: string; remote?: RemoteVideo; local?: LocalWorkflowRun };
+import { type TelaRun, type TelaTaskRequest, type TelaTaskExecutor, validTelaTarget } from "./tela-tasks.js";
+
+type TaskRecord = { snapshot: ModelTask; fingerprint: string; remote?: RemoteVideo; local?: LocalWorkflowRun; tela?: TelaRun };
 type Worker = { controller: AbortController; started: Promise<void>; done: Promise<void> };
 
 /** 页面展示用的错误码与模型服务说明。 */
@@ -30,7 +32,7 @@ export class ModelTasks {
     private observers = new Map<string, Set<() => void>>();
     readonly ready: Promise<void>;
 
-    constructor(private storage: FsStorage, private localWorkflows?: LocalWorkflowExecutor) {
+    constructor(private storage: FsStorage, private localWorkflows?: LocalWorkflowExecutor, private tela?: TelaTaskExecutor) {
         this.ready = this.restore();
     }
 
@@ -44,6 +46,12 @@ export class ModelTasks {
         for (const row of rows) {
             const record = row.value as TaskRecord;
             const { status, code } = record.snapshot;
+            if (record.tela) {
+                if (status === "running") {
+                    await this.storage.save("task", row.key, { ...record, snapshot: { ...record.snapshot, status: "paused", code: "MODEL_TASK_PAUSED", message: "Tela 原任务待对账，不会自动重新生成", revision: randomUUID(), updatedAt: Date.now() } }, "models");
+                }
+                continue;
+            }
             if (record.local) {
                 if (status === "running" || status === "paused") {
                     if (this.localWorkflows && !recoveringLocal && (!priority || record.local.runId === priority)) {
@@ -142,6 +150,32 @@ export class ModelTasks {
         try { return await pending; } finally { if (this.opening.get(taskId) === pending) this.opening.delete(taskId); }
     }
 
+    async submitTela(taskId: string, request: TelaTaskRequest, target: ModelTaskTarget): Promise<ModelTask> {
+        await this.ready;
+        const fingerprint = createHash("sha256").update(JSON.stringify(["tela", request, target])).digest("hex");
+        const opening = this.opening.get(taskId);
+        if (opening) await opening;
+        const create = async () => {
+            const existing = await this.storage.read<TaskRecord>("task", taskId);
+            if (existing?.value) {
+                if (!existing.value.tela || existing.value.fingerprint !== fingerprint) throw new ModelExecutionError("MODEL_TASK_CONFLICT");
+                return existing.value.snapshot;
+            }
+            if (this.closing || !this.tela) throw new ModelExecutionError("MODEL_UNAVAILABLE");
+            if (!validTelaTarget(target)) throw new ModelExecutionError("MODEL_CONFIG_MISSING");
+            const tela = await this.tela.prepare(request);
+            const createdAt = Date.now();
+            const snapshot: ModelTask = { taskId, action: "video", status: "running", model: "tela-h3-ref2va", target, createdAt, updatedAt: createdAt, revision: randomUUID() };
+            const record: TaskRecord = { snapshot, fingerprint, tela };
+            await this.storage.save("task", taskId, record, "models");
+            this.launch(record, undefined, true);
+            return snapshot;
+        };
+        const pending = create();
+        this.opening.set(taskId, pending);
+        try { return await pending; } finally { if (this.opening.get(taskId) === pending) this.opening.delete(taskId); }
+    }
+
     private launch(record: TaskRecord, request?: LocalModelRequest, newLocal = false) {
         const { taskId } = record.snapshot;
         const active = this.workers.get(taskId);
@@ -169,6 +203,15 @@ export class ModelTasks {
             };
             try {
                 await started;
+                if (record.tela) {
+                    if (!this.tela) throw new ModelExecutionError("MODEL_UNAVAILABLE");
+                    const result = await this.tela.execute(record.tela, taskId, record.snapshot.target, signal, !newLocal, value => {
+                        this.localProgress.set(taskId, { revision: randomUUID(), value });
+                        for (const wake of this.observers.get(taskId) ?? []) wake();
+                    });
+                    await save({ status: "completed", result, code: undefined, message: undefined });
+                    return;
+                }
                 if (record.local) {
                     if (!this.localWorkflows) throw new ModelExecutionError("MODEL_UNAVAILABLE");
                     const result = await this.localWorkflows.execute(record.local, taskId, record.snapshot.target, signal, !newLocal, value => {
@@ -206,6 +249,11 @@ export class ModelTasks {
                 await save({ status: "paused", code: "MODEL_TASK_PAUSED" });
             } catch (error) {
                 await pendingWrite.catch(() => {});
+                if (record.tela) {
+                    const info = modelErrorInfo(error);
+                    await save({ status: "paused", code: "MODEL_TASK_PAUSED", message: info.message ?? "Tela 原任务待对账，不会自动重新生成" });
+                    return;
+                }
                 if (record.local) {
                     const info = modelErrorInfo(error);
                     const final = info.code === "MODEL_TASK_FAILED" || info.code === "MODEL_TASK_INTERRUPTED";
@@ -270,7 +318,7 @@ export class ModelTasks {
         await this.ready;
         const row = await this.storage.read<TaskRecord>("task", taskId);
         if (!row?.value) throw new ModelExecutionError("MODEL_TASK_MISSING");
-        if (row.value.snapshot.status === "paused" && (row.value.remote?.channelFingerprint || row.value.local && this.localWorkflows)) {
+        if (row.value.snapshot.status === "paused" && (row.value.remote?.channelFingerprint || row.value.local && this.localWorkflows || row.value.tela && this.tela)) {
             await this.workers.get(taskId)?.done;
             const latest = await this.storage.read<TaskRecord>("task", taskId);
             if (latest?.value?.snapshot.status === "paused") await this.launch(latest.value);
@@ -282,7 +330,7 @@ export class ModelTasks {
         await this.opening.get(taskId);
         const row = await this.storage.read<TaskRecord>("task", taskId);
         // Local waiting can stop without cancelling the remote job or its custody.
-        if (row?.value?.local) return "waiting-only" as const;
+        if (row?.value?.local || row?.value?.tela) return "waiting-only" as const;
         const worker = this.workers.get(taskId);
         worker?.controller.abort();
         await worker?.done;
