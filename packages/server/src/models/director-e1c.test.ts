@@ -8,7 +8,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import express from "express";
 import {FsStorage} from "../storage/fs-storage.js";
-import {DirectorTextRuns,professionalMainThreadId} from "./director-text.js";
+import {DirectorTextRuns,professionalMainThreadId,explicitCreativeAuthorization} from "./director-text.js";
 import {mountDirectorText} from "../server/director-text.js";
 import {DirectorRuntime} from "../../../ai-director/src/director-service/runtime.js";
 import {nativeTextExecutor} from "../../../ai-director/src/director-service/professional-text.js";
@@ -28,7 +28,7 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         chapters:[{ref:"NewC1",title:"fixture",function:"fixture",scenes:["NewS1"]}],
         scenes:[{ref:"NewS1",chapter:"NewC1",title:"fixture",location:"fixture",seconds:10,goal:"fixture",conflict:"fixture",turn:"fixture",inState:"fixture",outState:"fixture",continuity:"fixture",evidence:[{quote:text,start:0,end:text.length}]}],
         events:[{ref:"NewE1",kind:"fact",text:"fixture",scene:"NewS1",causes:[],evidence:[{quote:text,start:0,end:text.length}]}],reveal:[],gaps:[],analysis:[]};
-    let phase:"formal"|"missing"|"revision"|"noop"|"markdown"|"side"|"stop"|"resume"="formal",step=0,requests=0,connected=false;
+    let phase:"formal"|"missing"|"revision"|"noop"|"markdown"|"side"|"stop"|"resume"|"work"|"preference"|"adopt"|"adopt-patch"="formal",step=0,requests=0,connected=false;
     let runs:DirectorTextRuns|undefined,service:DirectorRuntime|undefined;
     const presentCalls:unknown[]=[];
     const payloads:any[]=[];
@@ -49,6 +49,12 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
             if(index===1){name="knowledge_read";args={ref:"N@2"};}
             if(index===2||index===3){name="knowledge_document_save";args={documentId:"MD-New",expectedParent:null,title:"note",markdown:"# Revision note",sources:[{ref:"S@1"}],status:"working"};}
             if(index===4){name="knowledge_read";args={ref:"MD-1@1"};}
+        }
+        if(phase==="work"&&index<2){
+            name="professional_work_save";args={documentId:index?"CP-NewB":"CP-NewA",expectedParent:null,title:index?"候选 B":"候选 A",markdown:index?"强化情绪释放":"保持开放结尾",sources:[{ref:"N@3",object:"overall",relation:"target"}],status:"candidate"};
+        }
+        if((phase==="preference"||phase==="adopt"||phase==="adopt-patch")&&index===0){
+            name="candidate_apply";args={candidateRef:phase==="adopt-patch"?"CP-2@1":"CP-1@1",expectedKnowledge:"N@3",target:"overall",direction:"保持开放，情绪更充分",rationale:"核对当前场次和来源；不改原文",authorization:phase==="preference"?"B不错":phase==="adopt"?"采用 @CP-1@1":"采用 @CP-2@1",patches:phase==="adopt-patch"?[{kind:"overall",changes:{theme:"direction applied"}}]:[]};
         }
         if(phase==="stop")await new Promise(r=>setTimeout(r,600));
         if(phase==="resume"&&index===0){name="script_candidate_stage";args={candidate:(({role,domain,sourceRef,sourceSha,approved,...body})=>body)(candidate)};}
@@ -132,7 +138,7 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         await runs.chat({projectId:canvasId,threadId:branch.threadId,prompt:"讨论，不保存"});
         await until(async()=>{const r=await runs!.read(canvasId,branch.threadId);return r.status!=="running"?r:undefined;});
         const names=payloads.at(-1).tools.flatMap((x:any)=>x.tools??[]).map((x:any)=>x.name);
-        assert.ok(!names.includes("script_candidate_revise")&&!names.includes("knowledge_document_save")&&!names.includes("script_candidate_stage"));
+        assert.ok(!names.includes("script_candidate_revise")&&!names.includes("knowledge_document_save")&&!names.includes("script_candidate_stage")&&!names.includes("candidate_apply"));assert.ok(names.includes("professional_work_save"));
         assert.ok(names.includes("script_present")&&names.includes("canvas_create_text_nodes"));
         phase="stop";step=0;
         const stopping=service.startScriptAnalysis({...cmd,commandId:"stop-formal",expectedKnowledge:"N@2"});
@@ -177,6 +183,57 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         assert.doesNotMatch(JSON.stringify(newMain.items),/讨论，不保存|请修改主题|请读目录/);
         assert.match(JSON.stringify(newMain.contextMessages),/N@3/);
         assert.equal(requests,beforeManage);
+        // D4: shared work survives main replacement, and Side Talk can save but cannot apply.
+        phase="work";step=0;connected=false;
+        const side2=await runs.spawn({projectId:canvasId,role:"script",parentThreadId:threadId});
+        await runs.chat({projectId:canvasId,threadId:side2.threadId,prompt:"探索两个候选"});
+        await until(async()=>{const r=await runs!.read(canvasId,side2.threadId);return r.status!=="running"?r:undefined;});
+        assert.equal(service.readKnowledge("CP-1@1")?.body,"保持开放结尾");
+        assert.equal(service.readKnowledge("CP-2@1")?.body,"强化情绪释放");
+        assert.equal(service.knowledgeCatalog().decisions.length,0);
+        assert.equal(service.latestScriptCandidate()?.ref,"N@3");
+        phase="preference";step=0;
+        await runs.chat({projectId:canvasId,threadId,prompt:"B不错"});
+        await until(async()=>{const r=await runs!.read(canvasId,threadId);return r.status!=="running"?r:undefined;});
+        assert.equal(service.knowledgeCatalog().decisions.length,0);
+        phase="adopt";step=0;
+        await runs.chat({projectId:canvasId,threadId,prompt:"采用 @CP-1@1"});
+        await until(async()=>{const r=await runs!.read(canvasId,threadId);return r.status!=="running"?r:undefined;});
+        assert.equal(service.knowledgeCatalog().decisions.length,1);
+        assert.equal(service.knowledgeCatalog().decisions[0].appliedKnowledge,"N@3");
+        assert.equal(service.latestScriptCandidate()?.ref,"N@3");
+        assert.equal((service.readKnowledge("CP-1@1") as any)?.decisionRef,"CD-1");
+        const decision1=service.knowledgeCatalog().decisions[0];
+        const {ref,appliedKnowledge,createdAt,...replay}=decision1;
+        assert.equal(service.saveCreativeDecision(replay).ref,"CD-1");
+        assert.throws(()=>service!.saveCreativeDecision({...replay,direction:"changed"}),/conflict/);
+        phase="adopt-patch";step=0;
+        await runs.chat({projectId:canvasId,threadId,prompt:"采用 @CP-2@1"});
+        await until(async()=>{const r=await runs!.read(canvasId,threadId);return r.status!=="running"?r:undefined;});
+        await until(async()=>service!.latestScriptCandidate()?.ref==="N@4"?true:undefined);
+        assert.equal(service.knowledgeCatalog().decisions.length,2);
+        assert.equal(service.knowledgeCatalog().decisions[1].appliedKnowledge,"N@4");
+        assert.equal(service.readScriptCandidate("N@4")?.candidate.overall.theme,"direction applied");
+        assert.equal(service.readScriptSource()?.sha256,source.sha256);
+        assert.equal(service.readScriptCandidate("N@3")?.candidate.overall.theme,"fixture");
+        const cp2=service.readKnowledge("CP-2@1")!;
+        const v2=service.saveProfessionalWork("script",{documentId:"CP-2",commandId:"refine-b",owner:"script",originThread:side2.threadId,expectedParent:"CP-2@1",title:"候选 B",markdown:"细化 B",sources:[{ref:"N@4",sha256:service.readKnowledge("N@4")!.sha256,relation:"target",object:"overall"}],status:"candidate"});
+        assert.equal(v2.ref,"CP-2@2");assert.equal((v2 as any).decisionRef,undefined);
+        assert.equal(service.recycleProfessionalWork("CP-2@2","recycle").status,"recycled");
+        assert.ok(!service.knowledgeCatalog().entries.some(e=>e.ref.startsWith("CP-2@")));
+        assert.equal(service.knowledgeCatalog().decisions[1].candidateRef,cp2.ref);
+        assert.ok("recycledAt" in service.readKnowledge("CP-2@1")!);
+        assert.equal(service.recycleProfessionalWork("CP-2@2","restore").status,"restored");
+        assert.equal((service.readKnowledge("CP-2@1") as any).decisionRef,"CD-2");
+        assert.equal((service.readKnowledge("CP-2@2") as any).decisionRef,undefined);
+
+
 
     }finally{await service?.stop();await runs?.close();await Promise.all([close(model),close(host),close(domain)]);await storage.close();await rm(root,{recursive:true,force:true});}
+});
+
+test("D4 explicit creative authority never accepts preference, conditional or fabricated quote",()=>{
+ for(const x of ["B不错","是否采用 D","不要采用 D","采用 D 吗？","如果采用 D","采用 D，但先不执行"])assert.equal(explicitCreativeAuthorization(x,x),false,x);
+ assert.equal(explicitCreativeAuthorization("B不错","采用 D"),false);
+ for(const x of ["采用 D","请采用 @CP-1@2","授权你决定最佳方案"])assert.equal(explicitCreativeAuthorization(x,x),true,x);
 });

@@ -18,6 +18,27 @@ export const workCommit=documentCommit.extend({
     originThread:z.string().min(1).max(160),
 }).strict();
 export type WorkCommit=z.infer<typeof workCommit>;
+export const creativeDecisionInput=z.object({
+    candidateRef:z.string().regex(/^CP-[1-9][0-9]*@[1-9][0-9]*$/),
+    candidateSha:z.string().regex(/^[a-f0-9]{64}$/),
+    expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/),
+    sourceSha:z.string().regex(/^[a-f0-9]{64}$/),
+    target:z.string().regex(/^[A-Za-z][A-Za-z0-9.]*$/),
+    direction:z.string().trim().min(1).max(12000),
+    rationale:z.string().trim().min(1).max(12000),
+    authorization:z.string().trim().min(1).max(14000),
+    threadId:z.string().uuid(),runId:z.string().uuid(),
+}).strict();
+export type CreativeDecisionInput=z.infer<typeof creativeDecisionInput>;
+export const creativeDecisionSchema=`
+CREATE TABLE IF NOT EXISTS creative_decisions (
+ project_id TEXT NOT NULL REFERENCES projects(id), ordinal INTEGER NOT NULL CHECK(ordinal>0),
+ command_id TEXT NOT NULL,digest TEXT NOT NULL, candidate_ref TEXT NOT NULL,
+ applied_knowledge TEXT NOT NULL, input TEXT NOT NULL, created_at INTEGER NOT NULL,
+ PRIMARY KEY(project_id,ordinal), UNIQUE(project_id,command_id)
+) STRICT;
+PRAGMA user_version=17;
+`;
 export const professionalWorkSchema=`
 CREATE TABLE IF NOT EXISTS professional_work_versions (
  project_id TEXT NOT NULL, document_id TEXT NOT NULL, ordinal INTEGER NOT NULL,

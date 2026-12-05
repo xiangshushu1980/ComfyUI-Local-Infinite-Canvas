@@ -113,7 +113,9 @@ export class ServiceStore extends TakeManagerStore {
             if(params.sourceSha){
                 const canvasId=String(this.db.prepare("SELECT canvas_id FROM projects WHERE id=?").get(p)?.canvas_id);
                 const source=this.readScriptSource(p,canvasId);
-                return source?.sha256===params.sourceSha&&(this.latestScriptCandidate(p,canvasId)?.ref??null)===(params.expectedKnowledge??null);
+                if(source?.sha256!==params.sourceSha||(this.latestScriptCandidate(p,canvasId)?.ref??null)!==(params.expectedKnowledge??null))return false;
+                if(params.interactiveRevision?.decision){try{this.assertCreativeDecision(p,canvasId,params.interactiveRevision.decision);}catch{return false;}}
+                return true;
             }
         }
         return true;
@@ -468,6 +470,7 @@ export class DirectorRuntime {
     readScriptCandidate(ref:string){const s=this.#scope;return this.#store.readScriptCandidate(s.projectId,s.canvasId,ref);}
     knowledgeCatalog(){const s=this.#scope;return this.#store.knowledgeCatalog(s.projectId,s.canvasId);}
     listRecycleItems(){const s=this.#scope;return this.#store.listRecycleItems(s.projectId,s.canvasId);}
+    recycleProfessionalWork(ref:string,action:"recycle"|"restore"){const s=this.#scope;return this.#store.recycleProfessionalWork(s.projectId,s.canvasId,ref,action);}
     recycleKnowledgeVersion(ref:string,action:"recycle"|"restore"){const s=this.#scope;return this.#store.recycleKnowledgeVersion(s.projectId,s.canvasId,ref,action);}
     readKnowledge(ref:string){const s=this.#scope;return this.#store.readKnowledge(s.projectId,s.canvasId,ref);}
     saveKnowledgeDocument(actor:import("../director-domain/knowledge-documents.js").KnowledgeRole,input:import("../director-domain/knowledge-documents.js").DocumentCommit){
@@ -486,6 +489,11 @@ export class DirectorRuntime {
     }
     /** User-requested revision from a current main conversation. The local
      * Coordinator performs a new real task/attempt, with no model dispatch. */
+    saveCreativeDecision(input:import("../director-domain/knowledge-documents.js").CreativeDecisionInput){
+        const s=this.#scope,p=s.projectId;
+        if(this.#store.snapshot(p).tasks.some(t=>t.role==="script"&&["waiting","active"].includes(String(t.status))))throw Error("script task already pending");
+        return this.#store.saveCreativeDecision(p,s.canvasId,input);
+    }
     startScriptRevision(input:{groupId:string;model:TextParameters["model"];sourceSha:string;expectedKnowledge:string;revision:NonNullable<FrozenTextParameters["interactiveRevision"]>}){
         const s=this.#scope,p=s.projectId,source=this.readScriptSource();
         if(!source||source.sha256!==input.sourceSha)throw Error("stale source");
@@ -493,7 +501,9 @@ export class DirectorRuntime {
         const candidate=validateScriptCandidate(source,input.revision.candidate);
         const commandId="revision-"+input.revision.runId;
         const replay=this.#store.hasProcessCommand(p,commandId);
+        if(input.revision.decision&&(input.revision.decision.threadId!==input.revision.threadId||input.revision.decision.runId!==input.revision.runId||input.revision.decision.expectedKnowledge!==input.expectedKnowledge||input.revision.decision.sourceSha!==input.sourceSha))throw Error("creative decision binding mismatch");
         if(!replay){
+            if(input.revision.decision)this.#store.assertCreativeDecision(p,s.canvasId,input.revision.decision);
             if(this.latestScriptCandidate()?.ref!==input.expectedKnowledge)throw Error("stale knowledge parent");
             const data=this.#store.snapshot(p);
             if(data.tasks.some(t=>t.role==="script"&&["waiting","active"].includes(String(t.status)))||data.attempts.some(a=>a.executor==="native-professional-text"&&(a.disputed||a.state==="unknown")))throw Error("unresolved professional task");
@@ -505,7 +515,10 @@ export class DirectorRuntime {
         if(!task)throw Error("script task not found");
         const attempts=data.attempts.filter(a=>a.task_id===taskId),attempt=attempts.at(-1);
         const entry=this.#store.knowledgeCatalog(s.projectId,s.canvasId,true).entries.find(e=>"attemptId" in e&&e.attemptId===attempt?.id);
-        if(entry&&entry.status==="candidate"&&task.status==="succeeded"&&!attempt?.disputed)return {status:"committed",taskId,attemptId:String(attempt?.id),ref:entry.ref,sha256:entry.sha256,approved:false};
+        if(entry&&entry.status==="candidate"&&task.status==="succeeded"&&!attempt?.disputed){
+            const decision=this.#store.listCreativeDecisions(s.projectId,s.canvasId).find(d=>d.appliedKnowledge===entry.ref&&d.expectedKnowledge!==entry.ref);
+            return {status:"committed",taskId,attemptId:String(attempt?.id),ref:entry.ref,sha256:entry.sha256,...(decision?{decisionRef:decision.ref}:{}),approved:false};
+        }
         return {status:attempt?.disputed?"disputed":attempt?.state==="unknown"?"unknown":task.status==="succeeded"?"unconfirmed":String(task.status),taskId,attemptId:attempt?String(attempt.id):null};
     }
     private startFrozenText(commandId:string,parameters:FrozenTextParameters){

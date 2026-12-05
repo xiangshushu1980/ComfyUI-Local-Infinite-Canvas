@@ -4,7 +4,7 @@ import {z} from "zod";
 import {timingSafeEqual} from "node:crypto";
 import type {DirectorRuntime} from "./runtime.js";
 import {textParameters,interactiveRevisionSchema} from "./professional-text.js";
-import {knowledgeRef,documentCommit,workCommit} from "../director-domain/knowledge-documents.js";
+import {knowledgeRef,documentCommit,workCommit,creativeDecisionInput} from "../director-domain/knowledge-documents.js";
 const identity=z.string().regex(/^[A-Za-z0-9_-]{1,128}$/);
 const digest=z.string().regex(/^[a-f0-9]{64}$/);
 const media=z.object({attemptId:identity,sha256:digest});
@@ -23,12 +23,13 @@ function route<T>(role:"owner"|"reviewer"|"read",schema:z.ZodType<T>,run:(runtim
 }
 export const operatorRoutes={
     "/director/operator/recycle/list":route("read",empty,(r)=>r.listRecycleItems()),
-    "/director/operator/recycle/change":route("owner",z.object({kind:z.literal("knowledge-version"),ref:knowledgeRef,action:z.enum(["recycle","restore"])}).strict(),(r,v)=>r.recycleKnowledgeVersion(v.ref,v.action)),
+    "/director/operator/recycle/change":route("owner",z.object({kind:z.enum(["knowledge-version","professional-work"]),ref:knowledgeRef,action:z.enum(["recycle","restore"])}).strict(),(r,v)=>v.kind==="professional-work"?r.recycleProfessionalWork(v.ref,v.action):r.recycleKnowledgeVersion(v.ref,v.action)),
     "/director/operator/knowledge/catalog":route("read",empty,(r)=>r.knowledgeCatalog()),
     "/director/operator/knowledge/read":route("read",z.object({ref:knowledgeRef}).strict(),(r,v)=>r.readKnowledge(v.ref)),
     // Explicit trusted owner route only. Professional Agent write grants follow in E1c-2.
     "/director/operator/knowledge/document/save":route("owner",documentCommit,(r,v)=>r.saveKnowledgeDocument(v.owner,v)),
     "/director/operator/knowledge/work/save":route("owner",workCommit,(r,v)=>r.saveProfessionalWork(v.owner,v)),
+    "/director/operator/knowledge/decision/save":route("owner",creativeDecisionInput,(r,v)=>r.saveCreativeDecision(v)),
     "/director/operator/script/import":route("owner",z.object({text:z.string().min(1).max(100000)}).strict(),(r,v)=>r.importScriptSource(v.text)),
     "/director/operator/script/source":route("read",empty,(r)=>r.readScriptSource()),
     "/director/operator/script/process":route("owner",z.object({commandId:identity,groupId:z.string().min(1),model:z.enum(["gpt-6-luna","gpt-6.1-terra"]),sourceSha:digest,expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/).nullable()}).strict(),(r,v)=>r.startScriptAnalysis(v)),

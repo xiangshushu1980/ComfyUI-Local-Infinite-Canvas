@@ -110,7 +110,7 @@ test("failed first script run can explicitly start a new task; both tools share 
         const first=await terminal();assert.equal(first.status,"failed");assert.equal(first.error,"MODEL_HTTP_400");
         assert.equal(payloads.length,1);
         const ns=payloads[0].tools.find((x:any)=>x.type==="namespace"&&x.name==="canvas_1");
-        assert.deepEqual(ns.tools.map((x:any)=>x.name).sort(),["knowledge_catalog","knowledge_read","script_candidate_stage","script_skill","script_source"]);
+        assert.deepEqual(ns.tools.map((x:any)=>x.name).sort(),["creative_decision_read","knowledge_catalog","knowledge_read","script_candidate_stage","script_skill","script_source"]);
         const nextRunId=randomUUID();
         const next={...input,runId:nextRunId,taskId:"second",execution:{...input.execution,taskId:"second",attemptId:nextRunId},expectedRunId:input.runId};
         await assert.rejects(runs.submit({...next,taskId:input.taskId,execution:{...next.execution,taskId:input.taskId}}),/STALE_OR_INCOMPATIBLE_THREAD/);

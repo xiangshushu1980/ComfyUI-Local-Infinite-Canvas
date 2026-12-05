@@ -84,7 +84,7 @@ test("E1c V12 migration, Markdown authority, exact version and role/project boun
       assert.ok(catalog.entries.every(e=>!("body" in e)));
     }finally{store.close();}
     const checked=new DatabaseSync(join(root,"domain.sqlite"),{readOnly:true});
-    assert.equal(checked.prepare("PRAGMA user_version").get()?.user_version,16);
+    assert.equal(checked.prepare("PRAGMA user_version").get()?.user_version,17);
     assert.deepEqual(checked.prepare("SELECT * FROM script_sources").all(),before);
     assert.deepEqual(checked.prepare("PRAGMA foreign_key_check").all(),[]);checked.close();
     store=new DomainStore(root,{readOnly:true});

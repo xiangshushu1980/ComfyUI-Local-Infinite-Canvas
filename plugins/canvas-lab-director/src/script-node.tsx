@@ -16,7 +16,7 @@ type Status={tasks:Task[];attempts:{taskId:string;state:string;disputed:boolean}
 type Model={groupId:string;model:string;label:string};
 const paths={play:"M8 5L19 12L8 19Z",chat:"M21 11.5a8 8 0 0 1-8 8H4l2.2-4A8 8 0 1 1 21 11.5Z",expand:"M6 6l6 6-6 6M13 6l6 6-6 6",collapse:"M18 6l-6 6 6 6M11 6l-6 6 6 6",history:"M3 12a9 9 0 1 1 2.6 6.4M3 5v7h7M12 7v5l3 2",check:"M5 12l4 4L19 6"} as const;
 function Glyph({name}:{name:keyof typeof paths}){return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d={paths[name]}/></svg>;}
-const ask=(projectId:string,refs:string[])=>window.dispatchEvent(new CustomEvent("canvas-lab:professional-question",{detail:{projectId,refs}}));
+const ask=(projectId:string,refs:string[],intent?:"adopt")=>window.dispatchEvent(new CustomEvent("canvas-lab:professional-question",{detail:{projectId,refs,intent}}));
 const related=(s:Status)=>s.tasks.filter(t=>t.role==="script"&&t.executor==="native-professional-text");
 const unresolved=(s:Status)=>related(s).some(t=>["waiting","active"].includes(t.status))||s.attempts.some(a=>related(s).some(t=>t.id===a.taskId)&&(a.disputed||a.state==="unknown"));
 function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
@@ -112,8 +112,19 @@ function ProjectionControls({ctx,canvas,target}:PluginMenuItemContentProps){
         }catch(e){if(!ctx.signal.aborted)window.dispatchEvent(new CustomEvent("canvas-lab:professional-notice",{detail:{projectId:canvas.projectId,role:"script",message:e instanceof Error?e.message:"回收未确认"}}));}
         finally{pending.current=false;if(!ctx.signal.aborted)setBusy(false);}
     };
+    const recycleWork=async()=>{
+        if(pending.current||!versions[0]||!doc||!/^(WK|CP)-/.test(doc))return;
+        pending.current=true;setBusy(true);
+        try{
+            await changeRecycle(ctx,versions[0],"recycle","professional-work");
+            await canvas.transact([{type:"delete_node",ids:[id]}]);
+        }catch(e){if(!ctx.signal.aborted)window.dispatchEvent(new CustomEvent("canvas-lab:professional-notice",{detail:{projectId:canvas.projectId,role:"script",message:e instanceof Error?e.message:"回收未确认"}}));}
+        finally{pending.current=false;if(!ctx.signal.aborted)setBusy(false);}
+    };
     return <>
       <IconAction label="问剧本 Agent" disabled={!version||node?.metadata?.projectionStatus==="absent"} onClick={()=>ask(canvas.projectId,[doc?version:version+":"+businessRef])}><Glyph name="chat"/></IconAction>
+      {doc?.startsWith("CP-")?<IconAction label="采用当前候选版本" disabled={busy||!version||!!node?.metadata?.projectionDecision} onClick={()=>ask(canvas.projectId,[version],"adopt")}><Glyph name="check"/></IconAction>:null}
+      {doc&&/^(WK|CP)-/.test(doc)?<IconAction label="回收整个工作成果" disabled={busy||!versions[0]} onClick={()=>void recycleWork()}><RecycleGlyph name="trash"/></IconAction>:null}
       {!doc&&(businessRef==="overall"||isChapter)?<IconAction label={branchLabel} disabled={busy||node?.metadata?.projectionStatus==="absent"} onClick={()=>void run(version||undefined,{ref:String(businessRef),action:branchOpen?"collapse":"expand"})}><Glyph name={branchOpen?"collapse":"expand"}/></IconAction>:null}
       {doc||businessRef==="overall"?<Popover open={versionOpen} onOpenChange={setVersionOpen}>
         <Tooltip><TooltipTrigger asChild><PopoverTrigger asChild><button type="button" aria-label={versionLabel} disabled={busy} className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-40"><Glyph name="history"/></button></PopoverTrigger></TooltipTrigger><TooltipContent>{versionLabel} · {version||"未选择"}</TooltipContent></Tooltip>

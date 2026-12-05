@@ -19,7 +19,7 @@ import { evidence,registerBlocking } from "./business-evidence.js";
 import {scriptSource,validateScriptCandidate,scriptObjectView,type ScriptSource,type ScriptCandidate} from "./script-knowledge.js";
 import {professionalIdentitySchema,allocateProfessionalId,assignScriptIdentities,seedScriptIdentities,reserveProfessionalId} from "./professional-identities.js";
 import {scriptKnowledgeSchema} from "./script-knowledge-schema.js";
-import {knowledgeDocumentSchema,professionalWorkSchema,documentCommit,workCommit,knowledgeRef,knowledgeRole,type DocumentCommit,type WorkCommit,type KnowledgeRole} from "./knowledge-documents.js";
+import {knowledgeDocumentSchema,professionalWorkSchema,creativeDecisionSchema,creativeDecisionInput,documentCommit,workCommit,knowledgeRef,knowledgeRole,type CreativeDecisionInput,type DocumentCommit,type WorkCommit,type KnowledgeRole} from "./knowledge-documents.js";
 
 export type ObjectKind = "entity" | "scene" | "shot" | "segment" | "take";
 export type VersionRef = { projectId: string; objectId: string; versionId: string };
@@ -132,7 +132,7 @@ export class DomainStore {
         try {
             if (this.readOnly) {
                 this.db.exec("PRAGMA query_only=ON; PRAGMA busy_timeout=5000;");
-                if (Number(this.db.prepare("PRAGMA user_version").get()?.user_version)!==16) throw Error("read-only Story requires current schema");
+                if (Number(this.db.prepare("PRAGMA user_version").get()?.user_version)!==17) throw Error("read-only Story requires current schema");
                 return;
             }
             this.db.exec("PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;");
@@ -147,7 +147,7 @@ export class DomainStore {
                 if (version >= 0 && version <= 6) this.db.exec(conflictScopeSchema);
                 if (version >= 0 && version <= 7) this.db.exec(takeReviewSchema);
                 if (version >= 0 && version <= 8) this.db.exec(realResourceSchema);
-                else if (version !== 9 && version !== 10 && version !== 11 && version !== 12 && version !== 13 && version !== 14 && version !== 15 && version !== 16) throw new Error("unsupported domain schema version");
+                else if (version !== 9 && version !== 10 && version !== 11 && version !== 12 && version !== 13 && version !== 14 && version !== 15 && version !== 16 && version !== 17) throw new Error("unsupported domain schema version");
                 if (version >= 0 && version <= 9) {
                     this.db.exec(shortSchema);
                     backfillShort(this.db,(projectId,objectId,versionId)=>this.readVersion({projectId,objectId,versionId}));
@@ -158,6 +158,7 @@ export class DomainStore {
                 if(version>=0&&version<=13)this.db.exec(professionalIdentitySchema);
                 if(version>=0&&version<=14)this.db.exec(recycleSchema);
                 if(version>=0&&version<=15)this.db.exec(professionalWorkSchema);
+                if(version>=0&&version<=16)this.db.exec(creativeDecisionSchema);
             });
         } catch (e) { this.db.close(); throw e; }
     }
@@ -277,11 +278,14 @@ export class DomainStore {
                 for(let i=1;i<ordinal;i++)seedScriptIdentities(this.db,projectId,this.readScriptCandidate(projectId,canvasId,"N@"+i)!.candidate);
                 this.db.prepare("INSERT INTO professional_identity_counters VALUES (?,?,0)").run(projectId,"script-seeded");
             }
+            const decision=params.interactiveRevision?.decision?creativeDecisionInput.parse(params.interactiveRevision.decision):null;
+            if(decision)this.assertCreativeDecision(projectId,canvasId,decision);
             const assigned=validateScriptCandidate(source,assignScriptIdentities(candidate,parent,kind=>allocateProfessionalId(this.db,projectId,kind)));
             const blob=this.blobs.put(Buffer.from(JSON.stringify(assigned)));
 
             this.db.prepare("INSERT INTO blobs(sha256,bytes) VALUES (?,?) ON CONFLICT(sha256) DO NOTHING").run(blob.sha256,blob.bytes);
             this.db.prepare("INSERT INTO script_candidates(project_id,ordinal,source_sha,attempt_id,sha256) VALUES (?,?,?,?,?)").run(projectId,ordinal,source.sha256,attemptId,blob.sha256);
+            if(decision)this.recordCreativeDecision(projectId,decision,"N@"+ordinal);
             return {ref:"N@"+ordinal,sha256:blob.sha256,approved:false as const};
         }
     }
@@ -299,6 +303,48 @@ export class DomainStore {
         if(!source||source.sha256!==row.source_sha)throw Error("candidate source mismatch");
         return {ref,attemptId:String(row.attempt_id),sha256:String(row.sha256),approved:false as const,candidate:validateScriptCandidate(source,JSON.parse(this.blobs.read({sha256:String(row.sha256),bytes:Number(row.bytes)}).toString("utf8")))};
     }
+    listCreativeDecisions(projectId:string,canvasId:string){
+        this.binding(projectId,canvasId);
+        return this.db.prepare("SELECT ordinal,input,applied_knowledge,created_at FROM creative_decisions WHERE project_id=? ORDER BY ordinal").all(projectId).map(r=>({...creativeDecisionInput.parse(JSON.parse(String(r.input))),ref:"CD-"+r.ordinal,appliedKnowledge:String(r.applied_knowledge),createdAt:Number(r.created_at)}));
+    }
+    assertCreativeDecision(projectId:string,canvasId:string,raw:CreativeDecisionInput){
+        this.binding(projectId,canvasId);
+        const v=creativeDecisionInput.parse(raw);
+        const src=this.readScriptSource(projectId,canvasId),latest=this.latestScriptCandidate(projectId,canvasId);
+        if(src?.sha256!==v.sourceSha||latest?.ref!==v.expectedKnowledge)throw Error("stale creative decision parent");
+        if(v.target==="directory"||!scriptObjectView(latest.candidate,v.target))throw Error("invalid creative decision target");
+        const candidate=this.readKnowledge(projectId,canvasId,v.candidateRef);
+        if(!candidate||candidate.sha256!==v.candidateSha||"recycledAt" in candidate||!("workKind" in candidate)||candidate.workKind!=="candidate"||candidate.owner!=="script")throw Error("creative candidate unavailable");
+        if(!candidate.sources.some((s:{ref:string;object?:string;relation?:string})=>s.relation==="target"&&s.ref.startsWith("N@")&&(s.object??"overall")===v.target))throw Error("candidate target mismatch");
+        const thread=hash(JSON.stringify([canvasId,"script","professional-main"]));
+        const main=thread.slice(0,8)+"-"+thread.slice(8,12)+"-4"+thread.slice(13,16)+"-8"+thread.slice(17,20)+"-"+thread.slice(20,32);
+        if(v.threadId!==main)throw Error("script main thread required");
+        return v;
+    }
+    private recordCreativeDecision(projectId:string,v:CreativeDecisionInput,appliedKnowledge:string){
+        const commandId="decision-"+v.runId,digest=hash(JSON.stringify(v));
+        const prior=this.db.prepare("SELECT ordinal,digest,applied_knowledge FROM creative_decisions WHERE project_id=? AND command_id=?").get(projectId,commandId);
+        if(prior){
+            if(prior.digest!==digest||prior.applied_knowledge!==appliedKnowledge)throw Error("creative decision command conflict");
+            return {ref:"CD-"+prior.ordinal,appliedKnowledge,status:"committed" as const};
+        }
+        const ordinal=allocateProfessionalId(this.db,projectId,"decision");
+        this.db.prepare("INSERT INTO creative_decisions VALUES (?,?,?,?,?,?,?,?)").run(projectId,ordinal,commandId,digest,v.candidateRef,appliedKnowledge,JSON.stringify(v),Date.now());
+        return {ref:"CD-"+ordinal,appliedKnowledge,status:"committed" as const};
+    }
+    saveCreativeDecision(projectId:string,canvasId:string,raw:CreativeDecisionInput){
+        const v=creativeDecisionInput.parse(raw);
+        return this.transaction(()=>{
+            this.binding(projectId,canvasId);
+            const prior=this.db.prepare("SELECT ordinal,digest,applied_knowledge FROM creative_decisions WHERE project_id=? AND command_id=?").get(projectId,"decision-"+v.runId);
+            if(prior){
+                if(prior.digest!==hash(JSON.stringify(v)))throw Error("creative decision command conflict");
+                return {ref:"CD-"+prior.ordinal,appliedKnowledge:String(prior.applied_knowledge),status:"committed" as const};
+            }
+            this.assertCreativeDecision(projectId,canvasId,v);
+            return this.recordCreativeDecision(projectId,v,v.expectedKnowledge);
+        });
+    }
     /** Project-scoped directory, without loading any authoritative bodies. */
     knowledgeCatalog(projectId:string,canvasId:string,includeRecycled=false){
         this.binding(projectId,canvasId);
@@ -310,13 +356,17 @@ export class DomainStore {
             FROM knowledge_document_versions v JOIN knowledge_documents d ON d.project_id=v.project_id AND d.id=v.document_id
             LEFT JOIN professional_work_versions w ON w.project_id=v.project_id AND w.document_id=v.document_id AND w.ordinal=v.ordinal
             WHERE v.project_id=? ORDER BY v.document_id,v.ordinal`).all(projectId);
+        const decisions=this.listCreativeDecisions(projectId,canvasId);
+        const byCandidate=new Map(decisions.map(d=>[d.candidateRef,d.ref]));
         const recycled=new Map(this.db.prepare("SELECT ref,deleted_at FROM recycle_items WHERE project_id=? AND kind='knowledge-version'").all(projectId).map(r=>[String(r.ref),Number(r.deleted_at)]));
-        return {projectId,canvasId,entries:[
+        const whole=new Map(this.db.prepare("SELECT ref,deleted_at FROM recycle_items WHERE project_id=? AND kind='professional-work'").all(projectId).map(r=>[String(r.ref).split("@")[0],Number(r.deleted_at)]));
+        for(const d of documents)if(whole.has(String(d.document_id)))recycled.set(d.document_id+"@"+d.ordinal,whole.get(String(d.document_id))!);
+        return {projectId,canvasId,decisions,entries:[
             ...(source?[{ref:"S@1",kind:"source",format:"text",sha256:String(source.sha256),status:"immutable"}]:[]),
             ...candidates.map(c=>({ref:"N@"+c.ordinal,kind:"script",format:"json",owner:"script",sha256:String(c.sha256),
                 sourceSha:String(c.source_sha),attemptId:String(c.attempt_id),status:c.disputed?"disputed":c.applicable===1&&c.status==="succeeded"?"candidate":"superseded",approved:false})),
             ...documents.map(d=>({ref:d.document_id+"@"+d.ordinal,kind:"document",format:"markdown",owner:String(d.owner),title:String(d.title),
-                ...(d.origin_thread?{workKind:String(d.document_id).startsWith("WK-")?"work":"candidate",originThread:String(d.origin_thread)}:{}),sha256:String(d.sha256),parent:d.parent_ordinal===null?null:d.document_id+"@"+d.parent_ordinal,sources:JSON.parse(String(d.sources)),status:String(d.status)}))
+                ...(d.origin_thread?{workKind:String(d.document_id).startsWith("WK-")?"work":"candidate",originThread:String(d.origin_thread),...(byCandidate.has(d.document_id+"@"+d.ordinal)?{decisionRef:byCandidate.get(d.document_id+"@"+d.ordinal)}:{})}:{}),sha256:String(d.sha256),parent:d.parent_ordinal===null?null:d.document_id+"@"+d.parent_ordinal,sources:JSON.parse(String(d.sources)),status:String(d.status)}))
         ].filter(e=>includeRecycled||!recycled.has(e.ref)).map(e=>recycled.has(e.ref)?{...e,recycledAt:recycled.get(e.ref)}:e)};
     }
     readKnowledge(projectId:string,canvasId:string,ref:string){
@@ -337,6 +387,18 @@ export class DomainStore {
         return this.db.prepare("SELECT kind,ref,deleted_at FROM recycle_items WHERE project_id=? ORDER BY deleted_at DESC,kind,ref").all(projectId).map(row=>{
             const ref=String(row.ref),entry=entries.get(ref);
             return {kind:String(row.kind),ref,deletedAt:Number(row.deleted_at),objectType:entry?.kind??"unknown",title:entry&&"title" in entry?entry.title:ref.startsWith("N@")?"剧本分析":ref};
+        });
+    }
+    recycleProfessionalWork(projectId:string,canvasId:string,ref:string,action:"recycle"|"restore"){
+        if(!/^(WK|CP)-[1-9][0-9]*@[1-9][0-9]*$/.test(ref))throw Error("invalid work reference");
+        return this.transaction(()=>{
+            this.binding(projectId,canvasId);
+            const doc=ref.split("@")[0];
+            const all=this.knowledgeCatalog(projectId,canvasId,true).entries.filter(e=>e.ref.startsWith(doc+"@"));
+            if(!all.length||all.at(-1)?.ref!==ref)throw Error("stale work recycle target");
+            if(action==="recycle")this.db.prepare("INSERT INTO recycle_items(project_id,kind,ref,deleted_at) VALUES (?,'professional-work',?,?) ON CONFLICT(project_id,kind,ref) DO NOTHING").run(projectId,ref,Date.now());
+            else this.db.prepare("DELETE FROM recycle_items WHERE project_id=? AND kind='professional-work' AND ref=?").run(projectId,ref);
+            return {kind:"professional-work",ref,status:action==="recycle"?"recycled":"restored"};
         });
     }
     recycleKnowledgeVersion(projectId:string,canvasId:string,ref:string,action:"recycle"|"restore"){

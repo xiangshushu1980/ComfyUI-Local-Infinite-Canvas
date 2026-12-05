@@ -65,7 +65,7 @@ export function ProfessionalAgentLayer({projectId,nodes,viewport,size,onFocus}:L
     useEffect(()=>{
         resetProfessionalAgents(projectId);setExpanded([]);setNotice(undefined);
         let active=true,busy=false;
-        const question=(event:Event)=>{const d=(event as CustomEvent).detail;if(d?.projectId===projectId&&Array.isArray(d.refs)&&d.refs.every((r:unknown)=>typeof r==="string"))void openNodeQuestion(projectId,d.refs).catch(e=>setNotice({role:"script",message:String(e.message??e)}));};
+        const question=(event:Event)=>{const d=(event as CustomEvent).detail;if(d?.projectId===projectId&&Array.isArray(d.refs)&&d.refs.every((r:unknown)=>typeof r==="string"))void openNodeQuestion(projectId,d.refs,d.intent==="adopt"?"adopt":undefined).catch(e=>setNotice({role:"script",message:String(e.message??e)}));};
         window.addEventListener("canvas-lab:professional-question",question);
         const receive=(event:Event)=>{const d=(event as CustomEvent).detail;if(d?.projectId===projectId&&Object.hasOwn(professionalAgentRoles,d.role)&&typeof d.message==="string")setNotice({role:d.role,message:d.message});};
         window.addEventListener("canvas-lab:professional-notice",receive);

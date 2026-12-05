@@ -10,7 +10,7 @@ import type { CanvasSession } from "../canvas/session.js";
 import { createOpenAI } from "@ai-sdk/openai";
 import { z } from "zod";
 import { scriptCandidateSchema, bindScriptCandidate, applyScriptPatch, scriptCandidateInput, scriptPatchSchema, scriptObjectView } from "../../../ai-director/src/director-domain/script-knowledge.js";
-import { documentCommit, workCommit, knowledgeRef, knowledgeSource } from "../../../ai-director/src/director-domain/knowledge-documents.js";
+import { documentCommit, workCommit, creativeDecisionInput, knowledgeRef, knowledgeSource } from "../../../ai-director/src/director-domain/knowledge-documents.js";
 import { archiveThreadSchema, type ArchiveThread } from "@infinite-canvas/shared/chat";
 import { chatSyncBaseline, nextRecordUpdatedAt, storedChatSyncRecord } from "@infinite-canvas/shared/storage-data";
 import type { FsStorage } from "../storage/fs-storage.js";
@@ -19,6 +19,13 @@ import {operationTargets,operationResultTargets} from "./professional-activity.j
 import {subscriptionLoginRequired,subscriptionRecoveryPrefix,subscriptionRecoveryText,type SubscriptionRecoveryStatus} from "@infinite-canvas/shared/subscription-status";
 
 const hash = (value: string) => createHash("sha256").update(value).digest("hex");
+/** Require an actual affirmative user instruction, never a model-created quote or preference.
+ * Ambiguous/conditional/negative language stays in exploration and should be clarified. */
+export function explicitCreativeAuthorization(prompt:string,quote:string){
+    const user=prompt.trim(),q=quote.trim();
+    return !!q&&user===q&&/^(?:(?:请|我决定|我们|就|直接|确认|同意)\s*)*(?:采用|选用|选定|选择|决定使用|授权你|你来决定|你决定|adopt\b|choose\b|use\b)/i.test(q)
+        && !/(?:不采用|不要|不选|先不|暂不|不用|如果|是否|要不要|可以吗|怎么样|不错|[?？]|\bnot\b|\bif\b)/i.test(q);
+}
 const key = (id: string) => "director-text-" + id;
 const uuid = z.string().uuid();
 // Same deterministic main-session identity used by the existing Coordinator.
@@ -207,7 +214,7 @@ export class DirectorTextRuns {
         }).sort((a,b)=>Number(!!a.parentThreadId)-Number(!!b.parentThreadId)||a.startedAt-b.startedAt);
         // Presentation is driven by committed business versions, not by a
         // particular chat or task. Polling already exists for NPC state.
-        const catalog=z.object({entries:z.array(z.object({ref:z.string(),kind:z.string(),sha256:z.string(),status:z.string(),owner:z.string().optional()}))}).safeParse(await this.directorRead(projectId,"knowledge/catalog"));
+        const catalog=z.object({entries:z.array(z.object({ref:z.string(),kind:z.string(),sha256:z.string(),status:z.string(),owner:z.string().optional(),decisionRef:z.string().optional()}))}).safeParse(await this.directorRead(projectId,"knowledge/catalog"));
         const entries=catalog.success?catalog.data.entries:[];
         const latest=entries.filter(e=>e.kind==="script").at(-1);
         const documents=new Map<string,typeof entries[number]>();
@@ -228,14 +235,14 @@ export class DirectorTextRuns {
             }
             if(cached?.version===version)responsibilities=cached.objects.concat([...documents.values()].filter(e=>entries.some(d=>d.ref===e.ref&&(d as {owner?:string}).owner==="script")).map(e=>({ref:e.ref,label:e.ref.startsWith("WK-")?"工作分析":e.ref.startsWith("CP-")?"创作候选":"专业文档",target:"document:"+e.ref.slice(0,e.ref.lastIndexOf("@"))})));
         }
-        const versions=[...(latest?.status==="candidate"?[latest]:[]),...documents.values()];
+        const versions=[...(latest?.status==="candidate"?[latest]:[]),...documents.values(),...entries.filter(e=>e.decisionRef&&documents.get(e.ref.split("@")[0])?.ref!==e.ref)];
         if(this.interactiveOptions.session?.hasProject(projectId)&&!this.presenting.has(projectId)){
-            const next=versions.find(v=>{const id=projectId+":"+v.ref+":"+v.sha256;return !this.projected.has(id)&&(this.projectionRetry.get(id)??0)<=Date.now();});
+            const next=versions.find(v=>{const id=projectId+":"+v.ref+":"+v.sha256+(v.decisionRef?":"+v.decisionRef:"");return !this.projected.has(id)&&(this.projectionRetry.get(id)??0)<=Date.now();});
             if(next){
-                const id=projectId+":"+next.ref+":"+next.sha256;
+                const id=projectId+":"+next.ref+":"+next.sha256+(next.decisionRef?":"+next.decisionRef:"");
                 this.presenting.add(projectId);
                 void this.present(projectId,next.ref,next.sha256,"auto").then(result=>{
-                    if(result.status==="presented"&&result.ref===next.ref){this.projected.add(id);this.projectionRetry.delete(id);}else this.projectionRetry.set(id,Date.now()+5000);
+                    if((result.status==="presented"||result.status==="skipped")&&result.ref===next.ref){this.projected.add(id);this.projectionRetry.delete(id);}else this.projectionRetry.set(id,Date.now()+5000);
                 }).catch(()=>{this.projectionRetry.set(id,Date.now()+5000);}).finally(()=>this.presenting.delete(projectId));
             }
         }
@@ -289,7 +296,7 @@ export class DirectorTextRuns {
     }
     /** Only the managed host constructs write commands from a live main run.
      * Never pass through caller-supplied identity, role, or inherited taskId. */
-    private async directorCommand(run:Run,route:"script/revise"|"script/receipt"|"knowledge/document/save"|"knowledge/work/save",input:Record<string,unknown>){
+    private async directorCommand(run:Run,route:"script/revise"|"script/receipt"|"knowledge/document/save"|"knowledge/work/save"|"knowledge/decision/save",input:Record<string,unknown>){
         const base=this.interactiveOptions.directorEndpoint;
         if(!base)throw Error("Director unavailable");
         const response=await fetch(base+"/director/operator/"+route,{method:"POST",headers:{"content-type":"application/json","origin":"http://canvas.localhost"},body:JSON.stringify({canvasId:run.projectId,...input}),signal:AbortSignal.timeout(5000)});
@@ -582,7 +589,13 @@ export class DirectorTextRuns {
             };
             const namespace={openai:{namespace:{name:"canvas_1",description:"Current canvas tools"}}};
             const knowledgeTools={
-                knowledge_catalog:tool({description:"查询当前作品知识目录，不读取正文；区分未绑定和不可用。",inputSchema:z.object({}),providerOptions:namespace,execute:async()=>{const read=await this.knowledgeRead(run.projectId);if(read.status!=="available")return read;const v=read.result as {entries:{ref:string;kind:string;status:string;title?:string;owner?:string}[]};return {status:"available",result:{entries:v.entries.map(({ref,kind,status,title,owner})=>({ref,kind,status,title,owner}))}};}}),
+                knowledge_catalog:tool({description:"查询当前作品知识目录，不读取正文；区分未绑定和不可用。",inputSchema:z.object({}),providerOptions:namespace,execute:async()=>{const read=await this.knowledgeRead(run.projectId);if(read.status!=="available")return read;const v=read.result as {entries:{ref:string;kind:string;status:string;title?:string;owner?:string;workKind?:string;decisionRef?:string}[];decisions?:{ref:string;candidateRef:string;target:string;direction:string;appliedKnowledge:string}[]};return {status:"available",result:{entries:v.entries.map(({ref,kind,status,title,owner,workKind,decisionRef})=>({ref,kind,status:kind==="script"&&status==="candidate"?"current":status,title,owner,workKind,decisionRef})),decisions:(v.decisions??[]).map(({ref,candidateRef,target,appliedKnowledge})=>({ref,candidateRef,target,appliedKnowledge}))}};}}),
+                ...(run.role==="script"?{
+                        creative_decision_read:tool({description:"按 CD 短号读取正式创作决定及生效版本；不将决定当原文事实。",inputSchema:z.object({ref:z.string().regex(/^CD-[1-9][0-9]*$/)}),providerOptions:namespace,execute:async({ref})=>{
+                            const read=await this.knowledgeRead(run.projectId);if(read.status!=="available")return read;
+                            const data=read.result as {decisions?:{ref:string;candidateRef:string;expectedKnowledge:string;target:string;direction:string;rationale:string;authorization:string;appliedKnowledge:string}[]};const d=data.decisions?.find(d=>d.ref===ref);return d?{ref:d.ref,candidateRef:d.candidateRef,expectedKnowledge:d.expectedKnowledge,target:d.target,direction:d.direction,rationale:d.rationale,authorization:d.authorization,appliedKnowledge:d.appliedKnowledge}:{status:"not_found"};
+                        }}),
+                }:{}),
                 knowledge_read:tool({description:"按精确版本读取；N 支持 object=directory（短引用目录）、overall 或具体对象短号，按需读取，省略 object 才返回完整正文。",inputSchema:z.object({ref:knowledgeRef,object:z.string().optional()}),providerOptions:namespace,execute:async({ref,object})=>{
                     const read=await this.knowledgeRead(run.projectId,ref);
                     if(read.status!=="available")return read;
@@ -631,7 +644,43 @@ export class DirectorTextRuns {
                         return {status:"committed",ref:result.ref};
                     }}),
                     ...(run.role==="script"&&scriptSource?{
-                        script_candidate_revise:tool({description:"主会话可主动修正有原文依据的专业分析错误、补充遗漏与解释；不得改变原作事实、作者约束或已生效创作决定。普通问答无有效变化不提交。提供当前 N 父版及对象级局部 patches，程序合成完整专业分析；返回确定性提交状态。",inputSchema:z.object({expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/),patches:z.array(scriptPatchSchema).min(1).max(50)}).strict(),providerOptions:namespace,execute:async({expectedKnowledge,patches})=>{
+                        candidate_apply:tool({description:"仅当本轮用户明确采用某一精确 CP 版本或明确授权你决定时调用。普通偏好不是决定。先按需读取候选、当前 N 和目标，核对过期依据，重大语义变化询问。authorization 必须逐字复制整条当前用户消息；明确 direction 与 rationale，target 为当前 N 对象。无需修改 N 则 patches=[]；不得把改编、导演表演当原文事实。真实回执才代表生效。",inputSchema:creativeDecisionInput.omit({candidateSha:true,sourceSha:true,threadId:true,runId:true}).extend({patches:z.array(scriptPatchSchema).max(50)}),providerOptions:namespace,execute:async({patches,...input})=>{
+                            await this.mainWrite(run,signal);
+                            if(!explicitCreativeAuthorization(prompt,input.authorization))throw Error("本轮尚无明确创作采用/授权；请澄清后再应用");
+                            const explicit=[...new Set(prompt.match(/CP-[1-9][0-9]*@[1-9][0-9]*/g)??[])];
+                            if(explicit.length&&(explicit.length!==1||explicit[0]!==input.candidateRef))throw Error("明确候选版本不一致，请澄清");
+                            const read=await this.knowledgeRead(run.projectId,input.candidateRef);
+                            if(read.status!=="available")throw Error("candidate unavailable");
+                            const cp=z.object({sha256:z.string().regex(/^[a-f0-9]{64}$/),workKind:z.literal("candidate"),recycledAt:z.number().optional()}).passthrough().parse(read.result);
+                            if(cp.recycledAt)throw Error("candidate recycled");
+                            const base=await this.knowledgeRead(run.projectId,input.expectedKnowledge);
+                            if(base.status!=="available")throw Error("knowledge parent unavailable");
+                            const old=scriptCandidateSchema.parse((base.result as {body:unknown}).body);
+                            const valid=patches.length?applyScriptPatch({projectId:"bound",canvasId:run.projectId,...scriptSource},old,patches):old;
+                            const decision={...input,candidateSha:cp.sha256,sourceSha:scriptSource.sha256,threadId:run.threadId,runId:run.runId};
+                            await this.mainWrite(run,signal);
+                            if(progress)progress.commitInProgress=true;
+                            try{
+                                if(JSON.stringify(valid)===JSON.stringify(old)){
+                                    const saved=await this.directorCommand(run,"knowledge/decision/save",decision);
+                                    const result=z.object({ref:z.string(),appliedKnowledge:z.string(),status:z.literal("committed")}).parse(saved.result);
+                                    return {status:result.status,decisionRef:result.ref,ref:result.appliedKnowledge};
+                                }
+                                const submitted=await this.directorCommand(run,"script/revise",{groupId:run.groupId,model:run.model,sourceSha:scriptSource.sha256,expectedKnowledge:input.expectedKnowledge,revision:{threadId:run.threadId,runId:run.runId,skillSha:run.skillSha,candidate:valid,decision}});
+                                const taskId=z.object({tasks:z.array(z.object({id:z.string()})).length(1)}).parse(submitted.result).tasks[0].id;
+                                run.revisionTaskId=taskId;await this.save(run);
+                                for(let i=0;i<20;i++){
+                                    signal.throwIfAborted();
+                                    const receipt=await this.directorCommand(run,"script/receipt",{taskId});
+                                    if(receipt.businessProjectId!==submitted.businessProjectId)throw Error("Director binding changed");
+                                    const state=z.object({status:z.string(),ref:z.string().optional(),decisionRef:z.string().optional()}).parse(receipt.result);
+                                    if(!["waiting","active"].includes(state.status))return state.status==="committed"&&!state.decisionRef?{status:"unconfirmed"}:state;
+                                    await new Promise(r=>setTimeout(r,100));
+                                }
+                                return {status:"pending"};
+                            }finally{if(progress)progress.commitInProgress=false;}
+                        }}),
+                        script_candidate_revise:tool({description:"主会话可主动修正有原文依据的专业分析错误、补充遗漏与解释；明确采用候选须使用 candidate_apply，不以本工具替代创作决定；不得改变原作事实、作者约束或已生效创作决定。普通问答无有效变化不提交。提供当前 N 父版及对象级局部 patches，程序合成完整专业分析；返回确定性提交状态。",inputSchema:z.object({expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/),patches:z.array(scriptPatchSchema).min(1).max(50)}).strict(),providerOptions:namespace,execute:async({expectedKnowledge,patches})=>{
                             await this.mainWrite(run,signal);
                             const base=await this.knowledgeRead(run.projectId,expectedKnowledge);
                             if(base.status!=="available")throw Error("knowledge parent unavailable");
@@ -668,7 +717,7 @@ export class DirectorTextRuns {
             }:{};
             const agent = new ToolLoopAgent({
                 model: createOpenAI({ baseURL: baseURL.replace(/\/$/, ""), apiKey }).responses(run.model),
-                instructions: "你是当前作品的" + config.title + "（" + config.domain + "）。自动接续当前专业会话。上下文中已包含当前版本的 Skill 或原文工具结果时直接使用，不要重复调用；缺失或版本变化时才读取相应工具。正式任务只暂存；"+(run.role==="script"?"交互主会话可自主维护有证据支持的职责内专业分析，普通讨论无有效变化不写；创作探索与生效决定分离，不擅改原作、作者约束或创作决定。主动发现问题、解释依据与反证、给出建议，关键不确定时询问。":"交互主会话仅在用户明确要求保存或修订时使用受控专业提交工具。")+"Side Talk 不写权威知识。工具返回未确认、暂存或待处理时不得声称已保存。当前作品已由宿主绑定。" + (skill.agentsMarkdown?"\n"+skill.agentsMarkdown:"") + (run.interactive?"\n自然地与用户聊天；初始化信息是快照，工作进度和知识按需查询。用户消息 @N@版本:对象、@S@1、@MD-文档@版本、@WK-整数@版本、@CP-整数@版本 是固定引用，必须按该版本读取；历史只读，修订前重新查询最新父版，冲突请说明。"+"仅按用户明确要求创建独立文本草稿、调整画布布局、按明确节点 ID 删除画布视图或呈现已保存成果；普通讨论不修改权威数据；剧本 Agent 可自主创建独立持久工作/候选，使用 professional_work_save，不用临时画布草稿代替。":(run.execution?"\n本次正式剧本任务必须调用 script_candidate_stage 提交完整结构化 N 候选。该工具只暂存；最终是否保存以系统回执为准。完成后用自然语言汇报，不要输出机器 JSON 代替工具交付。":"\n仅完成本次正式专业任务，遵守输出契约。")),
+                instructions: "你是当前作品的" + config.title + "（" + config.domain + "）。自动接续当前专业会话。上下文中已包含当前版本的 Skill 或原文工具结果时直接使用，不要重复调用；缺失或版本变化时才读取相应工具。正式任务只暂存；"+(run.role==="script"?"交互主会话可自主维护有证据支持的职责内专业分析，普通讨论无有效变化不写；创作探索与生效决定分离，不擅改原作、作者约束或创作决定。主动发现问题、解释依据与反证、给出建议，关键不确定时询问。":"交互主会话仅在用户明确要求保存或修订时使用受控专业提交工具。")+"Side Talk 不写权威知识。工具返回未确认、暂存或待处理时不得声称已保存。当前作品已由宿主绑定。" + (skill.agentsMarkdown?"\n"+skill.agentsMarkdown:"") + (run.interactive?"\n自然地与用户聊天；初始化信息是快照，工作进度和知识按需查询。用户消息 @N@版本:对象、@S@1、@MD-文档@版本、@WK-整数@版本、@CP-整数@版本 是固定引用，必须按该版本读取；历史只读，修订前重新查询最新父版，冲突请说明。"+"仅按用户明确要求创建独立文本草稿、调整画布布局、按明确节点 ID 删除画布视图或呈现已保存成果；普通讨论不修改权威数据；剧本 Agent 可自主创建独立持久工作/候选，使用 professional_work_save，不用临时画布草稿代替。明确采用候选时主会话使用 candidate_apply，固定可见版本；偏好不采用。Side Talk 仅可把精确引用、目标及必要依据转交主会话，不能应用。":(run.execution?"\n本次正式剧本任务必须调用 script_candidate_stage 提交完整结构化 N 候选。该工具只暂存；最终是否保存以系统回执为准。完成后用自然语言汇报，不要输出机器 JSON 代替工具交付。":"\n仅完成本次正式专业任务，遵守输出契约。")),
                 tools: { [config.skillTool]: tool({
                     description: "读取当前角色的专业 Skill；只读专业知识。",
                     inputSchema: z.object({ file: z.literal("SKILL.md") }),
@@ -704,7 +753,7 @@ export class DirectorTextRuns {
                 if(event.type==="tool-call"){
                     const item:LiveItem={id:event.toolCallId,role:"tool",toolName:event.toolName,text:"调用 "+event.toolName,toolInput:event.input,status:"running"};
                     liveTools.push(item);
-                    if(progress){progress.items.push(item);progress.activity=({script_skill:"读取专业方法",script_source:"核对剧本原文",knowledge_catalog:"查询知识目录",knowledge_read:"读取专业资料",script_candidate_stage:"校验并暂存剧本分析",script_candidate_revise:"修订并提交剧本成果",knowledge_document_save:"保存专业文档",professional_work_save:"保存专业工作成果",script_present:"呈现已保存成果"} as Record<string,string>)[event.toolName]??("正在调用 "+event.toolName);track(operationTargets(event.toolName,event.input));}
+                    if(progress){progress.items.push(item);progress.activity=({script_skill:"读取专业方法",script_source:"核对剧本原文",knowledge_catalog:"查询知识目录",knowledge_read:"读取专业资料",script_candidate_stage:"校验并暂存剧本分析",script_candidate_revise:"修订并提交剧本成果",knowledge_document_save:"保存专业文档",professional_work_save:"保存专业工作成果",candidate_apply:"应用创作决定",creative_decision_read:"读取创作决定",script_present:"呈现已保存成果"} as Record<string,string>)[event.toolName]??("正在调用 "+event.toolName);track(operationTargets(event.toolName,event.input));}
                 }else if(event.type==="tool-result"){
                     const item=liveTools.find(x=>x.id===event.toolCallId);
                     if(item){item.status="done";const encoded=JSON.stringify(event.output);item.toolOutput=encoded&&encoded.length>16000?{truncated:true,preview:encoded.slice(0,16000)}:event.output;}

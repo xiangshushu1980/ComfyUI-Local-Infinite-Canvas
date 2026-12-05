@@ -2,13 +2,14 @@
 // This adapter has no model credentials and never writes domain objects.
 import {createHash} from "node:crypto";
 import {z} from "zod";
+import {creativeDecisionInput} from "../director-domain/knowledge-documents.js";
 import {scriptCandidateSchema} from "../director-domain/script-knowledge.js";
 
 export const textRole=z.enum(["script","entity","director"]);
 export type TextRole=z.infer<typeof textRole>;
 export const textParameters=z.object({role:textRole,groupId:z.string().min(1),model:z.enum(["gpt-6-luna","gpt-6.1-terra"]),prompt:z.string().trim().min(1).max(14000)}).strict();
 export type TextParameters=z.infer<typeof textParameters>;
-export const interactiveRevisionSchema=z.object({threadId:z.string().uuid(),runId:z.string().uuid(),skillSha:z.string().regex(/^[a-f0-9]{64}$/),candidate:scriptCandidateSchema}).strict();
+export const interactiveRevisionSchema=z.object({threadId:z.string().uuid(),runId:z.string().uuid(),skillSha:z.string().regex(/^[a-f0-9]{64}$/),candidate:scriptCandidateSchema,decision:creativeDecisionInput.optional()}).strict();
 export const frozenTextParameters=textParameters.extend({interactiveRevision:interactiveRevisionSchema.optional(),sourceSha:z.string().regex(/^[a-f0-9]{64}$/).optional(),expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/).nullable().optional()}).strict();
 export type FrozenTextParameters=z.infer<typeof frozenTextParameters>;
 export type TextJob=FrozenTextParameters & {scriptSource?:{ref:"S@1";sha256:string;text:string};canvasId:string;projectId:string;taskId:string;attemptId:string;requestSha:string};

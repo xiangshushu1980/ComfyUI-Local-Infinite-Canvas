@@ -127,14 +127,15 @@ export function readProfessionalDraft(projectId:string,threadId:string){return l
 export function writeProfessionalDraft(projectId:string,threadId:string,text:string){
  if(text)localStorage.setItem(draftKey(projectId,threadId),text);else localStorage.removeItem(draftKey(projectId,threadId));
 }
-export async function openNodeQuestion(projectId:string,refs:string[]){
+export async function openNodeQuestion(projectId:string,refs:string[],intent?:"adopt"){
  if(store.getState().projectId!==projectId||!refs.length)return;
  let main=store.getState().agents.find(a=>a.role==="script"&&!a.parentThreadId&&!a.archived);
  if(!main)main=await spawnProfessionalAgent(projectId,"script");
  if(!main)throw Error("主会话未确认");
  const existing=readProfessionalDraft(projectId,main.threadId);
  const additions=[...new Set(refs)].map(r=>"@"+r).filter(r=>!existing.split(/\s+/).includes(r));
- const draft=existing+(existing&&!/\s$/.test(existing)?" ":"")+additions.join(" ")+(additions.length?" ":"");
+ if(intent==="adopt"&&(refs.length!==1||!/^CP-[1-9][0-9]*@[1-9][0-9]*$/.test(refs[0])))throw Error("需要精确候选版本");
+ const draft=intent==="adopt"?"采用 @"+refs[0]+(existing.trim()?"\n"+existing:""):existing+(existing&&!/\s$/.test(existing)?" ":"")+additions.join(" ")+(additions.length?" ":"");
  writeProfessionalDraft(projectId,main.threadId,draft);
  await openProfessionalAgent(main);
  window.dispatchEvent(new CustomEvent("canvas-lab:professional-draft",{detail:{projectId,threadId:main.threadId,text:draft}}));
