@@ -4,7 +4,7 @@ import {applyOps} from "../../packages/shared/src/canvas/ops/apply.js";
 import type {CanvasSnapshot} from "@infinite-canvas/plugin-sdk";
 import {projectDocument} from "./src/document-projection.js";
 import {projectionIdentity,projectionDataChanged} from "../../packages/shared/src/canvas/ops/projection.js";
-import {projectScript,type ScriptKnowledge} from "./src/script-projection.js";
+import {projectScript,scriptSemanticTerms,sceneSourceTime,type ScriptKnowledge} from "./src/script-projection.js";
 const key=(x:string)=>"war170-script-"+x;
 const source={id:"source",type:"text",title:"S@1",position:{x:0,y:0},width:300,height:200,metadata:{content:"原文",war170SourceSha:"a".repeat(64)}};
 const initial={projectId:"fixture",revision:0,nodes:[source],connections:[],selection:{nodeIds:[],connectionId:null},viewport:{x:0,y:0,k:1},canUndo:false,canRedo:false} as CanvasSnapshot;
@@ -51,7 +51,7 @@ test("E1c-3 preserves user group and rejects collisions",()=>{
     assert.throws(()=>projectScript(collision,"source",k),/冲突/);
 });
 
-test("R4 summary, expanded related projection, history, absent object and binding protection",()=>{
+test("R4 summary, expanded related projection, history, remove absent views and binding protection",()=>{
     const summary=apply(initial,projectScript(initial,"source",k,"existing"));
     assert.equal(summary.nodes.length,2);
     const expanded=apply(summary,projectScript(summary,"source",k,"related"));
@@ -59,9 +59,9 @@ test("R4 summary, expanded related projection, history, absent object and bindin
     assert.equal(projectScript(expanded,"source",k).length,0);
     const nextKnowledge={...k,ref:"N@3",candidate:{...k.candidate,chapters:[k.candidate.chapters[0]],scenes:k.candidate.scenes.slice(0,2)}};
     const next=apply(expanded,projectScript(expanded,"source",nextKnowledge,"existing"));
-    assert.equal(next.nodes.length,8);
-    assert.equal(next.nodes.find(n=>n.id===key("SC4"))?.metadata?.projectionStatus,"absent");
-    const previous=apply(next,projectScript(next,"source",k,"existing","N@3"));
+    assert.equal(next.nodes.length,5);
+    assert.equal(next.nodes.find(n=>n.id===key("SC4")),undefined);
+    const previous=apply(next,projectScript(next,"source",k,"related","N@3"));
     assert.equal(previous.nodes.find(n=>n.id===key("SC4"))?.metadata?.projectionStatus,"present");
     assert.equal(previous.nodes.find(n=>n.id===key("overall"))?.metadata?.projectionLatest,"N@3");
     assert.equal(new Set(previous.nodes.map(projectionIdentity).filter(Boolean)).size,7);
@@ -120,4 +120,32 @@ test("R1 migrates only legacy auto groups, preserves user edges and layouts afte
  const keep=apply(userLinked,projectScript(userLinked,"source",k));
  assert.ok(keep.nodes.some(n=>n.id===key("group-C1")));
  assert.ok(keep.connections.some(e=>e.id==="group-link"));
+});
+
+test("R2 every selected version has only its valid refs, stale views and edges removed, source/doc unaffected",()=>{
+ const first=apply(initial,projectScript(initial,"source",k));
+ const doc={ref:"MD-note@1",sha256:"e".repeat(64),status:"working",owner:"script",title:"note",body:"# note"};
+ const both=apply(first,projectDocument(first,doc));
+ const newCh={...k.candidate.chapters[0],ref:"CH9",scenes:["SC9"]};
+ const newScene={...k.candidate.scenes[0],ref:"SC9",chapter:"CH9"};
+ const newer={...k,ref:"N@7",sha256:"c".repeat(64),candidate:{...k.candidate,chapters:[newCh],scenes:[newScene]}};
+ const current=apply(both,projectScript(both,"source",newer));
+ const refs=current.nodes.filter(n=>n.metadata?.war170Projection).map(n=>n.metadata?.war170Projection);
+ assert.deepEqual(refs,["overall","CH9","SC9"]);
+ assert.ok(current.nodes.filter(n=>n.metadata?.war170Projection).every(n=>n.metadata?.projectionVersion==="N@7"));
+ assert.equal(current.connections.filter(e=>e.kind==="business").length,3);
+ assert.ok(current.nodes.some(n=>n.id==="war170-document-MD-note"));
+ const old=apply(current,projectScript(current,"source",k,"related","N@7"));
+ assert.equal(old.nodes.filter(n=>n.metadata?.war170Projection).length,7);
+ assert.ok(old.nodes.filter(n=>n.metadata?.war170Projection).every(n=>n.metadata?.projectionVersion==="N@2"&&n.metadata?.projectionStatus==="present"));
+ assert.equal(old.connections.filter(e=>e.kind==="business").length,7);
+});
+test("R2 semantic terms derive only from explicit scene metadata, time header and source hints",()=>{
+ const scene={...k.candidate.scenes[0],location:"咖啡馆，窗边",seconds:20,evidence:[{quote:"- SC1 咖啡馆/傍晚/20秒：林雨坐在窗边。",start:0,end:25}]};
+ const knowledge={...k,candidate:{...k.candidate,scenes:[scene],events:[{ref:"EV1",kind:"fact",text:"交信",scene:scene.ref,causes:[]}]}};
+ const hints=[{kind:"person" as const,text:"林雨"}];
+ const terms=scriptSemanticTerms(knowledge,hints);
+ assert.equal(sceneSourceTime(scene.evidence),"傍晚");
+ for(const term of [{kind:"person",text:"林雨"},{kind:"location",text:"咖啡馆"},{kind:"time",text:"傍晚"},{kind:"time",text:"20 秒"},{kind:"event",text:"EV1"}])assert.ok(terms.some(t=>t.kind===term.kind&&t.text===term.text));
+ assert.equal(sceneSourceTime([{quote:"没有明确时间",start:0,end:7}]),"");
 });

@@ -3,7 +3,7 @@
 import {useEffect,useRef,useState} from "react";
 import type {PluginContext,CanvasSessionCapability,CapabilityHandle} from "@infinite-canvas/plugin-sdk";
 import {canvasSession,canvasFocusNode} from "@infinite-canvas/plugin-sdk/builtin";
-import {projectScript,scriptProjectionId,type ScriptKnowledge,type PresentationScope,type ScriptRange,rangeAfterAction,collapsedScriptIds} from "./script-projection";
+import {projectScript,scriptProjectionId,type ScriptKnowledge,type PresentationScope,type ScriptRange,rangeAfterAction,collapsedScriptIds,layoutVersion,scriptSemanticTerms,type SemanticTerm} from "./script-projection";
 import {projectDocument,documentIdOf,type DocumentKnowledge} from "./document-projection";
 import {connectionKey,directorConnection,localEndpoint} from "./client";
 type Authority="owner"|"reviewer";
@@ -45,21 +45,27 @@ export async function presentScript(ctx:PluginContext,c:CapabilityHandle<CanvasS
     }
     const src=sources[0],summary=snap.nodes.find(n=>n.id===scriptProjectionId("overall"));
     // The summary, not the source or model run, is the durable presentation cursor.
-    if(input.mode==="auto"&&!prefix.length&&summary?.metadata?.projectionAppliedLatest===ref+":"+k.sha256&&(summary?.metadata?.scriptLayout==="right-v1"||summary?.metadata?.projectionVersion!==ref)){await c.flush(undefined);return {status:"presented",ref,ops:0};}
+    if(input.mode==="auto"&&!prefix.length&&summary?.metadata?.projectionAppliedLatest===ref+":"+k.sha256&&summary?.metadata?.scriptLayout===layoutVersion){await c.flush(undefined);return {status:"presented",ref,ops:0};}
     const rangeKey="script-view-range:"+canvasId;
     const saved=await ctx.storage.get(rangeKey) as ScriptRange|undefined;
     const knowledge:ScriptKnowledge={ref:k.ref,sha256:k.sha256,status:k.status,candidate:k.body};
-    const legacyExpanded=!!summary?.metadata?.projectionExpanded;
-    let range:ScriptRange=saved&&typeof saved.chapters==="boolean"&&Array.isArray(saved.expanded)?saved:{chapters:legacyExpanded||snap.nodes.some(n=>k.body.chapters.some((c:any)=>c.ref===n.metadata?.war170Projection)),expanded:legacyExpanded?k.body.chapters.map((c:any)=>c.ref):k.body.chapters.filter((c:any)=>c.scenes.some((r:string)=>snap.nodes.some(n=>n.metadata?.war170Projection===r))).map((c:any)=>c.ref)};
+    const full:ScriptRange={chapters:true,expanded:knowledge.candidate.chapters.map(c=>c.ref)};
+    // Explicit collapsing is local to the current version; new versions and manual version selection expand fully.
+    const sameView=summary?.metadata?.projectionVersion===ref&&summary?.metadata?.scriptLayout===layoutVersion;
+    let range:ScriptRange=input.branch&&sameView&&saved&&typeof saved.chapters==="boolean"&&Array.isArray(saved.expanded)?saved:full;
+    const rawHints=await ctx.storage.get("script-semantic-terms:"+canvasId) as {sourceSha?:string;terms?:SemanticTerm[]}|undefined;
+    const hints=rawHints&&rawHints.sourceSha===s.sha256&&Array.isArray(rawHints.terms)?rawHints.terms.filter(t=>["person","location","time","event"].includes(t.kind)&&typeof t.text==="string"&&t.text.trim()&&t.text.length<=100&&s.text.includes(t.text)):[];
+    const terms=scriptSemanticTerms(knowledge,hints);
+    if(JSON.stringify(src.metadata?.scriptSemanticTerms)!==JSON.stringify(terms))prefix.push({type:"update_node",id:src.id,metadata:{scriptSemanticTerms:terms}});
     if(input.branch){
-        range=rangeAfterAction(range,input.branch,knowledge);
+        range=input.branch.ref==="overall"&&input.branch.action==="expand"?full:rangeAfterAction(range,input.branch,knowledge);
         if(input.branch.action==="collapse"){
             const ids=collapsedScriptIds(snap,knowledge,range);
             if(ids.length){prefix.push({type:"delete_node",ids});snap={...snap,nodes:snap.nodes.filter(n=>!ids.includes(n.id)).map(n=>n.metadata?.groupId&&ids.includes(n.metadata.groupId)?{...n,metadata:{...n.metadata,groupId:undefined}}:n),connections:snap.connections.filter(e=>!ids.includes(e.fromNodeId)&&!ids.includes(e.toNodeId))};}
         }
     }else if(input.scope==="related")range={chapters:true,expanded:k.body.chapters.map((c:any)=>c.ref)};
     const scope=input.scope==="existing"?"existing":"related";
-    const ops=[...prefix,...projectScript(snap,src.id,knowledge,scope,latest?.ref??ref,range)];
+    const ops=[...prefix,...projectScript(snap,src.id,knowledge,scope,latest?.ref??ref,range,hints)];
     const cursor:Record<string,unknown>={projectionExpanded:range.chapters,scriptExpandedChapters:range.expanded};
     if(ref===latest?.ref&&summary?.metadata?.projectionAppliedLatest!==ref+":"+k.sha256)cursor.projectionAppliedLatest=ref+":"+k.sha256;
     if(summary?.metadata?.projectionExpanded!==range.chapters||JSON.stringify(summary?.metadata?.scriptExpandedChapters)!==JSON.stringify(range.expanded)||cursor.projectionAppliedLatest)ops.push({type:"update_node",id:scriptProjectionId("overall"),metadata:cursor});

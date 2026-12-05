@@ -57,3 +57,25 @@
 .cnv-md img {
     max-width: 100%;
 }
+
+/* Professional projection typography; generic Markdown rendering is unchanged. */
+.cnv-md-business { font-size: 15px; line-height: 1.65; padding: 13px 15px; }
+.cnv-md-business h1 { font-size: 1.55em; font-weight: 750; margin: .15em 0 .5em; }
+.cnv-md-business h2 { font-size: 1.2em; font-weight: 700; margin: .85em 0 .3em; border-bottom: 1px solid currentColor; padding-bottom: .22em; }
+.cnv-md-business h3 { font-size: 1.08em; font-weight: 700; }
+.cnv-md-business strong { font-weight: 750; }
+.cnv-md-business .cnv-semantic { font-weight: 650; padding: .05em .15em; border-radius: .23em; box-decoration-break: clone; }
+.cnv-md-business .cnv-semantic-person { color: #be185d; background: #ec489919; }
+.cnv-md-business .cnv-semantic-location { color: #1d4ed8; background: #3b82f619; }
+.cnv-md-business .cnv-semantic-time { color: #b45309; background: #f59e0b19; }
+.cnv-md-business .cnv-semantic-event { color: #047857; background: #10b98119; }
+.cnv-md-business .cnv-semantic-fact { color: #047857; }
+.cnv-md-business .cnv-semantic-inference { color: #7c3aed; }
+.cnv-md-business .cnv-semantic-unknown { color: #64748b; }
+.cnv-md-business .cnv-semantic-label { font-weight: 750; }
+.dark .cnv-md-business .cnv-semantic-person { color: #f9a8d4; }
+.dark .cnv-md-business .cnv-semantic-location { color: #93c5fd; }
+.dark .cnv-md-business .cnv-semantic-time { color: #fcd34d; }
+.dark .cnv-md-business .cnv-semantic-event,.dark .cnv-md-business .cnv-semantic-fact { color: #6ee7b7; }
+.dark .cnv-md-business .cnv-semantic-inference { color: #c4b5fd; }
+.dark .cnv-md-business .cnv-semantic-unknown { color: #cbd5e1; }

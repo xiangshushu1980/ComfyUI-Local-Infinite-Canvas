@@ -24,12 +24,43 @@ function loadMarked(): Promise<Marked> {
 // 解析结果按源码缓存(模块级):同一段 Markdown 只解析一次,重复渲染/重挂载都命中缓存,
 // 返回的是同一个字符串引用,配合下方「值不变不写 DOM」彻底避免图片被重新请求。
 const htmlCache = new Map<string, string>();
-function renderMarkdown(source: string): string {
+type SemanticTerm={kind:"person"|"location"|"time"|"event"|"label"|"fact"|"inference"|"unknown";text:string};
+const semanticLabels:SemanticTerm[]=[
+ {kind:"person",text:"人物："},{kind:"location",text:"地点："},{kind:"time",text:"时间："},{kind:"time",text:"时长："},
+ {kind:"event",text:"关键事件"},{kind:"event",text:"事件与因果"},{kind:"event",text:"事件："},{kind:"event",text:"转折："},
+ {kind:"fact",text:"事实"},{kind:"inference",text:"推断"},{kind:"unknown",text:"未知"},{kind:"unknown",text:"缺口"},
+ {kind:"label",text:"目标与冲突"},{kind:"label",text:"进入："},{kind:"label",text:"离开："},{kind:"label",text:"承接："},{kind:"label",text:"场次："},{kind:"label",text:"章节功能"}
+];
+function applySemanticStyle(html:string,terms:SemanticTerm[]){
+    if(!terms.length)return html;
+    const map=new Map(terms.filter(t=>typeof t.text==="string"&&t.text.trim()&&t.text.length<=100&&["person","location","time","event","label","fact","inference","unknown"].includes(t.kind)).map(t=>[t.text,t.kind]));
+    const sorted=[...map.keys()].sort((a,b)=>b.length-a.length);
+    if(!sorted.length)return html;
+    const escaped=sorted.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+    const pattern=new RegExp(escaped.join("|"),"g");
+    const template=document.createElement("template");template.innerHTML=html;
+    const walker=document.createTreeWalker(template.content,NodeFilter.SHOW_TEXT);
+    const texts:Text[]=[];while(walker.nextNode())texts.push(walker.currentNode as Text);
+    for(const node of texts){
+        if(node.parentElement?.closest("pre,code,script,style,a"))continue;
+        const source=node.data,matches=[...source.matchAll(pattern)];if(!matches.length)continue;
+        const fragment=document.createDocumentFragment();let offset=0;
+        for(const match of matches){
+            const at=match.index??0,word=match[0];
+            fragment.append(document.createTextNode(source.slice(offset,at)));
+            const span=document.createElement("span");span.className="cnv-semantic cnv-semantic-"+map.get(word);span.textContent=word;
+            fragment.append(span);offset=at+word.length;
+        }
+        fragment.append(document.createTextNode(source.slice(offset)));node.replaceWith(fragment);
+    }
+    return template.innerHTML;
+}
+function renderMarkdown(source: string,terms:SemanticTerm[]=[]): string {
     if (!marked) return "";
-    const key = source;
+    const key = JSON.stringify([source,terms]);
     let out = htmlCache.get(key);
     if (out === undefined) {
-        out = marked.parse(key);
+        out = applySemanticStyle(marked.parse(source),terms);
         htmlCache.set(key, out);
     }
     return out;
@@ -53,7 +84,10 @@ export function MarkdownPreview({ ctx, sourceOverride }: CanvasNodeContentProps 
     }, []);
 
     const source = sourceOverride ?? ((ctx.node.metadata?.content as string | undefined) || "");
-    const html = renderMarkdown(source);
+    const managed=typeof ctx.node.metadata?.businessProjection==="string"||typeof ctx.node.metadata?.war170Projection==="string"||ctx.node.metadata?.war170ScriptRole==="source";
+    const raw=ctx.node.metadata?.scriptSemanticTerms;
+    const terms=managed?[...semanticLabels,...(Array.isArray(raw)?raw.filter(t=>t&&typeof t==="object"&&typeof t.text==="string"&&typeof t.kind==="string") as SemanticTerm[]:[])]:[];
+    const html = renderMarkdown(source,terms);
 
     useEffect(() => {
         const el = ref.current;
@@ -62,7 +96,7 @@ export function MarkdownPreview({ ctx, sourceOverride }: CanvasNodeContentProps 
         lastHtml.current = html;
     }, [html]);
 
-    return <div ref={ref} className="cnv-md" data-canvas-no-zoom onWheel={(e) => e.stopPropagation()} style={{ height: "100%", width: "100%", color: ctx.theme.node.text }} />;
+    return <div ref={ref} className={"cnv-md"+(managed?" cnv-md-business":"")} data-canvas-no-zoom onWheel={(e) => e.stopPropagation()} style={{ height: "100%", width: "100%", color: ctx.theme.node.text }} />;
 }
 
 export function MarkdownEditor({ ctx }: CanvasNodeContentProps) {

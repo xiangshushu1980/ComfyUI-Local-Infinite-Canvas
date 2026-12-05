@@ -1,5 +1,5 @@
 // 内容渲染节点:同一个节点按 metadata.format 渲染 HTML、Markdown 或 SVG,格式在编辑态顶部切换。
-import { FileCode } from "lucide-react";
+import { FileCode, FileText, BookOpen, Layers, Clapperboard, NotebookText } from "lucide-react";
 import type { CanvasNodeContentProps, CanvasNodeDefinition } from "@infinite-canvas/plugin-sdk";
 import { formatOf, formats, type Format } from "./format";
 import { RendererPanel } from "./panel";
@@ -41,6 +41,18 @@ function DocumentContent({ ctx }: CanvasNodeContentProps) {
         );
     }
     if (!content && format !== "svg") return <EmptyHint ctx={ctx} />;
+    const m=ctx.node.metadata;
+    const kind=m?.war170ScriptRole==="source"?"source":m?.scriptObjectKind==="overall"?"overall":m?.scriptObjectKind==="chapter"?"chapter":m?.scriptObjectKind==="scene"?"scene":typeof m?.businessProjection==="string"&&m.businessProjection.startsWith("document:")?"document":undefined;
+    const types={source:{name:"原文",color:"#64748b",Icon:FileText},overall:{name:"总览",color:"#8b5cf6",Icon:BookOpen},chapter:{name:"章节",color:"#2563eb",Icon:Layers},scene:{name:"场次",color:"#059669",Icon:Clapperboard},document:{name:"文档",color:"#d97706",Icon:NotebookText}} as const;
+    if(kind&&format==="markdown"){
+        const {name,color,Icon}=types[kind],ref=kind==="chapter"||kind==="scene"?String(m?.war170Projection??""):String(m?.projectionVersion??"");
+        return <div className="cnv-business-card" data-business-kind={kind} style={{display:"flex",flexDirection:"column",width:"100%",height:"100%",minHeight:0}}>
+            <div style={{display:"flex",alignItems:"center",gap:8,flex:"0 0 auto",padding:"9px 14px",borderBottom:"1px solid "+color+"60",background:color+"19",color:ctx.theme.node.text,fontSize:14,fontWeight:700}}>
+                <Icon size={18} style={{color,flexShrink:0}}/><span>{name}</span><span style={{fontSize:12,fontWeight:500,opacity:.75,marginLeft:"auto"}}>{ref}</span>
+            </div>
+            <div style={{flex:"1 1 auto",minHeight:0,overflow:"hidden"}}><MarkdownPreview ctx={ctx}/></div>
+        </div>;
+    }
     return format === "html" ? <HtmlPreview ctx={ctx} /> : format === "markdown" ? <MarkdownPreview ctx={ctx} /> : <SvgPreview ctx={ctx} />;
 }
 
