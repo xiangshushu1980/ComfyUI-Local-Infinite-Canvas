@@ -13,7 +13,7 @@ export const professionalAgentRoles={
 export type ProfessionalAgent={
     projectId:string;threadId:string;runId:string;role:ProfessionalRole;parentThreadId?:string;
     title?:string;archived?:boolean;model:string;groupId:string;status:"idle"|"running"|"completed"|"failed"|"interrupted";
-    operationStatus?:"working";operationTargets?:string[];focusTarget?:string;activity?:string;error?:string;liveItems?:AgentChatItem[];startedAt:number;finishedAt?:number;
+    canStop?:boolean;responsibilities?:{ref:string;label:string;target:string}[];operationStatus?:"working";operationTargets?:string[];focusTarget?:string;activity?:string;error?:string;liveItems?:AgentChatItem[];startedAt:number;finishedAt?:number;
 };
 type State={projectId:string;available:boolean;agents:ProfessionalAgent[];pending:string[];error:string;};
 export const useProfessionalAgentStore=create<State>(()=>({projectId:"",available:false,agents:[],pending:[],error:""}));
@@ -23,6 +23,7 @@ const errors:Record<string,string>={
     MAIN_THREAD_REQUIRED:"请从当前主对话开启 Side Talk。",
     ARCHIVED_THREAD:"这段历史对话已归档。",
     DELIVERY_PENDING:"专业任务成果尚未确认保存，请稍后再管理对话。",
+    RUN_NOT_STOPPABLE:"当前执行已结束或不可停止。",
     THREAD_BUSY:"该 Agent 正在工作，请等待或开启 Side Talk。",
     TEXT_SLOTS_BUSY:"当前执行槽已满，可稍后发送。",
     ROLE_SKILL_UNAVAILABLE:"该角色尚未配置 Skill。",
@@ -103,4 +104,10 @@ export async function manageProfessionalConversation(agent:ProfessionalAgent,act
         return result;
     }catch(error){if(store.getState().projectId===agent.projectId)store.setState({error:error instanceof Error?error.message:"会话管理未确认"});throw error;}
     finally{if(store.getState().projectId===agent.projectId)store.setState(s=>({pending:s.pending.filter(x=>x!==agent.threadId)}));}
+}
+
+export async function stopProfessionalAgent(agent:ProfessionalAgent){
+    if(store.getState().projectId!==agent.projectId||!agent.canStop)return;
+    try{await request(base+"/stop",{projectId:agent.projectId,threadId:agent.threadId,expectedRunId:agent.runId});await refreshProfessionalAgents(agent.projectId);}
+    catch(error){if(store.getState().projectId===agent.projectId)store.setState({error:error instanceof Error?error.message:"停止未确认"});}
 }

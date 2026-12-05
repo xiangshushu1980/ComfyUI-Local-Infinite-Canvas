@@ -17,7 +17,21 @@ export type ScriptKnowledge=Knowledge;
 export const scriptProjectionId=(ref:string)=>"war170-script-"+ref;
 const key=scriptProjectionId;
 export type PresentationScope="summary"|"existing"|"related";
-export function projectScript(snapshot:CanvasSnapshot,sourceNodeId:string,knowledge:Knowledge,scope:PresentationScope="related",latestRef=knowledge.ref):Op[]{
+export type ScriptRange={chapters:boolean;expanded:string[]};
+export function rangeAfterAction(range:ScriptRange,action:{ref:string;action:"expand"|"collapse"},k:Knowledge):ScriptRange{
+    if(action.ref==="overall")return action.action==="expand"?{...range,chapters:true}:{chapters:false,expanded:[]};
+    if(!k.candidate.chapters.some(c=>c.ref===action.ref))throw Error("章引用不存在");
+    return {chapters:true,expanded:action.action==="expand"?[...new Set([...range.expanded,action.ref])]:range.expanded.filter(r=>r!==action.ref)};
+}
+export function collapsedScriptIds(snapshot:CanvasSnapshot,k:Knowledge,range:ScriptRange){
+    return snapshot.nodes.filter(n=>{
+        const ref=n.metadata?.war170Projection,group=n.metadata?.war170ProjectionGroup;
+        if(!range.chapters)return (typeof ref==="string"&&ref!=="overall")||typeof group==="string";
+        const chapter=k.candidate.scenes.find(s=>s.ref===ref)?.chapter??n.metadata?.scriptChapterRef;
+        return typeof chapter==="string"&&!range.expanded.includes(chapter)||typeof group==="string"&&!range.expanded.includes(group);
+    }).map(n=>n.id);
+}
+export function projectScript(snapshot:CanvasSnapshot,sourceNodeId:string,knowledge:Knowledge,scope:PresentationScope="related",latestRef=knowledge.ref,range?:ScriptRange):Op[]{
     const nodes=new Map(snapshot.nodes.map(n=>[n.id,n]));
     const source=nodes.get(sourceNodeId);if(!source)throw Error("找不到原文节点");
     const k=knowledge.candidate,ops:Op[]=[];
@@ -29,16 +43,22 @@ export function projectScript(snapshot:CanvasSnapshot,sourceNodeId:string,knowle
     function card(ref:string,title:string,content:string,dx:number,dy:number){
         const id=key(ref),old=nodes.get(id);
         rendered.add(id);
+        if(range&&ref!=="overall"){
+            const ch=k.chapters.find(c=>c.ref===ref);
+            const sc=k.scenes.find(s=>s.ref===ref);
+            if(!range.chapters||sc&&!range.expanded.includes(sc.chapter))return;
+            if(!ch&&!sc)return;
+        }
         if(ref!=="overall"&&(scope==="summary"||scope==="existing")&&!old)return;
         if(ref!=="overall"&&scope==="summary")return;
-        const metadata={businessProjection:"script:"+ref,projectionVersion:knowledge.ref,projectionLatest:latestRef,projectionStatus:"present",projectionOwner:"script",content,format:"markdown",status:"success" as const,war170Projection:ref,war170Knowledge:knowledge.ref,war170Source:"S@1",war170KnowledgeSha:knowledge.sha256,war170KnowledgeStatus:knowledge.status??"candidate"};
+        const metadata={scriptChapterRef:k.scenes.find(s=>s.ref===ref)?.chapter??null,businessProjection:"script:"+ref,projectionVersion:knowledge.ref,projectionLatest:latestRef,projectionStatus:"present",projectionOwner:"script",content,format:"markdown",status:"success" as const,war170Projection:ref,war170Knowledge:knowledge.ref,war170Source:"S@1",war170KnowledgeSha:knowledge.sha256,war170KnowledgeStatus:knowledge.status??"candidate"};
         if(old){
             if(old.metadata?.war170Projection!==ref)throw Error("投影标识冲突");
             if(old.metadata?.businessProjection!==metadata.businessProjection||old.metadata?.projectionStatus!==metadata.projectionStatus||old.metadata?.projectionLatest!==latestRef||old.metadata?.content!==content||old.title!==title||old.metadata?.war170Knowledge!==knowledge.ref||old.metadata?.war170KnowledgeSha!==knowledge.sha256||old.metadata?.war170KnowledgeStatus!==metadata.war170KnowledgeStatus)ops.push({type:"update_node",id,patch:{title},metadata});
         }else ops.push({type:"add_node",node:{id,type:"multi-format-renderer:document",title,position:{x:x+dx,y:y+dy},width:420,height:350,metadata}});
     }
     const claims=(a:{ref:string;kind:string;text:string}[])=>a.map(e=>"- "+e.ref+" · "+e.kind+"："+e.text).join("\n");
-    card("overall","剧本分析 · "+knowledge.ref+(historical?" · 历史":" · 最新"),["# 剧本分析成果",label+" · 未批准 · S@1 · "+knowledge.ref+(historical?"（历史）":"（最新）"),k.chapters.length+" 章 · "+k.scenes.length+" 场 · "+k.events.length+" 个事件", "## 主题",k.overall.theme.slice(0,240),"## 故事摘要",k.overall.story.slice(0,500),"选择节点工具栏版本，即可呈现或刷新关联节点。"].join("\n\n"),0,0);
+    card("overall","剧本分析 · "+knowledge.ref+(historical?" · 历史":" · 最新"),["# 剧本分析成果",label+" · 未批准 · S@1 · "+knowledge.ref+(historical?"（历史）":"（最新）"),k.chapters.length+" 章 · "+k.scenes.length+" 场 · "+k.events.length+" 个事件", "## 主题",k.overall.theme.slice(0,240),"## 故事摘要",k.overall.story.slice(0,500),"在工具栏展开章节；选择任意版本可恢复已展开范围。"].join("\n\n"),0,0);
     k.chapters.forEach((ch,i)=>{
         const cx=520+i*540;
         card(ch.ref,ch.ref+" · "+ch.title+" · "+knowledge.ref,"# "+ch.title+"\n\n"+ch.function+"\n\n"+ch.scenes.join(" · "),cx,0);
@@ -47,7 +67,7 @@ export function projectScript(snapshot:CanvasSnapshot,sourceNodeId:string,knowle
             card(ref,ref+" · "+s.title+" · "+knowledge.ref,["# "+s.title,s.location+" · "+s.seconds+" 秒 · "+knowledge.ref+" 未批准","## 目标与冲突",s.goal,s.conflict,"## 转折及状态",s.turn,"进入："+s.inState,"离开："+s.outState,"承接："+s.continuity,"## 事件与因果",claims(k.events.filter(e=>e.scene===ref)),...k.events.filter(e=>e.scene===ref&&e.causes.length).map(e=>e.ref+" 关联："+e.causes.join("、")),"## 揭示",claims(k.reveal.filter(e=>e.scene===ref)),"## 原文依据 S@1",...s.evidence.map(a=>"> "+a.quote+"\n\n范围 "+a.start+"–"+a.end)].join("\n\n"),cx,410+j*410);
         });
         const group=key("group-"+ch.ref),existingGroup=nodes.get(group);
-        if(scope!=="related")return;
+        if(scope!=="related"||range&&(!range.chapters||!range.expanded.includes(ch.ref)))return;
         const members=[key(ch.ref),...ch.scenes.map(key)].filter(id=>!nodes.get(id)?.metadata?.groupId||nodes.get(id)?.metadata?.groupId===group);
         if(existingGroup&&(existingGroup.type!=="group"||(existingGroup.metadata?.war170ProjectionGroup!==ch.ref&&!snapshot.nodes.some(n=>n.metadata?.groupId===group&&n.metadata?.war170Projection===ch.ref))))throw Error("分组标识冲突");
         if(!existingGroup&&members.length>=2){

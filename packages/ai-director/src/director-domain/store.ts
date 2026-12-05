@@ -16,6 +16,7 @@ import { resolveShort,type ShortScope,type ShortResult } from "./business-resolv
 import { evidenceSchema,validatePublicationHistory } from "./business-evidence-schema.js";
 import { evidence,registerBlocking } from "./business-evidence.js";
 import {scriptSource,validateScriptCandidate,type ScriptSource} from "./script-knowledge.js";
+import {professionalIdentitySchema,allocateProfessionalId,assignScriptIdentities,seedScriptIdentities,reserveProfessionalId} from "./professional-identities.js";
 import {scriptKnowledgeSchema} from "./script-knowledge-schema.js";
 import {knowledgeDocumentSchema,documentCommit,knowledgeRef,knowledgeRole,type DocumentCommit,type KnowledgeRole} from "./knowledge-documents.js";
 
@@ -130,7 +131,7 @@ export class DomainStore {
         try {
             if (this.readOnly) {
                 this.db.exec("PRAGMA query_only=ON; PRAGMA busy_timeout=5000;");
-                if (Number(this.db.prepare("PRAGMA user_version").get()?.user_version)!==13) throw Error("read-only Story requires current schema");
+                if (Number(this.db.prepare("PRAGMA user_version").get()?.user_version)!==14) throw Error("read-only Story requires current schema");
                 return;
             }
             this.db.exec("PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;");
@@ -145,7 +146,7 @@ export class DomainStore {
                 if (version >= 0 && version <= 6) this.db.exec(conflictScopeSchema);
                 if (version >= 0 && version <= 7) this.db.exec(takeReviewSchema);
                 if (version >= 0 && version <= 8) this.db.exec(realResourceSchema);
-                else if (version !== 9 && version !== 10 && version !== 11 && version !== 12 && version !== 13) throw new Error("unsupported domain schema version");
+                else if (version !== 9 && version !== 10 && version !== 11 && version !== 12 && version !== 13 && version !== 14) throw new Error("unsupported domain schema version");
                 if (version >= 0 && version <= 9) {
                     this.db.exec(shortSchema);
                     backfillShort(this.db,(projectId,objectId,versionId)=>this.readVersion({projectId,objectId,versionId}));
@@ -153,6 +154,7 @@ export class DomainStore {
                 if(version>=0&&version<=10){validatePublicationHistory(this.db);this.db.exec(evidenceSchema);}
                 if(version>=0&&version<=11)this.db.exec(scriptKnowledgeSchema);
                 if(version>=0&&version<=12)this.db.exec(knowledgeDocumentSchema);
+                if(version>=0&&version<=13)this.db.exec(professionalIdentitySchema);
             });
         } catch (e) { this.db.close(); throw e; }
     }
@@ -257,16 +259,24 @@ export class DomainStore {
         const expectedThread=threadId.slice(0,8)+"-"+threadId.slice(8,12)+"-4"+threadId.slice(13,16)+"-8"+threadId.slice(17,20)+"-"+threadId.slice(20,32);
         if(delivery.threadId!==expectedThread||delivery.runId!==attemptId)throw Error("script tool run mismatch");
         const candidate=validateScriptCandidate(source,delivery.candidate);
-        const blob=this.blobs.put(Buffer.from(JSON.stringify(candidate)));
         {
             this.binding(projectId,canvasId);
             const current=this.db.prepare("SELECT a.applicable,a.disputed,t.status FROM attempts a JOIN tasks t ON t.project_id=a.project_id AND t.id=a.task_id WHERE a.project_id=? AND a.id=?").get(projectId,attemptId);
             if(!current||current.applicable!==1||current.disputed!==0||current.status!=="succeeded")throw Error("stale script attempt");
             const prior=this.db.prepare("SELECT ordinal,sha256 FROM script_candidates WHERE project_id=? AND attempt_id=?").get(projectId,attemptId);
-            if(prior){if(prior.sha256!==blob.sha256)throw Error("candidate payload conflict");return {ref:"N@"+prior.ordinal,sha256:blob.sha256,approved:false as const};}
+            if(prior){const saved=this.readScriptCandidate(projectId,canvasId,"N@"+prior.ordinal);if(!saved||saved.sha256!==prior.sha256)throw Error("candidate payload conflict");return {ref:saved.ref,sha256:saved.sha256,approved:false as const};}
             const latest=this.db.prepare("SELECT coalesce(max(ordinal),0) AS ordinal FROM script_candidates WHERE project_id=?").get(projectId);
             const ordinal=Number(latest?.ordinal)+1;
             if((params.expectedKnowledge??null)!==(ordinal===1?null:"N@"+(ordinal-1)))throw Error("stale knowledge parent");
+            const parent=ordinal===1?null:this.readScriptCandidate(projectId,canvasId,"N@"+(ordinal-1))!.candidate;
+            // Seed old canonical numbers from immutable history before first allocation; no rewriting old blobs.
+            if(!this.db.prepare("SELECT 1 FROM professional_identity_counters WHERE project_id=? AND kind='script-seeded'").get(projectId)){
+                for(let i=1;i<ordinal;i++)seedScriptIdentities(this.db,projectId,this.readScriptCandidate(projectId,canvasId,"N@"+i)!.candidate);
+                this.db.prepare("INSERT INTO professional_identity_counters VALUES (?,?,0)").run(projectId,"script-seeded");
+            }
+            const assigned=validateScriptCandidate(source,assignScriptIdentities(candidate,parent,kind=>allocateProfessionalId(this.db,projectId,kind)));
+            const blob=this.blobs.put(Buffer.from(JSON.stringify(assigned)));
+
             this.db.prepare("INSERT INTO blobs(sha256,bytes) VALUES (?,?) ON CONFLICT(sha256) DO NOTHING").run(blob.sha256,blob.bytes);
             this.db.prepare("INSERT INTO script_candidates(project_id,ordinal,source_sha,attempt_id,sha256) VALUES (?,?,?,?,?)").run(projectId,ordinal,source.sha256,attemptId,blob.sha256);
             return {ref:"N@"+ordinal,sha256:blob.sha256,approved:false as const};
@@ -331,11 +341,23 @@ export class DomainStore {
                 if(prior.digest!==digest)throw Error("knowledge command conflict");
                 return this.readKnowledge(projectId,canvasId,prior.document_id+"@"+prior.ordinal)!;
             }
-            const doc=this.db.prepare("SELECT owner FROM knowledge_documents WHERE project_id=? AND id=?").get(projectId,v.documentId);
+            let documentId=v.documentId;
+            if(/^MD-New[A-Za-z0-9_-]*$/.test(documentId)){
+                if(v.expectedParent!==null)throw Error("new document requires empty parent");
+                if(!this.db.prepare("SELECT 1 FROM professional_identity_counters WHERE project_id=? AND kind='document-seeded'").get(projectId)){
+                    for(const row of this.db.prepare("SELECT id FROM knowledge_documents WHERE project_id=?").all(projectId)){
+                        const m=/^MD-([1-9][0-9]*)$/.exec(String(row.id));
+                        if(m&&Number(m[1])<=4294967295)reserveProfessionalId(this.db,projectId,"document",Number(m[1]));
+                    }
+                    this.db.prepare("INSERT INTO professional_identity_counters VALUES (?,?,0)").run(projectId,"document-seeded");
+                }
+                documentId="MD-"+allocateProfessionalId(this.db,projectId,"document");
+            }
+            const doc=this.db.prepare("SELECT owner FROM knowledge_documents WHERE project_id=? AND id=?").get(projectId,documentId);
             if(doc&&doc.owner!==actor)throw Error("knowledge owner mismatch");
-            const latest=this.db.prepare("SELECT max(ordinal) AS ordinal FROM knowledge_document_versions WHERE project_id=? AND document_id=?").get(projectId,v.documentId);
+            const latest=this.db.prepare("SELECT max(ordinal) AS ordinal FROM knowledge_document_versions WHERE project_id=? AND document_id=?").get(projectId,documentId);
             const ordinal=Number(latest?.ordinal??0)+1;
-            if(v.expectedParent!==(ordinal===1?null:v.documentId+"@"+(ordinal-1)))throw Error("stale knowledge document parent");
+            if(v.expectedParent!==(ordinal===1?null:documentId+"@"+(ordinal-1)))throw Error("stale knowledge document parent");
             for(const source of v.sources){
                 const data=this.readKnowledge(projectId,canvasId,source.ref);
                 if(!data||data.sha256!==source.sha256)throw Error("knowledge source mismatch");
@@ -346,10 +368,10 @@ export class DomainStore {
             }
             const blob=this.blobs.put(Buffer.from(v.markdown));
             this.db.prepare("INSERT INTO blobs(sha256,bytes) VALUES (?,?) ON CONFLICT(sha256) DO NOTHING").run(blob.sha256,blob.bytes);
-            this.db.prepare("INSERT INTO knowledge_documents(project_id,id,owner) VALUES (?,?,?) ON CONFLICT(project_id,id) DO NOTHING").run(projectId,v.documentId,actor);
-            this.db.prepare("INSERT INTO knowledge_document_versions VALUES (?,?,?,?,?,?,?,?)").run(projectId,v.documentId,ordinal,ordinal===1?null:ordinal-1,v.title,blob.sha256,JSON.stringify(v.sources),v.status);
-            this.db.prepare("INSERT INTO knowledge_document_commands VALUES (?,?,?,?,?)").run(projectId,v.commandId,digest,v.documentId,ordinal);
-            return this.readKnowledge(projectId,canvasId,v.documentId+"@"+ordinal)!;
+            this.db.prepare("INSERT INTO knowledge_documents(project_id,id,owner) VALUES (?,?,?) ON CONFLICT(project_id,id) DO NOTHING").run(projectId,documentId,actor);
+            this.db.prepare("INSERT INTO knowledge_document_versions VALUES (?,?,?,?,?,?,?,?)").run(projectId,documentId,ordinal,ordinal===1?null:ordinal-1,v.title,blob.sha256,JSON.stringify(v.sources),v.status);
+            this.db.prepare("INSERT INTO knowledge_document_commands VALUES (?,?,?,?,?)").run(projectId,v.commandId,digest,documentId,ordinal);
+            return this.readKnowledge(projectId,canvasId,documentId+"@"+ordinal)!;
         });
     }
     /** Trusted user command only. Stage verified bytes before CAS; orphan bytes are not accepted results. */

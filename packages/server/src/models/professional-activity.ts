@@ -9,8 +9,8 @@ export function operationTargets(name:string,input:unknown):string[]{
         else if(typeof r==="string"&&/^MD-[A-Za-z0-9_-]+(?:@[1-9][0-9]*)?$/.test(r))ids.push("document:"+r.replace(/@[1-9][0-9]*$/,""));
     };
     if(name==="script_source"||name==="script_candidate_stage")ids.push("source:S");
-    if(name==="script_candidate_revise")ids.push("script:overall");
-    if(name==="knowledge_read")ref(v?.ref);
+    if(name==="script_candidate_revise")for(const p of v?.patches??[]){if(p.kind==="overall")ids.push("script:overall");else if(typeof p.ref==="string")ids.push("script:"+p.ref);}
+    if(name==="knowledge_read"){if(typeof v?.object==="string"&&v.object!=="directory"&&v.object!=="overall"&&typeof v?.ref==="string"&&v.ref.startsWith("N@"))ids.push("script:"+v.object);else if(v?.object!=="directory")ref(v?.ref);}
     if(name==="knowledge_document_save")ref(v?.documentId);
     if(name==="script_present"){if(v?.ref)ref(v.ref);else ids.push("script:overall");}
     if(name==="canvas_get_nodes"||name==="canvas_get_state"){if(Array.isArray(v?.ids))ids.push(...v.ids);if(v?.groupId)ids.push(v.groupId);}

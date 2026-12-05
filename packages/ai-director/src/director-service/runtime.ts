@@ -22,6 +22,7 @@ import {executeLocalLens,verifyLocalLensEvidence} from "./blocking-local-executi
 import {verifyBlockingBundle,type BlockingIntent} from "./blocking-review.js";
 import {cameraWorkerSha,executeProfessionalFrame,verifyCameraEvidence,type CameraIntent,type CameraEvidenceRef} from "./professional-frame.js";
 import type { RoleBinding } from "../director-domain/authorized-store.js";
+import {validateScriptIdentityInputs} from "../director-domain/professional-identities.js";
 import {scriptAnalysisPrompt,validateScriptCandidate} from "../director-domain/script-knowledge.js";
 import {textParameters,frozenTextParameters,roleThreadId,NativeTextTerminalError,type TextExecutor,type TextParameters,type FrozenTextParameters} from "./professional-text.js";
 
@@ -913,7 +914,7 @@ export class DirectorRuntime {
                     try{
                         const delivery=output.scriptDelivery;
                         if(!delivery||delivery.role!=="script"||delivery.projectId!==p||delivery.canvasId!==s.canvasId||delivery.threadId!==output.threadId||delivery.runId!==output.runId||delivery.taskId!==m.taskId||delivery.attemptId!==a.attemptId||delivery.requestSha!==a.requestSha||delivery.sourceSha!==source.sha256||delivery.expectedParent!==(params.expectedKnowledge??null)||delivery.sha256!==hash(JSON.stringify(delivery.candidate))||!output.toolCalls.some(c=>(c as {file?:string}).file==="script_candidate_stage"))throw Error("script tool delivery binding mismatch");
-                        validateScriptCandidate(source,delivery.candidate);
+                        validateScriptIdentityInputs(validateScriptCandidate(source,delivery.candidate),params.expectedKnowledge?this.readScriptCandidate(params.expectedKnowledge)?.candidate??null:null);
                     }
                     catch{
                         this.#store.recordAdapterReceipt(this.#resource,{...a,outcome:"failed",externalId:output.runId,evidence:"invalid_script_candidate"});

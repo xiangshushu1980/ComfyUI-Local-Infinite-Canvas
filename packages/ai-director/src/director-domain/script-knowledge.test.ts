@@ -84,7 +84,7 @@ test("E1c V12 migration, Markdown authority, exact version and role/project boun
       assert.ok(catalog.entries.every(e=>!("body" in e)));
     }finally{store.close();}
     const checked=new DatabaseSync(join(root,"domain.sqlite"),{readOnly:true});
-    assert.equal(checked.prepare("PRAGMA user_version").get()?.user_version,13);
+    assert.equal(checked.prepare("PRAGMA user_version").get()?.user_version,14);
     assert.deepEqual(checked.prepare("SELECT * FROM script_sources").all(),before);
     assert.deepEqual(checked.prepare("PRAGMA foreign_key_check").all(),[]);checked.close();
     store=new DomainStore(root,{readOnly:true});
@@ -92,4 +92,37 @@ test("E1c V12 migration, Markdown authority, exact version and role/project boun
         assert.equal(store.readKnowledge("story","canvas","MD-script-notes@2")?.body,"# 修订");}
     finally{store.close();}
   }finally{rmSync(root,{recursive:true,force:true});}
+});
+
+test("ADC typed local patch preserves other objects and validates source",async()=>{
+ const {applyScriptPatch,scriptObjectView}=await import("./script-knowledge.js");
+ const old=validateScriptCandidate(source,candidate());
+ const updated=applyScriptPatch(source,old,[{kind:"scene",ref:"SC1",changes:{turn:"新转折"}}]);
+ assert.equal(updated.scenes[0].turn,"新转折");
+ assert.deepEqual(updated.chapters,old.chapters);assert.deepEqual(updated.events,old.events);
+ assert.equal(old.scenes[0].turn,"说话");
+ assert.deepEqual(scriptObjectView(updated,"SC1"),{kind:"scene",object:updated.scenes[0]});
+ assert.equal(scriptObjectView(updated,"SC99"),null);
+ assert.throws(()=>applyScriptPatch(source,old,[{kind:"scene",ref:"SC1",changes:{ref:"SC2"}}]));
+ assert.throws(()=>applyScriptPatch(source,old,[{kind:"event",ref:"E1",changes:{evidence:[]}}]),/fact requires/);
+});
+test("ADC project/type uint32 allocation, rollback, aliases and exhaustion",async()=>{
+ const {professionalIdentitySchema,allocateProfessionalId,reserveProfessionalId,assignScriptIdentities,UINT32_MAX}=await import("./professional-identities.js");
+ const db=new DatabaseSync(":memory:");
+ try{
+  db.exec("CREATE TABLE projects(id TEXT PRIMARY KEY); INSERT INTO projects VALUES ('a'),('b');"+professionalIdentitySchema);
+  const allocate=(kind:string)=>allocateProfessionalId(db,"a",kind);
+  const c=validateScriptCandidate(source,candidate());
+  const aliases=JSON.parse(JSON.stringify(c).replaceAll('"C1"','"NewC1"').replaceAll('"SC1"','"NewSC1"').replaceAll('"E1"','"NewE1"').replaceAll('"G1"','"NewG1"'));
+  db.exec("BEGIN");
+  const first=assignScriptIdentities(aliases,null,allocate);
+  assert.equal(first.chapters[0].ref,"CH1");assert.equal(first.scenes[0].ref,"SC1");assert.equal(first.events[0].ref,"EV1");
+  assert.deepEqual(first.chapters[0].scenes,["SC1"]);
+  db.exec("COMMIT");
+  assert.deepEqual(assignScriptIdentities(first,first,()=>{throw Error("unexpected allocation")}),first);
+  db.exec("BEGIN");assert.equal(allocate("scenes"),2);db.exec("ROLLBACK");
+  assert.equal(allocate("scenes"),2);assert.equal(allocateProfessionalId(db,"b","scenes"),1);
+  reserveProfessionalId(db,"a","events",UINT32_MAX);
+  assert.throws(()=>allocate("events"),/exhausted/);
+ }finally{db.close();}
 });

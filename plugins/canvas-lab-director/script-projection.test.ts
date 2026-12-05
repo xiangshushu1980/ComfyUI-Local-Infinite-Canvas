@@ -74,3 +74,23 @@ test("R4 summary, expanded related projection, history, absent object and bindin
     assert.equal(projectDocument(updated,doc2).length,0);
     assert.equal(apply(updated,[{type:"delete_node",ids:["war170-document-MD-note"]}]).nodes.length,updated.nodes.length-1);
 });
+
+test("D2 remembered range creates only requested chapter scenes and restores deletion",async()=>{
+ const {rangeAfterAction,collapsedScriptIds}=await import("./src/script-projection.js");
+ const none={chapters:false,expanded:[]};
+ const summary=apply(initial,projectScript(initial,"source",k,"related",k.ref,none));
+ assert.equal(summary.nodes.length,2);
+ const ch=rangeAfterAction(none,{ref:"overall",action:"expand"},k);
+ const chaptersOnly=apply(summary,projectScript(summary,"source",k,"related",k.ref,ch));
+ assert.equal(chaptersOnly.nodes.length,4);
+ const range=rangeAfterAction(ch,{ref:"C2",action:"expand"},k);
+ const expanded=apply(chaptersOnly,projectScript(chaptersOnly,"source",k,"related",k.ref,range));
+ assert.equal(expanded.nodes.length,7);assert.ok(!expanded.nodes.some(n=>n.id===key("SC1")));
+ const deleted=apply(expanded,[{type:"delete_node",ids:[key("SC3")]}]);
+ const restored=apply(deleted,projectScript(deleted,"source",k,"related",k.ref,range));
+ assert.ok(restored.nodes.some(n=>n.id===key("SC3")));
+ const collapsed=rangeAfterAction(range,{ref:"C2",action:"collapse"},k);
+ const ids=collapsedScriptIds(restored,k,collapsed);
+ const closed=apply(restored,[{type:"delete_node",ids}]);
+ assert.equal(apply(closed,projectScript(closed,"source",k,"related",k.ref,collapsed)).nodes.length,4);
+});

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Bot, GitBranch, LoaderCircle, Plus, Crosshair } from "lucide-react";
-import { openProfessionalAgent, professionalAgentRoles, refreshProfessionalAgents, resetProfessionalAgents, spawnProfessionalAgent, useProfessionalAgentStore, type ProfessionalAgent, type ProfessionalRole } from "@workbench/stores/use-professional-agent-store";
+import { Bot, GitBranch, LoaderCircle, Plus, Crosshair, Layers, Square } from "lucide-react";
+import { openProfessionalAgent, professionalAgentRoles, refreshProfessionalAgents, resetProfessionalAgents, spawnProfessionalAgent, stopProfessionalAgent, useProfessionalAgentStore, type ProfessionalAgent, type ProfessionalRole } from "@workbench/stores/use-professional-agent-store";
 import { useThemeStore } from "@workbench/stores/use-theme-store";
 import { canvasThemes } from "@workbench/lib/canvas-theme";
 import {projectionIdentity} from "@infinite-canvas/shared/canvas/ops/projection";
@@ -31,6 +31,10 @@ export function ProfessionalSpawnMenu({projectId,onClose}:{projectId:string;onCl
 }
 function AgentNPC({agent,all,nodes,expanded,onToggle,onFocus,notice}:{agent:ProfessionalAgent;all:ProfessionalAgent[];nodes:CanvasNodeData[];expanded:string[];onToggle:(id:string)=>void;onFocus:(id:string)=>void;notice?:Notice}){
     const targets=activeNodes(agent,nodes),shown=expanded.includes(agent.threadId),busy=working(agent);
+    const ownedShown=expanded.includes("owned:"+agent.threadId);
+    const actual=busy?(agent.operationTargets??[]):[];
+    const missing=actual.filter(r=>!targets.some(n=>n.id===r||projectionIdentity(n)===r||r==="source:S"&&n.metadata?.war170SourceRef==="S@1"));
+    const shortTarget=(r:string)=>r==="source:S"?"S@1":r.startsWith("script:")?r.slice(7):r.startsWith("document:")?r.slice(9):"未呈现的画布对象";
     const theme=canvasThemes[useThemeStore(s=>s.theme)];
     const pending=useProfessionalAgentStore(s=>s.pending.includes(agent.threadId));
     const meta=professionalAgentRoles[agent.role];
@@ -46,10 +50,16 @@ function AgentNPC({agent,all,nodes,expanded,onToggle,onFocus,notice}:{agent:Prof
                     <span className="mt-0.5 block truncate text-[11px] opacity-70" title={notice?.role===agent.role&&!branch&&!busy?notice.message:agent.error??activity}>{activity}</span>
                 </span>
             </button>
-            <button type="button" aria-label={(branch?"Side Talk":meta.title)+" 正在操作的节点"} title={targets.length?"显示 "+targets.length+" 个当前操作节点":"当前没有绑定操作节点"} className="px-1.5 hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-40" aria-pressed={shown} disabled={!targets.length} onClick={()=>onToggle(agent.threadId)}><Crosshair className="size-4" style={{color:shown?meta.color:undefined}}/></button>
+            <button type="button" aria-label={(branch?"Side Talk":meta.title)+" 正在操作的节点"} title={actual.length?"显示 "+actual.length+" 个当前操作对象":"当前没有绑定操作对象"} className="px-1.5 hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-40" aria-pressed={shown} disabled={!actual.length} onClick={()=>onToggle(agent.threadId)}><Crosshair className="size-4" style={{color:shown?meta.color:undefined}}/></button>
+            {!branch&&agent.role==="script"?<button type="button" aria-label="负责对象" title="查看剧本 Agent 负责对象" aria-pressed={ownedShown} className="px-1.5 hover:bg-black/5 dark:hover:bg-white/10" onClick={()=>onToggle("owned:"+agent.threadId)}><Layers className="size-4" style={{color:ownedShown?meta.color:undefined}}/></button>:null}
+            {busy?<button type="button" aria-label="停止当前轮" title={agent.canStop?"请求停止本轮":"当前未进入可停止阶段或正在结算"} disabled={!agent.canStop} className="px-1.5 disabled:opacity-40 hover:bg-black/5 dark:hover:bg-white/10" onClick={()=>void stopProfessionalAgent(agent)}><Square className="size-3"/></button>:null}
             {!branch?<button type="button" aria-label={"为"+meta.title+"开启 Side Talk"} title="开启 Side Talk" className="px-2 hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-50" disabled={pending} onClick={()=>void spawnProfessionalAgent(agent.projectId,agent.role,agent.threadId).catch(()=>{})}><Plus className="size-4"/></button>:null}
         </div>
-        {shown&&targets.length?<div className="mt-1 max-h-40 overflow-y-auto rounded-md border p-1 shadow-sm" style={{background:theme.node.panel,borderColor:theme.node.stroke,color:theme.node.text}}>{targets.map(n=><button key={n.id} type="button" title={n.title} className="block w-full truncate rounded px-2 py-1 text-left text-xs hover:bg-black/5 dark:hover:bg-white/10" onClick={()=>onFocus(n.id)}>{n.title}</button>)}</div>:null}
+        {shown&&actual.length?<div className="mt-1 max-h-40 overflow-y-auto rounded-md border p-1 shadow-sm" style={{background:theme.node.panel,borderColor:theme.node.stroke,color:theme.node.text}}>{targets.map(n=><button key={n.id} type="button" title={n.title} className="block w-full truncate rounded px-2 py-1 text-left text-xs hover:bg-black/5 dark:hover:bg-white/10" onClick={()=>onFocus(n.id)}>{n.title}</button>)}{missing.map((r,i)=><p key={r} className="px-2 py-1 text-xs opacity-70">{shortTarget(r)} · 未呈现</p>)}</div>:null}
+        {ownedShown?<div className="mt-1 max-h-48 overflow-y-auto rounded-md border p-1 shadow-sm" style={{background:theme.node.panel,borderColor:theme.node.stroke,color:theme.node.text}}>
+            <p className="px-2 py-1 text-xs font-semibold">负责对象</p>
+            {agent.responsibilities===undefined?<p className="px-2 py-1 text-xs">状态未确认</p>:agent.responsibilities.length===0?<p className="px-2 py-1 text-xs">尚无专业成果</p>:agent.responsibilities.map(o=>{const n=nodes.find(x=>projectionIdentity(x)===o.target);return <button key={o.target} className="block w-full truncate rounded px-2 py-1 text-left text-xs disabled:opacity-60" disabled={!n} onClick={()=>n&&onFocus(n.id)}>{o.ref} · {o.label}{!n?" · 未呈现":""}</button>;})}
+        </div>:null}
         {branches.map(b=><AgentNPC key={b.threadId} agent={b} all={all} nodes={nodes} expanded={expanded} onToggle={onToggle} onFocus={onFocus}/>)}
     </div>;
 }
@@ -72,8 +82,9 @@ export function ProfessionalAgentLayer({projectId,nodes,viewport,size,onFocus}:L
     useEffect(()=>{
         if(notice&&agents.some(a=>a.role===notice.role&&!a.parentThreadId&&working(a)))setNotice(undefined);
     },[agents,notice]);
-    useEffect(()=>{setExpanded(v=>v.filter(id=>agents.some(a=>a.threadId===id&&working(a))));},[agents]);
+    useEffect(()=>{setExpanded(v=>v.filter(id=>agents.some(a=>id==="owned:"+a.threadId||a.threadId===id&&working(a))));},[agents]);
     const current=agents.filter(a=>!a.archived);
+    const highlighted=current.flatMap(a=>expanded.includes("owned:"+a.threadId)?nodes.filter(n=>a.responsibilities?.some(o=>o.target===projectionIdentity(n))).map(n=>({a,n})):[]);
     const placements=current.flatMap(a=>{
         const targets=activeNodes(a,nodes);
         const anchor=targets.find(n=>n.id===a.focusTarget||projectionIdentity(n)===a.focusTarget)??targets[0];
@@ -92,6 +103,7 @@ export function ProfessionalAgentLayer({projectId,nodes,viewport,size,onFocus}:L
     if(!current.length&&!error&&!notice)return null;
     return <div className="absolute inset-0 z-40 pointer-events-none" aria-label="Agent 活动层">
         {current.filter(a=>expanded.includes(a.threadId)).flatMap(a=>activeNodes(a,nodes).map(n=><div key={a.threadId+":"+n.id} data-agent-target={n.id} className="absolute rounded-md border-2 pointer-events-none" style={{left:viewport.x+n.position.x*viewport.k-4,top:viewport.y+n.position.y*viewport.k-4,width:n.width*viewport.k+8,height:n.height*viewport.k+8,borderColor:professionalAgentRoles[a.role].color,boxShadow:"0 0 12px "+professionalAgentRoles[a.role].color+"80"}}/>))}
+        {highlighted.map(({a,n})=><div key={"owned:"+a.threadId+":"+n.id} data-agent-owned={n.id} className="absolute rounded-md border-2 border-dashed pointer-events-none" style={{left:viewport.x+n.position.x*viewport.k-4,top:viewport.y+n.position.y*viewport.k-4,width:n.width*viewport.k+8,height:n.height*viewport.k+8,borderColor:professionalAgentRoles[a.role].color}}/>)}
         {placements.map(({agent,anchor,x,y},i)=><div key={agent.threadId} data-agent-anchor={anchor.id} data-canvas-no-zoom data-canvas-shortcuts-ignore className="absolute w-60 -translate-x-1/2 -translate-y-full pointer-events-auto" style={{left:x,top:y-i*5}}>{render(agent)}</div>)}
         <div className="absolute right-4 top-16 max-h-[65%] w-60 overflow-y-auto thin-scrollbar pointer-events-auto" data-canvas-no-zoom data-canvas-shortcuts-ignore>
             {dock.map(render)}

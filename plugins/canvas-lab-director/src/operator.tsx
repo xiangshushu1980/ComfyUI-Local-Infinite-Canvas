@@ -3,7 +3,7 @@
 import {useEffect,useRef,useState} from "react";
 import type {PluginContext,CanvasSessionCapability,CapabilityHandle} from "@infinite-canvas/plugin-sdk";
 import {canvasSession,canvasFocusNode} from "@infinite-canvas/plugin-sdk/builtin";
-import {projectScript,scriptProjectionId,type ScriptKnowledge,type PresentationScope} from "./script-projection";
+import {projectScript,scriptProjectionId,type ScriptKnowledge,type PresentationScope,type ScriptRange,rangeAfterAction,collapsedScriptIds} from "./script-projection";
 import {projectDocument,documentIdOf,type DocumentKnowledge} from "./document-projection";
 import {connectionKey,directorConnection,localEndpoint} from "./client";
 type Authority="owner"|"reviewer";
@@ -25,7 +25,7 @@ export async function request(ctx:PluginContext,route:string,body:object,authori
     if(data.ok!==true||data.value?.binding?.canvasId!==canvasId)throw Error("画布作用域不匹配");
     return data.value.result;
 }
-export async function presentScript(ctx:PluginContext,c:CapabilityHandle<CanvasSessionCapability>,input:{ref?:string;sha256?:string;mode:"manual"|"auto";scope?:PresentationScope},signal:AbortSignal=ctx.signal,canvasId=ctx.scope.projectId){
+export async function presentScript(ctx:PluginContext,c:CapabilityHandle<CanvasSessionCapability>,input:{ref?:string;sha256?:string;mode:"manual"|"auto";scope?:PresentationScope;branch?:{ref:string;action:"expand"|"collapse"}},signal:AbortSignal=ctx.signal,canvasId=ctx.scope.projectId){
     const read=(route:string,body:object)=>request(ctx,route,body,undefined,canvasId,signal);
     const latest=await read("script/latest",{}),ref=input.ref??latest?.ref;
     if(!ref)return {status:"empty",ref:"",ops:0};
@@ -45,18 +45,30 @@ export async function presentScript(ctx:PluginContext,c:CapabilityHandle<CanvasS
     const src=sources[0],summary=snap.nodes.find(n=>n.id===scriptProjectionId("overall"));
     // The summary, not the source or model run, is the durable presentation cursor.
     if(input.mode==="auto"&&!prefix.length&&summary?.metadata?.projectionAppliedLatest===ref+":"+k.sha256){await c.flush(undefined);return {status:"presented",ref,ops:0};}
-    const scope=input.scope??(input.mode==="auto"?(summary?.metadata?.projectionExpanded?"related":"existing"):"related");
-    const ops=[...prefix,...projectScript(snap,src.id,{ref:k.ref,sha256:k.sha256,status:k.status,candidate:k.body},scope,latest?.ref??ref)];
-    const cursor:Record<string,unknown>={};
+    const rangeKey="script-view-range:"+canvasId;
+    const saved=await ctx.storage.get(rangeKey) as ScriptRange|undefined;
+    const knowledge:ScriptKnowledge={ref:k.ref,sha256:k.sha256,status:k.status,candidate:k.body};
+    const legacyExpanded=!!summary?.metadata?.projectionExpanded;
+    let range:ScriptRange=saved&&typeof saved.chapters==="boolean"&&Array.isArray(saved.expanded)?saved:{chapters:legacyExpanded||snap.nodes.some(n=>k.body.chapters.some((c:any)=>c.ref===n.metadata?.war170Projection)),expanded:legacyExpanded?k.body.chapters.map((c:any)=>c.ref):k.body.chapters.filter((c:any)=>c.scenes.some((r:string)=>snap.nodes.some(n=>n.metadata?.war170Projection===r))).map((c:any)=>c.ref)};
+    if(input.branch){
+        range=rangeAfterAction(range,input.branch,knowledge);
+        if(input.branch.action==="collapse"){
+            const ids=collapsedScriptIds(snap,knowledge,range);
+            if(ids.length){prefix.push({type:"delete_node",ids});snap={...snap,nodes:snap.nodes.filter(n=>!ids.includes(n.id)).map(n=>n.metadata?.groupId&&ids.includes(n.metadata.groupId)?{...n,metadata:{...n.metadata,groupId:undefined}}:n),connections:snap.connections.filter(e=>!ids.includes(e.fromNodeId)&&!ids.includes(e.toNodeId))};}
+        }
+    }else if(input.scope==="related")range={chapters:true,expanded:k.body.chapters.map((c:any)=>c.ref)};
+    const scope=input.scope==="existing"?"existing":"related";
+    const ops=[...prefix,...projectScript(snap,src.id,knowledge,scope,latest?.ref??ref,range)];
+    const cursor:Record<string,unknown>={projectionExpanded:range.chapters,scriptExpandedChapters:range.expanded};
     if(ref===latest?.ref&&summary?.metadata?.projectionAppliedLatest!==ref+":"+k.sha256)cursor.projectionAppliedLatest=ref+":"+k.sha256;
-    if(scope==="related"&&!summary?.metadata?.projectionExpanded)cursor.projectionExpanded=true;
-    if(Object.keys(cursor).length)ops.push({type:"update_node",id:scriptProjectionId("overall"),metadata:cursor});
+    if(summary?.metadata?.projectionExpanded!==range.chapters||JSON.stringify(summary?.metadata?.scriptExpandedChapters)!==JSON.stringify(range.expanded)||cursor.projectionAppliedLatest)ops.push({type:"update_node",id:scriptProjectionId("overall"),metadata:cursor});
     signal.throwIfAborted();ctx.signal.throwIfAborted();
     if(ops.length)await c.transact({ops});
     await c.flush(undefined);
+    await ctx.storage.set(rangeKey,range);
     return {status:"presented",ref,ops:ops.length,nodeIds:c.snapshot(undefined).nodes.filter(n=>n.metadata?.war170Projection&&n.metadata?.projectionVersion===ref&&n.metadata?.projectionStatus!=="absent").map(n=>n.id)};
 }
-async function presentKnowledgeUnlocked(ctx:PluginContext,c:CapabilityHandle<CanvasSessionCapability>,input:{ref?:string;sha256?:string;mode:"manual"|"auto";scope?:PresentationScope},signal:AbortSignal=ctx.signal,canvasId=ctx.scope.projectId){
+async function presentKnowledgeUnlocked(ctx:PluginContext,c:CapabilityHandle<CanvasSessionCapability>,input:{ref?:string;sha256?:string;mode:"manual"|"auto";scope?:PresentationScope;branch?:{ref:string;action:"expand"|"collapse"}},signal:AbortSignal=ctx.signal,canvasId=ctx.scope.projectId){
     if(!input.ref?.startsWith("MD-"))return presentScript(ctx,c,input,signal,canvasId);
     const read=(route:string,body:object)=>request(ctx,route,body,undefined,canvasId,signal);
     const docId=documentIdOf(input.ref);
@@ -79,7 +91,7 @@ async function presentKnowledgeUnlocked(ctx:PluginContext,c:CapabilityHandle<Can
     await c.flush(undefined);return {status:"presented",ref,ops:ops.length,nodeIds:["war170-document-"+docId]};
 }
 const projectionQueues=new Map<string,Promise<unknown>>();
-export function presentKnowledge(ctx:PluginContext,c:CapabilityHandle<CanvasSessionCapability>,input:{ref?:string;sha256?:string;mode:"manual"|"auto";scope?:PresentationScope},signal:AbortSignal=ctx.signal,canvasId=ctx.scope.projectId){
+export function presentKnowledge(ctx:PluginContext,c:CapabilityHandle<CanvasSessionCapability>,input:{ref?:string;sha256?:string;mode:"manual"|"auto";scope?:PresentationScope;branch?:{ref:string;action:"expand"|"collapse"}},signal:AbortSignal=ctx.signal,canvasId=ctx.scope.projectId){
     if(!canvasId)throw Error("未绑定画布");
     const previous=projectionQueues.get(canvasId)??Promise.resolve();
     const pending=previous.catch(()=>{}).then(()=>{signal.throwIfAborted();return presentKnowledgeUnlocked(ctx,c,input,signal,canvasId);});

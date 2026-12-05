@@ -208,7 +208,7 @@ test("Spawn creates one main conversation per role; native chat and unlimited Si
         const initial=(await storage.read<ArchiveThread>("chats",main.threadId))!.value!;
         assert.equal(initial.managedRole,"script");
         assert.match(JSON.stringify(initial.contextMessages),/Fixture script project/);
-        assert.match(JSON.stringify(initial.contextMessages),/source-node/);
+        assert.doesNotMatch(JSON.stringify(initial.contextMessages),/source-node/);
         const wait=async(id:string)=>{
             for(let i=0;i<200;i++){const r=await runs!.read(projectId,id);if(r.status!=="running")return r;await new Promise(r=>setTimeout(r,15));}
             throw Error("fixture run timeout");
@@ -247,6 +247,13 @@ test("Spawn creates one main conversation per role; native chat and unlimited Si
         assert.equal(follow.threadId,main.threadId);
         assert.equal((await wait(main.threadId)).status,"completed");
         assert.equal((await runs.read(projectId,main.threadId)).reusedInputs?.[0].file,"SKILL.md");
+        const stopRun=await runs.chat({projectId,threadId:main.threadId,prompt:"stop this fixture"});
+        await assert.rejects(runs.stop({projectId,threadId:main.threadId,expectedRunId:randomUUID()}),/STALE/);
+        assert.equal((await runs.stop({projectId,threadId:main.threadId,expectedRunId:stopRun.runId})).status,"stop_requested");
+        const stopped=await wait(main.threadId);
+        assert.equal(stopped.status,"interrupted");assert.equal(stopped.error,"USER_STOPPED");
+        await runs.chat({projectId,threadId:main.threadId,prompt:"explicit restart"});
+        assert.equal((await wait(main.threadId)).status,"completed");
         await runs.close();runs=new DirectorTextRuns(storage,skills,{session:session as any});await runs.ready;
         assert.equal((await runs.listAgents(projectId)).length,7);
         assert.equal((await runs.spawn({projectId,role:"script"})).threadId,main.threadId);

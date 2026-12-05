@@ -9,8 +9,8 @@ import { toolInputSchemas, toolDescriptions } from "@infinite-canvas/shared/canv
 import type { CanvasSession } from "../canvas/session.js";
 import { createOpenAI } from "@ai-sdk/openai";
 import { z } from "zod";
-import { scriptCandidateSchema, validateScriptCandidate } from "../../../ai-director/src/director-domain/script-knowledge.js";
-import { documentCommit, knowledgeRef } from "../../../ai-director/src/director-domain/knowledge-documents.js";
+import { scriptCandidateSchema, bindScriptCandidate, applyScriptPatch, scriptCandidateInput, scriptPatchSchema, scriptObjectView } from "../../../ai-director/src/director-domain/script-knowledge.js";
+import { documentCommit, knowledgeRef, knowledgeSource } from "../../../ai-director/src/director-domain/knowledge-documents.js";
 import { archiveThreadSchema, type ArchiveThread } from "@infinite-canvas/shared/chat";
 import { chatSyncBaseline, nextRecordUpdatedAt, storedChatSyncRecord } from "@infinite-canvas/shared/storage-data";
 import type { FsStorage } from "../storage/fs-storage.js";
@@ -138,6 +138,7 @@ const initPrefix="【Agent 工作初始化】";
 export const spawnProfessionalAgentRequest=z.object({projectId:z.string().min(1).max(128),role:professionalRole,parentThreadId:uuid.optional(),groupId:z.string().optional(),model:z.enum(["gpt-6-luna","gpt-6.1-terra"]).optional()}).strict();
 export const professionalChatRequest=z.object({projectId:z.string().min(1).max(128),threadId:uuid,prompt:z.string().trim().min(1).max(16000),allowCanvas:z.boolean().optional()}).strict();
 export const professionalManageRequest=z.object({projectId:z.string().min(1).max(128),threadId:uuid,expectedRunId:uuid,action:z.enum(["replace","delete"])}).strict();
+export const professionalStopRequest=z.object({projectId:z.string().min(1).max(128),threadId:uuid,expectedRunId:uuid}).strict();
 export const subscriptionRecoveryRequest=z.object({projectId:z.string().min(1).max(128),threadId:uuid,expectedRunId:uuid}).strict();
 type SubscriptionRecoveryInput=z.infer<typeof subscriptionRecoveryRequest>;
 type ManageInput=z.infer<typeof professionalManageRequest>;
@@ -158,7 +159,8 @@ export class DirectorTextRuns {
     private workers = new Map<string, { controller: AbortController; done: Promise<void> }>();
     private queue: Promise<unknown> = Promise.resolve();
     private closing = false;
-    private live = new Map<string,{activity:string;items:LiveItem[];targets:string[];focusTarget?:string}>();
+    private live = new Map<string,{activity:string;items:LiveItem[];targets:string[];focusTarget?:string;commitInProgress?:boolean;stopping?:boolean}>();
+    private responsibilityCache=new Map<string,{version:string;objects:{ref:string;label:string;target:string}[]}>();
     readonly ready: Promise<void>;
     private readonly skills: ProfessionalTextSkills;
     constructor(private storage: FsStorage, skill: DirectorTextSkill | ProfessionalTextSkills, private interactiveOptions:DirectorInteractiveOptions={}) {
@@ -183,6 +185,16 @@ export class DirectorTextRuns {
         const live=this.live.get(threadId);
         return {...run,...(live?{activity:live.activity,liveItems:live.items,operationTargets:live.targets,focusTarget:live.focusTarget}:{})};
     }
+    async stop(input:z.infer<typeof professionalStopRequest>){
+        const run=await this.read(input.projectId,input.threadId);
+        if(run.runId!==input.expectedRunId||run.archived)reject("STALE_OR_INCOMPATIBLE_THREAD");
+        const worker=this.workers.get(run.threadId),live=this.live.get(run.threadId);
+        if(run.status!=="running"||!worker||!live)reject("RUN_NOT_STOPPABLE");
+        if(live.commitInProgress)reject("DELIVERY_PENDING");
+        live.stopping=true;live.activity="已请求停止，等待执行器确认";
+        worker.controller.abort("USER_STOPPED");
+        return {status:"stop_requested" as const};
+    }
     async listAgents(projectId:string){
         await this.ready;
         if (!(await this.storage.read("projects",projectId))?.value) reject("PROJECT_NOT_FOUND");
@@ -191,15 +203,31 @@ export class DirectorTextRuns {
             const r=row.value as Run|null;
             if(!r||row.key!==key(r.threadId)||r.projectId!==projectId||!r.role)return [];
             const live=this.live.get(r.threadId);
-            return [{...r,activity:live?.activity??r.activity,liveItems:live?.items??[],operationTargets:live?.targets??[],focusTarget:live?.focusTarget}];
+            return [{...r,activity:live?.activity??r.activity,liveItems:live?.items??[],operationTargets:live?.targets??[],focusTarget:live?.focusTarget,canStop:r.status==="running"&&!!live&&!live.commitInProgress&&!live.stopping}];
         }).sort((a,b)=>Number(!!a.parentThreadId)-Number(!!b.parentThreadId)||a.startedAt-b.startedAt);
         // Presentation is driven by committed business versions, not by a
         // particular chat or task. Polling already exists for NPC state.
-        const catalog=z.object({entries:z.array(z.object({ref:z.string(),kind:z.string(),sha256:z.string(),status:z.string()}))}).safeParse(await this.directorRead(projectId,"knowledge/catalog"));
+        const catalog=z.object({entries:z.array(z.object({ref:z.string(),kind:z.string(),sha256:z.string(),status:z.string(),owner:z.string().optional()}))}).safeParse(await this.directorRead(projectId,"knowledge/catalog"));
         const entries=catalog.success?catalog.data.entries:[];
         const latest=entries.filter(e=>e.kind==="script").at(-1);
         const documents=new Map<string,typeof entries[number]>();
         for(const e of entries)if(e.kind==="document")documents.set(e.ref.slice(0,e.ref.lastIndexOf("@")),e);
+        let responsibilities:{ref:string;label:string;target:string}[]|undefined;
+        if(catalog.success){
+            const version=latest?.ref+":"+latest?.sha256;
+            let cached=this.responsibilityCache.get(projectId);
+            if(!cached||cached.version!==version){
+                const read=latest?await this.knowledgeRead(projectId,latest.ref):null;
+                if(!latest||read?.status==="available"){
+                    const c=latest?scriptCandidateSchema.safeParse((read as {result:{body:unknown}}).result.body):null;
+                    if(!latest||c?.success){
+                        const objects:{ref:string;label:string;target:string}[]=c?.success?[{ref:"N",label:"叙事总览",target:"script:overall"},...c.data.chapters.map(x=>({ref:x.ref,label:x.title,target:"script:"+x.ref})),...c.data.scenes.map(x=>({ref:x.ref,label:x.title,target:"script:"+x.ref})),...c.data.events.map(x=>({ref:x.ref,label:"事件",target:"script:"+x.ref}))]:[];
+                        cached={version,objects};this.responsibilityCache.set(projectId,cached);
+                    }
+                }
+            }
+            if(cached?.version===version)responsibilities=cached.objects.concat([...documents.values()].filter(e=>entries.some(d=>d.ref===e.ref&&(d as {owner?:string}).owner==="script")).map(e=>({ref:e.ref,label:"专业文档",target:"document:"+e.ref.slice(0,e.ref.lastIndexOf("@"))})));
+        }
         const versions=[...(latest?.status==="candidate"?[latest]:[]),...documents.values()];
         if(this.interactiveOptions.session?.hasProject(projectId)&&!this.presenting.has(projectId)){
             const next=versions.find(v=>{const id=projectId+":"+v.ref+":"+v.sha256;return !this.projected.has(id)&&(this.projectionRetry.get(id)??0)<=Date.now();});
@@ -216,8 +244,8 @@ export class DirectorTextRuns {
         const currentTask=scriptTasks.find(t=>["waiting","active"].includes(t.status));
         return Promise.all(agents.map(async original=>{
             const formal=original.role==="script"&&!original.parentThreadId&&!original.archived&&currentTask;
-            const target=currentTask?.id===original.revisionTaskId?"script:overall":"source:S";
-            const r={...original,...(formal?{operationStatus:"working",operationTargets:[...new Set([target,...original.operationTargets])],focusTarget:original.focusTarget??target,activity:original.status==="running"?original.activity:(target==="source:S"?"剧本分析":"剧本修订")+" · "+(formal.status==="waiting"?"等待执行":"正在提交成果")}:{})};
+            const target=currentTask?.id===original.revisionTaskId?(original.focusTarget??"script:overall"):"source:S";
+            const r={...original,...(original.role==="script"&&!original.parentThreadId?{responsibilities}:{}),...(formal?{operationStatus:"working",operationTargets:[...new Set([target,...original.operationTargets])],focusTarget:original.focusTarget??target,activity:original.status==="running"?original.activity:(target==="source:S"?"剧本分析":"剧本修订")+" · "+(formal.status==="waiting"?"等待执行":"正在提交成果")}:{})};
             const taskId=r.revisionTaskId??r.deliveryTaskId??(r.execution?r.taskId:undefined);
             if(r.archived||r.parentThreadId||!taskId)return r;
             try{
@@ -225,7 +253,7 @@ export class DirectorTextRuns {
                 const v=z.object({status:z.string(),ref:z.string().optional(),sha256:z.string().optional()}).passthrough().parse(receipt.result);
                 if(v.status!=="committed"||!v.ref||!v.sha256)return {...r,...(r.status==="running"||"operationStatus" in r?{}:{activity:"知识提交状态 "+v.status}),deliveryStatus:v.status};
                 const id=r.projectId+":"+v.ref+":"+v.sha256;
-                const activity="已保存 "+v.ref+" · "+v.sha256.slice(0,8)+(latest&&latest.ref!==v.ref?" · 已有更新版本":this.projected.has(id)?" · 已呈现":" · 待呈现");
+                const activity="已保存 "+v.ref+(latest&&latest.ref!==v.ref?" · 已有更新版本":this.projected.has(id)?" · 已呈现":" · 待呈现");
                 return {...r,activity:r.status==="running"||"operationStatus" in r?r.activity:activity,deliveryStatus:activity};
             }catch{return {...r,...(r.status==="running"||"operationStatus" in r?{}:{activity:"保存状态待核对"})};}
         }));
@@ -284,9 +312,9 @@ export class DirectorTextRuns {
         const [p,status,knowledge]=await Promise.all([this.canvasSnapshot(projectId),this.directorRead(projectId,"status"),this.directorRead(projectId,"script/latest")]);
         const domain=status as {tasks?:{shortId:string;role?:string;status:string;reason?:string}[]}|null;
         const n=knowledge as {ref?:string;sha256?:string;candidate?:{overall?:unknown;chapters?:unknown;approved?:boolean}}|null;
-        return {role,projectId,title:p.title,canvas:{nodeCount:p.nodes.length,nodes:p.nodes.slice(0,80).map(x=>({id:x.id,title:x.title,type:x.type,ref:x.metadata?.war170Projection,source:x.metadata?.war170SourceRef,knowledge:x.metadata?.war170Knowledge})),truncated:p.nodes.length>80},
+        return {role,title:p.title,canvas:{nodeCount:p.nodes.length,professionalNodes:p.nodes.filter(x=>x.metadata?.war170Projection||x.metadata?.war170SourceRef).slice(0,80).map(x=>({title:x.title,ref:x.metadata?.war170Projection,source:x.metadata?.war170SourceRef,knowledge:x.metadata?.war170Knowledge}))},
             directorBound:!!status,workProgress:(domain?.tasks??[]).slice(-20).map(t=>({task:t.shortId,role:t.role,status:t.status,reason:t.reason})),
-            scriptKnowledge:n?{ref:n.ref,sha256:n.sha256,overall:n.candidate?.overall,chapters:n.candidate?.chapters,approved:n.candidate?.approved??false}:null,
+            scriptKnowledge:n?{ref:n.ref,approved:n.candidate?.approved??false}:null,
             note:"画布为已保存快照；需要实时对象或正文时调用工具，专业知识以权威数据为准。"};
     }
     recoverSubscription(input:SubscriptionRecoveryInput):Promise<SubscriptionRecoveryStatus>{
@@ -464,10 +492,11 @@ export class DirectorTextRuns {
         if (existing) {
             // Explicit new script task may recover a failed first run with no committed chat.
             // Do not replay interrupted or partially archived runs, or change role/model.
-            const explicitInteractiveRecovery=existing.status==="failed"&&!!current?.value&&(!!input.interactive||(!!existing.interactive&&!existing.parentThreadId&&taskId!==existing.taskId));
+            const recoverable=existing.status==="failed"||(existing.status==="interrupted"&&existing.error==="USER_STOPPED");
+            const explicitInteractiveRecovery=recoverable&&!!current?.value&&(!!input.interactive||(!existing.parentThreadId&&!!taskId&&taskId!==existing.taskId&&(!!existing.interactive||(role==="script"&&!!input.scriptSource&&existing.error==="USER_STOPPED"))));
             const idle=existing.status==="idle"&&!!current?.value;
             const emptyFailedScript = role === "script" && !!input.scriptSource && !!taskId &&
-                existing.status === "failed" && !current?.value && !existing.parentThreadId &&
+                recoverable && !current?.value && !existing.parentThreadId &&
                 existing.taskId !== taskId;
             if (expectedRunId !== existing.runId || parentThreadId ||
                 existing.model !== model || existing.groupId !== groupId || existing.role !== role ||
@@ -539,22 +568,39 @@ export class DirectorTextRuns {
             };
             const namespace={openai:{namespace:{name:"canvas_1",description:"Current canvas tools"}}};
             const knowledgeTools={
-                knowledge_catalog:tool({description:"查询当前作品知识目录，不读取正文；区分未绑定和不可用。",inputSchema:z.object({}),providerOptions:namespace,execute:()=>this.knowledgeRead(run.projectId)}),
-                knowledge_read:tool({description:"按精确引用读取 S@1、N@n 或 Markdown 文档版本；只读，区分不存在、未绑定、绑定错误和不可用。",inputSchema:z.object({ref:knowledgeRef}),providerOptions:namespace,execute:async({ref})=>this.knowledgeRead(run.projectId,ref)}),
+                knowledge_catalog:tool({description:"查询当前作品知识目录，不读取正文；区分未绑定和不可用。",inputSchema:z.object({}),providerOptions:namespace,execute:async()=>{const read=await this.knowledgeRead(run.projectId);if(read.status!=="available")return read;const v=read.result as {entries:{ref:string;kind:string;status:string;title?:string;owner?:string}[]};return {status:"available",result:{entries:v.entries.map(({ref,kind,status,title,owner})=>({ref,kind,status,title,owner}))}};}}),
+                knowledge_read:tool({description:"按精确版本读取；N 支持 object=directory（短引用目录）、overall 或具体对象短号，按需读取，省略 object 才返回完整正文。",inputSchema:z.object({ref:knowledgeRef,object:z.string().optional()}),providerOptions:namespace,execute:async({ref,object})=>{
+                    const read=await this.knowledgeRead(run.projectId,ref);
+                    if(read.status!=="available")return read;
+                    const v=read.result as {ref:string;kind:string;status:string;title?:string;owner?:string;body:unknown};
+                    const body=ref.startsWith("N@")?(object?scriptObjectView(scriptCandidateSchema.parse(v.body),object):(({role,domain,sourceRef,sourceSha,approved,...body})=>body)(scriptCandidateSchema.parse(v.body))):v.body;
+                    return body===null?{status:"not_found",ref,object}:{status:"available",result:{ref:v.ref,kind:v.kind,status:v.status,title:v.title,owner:v.owner,body}};
+                }}),
             };
             const interactiveTools=run.interactive?{
                 agent_context:tool({description:"查询当前项目、角色、真实任务进度、作品摘要及知识引用。",inputSchema:z.object({}),providerOptions:namespace,execute:()=>this.contextSummary(run.projectId,run.role)}),
                 ...(!run.parentThreadId?{
-                    knowledge_document_save:tool({description:"仅在用户明确要求保存/修订专业 Markdown 知识时调用。仅本角色主责、明确父版，正文单一权威，返回实际保存引用。",inputSchema:documentCommit.omit({owner:true,commandId:true}),providerOptions:namespace,execute:async(input)=>{
+                    knowledge_document_save:tool({description:"仅用户明确要求保存/修订专业 Markdown 时调用。新文档使用 MD-New 临时别名、expectedParent=null；已有文档用实际 MD-整数或旧文档短号及父版。程序解析来源校验值，返回实际保存引用。",inputSchema:documentCommit.omit({owner:true,commandId:true,sources:true}).extend({sources:z.array(knowledgeSource.omit({sha256:true})).max(100)}),providerOptions:namespace,execute:async(input)=>{
                         await this.mainWrite(run,signal);
-                        const saved=await this.directorCommand(run,"knowledge/document/save",{...input,owner:run.role,commandId:"md-"+hash(JSON.stringify([run.runId,input.documentId])).slice(0,48)});
+                        if(input.expectedParent===null&&!/^MD-New[A-Za-z0-9_-]*$/.test(input.documentId))throw Error("新文档使用 MD-New 临时别名，由程序分配短号");
+                        const sources=await Promise.all(input.sources.map(async source=>{
+                            const r=await this.knowledgeRead(run.projectId,source.ref);
+                            if(r.status!=="available")throw Error("document source unavailable");
+                            const data=z.object({sha256:z.string().regex(/^[a-f0-9]{64}$/)}).parse(r.result);
+                            return {...source,sha256:data.sha256};
+                        }));
+                        signal.throwIfAborted();if(progress)progress.commitInProgress=true;
+                        const saved=await this.directorCommand(run,"knowledge/document/save",{...input,sources,owner:run.role,commandId:"md-"+hash(JSON.stringify([run.runId,input.documentId])).slice(0,48)});
                         const result=z.object({ref:knowledgeRef,sha256:z.string().regex(/^[a-f0-9]{64}$/),owner:z.literal(run.role)}).passthrough().parse(saved.result);
-                        return {status:"committed",result};
+                        return {status:"committed",ref:result.ref};
                     }}),
                     ...(run.role==="script"&&scriptSource?{
-                        script_candidate_revise:tool({description:"仅用户明确要求修订并保存 N 时调用，提供当前 N 父版及完整新候选。不会批准或调用第二个模型；返回确定性提交状态。",inputSchema:z.object({expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/),candidate:scriptCandidateSchema}).strict(),providerOptions:namespace,execute:async({expectedKnowledge,candidate})=>{
+                        script_candidate_revise:tool({description:"仅用户明确要求修订并保存 N 时调用，提供当前 N 父版及对象级局部 patches，程序合成完整候选。不会批准或调用第二个模型；返回确定性提交状态。",inputSchema:z.object({expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/),patches:z.array(scriptPatchSchema).min(1).max(50)}).strict(),providerOptions:namespace,execute:async({expectedKnowledge,patches})=>{
                             await this.mainWrite(run,signal);
-                            const valid=validateScriptCandidate({projectId:"bound",canvasId:run.projectId,...scriptSource},candidate);
+                            const base=await this.knowledgeRead(run.projectId,expectedKnowledge);
+                            if(base.status!=="available")throw Error("knowledge parent unavailable");
+                            const valid=applyScriptPatch({projectId:"bound",canvasId:run.projectId,...scriptSource},(base.result as {body:unknown}).body,patches);
+                            signal.throwIfAborted();if(progress)progress.commitInProgress=true;
                             const submitted=await this.directorCommand(run,"script/revise",{groupId:run.groupId,model:run.model,sourceSha:scriptSource.sha256,expectedKnowledge,revision:{threadId:run.threadId,runId:run.runId,skillSha:run.skillSha,candidate:valid}});
                             const taskId=z.object({tasks:z.array(z.object({id:z.string()})).length(1)}).parse(submitted.result).tasks[0].id;
                             run.revisionTaskId=taskId;await this.save(run);
@@ -565,10 +611,10 @@ export class DirectorTextRuns {
                                 const receipt=await this.directorCommand(run,"script/receipt",{taskId});
                                 if(receipt.businessProjectId!==submitted.businessProjectId)throw Error("Director binding changed");
                                 const state=z.object({status:z.string()}).passthrough().parse(receipt.result);
-                                if(!["waiting","active"].includes(state.status))return state;
+                                if(!["waiting","active"].includes(state.status))return {status:state.status,...(typeof state.ref==="string"?{ref:state.ref}:{})};
                                 await new Promise(r=>setTimeout(r,100));
                             }
-                            return {status:"pending",taskId};
+                            return {status:"pending"};
                         }})
                     }:{}),
                 }:{}),
@@ -578,11 +624,11 @@ export class DirectorTextRuns {
                     canvas_create_text_nodes:tool({description:toolDescriptions.canvas_create_text_nodes+" 仅创建独立的子任务草稿，不修改既有专业成果。",inputSchema:toolInputSchemas.canvas_create_text_nodes,providerOptions:namespace,execute:input=>canvasTool("canvas_create_text_nodes",input)}),
                     canvas_apply_ops:tool({description:"执行明确授权的画布布局子任务，支持 move_nodes、group_nodes、ungroup_nodes、set_group_members、set_viewport、select_nodes；delete_node 仅按明确节点 ID 删除视图，不删除权威知识。不可修改权威内容或生成媒体。",inputSchema:toolInputSchemas.canvas_apply_ops,providerOptions:namespace,execute:input=>canvasTool("canvas_apply_ops",input)})
                 },
-                script_present:tool({description:"用户要求呈现/刷新专业知识节点时调用。省略 ref 即最新剧本；N@版本或 MD-文档@版本查看历史，MD-文档名刷新最新文档；scope related 补齐关联节点，existing 更新已呈现节点。程序化执行，不分析或修改知识。",inputSchema:z.object({ref:z.string().regex(/^(?:N@[1-9][0-9]*|MD-[A-Za-z0-9_-]{1,80}(?:@[1-9][0-9]*)?)$/).optional(),sha256:z.string().regex(/^[a-f0-9]{64}$/).optional(),scope:z.enum(["existing","related"]).optional()}),providerOptions:namespace,execute:({ref,sha256,scope})=>this.present(run.projectId,ref,sha256,"manual",signal,scope)}),
+                script_present:tool({description:"用户要求呈现/刷新专业知识节点时调用。省略 ref 即最新剧本；N@版本或 MD-文档@版本查看历史，MD-文档名刷新最新文档；scope related 补齐关联节点，existing 更新已呈现节点。程序化执行，不分析或修改知识。",inputSchema:z.object({ref:z.string().regex(/^(?:N@[1-9][0-9]*|MD-[A-Za-z0-9_-]{1,80}(?:@[1-9][0-9]*)?)$/).optional(),scope:z.enum(["existing","related"]).optional()}),providerOptions:namespace,execute:async({ref,scope})=>{const r=await this.present(run.projectId,ref,undefined,"manual",signal,scope);track(r.nodeIds??[],false);return {status:r.status,ref:r.ref,ops:r.ops};}}),
             }:{};
             const agent = new ToolLoopAgent({
                 model: createOpenAI({ baseURL: baseURL.replace(/\/$/, ""), apiKey }).responses(run.model),
-                instructions: "你是当前作品的" + config.title + "（" + config.domain + "）。自动接续当前专业会话。上下文中已包含当前版本的 Skill 或原文工具结果时直接使用，不要重复调用；缺失或版本变化时才读取相应工具。正式任务只暂存；交互主会话仅在用户明确要求保存或修订时使用受控专业提交工具，Side Talk 不写权威知识。工具返回未确认、暂存或待处理时不得声称已保存。当前项目：" + run.projectId + (skill.agentsMarkdown?"\n"+skill.agentsMarkdown:"") + (run.interactive?"\n自然地与用户聊天；初始化信息是快照，工作进度和知识按需查询。"+"仅按用户明确要求创建独立文本草稿、调整画布布局、按明确节点 ID 删除画布视图或呈现已保存成果；普通讨论不修改画布。":(run.execution?"\n本次正式剧本任务必须调用 script_candidate_stage 提交完整结构化 N 候选。该工具只暂存；最终是否保存以系统回执为准。完成后用自然语言汇报，不要输出机器 JSON 代替工具交付。":"\n仅完成本次正式专业任务，遵守输出契约。")),
+                instructions: "你是当前作品的" + config.title + "（" + config.domain + "）。自动接续当前专业会话。上下文中已包含当前版本的 Skill 或原文工具结果时直接使用，不要重复调用；缺失或版本变化时才读取相应工具。正式任务只暂存；交互主会话仅在用户明确要求保存或修订时使用受控专业提交工具，Side Talk 不写权威知识。工具返回未确认、暂存或待处理时不得声称已保存。当前作品已由宿主绑定。" + (skill.agentsMarkdown?"\n"+skill.agentsMarkdown:"") + (run.interactive?"\n自然地与用户聊天；初始化信息是快照，工作进度和知识按需查询。"+"仅按用户明确要求创建独立文本草稿、调整画布布局、按明确节点 ID 删除画布视图或呈现已保存成果；普通讨论不修改画布。":(run.execution?"\n本次正式剧本任务必须调用 script_candidate_stage 提交完整结构化 N 候选。该工具只暂存；最终是否保存以系统回执为准。完成后用自然语言汇报，不要输出机器 JSON 代替工具交付。":"\n仅完成本次正式专业任务，遵守输出契约。")),
                 tools: { [config.skillTool]: tool({
                     description: "读取当前角色的专业 Skill；只读专业知识。",
                     inputSchema: z.object({ file: z.literal("SKILL.md") }),
@@ -597,15 +643,15 @@ export class DirectorTextRuns {
                         return {...scriptSource,lines};}
                 })}:{}), ...(run.execution?{script_candidate_stage:tool({
                     description:"提交本次正式运行的 N 结构化候选。只校验并暂存，绝不发布；必须含完整 Script 候选结构，工具回执表示已暂存而非已保存。",
-                    inputSchema:z.object({candidate:scriptCandidateSchema}).strict(),providerOptions:namespace,
+                    inputSchema:z.object({candidate:scriptCandidateInput}).strict(),providerOptions:namespace,
                     execute:async({candidate})=>{
                         signal.throwIfAborted();
                         if(run.role!=="script"||!run.execution||!scriptSource)throw Error("script execution binding missing");
-                        const validated=validateScriptCandidate({projectId:run.execution.projectId,canvasId:run.projectId,...scriptSource},candidate);
+                        const validated=bindScriptCandidate({projectId:run.execution.projectId,canvasId:run.projectId,...scriptSource},candidate);
                         const staged={candidate:validated,sha256:hash(JSON.stringify(validated)),execution:run.execution};
                         if(run.stagedScript&&(run.stagedScript.sha256!==staged.sha256||JSON.stringify(run.stagedScript.execution)!==JSON.stringify(staged.execution)))throw Error("staged candidate conflict");
                         run.stagedScript=staged;calls.push({file:"script_candidate_stage",sha256:staged.sha256});await this.save(run);
-                        return {status:"staged",runId:run.runId,attemptId:run.execution.attemptId,requestSha:run.execution.requestSha,sha256:staged.sha256,committed:false};
+                        return {status:"staged",committed:false};
                     }
                 })}:{}), ...knowledgeTools, ...interactiveTools },
                 providerOptions: { openai: { store: false, forceReasoning: true, systemMessageMode: "developer", reasoningEffort: "medium", reasoningSummary: "detailed" } },
@@ -618,7 +664,7 @@ export class DirectorTextRuns {
                 if(event.type==="tool-call"){
                     const item:LiveItem={id:event.toolCallId,role:"tool",toolName:event.toolName,text:"调用 "+event.toolName,toolInput:event.input,status:"running"};
                     liveTools.push(item);
-                    if(progress){progress.items.push(item);progress.activity="正在调用 "+event.toolName;track(operationTargets(event.toolName,event.input));}
+                    if(progress){progress.items.push(item);progress.activity=({script_skill:"读取专业方法",script_source:"核对剧本原文",knowledge_catalog:"查询知识目录",knowledge_read:"读取专业资料",script_candidate_stage:"校验并暂存剧本分析",script_candidate_revise:"修订并提交剧本成果",knowledge_document_save:"保存专业文档",script_present:"呈现已保存成果"} as Record<string,string>)[event.toolName]??("正在调用 "+event.toolName);track(operationTargets(event.toolName,event.input));}
                 }else if(event.type==="tool-result"){
                     const item=liveTools.find(x=>x.id===event.toolCallId);
                     if(item){item.status="done";const encoded=JSON.stringify(event.output);item.toolOutput=encoded&&encoded.length>16000?{truncated:true,preview:encoded.slice(0,16000)}:event.output;}
@@ -652,6 +698,7 @@ export class DirectorTextRuns {
                 messages: [...messages, ...response], contextMessages: [...context, ...response], contextTokens: usage.inputTokens === undefined || usage.outputTokens === undefined ? undefined : usage.inputTokens + usage.outputTokens,
             });
             if (!completeTextContext(thread.messages) || !completeTextContext(thread.contextMessages!)) reject("INCOMPLETE_TEXT_CONTEXT");
+            if(progress)progress.commitInProgress=true;
             if (await this.storage.writeManagedChat(run.threadId, storedChatSyncRecord({key:run.threadId,value:thread}), baseline) === false) reject("CHAT_CHANGED");
             await this.save({ ...run, status: "completed", activity:"本轮已完成",finishedAt: Date.now(), toolCalls: calls,
                 usage: { inputTokens: usage.inputTokens, outputTokens: usage.outputTokens, totalTokens: usage.totalTokens, cacheReadTokens: usage.inputTokenDetails.cacheReadTokens } });
@@ -661,12 +708,12 @@ export class DirectorTextRuns {
             const status = typeof e?.statusCode === "number" && Number.isInteger(e.statusCode) && e.statusCode >= 400 && e.statusCode <= 599 ? e.statusCode : undefined;
             const category = typeof e?.name === "string" && /^[A-Za-z_]{1,80}$/.test(e.name) ? e.name : undefined;
             console.warn("DIRECTOR_TEXT_FAILURE", JSON.stringify({runId:run.runId,status,category}));
-            const reason=error instanceof DirectorTextError ? error.message : signal.aborted ? "HOST_STOPPED" : category === "TimeoutError" ? "MODEL_TIMEOUT" : status === 401 ? "CHATGPT_SUBSCRIPTION_RELOGIN_REQUIRED" : status ? "MODEL_HTTP_" + status : "MODEL_FAILED";
+            const reason=signal.aborted ? (signal.reason==="USER_STOPPED"?"USER_STOPPED":"HOST_STOPPED") : error instanceof DirectorTextError ? error.message : category === "TimeoutError" ? "MODEL_TIMEOUT" : status === 401 ? "CHATGPT_SUBSCRIPTION_RELOGIN_REQUIRED" : status ? "MODEL_HTTP_" + status : "MODEL_FAILED";
             if(run.interactive&&source){
                 const thread=archiveThreadSchema.parse({...source,updatedAt:nextRecordUpdatedAt(source.updatedAt),items:[...source.items,{id:randomUUID(),role:"user",text:prompt},{id:randomUUID(),role:"error",text:"本轮未完成："+reason}]});
                 await this.storage.writeManagedChat(run.threadId,storedChatSyncRecord({key:run.threadId,value:thread}),baseline).catch(()=>{});
             }
-            await this.save({ ...run, status: signal.aborted ? "interrupted" : "failed", activity:signal.aborted?"执行已中断":"执行失败，请查看原因",finishedAt: Date.now(), toolCalls: calls,error:reason });
+            await this.save({ ...run, status: signal.aborted ? "interrupted" : "failed", activity:signal.aborted?(signal.reason==="USER_STOPPED"?"用户已停止本轮":"执行已中断"):"执行失败，请查看原因",finishedAt: Date.now(), toolCalls: calls,error:reason });
         }
     }
     async close() {

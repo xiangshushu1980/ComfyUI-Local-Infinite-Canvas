@@ -28,9 +28,9 @@ async function wait<T>(fn:()=>Promise<T|undefined>,timeout=15000) {
 }
 function fixtureScriptCandidate(sourceSha:string,evidence:{quote:string;start:number;end:number}){return {role:"script",domain:"N",sourceRef:"S@1",sourceSha,approved:false,
     overall:{story:"fixture",theme:"fixture",arc:"fixture",structure:"fixture",reveal:"fixture"},
-    chapters:[{ref:"C1",title:"fixture",function:"fixture",scenes:["SC1"]}],
-    scenes:[{ref:"SC1",chapter:"C1",title:"fixture",location:"fixture",seconds:10,goal:"fixture",conflict:"fixture",turn:"fixture",inState:"fixture",outState:"fixture",continuity:"fixture",evidence:[evidence]}],
-    events:[{ref:"E1",kind:"fact",text:"fixture",scene:"SC1",causes:[],evidence:[evidence]}],reveal:[],gaps:[],analysis:[]};}
+    chapters:[{ref:"NewC1",title:"fixture",function:"fixture",scenes:["NewS1"]}],
+    scenes:[{ref:"NewS1",chapter:"NewC1",title:"fixture",location:"fixture",seconds:10,goal:"fixture",conflict:"fixture",turn:"fixture",inState:"fixture",outState:"fixture",continuity:"fixture",evidence:[evidence]}],
+    events:[{ref:"NewE1",kind:"fact",text:"fixture",scene:"NewS1",causes:[],evidence:[evidence]}],reveal:[],gaps:[],analysis:[]};}
 test("I2c controlled adapter success, exact byte input, durable session reuse and unknown no resend",async()=>{
     const root=mkdtempSync(join(tmpdir(),"war42-i2c-controlled-"));
     const cwd=join(root,"compiler");mkdirSync(cwd);
