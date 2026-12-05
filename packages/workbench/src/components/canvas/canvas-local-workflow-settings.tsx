@@ -8,6 +8,7 @@ import {
 } from "@infinite-canvas/shared/local-workflow";
 import { Popover, PopoverContent, PopoverTrigger } from "@infinite-canvas/plugin-sdk/ui/popover";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
+import { comfyH3Presets, comfyH3SizeLabel, comfyH3FrameLabel } from "@workbench/lib/canvas/comfy-h3-presets";
 import { nativeRoleLabel } from "@workbench/lib/canvas/native-workflow-request";
 import { models } from "@workbench/services/api/models/runtime";
 
@@ -48,6 +49,7 @@ export function CanvasLocalWorkflowSettings({ selection, catalog, onChange }: {
     const incompatible = [...compatible.incompatible, ...compatible.removed];
     const changed = descriptor && descriptor.revision !== selection.revision;
     const isTela=selection.workflowId==="tela-h3-ref2va";
+    const comfy=selection.workflowId==="h3-fast-v1"?comfyH3Presets(fields,compatible.values):undefined;
     const performance=isTela?telaPerformance(compatible.values):undefined;
     const telaSize=compatible.values.size==="1344x736"?"1344x736":"1024x576";
     const telaMode=compatible.values.mode==="window"?"window":"direct";
@@ -64,7 +66,7 @@ export function CanvasLocalWorkflowSettings({ selection, catalog, onChange }: {
             warn:field.key==="frames"&&typeof value==="number"&&telaMode==="direct"&&value>telaWindowFrames(telaSize),
         }));
     };
-    const orderedFields=isTela?[...fields].sort((a,b)=>["size","mode","frames","text","seed"].indexOf(a.key)-["size","mode","frames","text","seed"].indexOf(b.key)):fields;
+    const orderedFields=comfy?fields.filter(f=>!["width","height","length"].includes(f.key)):isTela?[...fields].sort((a,b)=>["size","mode","frames","text","seed"].indexOf(a.key)-["size","mode","frames","text","seed"].indexOf(b.key)):fields;
     const promptHelp = descriptor?.parameters.find(field => field.key === "prompt")?.description;
     const update = (key: string, value?: WorkflowValue) => {
         if(isTela&&value!==undefined&&(key==="size"||key==="mode")){
@@ -106,8 +108,15 @@ export function CanvasLocalWorkflowSettings({ selection, catalog, onChange }: {
             </div>}
             {promptHelp && <p className="text-xs text-muted-foreground">{promptHelp}</p>}
             {performance && <p className="text-xs text-muted-foreground">{performance.summary}{performance.reference?" · "+performance.reference:""}{performance.warning&&<span className="block text-amber-600 dark:text-amber-400">{performance.warning}</span>}</p>}
-            {orderedFields.map(field => isTela&&field.type==="select"&&["size","mode","frames","text"].includes(field.key)
-                ? <WorkflowRadio key={field.key} label={field.key==="frames"?"帧数":field.label??field.key} value={compatible.values[field.key]??field.default} options={radioOptions(field)} onChange={value=>update(field.key,value)}/>
+            {comfy && <>
+                <WorkflowRadio label="分辨率 / MP" value={comfy.selectedSize} options={comfy.sizes.map(value=>({value,label:comfyH3SizeLabel(value),warn:false}))} onChange={value=>{
+                    const [width,height]=String(value).split("x").map(Number);
+                    onChange({...selection,values:{...selection.values,width,height}});
+                }}/>
+                <WorkflowRadio label="帧数" value={comfy.selectedFrame} options={comfy.frames.map(value=>({value,label:comfyH3FrameLabel(value),warn:false}))} onChange={value=>update("length",value)}/>
+            </>}
+            {orderedFields.map(field => (isTela||comfy)&&field.type==="select"
+                ? <WorkflowRadio key={field.key} label={field.key==="frames"?"帧数":field.label??field.key} value={compatible.values[field.key]??field.default} options={isTela?radioOptions(field):(field.options??[]).map(value=>({value,label:String(value),warn:false}))} onChange={value=>update(field.key,value)}/>
                 : <WorkflowParameter key={field.key} field={field} value={selection.values[field.key] ?? field.default} onChange={value => update(field.key, value)} />)}
         </PopoverContent>
     </Popover>;
