@@ -15,6 +15,7 @@ import { archiveThreadSchema, type ArchiveThread } from "@infinite-canvas/shared
 import { chatSyncBaseline, nextRecordUpdatedAt, storedChatSyncRecord } from "@infinite-canvas/shared/storage-data";
 import type { FsStorage } from "../storage/fs-storage.js";
 import { findChannelGroup } from "./channels.js";
+import {subscriptionLoginRequired,subscriptionRecoveryPrefix,subscriptionRecoveryText,type SubscriptionRecoveryStatus} from "@infinite-canvas/shared/subscription-status";
 
 const hash = (value: string) => createHash("sha256").update(value).digest("hex");
 const key = (id: string) => "director-text-" + id;
@@ -136,10 +137,19 @@ const initPrefix="【Agent 工作初始化】";
 export const spawnProfessionalAgentRequest=z.object({projectId:z.string().min(1).max(128),role:professionalRole,parentThreadId:uuid.optional(),groupId:z.string().optional(),model:z.enum(["gpt-6-luna","gpt-6.1-terra"]).optional()}).strict();
 export const professionalChatRequest=z.object({projectId:z.string().min(1).max(128),threadId:uuid,prompt:z.string().trim().min(1).max(16000),allowCanvas:z.boolean().optional()}).strict();
 export const professionalManageRequest=z.object({projectId:z.string().min(1).max(128),threadId:uuid,expectedRunId:uuid,action:z.enum(["replace","delete"])}).strict();
+export const subscriptionRecoveryRequest=z.object({projectId:z.string().min(1).max(128),threadId:uuid,expectedRunId:uuid}).strict();
+type SubscriptionRecoveryInput=z.infer<typeof subscriptionRecoveryRequest>;
 type ManageInput=z.infer<typeof professionalManageRequest>;
 type SpawnInput=z.infer<typeof spawnProfessionalAgentRequest>;
 type ChatInput=z.infer<typeof professionalChatRequest>;
 export type DirectorInteractiveOptions={session?:CanvasSession;directorEndpoint?:string};
+function recoveredSubscriptionItems(items:ArchiveThread["items"]):{items:ArchiveThread["items"];noticeId?:string}{
+    const last=items.at(-1);
+    if(last?.role==="notice"&&last.id.startsWith(subscriptionRecoveryPrefix))return {items,noticeId:last.id};
+    if(last?.role!=="error"||!subscriptionLoginRequired(last.text))return {items};
+    const noticeId=subscriptionRecoveryPrefix+last.id;
+    return {items:[...items,{id:noticeId,role:"notice",text:subscriptionRecoveryText}],noticeId};
+}
 export class DirectorTextRuns {
     private projected=new Set<string>();
     private presenting=new Set<string>();
@@ -261,6 +271,31 @@ export class DirectorTextRuns {
             directorBound:!!status,workProgress:(domain?.tasks??[]).slice(-20).map(t=>({task:t.shortId,role:t.role,status:t.status,reason:t.reason})),
             scriptKnowledge:n?{ref:n.ref,sha256:n.sha256,overall:n.candidate?.overall,chapters:n.candidate?.chapters,approved:n.candidate?.approved??false}:null,
             note:"画布为已保存快照；需要实时对象或正文时调用工具，专业知识以权威数据为准。"};
+    }
+    recoverSubscription(input:SubscriptionRecoveryInput):Promise<SubscriptionRecoveryStatus>{
+        const pending=this.queue.then(async()=>{
+            const run=await this.read(input.projectId,input.threadId);
+            if(this.closing||run.archived||run.runId!==input.expectedRunId||run.status!=="failed"||!subscriptionLoginRequired(run.error)||this.workers.has(run.threadId))return {ready:false};
+            // The bridge must accept the exact saved channel key; do not trust a browser-supplied status.
+            try{
+                const {channel,group}=await findChannelGroup(this.storage,run.groupId);
+                if(!group.apiKey||!group.models.some(m=>m.name===run.model&&m.scriptId==="canvas-lab-siwc-preview")||new URL(channel.baseUrl).origin!=="http://127.0.0.1:17390")return {ready:false};
+                const response=await fetch("http://127.0.0.1:17390/v1/session-status",{headers:{authorization:"Bearer "+group.apiKey},signal:AbortSignal.timeout(2000),redirect:"error",cache:"no-store"});
+                if(!response.ok||(await response.json() as {ready?:unknown}).ready!==true)return {ready:false};
+            }catch{return {ready:false};}
+            const raw=await this.storage.read<ArchiveThread>("chats",run.threadId);
+            if(!raw?.value||raw.value.projectId!==run.projectId)return {ready:true};
+            const source=raw.value;
+            const result=recoveredSubscriptionItems(source.items);
+            if(result.items!==source.items){
+                const thread=archiveThreadSchema.parse({...source,updatedAt:nextRecordUpdatedAt(source.updatedAt),items:result.items});
+                const before=hash(chatSyncBaseline(storedChatSyncRecord(raw)));
+                if(await this.storage.writeManagedChat(run.threadId,storedChatSyncRecord({key:run.threadId,value:thread}),before)===false)reject("CHAT_CHANGED");
+            }
+            return {ready:true,noticeId:result.noticeId};
+        });
+        this.queue=pending.catch(()=>{});
+        return pending;
     }
     manage(input:ManageInput):Promise<Run|null>{
         const pending=this.queue.then(()=>this.manageInternal(input));
@@ -590,7 +625,7 @@ export class DirectorTextRuns {
             const thread = archiveThreadSchema.parse({
                 id: run.threadId, projectId: run.projectId, managedRole: run.role, title: source?.id === run.threadId ? source.title : run.title??config.title + (run.parentThreadId ? " · Side Talk" : " · 主会话"),
                 updatedAt: nextRecordUpdatedAt(source?.updatedAt),
-                items: [...(source?.items ?? []), ...(seed.length?[{id:randomUUID(),role:"notice",text:"已加载当前角色、画布及工作进度初始化上下文。"}]:[]), {id:randomUUID(),role:"user",text:prompt},
+                items: [...recoveredSubscriptionItems(source?.items ?? []).items, ...(seed.length?[{id:randomUUID(),role:"notice",text:"已加载当前角色、画布及工作进度初始化上下文。"}]:[]), {id:randomUUID(),role:"user",text:prompt},
                     ...(liveTools.length?liveTools.map(t=>({...t,status:t.status==="running"?"done":t.status})):calls.map(c => ({id:randomUUID(),role:"tool",toolName:c.file==="S@1"?"script_source":config.skillTool,text:"读取 " + c.file + " · " + c.sha256.slice(0,8)}))), {id:randomUUID(),role:"assistant",text,managedRunId:run.runId,managedTaskId:run.taskId,usage:{inputTokens:usage.inputTokens,outputTokens:usage.outputTokens,cacheReadTokens:usage.inputTokenDetails.cacheReadTokens}}],
                 messages: [...messages, ...response], contextMessages: [...context, ...response], contextTokens: usage.inputTokens === undefined || usage.outputTokens === undefined ? undefined : usage.inputTokens + usage.outputTokens,
             });

@@ -9,7 +9,7 @@ const root=process.env.SIWC_DEPENDENCY_ROOT || join(homedir(),'.local/share/canv
 const {validateRawRequest}=await import(pathToFileURL(join(root,'devkit/packages/local/dist/raw-responses.js')));
 const {ChatGPTError}=await import(pathToFileURL(join(root,'devkit/packages/local/dist/index.js')));
 
-export function createBridge({client, localSecret, port=17390,onAuthFailure=()=>{}}){
+export function createBridge({client, localSecret, port=17390,onAuthFailure=()=>{},isReady=()=>false}){
  if(typeof localSecret!=='string'||localSecret.length<32)throw Error('local channel secret required');
  if(!Number.isInteger(port)||port<1||port>65535)throw Error('fixed local port required');
  const expected=Buffer.from('Bearer '+localSecret);
@@ -22,6 +22,10 @@ export function createBridge({client, localSecret, port=17390,onAuthFailure=()=>
   const controller=new AbortController();
   res.once('close',()=>controller.abort());
   try{
+   if(req.method==='GET'&&req.url==='/v1/session-status'){
+    const session=await client.getSession();
+    send(res,200,{ready:isReady()&&session.status==='connected'&&!!session.sharing});return;
+   }
    if(req.method==='GET'&&req.url==='/v1/models'){
     const models=await client.listModels({signal:controller.signal});
     send(res,200,{object:'list',data:models.map(m=>({id:m.slug,object:'model',owned_by:'chatgpt-subscription'}))});return;

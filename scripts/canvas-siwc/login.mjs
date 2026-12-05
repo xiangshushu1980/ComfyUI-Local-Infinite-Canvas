@@ -20,7 +20,7 @@ const client=createChatGPT({appName:"Canvas Lab",appId:"canvas-lab-siwc-preview"
  if(!authorizationReady)throw Error("No pending local login");
  authorizationReady(url);
 }});
-const {server:bridge,listen}=createBridge({client,localSecret,port:bridgePort,onAuthFailure(){if(!loginActive&&phase!=="configuring"){phase="error";detail="sign_in_required"}}});
+const {server:bridge,listen}=createBridge({client,localSecret,port:bridgePort,isReady:()=>phase==="ready",onAuthFailure(){if(!loginActive&&phase!=="configuring"){phase="error";detail="sign_in_required"}}});
 await listen();
 function safeError(e){return typeof e?.code==="string"&&/^[a-z0-9_]{1,100}$/.test(e.code)?e.code:"connection_error"}
 async function canvasJSON(path,options){

@@ -1,7 +1,8 @@
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useMatch } from "react-router-dom";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
 import { PluginError } from "@infinite-canvas/shared/plugins";
+import {subscriptionLoginRequired,subscriptionRecoveryPrefix,type SubscriptionRecoveryStatus} from "@infinite-canvas/shared/subscription-status";
 import { nanoid } from "nanoid";
 import { Textarea } from "@infinite-canvas/plugin-sdk/ui/textarea";
 import { ArrowDownLeft, ArrowUp, ArrowUpRight, ChartPie, Gauge, ImagePlus, Square } from "lucide-react";
@@ -16,7 +17,7 @@ import { getAgentUsage } from "@workbench/lib/agent/agent-chat-usage";
 import { useThemeStore } from "@workbench/stores/use-theme-store";
 import { findGroupModel, useConfigStore } from "@workbench/stores/use-config-store";
 import { useAgentStore } from "@workbench/stores/use-agent-store";
-import { holdChatDraft, useAgentChatStore, type ChatSubmission } from "@workbench/stores/use-agent-chat-store";
+import { holdChatDraft, useAgentChatStore, refreshManagedChat, type ChatSubmission } from "@workbench/stores/use-agent-chat-store";
 import { createChatSubmission, sendAgentMessage } from "@workbench/services/api/agent-chat";
 import { sendProfessionalMessage, useProfessionalAgentStore, professionalAgentRoles, spawnProfessionalAgent } from "@workbench/stores/use-professional-agent-store";
 import { AgentChatSettings } from "./agent-chat-settings";
@@ -24,7 +25,6 @@ import { AgentChatImages } from "./agent-chat-images";
 import { useAgentImages } from "./use-agent-images";
 import "./agent-chat.css";
 
-const subscriptionLoginRequired=(value?:string)=>Boolean(value&&/^(?:本轮未完成：)?(?:MODEL_HTTP_401|CHATGPT_SUBSCRIPTION_RELOGIN_REQUIRED)$/.test(value));
 function SubscriptionError({value}:{value?:string}){
     return subscriptionLoginRequired(value)?<span>ChatGPT 订阅需要重新登录。 <a className="underline underline-offset-2" href="http://127.0.0.1:17392/" target="_blank" rel="noopener noreferrer">重新登录 ChatGPT</a>，完成后重试当前对话。</span>:<>{value}</>;
 }
@@ -69,6 +69,33 @@ export function AgentChat() {
     useLayoutEffect(() => { if (threadId && hasDraft) return holdChatDraft(threadId); }, [threadId, hasDraft]);
     const ready = useAgentChatStore((state) => state.ready);
     const items = managed ? [...(thread?.items??[]),...(professional?.status==="running"?(professional.liveItems??[]):[])] : runningThreadId === threadId ? liveItems : thread?.items;
+    const recoveryRunId=professional?.status==="failed"&&!professional.archived&&subscriptionLoginRequired(professional.error)?professional.runId:undefined;
+    const [recovery,setRecovery]=useState<{runId:string;ready:boolean}>();
+    const subscriptionReady=!!recoveryRunId&&recovery?.runId===recoveryRunId&&recovery.ready;
+    useEffect(()=>{
+        if(!threadId||!recoveryRunId)return;
+        let active=true,checking=false,seenNotice:string|undefined;
+        const check=async()=>{
+            if(checking||!active)return;
+            checking=true;
+            try{
+                const res=await fetch("/api/models/director-agents/subscription-recovery",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({projectId,threadId,expectedRunId:recoveryRunId}),cache:"no-store",signal:AbortSignal.timeout(5000)});
+                if(!res.ok)throw Error("status unavailable");
+                const status:SubscriptionRecoveryStatus=await res.json();
+                if(!active)return;
+                setRecovery({runId:recoveryRunId,ready:status.ready===true});
+                if(status.noticeId&&seenNotice!==status.noticeId){
+                    await refreshManagedChat(projectId,threadId);
+                    seenNotice=status.noticeId;
+                }
+            }catch{if(active)setRecovery({runId:recoveryRunId,ready:false});}
+            finally{checking=false;}
+        };
+        void check();
+        const interval=setInterval(()=>void check(),5000);
+        window.addEventListener("focus",check);
+        return()=>{active=false;clearInterval(interval);window.removeEventListener("focus",check);};
+    },[projectId,threadId,recoveryRunId]);
     const busy = Boolean(run || runningThreadId);
     const localRun = run && run.projectId === projectId && (run.threadId === threadId || pending.current?.threadId === run.threadId) ? run : null;
     const saving = Boolean(localRun && !runningThreadId);
@@ -127,7 +154,7 @@ export function AgentChat() {
 
     return (
         <>
-            {managed&&professional?<div className="shrink-0 border-b px-4 py-2 text-xs"><strong>{professionalAgentRoles[professional.role].title}{professional.archived?" · 历史对话":professional.parentThreadId?" · Side Talk":" · 主会话"}</strong><span className="ml-2 opacity-70">{professional.model}</span><p className="mt-1 opacity-70" role="status">{professional.activity??"等待对话"}{professional.error?<> · <SubscriptionError value={professional.error}/></>:""}</p>{!professional.archived&&!professional.parentThreadId?<button type="button" className="mt-1 underline underline-offset-2" onClick={()=>void spawnProfessionalAgent(projectId,professional.role,professional.threadId).catch(()=>{})}>开启 Side Talk</button>:null}</div>:null}
+            {managed&&professional?<div className="shrink-0 border-b px-4 py-2 text-xs"><strong>{professionalAgentRoles[professional.role].title}{professional.archived?" · 历史对话":professional.parentThreadId?" · Side Talk":" · 主会话"}</strong><span className="ml-2 opacity-70">{professional.model}</span><p className="mt-1 opacity-70" role="status">{professional.activity??"等待对话"}{professional.error?<> · {subscriptionReady?<span className="text-green-600 dark:text-green-400">上一轮认证失败 · 当前登录已恢复，可重试</span>:<SubscriptionError value={professional.error}/>}</>:""}</p>{!professional.archived&&!professional.parentThreadId?<button type="button" className="mt-1 underline underline-offset-2" onClick={()=>void spawnProfessionalAgent(projectId,professional.role,professional.threadId).catch(()=>{})}>开启 Side Talk</button>:null}</div>:null}
             {!items?.length ? (
                 <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 px-5 text-center">
                     <h3 className="text-sm font-medium">描述你想在画布上完成的事情</h3>
@@ -148,7 +175,7 @@ export function AgentChat() {
                             {item.text ? <MessageContent className="whitespace-pre-wrap break-words leading-7">{item.text}</MessageContent> : null}
                         </Message>
                     ) : item.role === "error" || item.role === "notice" ? (
-                        <p key={item.id} role="status" className="text-sm leading-6" style={{ color: theme.node.muted }}><SubscriptionError value={item.text}/></p>
+                        <p key={item.id} role="status" className="text-sm leading-6" style={{ color: item.role==="notice"&&item.id.startsWith(subscriptionRecoveryPrefix)?undefined:theme.node.muted }}><span className={item.role==="notice"&&item.id.startsWith(subscriptionRecoveryPrefix)?"text-green-600 dark:text-green-400":undefined}><SubscriptionError value={item.text}/></span></p>
                     ) : item.text ? (
                         <Message key={item.id} from="assistant" className="max-w-full">
                             <MessageResponse className="agent-streamdown" isAnimating={item.status === "running"} lineNumbers={false} controls={{ code: { copy: true, download: false }, table: { copy: true, download: false, fullscreen: false } }} translations={{ copyCode: "复制代码", copied: "已复制", copyLink: "复制链接" }}>{item.text}</MessageResponse>

@@ -1,5 +1,5 @@
 import type { Express } from "express";
-import { DirectorTextError, directorTextRequest, spawnProfessionalAgentRequest, professionalChatRequest, professionalManageRequest, type DirectorTextRuns } from "../models/director-text.js";
+import { DirectorTextError, directorTextRequest, spawnProfessionalAgentRequest, professionalChatRequest, professionalManageRequest, subscriptionRecoveryRequest, type DirectorTextRuns } from "../models/director-text.js";
 
 export function mountDirectorText(app: Express, runs: DirectorTextRuns) {
     app.get("/api/models/director-agents/:projectId",async(req,res)=>{
@@ -14,6 +14,12 @@ export function mountDirectorText(app: Express, runs: DirectorTextRuns) {
         const input=professionalManageRequest.safeParse(req.body);
         if(!input.success)return void res.status(400).json({error:"INVALID_MANAGE_REQUEST"});
         try{res.json(await runs.manage(input.data));}catch(error){res.status(409).json({error:error instanceof DirectorTextError?error.message:"MANAGE_FAILED"});}
+    });
+    app.post("/api/models/director-agents/subscription-recovery",async(req,res)=>{
+        res.set("Cache-Control","no-store");
+        const input=subscriptionRecoveryRequest.safeParse(req.body);
+        if(!input.success)return void res.status(400).json({error:"INVALID_RECOVERY_REQUEST"});
+        try{res.json(await runs.recoverSubscription(input.data));}catch{res.status(409).json({error:"RECOVERY_CHECK_FAILED"});}
     });
     app.post("/api/models/director-agents/chat",async(req,res)=>{
         const input=professionalChatRequest.safeParse(req.body);

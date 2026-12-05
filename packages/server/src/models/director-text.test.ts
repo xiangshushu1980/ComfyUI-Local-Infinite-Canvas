@@ -297,3 +297,46 @@ test("Spawn creates one main conversation per role; native chat and unlimited Si
 
     }finally{await runs?.close();await storage.close();server.closeAllConnections();await new Promise<void>(r=>server.close(()=>r()));await rm(dir,{recursive:true,force:true});}
 });
+
+test("subscription recovery records one durable notice after the original 401 without changing model context or run outcome",async(t)=>{
+    const dir=await mkdtemp(join(tmpdir(),"canvas-subscription-recovery-"));
+    const storage=await FsStorage.open(dir);
+    let runs:DirectorTextRuns|undefined;
+    try{
+        const markdown="Fixture script skill",sha256=createHash("sha256").update(markdown).digest("hex");
+        const projectId="subscription-recovery-fixture",threadId=professionalMainThreadId(projectId,"script"),runId=randomUUID(),groupId="fixture-group",now=new Date().toISOString();
+        await storage.save("projects",projectId,{id:projectId,schemaVersion:1,title:projectId,createdAt:now,updatedAt:now,nodes:[],connections:[]},"test");
+        const error={id:randomUUID(),role:"error" as const,text:"本轮未完成：MODEL_HTTP_401"};
+        const source={id:threadId,projectId,title:"fixture",managedRole:"script" as const,updatedAt:now,items:[{id:randomUUID(),role:"user" as const,text:"probe"},error],messages:full,contextMessages:full};
+        await storage.save("privateConfig","director-text-"+threadId,{projectId,threadId,runId,groupId,model:"gpt-6-luna",role:"script",skillSha:sha256,fingerprint:"fixture",startedAt:Date.now(),status:"failed",error:"MODEL_HTTP_401"},"test");
+        await storage.save("privateChannels","channels",[{id:"fixture",name:"fixture",baseUrl:"http://127.0.0.1:17390",groups:[{id:groupId,name:"fixture",apiKey:"fixture-only",models:[{name:"gpt-6-luna",capability:"text",scriptId:"canvas-lab-siwc-preview"}]}]}],"test");
+        await storage.writeManagedChat(threadId,storedChatSyncRecord({key:threadId,value:source}),null);
+        runs=new DirectorTextRuns(storage,{script:{markdown,sha256}});await runs.ready;
+        let ready=false;
+        t.mock.method(globalThis,"fetch",async(url:unknown,init?:RequestInit)=>{
+            assert.equal(url,"http://127.0.0.1:17390/v1/session-status");
+            assert.equal((init?.headers as Record<string,string>).authorization,"Bearer fixture-only");
+            return new Response(JSON.stringify({ready}),{status:200,headers:{"content-type":"application/json"}});
+        });
+        const input={projectId,threadId,expectedRunId:runId};
+        assert.deepEqual(await runs.recoverSubscription(input),{ready:false});
+        assert.deepEqual((await storage.read<ArchiveThread>("chats",threadId))?.value,source);
+        ready=true;
+        assert.deepEqual(await runs.recoverSubscription({...input,expectedRunId:randomUUID()}),{ready:false});
+        await assert.rejects(runs.recoverSubscription({...input,projectId:"other"}),/RUN_NOT_FOUND/);
+        const results=await Promise.all([runs.recoverSubscription(input),runs.recoverSubscription(input)]);
+        assert.deepEqual(results[0],results[1]);assert.equal(results[0].ready,true);
+        const after=(await storage.read<ArchiveThread>("chats",threadId))!.value!;
+        assert.deepEqual(after.items.slice(0,2),source.items);
+        assert.equal(after.items.length,3);assert.equal(after.items[2].role,"notice");
+        assert.equal(after.items[2].text,"ChatGPT 订阅登录已恢复，可以继续当前对话。");
+        assert.deepEqual(after.messages,source.messages);assert.deepEqual(after.contextMessages,source.contextMessages);
+        assert.equal((await runs.read(projectId,threadId)).error,"MODEL_HTTP_401");
+        ready=false;
+        assert.deepEqual(await runs.recoverSubscription(input),{ready:false});
+        assert.deepEqual((await storage.read<ArchiveThread>("chats",threadId))?.value,after);
+        await runs.close();runs=new DirectorTextRuns(storage,{script:{markdown,sha256}});await runs.ready;
+        ready=true;assert.deepEqual(await runs.recoverSubscription(input),results[0]);
+        assert.deepEqual((await storage.read<ArchiveThread>("chats",threadId))?.value,after);
+    }finally{await runs?.close();await storage.close();await rm(dir,{recursive:true,force:true});}
+});
