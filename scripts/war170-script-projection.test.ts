@@ -2,17 +2,19 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {projectScript} from "../plugins/canvas-lab-director/src/script-projection.js";
 import {applyOps} from "../packages/shared/src/canvas/ops/apply.js";
-test("WAR170 projection groups, preserves moved layout and is idempotent after reopen",()=>{
+test("WAR170 projection business edges, preserves moved layout and is idempotent after reopen",()=>{
  const source={id:"source",type:"text",title:"源",position:{x:0,y:0},width:300,height:250,metadata:{content:"你好"}};
  const scene=(ref:string,chapter:string)=>({ref,chapter,title:ref,location:"内",seconds:15,goal:"目标",conflict:"冲突",turn:"转折",inState:"进入",outState:"离开",continuity:"承接",evidence:[{quote:"你好",start:0,end:2}]});
  const k={ref:"N@1",sha256:"fixture",candidate:{overall:{story:"故事",theme:"主题",arc:"弧光",structure:"结构",reveal:"揭示"},chapters:[{ref:"C1",title:"一",function:"开",scenes:["SC1","SC2"]},{ref:"C2",title:"二",function:"合",scenes:["SC3","SC4"]}],scenes:[scene("SC1","C1"),scene("SC2","C1"),scene("SC3","C2"),scene("SC4","C2")],events:[],reveal:[],gaps:[],analysis:[]}};
  const base={nodes:[source],connections:[]};
  const graph=applyOps(base,projectScript(base as any,"source",k));
- assert.equal(graph.nodes.length,10);
- assert.equal(graph.nodes.filter(n=>n.type==="group").length,2);
- assert.equal(graph.nodes.filter(n=>n.metadata?.groupId).length,6);
+ assert.equal(graph.nodes.length,8);
+ assert.equal(graph.connections.filter(e=>e.kind==="business").length,7);
+ assert.ok(graph.nodes.every(n=>!String(n.metadata?.content??"").includes("未批准")&&!String(n.metadata?.scriptDetail??"").includes("未批准")));
+ assert.equal(graph.nodes.filter(n=>n.type==="group").length,0);
+ assert.equal(graph.nodes.filter(n=>n.metadata?.groupId).length,0);
  assert.deepEqual(projectScript(graph as any,"source",k),[]);
- const moved=applyOps(graph,[{type:"move_nodes",items:[{id:"war170-script-group-C1",dx:123,dy:456}]}]);
+ const moved=applyOps(graph,[{type:"move_nodes",items:[{id:"war170-script-C1",dx:123,dy:456}]}]);
  const reopened=JSON.parse(JSON.stringify(moved));
  assert.deepEqual(projectScript(reopened,"source",k),[]);
  const updated=applyOps(reopened,projectScript(reopened,"source",{...k,ref:"N@2"}));

@@ -314,7 +314,7 @@ export class DirectorTextRuns {
         const n=knowledge as {ref?:string;sha256?:string;candidate?:{overall?:unknown;chapters?:unknown;approved?:boolean}}|null;
         return {role,title:p.title,canvas:{nodeCount:p.nodes.length,professionalNodes:p.nodes.filter(x=>x.metadata?.war170Projection||x.metadata?.war170SourceRef).slice(0,80).map(x=>({title:x.title,ref:x.metadata?.war170Projection,source:x.metadata?.war170SourceRef,knowledge:x.metadata?.war170Knowledge}))},
             directorBound:!!status,workProgress:(domain?.tasks??[]).slice(-20).map(t=>({task:t.shortId,role:t.role,status:t.status,reason:t.reason})),
-            scriptKnowledge:n?{ref:n.ref,approved:n.candidate?.approved??false}:null,
+            scriptKnowledge:n?{ref:n.ref}:null,
             note:"画布为已保存快照；需要实时对象或正文时调用工具，专业知识以权威数据为准。"};
     }
     recoverSubscription(input:SubscriptionRecoveryInput):Promise<SubscriptionRecoveryStatus>{
@@ -589,7 +589,7 @@ export class DirectorTextRuns {
             const interactiveTools=run.interactive?{
                 agent_context:tool({description:"查询当前项目、角色、真实任务进度、作品摘要及知识引用。",inputSchema:z.object({}),providerOptions:namespace,execute:()=>this.contextSummary(run.projectId,run.role)}),
                 ...(!run.parentThreadId?{
-                    knowledge_document_save:tool({description:"仅用户明确要求保存/修订专业 Markdown 时调用。新文档使用 MD-New 临时别名、expectedParent=null；已有文档用实际 MD-整数或旧文档短号及父版。程序解析来源校验值，返回实际保存引用。",inputSchema:documentCommit.omit({owner:true,commandId:true,sources:true}).extend({sources:z.array(knowledgeSource.omit({sha256:true})).max(100)}),providerOptions:namespace,execute:async(input)=>{
+                    knowledge_document_save:tool({description:(run.role==="script"?"主会话可自主维护有依据的职责内专业 Markdown；创作方向不得擅自改变。":"仅用户明确要求保存/修订专业 Markdown 时调用。")+"新文档使用 MD-New 临时别名、expectedParent=null；已有文档用实际 MD-整数或旧文档短号及父版。程序解析来源校验值，返回实际保存引用。",inputSchema:documentCommit.omit({owner:true,commandId:true,sources:true}).extend({sources:z.array(knowledgeSource.omit({sha256:true})).max(100)}),providerOptions:namespace,execute:async(input)=>{
                         await this.mainWrite(run,signal);
                         if(input.expectedParent===null&&!/^MD-New[A-Za-z0-9_-]*$/.test(input.documentId))throw Error("新文档使用 MD-New 临时别名，由程序分配短号");
                         const sources=await Promise.all(input.sources.map(async source=>{
@@ -604,7 +604,7 @@ export class DirectorTextRuns {
                         return {status:"committed",ref:result.ref};
                     }}),
                     ...(run.role==="script"&&scriptSource?{
-                        script_candidate_revise:tool({description:"仅用户明确要求修订并保存 N 时调用，提供当前 N 父版及对象级局部 patches，程序合成完整候选。不会批准或调用第二个模型；返回确定性提交状态。",inputSchema:z.object({expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/),patches:z.array(scriptPatchSchema).min(1).max(50)}).strict(),providerOptions:namespace,execute:async({expectedKnowledge,patches})=>{
+                        script_candidate_revise:tool({description:"主会话可主动修正有原文依据的专业分析错误、补充遗漏与解释；不得改变原作事实、作者约束或已生效创作决定。普通问答无有效变化不提交。提供当前 N 父版及对象级局部 patches，程序合成完整专业分析；返回确定性提交状态。",inputSchema:z.object({expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/),patches:z.array(scriptPatchSchema).min(1).max(50)}).strict(),providerOptions:namespace,execute:async({expectedKnowledge,patches})=>{
                             await this.mainWrite(run,signal);
                             const base=await this.knowledgeRead(run.projectId,expectedKnowledge);
                             if(base.status!=="available")throw Error("knowledge parent unavailable");
@@ -641,7 +641,7 @@ export class DirectorTextRuns {
             }:{};
             const agent = new ToolLoopAgent({
                 model: createOpenAI({ baseURL: baseURL.replace(/\/$/, ""), apiKey }).responses(run.model),
-                instructions: "你是当前作品的" + config.title + "（" + config.domain + "）。自动接续当前专业会话。上下文中已包含当前版本的 Skill 或原文工具结果时直接使用，不要重复调用；缺失或版本变化时才读取相应工具。正式任务只暂存；交互主会话仅在用户明确要求保存或修订时使用受控专业提交工具，Side Talk 不写权威知识。工具返回未确认、暂存或待处理时不得声称已保存。当前作品已由宿主绑定。" + (skill.agentsMarkdown?"\n"+skill.agentsMarkdown:"") + (run.interactive?"\n自然地与用户聊天；初始化信息是快照，工作进度和知识按需查询。用户消息 @N@版本:对象、@S@1、@MD-文档@版本 是固定引用，必须按该版本读取；历史只读，修订前重新查询最新父版，冲突请说明。"+"仅按用户明确要求创建独立文本草稿、调整画布布局、按明确节点 ID 删除画布视图或呈现已保存成果；普通讨论不修改画布。":(run.execution?"\n本次正式剧本任务必须调用 script_candidate_stage 提交完整结构化 N 候选。该工具只暂存；最终是否保存以系统回执为准。完成后用自然语言汇报，不要输出机器 JSON 代替工具交付。":"\n仅完成本次正式专业任务，遵守输出契约。")),
+                instructions: "你是当前作品的" + config.title + "（" + config.domain + "）。自动接续当前专业会话。上下文中已包含当前版本的 Skill 或原文工具结果时直接使用，不要重复调用；缺失或版本变化时才读取相应工具。正式任务只暂存；"+(run.role==="script"?"交互主会话可自主维护有证据支持的职责内专业分析，普通讨论无有效变化不写；创作探索与生效决定分离，不擅改原作、作者约束或创作决定。主动发现问题、解释依据与反证、给出建议，关键不确定时询问。":"交互主会话仅在用户明确要求保存或修订时使用受控专业提交工具。")+"Side Talk 不写权威知识。工具返回未确认、暂存或待处理时不得声称已保存。当前作品已由宿主绑定。" + (skill.agentsMarkdown?"\n"+skill.agentsMarkdown:"") + (run.interactive?"\n自然地与用户聊天；初始化信息是快照，工作进度和知识按需查询。用户消息 @N@版本:对象、@S@1、@MD-文档@版本 是固定引用，必须按该版本读取；历史只读，修订前重新查询最新父版，冲突请说明。"+"仅按用户明确要求创建独立文本草稿、调整画布布局、按明确节点 ID 删除画布视图或呈现已保存成果；普通讨论不修改画布。":(run.execution?"\n本次正式剧本任务必须调用 script_candidate_stage 提交完整结构化 N 候选。该工具只暂存；最终是否保存以系统回执为准。完成后用自然语言汇报，不要输出机器 JSON 代替工具交付。":"\n仅完成本次正式专业任务，遵守输出契约。")),
                 tools: { [config.skillTool]: tool({
                     description: "读取当前角色的专业 Skill；只读专业知识。",
                     inputSchema: z.object({ file: z.literal("SKILL.md") }),

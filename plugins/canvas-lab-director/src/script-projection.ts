@@ -64,7 +64,7 @@ export function projectScript(snapshot:CanvasSnapshot,sourceNodeId:string,knowle
     const staleNodes=new Set(snapshot.nodes.filter(n=>typeof n.metadata?.war170Projection==="string"&&!validRefs.has(n.metadata.war170Projection)).map(n=>n.id));
     if(staleNodes.size)ops.push({type:"delete_node",ids:[...staleNodes]});
     const semanticTerms=scriptSemanticTerms(knowledge,hints);
-    const label=knowledge.status==="disputed"?"争议成果":knowledge.status==="superseded"?"历史成果":"候选";
+    const label=knowledge.status==="disputed"?"争议成果":knowledge.status==="superseded"?"历史成果":"专业分析";
     const legacyGroups=new Set(legacyScriptGroups(snapshot));
     if(legacyGroups.size)ops.push({type:"delete_node",ids:[...legacyGroups]});
     const managed=(n:typeof source)=>typeof n.metadata?.war170Projection==="string";
@@ -102,7 +102,7 @@ export function projectScript(snapshot:CanvasSnapshot,sourceNodeId:string,knowle
         }else ops.push({type:"add_node",node:{id,type:"multi-format-renderer:document",title,position:pos,width:420,height:350,metadata}});
     }
     const claims=(a:{ref:string;kind:string;text:string}[])=>a.map(e=>"- **"+e.ref+" · "+({fact:"事实",inference:"推断",candidate:"候选",unknown:"未知"}[e.kind]??e.kind)+"**："+e.text).join("\n");
-    card("overall","剧本分析 · "+knowledge.ref+(historical?" · 历史":" · 最新"),["# 剧本分析成果",label+" · 未批准 · S@1 · "+knowledge.ref+(historical?"（历史）":"（最新）"),k.chapters.length+" 章 · "+k.scenes.length+" 场 · "+k.events.length+" 个事件", "## 主题",k.overall.theme.slice(0,240),"## 故事摘要",k.overall.story.slice(0,500),"在工具栏收合或展开；选择版本恢复完整分支。" ].join("\n\n"),x,y,["# 叙事总览 · "+knowledge.ref,"## 故事",k.overall.story,"## 主题",k.overall.theme,"## 弧光",k.overall.arc,"## 结构",k.overall.structure,"## 揭示",k.overall.reveal,"## 分析",claims(k.analysis),"## 未知与缺口",claims(k.gaps)].join("\n\n"));
+    card("overall","剧本分析 · "+knowledge.ref+(historical?" · 历史":" · 最新"),["# 剧本分析成果",label+" · S@1 · "+knowledge.ref+(historical?"（历史）":"（最新）"),k.chapters.length+" 章 · "+k.scenes.length+" 场 · "+k.events.length+" 个事件", "## 主题",k.overall.theme.slice(0,240),"## 故事摘要",k.overall.story.slice(0,500),"在工具栏收合或展开；选择版本恢复完整分支。" ].join("\n\n"),x,y,["# 叙事总览 · "+knowledge.ref,"## 故事",k.overall.story,"## 主题",k.overall.theme,"## 弧光",k.overall.arc,"## 结构",k.overall.structure,"## 揭示",k.overall.reveal,"## 分析",claims(k.analysis),"## 未知与缺口",claims(k.gaps)].join("\n\n"));
     const overview=placed.get(key("overall"))??{x,y,width:420,height:350};
     const cx=overview.x+overview.width+120;
     let chapterY=overview.y;
@@ -115,7 +115,7 @@ export function projectScript(snapshot:CanvasSnapshot,sourceNodeId:string,knowle
             const s=k.scenes.find(v=>v.ref===ref);if(!s)throw Error("场次引用缺失");
             const sceneTime=sceneSourceTime(s.evidence);
             const header=["**地点：** "+s.location,...(sceneTime?["**时间：** "+sceneTime]:[]),"**时长：** "+s.seconds+" 秒"].join("\n\n");
-            card(ref,ref+" · "+s.title+" · "+knowledge.ref,["# "+s.title,header,"**转折：** "+s.turn.slice(0,240),"## 关键事件",claims(k.events.filter(e=>e.scene===ref)).slice(0,400),"详情中查看正文与原文依据。"].join("\n\n"),chapter.x+chapter.width+120,sceneY,["# "+s.title,header+"\n\n"+knowledge.ref+" 未批准","## 目标与冲突",s.goal,s.conflict,"## 转折及状态",s.turn,"进入："+s.inState,"离开："+s.outState,"承接："+s.continuity,"## 事件与因果",claims(k.events.filter(e=>e.scene===ref)),...k.events.filter(e=>e.scene===ref&&e.causes.length).map(e=>e.ref+" 关联："+e.causes.join("、")),"## 揭示",claims(k.reveal.filter(e=>e.scene===ref)),"## 原文依据 S@1",...s.evidence.map(a=>"> "+a.quote+"\n\n范围 "+a.start+"–"+a.end)].join("\n\n"),key(ch.ref));
+            card(ref,ref+" · "+s.title+" · "+knowledge.ref,["# "+s.title,header,"**转折：** "+s.turn.slice(0,240),"## 关键事件",claims(k.events.filter(e=>e.scene===ref)).slice(0,400),"详情中查看正文与原文依据。"].join("\n\n"),chapter.x+chapter.width+120,sceneY,["# "+s.title,header+"\n\n"+knowledge.ref,"## 目标与冲突",s.goal,s.conflict,"## 转折及状态",s.turn,"进入："+s.inState,"离开："+s.outState,"承接："+s.continuity,"## 事件与因果",claims(k.events.filter(e=>e.scene===ref)),...k.events.filter(e=>e.scene===ref&&e.causes.length).map(e=>e.ref+" 关联："+e.causes.join("、")),"## 揭示",claims(k.reveal.filter(e=>e.scene===ref)),"## 原文依据 S@1",...s.evidence.map(a=>"> "+a.quote+"\n\n范围 "+a.start+"–"+a.end)].join("\n\n"),key(ch.ref));
             const scene=placed.get(key(ref));
             sceneY=(scene?.y??sceneY)+(scene?.height??350)+70;
         });

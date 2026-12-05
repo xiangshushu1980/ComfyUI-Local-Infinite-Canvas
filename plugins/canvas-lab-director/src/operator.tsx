@@ -164,7 +164,7 @@ export function Operator({ctx,onChange}:{ctx:PluginContext;onChange:()=>void}){
             <button className={btn} disabled={!version||busy} onClick={showPlan}>编辑已有 Plan</button>
             {draft&&<><textarea aria-label="Plan 草稿" className={field} rows={8} value={draft.raw} onChange={e=>setDraft({...draft,raw:e.target.value})}/><button className={btn} disabled={busy||!owner||draft.parent!==version} onClick={save}>正式提交（仅保存）</button><button className={btn} onClick={()=>setDraft(null)}>取消草稿</button></>}
             <details open><summary>剧本分析 E1（开发入口）</summary>
-                <p>选择文本或 Markdown 剧本节点导入 S@1；Process 由剧本 Agent 独立执行，N 为未批准候选。</p>
+                <p>选择文本或 Markdown 剧本节点导入 S@1；Process 由剧本 Agent 独立执行，N 为持续维护的专业分析。</p>
                 <button className={btn} disabled={busy||!owner} onClick={()=>void guard(importSelected)}>导入选中原文 S@1</button>
                 <button className={btn} disabled={busy} onClick={()=>void guard(async()=>{await loadScript();await refresh();})}>刷新剧本状态</button>
                 <p>{source?"S@1 · "+source.sha256.slice(0,8):"尚未读取原文"} · {knowledge?.ref??"暂无候选"}</p>
@@ -186,7 +186,7 @@ export function Operator({ctx,onChange}:{ctx:PluginContext;onChange:()=>void}){
                     const a=status.attempts.find(a=>a.taskId===t.id&&a.state==="success"&&!a.disputed);
                     return <div key={t.id} className="border rounded p-1">{t.role} · {t.shortId??"Task"} · {t.status}{t.reason?" · "+t.reason:""} {a&&<button className={btn} disabled={busy} onClick={()=>void guard(async()=>{const result=await request(ctx,"professional-text/read",{attemptId:a.id});setCandidate({text:result.candidate.text,role:result.candidate.role,applicable:result.applicable});})}>查看候选</button>}</div>;
                 })}
-                {candidate&&<section className="border rounded p-2"><p>{candidate.role} · 未批准候选 · {candidate.applicable?"当前适用":"历史结果"}</p><pre className="whitespace-pre-wrap break-words text-xs">{candidate.text}</pre></section>}
+                {candidate&&<section className="border rounded p-2"><p>{candidate.role} · {candidate.role==="script"?"专业分析":"未批准候选"} · {candidate.applicable?"当前适用":"历史结果"}</p><pre className="whitespace-pre-wrap break-words text-xs">{candidate.text}</pre></section>}
             </details>
             {status.revision&&["hold","pending"].includes(status.revision.choice)&&<button className={btn} disabled={busy||!owner} onClick={()=>run("revision/choose",{editId:status.revision!.editId,versionId:status.revision!.versionId,choice:"queue"},"owner")}>保留并排队</button>}
             {version&&status.profile==="professional"&&<details><summary>已有 Gate 审阅 / 审批接口</summary><p>使用已有 Gate 检查记录或决定 JSON；不自动批准。</p><textarea aria-label="Gate 记录" className={field} rows={4} value={review} onChange={e=>setReview(e.target.value)}/><button className={btn} disabled={busy||!reviewer} onClick={()=>{try{const v=JSON.parse(review);run("gate/review",{versionId:version,assessments:v.assessments,risks:v.risks},"reviewer");}catch{setMessage("检查记录 JSON 无效");}}}>提交审阅</button><button className={btn} disabled={busy||!owner} onClick={()=>{try{run("gate/decision",{versionId:version,decision:JSON.parse(review)},"owner");}catch{setMessage("决定 JSON 无效");}}}>提交决定</button></details>}
