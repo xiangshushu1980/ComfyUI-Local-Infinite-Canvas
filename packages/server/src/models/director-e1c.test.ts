@@ -77,7 +77,7 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         await storage.save("projects",canvasId,{id:canvasId,schemaVersion:1,title:"fixture",createdAt:now,updatedAt:now,nodes:[],connections:[]},"test");
         await storage.save("privateChannels","channels",[{id:"fixture",name:"fixture",baseUrl:modelUrl,groups:[{id:groupId,name:"fixture",apiKey:"fixture",models:[{name:"gpt-6-luna",capability:"text",scriptId:"canvas-lab-siwc-preview"}]}]}],"test");
         const markdown="fixture script skill";
-        runs=new DirectorTextRuns(storage,{script:{markdown,sha256:sha(markdown)}},{directorEndpoint:domainUrl,session:{hasProject:()=>connected,callProjectPluginTool:async(id:string,name:string,input:unknown)=>{assert.equal(id,canvasId);assert.equal(name,"plugin_call_canvas-lab-director_script_present");presentCalls.push(input);return {status:"presented",ref:"N@1",ops:10};}} as any});
+        runs=new DirectorTextRuns(storage,{script:{markdown,sha256:sha(markdown)}},{directorEndpoint:domainUrl,session:{hasProject:()=>connected,callProjectPluginTool:async(id:string,name:string,input:unknown)=>{assert.equal(id,canvasId);assert.equal(name,"plugin_call_canvas-lab-director_script_present");presentCalls.push(input);return {status:"presented",ref:(input as any).ref,ops:1};}} as any});
         await runs.ready;mountDirectorText(app,runs);
         app.get("/api/storage/chats/:id",async(req,res)=>{res.json(await storage.read("chats",req.params.id));});
         service=new DirectorRuntime(join(root,"story"),scope,"python3",undefined,{professionalText:nativeTextExecutor(hostUrl)});
@@ -106,11 +106,14 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         assert.equal(service.readScriptCandidate("N@2")?.candidate.overall.theme,"revised");
         assert.equal(requests-countAfterFormal,2);
         assert.match((await runs.listAgents(canvasId))[0].activity!,/已保存 N@2/);
+        await until(async()=>{await runs!.listAgents(canvasId);return presentCalls.some(x=>(x as any).ref==="N@2")?true:undefined;});
         phase="markdown";step=0;
         await runs.chat({projectId:canvasId,threadId,prompt:"请读目录及 N@2，保存专业 Markdown 笔记。"});
         await until(async()=>{const r=await runs!.read(canvasId,threadId);if(r.status==="failed")throw Error(r.error);return r.status==="completed"?r:undefined;});
         assert.equal(service.readKnowledge("MD-note@1")?.body,"# Revision note");
         assert.equal(service.readKnowledge("MD-note@2"),null);
+        await until(async()=>{await runs!.listAgents(canvasId);return presentCalls.some(x=>(x as any).ref==="MD-note@1")?true:undefined;});
+        assert.deepEqual(presentCalls.map(x=>(x as any).ref),["N@1","N@2","MD-note@1"]);
         phase="side";step=0;
         const branch=await runs.spawn({projectId:canvasId,role:"script",parentThreadId:threadId});
         await runs.chat({projectId:canvasId,threadId:branch.threadId,prompt:"讨论，不保存"});

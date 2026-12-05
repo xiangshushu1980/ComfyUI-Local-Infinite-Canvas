@@ -3,6 +3,7 @@ import { ModelExecutionError } from "@infinite-canvas/shared/model-http";
 import { nanoid } from "nanoid";
 import { z } from "zod";
 import { applyOps, canvasDocumentOpSchema, type CanvasDocumentOp } from "@infinite-canvas/shared/canvas/ops/apply";
+import { projectionDataChanged } from "@infinite-canvas/shared/canvas/ops/projection";
 import type { CanvasGraph } from "@infinite-canvas/shared/canvas/schema/canvas";
 import { PluginError } from "@infinite-canvas/shared/plugins";
 import { readonlySnapshot } from "@infinite-canvas/plugin-sdk/readonly-snapshot";
@@ -124,7 +125,7 @@ export class CanvasSession implements PublicCanvasSession {
         const viewport = candidateViewport.x === before.viewport.x && candidateViewport.y === before.viewport.y && candidateViewport.k === before.viewport.k ? before.viewport : candidateViewport;
         if (!changed && selection === before.selection && viewport === before.viewport) return before;
         const source = readonlySnapshot({ ...options.source });
-        const nextHistory = changed ? { past: history ? [...this.history.past.slice(-49), this.document] : this.history.past, future: [] } : this.history;
+        const nextHistory = changed && projectionDataChanged(this.document,graph) ? {past:[],future:[]} : changed ? { past: history ? [...this.history.past.slice(-49), this.document] : this.history.past, future: [] } : this.history;
         const document = readonlySnapshot(graph) as CanvasGraph;
         const snapshot = readonlySnapshot({ ...visualGraph, projectId: this.projectId, revision: before.revision + Number(changed), selection, viewport, canUndo: nextHistory.past.length > 0, canRedo: nextHistory.future.length > 0 }) as CanvasSessionSnapshot;
         if (changed) this.preview = undefined;
@@ -208,7 +209,7 @@ export class CanvasSession implements PublicCanvasSession {
         this.assertActive();
         const historyGraph = this.history[direction].at(-1);
         if (!historyGraph) return this.snapshot;
-        const target = readonlySnapshot(historyGraph) as CanvasGraph;
+        const target = readonlySnapshot(applyOps(this.document,[{type:"replace_graph",graph:historyGraph}])) as CanvasGraph;
         const next = direction === "past" ? { past: this.history.past.slice(0, -1), future: [...this.history.future, this.document] } : { past: [...this.history.past.slice(-49), this.document], future: this.history.future.slice(0, -1) };
         this.history = next;
         const before = this.snapshot;

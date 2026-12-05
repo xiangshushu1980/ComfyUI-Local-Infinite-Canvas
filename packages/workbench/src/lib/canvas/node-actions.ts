@@ -1,6 +1,7 @@
 import { commitHostTransaction } from "@workbench/lib/canvas/host-transaction";
 import type { CanvasSnapshot, CommandContext, PluginCommand } from "@infinite-canvas/plugin-sdk";
 import { canvasDeleteNodes, canvasGroupNodes, canvasUngroupNodes, commands, nodeDuplicate, nodeOpenPanel } from "@infinite-canvas/plugin-sdk/builtin";
+import { projectionIdentity } from "@infinite-canvas/shared/canvas/ops/projection";
 import { canGroupSelectedNodes } from "@infinite-canvas/shared/canvas/ops/groups";
 import { canvasNodeMedia } from "@infinite-canvas/shared/canvas/ops/archive-resources";
 import { CanvasNodeType } from "@infinite-canvas/shared/canvas/schema/canvas";
@@ -24,7 +25,7 @@ export function registerCanvasNodeActions(session: CanvasSession, onGroupedSelec
         {
             command: canvasDeleteNodes,
             title: "删除节点",
-            enabled: ({ nodeIds }, context) => Boolean(getTargets(nodeIds, context)),
+            enabled: ({ nodeIds }, context) => {const {nodes,selected}=getTargets(nodeIds,context);return !nodes.some(n=>selected.has(n.id)&&projectionIdentity(n));},
             run: async ({ nodeIds }, context) => {
                 getTargets(nodeIds, context);
                 return context.canvas!.transact([{ type: "delete_node", ids: nodeIds }], { selection: { nodeIds: [], connectionId: null } });
@@ -65,7 +66,7 @@ export function registerCanvasNodeActions(session: CanvasSession, onGroupedSelec
     const duplicate: PluginCommand<{ nodeId: string }, CanvasSnapshot> = {
         command: nodeDuplicate,
         title: "复制节点",
-        enabled: ({ nodeId }, context) => Boolean(getTargets([nodeId], context)),
+        enabled: ({ nodeId }, context) => !projectionIdentity(getTargets([nodeId],context).nodes.find(n=>n.id===nodeId)!),
         run: async ({ nodeId }, context) => {
             const { nodes } = getTargets([nodeId], context);
             const source = nodes.find((node) => node.id === nodeId)!;

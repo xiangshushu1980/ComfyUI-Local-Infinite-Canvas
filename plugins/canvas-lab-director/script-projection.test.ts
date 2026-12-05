@@ -2,6 +2,8 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {applyOps} from "../../packages/shared/src/canvas/ops/apply.js";
 import type {CanvasSnapshot} from "@infinite-canvas/plugin-sdk";
+import {projectDocument} from "./src/document-projection.js";
+import {projectionIdentity,projectionDataChanged} from "../../packages/shared/src/canvas/ops/projection.js";
 import {projectScript,type ScriptKnowledge} from "./src/script-projection.js";
 const key=(x:string)=>"war170-script-"+x;
 const source={id:"source",type:"text",title:"S@1",position:{x:0,y:0},width:300,height:200,metadata:{content:"原文",war170SourceSha:"a".repeat(64)}};
@@ -23,11 +25,14 @@ test("E1c-3 real native ops: seven cards/two groups, exact ref/SHA, idempotence,
     const old=moved.nodes.find(n=>n.id===key("SC1"))!,fresh=next.nodes.find(n=>n.id===old.id)!;
     assert.deepEqual(fresh.position,old.position);assert.equal(fresh.width,880);assert.equal(fresh.height,400);
     assert.equal(fresh.metadata?.war170Knowledge,"N@3");
-    const partial=apply(next,[{type:"delete_node",ids:[key("SC2")]}]);
+    assert.throws(()=>apply(next,[{type:"delete_node",ids:[key("SC2")]}]),/PROJECTION_PROTECTED/);
+    assert.throws(()=>apply(next,[{type:"replace_graph",graph:{nodes:next.nodes.filter(n=>n.id!==key("SC2")),connections:[]}}]),/PROJECTION_PROTECTED/);
+    // Simulate a missing legacy snapshot, not an allowed user deletion.
+    const partial={...next,nodes:next.nodes.filter(n=>n.id!==key("SC2"))} as CanvasSnapshot;
     const restored=apply(partial,projectScript(partial,"source",k));
     assert.equal(restored.nodes.length,10);assert.equal(restored.nodes.find(n=>n.id===key("SC1"))?.metadata?.war170Knowledge,"N@2");
     assert.equal(projectScript(restored,"source",k).length,0);
-    const deleted=apply(restored,[{type:"delete_node",ids:restored.nodes.filter(n=>n.id!=="source").map(n=>n.id)}]);
+    const deleted={...restored,nodes:restored.nodes.filter(n=>n.id==="source"),connections:[]} as CanvasSnapshot;
     assert.equal(apply(deleted,projectScript(deleted,"source",k)).nodes.length,10);
 });
 test("E1c-3 preserves user group and rejects collisions",()=>{
@@ -38,4 +43,34 @@ test("E1c-3 preserves user group and rejects collisions",()=>{
     assert.deepEqual(next.nodes.find(n=>n.id==="user-group"),user.nodes.find(n=>n.id==="user-group"));
     const collision=apply(initial,[{type:"add_node",node:{...source,id:key("overall")}}]);
     assert.throws(()=>projectScript(collision,"source",k),/冲突/);
+});
+
+test("R4 summary, expanded related projection, history, absent object and binding protection",()=>{
+    const summary=apply(initial,projectScript(initial,"source",k,"existing"));
+    assert.equal(summary.nodes.length,2);
+    const expanded=apply(summary,projectScript(summary,"source",k,"related"));
+    assert.equal(expanded.nodes.length,10);
+    assert.equal(projectScript(expanded,"source",k).length,0);
+    const nextKnowledge={...k,ref:"N@3",candidate:{...k.candidate,chapters:[k.candidate.chapters[0]],scenes:k.candidate.scenes.slice(0,2)}};
+    const next=apply(expanded,projectScript(expanded,"source",nextKnowledge,"existing"));
+    assert.equal(next.nodes.length,10);
+    assert.equal(next.nodes.find(n=>n.id===key("SC4"))?.metadata?.projectionStatus,"absent");
+    const previous=apply(next,projectScript(next,"source",k,"existing","N@3"));
+    assert.equal(previous.nodes.find(n=>n.id===key("SC4"))?.metadata?.projectionStatus,"present");
+    assert.equal(previous.nodes.find(n=>n.id===key("overall"))?.metadata?.projectionLatest,"N@3");
+    assert.equal(new Set(previous.nodes.map(projectionIdentity).filter(Boolean)).size,7);
+    const sc=previous.nodes.find(n=>n.id===key("SC1"))!;
+    assert.throws(()=>apply(previous,[{type:"add_node",node:{...sc,id:"duplicate"}}]),/PROJECTION_ID_EXISTS/);
+    assert.throws(()=>apply(previous,[{type:"delete_node",ids:[key("SC1"),"source"]}]),/PROJECTION_PROTECTED/);
+    assert.throws(()=>apply(previous,[{type:"update_node",id:sc.id,metadata:{businessProjection:"fake"}}]),/PROJECTION_PROTECTED/);
+    assert.equal(projectionDataChanged(previous,apply(previous,[{type:"move_nodes",items:[{id:sc.id,dx:40}]}])),false);
+    assert.equal(projectionDataChanged(previous,next),true);
+    const doc={ref:"MD-note@1",sha256:"e".repeat(64),status:"working",owner:"script",title:"note",body:"# note"};
+    const withDoc=apply(previous,projectDocument(previous,doc));
+    const doc2={...doc,ref:"MD-note@2",body:"# changed",sha256:"f".repeat(64)};
+    const updated=apply(withDoc,projectDocument(withDoc,doc2));
+    assert.equal(updated.nodes.length,withDoc.nodes.length);
+    assert.equal(updated.nodes.find(n=>n.id==="war170-document-MD-note")?.metadata?.projectionVersion,"MD-note@2");
+    assert.equal(projectDocument(updated,doc2).length,0);
+    assert.throws(()=>apply(updated,[{type:"delete_node",ids:["war170-document-MD-note"]}]),/PROJECTION_PROTECTED/);
 });

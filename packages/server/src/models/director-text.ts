@@ -153,6 +153,7 @@ function recoveredSubscriptionItems(items:ArchiveThread["items"]):{items:Archive
 export class DirectorTextRuns {
     private projected=new Set<string>();
     private presenting=new Set<string>();
+    private projectionRetry=new Map<string,number>();
     private workers = new Map<string, { controller: AbortController; done: Promise<void> }>();
     private queue: Promise<unknown> = Promise.resolve();
     private closing = false;
@@ -191,6 +192,24 @@ export class DirectorTextRuns {
             const live=this.live.get(r.threadId);
             return [{...r,activity:live?.activity??r.activity,liveItems:live?.items??[]}];
         }).sort((a,b)=>Number(!!a.parentThreadId)-Number(!!b.parentThreadId)||a.startedAt-b.startedAt);
+        // Presentation is driven by committed business versions, not by a
+        // particular chat or task. Polling already exists for NPC state.
+        const catalog=z.object({entries:z.array(z.object({ref:z.string(),kind:z.string(),sha256:z.string(),status:z.string()}))}).safeParse(await this.directorRead(projectId,"knowledge/catalog"));
+        const entries=catalog.success?catalog.data.entries:[];
+        const latest=entries.filter(e=>e.kind==="script").at(-1);
+        const documents=new Map<string,typeof entries[number]>();
+        for(const e of entries)if(e.kind==="document")documents.set(e.ref.slice(0,e.ref.lastIndexOf("@")),e);
+        const versions=[...(latest?.status==="candidate"?[latest]:[]),...documents.values()];
+        if(this.interactiveOptions.session?.hasProject(projectId)&&!this.presenting.has(projectId)){
+            const next=versions.find(v=>{const id=projectId+":"+v.ref+":"+v.sha256;return !this.projected.has(id)&&(this.projectionRetry.get(id)??0)<=Date.now();});
+            if(next){
+                const id=projectId+":"+next.ref+":"+next.sha256;
+                this.presenting.add(projectId);
+                void this.present(projectId,next.ref,next.sha256,"auto").then(result=>{
+                    if(result.status==="presented"&&result.ref===next.ref){this.projected.add(id);this.projectionRetry.delete(id);}else this.projectionRetry.set(id,Date.now()+5000);
+                }).catch(()=>{this.projectionRetry.set(id,Date.now()+5000);}).finally(()=>this.presenting.delete(projectId));
+            }
+        }
         return Promise.all(agents.map(async r=>{
             const taskId=r.revisionTaskId??r.deliveryTaskId??(r.execution?r.taskId:undefined);
             if(r.archived||r.parentThreadId||!taskId)return r;
@@ -199,24 +218,15 @@ export class DirectorTextRuns {
                 const v=z.object({status:z.string(),ref:z.string().optional(),sha256:z.string().optional()}).passthrough().parse(receipt.result);
                 if(v.status!=="committed"||!v.ref||!v.sha256)return {...r,...(r.status==="running"?{}:{activity:"知识提交状态 "+v.status}),deliveryStatus:v.status};
                 const id=r.projectId+":"+v.ref+":"+v.sha256;
-                let activity="已保存 "+v.ref+" · "+v.sha256.slice(0,8)+" · 待呈现";
-                if(r.revisionTaskId)activity="已保存 "+v.ref+" · "+v.sha256.slice(0,8)+" · 可按需呈现";
-                else if(this.projected.has(id))activity="已保存 "+v.ref+" · "+v.sha256.slice(0,8)+" · 已呈现";
-                else if(this.interactiveOptions.session?.hasProject(r.projectId)&&!this.presenting.has(id)){
-                    this.presenting.add(id);
-                    // Do not block NPC polling while a browser tool is in flight.
-                    void this.present(r.projectId,v.ref,v.sha256,"auto").then(result=>{
-                        if(result.status==="presented")this.projected.add(id);
-                    }).catch(()=>{}).finally(()=>this.presenting.delete(id));
-                }
+                const activity="已保存 "+v.ref+" · "+v.sha256.slice(0,8)+(latest&&latest.ref!==v.ref?" · 已有更新版本":this.projected.has(id)?" · 已呈现":" · 待呈现");
                 return {...r,activity:r.status==="running"?r.activity:activity,deliveryStatus:activity};
             }catch{return {...r,...(r.status==="running"?{}:{activity:"保存状态待核对"})};}
         }));
     }
-    private async present(projectId:string,ref:string,sha256:string,mode:"manual"|"auto",signal?:AbortSignal){
+    private async present(projectId:string,ref:string|undefined,sha256:string|undefined,mode:"manual"|"auto",signal?:AbortSignal,scope?:"summary"|"existing"|"related"){
         const session=this.interactiveOptions.session;
         if(!session?.hasProject(projectId))throw Error("当前画布未连接，成果可在连接后呈现");
-        const result=await session.callProjectPluginTool(projectId,"plugin_call_canvas-lab-director_script_present",{ref,sha256,mode},signal);
+        const result=await session.callProjectPluginTool(projectId,"plugin_call_canvas-lab-director_script_present",{ref,sha256,mode,scope},signal);
         return z.object({status:z.string(),ref:z.string(),ops:z.number()}).parse(result);
     }
     private async directorRead(projectId:string,route:"status"|"script/latest"|"script/source"|"knowledge/catalog"|"knowledge/read",input:Record<string,unknown>={}){
@@ -556,7 +566,7 @@ export class DirectorTextRuns {
                     canvas_create_text_nodes:tool({description:toolDescriptions.canvas_create_text_nodes+" 仅创建独立的子任务草稿，不修改既有专业成果。",inputSchema:toolInputSchemas.canvas_create_text_nodes,providerOptions:namespace,execute:input=>canvasTool("canvas_create_text_nodes",input)}),
                     canvas_apply_ops:tool({description:"执行明确授权的画布布局子任务，仅支持 move_nodes、group_nodes、ungroup_nodes、set_group_members、set_viewport、select_nodes。不可删除、修改内容或生成媒体。",inputSchema:toolInputSchemas.canvas_apply_ops,providerOptions:namespace,execute:input=>canvasTool("canvas_apply_ops",input)})
                 },
-                script_present:tool({description:"仅在用户明确要求呈现已保存剧本成果时调用，先精确读取 N 引用与 SHA。不会修改知识。",inputSchema:z.object({ref:z.string().regex(/^N@[1-9][0-9]*$/),sha256:z.string().regex(/^[a-f0-9]{64}$/)}),providerOptions:namespace,execute:({ref,sha256})=>this.present(run.projectId,ref,sha256,"manual",signal)}),
+                script_present:tool({description:"用户要求呈现/刷新专业知识节点时调用。省略 ref 即最新剧本；N@版本或 MD-文档@版本查看历史，MD-文档名刷新最新文档；scope related 补齐关联节点，existing 更新已呈现节点。程序化执行，不分析或修改知识。",inputSchema:z.object({ref:z.string().regex(/^(?:N@[1-9][0-9]*|MD-[A-Za-z0-9_-]{1,80}(?:@[1-9][0-9]*)?)$/).optional(),sha256:z.string().regex(/^[a-f0-9]{64}$/).optional(),scope:z.enum(["existing","related"]).optional()}),providerOptions:namespace,execute:({ref,sha256,scope})=>this.present(run.projectId,ref,sha256,"manual",signal,scope)}),
             }:{};
             const agent = new ToolLoopAgent({
                 model: createOpenAI({ baseURL: baseURL.replace(/\/$/, ""), apiKey }).responses(run.model),

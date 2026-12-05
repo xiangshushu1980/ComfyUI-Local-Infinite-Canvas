@@ -3,7 +3,8 @@
 import {useEffect,useRef,useState} from "react";
 import type {PluginContext,CanvasSessionCapability,CapabilityHandle} from "@infinite-canvas/plugin-sdk";
 import {canvasSession,canvasFocusNode} from "@infinite-canvas/plugin-sdk/builtin";
-import {projectScript,type ScriptKnowledge} from "./script-projection";
+import {projectScript,scriptProjectionId,type ScriptKnowledge,type PresentationScope} from "./script-projection";
+import {projectDocument,documentIdOf,type DocumentKnowledge} from "./document-projection";
 import {connectionKey,directorConnection,localEndpoint} from "./client";
 type Authority="owner"|"reviewer";
 type Obj={kind:string;versionId:string|null;versionShortId?:string;shortId?:string;shotId?:string};
@@ -24,27 +25,62 @@ export async function request(ctx:PluginContext,route:string,body:object,authori
     if(data.ok!==true||data.value?.binding?.canvasId!==canvasId)throw Error("画布作用域不匹配");
     return data.value.result;
 }
-export async function presentScript(ctx:PluginContext,c:CapabilityHandle<CanvasSessionCapability>,input:{ref:string;sha256:string;mode:"manual"|"auto"},signal:AbortSignal=ctx.signal,canvasId=ctx.scope.projectId){
+export async function presentScript(ctx:PluginContext,c:CapabilityHandle<CanvasSessionCapability>,input:{ref?:string;sha256?:string;mode:"manual"|"auto";scope?:PresentationScope},signal:AbortSignal=ctx.signal,canvasId=ctx.scope.projectId){
     const read=(route:string,body:object)=>request(ctx,route,body,undefined,canvasId,signal);
-    const s=await read("script/source",{}),k=await read("knowledge/read",{ref:input.ref});
+    const latest=await read("script/latest",{}),ref=input.ref??latest?.ref;
+    if(!ref)return {status:"empty",ref:"",ops:0};
+    if(input.mode==="auto"&&latest?.ref!==ref)return {status:"skipped",ref,ops:0};
+    const s=await read("script/source",{}),k=await read("knowledge/read",{ref});
     signal.throwIfAborted();ctx.signal.throwIfAborted();
-    if(!s||!k||k.kind!=="script"||k.ref!==input.ref||k.sha256!==input.sha256||k.sourceSha!==s.sha256)throw Error("知识引用或原文校验失败");
-    if(input.mode==="auto"&&(k.status!=="candidate"||(await read("script/latest",{}))?.ref!==input.ref))return {status:"skipped",ref:input.ref,ops:0};
-    signal.throwIfAborted();ctx.signal.throwIfAborted();
+    if(!s||!k||k.kind!=="script"||k.ref!==ref||(input.sha256&&k.sha256!==input.sha256)||k.sourceSha!==s.sha256)throw Error("知识引用或原文校验失败");
+    if(input.mode==="auto"&&k.status!=="candidate")return {status:"skipped",ref,ops:0};
     const snap=c.snapshot(undefined);if(snap.projectId!==canvasId)throw Error("画布作用域不匹配");
     const sources=snap.nodes.filter(x=>x.metadata?.war170SourceSha===s.sha256&&x.metadata?.content===s.text&&!x.metadata?.war170Projection);
     if(sources.length!==1)throw Error("原文节点缺失、重复或内容已修改");
-    const src=sources[0],marker=String(src.metadata?.war170AutoPresented??"");
-    if(input.mode==="auto"&&marker===input.ref+":"+input.sha256){await c.flush(undefined);return {status:"presented",ref:input.ref,ops:0};}
-    const ops=projectScript(snap,src.id,{ref:k.ref,sha256:k.sha256,status:k.status,candidate:k.body});
-    if(input.mode==="auto"||!marker||Number(marker.split(":")[0].slice(2))<=Number(input.ref.slice(2))){
-        const next=input.ref+":"+input.sha256;
-        if(marker!==next)ops.push({type:"update_node",id:src.id,metadata:{war170AutoPresented:next}});
-    }
+    const src=sources[0],summary=snap.nodes.find(n=>n.id===scriptProjectionId("overall"));
+    // The summary, not the source or model run, is the durable presentation cursor.
+    if(input.mode==="auto"&&summary?.metadata?.projectionAppliedLatest===ref+":"+k.sha256){await c.flush(undefined);return {status:"presented",ref,ops:0};}
+    const scope=input.scope??(input.mode==="auto"?(summary?.metadata?.projectionExpanded?"related":"existing"):"related");
+    const ops=projectScript(snap,src.id,{ref:k.ref,sha256:k.sha256,status:k.status,candidate:k.body},scope,latest?.ref??ref);
+    const cursor:Record<string,unknown>={};
+    if(ref===latest?.ref&&summary?.metadata?.projectionAppliedLatest!==ref+":"+k.sha256)cursor.projectionAppliedLatest=ref+":"+k.sha256;
+    if(scope==="related"&&!summary?.metadata?.projectionExpanded)cursor.projectionExpanded=true;
+    if(Object.keys(cursor).length)ops.push({type:"update_node",id:scriptProjectionId("overall"),metadata:cursor});
     signal.throwIfAborted();ctx.signal.throwIfAborted();
     if(ops.length)await c.transact({ops});
     await c.flush(undefined);
-    return {status:"presented",ref:input.ref,ops:ops.length};
+    return {status:"presented",ref,ops:ops.length};
+}
+async function presentKnowledgeUnlocked(ctx:PluginContext,c:CapabilityHandle<CanvasSessionCapability>,input:{ref?:string;sha256?:string;mode:"manual"|"auto";scope?:PresentationScope},signal:AbortSignal=ctx.signal,canvasId=ctx.scope.projectId){
+    if(!input.ref?.startsWith("MD-"))return presentScript(ctx,c,input,signal,canvasId);
+    const read=(route:string,body:object)=>request(ctx,route,body,undefined,canvasId,signal);
+    const docId=documentIdOf(input.ref);
+    const catalog=await read("knowledge/catalog",{});
+    const latest=catalog.entries.filter((e:any)=>e.kind==="document"&&documentIdOf(e.ref)===docId).at(-1);
+    const ref=input.ref.includes("@")?input.ref:latest?.ref;
+    if(!ref)return {status:"empty",ref:"",ops:0};
+    if(input.mode==="auto"&&ref!==latest?.ref)return {status:"skipped",ref,ops:0};
+    const k:DocumentKnowledge&{kind:string}=await read("knowledge/read",{ref});
+    if(!k||k.kind!=="document"||k.ref!==ref||typeof k.body!=="string"||(input.sha256&&input.sha256!==k.sha256))throw Error("文档引用校验失败");
+    signal.throwIfAborted();ctx.signal.throwIfAborted();
+    const snap=c.snapshot(undefined);if(snap.projectId!==canvasId)throw Error("画布作用域不匹配");
+    const old=snap.nodes.find(n=>n.metadata?.businessProjection==="document:"+docId);
+    if(input.mode==="auto"&&old?.metadata?.projectionAppliedLatest===ref+":"+k.sha256){await c.flush(undefined);return {status:"presented",ref,ops:0};}
+    const ops=projectDocument(snap,k,latest?.ref??ref);
+    if(ref===latest?.ref&&old?.metadata?.projectionAppliedLatest!==ref+":"+k.sha256)
+        ops.push({type:"update_node",id:"war170-document-"+docId,metadata:{projectionAppliedLatest:ref+":"+k.sha256}});
+    signal.throwIfAborted();ctx.signal.throwIfAborted();
+    if(ops.length)await c.transact({ops});
+    await c.flush(undefined);return {status:"presented",ref,ops:ops.length};
+}
+const projectionQueues=new Map<string,Promise<unknown>>();
+export function presentKnowledge(ctx:PluginContext,c:CapabilityHandle<CanvasSessionCapability>,input:{ref?:string;sha256?:string;mode:"manual"|"auto";scope?:PresentationScope},signal:AbortSignal=ctx.signal,canvasId=ctx.scope.projectId){
+    if(!canvasId)throw Error("未绑定画布");
+    const previous=projectionQueues.get(canvasId)??Promise.resolve();
+    const pending=previous.catch(()=>{}).then(()=>{signal.throwIfAborted();return presentKnowledgeUnlocked(ctx,c,input,signal,canvasId);});
+    projectionQueues.set(canvasId,pending);
+    void pending.finally(()=>{if(projectionQueues.get(canvasId)===pending)projectionQueues.delete(canvasId);}).catch(()=>{});
+    return pending;
 }
 export function Operator({ctx,onChange}:{ctx:PluginContext;onChange:()=>void}){
     const [status,setStatus]=useState<Status|null>(null),[owner,setOwner]=useState(""),[reviewer,setReviewer]=useState(""),[message,setMessage]=useState(""),[busy,setBusy]=useState(false);
@@ -63,7 +99,7 @@ export function Operator({ctx,onChange}:{ctx:PluginContext;onChange:()=>void}){
         await c.transact({ops:[{type:"update_node",id:n.id,metadata:{war170SourceRef:"S@1",war170SourceSha:imported.sha256}}]});
         await c.flush(undefined);setSource(imported);setMessage("已导入不可变 S@1");};
     const showKnowledge=async()=>{const {s,n}=await loadScript();if(!s||!n)throw Error("尚无专业知识候选");
-        const r=await presentScript(ctx,canvas(),{ref:n.ref,sha256:n.sha256,mode:"manual"});setMessage("已呈现 "+r.ref+" · "+r.ops+" 项画布操作");};
+        const r=await presentKnowledge(ctx,canvas(),{ref:n.ref,sha256:n.sha256,mode:"manual"});setMessage("已呈现 "+r.ref+" · "+r.ops+" 项画布操作");};
     const focusSource=async()=>{const c=canvas(),n=c.snapshot(undefined).nodes.find(x=>x.metadata?.war170SourceSha===source?.sha256);
         if(!n)throw Error("原文节点缺失");c.select({nodeIds:[n.id],connectionId:null});await ctx.commands.execute(canvasFocusNode,{nodeId:n.id},{scope:ctx.scope,signal:ctx.signal});};
     const [candidate,setCandidate]=useState<{text:string;role:string;applicable:boolean}|null>(null);
