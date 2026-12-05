@@ -11,7 +11,7 @@ import { prepareImage } from "@workbench/lib/canvas/canvas-session-media";
 import { emitPluginEvent } from "@workbench/lib/plugins/runtime";
 import { useCanvasStore } from "@workbench/stores/canvas/use-canvas-store";
 
-import type { NativeWorkflowRequest } from "@infinite-canvas/shared/local-workflow";
+import { telaWorkflowId, type NativeWorkflowRequest } from "@infinite-canvas/shared/local-workflow";
 import { nativeWorkflowResult } from "@workbench/lib/canvas/native-workflow-result";
 import { startLocalProgress, updateLocalProgress } from "@workbench/stores/canvas/local-task-progress";
 import { registerMediaAsset } from "@workbench/stores/use-asset-store";
@@ -280,7 +280,7 @@ export function useCanvasTasks(session: CanvasSession, cancel: (signal: AbortSig
         let changed = false;
         const results = await Promise.allSettled(items.map(async (item) => {
             const { binding } = item;
-            if (binding.local && hasBinding(session.getSnapshot().nodes, projectId, binding)) {
+            if (binding.local && session.getSnapshot().nodes.find(node=>node.id===binding.nodeId)?.metadata?.localWorkflowRequest?.workflowId !== telaWorkflowId && hasBinding(session.getSnapshot().nodes, projectId, binding)) {
                 const keep = item.restoring || !!item.submission;
                 if (!keep) forget(item);
                 setNodes(nodes => nodes.map(node => {

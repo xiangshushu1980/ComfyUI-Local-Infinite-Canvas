@@ -1,3 +1,4 @@
+import { telaWorkflowId } from "@infinite-canvas/shared/local-workflow";
 import { ModelExecutionError, modelAssetUrl, type ModelTask } from "@infinite-canvas/shared/model-http";
 import { imageBlobDimensions } from "@workbench/services/image-storage";
 import { mediaBlobMetadata, readMediaBlob } from "@workbench/services/file-storage";
@@ -8,7 +9,7 @@ export async function nativeWorkflowResult(task: ModelTask, kind: "image" | "vid
         : !Array.isArray(task.result) && typeof task.result === "object" && task.result;
     if (task.action !== kind || task.status !== "completed" || !asset ||
         asset.collection !== (kind === "image" ? "images" : "media") ||
-        typeof asset.key !== "string" || !/^comfy-[0-9a-f]{48}$/.test(asset.key) ||
+        typeof asset.key !== "string" || !(task.model===telaWorkflowId && kind==="video" ? /^tela-[0-9a-f]{48}$/ : /^comfy-[0-9a-f]{48}$/).test(asset.key) ||
         typeof asset.mimeType !== "string" || !asset.mimeType.startsWith(kind + "/")) {
         throw new ModelExecutionError("MODEL_RESULT_MISSING");
     }

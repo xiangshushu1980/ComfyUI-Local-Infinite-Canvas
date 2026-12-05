@@ -16,7 +16,7 @@ export async function confirmNodeStop(present: (confirmation: NodeStopConfirmati
     const receipt = Promise.withResolvers<void>();
     let decided = false;
     const dismiss = present({
-        waitingOnly: original.every(item => item.local),
+        waitingOnly: original.every(item => item.local && !item.localCancelable),
         accept: async () => {
             if (decided) return;
             decided = true;

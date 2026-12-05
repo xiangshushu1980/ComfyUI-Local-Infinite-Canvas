@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+export const telaWorkflowId = "tela-h3-ref2va";
+
 const identifier=z.string().min(1).max(200);
 export const workflowValueSchema=z.union([z.string(),z.number().finite(),z.boolean()]);
 export type WorkflowValue=z.infer<typeof workflowValueSchema>;

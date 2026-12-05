@@ -10,6 +10,7 @@ export type CanvasGenerationRequest = {
     controller: AbortController;
     mediaTarget?: { revision: number; type: string; originType?: string; slotId?: string };
     local?: boolean;
+    localCancelable?: boolean;
     webVideoSubmissionId?: string;
     webVideoTask?: CanvasWebVideoTask;
     release: () => void;

@@ -12,6 +12,9 @@ import { disabledLocalWorkflowStatus } from "./local-workflow-status.js";
 
 import { type TelaRun, type TelaTaskRequest, type TelaTaskExecutor, validTelaTarget } from "./tela-tasks.js";
 
+import { telaCatalog, telaNativeRequest } from "./tela-catalog.js";
+import { telaWorkflowId } from "@infinite-canvas/shared/local-workflow";
+
 type TaskRecord = { snapshot: ModelTask; fingerprint: string; remote?: RemoteVideo; local?: LocalWorkflowRun; tela?: TelaRun };
 type Worker = { controller: AbortController; started: Promise<void>; done: Promise<void> };
 
@@ -100,6 +103,7 @@ export class ModelTasks {
     localStatus() { return this.localWorkflows?.status() ?? disabledLocalWorkflowStatus(); }
 
     async localCatalog() {
+        if (this.tela) return telaCatalog();
         if (!this.localWorkflows) throw new ModelExecutionError("MODEL_UNAVAILABLE");
         return this.localWorkflows.catalog();
     }
@@ -111,6 +115,12 @@ export class ModelTasks {
     }
     async submitLocal(taskId: string, request: LocalWorkflowRequest, target: ModelTaskTarget): Promise<ModelTask> {
         await this.ready;
+        if (request.workflowId === telaWorkflowId) {
+            let input: TelaTaskRequest;
+            try { input = telaNativeRequest(request); }
+            catch (error) { if(error instanceof ModelExecutionError)throw new LocalWorkflowAdmissionError(error.code,error.detail);throw error; }
+            return this.submitTela(taskId,input,target);
+        }
         const fingerprint = createHash("sha256").update(JSON.stringify(["local-workflow", request, target])).digest("hex");
         const opening = this.opening.get(taskId);
         if (opening) await opening;
@@ -161,11 +171,12 @@ export class ModelTasks {
                 if (!existing.value.tela || existing.value.fingerprint !== fingerprint) throw new ModelExecutionError("MODEL_TASK_CONFLICT");
                 return existing.value.snapshot;
             }
-            if (this.closing || !this.tela) throw new ModelExecutionError("MODEL_UNAVAILABLE");
-            if (!validTelaTarget(target)) throw new ModelExecutionError("MODEL_CONFIG_MISSING");
-            const tela = await this.tela.prepare(request);
+            if (this.closing || !this.tela) throw new LocalWorkflowAdmissionError("MODEL_UNAVAILABLE");
+            if (!validTelaTarget(target)) throw new LocalWorkflowAdmissionError("MODEL_CONFIG_MISSING");
+            let tela: TelaRun;
+            try { tela = await this.tela.prepare(request); } catch(error) { if(error instanceof ModelExecutionError)throw new LocalWorkflowAdmissionError(error.code,error.detail);throw error; }
             const createdAt = Date.now();
-            const snapshot: ModelTask = { taskId, action: "video", status: "running", model: "tela-h3-ref2va", target, createdAt, updatedAt: createdAt, revision: randomUUID() };
+            const snapshot: ModelTask = { taskId, action: "video", status: "running", model: telaWorkflowId, target, createdAt, updatedAt: createdAt, revision: randomUUID() };
             const record: TaskRecord = { snapshot, fingerprint, tela };
             await this.storage.save("task", taskId, record, "models");
             this.launch(record, undefined, true);

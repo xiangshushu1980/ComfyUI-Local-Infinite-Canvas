@@ -168,7 +168,7 @@ export function realTelaLifecycle():TelaLifecycle{
             };
             const timer=setInterval(poll,500);
             try{
-                const result=await protocol.render(input,signal);
+                const result=await protocol.render({...input,refs:input.refs.map(ref=>ref+":0.34mp")},signal);
                 poll();await reading;
                 if(windowed!==(profile.mode==="window"))throw paused("Tela 实际窗口模式与冻结配置不符");
                 return result;

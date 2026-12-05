@@ -1,5 +1,5 @@
 import { localTaskProgress, startLocalProgress, updateLocalProgress } from "@workbench/stores/canvas/local-task-progress";
-import type { NativeWorkflowRequest } from "@infinite-canvas/shared/local-workflow";
+import { telaWorkflowId, type NativeWorkflowRequest } from "@infinite-canvas/shared/local-workflow";
 import { buildNativeWorkflowRequest, resolveNativeWorkflow } from "@workbench/lib/canvas/native-workflow-request";
 import { computeMediaSize, inferMediaScale } from "@workbench/lib/media-size";
 import { commitHostTransaction } from "@workbench/lib/canvas/host-transaction";
@@ -323,6 +323,7 @@ export function useNodeGeneration(session: CanvasSession, { setDialogNodeId, cap
                 if (!bindings?.length) continue;
                 const controller = startGenerationRequest(node.id, bindings[0].sourceId);
                 generationRequestsRef.current.get(node.id)!.local = Boolean(bindings[0].local);
+                generationRequestsRef.current.get(node.id)!.localCancelable = node.metadata?.localWorkflowRequest?.workflowId === telaWorkflowId;
                 void task.restore({ ...node, metadata: { ...node.metadata, tasks: bindings } }, controller).catch((error) => {
                     if (!controller.signal.aborted) toast.error(generationErrorMessage(error), workbenchMessageOptions.error);
                 }).finally(() => finishGenerationRequest(node.id, controller));
@@ -366,6 +367,7 @@ export function useNodeGeneration(session: CanvasSession, { setDialogNodeId, cap
         const context = saved ? undefined : buildNodeGenerationContext(node.id, nodesRef.current, connectionsRef.current, prompt, command.scope, true);
         const controller = startGenerationRequest(node.id, node.id, node.id, new AbortController(), AbortSignal.any([command.signal, ...(context ? [context.signal] : [])]));
         generationRequestsRef.current.get(node.id)!.local = true;
+        generationRequestsRef.current.get(node.id)!.localCancelable = (saved?.workflowId ?? node.metadata?.localWorkflow?.workflowId) === telaWorkflowId;
         startLocalProgress(session, node.id, controller.signal, { phase: "validating" });
         setRunningNodeId(node.id);
         try {
@@ -693,6 +695,7 @@ export function useNodeGeneration(session: CanvasSession, { setDialogNodeId, cap
                 if (generationRequestsRef.current.has(node.id)) throw new PluginError("PLUGIN_INACTIVE");
                 const controller = startGenerationRequest(node.id, retryTarget.bindings[0].sourceId, node.id, new AbortController(), commandContext.signal);
                 generationRequestsRef.current.get(node.id)!.local = Boolean(retryTarget.bindings[0].local);
+                generationRequestsRef.current.get(node.id)!.localCancelable = node.metadata?.localWorkflowRequest?.workflowId === telaWorkflowId;
                 setRunningNodeId(node.id);
                 try {
                     const restored = await task.restore({ ...node, metadata: { ...node.metadata, tasks: retryTarget.bindings } }, controller, true);
