@@ -69,6 +69,7 @@ test("native HTTP catalog, task submission, asset and real cancellation contract
     assert.ok((await media.arrayBuffer()).byteLength>0);
     assert.equal((await submit("ok")).status,202);assert.equal(calls,1);
     assert.equal((await submit("cancel")).status,202);await started.promise;
+    const busy=await submit("busy");assert.equal(busy.status,409);assert.equal((await busy.json()).admitted,false);assert.equal(calls,2);
     const cancel=await post("/api/models/task/cancel/cancel");
     assert.equal(cancel.status,204);
     assert.equal((await (await get("/api/models/task/cancel")).json()).status,"cancelled");

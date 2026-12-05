@@ -95,6 +95,10 @@ export type LocalWorkflowReading<T> =
     | { state: "unavailable" };
 
 export type LocalWorkflowStatus = {
+    backend?: "comfy" | "tela";
+    service?: "idle" | "starting" | "running" | "unavailable";
+    hive?: "free" | "busy" | "unavailable";
+    active?: boolean;
     checkedAt: string;
     comfy: "available" | "unavailable" | "disabled";
     queue: LocalWorkflowReading<{ running: number; pending: number }>;

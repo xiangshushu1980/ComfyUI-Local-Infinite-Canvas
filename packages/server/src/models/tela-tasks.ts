@@ -30,7 +30,7 @@ export function validTelaTarget(target: ModelTaskTarget | undefined) {
 /** E1b: dependency-injected execution only. E2 supplies exclusive Hive/process custody.
  * No production instance may be constructed until E2. Recovery never calls driver. */
 export class TelaTaskExecutor {
-    constructor(private storage: FsStorage, private driver: TelaDriver, readonly canCancel = false) {}
+    constructor(private storage: FsStorage, private driver: TelaDriver, readonly canCancel = false, readonly admit?: () => Promise<void>) {}
     private dir(runId: string) {
         if (!/^[0-9a-f-]{36}$/.test(runId)) throw paused("Tela 执行身份无效");
         return join(this.storage.directory, "private", "tela-runs", runId);

@@ -6,6 +6,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { ModelExecutionError } from "@infinite-canvas/shared/model-http";
 import { TelaProtocol, telaRoot, telaServeArgs, telaLogProgress } from "./tela-protocol.js";
+import type { LocalWorkflowStatus } from "@infinite-canvas/shared/local-workflow";
 import type { TelaDriver } from "./tela-tasks.js";
 
 const exec = promisify(execFile);
@@ -140,7 +141,7 @@ export function realTelaLifecycle():TelaLifecycle{
         ensureNoTela:noTela,stopComfy,gpuIdle:noGpuProcess,
         async start(args,log){
             await writeFile(log,"",{flag:"wx",mode:0o600});
-            await command("/usr/bin/systemd-run",["--user","--unit="+unit,"--collect","--property=RuntimeMaxSec=900s","--property=TimeoutStopSec=20s","--property=KillMode=control-group","--property=StandardOutput=append:"+log,"--property=StandardError=inherit","--setenv=CUDA_VISIBLE_DEVICES="+gpu,join(telaRoot,"install/bin/tela"),...args]);
+            await command("/usr/bin/systemd-run",["--user","--unit="+unit,"--collect","--property=RuntimeMaxSec=900s","--property=TimeoutStopSec=20s","--property=KillMode=control-group","--property=StandardOutput=append:"+log,"--property=StandardError=inherit","--setenv=CUDA_VISIBLE_DEVICES="+gpu,"--setenv=PATH=/home/sean/.local/bin:/usr/bin:/bin",join(telaRoot,"install/bin/tela"),...args]);
         },
         async ready(signal){
             for(let i=0;i<300;i++){
@@ -179,4 +180,38 @@ export function realTelaLifecycle():TelaLifecycle{
             if(!stopped(await state(unit)) || await sockets("18765"))throw paused("Tela 进程终态无法确认，不释放租约");
         },
     };
+}
+
+/** Hive owns resource truth. Service state and global GPU memory are independent. */
+export async function readHiveGpuOccupancy():Promise<"free"|"busy"|"unavailable">{
+    try {
+        const v=await hive("/api/resources/occupancy");
+        if(!v.leases||typeof v.leases!=="object"||Array.isArray(v.leases))return "unavailable";
+        const leases=Object.values(v.leases) as {resources?:string[]}[];
+        return leases.some(l=>l.resources?.some(r=>r==="gpu:0"||r==="gpu:exclusive"))?"busy":"free";
+    }catch{return "unavailable";}
+}
+export async function admitTela(){
+    const occupancy=await readHiveGpuOccupancy();
+    if(occupancy!=="free")throw new ModelExecutionError(occupancy==="busy"?"MODEL_BUSY":"MODEL_UNAVAILABLE",occupancy==="busy"?"Hive GPU 已被占用":"Hive 资源状态不可用");
+    await noTela();
+}
+export async function readTelaStatus(active:boolean):Promise<LocalWorkflowStatus>{
+    const checkedAt=new Date().toISOString();
+    const [h,s,raw]=await Promise.all([
+        readHiveGpuOccupancy(),state(unit).catch(()=>undefined),
+        command("/usr/lib/wsl/lib/nvidia-smi",["-i",gpu,"--query-gpu=name,memory.used,memory.total","--format=csv,noheader,nounits"]).catch(()=>undefined)
+    ]);
+    let service:NonNullable<LocalWorkflowStatus["service"]>="unavailable";
+    if(s){
+        if(stopped(s))service=active?"starting":"idle";
+        else if(s.ActiveState==="active"||s.ActiveState==="activating"){
+            const ready=await listenerOwned().catch(()=>false);
+            service=ready?"running":"starting";
+        }
+    }
+    const [name,used,total]=(raw??"").split(",").map(x=>x.trim());
+    const u=Number(used),t=Number(total);
+    const gpuReading:LocalWorkflowStatus["gpu"]=name&&Number.isFinite(u)&&Number.isFinite(t)&&t>0&&u>=0&&u<=t?{state:"available",at:checkedAt,value:{name,usedBytes:u*2**20,totalBytes:t*2**20}}:{state:"unavailable"};
+    return {checkedAt,backend:"tela",service,hive:h,active,comfy:"disabled",queue:{state:"unavailable"},gpu:gpuReading,allocator:{state:"unavailable"}};
 }

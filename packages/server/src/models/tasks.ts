@@ -12,6 +12,7 @@ import { disabledLocalWorkflowStatus } from "./local-workflow-status.js";
 
 import { type TelaRun, type TelaTaskRequest, type TelaTaskExecutor, validTelaTarget } from "./tela-tasks.js";
 
+import { readHiveGpuOccupancy, readTelaStatus } from "./tela-lifecycle.js";
 import { telaCatalog, telaNativeRequest } from "./tela-catalog.js";
 import { telaWorkflowId } from "@infinite-canvas/shared/local-workflow";
 
@@ -30,6 +31,7 @@ export class ModelTasks {
     private workers = new Map<string, Worker>();
     private opening = new Map<string, Promise<ModelTask>>();
     private closing = false;
+    private activeTelaTask?: string;
     private writeFailures = new Set<string>();
     private localProgress = new Map<string, { revision: string; value: LocalTaskProgress }>();
     private observers = new Map<string, Set<() => void>>();
@@ -100,7 +102,12 @@ export class ModelTasks {
         try { return await pending; } finally { if (this.opening.get(taskId) === pending) this.opening.delete(taskId); }
     }
 
-    localStatus() { return this.localWorkflows?.status() ?? disabledLocalWorkflowStatus(); }
+    async localStatus() {
+        if(this.tela)return readTelaStatus(!!this.activeTelaTask);
+        if(!this.localWorkflows)return disabledLocalWorkflowStatus();
+        const [status,hive]=await Promise.all([this.localWorkflows.status(),readHiveGpuOccupancy()]);
+        return {...status,backend:"comfy" as const,hive};
+    }
 
     async localCatalog() {
         if (this.tela) return telaCatalog();
@@ -173,14 +180,19 @@ export class ModelTasks {
             }
             if (this.closing || !this.tela) throw new LocalWorkflowAdmissionError("MODEL_UNAVAILABLE");
             if (!validTelaTarget(target)) throw new LocalWorkflowAdmissionError("MODEL_CONFIG_MISSING");
-            let tela: TelaRun;
-            try { tela = await this.tela.prepare(request); } catch(error) { if(error instanceof ModelExecutionError)throw new LocalWorkflowAdmissionError(error.code,error.detail);throw error; }
-            const createdAt = Date.now();
-            const snapshot: ModelTask = { taskId, action: "video", status: "running", model: telaWorkflowId, target, createdAt, updatedAt: createdAt, revision: randomUUID() };
-            const record: TaskRecord = { snapshot, fingerprint, tela };
-            await this.storage.save("task", taskId, record, "models");
-            this.launch(record, undefined, true);
-            return snapshot;
+            if(this.activeTelaTask)throw new LocalWorkflowAdmissionError("MODEL_BUSY","Tela 正在生成视频，不排队");
+            this.activeTelaTask=taskId;
+            try {
+                let tela: TelaRun;
+                try { await this.tela.admit?.(); tela = await this.tela.prepare(request); }
+                catch(error) { if(error instanceof ModelExecutionError)throw new LocalWorkflowAdmissionError(error.code,error.detail);throw error; }
+                const createdAt = Date.now();
+                const snapshot: ModelTask = { taskId, action: "video", status: "running", model: telaWorkflowId, target, createdAt, updatedAt: createdAt, revision: randomUUID() };
+                const record: TaskRecord = { snapshot, fingerprint, tela };
+                await this.storage.save("task", taskId, record, "models");
+                this.launch(record, undefined, true);
+                return snapshot;
+            } catch(error) { if(this.activeTelaTask===taskId)this.activeTelaTask=undefined;throw error; }
         };
         const pending = create();
         this.opening.set(taskId, pending);
@@ -288,6 +300,7 @@ export class ModelTasks {
         }).finally(() => {
             this.localProgress.delete(taskId);
             this.workers.delete(taskId);
+            if(newLocal && this.activeTelaTask===taskId)this.activeTelaTask=undefined;
         });
         this.workers.set(taskId, { controller, started, done });
         return started;
