@@ -15,7 +15,7 @@ export function telaCatalog(samples: TelaTimingSample[]=[]):NativeWorkflowCatalo
         parameters:[
             {key:"prompt",type:"textarea",label:"六段式提示词",required:true,description:"按 <Picture N> 引用有序图片。"},
             {key:"size",type:"select",label:"分辨率 / MP",options:[...telaSizes],default:telaSizeDefault},
-            {key:"frames",type:"select",label:"视频时长（24fps）",options:frames,default:243,description:"按模型支持的帧数对齐，显示实际片长。"},
+            {key:"frames",type:"select",label:"推荐帧数（24fps）",options:frames,default:243,description:"按实测分辨率与帧数选择；片长仅供参考。"},
             {key:"mode",type:"select",label:"生成模式",options:["direct","window"],default:"direct",description:"直出优先；固定窗口按分辨率使用 243 或 141 帧、39 帧重叠。"},
             {key:"text",type:"select",label:"文本编码器",options:["int8","int4"],default:"int8"},
             {key:"seed",type:"number",label:"随机种子",min:0,max:Number.MAX_SAFE_INTEGER,step:1,default:31021},

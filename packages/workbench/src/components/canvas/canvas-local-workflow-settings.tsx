@@ -1,4 +1,5 @@
-import { telaPerformance, telaSizes } from "@infinite-canvas/shared/tela-performance";
+import { useId } from "react";
+import { telaFrameChoices, telaRecommendedFrames, telaProfileSelection, telaPerformance, telaSizes, telaWindowFrames } from "@infinite-canvas/shared/tela-performance";
 import { useQuery } from "@tanstack/react-query";
 import { RefreshCw, SlidersHorizontal } from "lucide-react";
 import {
@@ -46,9 +47,30 @@ export function CanvasLocalWorkflowSettings({ selection, catalog, onChange }: {
     const compatible = reconcileNativeValues(fields, selection.values);
     const incompatible = [...compatible.incompatible, ...compatible.removed];
     const changed = descriptor && descriptor.revision !== selection.revision;
-    const performance=selection.workflowId==="tela-h3-ref2va"?telaPerformance(compatible.values):undefined;
+    const isTela=selection.workflowId==="tela-h3-ref2va";
+    const performance=isTela?telaPerformance(compatible.values):undefined;
+    const telaSize=compatible.values.size==="1344x736"?"1344x736":"1024x576";
+    const telaMode=compatible.values.mode==="window"?"window":"direct";
+    const telaFrame=typeof compatible.values.frames==="number"?compatible.values.frames:243;
+    const recommended=telaRecommendedFrames(telaSize,telaMode);
+    const radioOptions=(field:WorkflowField)=> {
+        const choices=field.key==="frames"?telaFrameChoices(telaSize,telaMode,telaFrame).filter(v=>field.options?.includes(v)):field.options??[];
+        return choices.map(value=>({
+            value,
+            label:field.key==="size"?(value==="1344x736"?"0.99 MP · 1344×736":"0.59 MP · 1024×576")
+                :field.key==="frames"&&typeof value==="number"?value+" 帧（"+(value/24).toFixed(2)+"s）"+(value===recommended?" · 推荐":"")
+                :field.key==="mode"?(value==="direct"?"直出":"固定窗口")
+                :String(value).toUpperCase(),
+            warn:field.key==="frames"&&typeof value==="number"&&telaMode==="direct"&&value>telaWindowFrames(telaSize),
+        }));
+    };
+    const orderedFields=isTela?[...fields].sort((a,b)=>["size","mode","frames","text","seed"].indexOf(a.key)-["size","mode","frames","text","seed"].indexOf(b.key)):fields;
     const promptHelp = descriptor?.parameters.find(field => field.key === "prompt")?.description;
     const update = (key: string, value?: WorkflowValue) => {
+        if(isTela&&value!==undefined&&(key==="size"||key==="mode")){
+            onChange({...selection,values:telaProfileSelection(compatible.values,key,value)});
+            return;
+        }
         const values = { ...selection.values };
         if (value === undefined) delete values[key];
         else values[key] = value;
@@ -84,9 +106,24 @@ export function CanvasLocalWorkflowSettings({ selection, catalog, onChange }: {
             </div>}
             {promptHelp && <p className="text-xs text-muted-foreground">{promptHelp}</p>}
             {performance && <p className="text-xs text-muted-foreground">{performance.summary}{performance.reference?" · "+performance.reference:""}{performance.warning&&<span className="block text-amber-600 dark:text-amber-400">{performance.warning}</span>}</p>}
-            {fields.map(field => <WorkflowParameter key={field.key} field={field} value={selection.values[field.key] ?? field.default} onChange={value => update(field.key, value)} />)}
+            {orderedFields.map(field => isTela&&field.type==="select"&&["size","mode","frames","text"].includes(field.key)
+                ? <WorkflowRadio key={field.key} label={field.key==="frames"?"帧数":field.label??field.key} value={compatible.values[field.key]??field.default} options={radioOptions(field)} onChange={value=>update(field.key,value)}/>
+                : <WorkflowParameter key={field.key} field={field} value={selection.values[field.key] ?? field.default} onChange={value => update(field.key, value)} />)}
         </PopoverContent>
     </Popover>;
+}
+
+function WorkflowRadio({label,value,options,onChange}:{label:string;value?:WorkflowValue;options:{value:WorkflowValue;label:string;warn:boolean}[];onChange:(value:WorkflowValue)=>void}){
+    const name=useId();
+    return <fieldset className="min-w-0 space-y-1 text-xs">
+        <legend className="mb-1">{label}</legend>
+        <div className="flex flex-wrap gap-x-3 gap-y-1">
+            {options.map(option=><label key={String(option.value)} className={"flex cursor-pointer items-center gap-1.5 "+(option.warn?"text-amber-600 dark:text-amber-400":"")}>
+                <input type="radio" name={name} value={String(option.value)} checked={value===option.value} onChange={()=>onChange(option.value)} className="accent-current"/>
+                <span>{option.label}</span>
+            </label>)}
+        </div>
+    </fieldset>;
 }
 
 function WorkflowParameter({ field, value, onChange }: { field: WorkflowField; value?: WorkflowValue; onChange: (value?: WorkflowValue) => void }) {
