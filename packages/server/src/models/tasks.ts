@@ -251,7 +251,7 @@ export class ModelTasks {
                 await pendingWrite.catch(() => {});
                 if (record.tela) {
                     const info = modelErrorInfo(error);
-                    await save({ status: "paused", code: "MODEL_TASK_PAUSED", message: info.message ?? "Tela 原任务待对账，不会自动重新生成" });
+                    await save(info.code === "MODEL_TASK_CANCELLED" && !this.closing ? { status: "cancelled", code: info.code, message: info.message } : { status: "paused", code: "MODEL_TASK_PAUSED", message: info.message ?? "Tela 原任务待对账，不会自动重新生成" });
                     return;
                 }
                 if (record.local) {
@@ -330,7 +330,15 @@ export class ModelTasks {
         await this.opening.get(taskId);
         const row = await this.storage.read<TaskRecord>("task", taskId);
         // Local waiting can stop without cancelling the remote job or its custody.
-        if (row?.value?.local || row?.value?.tela) return "waiting-only" as const;
+        if (row?.value?.local) return "waiting-only" as const;
+        if (row?.value?.tela) {
+            if (!this.tela?.canCancel) return "waiting-only" as const;
+            const worker = this.workers.get(taskId);
+            worker?.controller.abort();
+            await worker?.done;
+            const latest = await this.storage.read<TaskRecord>("task", taskId);
+            return latest?.value?.snapshot.status === "cancelled" ? "cancelled" as const : "waiting-only" as const;
+        }
         const worker = this.workers.get(taskId);
         worker?.controller.abort();
         await worker?.done;
