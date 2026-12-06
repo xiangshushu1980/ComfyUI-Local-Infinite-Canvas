@@ -43,6 +43,35 @@ export const scriptCandidateModelInput=scriptCandidateInput.omit({coverage:true}
   reveal:z.array(modelReveal),gaps:z.array(modelGap),analysis:z.array(modelAnalysis)
 });
 export const scriptCandidatePartInput=scriptCandidateModelInput.partial();
+// D6 wire contract remains unchanged until the host activates D7 stages.
+const legacyChapter=chapter.omit({functionRef:true}).extend({function:nonempty});
+const legacyModelScene=modelScene.omit({details:true,functionRef:true}).extend({goal:nonempty,conflict:nonempty,turn:nonempty,inState:nonempty,outState:nonempty,continuity:nonempty});
+const legacyModelEvent=modelEvent.omit({details:true});
+const legacyModelReveal=modelReveal.omit({details:true});
+export const scriptLegacyCandidatePartInput=scriptCandidateModelInput.extend({
+  chapters:z.array(legacyChapter).min(1),scenes:z.array(legacyModelScene).min(1),events:z.array(legacyModelEvent).min(1),
+  reveal:z.array(legacyModelReveal),gaps:z.array(modelClaim),analysis:z.array(modelClaim)
+}).partial();
+export const scriptLegacyPatchModelSchema=z.discriminatedUnion("kind",[
+  z.object({kind:z.literal("overall"),changes:scriptCandidateSchema.shape.overall.partial()}).strict(),
+  z.object({kind:z.literal("chapter"),ref:short,changes:legacyChapter.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("scene"),ref:short,changes:legacyModelScene.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("event"),ref:short,changes:legacyModelEvent.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("reveal"),ref:short,changes:legacyModelReveal.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("gap"),ref:short,changes:modelClaim.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("analysis"),ref:short,changes:modelClaim.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("add"),object:z.discriminatedUnion("kind",[
+    z.object({kind:z.literal("chapter"),value:legacyChapter}).strict(),
+    z.object({kind:z.literal("scene"),value:legacyModelScene}).strict(),
+    z.object({kind:z.literal("event"),value:legacyModelEvent}).strict(),
+    z.object({kind:z.literal("reveal"),value:legacyModelReveal}).strict(),
+    z.object({kind:z.literal("gap"),value:modelClaim}).strict(),
+    z.object({kind:z.literal("analysis"),value:modelClaim}).strict(),
+  ])}).strict(),
+  z.object({kind:z.literal("remove"),collection:z.enum(["chapter","scene","event","reveal","gap","analysis"]),ref:short}).strict(),
+  z.object({kind:z.literal("chapter_order"),refs:z.array(short).min(1)}).strict(),
+
+]);
 export type ScriptDraft=Partial<z.infer<typeof scriptCandidateInput>>;
 export function resolveScriptEvidence(source:ScriptSource,input:z.infer<typeof scriptEvidenceInput>,path:string){
   const matches:number[]=[];

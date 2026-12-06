@@ -12,7 +12,7 @@ import { createOpenAI } from "@ai-sdk/openai";
 import { professionalUsage } from "./professional-usage.js";
 import { z } from "zod";
 import {validateScriptIdentityInputs} from "../../../ai-director/src/director-domain/professional-identities.js";
-import { scriptCandidateSchema, applyScriptPatch, scriptCandidatePartInput, scriptPatchModelSchema, resolveScriptPatches, mergeScriptDraft, removeScriptDraftRefs, finalizeScriptDraft, scriptDraftDirectory, type ScriptDraft, scriptObjectView } from "../../../ai-director/src/director-domain/script-knowledge.js";
+import { scriptCandidateSchema, applyScriptPatch, scriptLegacyCandidatePartInput as scriptCandidatePartInput, scriptLegacyPatchModelSchema as scriptPatchModelSchema, resolveScriptPatches, mergeScriptDraft, removeScriptDraftRefs, finalizeScriptDraft, scriptDraftDirectory, type ScriptDraft, scriptObjectView } from "../../../ai-director/src/director-domain/script-knowledge.js";
 import {scriptObjectVersionRef} from "../../../ai-director/src/director-domain/script-object-revisions.js";
 import { documentCommit, workCommit, creativeDecisionInput, knowledgeRef, knowledgeSource } from "../../../ai-director/src/director-domain/knowledge-documents.js";
 import { archiveThreadSchema, type ArchiveThread } from "@infinite-canvas/shared/chat";
