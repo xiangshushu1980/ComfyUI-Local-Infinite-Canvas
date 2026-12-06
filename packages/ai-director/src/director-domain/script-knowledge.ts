@@ -17,9 +17,9 @@ const chapter = z.object({ref:short,derivedFrom:lineage,title:nonempty,function:
 const scene = z.object({ref:short,derivedFrom:lineage,chapter:short,title:nonempty,location:nonempty,seconds:z.number().positive().optional(),storyTime:nonempty.optional(),eventDuration:nonempty.optional(),narrativeMode:z.enum(["present","memory","reported","hypothetical","unknown"]).optional(),goal:nonempty.optional(),conflict:nonempty.optional(),turn:nonempty.optional(),inState:nonempty.optional(),outState:nonempty.optional(),continuity:nonempty.optional(),functionRef:short.optional(),evidence:z.array(anchor).min(1),details:scriptDetails.scene.optional()}).strict();
 const event = claim.extend({scene:short,causes:z.array(short),details:scriptDetails.event.optional()});
 const reveal = claim.extend({scene:short,details:scriptDetails.reveal.optional()});
-export const scriptSourceSchema = z.object({projectId:nonempty,canvasId:nonempty,ref:z.literal("S@1"),text:z.string().min(1),sha256:sha}).strict();
+export const scriptSourceSchema = z.object({projectId:nonempty,canvasId:nonempty,ref:z.string().regex(/^S@[1-9][0-9]*$/),text:z.string().min(1),sha256:sha}).strict();
 export const scriptCandidateSchema = z.object({
-  role:z.literal("script"), domain:z.literal("N"), sourceRef:z.literal("S@1"), sourceSha:sha,
+  role:z.literal("script"), domain:z.literal("N"), sourceRef:z.string().regex(/^S@[1-9][0-9]*$/), sourceSha:sha,
   approved:z.literal(false),coverage:scriptCoverageSchema.optional(),
   overall:z.object({story:nonempty,theme:nonempty,arc:nonempty,structure:nonempty,reveal:nonempty}).strict(),
   chapters:z.array(chapter).min(1),scenes:z.array(scene).min(1),events:z.array(event),
@@ -129,7 +129,7 @@ export function finalizeScriptDraft(source:ScriptSource,draft:ScriptDraft){
   const byRef=new Map(full.scenes.map(sc=>[sc.ref,sc]));
   if(order.length!==full.scenes.length||new Set(order).size!==order.length||order.some(ref=>!byRef.has(ref)))throw Error("chapter scene order mismatch");
   full.scenes=order.map(ref=>byRef.get(ref)!);
-  return validateScriptCandidate(source,{...full,role:"script",domain:"N",sourceRef:"S@1",sourceSha:source.sha256,approved:false});
+  return validateScriptCandidate(source,{...full,role:"script",domain:"N",sourceRef:source.ref,sourceSha:source.sha256,approved:false});
 }
 export function bindScriptCandidate(source:ScriptSource,input:unknown){
   return finalizeScriptDraft(source,mergeScriptDraft(source,undefined,input));
@@ -248,14 +248,14 @@ export function scriptObjectView(c:ScriptCandidate,ref:string){
   return null;
 }
 // Offsets are UTF-16 code units, identical to JS substring semantics.
-export function scriptSource(projectId:string,canvasId:string,text:string):ScriptSource {
-  return scriptSourceSchema.parse({projectId,canvasId,ref:"S@1",text,sha256:hash(text)});
+export function scriptSource(projectId:string,canvasId:string,text:string,ref="S@1"):ScriptSource {
+  return scriptSourceSchema.parse({projectId,canvasId,ref,text,sha256:hash(text)});
 }
 export function validateScriptCandidate(source:ScriptSource,raw:unknown):ScriptCandidate {
   const s=scriptSourceSchema.parse(source);
   if(s.sha256!==hash(s.text))throw Error("source integrity mismatch");
   const c=scriptCandidateSchema.parse(raw);
-  if(c.sourceSha!==s.sha256)throw Error("stale source");
+  if(c.sourceSha!==s.sha256||c.sourceRef!==s.ref)throw Error("stale source");
   const refs=new Set<string>();
   for(const x of [...c.chapters,...c.scenes,...c.events,...c.reveal,...c.gaps,...c.analysis]){
     if(refs.has(x.ref))throw Error("duplicate knowledge ref");

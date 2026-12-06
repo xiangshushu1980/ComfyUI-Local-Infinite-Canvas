@@ -2,7 +2,7 @@ import {z} from "zod";
 export const knowledgeRole=z.enum(["script","entity","director"]);
 export type KnowledgeRole=z.infer<typeof knowledgeRole>;
 export const documentId=z.string().regex(/^MD-[A-Za-z0-9_-]{1,80}$/);
-export const knowledgeRef=z.string().regex(/^(?:S@1|N@[1-9][0-9]*|(?:MD|WK|CP)-[A-Za-z0-9_-]{1,80}@[1-9][0-9]*)$/);
+export const knowledgeRef=z.string().regex(/^(?:S@[1-9][0-9]*|N@[1-9][0-9]*|(?:MD|WK|CP)-[A-Za-z0-9_-]{1,80}@[1-9][0-9]*)$/);
 export const knowledgeSource=z.object({ref:knowledgeRef,sha256:z.string().regex(/^[a-f0-9]{64}$/),
     object:z.string().regex(/^[A-Za-z][A-Za-z0-9.]*$/).optional(),relation:z.enum(["target","derived","evidence"]).optional(),anchor:z.object({start:z.number().int().nonnegative(),end:z.number().int().positive(),quote:z.string().min(1)}).strict().optional()}).strict();
 export const documentCommit=z.object({

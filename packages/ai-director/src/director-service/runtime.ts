@@ -485,6 +485,7 @@ export class DirectorRuntime {
     readScriptObjectRevision(ref:string){const s=this.#scope;return this.#store.readScriptObjectRevision(s.projectId,s.canvasId,ref);}
     startScriptAnalysis(input:{commandId:string;groupId:string;model:TextParameters["model"];sourceSha:string;expectedKnowledge:string|null}){
         const source=this.readScriptSource();if(!source||source.sha256!==input.sourceSha)throw Error("stale source");
+        if(source.ref!=="S@1")throw Error("D7 stage execution not enabled");
         const replay=this.#store.hasProcessCommand(this.#scope.projectId,input.commandId);
         if((this.latestScriptCandidate()?.ref??null)!==input.expectedKnowledge&&!replay)throw Error("stale knowledge parent");
         if(this.#store.snapshot(this.#scope.projectId).tasks.some(t=>t.role==="script"&&["waiting","active"].includes(String(t.status)))&&!replay)throw Error("script task already pending");
@@ -500,6 +501,7 @@ export class DirectorRuntime {
     startScriptRevision(input:{groupId:string;model:TextParameters["model"];sourceSha:string;expectedKnowledge:string;revision:NonNullable<FrozenTextParameters["interactiveRevision"]>}){
         const s=this.#scope,p=s.projectId,source=this.readScriptSource();
         if(!source||source.sha256!==input.sourceSha)throw Error("stale source");
+        if(source.ref!=="S@1")throw Error("D7 stage execution not enabled");
         if(input.revision.threadId!==roleThreadId(s.canvasId,"script"))throw Error("script main thread required");
         const candidate=validateScriptCandidate(source,input.revision.candidate);
         const commandId="revision-"+input.revision.runId;
@@ -914,7 +916,7 @@ export class DirectorRuntime {
                 // A transport failure after send intent is ambiguous: the existing loop
                 // marks unknown and stops dispatch; it must not blindly resubmit.
                 const source=params.sourceSha?this.readScriptSource():null;
-                if(params.sourceSha&&(!source||source.sha256!==params.sourceSha||params.role!=="script"))throw Error("script source mismatch");
+                if(params.sourceSha&&(!source||source.ref!=="S@1"||source.sha256!==params.sourceSha||params.role!=="script"))throw Error("script source mismatch");
                 let output:Awaited<ReturnType<TextExecutor>>;
                 try{
                     if(params.interactiveRevision){
@@ -926,7 +928,7 @@ export class DirectorRuntime {
                      }else {
                         const rejected=new Set(data.tasks.filter(t=>t.role==="script"&&t.executor==="native-professional-text"&&t.status==="failed"&&t.reason==="invalid_script_candidate").map(t=>String(t.id)));
                         const recoverDeliveries=source&&params.expectedKnowledge===null?data.attempts.filter(x=>rejected.has(String(x.task_id))&&x.state==="failed"&&!x.disputed).map(x=>({taskId:String(x.task_id),attemptId:String(x.id),requestSha:String(x.request_sha)})):undefined;
-                        output=await this.#fixture.professionalText({...params,...(recoverDeliveries?.length?{recoverDeliveries}:{}),...(source?{scriptSource:{ref:source.ref,sha256:source.sha256,text:source.text}}:{}),projectId:p,canvasId:s.canvasId,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha});}
+                        output=await this.#fixture.professionalText({...params,...(recoverDeliveries?.length?{recoverDeliveries}:{}),...(source?{scriptSource:{ref:"S@1" as const,sha256:source.sha256,text:source.text}}:{}),projectId:p,canvasId:s.canvasId,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha});}
                 }catch(e){
                     if(!(e instanceof NativeTextTerminalError))throw e;
                     this.#store.recordAdapterReceipt(this.#resource,{...a,outcome:"failed",externalId:a.attemptId,evidence:"native_text_"+e.status});

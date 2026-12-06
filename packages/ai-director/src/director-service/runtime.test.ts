@@ -457,7 +457,7 @@ test("WAR170 E1 controlled Script Process imports immutable source and persists 
     }finally{await service.stop();}
 });
 
-test("E1c migration retains two legacy N versions and original receipt bytes",async()=>{
+test("I3 V18 migration and append retain two legacy N versions and original receipt bytes",async()=>{
     const {roleThreadId,NativeTextTerminalError}=await import("./professional-text.js");
     const root=mkdtempSync(join(tmpdir(),"war170-script-"));
     const scope={projectId:"script-story",canvasId:"script-canvas",sceneId:"script-scope"};
@@ -485,15 +485,26 @@ test("E1c migration retains two legacy N versions and original receipt bytes",as
         const before=db.prepare("SELECT * FROM script_candidates ORDER BY ordinal").all();
         const receipts=db.prepare("SELECT id,result_sha FROM attempts ORDER BY id").all();
         const bodies=before.map(r=>readFileSync(join(storePath,"blobs",String(r.sha256))));
-        db.exec("DROP TABLE knowledge_document_commands; DROP TABLE knowledge_document_versions; DROP TABLE knowledge_documents; PRAGMA user_version=12");
+        // Recreate the actual V18 single-source table, not merely its version number.
+        db.exec("PRAGMA foreign_keys=OFF; BEGIN; DROP TABLE script_source_directories; CREATE TABLE script_sources_v18(project_id TEXT PRIMARY KEY REFERENCES projects(id),sha256 TEXT NOT NULL REFERENCES blobs(sha256),UNIQUE(project_id,sha256)) STRICT; INSERT INTO script_sources_v18 SELECT project_id,sha256 FROM script_sources; DROP TABLE script_sources; ALTER TABLE script_sources_v18 RENAME TO script_sources; PRAGMA user_version=18; COMMIT; PRAGMA foreign_keys=ON");
+        assert.deepEqual(db.prepare("PRAGMA foreign_key_check").all(),[]);
         db.close();
         const {DomainStore}=await import("../director-domain/store.js");
-        const migrated=new DomainStore(storePath);migrated.close();
+        const migrated=new DomainStore(storePath);
+        try{
+            assert.deepEqual(migrated.readScriptSource(scope.projectId,scope.canvasId),source);
+            assert.deepEqual(["N@1","N@2"].map(ref=>migrated.readScriptCandidate(scope.projectId,scope.canvasId,ref)),expected);
+            migrated.freezeScriptDirectory(scope.projectId,scope.canvasId,source.ref,source.sha256,[{key:"C1",kind:"analytical",title:"第一章",start:0,end:source.text.length}]);
+            const tail="第二章：乙回答。";
+            const added=migrated.appendScriptSource(scope.projectId,scope.canvasId,source.ref,source.sha256,source.text+tail,[{key:"C2",kind:"author",title:"第二章",start:source.text.length,end:source.text.length+tail.length}]);
+            assert.equal(added.ref,"S@2");
+        }finally{migrated.close();}
         const reader=new DomainStore(storePath,{readOnly:true});
         try{
-            assert.deepEqual(reader.readScriptSource(scope.projectId,scope.canvasId),source);
+            assert.deepEqual(reader.readScriptSource(scope.projectId,scope.canvasId,"S@1"),source);
+            assert.equal(reader.readScriptSource(scope.projectId,scope.canvasId)?.ref,"S@2");
             assert.deepEqual(["N@1","N@2"].map(ref=>reader.readScriptCandidate(scope.projectId,scope.canvasId,ref)),expected);
-            assert.deepEqual(reader.knowledgeCatalog(scope.projectId,scope.canvasId).entries.map(e=>e.ref),["S@1","N@1","N@2"]);
+            assert.deepEqual(reader.knowledgeCatalog(scope.projectId,scope.canvasId).entries.map(e=>e.ref),["S@1","S@2","N@1","N@2"]);
             assert.deepEqual(reader.readKnowledge(scope.projectId,scope.canvasId,"N@2")?.body,expected[1]?.candidate);
         }finally{reader.close();}
         const checked=new DatabaseSync(join(storePath,"domain.sqlite"),{readOnly:true});

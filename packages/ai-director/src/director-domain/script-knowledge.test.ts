@@ -84,7 +84,7 @@ test("E1c V12 migration, Markdown authority, exact version and role/project boun
       assert.ok(catalog.entries.every(e=>!("body" in e)));
     }finally{store.close();}
     const checked=new DatabaseSync(join(root,"domain.sqlite"),{readOnly:true});
-    assert.equal(checked.prepare("PRAGMA user_version").get()?.user_version,18);
+    assert.equal(checked.prepare("PRAGMA user_version").get()?.user_version,19);
     assert.deepEqual(checked.prepare("SELECT * FROM script_sources").all(),before);
     assert.deepEqual(checked.prepare("PRAGMA foreign_key_check").all(),[]);checked.close();
     store=new DomainStore(root,{readOnly:true});
@@ -361,4 +361,46 @@ test("WAR-174 I1 coverage separates reads from analysis and pins unique chapter/
  duplicate.chapters[0].function="重复正文";
  assert.throws(()=>validateScriptCandidate(s,duplicate),/one authority/);
  assert.throws(()=>mergeScriptDraft(s,undefined,{coverage:c.coverage}),/Unrecognized key/);
+});
+
+test("I3 source versions retain immutable chapters, range receipts and exact historical documents",()=>{
+ const root=mkdtempSync(join(tmpdir(),"war174-source-"));
+ try{
+  let store=new DomainStore(root);
+  const text="第一章\n甲😀说话。\n",tail="第二章\n乙回答。",last="第三章\n丙离开。";
+  const one={key:"C1",kind:"author" as const,title:"第一章",start:0,end:text.length};
+  const two={key:"C2",kind:"author" as const,title:"第二章",start:text.length,end:text.length+tail.length};
+  const three={key:"C3",kind:"author" as const,title:"第三章",start:two.end,end:two.end+last.length};
+  store.createProject("story","canvas");
+  const a=store.importScriptSource("story","canvas",text);
+  assert.throws(()=>store.appendScriptSource("story","canvas",a.ref,a.sha256,text+tail,[two]),/directory required/);
+  const d=store.freezeScriptDirectory("story","canvas",a.ref,a.sha256,[one]);
+  assert.equal(d.chapters[0].segments.length,2);
+  assert.throws(()=>store.freezeScriptDirectory("story","canvas",a.ref,a.sha256,[{...one,title:"changed"}]),/immutable/);
+  assert.throws(()=>store.appendScriptSource("story","canvas",a.ref,a.sha256,"x"+text+tail,[two]),/prefix/);
+  assert.throws(()=>store.appendScriptSource("story","canvas",a.ref,a.sha256,text+tail,[{...two,start:two.start+1}]),/chapter boundary/);
+  assert.throws(()=>store.appendScriptSource("story","canvas",a.ref,a.sha256,text+tail,[{...two,key:one.key}]),/boundary or key/);
+  const md=store.saveKnowledgeDocument("story","canvas","script",{documentId:"MD-source",commandId:"old",owner:"script",expectedParent:null,title:"旧原文",markdown:"旧笔记",status:"working",sources:[{ref:a.ref,sha256:a.sha256}]});
+  const b=store.appendScriptSource("story","canvas",a.ref,a.sha256,text+tail,[two]);
+  assert.equal(b.ref,"S@2");
+  assert.throws(()=>store.appendScriptSource("story","canvas",a.ref,a.sha256,text+tail,[two]),/stale source parent/);
+  assert.deepEqual(store.readScriptDirectory("story","canvas",b.ref)?.chapters[0],d.chapters[0]);
+  assert.equal(store.readScriptSourceRange("story","canvas",b.ref,two.key,two.start,two.end).text,tail);
+  const emoji=text.indexOf("😀");
+  assert.throws(()=>store.readScriptSourceRange("story","canvas",a.ref,one.key,emoji+1,emoji+2),/invalid source range/);
+  assert.throws(()=>store.readScriptSourceRange("story","canvas",b.ref,one.key,two.start,two.end),/invalid source range/);
+  const c=store.appendScriptSource("story","canvas",b.ref,b.sha256,text+tail+last,[three]);
+  assert.equal(c.ref,"S@3");
+  assert.deepEqual(store.readScriptSource("story","canvas"),c);
+  assert.deepEqual(store.importScriptSource("story","canvas",text),a);
+  assert.equal(store.readKnowledge("story","canvas","S@1")?.body,text);
+  assert.equal(store.readKnowledge("story","canvas","S@2")?.body,text+tail);
+  assert.equal(store.readKnowledge("story","canvas",md.ref)?.body,"旧笔记");
+  assert.throws(()=>store.readScriptSource("story","wrong","S@1"),/mismatch/);
+  store.close();
+  store=new DomainStore(root,{readOnly:true});
+  try{assert.deepEqual(store.readScriptSource("story","canvas","S@1"),a);assert.deepEqual(store.readScriptSource("story","canvas"),c);assert.deepEqual(store.readScriptDirectory("story","canvas","S@1"),d);}finally{store.close();}
+  const db=new DatabaseSync(join(root,"domain.sqlite"));
+  try{assert.deepEqual(db.prepare("PRAGMA foreign_key_check").all(),[]);}finally{db.close();}
+ }finally{rmSync(root,{recursive:true,force:true});}
 });

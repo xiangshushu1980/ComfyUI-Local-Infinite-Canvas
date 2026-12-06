@@ -19,7 +19,8 @@ import { evidence,registerBlocking } from "./business-evidence.js";
 import {scriptSource,validateScriptCandidate,scriptObjectView,type ScriptSource,type ScriptCandidate} from "./script-knowledge.js";
 import {professionalIdentitySchema,allocateProfessionalId,assignScriptIdentities,seedScriptIdentities,reserveProfessionalId} from "./professional-identities.js";
 import {scriptObjectRevisionSchema,recordScriptObjectRevisions,listScriptObjectRevisions,scriptObjectHistory,readScriptObjectRevision,verifyScriptObjectRevision} from "./script-object-revisions.js";
-import {scriptKnowledgeSchema} from "./script-knowledge-schema.js";
+import {scriptKnowledgeSchema,scriptSourceVersionsSchema,scriptSourceDirectorySchema} from "./script-knowledge-schema.js";
+import {buildScriptDirectory,readScriptRange,type ChapterInput,type ScriptDirectory} from "./script-source-directory.js";
 import {knowledgeDocumentSchema,professionalWorkSchema,creativeDecisionSchema,creativeDecisionInput,documentCommit,workCommit,knowledgeRef,knowledgeRole,type CreativeDecisionInput,type DocumentCommit,type WorkCommit,type KnowledgeRole} from "./knowledge-documents.js";
 
 export type ObjectKind = "entity" | "scene" | "shot" | "segment" | "take";
@@ -133,7 +134,7 @@ export class DomainStore {
         try {
             if (this.readOnly) {
                 this.db.exec("PRAGMA query_only=ON; PRAGMA busy_timeout=5000;");
-                if (Number(this.db.prepare("PRAGMA user_version").get()?.user_version)!==18) throw Error("read-only Story requires current schema");
+                if (Number(this.db.prepare("PRAGMA user_version").get()?.user_version)!==19) throw Error("read-only Story requires current schema");
                 return;
             }
             this.db.exec("PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;");
@@ -148,7 +149,7 @@ export class DomainStore {
                 if (version >= 0 && version <= 6) this.db.exec(conflictScopeSchema);
                 if (version >= 0 && version <= 7) this.db.exec(takeReviewSchema);
                 if (version >= 0 && version <= 8) this.db.exec(realResourceSchema);
-                else if (version !== 9 && version !== 10 && version !== 11 && version !== 12 && version !== 13 && version !== 14 && version !== 15 && version !== 16 && version !== 17 && version !== 18) throw new Error("unsupported domain schema version");
+                else if (version !== 9 && version !== 10 && version !== 11 && version !== 12 && version !== 13 && version !== 14 && version !== 15 && version !== 16 && version !== 17 && version !== 18 && version !== 19) throw new Error("unsupported domain schema version");
                 if (version >= 0 && version <= 9) {
                     this.db.exec(shortSchema);
                     backfillShort(this.db,(projectId,objectId,versionId)=>this.readVersion({projectId,objectId,versionId}));
@@ -162,6 +163,18 @@ export class DomainStore {
                 if(version>=0&&version<=16)this.db.exec(creativeDecisionSchema);
                 if(version>=0&&version<=17)this.db.exec(scriptObjectRevisionSchema);
             });
+            if(Number(this.db.prepare("PRAGMA user_version").get()?.user_version)===18){
+                this.db.exec("PRAGMA foreign_keys=OFF");
+                try{
+                    this.transaction(()=>{
+                        // Recheck under the write lock (another opener may have migrated).
+                        if(Number(this.db.prepare("PRAGMA user_version").get()?.user_version)===19)return;
+                        if(!this.db.prepare("PRAGMA table_info(script_sources)").all().some(r=>r.name==="ordinal"))this.db.exec(scriptSourceVersionsSchema);
+                        this.db.exec(scriptSourceDirectorySchema);
+                        if(this.db.prepare("PRAGMA foreign_key_check").all().length)throw Error("source version migration foreign key mismatch");
+                    });
+                }finally{this.db.exec("PRAGMA foreign_keys=ON");}
+            }
         } catch (e) { this.db.close(); throw e; }
     }
     close() { this.db.close(); }
@@ -229,20 +242,72 @@ export class DomainStore {
     importScriptSource(projectId:string,canvasId:string,text:string):ScriptSource {
         this.binding(projectId,canvasId);
         const source=scriptSource(projectId,canvasId,text),blob=this.blobs.put(Buffer.from(text));
+        if(Buffer.from(text).toString("utf8")!==text)throw Error("source encoding mismatch");
         return this.transaction(()=>{
             this.binding(projectId,canvasId);
-            const current=this.db.prepare("SELECT sha256 FROM script_sources WHERE project_id=?").get(projectId);
+            const current=this.db.prepare("SELECT sha256 FROM script_sources WHERE project_id=? AND ordinal=1").get(projectId);
             if(current&&current.sha256!==blob.sha256)throw Error("S@1 immutable");
             this.db.prepare("INSERT INTO blobs(sha256,bytes) VALUES (?,?) ON CONFLICT(sha256) DO NOTHING").run(blob.sha256,blob.bytes);
-            this.db.prepare("INSERT INTO script_sources(project_id,sha256) VALUES (?,?) ON CONFLICT(project_id) DO NOTHING").run(projectId,blob.sha256);
-            return this.readScriptSource(projectId,canvasId)!;
+            this.db.prepare("INSERT INTO script_sources(project_id,ordinal,sha256) VALUES (?,1,?) ON CONFLICT(project_id,ordinal) DO NOTHING").run(projectId,blob.sha256);
+            return this.readScriptSource(projectId,canvasId,"S@1")!;
         });
     }
-    readScriptSource(projectId:string,canvasId:string):ScriptSource|null {
+    readScriptSource(projectId:string,canvasId:string,ref?:string):ScriptSource|null {
         this.binding(projectId,canvasId);
-        const row=this.db.prepare("SELECT b.sha256,b.bytes FROM script_sources s JOIN blobs b ON b.sha256=s.sha256 WHERE s.project_id=?").get(projectId);
+        if(ref!==undefined&&!/^S@[1-9][0-9]*$/.test(ref))throw Error("invalid source reference");
+        const query="SELECT s.ordinal,b.sha256,b.bytes FROM script_sources s JOIN blobs b ON b.sha256=s.sha256 WHERE s.project_id=?";
+        const row=ref?this.db.prepare(query+" AND s.ordinal=?").get(projectId,Number(ref.slice(2))):this.db.prepare(query+" ORDER BY s.ordinal DESC LIMIT 1").get(projectId);
         if(!row)return null;
-        return scriptSource(projectId,canvasId,this.blobs.read({sha256:String(row.sha256),bytes:Number(row.bytes)}).toString("utf8"));
+        const source=scriptSource(projectId,canvasId,this.blobs.read({sha256:String(row.sha256),bytes:Number(row.bytes)}).toString("utf8"),"S@"+row.ordinal);
+        if(source.sha256!==row.sha256)throw Error("source integrity mismatch");
+        return source;
+    }
+    readScriptDirectory(projectId:string,canvasId:string,ref:string):ScriptDirectory|null {
+        const source=this.readScriptSource(projectId,canvasId,ref);
+        if(!source)return null;
+        const row=this.db.prepare("SELECT directory FROM script_source_directories WHERE project_id=? AND ordinal=?").get(projectId,Number(ref.slice(2)));
+        if(!row)return null;
+        const stored=JSON.parse(String(row.directory)) as ScriptDirectory;
+        const rebuilt=buildScriptDirectory(source,stored.chapters.map(({segments,...ch})=>ch));
+        if(JSON.stringify(stored)!==JSON.stringify(rebuilt))throw Error("source directory integrity mismatch");
+        return rebuilt;
+    }
+    freezeScriptDirectory(projectId:string,canvasId:string,ref:string,expectedSha:string,chapters:ChapterInput[]){
+        return this.transaction(()=>{
+            const source=this.readScriptSource(projectId,canvasId,ref);
+            if(!source||source.sha256!==expectedSha)throw Error("stale source");
+            const directory=buildScriptDirectory(source,chapters);
+            const prior=this.readScriptDirectory(projectId,canvasId,ref);
+            if(prior&&JSON.stringify(prior)!==JSON.stringify(directory))throw Error("source directory immutable");
+            if(!prior)this.db.prepare("INSERT INTO script_source_directories VALUES (?,?,?)").run(projectId,Number(ref.slice(2)),JSON.stringify(directory));
+            return directory;
+        });
+    }
+    // Internal owner-only adapter. The caller supplies the exact complete source
+    // and explicit new chapter boundaries. No automatic resegmentation or edit.
+    appendScriptSource(projectId:string,canvasId:string,expectedParent:string,expectedSha:string,text:string,addedChapters:ChapterInput[]){
+        return this.transaction(()=>{
+            const parent=this.readScriptSource(projectId,canvasId);
+            if(!parent||parent.ref!==expectedParent||parent.sha256!==expectedSha)throw Error("stale source parent");
+            if(!text.startsWith(parent.text)||!text.slice(parent.text.length).trim())throw Error("source append must preserve nonempty exact prefix");
+            const old=this.readScriptDirectory(projectId,canvasId,parent.ref);
+            if(!old)throw Error("frozen parent chapter directory required");
+            if(!addedChapters.length||addedChapters[0].start!==parent.text.length)throw Error("append must begin at chapter boundary");
+            const ordinal=Number(parent.ref.slice(2))+1;
+            const source=scriptSource(projectId,canvasId,text,"S@"+ordinal);
+            const directory=buildScriptDirectory(source,[...old.chapters.map(({segments,...ch})=>ch),...addedChapters]);
+            const blob=this.blobs.put(Buffer.from(text));
+            if(blob.sha256!==source.sha256||Buffer.from(text).toString("utf8")!==text)throw Error("source encoding mismatch");
+            this.db.prepare("INSERT INTO blobs(sha256,bytes) VALUES (?,?) ON CONFLICT(sha256) DO NOTHING").run(blob.sha256,blob.bytes);
+            this.db.prepare("INSERT INTO script_sources(project_id,ordinal,sha256,parent_ordinal,append_start) VALUES (?,?,?,?,?)").run(projectId,ordinal,source.sha256,ordinal-1,parent.text.length);
+            this.db.prepare("INSERT INTO script_source_directories VALUES (?,?,?)").run(projectId,ordinal,JSON.stringify(directory));
+            return source;
+        });
+    }
+    readScriptSourceRange(projectId:string,canvasId:string,ref:string,chapterKey:string,start:number,end:number){
+        const source=this.readScriptSource(projectId,canvasId,ref),directory=this.readScriptDirectory(projectId,canvasId,ref);
+        if(!source||!directory)throw Error("source directory required");
+        return readScriptRange(source,directory,chapterKey,start,end);
     }
     /** Only accept an applicable successful script attempt. No Agent or owner can directly supply candidate bytes. */
     persistScriptCandidate(projectId:string,canvasId:string,attemptId:string){
@@ -304,7 +369,8 @@ export class DomainStore {
         if(!/^N@[1-9][0-9]*$/.test(ref))throw Error("invalid knowledge reference");
         const row=this.db.prepare("SELECT c.attempt_id,c.source_sha,b.sha256,b.bytes FROM script_candidates c JOIN blobs b ON b.sha256=c.sha256 WHERE c.project_id=? AND c.ordinal=?").get(projectId,Number(ref.slice(2)));
         if(!row)return null;
-        const source=this.readScriptSource(projectId,canvasId);
+        const sourceVersion=this.db.prepare("SELECT ordinal FROM script_sources WHERE project_id=? AND sha256=?").get(projectId,String(row.source_sha));
+        const source=sourceVersion?this.readScriptSource(projectId,canvasId,"S@"+sourceVersion.ordinal):null;
         if(!source||source.sha256!==row.source_sha)throw Error("candidate source mismatch");
         const candidate=validateScriptCandidate(source,JSON.parse(this.blobs.read({sha256:String(row.sha256),bytes:Number(row.bytes)}).toString("utf8")));
         this.assertScriptDocumentBindings(projectId,candidate);
@@ -372,7 +438,7 @@ export class DomainStore {
     /** Project-scoped directory, without loading any authoritative bodies. */
     knowledgeCatalog(projectId:string,canvasId:string,includeRecycled=false){
         this.binding(projectId,canvasId);
-        const source=this.db.prepare("SELECT sha256 FROM script_sources WHERE project_id=?").get(projectId);
+        const sources=this.db.prepare("SELECT ordinal,sha256,parent_ordinal,append_start FROM script_sources WHERE project_id=? ORDER BY ordinal").all(projectId);
         const candidates=this.db.prepare(`SELECT c.ordinal,c.sha256,c.source_sha,c.attempt_id,a.disputed,a.applicable,t.status
             FROM script_candidates c JOIN attempts a ON a.project_id=c.project_id AND a.id=c.attempt_id
             JOIN tasks t ON t.project_id=a.project_id AND t.id=a.task_id WHERE c.project_id=? ORDER BY c.ordinal`).all(projectId);
@@ -386,7 +452,7 @@ export class DomainStore {
         const whole=new Map(this.db.prepare("SELECT ref,deleted_at FROM recycle_items WHERE project_id=? AND kind='professional-work'").all(projectId).map(r=>[String(r.ref).split("@")[0],Number(r.deleted_at)]));
         for(const d of documents)if(whole.has(String(d.document_id)))recycled.set(d.document_id+"@"+d.ordinal,whole.get(String(d.document_id))!);
         return {projectId,canvasId,decisions,entries:[
-            ...(source?[{ref:"S@1",kind:"source",format:"text",sha256:String(source.sha256),status:"immutable"}]:[]),
+            ...sources.map(source=>({ref:"S@"+source.ordinal,kind:"source",format:"text",sha256:String(source.sha256),status:"immutable",...(source.parent_ordinal===null?{}:{parent:"S@"+source.parent_ordinal,appendStart:Number(source.append_start)})})),
             ...candidates.map(c=>({ref:"N@"+c.ordinal,kind:"script",format:"json",owner:"script",sha256:String(c.sha256),
                 sourceSha:String(c.source_sha),attemptId:String(c.attempt_id),status:c.disputed?"disputed":c.applicable===1&&c.status==="succeeded"?"candidate":"superseded",approved:false})),
             ...documents.map(d=>({ref:d.document_id+"@"+d.ordinal,kind:"document",format:"markdown",owner:String(d.owner),title:String(d.title),
@@ -397,7 +463,7 @@ export class DomainStore {
         knowledgeRef.parse(ref);
         const entry=this.knowledgeCatalog(projectId,canvasId,true).entries.find(e=>e.ref===ref);
         if(!entry)return null;
-        if(ref==="S@1")return {...entry,body:this.readScriptSource(projectId,canvasId)!.text};
+        if(ref.startsWith("S@"))return {...entry,body:this.readScriptSource(projectId,canvasId,ref)!.text};
         if(ref.startsWith("N@"))return {...entry,body:this.readScriptCandidate(projectId,canvasId,ref)!.candidate};
         const at=ref.lastIndexOf("@");
         const row=this.db.prepare(`SELECT b.bytes FROM knowledge_document_versions v JOIN blobs b ON b.sha256=v.sha256
