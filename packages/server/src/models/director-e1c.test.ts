@@ -38,9 +38,8 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         const seq=++requests,index=step++;
         let name:string|undefined,args:unknown;
         if(phase==="formal"){
-            if(index===0){name="script_skill";args={file:"SKILL.md"};}
-            if(index===1){name="script_source";args={ref:"S@1"};}
-            if(index===2||index===3){name="script_candidate_stage";args={candidate:(({role,domain,sourceRef,sourceSha,approved,...body})=>body)(candidate)};}
+            if(index===0){name="script_source";args={ref:"S@1"};}
+            if(index===1||index===2){name="script_candidate_stage";args={candidate:(({role,domain,sourceRef,sourceSha,approved,...body})=>body)(candidate)};}
         }else if((phase==="revision"||phase==="noop")&&index===0){
             name="script_candidate_revise";args={expectedKnowledge:phase==="noop"?"N@2":"N@1",patches:[{kind:"overall",changes:{theme:"revised"}}]};
         }
@@ -55,6 +54,10 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         }
         if((phase==="preference"||phase==="adopt"||phase==="adopt-patch")&&index===0){
             name="candidate_apply";args={candidateRef:phase==="adopt-patch"?"CP-2@1":"CP-1@1",expectedKnowledge:"N@3",target:"overall",direction:"保持开放，情绪更充分",rationale:"核对当前场次和来源；不改原文",authorization:phase==="preference"?"B不错":phase==="adopt"?"采用 @CP-1@1":"采用 @CP-2@1",patches:phase==="adopt-patch"?[{kind:"overall",changes:{theme:"direction applied"}}]:[]};
+        }
+        if(phase==="side"){
+            if(index===0){name="knowledge_document_save";args={documentId:"MD-NewDenied",expectedParent:null,title:"denied",markdown:"# denied",sources:[{ref:"S@1"}],status:"working"};}
+            if(index===1){name="script_candidate_revise";args={expectedKnowledge:"N@2",patches:[{kind:"overall",changes:{theme:"denied"}}]};}
         }
         if(phase==="stop")await new Promise(r=>setTimeout(r,600));
         if(phase==="resume"&&index===0){name="script_candidate_stage";args={candidate:(({role,domain,sourceRef,sourceSha,approved,...body})=>body)(candidate)};}
@@ -110,6 +113,16 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         await until(async()=>/已呈现/.test((await runs!.listAgents(canvasId))[0].activity!)?true:undefined);
         assert.equal(presentCalls.length,1);
         const countAfterFormal=requests;
+        const firstRun=await runs.read(canvasId,threadId);
+        assert.equal(firstRun.loadedSkillSha,firstRun.skillSha);
+        assert.ok(!firstRun.toolCalls?.some(c=>c.file==="SKILL.md"));
+        assert.equal(firstRun.usage?.steps.length,countAfterFormal);
+        assert.equal(firstRun.usage?.inputTokens,17*countAfterFormal);
+        assert.equal(firstRun.usage?.contextTokens,21);
+        assert.equal(archived.contextTokens,21);
+        assert.equal((archived.items.at(-1)?.usageSteps as unknown[])?.length,countAfterFormal);
+        assert.ok(firstRun.usage?.steps.every(s=>s.request?.toolsSha&&s.request?.inputShas?.length));
+
         await runs.listAgents(canvasId);assert.equal(requests,countAfterFormal);assert.equal(presentCalls.length,1);
         phase="revision";step=0;
         await runs.chat({projectId:canvasId,threadId,prompt:"请修改主题并保存新的 N 版本。"});
@@ -133,12 +146,22 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         assert.equal(service.readKnowledge("MD-1@2"),null);
         await until(async()=>{await runs!.listAgents(canvasId);return presentCalls.some(x=>(x as any).ref==="MD-1@1")?true:undefined;});
         assert.deepEqual(presentCalls.map(x=>(x as any).ref),["N@1","N@2","MD-1@1"]);
+        const mainPayload=payloads.at(-1);
         phase="side";step=0;
         const branch=await runs.spawn({projectId:canvasId,role:"script",parentThreadId:threadId});
         await runs.chat({projectId:canvasId,threadId:branch.threadId,prompt:"讨论，不保存"});
         await until(async()=>{const r=await runs!.read(canvasId,branch.threadId);return r.status!=="running"?r:undefined;});
         const names=payloads.at(-1).tools.flatMap((x:any)=>x.tools??[]).map((x:any)=>x.name);
-        assert.ok(!names.includes("script_candidate_revise")&&!names.includes("knowledge_document_save")&&!names.includes("script_candidate_stage")&&!names.includes("candidate_apply"));assert.ok(names.includes("professional_work_save"));
+        assert.ok(names.includes("script_candidate_revise")&&names.includes("knowledge_document_save")&&!names.includes("script_candidate_stage")&&names.includes("candidate_apply"));assert.ok(names.includes("professional_work_save"));
+        assert.deepEqual(payloads.at(-1).tools,mainPayload.tools);
+        const branchRun=await runs.read(canvasId,branch.threadId);
+        assert.equal(branchRun.status,"completed",branchRun.error);
+        const branchArchive=(await storage.read<ArchiveThread>("chats",branch.threadId))!.value!;
+        assert.match(JSON.stringify(branchArchive.contextMessages),/会话运行模式/);
+        assert.equal(branchArchive.items.filter(i=>i.status==="failed"&&["knowledge_document_save","script_candidate_revise"].includes(String(i.toolName))).length,2);
+        assert.match(JSON.stringify(branchArchive.contextMessages),/main interactive run required/);
+        assert.equal(service.readScriptCandidate("N@3"),null);
+        assert.equal(service.readKnowledge("MD-2@1"),null);
         assert.ok(names.includes("script_present")&&names.includes("canvas_create_text_nodes"));
         phase="stop";step=0;
         const stopping=service.startScriptAnalysis({...cmd,commandId:"stop-formal",expectedKnowledge:"N@2"});

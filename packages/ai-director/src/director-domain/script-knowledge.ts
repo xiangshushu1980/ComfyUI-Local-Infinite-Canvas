@@ -100,7 +100,7 @@ export function validateScriptCandidate(source:ScriptSource,raw:unknown):ScriptC
 /** Only method and output shape; source content comes from the scoped source tool. */
 export function scriptAnalysisPrompt(_sourceSha:string){
   return [
-    "使用当前专业会话中的 Script Skill 与冻结 S@1。已读取且版本匹配时直接复用上下文；缺失时调用 script_skill 或 script_source。仅依据原文自主分析，不注入冻结示例答案。",
+    "使用宿主已直接载入的 Script Skill 与冻结 S@1。已有同版本原文时直接复用上下文；缺失时调用 script_source。仅依据原文自主分析，不注入冻结示例答案。",
     "首次任务独立分析；后续任务自动接续当前专业会话，根据本次要求继续工作，不重复已完成的工作。",
     "根据当前用户任务完成分析后，必须调用 script_candidate_stage 提交完整 N 候选。字段按工具 schema 提供；使用章节、场次、事件、揭示、缺口及分析数组。仅 events/reveal/gaps/analysis 使用 kind/text/evidence；事实必须有原文证据。证据 quote/start/end 必须逐字复制 script_source 的原文及 UTF-16 偏移。",
     "身份及原文版本由程序补全。章节与场次按原文顺序，时长按原文，引用全局唯一；后续版本先读取当前 N，保留同一章节/场次的既有引用（不是顺序号），新增对象使用本次提交临时别名 NewC1、NewS1、NewE1 等（New 开头、批内唯一），程序原子分配正式整数短号；移除对象不回收引用；不要因为改标题、顺序或局部修订重新编号。causes 仅引用已有事件；未知不得冒充事实。工具回执只表示暂存，不代表保存成功。",

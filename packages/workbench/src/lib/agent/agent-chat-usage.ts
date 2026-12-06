@@ -18,6 +18,9 @@ export type AgentTokenUsage = {
      * 输入中命中缓存的用量。
      */
     cacheReadTokens: number | undefined;
+    /** Last actual completed model request, not cumulative loop input. */
+    contextTokens?: number;
+    stepCount?: number;
 };
 
 /**

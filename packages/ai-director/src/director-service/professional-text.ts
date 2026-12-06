@@ -21,7 +21,7 @@ export function roleThreadId(projectId:string,role:TextRole){
     return h.slice(0,8)+"-"+h.slice(8,12)+"-4"+h.slice(13,16)+"-8"+h.slice(17,20)+"-"+h.slice(20,32);
 }
 const deliverySchema=z.object({candidate:z.unknown(),sha256:z.string().regex(/^[a-f0-9]{64}$/),execution:z.object({projectId:z.string(),canvasId:z.string(),taskId:z.string(),attemptId:z.string(),requestSha:z.string().regex(/^[a-f0-9]{64}$/),sourceSha:z.string().regex(/^[a-f0-9]{64}$/),expectedParent:z.string().nullable()}).strict()}).strict();
-const statusSchema=z.object({projectId:z.string(),threadId:z.string(),runId:z.string(),role:textRole,taskId:z.string().optional(),groupId:z.string(),model:z.string(),status:z.enum(["idle","running","completed","failed","interrupted"]),skillSha:z.string().regex(/^[a-f0-9]{64}$/),interactive:z.boolean().optional(),error:z.string().optional(),toolCalls:z.array(z.object({file:z.string(),sha256:z.string()})).optional(),reusedInputs:z.array(z.object({file:z.string(),sha256:z.string()})).optional(),usage:z.unknown().optional(),stagedScript:deliverySchema.optional()});
+const statusSchema=z.object({projectId:z.string(),threadId:z.string(),runId:z.string(),role:textRole,taskId:z.string().optional(),groupId:z.string(),model:z.string(),status:z.enum(["idle","running","completed","failed","interrupted"]),skillSha:z.string().regex(/^[a-f0-9]{64}$/),loadedSkillSha:z.string().regex(/^[a-f0-9]{64}$/).optional(),interactive:z.boolean().optional(),error:z.string().optional(),toolCalls:z.array(z.object({file:z.string(),sha256:z.string()})).optional(),reusedInputs:z.array(z.object({file:z.string(),sha256:z.string()})).optional(),usage:z.unknown().optional(),stagedScript:deliverySchema.optional()});
 export class NativeTextTerminalError extends Error {
     constructor(readonly status:"failed"|"interrupted"){super("native text terminal: "+status);}
 }
@@ -70,7 +70,7 @@ export function nativeTextExecutor(base="http://127.0.0.1:3000"):TextExecutor{
         const calls=state.toolCalls??[],reusedInputs=state.reusedInputs??[];
         if(!prior&&reusedInputs.length)throw Error("unexpected inherited input for new main thread");
         const available=[...calls,...reusedInputs];
-        if(!available.some(c=>c.file==="SKILL.md"&&c.sha256===state.skillSha))throw Error("role Skill not available in native context");
+        if(state.loadedSkillSha!==state.skillSha&&!available.some(c=>c.file==="SKILL.md"&&c.sha256===state.skillSha))throw Error("role Skill not available in native context");
         if(job.scriptSource&&!available.some(c=>c.file==="S@1"&&c.sha256===job.scriptSource!.sha256))throw Error("script source not available in native context");
         const staged=state.stagedScript;
         const scriptDelivery=job.scriptSource?validateScriptDelivery(job,threadId,runId,staged):undefined;

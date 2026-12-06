@@ -6,7 +6,7 @@ import { PluginError } from "@infinite-canvas/shared/plugins";
 import {subscriptionLoginRequired,subscriptionRecoveryPrefix,type SubscriptionRecoveryStatus} from "@infinite-canvas/shared/subscription-status";
 import { nanoid } from "nanoid";
 import { Textarea } from "@infinite-canvas/plugin-sdk/ui/textarea";
-import { ArrowDownLeft, ArrowUp, ArrowUpRight, ChartPie, Gauge, ImagePlus, Square, AtSign, Send, GitMerge } from "lucide-react";
+import { ArrowDownLeft, ArrowUp, ArrowUpRight, ChartPie, Gauge, ImagePlus, Square, AtSign, Send, GitMerge, Database } from "lucide-react";
 import { Conversation, ConversationContent, ConversationScrollButton } from "@workbench/components/ai-elements/conversation";
 import { Message, MessageContent, MessageResponse } from "@workbench/components/ai-elements/message";
 import { Shimmer } from "@workbench/components/ai-elements/shimmer";
@@ -16,7 +16,7 @@ import { ModelPicker } from "@workbench/components/model-picker";
 import { canvasThemes } from "@workbench/lib/canvas-theme";
 import { getAgentUsage } from "@workbench/lib/agent/agent-chat-usage";
 import { useThemeStore } from "@workbench/stores/use-theme-store";
-import { findGroupModel, useConfigStore } from "@workbench/stores/use-config-store";
+import { encodeGroupModel, findGroupModel, useConfigStore } from "@workbench/stores/use-config-store";
 import { useAgentStore } from "@workbench/stores/use-agent-store";
 import { holdChatDraft, useAgentChatStore, refreshManagedChat, type ChatSubmission } from "@workbench/stores/use-agent-chat-store";
 import { createChatSubmission, sendAgentMessage } from "@workbench/services/api/agent-chat";
@@ -139,12 +139,15 @@ export function AgentChat() {
     // 替换停止按钮，避免按下时的回复结束后，松开鼠标或空格却激活下一轮。
     const actionKey = useMemo(() => localRun ? crypto.randomUUID() : "send", [localRun]);
     const thinking = busy && runningThreadId === threadId && !items?.some((item) => item.status === "running" && (item.role === "tool" || item.text));
-    const usage = useMemo(() => getAgentUsage(items?.flatMap((item) => item.usage ? [item.usage] : []) ?? []), [items]);
+    const lastUsage = items?.findLast(item => item.usage)?.usage;
+    const usage = useMemo(() => getAgentUsage(managed ? (lastUsage ? [lastUsage] : []) : (items?.flatMap(item => item.usage ? [item.usage] : []) ?? [])), [items, managed, lastUsage]);
+    // Old managed archives stored an accumulated context number: do not mislabel it.
+    const contextTokens = managed ? lastUsage?.contextTokens : thread?.contextTokens;
     const outputTokensPerSecond = items?.findLast((item) => item.usage)?.outputTokensPerSecond;
-    const contextWindow = findGroupModel(config, config.textModel)?.model?.agentSettings?.contextWindow;
+    const contextWindow = findGroupModel(config, professional ? encodeGroupModel(professional.groupId,professional.model) : config.textModel)?.model?.agentSettings?.contextWindow;
     const usageFields = [
-        { label: "输入", value: usage.inputTokens, icon: ArrowDownLeft, detail: ["输入总量（包含缓存命中）", usage.cacheReadTokens !== undefined ? `缓存命中：${usage.cacheReadTokens.toLocaleString("zh-CN")} Token` : null, usage.cacheHitRate !== undefined ? `缓存率：${usage.cacheHitRate.toFixed(1)}%` : null].filter(Boolean).join("\n") },
-        { label: "输出", value: usage.outputTokens, icon: ArrowUpRight, detail: ["输出总量（包含思考）", usage.reasoningTokens !== undefined ? `思考：${usage.reasoningTokens.toLocaleString("zh-CN")} Token` : null].filter(Boolean).join("\n") },
+        { label: "输入", value: usage.inputTokens, icon: ArrowDownLeft, detail: [managed ? "最近完成轮累计输入（包含缓存命中）" : "输入总量（包含缓存命中）", managed && lastUsage?.stepCount !== undefined ? "模型调用："+lastUsage.stepCount+" 次" : null, usage.cacheReadTokens !== undefined ? `缓存命中：${usage.cacheReadTokens.toLocaleString("zh-CN")} Token` : null, usage.cacheHitRate !== undefined ? `缓存率：${usage.cacheHitRate.toFixed(1)}%` : null].filter(Boolean).join("\n") },
+        { label: "输出", value: usage.outputTokens, icon: ArrowUpRight, detail: [managed ? "最近完成轮累计输出（包含思考）" : "输出总量（包含思考）", usage.reasoningTokens !== undefined ? `思考：${usage.reasoningTokens.toLocaleString("zh-CN")} Token` : null].filter(Boolean).join("\n") },
     ];
 
     useLayoutEffect(() => {
@@ -225,7 +228,7 @@ export function AgentChat() {
             </Conversation>}
             <div className="shrink-0 px-3 pb-3">
                 {saveError || storageError ? <p role="alert" className="mb-2 text-xs" style={{ color: theme.node.muted }}>{saveError || "聊天记录暂时无法读取或保存，请检查存储后重试。"}{storageError && <Button type="button" variant="ghost" size="xs" onClick={() => void useAgentChatStore.getState().flush().catch((error) => console.error("[agent] retry chat storage", error))}>重试聊天记录</Button>}</p> : null}
-                {usageFields.some(({ value }) => value !== undefined) || outputTokensPerSecond !== undefined || thread?.contextTokens !== undefined ? (
+                {usageFields.some(({ value }) => value !== undefined) || outputTokensPerSecond !== undefined || contextTokens !== undefined || usage.cacheHitRate !== undefined ? (
                     <div className="mb-2 flex flex-nowrap items-center justify-center gap-3 whitespace-nowrap px-1 text-xs leading-5 tabular-nums" style={{ color: theme.node.muted }} role="group" aria-label="当前对话用量">
                         {usageFields.map(({ label, value, icon: Icon, detail }) => value === undefined ? null : (
                             <span key={label} className="inline-flex shrink-0 items-center gap-1" aria-label={label} title={`${label}：${value.toLocaleString("zh-CN")} Token\n${detail}`}>
@@ -233,16 +236,22 @@ export function AgentChat() {
                                 <span>{tokenCountFormat.format(value)}</span>
                             </span>
                         ))}
+                        {usage.cacheHitRate !== undefined ? (
+                            <span className="inline-flex shrink-0 items-center gap-1" aria-label="缓存命中" title={`缓存命中：${usage.cacheReadTokens!.toLocaleString("zh-CN")} / ${usage.inputTokens!.toLocaleString("zh-CN")} Token（${usage.cacheHitRate.toFixed(1)}%）${managed ? " · 最近完成轮累计" : ""}`}>
+                                <Database className="size-3.5" aria-hidden="true" />
+                                <span>{usage.cacheHitRate.toFixed(1)}%</span>
+                            </span>
+                        ) : null}
                         {outputTokensPerSecond !== undefined ? (
                             <span className="inline-flex shrink-0 items-center gap-1" aria-label="输出速度" title="最近一轮每秒输出的 Token 数，包含思考；不计首个输出前的等待和画布操作耗时">
                                 <Gauge className="size-3.5" aria-hidden="true" />
                                 <span>{outputTokensPerSecond.toFixed(1)} TPS</span>
                             </span>
                         ) : null}
-                        {thread?.contextTokens !== undefined ? (
-                            <span className="inline-flex shrink-0 items-center gap-1" aria-label="上下文" title={`最近一轮上下文：${thread.contextTokens.toLocaleString("zh-CN")} Token${contextWindow ? ` / ${contextWindow.toLocaleString("zh-CN")} Token` : "（未设置上限）"}\n包含输入、输出、工具与思考，尚未计入新输入。`}>
+                        {contextTokens !== undefined ? (
+                            <span className="inline-flex shrink-0 items-center gap-1" aria-label="上下文" title={`最近请求上下文：${contextTokens.toLocaleString("zh-CN")} Token${contextWindow ? ` / ${contextWindow.toLocaleString("zh-CN")} Token` : "（未设置上限）"}\n最后一次完成请求的输入及输出，非整轮累计；尚未计入新输入。`}>
                                 <ChartPie className="size-3.5" aria-hidden="true" />
-                                <span>{contextWindow ? `${(thread.contextTokens / contextWindow * 100).toFixed(1)}%` : tokenCountFormat.format(thread.contextTokens)}</span>
+                                <span>{contextWindow ? `${(contextTokens / contextWindow * 100).toFixed(1)}%` : tokenCountFormat.format(contextTokens)}</span>
                             </span>
                         ) : null}
                     </div>
