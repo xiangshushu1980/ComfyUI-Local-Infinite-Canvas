@@ -1,0 +1,132 @@
+[
+  {
+    "label": "main-init",
+    "affinityEnabled": true,
+    "affinitySha": "00ad872a769cbcd1fa4d19c730187a51a7947e45ef8389b68b7ff66e29d233a5",
+    "localSha": "389fcae49c86cc3c06c6e5690097ecd669d0ddd6f6ba84c082e1a40df6390765",
+    "inputItems": 3,
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "developerSha": "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+    "workSha": "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+    "inputShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "248e21bfabe11a443ef9d736105ff5d847b8fc2b46220e7582dd82caa6fbef68"
+    ],
+    "cacheKey": false
+  },
+  {
+    "label": "main-set",
+    "affinityEnabled": true,
+    "affinitySha": "00ad872a769cbcd1fa4d19c730187a51a7947e45ef8389b68b7ff66e29d233a5",
+    "localSha": "389fcae49c86cc3c06c6e5690097ecd669d0ddd6f6ba84c082e1a40df6390765",
+    "inputItems": 5,
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "developerSha": "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+    "workSha": "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+    "inputShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "248e21bfabe11a443ef9d736105ff5d847b8fc2b46220e7582dd82caa6fbef68",
+      "7f879997a7206ff8c35844109d899a1d48062791d1fa8d472792b95081396600",
+      "9f2e01b89368be6f5de8b8329f40fbbcc014498273d0d9337c38db1aac9dbdbf"
+    ],
+    "cacheKey": false
+  },
+  {
+    "label": "main-recall",
+    "affinityEnabled": true,
+    "affinitySha": "00ad872a769cbcd1fa4d19c730187a51a7947e45ef8389b68b7ff66e29d233a5",
+    "localSha": "389fcae49c86cc3c06c6e5690097ecd669d0ddd6f6ba84c082e1a40df6390765",
+    "inputItems": 7,
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "developerSha": "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+    "workSha": "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+    "inputShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "248e21bfabe11a443ef9d736105ff5d847b8fc2b46220e7582dd82caa6fbef68",
+      "7f879997a7206ff8c35844109d899a1d48062791d1fa8d472792b95081396600",
+      "9f2e01b89368be6f5de8b8329f40fbbcc014498273d0d9337c38db1aac9dbdbf",
+      "bbb59804da9a72165e5de68bfb2507c19de932258ccc503cb6df099b32be160e",
+      "d4093f3dd9c23ccb72466b0d029918acf1041c2c07b7b543da402f52c7ef15ea"
+    ],
+    "cacheKey": false
+  },
+  {
+    "label": "edit-recent",
+    "affinityEnabled": true,
+    "affinitySha": "00ad872a769cbcd1fa4d19c730187a51a7947e45ef8389b68b7ff66e29d233a5",
+    "localSha": "389fcae49c86cc3c06c6e5690097ecd669d0ddd6f6ba84c082e1a40df6390765",
+    "inputItems": 7,
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "developerSha": "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+    "workSha": "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+    "inputShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "248e21bfabe11a443ef9d736105ff5d847b8fc2b46220e7582dd82caa6fbef68",
+      "7f879997a7206ff8c35844109d899a1d48062791d1fa8d472792b95081396600",
+      "9f2e01b89368be6f5de8b8329f40fbbcc014498273d0d9337c38db1aac9dbdbf",
+      "bbb59804da9a72165e5de68bfb2507c19de932258ccc503cb6df099b32be160e",
+      "1969919b8345a206e101262563d4be7936cfd60019fb32425876e95bd1424b41"
+    ],
+    "cacheKey": false
+  },
+  {
+    "label": "edit-earlier",
+    "affinityEnabled": true,
+    "affinitySha": "00ad872a769cbcd1fa4d19c730187a51a7947e45ef8389b68b7ff66e29d233a5",
+    "localSha": "389fcae49c86cc3c06c6e5690097ecd669d0ddd6f6ba84c082e1a40df6390765",
+    "inputItems": 5,
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "developerSha": "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+    "workSha": "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+    "inputShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "248e21bfabe11a443ef9d736105ff5d847b8fc2b46220e7582dd82caa6fbef68",
+      "7f879997a7206ff8c35844109d899a1d48062791d1fa8d472792b95081396600",
+      "26ef257c44151fcccb93b067216eacda271302460a44c56a1ecc9160730d8398"
+    ],
+    "cacheKey": false
+  },
+  {
+    "label": "restore-recall",
+    "affinityEnabled": true,
+    "affinitySha": "00ad872a769cbcd1fa4d19c730187a51a7947e45ef8389b68b7ff66e29d233a5",
+    "localSha": "389fcae49c86cc3c06c6e5690097ecd669d0ddd6f6ba84c082e1a40df6390765",
+    "inputItems": 9,
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "developerSha": "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+    "workSha": "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+    "inputShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "248e21bfabe11a443ef9d736105ff5d847b8fc2b46220e7582dd82caa6fbef68",
+      "7f879997a7206ff8c35844109d899a1d48062791d1fa8d472792b95081396600",
+      "9f2e01b89368be6f5de8b8329f40fbbcc014498273d0d9337c38db1aac9dbdbf",
+      "bbb59804da9a72165e5de68bfb2507c19de932258ccc503cb6df099b32be160e",
+      "d4093f3dd9c23ccb72466b0d029918acf1041c2c07b7b543da402f52c7ef15ea",
+      "bbb59804da9a72165e5de68bfb2507c19de932258ccc503cb6df099b32be160e",
+      "d4093f3dd9c23ccb72466b0d029918acf1041c2c07b7b543da402f52c7ef15ea"
+    ],
+    "cacheKey": false
+  },
+  {
+    "label": "edit-first",
+    "affinityEnabled": true,
+    "affinitySha": "00ad872a769cbcd1fa4d19c730187a51a7947e45ef8389b68b7ff66e29d233a5",
+    "localSha": "389fcae49c86cc3c06c6e5690097ecd669d0ddd6f6ba84c082e1a40df6390765",
+    "inputItems": 3,
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "developerSha": "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+    "workSha": "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+    "inputShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "bf5de3d3a5c964c0688dafb1d6345d1e02308233642a6b13b160199e399d1469"
+    ],
+    "cacheKey": false
+  }
+]
