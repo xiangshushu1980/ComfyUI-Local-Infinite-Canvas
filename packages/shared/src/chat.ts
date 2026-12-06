@@ -2,7 +2,7 @@ import { z } from "zod";
 
 const id = z.string().min(1);
 const chatImage = z.object({ storageKey: id, name: z.string(), width: z.number(), height: z.number(), bytes: z.number(), mimeType: z.string() });
-const chatItem = z.object({ id, role: z.enum(["user", "assistant", "tool", "error", "notice"]), text: z.string(), images: z.array(chatImage).optional(), modelBoundary: z.object({messages:z.number().int().nonnegative(),context:z.number().int().nonnegative(),failed:z.literal(true).optional()}).strict().optional() }).passthrough();
+const chatItem = z.object({ id, role: z.enum(["user", "assistant", "tool", "error", "notice"]), text: z.string(), images: z.array(chatImage).optional(), modelBoundary: z.object({messages:z.number().int().nonnegative(),context:z.number().int().nonnegative(),contextStart:z.number().int().nonnegative().optional(),failed:z.literal(true).optional()}).strict().optional() }).passthrough();
 const message = z.object({ role: z.enum(["system", "user", "assistant", "tool"]), content: z.union([z.string(), z.array(z.object({ type: id }).passthrough())]) }).passthrough();
 const branchContent = z.object({id, label:z.string(), items:z.array(chatItem), messages:z.array(message), contextMessages:z.array(message).optional(), contextTokens:z.number().optional()}).strict();
 export const archiveThreadSchema = z.object({

@@ -12,7 +12,7 @@ import { createOpenAI } from "@ai-sdk/openai";
 import {stageHostInputSchema,stageHostBinding,type StageHostInput} from "../../../ai-director/src/director-service/professional-text.js";
 import {scriptStagePlanSha} from "../../../ai-director/src/director-domain/script-stage.js";
 import {stageDefinition,stagePrompt,validateStageHostInput,type StageRunState} from "./script-stage-tools.js";
-import { professionalUsage } from "./professional-usage.js";
+import { professionalUsage,professionalStepUsage } from "./professional-usage.js";
 import { z } from "zod";
 import {validateScriptIdentityInputs} from "../../../ai-director/src/director-domain/professional-identities.js";
 import { scriptCandidateSchema, applyScriptPatch, scriptLegacyCandidatePartInput as scriptCandidatePartInput, scriptLegacyPatchModelSchema as scriptPatchModelSchema, resolveScriptPatches, mergeScriptDraft, removeScriptDraftRefs, finalizeScriptDraft, scriptDraftDirectory, type ScriptDraft, scriptObjectView } from "../../../ai-director/src/director-domain/script-knowledge.js";
@@ -25,7 +25,7 @@ import { findChannelGroup } from "./channels.js";
 import {operationTargets,operationResultTargets} from "./professional-activity.js";
 import {subscriptionLoginRequired,subscriptionRecoveryPrefix,subscriptionRecoveryText,type SubscriptionRecoveryStatus} from "@infinite-canvas/shared/subscription-status";
 
-import {completeTextContext,conversationPrefix,forkEditedConversation,switchConversationBranch,initPrefix,sideMode,inheritedPrefix,inheritanceStatus,type InheritedPrefix} from "./professional-chat-fork.js";
+import {completeTextContext,conversationPrefix,forkEditedConversation,switchConversationBranch,retainContextBoundaries,initPrefix,sideMode,inheritedPrefix,inheritanceStatus,type InheritedPrefix} from "./professional-chat-fork.js";
 export {completeTextContext} from "./professional-chat-fork.js";
 
 const userKnowledgeRef=z.union([knowledgeRef,z.string().regex(publicVersionPattern)]);
@@ -222,10 +222,25 @@ export class DirectorTextRuns {
         for (const row of await this.storage.list("privateConfig")) {
             if (!row.key.startsWith("director-text-")) continue;
             const run = row.value as Run | null;
-            if (run?.status === "running") await this.save({ ...run, status: "interrupted", finishedAt: Date.now(), error: "HOST_RESTARTED" });
+            if (run?.status === "running"&&row.key===key(run.threadId)) {
+                // Crash between the durable archive CAS and terminal-state save.
+                const archive=run.stageName?(await this.storage.read<ArchiveThread>("chats",run.threadId))?.value:undefined;
+                const last=archive?.items.at(-1);
+                if(run.stageResult&&run.usage&&archive?.projectId===run.projectId&&archive.managedRole===run.role&&last?.role==="assistant"&&last.managedRunId===run.runId&&last.managedTaskId===run.taskId&&last.text.trim())
+                    await this.save({...run,status:"completed",finishedAt:Date.now(),loadedSkillSha:run.skillSha,activity:"已恢复持久阶段回执"});
+                else await this.save({ ...run, status: "interrupted", finishedAt: Date.now(), error: "HOST_RESTARTED" });
+            }
         }
     }
-    private save(run: Run) { return this.storage.save("privateConfig", key(run.threadId), run, "director-text"); }
+    private stageDraftDigest(run:Run){
+        return hash(JSON.stringify({taskId:run.taskId,runId:run.runId,binding:run.stageBinding,baseConfigHash:run.baseConfigHash,skillSha:run.skillSha,draft:run.stageDraft,reads:run.stageReads}));
+    }
+    private async save(run: Run,updateStageDigest=false) {
+        const before=run.stageDraftSha;
+        if(updateStageDigest&&run.stageName&&(run.stageDraft||run.stageReads))run.stageDraftSha=this.stageDraftDigest(run);
+        try{return await this.storage.save("privateConfig", key(run.threadId), run, "director-text");}
+        catch(e){run.stageDraftSha=before;throw e;}
+    }
     async read(projectId: string, threadId: string) {
         await this.ready;
         const run = (await this.storage.read<Run>("privateConfig", key(threadId)))?.value;
@@ -568,6 +583,7 @@ export class DirectorTextRuns {
         if(prior.archived)reject("ARCHIVED_THREAD");
         if(prior.status==="running")reject("THREAD_BUSY");
         if(input.edit&&input.expectedRunId!==prior.runId)reject("STALE_OR_INCOMPATIBLE_THREAD");
+        if(prior.stageName&&!prior.parentThreadId)await this.assertBranchMutable(prior);
 
         const source=prior.role==="script"?await this.directorRead(input.projectId,"script/source"):null;
         const raw=source as {text?:string;sha256?:string;ref?:string}|null;
@@ -640,13 +656,16 @@ export class DirectorTextRuns {
             const recoverable=existing.status==="failed"||(existing.status==="interrupted"&&(existing.error==="USER_STOPPED"||(existing.error==="HOST_RESTARTED"&&(!!current?.value?.activeBranch||!!existing.scriptDraft))));
             const explicitInteractiveRecovery=recoverable&&!!current?.value&&(!!input.interactive||(!existing.parentThreadId&&!!taskId&&taskId!==existing.taskId&&(!!existing.interactive||!!input.execution||(role==="script"&&!!input.scriptSource&&existing.error==="USER_STOPPED"))));
             const idle=existing.status==="idle"&&!!current?.value;
+            const stageRetry=!!stageInput&&(existing.status==="failed"||existing.status==="interrupted"&&existing.error==="HOST_RESTARTED")&&existing.taskId===taskId&&existing.stageBinding?.planSha===scriptStagePlanSha(stageInput.plan)&&
+                existing.stageBinding?.taskKey===stageInput.taskKey&&existing.stageBinding.attemptOrdinal+1===stageInput.attemptOrdinal&&existing.baseConfigHash===stageInput.baseConfigSha&&existing.skillSha===skill.sha256&&
+                stageInput.retryOrigin?.attemptId===existing.runId&&stageInput.retryOrigin.requestSha===existing.stageBinding.requestSha;
             const emptyFailedScript = role === "script" && !!input.scriptSource && !!taskId &&
                 recoverable && !current?.value && !existing.parentThreadId &&
                 existing.taskId !== taskId;
             if (expectedRunId !== existing.runId || parentThreadId ||
                 existing.model !== model || existing.groupId !== groupId || existing.role !== role ||
                 (existing.parentThreadId !== undefined && existing.taskId !== taskId) || (!input.interactive && !input.execution && !stageInput && existing.skillSha !== skill.sha256) ||
-                (!emptyFailedScript && !idle && !explicitInteractiveRecovery && (existing.status !== "completed" || !current?.value || current.value.projectId !== projectId))) reject("STALE_OR_INCOMPATIBLE_THREAD");
+                (!stageRetry && !emptyFailedScript && !idle && !explicitInteractiveRecovery && (existing.status !== "completed" || !current?.value || current.value.projectId !== projectId))) reject("STALE_OR_INCOMPATIBLE_THREAD");
             if (emptyFailedScript||explicitInteractiveRecovery||stageInput&&existing.stageName) {
                 await this.storage.save("privateConfig", "director-text-history-" + existing.runId, existing, "director-text");
             }
@@ -688,13 +707,24 @@ export class DirectorTextRuns {
         }
         run.baseConfigHash=await this.identifyConfig(run,skill);
         if(stageInput&&run.baseConfigHash!==stageInput.baseConfigSha)reject("STAGE_BASE_CONFIG_MISMATCH");
+        if(stageInput){
+            run.stageBudget={maxSteps:24,started:0,completed:0,batches:0,knownInputTokens:0,knownOutputTokens:0,unknownUsageSteps:0};
+            if(existing&&stageInput.retryOrigin?.attemptId===existing.runId&&stageInput.retryOrigin.requestSha===existing.stageBinding?.requestSha&&
+                existing.taskId===taskId&&existing.stageBinding?.planSha===scriptStagePlanSha(stageInput.plan)&&existing.stageBinding.taskKey===stageInput.taskKey&&
+                existing.stageBinding.attemptOrdinal+1===stageInput.attemptOrdinal&&existing.skillSha===skill.sha256&&existing.baseConfigHash===run.baseConfigHash&&
+                (existing.status==="failed"||existing.status==="interrupted"&&existing.error==="HOST_RESTARTED")&&existing.stageDraftSha&&existing.stageDraftSha===this.stageDraftDigest(existing)){
+                // Resume the exact local draft only, never accept the old result as a new receipt.
+                run.stageDraft=structuredClone(existing.stageDraft);run.stageReads=structuredClone(existing.stageReads);
+                run.stageResume={attemptId:existing.runId,requestSha:existing.stageBinding.requestSha,draftSha:existing.stageDraftSha};
+            }
+        }
         if(existing?.baseConfigHash&&existing.baseConfigHash!==run.baseConfigHash)run.previousBaseConfigHash=existing.baseConfigHash;
         if(input.edit&&source){
             const next=storedChatSyncRecord({key:threadId,value:source});
             if(await this.storage.writeManagedChat(threadId,next,baseline??null)===false)reject("CHAT_CHANGED");
             baseline=hash(chatSyncBaseline(next));
         }
-        await this.save(run);
+        await this.save(run,!!run.stageResume);
         this.live.set(threadId,{activity:run.activity!,targets:input.execution?["source:S"]:[],focusTarget:input.execution?"source:S":undefined,items:input.interactive?[{id:randomUUID(),role:"user",text:prompt}]:[]});
         const controller = new AbortController();
         const done = this.execute(run, skill, prompt, source && structuredClone(source), baseline ?? null, address.href, group.apiKey, controller.signal, input.scriptSource,stageInput)
@@ -914,13 +944,15 @@ export class DirectorTextRuns {
         const calls: NonNullable<Run["toolCalls"]> = [];
         const config = professionalRoles[run.role];
         try {
-            const user = { role: "user" as const, content: (stageInput?stagePrompt(stageInput):prompt)+(run.scriptDraft?"\n上次失败运行的有效暂存已恢复。先调用 script_candidate_stage(readDraft=true) 查看，保留已有总览及章节；后续每次只提交1–2个场次及其事件，不要一次生成所有场次。补齐或纠错后 finalize=true，不重复已完成分析。":"") };
+            const user = { role: "user" as const, content: (stageInput?stagePrompt(stageInput)+(run.stageResume?"\n已核验同一任务、源版本及配置的旧 attempt 暂存。先读取 stage_read_draft，保留有效批次，核查后重新显式 finalize；不要把旧检查点当正式知识。原 attempt 校验摘要："+run.stageResume.draftSha.slice(0,12):""):prompt)+(run.scriptDraft?"\n上次失败运行的有效暂存已恢复。先调用 script_candidate_stage(readDraft=true) 查看，保留已有总览及章节；后续每次只提交1–2个场次及其事件，不要一次生成所有场次。补齐或纠错后 finalize=true，不重复已完成分析。":"") };
             const inherited=stageInput?[]:source?.contextMessages??source?.messages??[];
             const initialized=inherited.some(m=>m.role==="user"&&typeof m.content==="string"&&m.content.startsWith(initPrefix));
             const seed=run.interactive&&!initialized?[{role:"user" as const,content:initPrefix+"\n"+JSON.stringify(await this.contextSummary(run.projectId,run.role))}]:[];
             if(run.interactive&&run.parentThreadId&&!inherited.some(m=>m.role==="user"&&m.content===sideMode))seed.push({role:"user",content:sideMode});
             const messages = [...(source?.messages ?? []), ...seed, user];
             const context = [...inherited, ...seed, user];
+            const offset=messages.length-context.length;
+            const contextStart=offset>=0&&JSON.stringify(messages.slice(offset))===JSON.stringify(context)?offset:undefined;
             const progress=this.live.get(run.threadId);
             const liveTools:LiveItem[]=[];
             const track=(targets:string[],focus=true)=>{
@@ -928,13 +960,17 @@ export class DirectorTextRuns {
                 progress.targets=[...new Set([...progress.targets,...targets])];
                 if(focus)progress.focusTarget=targets[0];
             };
-            const definition=stageInput?stageDefinition(run.stageName!,skill,{input:stageInput,taskId:run.taskId!,attemptId:run.runId,state:run,save:()=>this.save(run),signal}):this.agentDefinition(run,skill,prompt,signal,scriptSource,calls,track);
+            const definition=stageInput?stageDefinition(run.stageName!,skill,{input:stageInput,taskId:run.taskId!,attemptId:run.runId,state:run,save:()=>this.save(run,true),signal}):this.agentDefinition(run,skill,prompt,signal,scriptSource,calls,track);
             if(await professionalBaseConfigHash(run.role,definition.instructions,definition.tools)!==run.baseConfigHash)reject("BASE_CONFIG_CHANGED");
             const agent = new ToolLoopAgent({
                 model: createOpenAI({ baseURL: baseURL.replace(/\/$/, ""), apiKey, headers: siwcSessionHeaders(baseURL,run) }).responses(run.model),
                 ...definition,
                 providerOptions: { openai: { store: false, forceReasoning: true, systemMessageMode: "developer", reasoningEffort: "medium", reasoningSummary: "detailed" } },
                 include: {requestBody:true},
+                ...(stageInput?{
+                    onStepStart:async()=>{const b=run.stageBudget!;b.started++;await this.save(run);},
+                    onStepEnd:async(step)=>{const b=run.stageBudget!,u=professionalStepUsage(step);b.completed++;b.knownInputTokens+=u.inputTokens??0;b.knownOutputTokens+=u.outputTokens??0;if(u.inputTokens===undefined||u.outputTokens===undefined)b.unknownUsageSteps++;await this.save(run);}
+                }:{}),
                 stopWhen: stepCountIs(run.interactive?12:run.execution||stageInput?24:scriptSource?8:4), toolCallConcurrency: 1, maxRetries: 0, onError: () => {},
             });
             const result = await agent.stream({ messages: context as ModelMessage[], abortSignal: AbortSignal.any([signal, AbortSignal.timeout(run.execution||stageInput?480000:scriptSource||run.interactive?300000:120000)]) });
@@ -987,7 +1023,7 @@ export class DirectorTextRuns {
                 id: run.threadId, projectId: run.projectId, managedRole: run.role, title: source?.id === run.threadId ? source.title : run.title??config.title + (run.parentThreadId ? " · Side Talk" : " · 主会话"),
                 updatedAt: nextRecordUpdatedAt(source?.updatedAt),
                 activeBranch:source?.id===run.threadId?source.activeBranch:undefined,branches:source?.id===run.threadId?source.branches:undefined,
-                items: [...recoveredSubscriptionItems(source?.items ?? []).items, ...(run.previousBaseConfigHash?[{id:randomUUID(),role:"notice" as const,text:"基础配置已更新 · "+run.previousBaseConfigHash.slice(0,8)+" → "+run.baseConfigHash!.slice(0,8)+"；历史保留。"}]:[]), ...(seed.length?[{id:randomUUID(),role:"notice",text:"已加载当前角色、画布及工作进度初始化上下文。"}]:[]), {id:randomUUID(),role:"user",text:user.content,modelBoundary:{messages:messages.length-1,context:context.length-1}},
+                items: [...recoveredSubscriptionItems(source?(stageInput?retainContextBoundaries(source):source.items):[]).items, ...(run.previousBaseConfigHash?[{id:randomUUID(),role:"notice" as const,text:"基础配置已更新 · "+run.previousBaseConfigHash.slice(0,8)+" → "+run.baseConfigHash!.slice(0,8)+"；历史保留。"}]:[]), ...(seed.length?[{id:randomUUID(),role:"notice",text:"已加载当前角色、画布及工作进度初始化上下文。"}]:[]), {id:randomUUID(),role:"user",text:user.content,modelBoundary:{messages:messages.length-1,context:context.length-1,...(contextStart!==undefined?{contextStart}:{})}},
                     ...(liveTools.length?liveTools.map(t=>({...t,status:t.status==="running"?"done":t.status})):calls.map(c => ({id:randomUUID(),role:"tool",toolName:c.file==="S@1"?"script_source":config.skillTool,text:"读取 " + c.file + " · " + c.sha256.slice(0,8)}))), {id:randomUUID(),role:"assistant",text,managedRunId:run.runId,managedTaskId:run.taskId,usage:{inputTokens:usage.inputTokens,outputTokens:usage.outputTokens,cacheReadTokens:usage.cacheReadTokens,reasoningTokens:usage.reasoningTokens,contextTokens:usage.contextTokens,stepCount:usage.steps.length},usageSteps:usage.steps.map(({request,...step})=>step)}],
                 messages: [...messages, ...response], contextMessages: [...context, ...response], contextTokens: usage.contextTokens,
             });

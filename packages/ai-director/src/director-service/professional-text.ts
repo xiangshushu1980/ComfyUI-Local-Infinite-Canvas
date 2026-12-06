@@ -14,11 +14,12 @@ import {scriptStagePlanSchema,stageCheckpointSchema,stagePayload,stageSkillVersi
 import {chapterInputs,type ScriptDirectory,type readScriptRange} from "../director-domain/script-source-directory.js";
 export const stageExecutionSchema=z.object({plan:scriptStagePlanSchema,taskKey:z.string(),baseConfigSha:z.string().regex(/^[a-f0-9]{64}$/)}).strict();
 export type StageExecution=z.infer<typeof stageExecutionSchema>;
+export const stageRetryOrigin=z.object({attemptId:z.string().uuid(),requestSha:z.string().regex(/^[a-f0-9]{64}$/),ordinal:z.number().int().positive()}).strict();
 // Frozen local transport envelope. The host receives source bytes privately;
 // only explicitly scoped tool reads reach the model.
 export const stageHostInputSchema=z.object({
     plan:scriptStagePlanSchema,taskKey:z.string(),baseConfigSha:z.string().regex(/^[a-f0-9]{64}$/),
-    attemptOrdinal:z.number().int().positive(),requestSha:z.string().regex(/^[a-f0-9]{64}$/),
+    attemptOrdinal:z.number().int().positive(),requestSha:z.string().regex(/^[a-f0-9]{64}$/),retryOrigin:stageRetryOrigin.optional(),
     source:scriptSourceSchema,chapters:chapterInputs,settled:z.array(stageCheckpointSchema),
     parent:z.object({ref:z.string(),sha256:z.string(),candidate:scriptCandidateSchema,source:scriptSourceSchema}).strict().nullable()
 }).strict();
@@ -28,7 +29,7 @@ export const stageHostBinding=z.object({planSha:z.string(),taskKey:z.string(),re
 export const stageHostResult=z.object({payload:stagePayload,reads:z.array(stageReadProof),sha256:z.string().regex(/^[a-f0-9]{64}$/)}).strict();
 export type ScriptStageJob={
     plan:ScriptStagePlan; step:StageStep; directory:ScriptDirectory; source:z.infer<typeof scriptSourceSchema>; parent:ParentSnapshot|null; settled:StageCheckpoint[]; groupId:string; model:TextParameters["model"];
-    taskId:string; attemptId:string; requestSha:string; attemptOrdinal:number; baseConfigSha:string;
+    taskId:string; attemptId:string; requestSha:string; attemptOrdinal:number; baseConfigSha:string; recoveryOnly?:boolean; retryOrigin?:z.infer<typeof stageRetryOrigin>;
     previous:{taskKey:string;attemptId:string;sha256:string;summary:string}[];
     readRange:(chapterKey:string,start:number,end:number)=>ReturnType<typeof readScriptRange>;
     readCheckpoint:(taskKey:string)=>StageCheckpoint;
@@ -49,7 +50,7 @@ export function roleThreadId(projectId:string,role:TextRole){
 const deliverySchema=z.object({candidate:z.unknown(),sha256:z.string().regex(/^[a-f0-9]{64}$/),execution:z.object({projectId:z.string(),canvasId:z.string(),taskId:z.string(),attemptId:z.string(),requestSha:z.string().regex(/^[a-f0-9]{64}$/),sourceSha:z.string().regex(/^[a-f0-9]{64}$/),expectedParent:z.string().nullable()}).strict()}).strict();
 const statusSchema=z.object({projectId:z.string(),threadId:z.string(),runId:z.string(),role:textRole,taskId:z.string().optional(),groupId:z.string(),model:z.string(),status:z.enum(["idle","running","completed","failed","interrupted"]),skillSha:z.string().regex(/^[a-f0-9]{64}$/),loadedSkillSha:z.string().regex(/^[a-f0-9]{64}$/).optional(),interactive:z.boolean().optional(),error:z.string().optional(),toolCalls:z.array(z.object({file:z.string(),sha256:z.string()})).optional(),reusedInputs:z.array(z.object({file:z.string(),sha256:z.string()})).optional(),usage:z.unknown().optional(),stagedScript:deliverySchema.optional()});
 export class NativeTextTerminalError extends Error {
-    constructor(readonly status:"failed"|"interrupted"){super("native text terminal: "+status);}
+    constructor(readonly status:"failed"|"interrupted",readonly reason?:string,readonly usage?:unknown){super("native text terminal: "+status);}
 }
 export function validateScriptDelivery(job:TextJob,threadId:string,runId:string,raw:unknown):ScriptDelivery{
     if(!job.scriptSource)throw new NativeTextTerminalError("failed");
@@ -144,8 +145,9 @@ export function nativeScriptStageExecutor(base="http://127.0.0.1:3000"):ScriptSt
         };
         let state=await get();
         if(state?.runId!==runId){
+            if(job.recoveryOnly)throw Error("native stage receipt not found; no resend");
             const envelope=stageHostInputSchema.parse({plan:job.plan,taskKey:job.step.key,baseConfigSha:job.baseConfigSha,attemptOrdinal:job.attemptOrdinal,
-                requestSha:job.requestSha,source:job.source,chapters:job.directory.chapters.map(({segments,...ch})=>ch),settled:job.settled,parent:job.parent?{ref:job.parent.ref,sha256:job.parent.sha256,candidate:job.parent.candidate,source:job.parent.source}:null});
+                requestSha:job.requestSha,retryOrigin:job.retryOrigin,source:job.source,chapters:job.directory.chapters.map(({segments,...ch})=>ch),settled:job.settled,parent:job.parent?{ref:job.parent.ref,sha256:job.parent.sha256,candidate:job.parent.candidate,source:job.parent.source}:null});
             const res=await fetch(base+"/api/models/director-text",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({
                 projectId:job.plan.canvasId,threadId,runId,taskId:job.taskId,role:"script",groupId:job.groupId,model:job.model,
                 prompt:"执行冻结阶段 "+job.step.key,stageInput:envelope,...(state?{expectedRunId:state.runId}:{})
@@ -163,7 +165,7 @@ export function nativeScriptStageExecutor(base="http://127.0.0.1:3000"):ScriptSt
         while(state!.status==="running"&&Date.now()<deadline){
             await new Promise(r=>setTimeout(r,500));state=await get();check();
         }
-        if(state!.status==="failed"||state!.status==="interrupted")throw new NativeTextTerminalError(state!.status);
+        if(state!.status==="failed"||state!.status==="interrupted")throw new NativeTextTerminalError(state!.status,state!.error,state!.usage);
         if(state!.status!=="completed")throw Error("native stage not completed");
         const result=stageHostResult.parse(state!.stageResult);
         if(state!.loadedSkillSha!==state!.skillSha||result.sha256!==createHash("sha256").update(JSON.stringify({payload:result.payload,reads:result.reads})).digest("hex"))

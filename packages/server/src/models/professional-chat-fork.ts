@@ -5,7 +5,7 @@ import {type ArchiveThread, archiveThreadSchema} from "@infinite-canvas/shared/c
 import {nextRecordUpdatedAt} from "@infinite-canvas/shared/storage-data";
 export const initPrefix="【Agent 工作初始化】";
 export const sideMode="【会话运行模式】Side Talk：独立探索，可保存 WK/CP，不可提交权威知识或创作决定；需要生效时转交主会话。";
-type Boundary={messages:number;context:number};
+type Boundary={messages:number;context:number;contextStart?:number};
 export function completeTextContext(messages:ArchiveThread["messages"]):boolean{
     const pending=new Set<string>();
     for(const m of messages){
@@ -45,7 +45,20 @@ export function messageBoundary(thread:ArchiveThread,itemId:string):Boundary|und
     if(!completeTextContext(messages)||!completeTextContext(context))return;
     const a=item.modelBoundary?.messages??legacyIndices(thread.items,messages)?.get(itemId);
     const b=item.modelBoundary?.context??legacyIndices(thread.items,context)?.get(itemId);
-    if(a===undefined||b===undefined||a<0||b<0||a>messages.length||b>context.length)return;
+    if(a===undefined||b===undefined||a<0||b<0||a>messages.length)return;
+    const origin=item.modelBoundary?.contextStart;
+    // A formal stage rotates the live context without deleting the archive.
+    // Only an explicitly recorded, exact archival suffix may reconstruct an old epoch.
+    if(origin!==undefined){
+        if(origin+b!==a||origin>a)return;
+        const prefix=messages.slice(origin,a);
+        if(!completeTextContext(messages.slice(0,a))||!completeTextContext(prefix))return;
+        if(item.modelBoundary?.failed){
+            if(thread.items[thread.items.findIndex(i=>i.id===itemId)+1]?.role!=="error")return;
+        }else if(messages[a]?.role!=="user"||messages[a].content!==item.text)return;
+        return {messages:a,context:b,contextStart:origin};
+    }
+    if(b>context.length)return;
     if(item.modelBoundary?.failed){
         if(thread.items[thread.items.findIndex(i=>i.id===itemId)+1]?.role!=="error")return;
         if(!completeTextContext(messages.slice(0,a))||!completeTextContext(context.slice(0,b)))return;
@@ -61,7 +74,19 @@ export function conversationPrefix(thread:ArchiveThread,itemId?:string){
     if(itemId===undefined)return {items:thread.items,messages,contextMessages:context};
     const boundary=messageBoundary(thread,itemId);
     if(!boundary)return;
-    return {items:thread.items.slice(0,thread.items.findIndex(i=>i.id===itemId)),messages:messages.slice(0,boundary.messages),contextMessages:context.slice(0,boundary.context)};
+    return {items:thread.items.slice(0,thread.items.findIndex(i=>i.id===itemId)),messages:messages.slice(0,boundary.messages),contextMessages:boundary.contextStart!==undefined?messages.slice(boundary.contextStart,boundary.messages):context.slice(0,boundary.context)};
+}
+// Preserve old editable turns before dropping a live context. Refuse to invent
+// an epoch for a non-suffix context (e.g. unrelated legacy fork seed).
+export function retainContextBoundaries(thread:ArchiveThread):ArchiveThread["items"]{
+    const context=thread.contextMessages??thread.messages,origin=thread.messages.length-context.length;
+    if(origin<0||JSON.stringify(thread.messages.slice(origin))!==JSON.stringify(context))return thread.items;
+    return thread.items.map(item=>{
+        if(item.role!=="user"||item.modelBoundary?.contextStart!==undefined)return item;
+        const b=messageBoundary(thread,item.id);
+        if(!b||origin+b.context!==b.messages)return item;
+        return {...item,modelBoundary:{...item.modelBoundary,...b,contextStart:origin}};
+    });
 }
 function active(thread:ArchiveThread){return thread.activeBranch??{id:randomUUID(),label:"原对话"};}
 function snapshot(thread:ArchiveThread,branch=active(thread)){

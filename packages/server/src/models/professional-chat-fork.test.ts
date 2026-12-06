@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {archiveThreadSchema} from "@infinite-canvas/shared/chat";
-import {conversationPrefix,forkEditedConversation,switchConversationBranch,messageBoundary,initPrefix,sideMode,inheritedPrefix,inheritanceStatus} from "./professional-chat-fork.js";
+import {conversationPrefix,forkEditedConversation,switchConversationBranch,messageBoundary,initPrefix,sideMode,inheritedPrefix,inheritanceStatus,retainContextBoundaries} from "./professional-chat-fork.js";
 const user=(text:string)=>({role:"user" as const,content:text});
 const answer=(text:string)=>({role:"assistant" as const,content:text});
 const base=()=>archiveThreadSchema.parse({id:"thread",projectId:"p",title:"test",managedRole:"script",updatedAt:"2026-12-06T00:00:00.000Z",items:[
@@ -64,4 +64,18 @@ test("inheritance tracks exact original prefix, ignores metadata, and detects ma
     assert.equal(inheritanceStatus(undefined,original),"unknown");
     assert.equal(inheritanceStatus(prefix,undefined),"unknown");
     assert.equal(inheritanceStatus(prefix,{...original,contextMessages:[user("different"),...original.messages]}),"edited");
+});
+
+test("stage rotation retains exact old editable context instead of replaying full history",()=>{
+    const original=base(),old=retainContextBoundaries(original);
+    const messages=[...original.messages,user("stage"),answer("done")];
+    const thread=archiveThreadSchema.parse({...original,messages,contextMessages:messages.slice(-2),items:[...old,
+        {id:"stage",role:"user",text:"stage",modelBoundary:{messages:messages.length-2,context:0,contextStart:messages.length-2}},
+        {id:"done",role:"assistant",text:"done"}]});
+    const oldBranch=forkEditedConversation(thread,"second")!;
+    assert.deepEqual(oldBranch.contextMessages,original.messages.slice(0,5));
+    const stageBranch=forkEditedConversation(thread,"stage")!;
+    assert.deepEqual(stageBranch.contextMessages,[]);
+    assert.deepEqual(switchConversationBranch(oldBranch,oldBranch.branches![0].id)!.contextMessages,thread.contextMessages);
+    assert.equal(forkEditedConversation({...thread,items:thread.items.map(i=>i.id==="stage"?{...i,modelBoundary:{messages:messages.length-2,context:0,contextStart:1}}:i)},"stage"),undefined);
 });

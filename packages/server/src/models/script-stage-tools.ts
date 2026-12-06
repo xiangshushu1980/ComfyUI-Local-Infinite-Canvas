@@ -15,13 +15,13 @@ const chapterDraft=scriptCandidateSchema.omit({role:true,domain:true,sourceRef:t
 export type StageDraftState={
     candidate:ScriptDraft;summary?:string;dispositions?:z.infer<typeof stageDisposition>[];impacts?:z.infer<typeof stageImpact>[];
 };
-export type StageRunState={stageDraft?:StageDraftState;stageReads?:z.infer<typeof stageReadProof>[];stageResult?:z.infer<typeof stageHostResult>};
+export type StageRunState={stageDraft?:StageDraftState;stageReads?:z.infer<typeof stageReadProof>[];stageResult?:z.infer<typeof stageHostResult>;stageDraftSha?:string;stageResume?:{attemptId:string;requestSha:string;draftSha:string};stageBudget?:{maxSteps:number;started:number;completed:number;batches:number;knownInputTokens:number;knownOutputTokens:number;unknownUsageSteps:number}};
 export function validateStageHostInput(input:StageHostInput){
     const {plan,source,parent}=input,directory=buildScriptDirectory(source,input.chapters);
     const rebuilt=freezeScriptStagePlan(source,directory,parent,plan.cumulativeKeys.length,{contractSha:plan.contractSha,skills:plan.skills,maxAttemptsPerStage:plan.maxAttemptsPerStage});
     if(scriptStagePlanSha(rebuilt)!==scriptStagePlanSha(plan))throw Error("STAGE_SCOPE_MISMATCH");
     const steps=scriptStageSteps(plan),index=steps.findIndex(s=>s.key===input.taskKey);
-    if(index<0||input.attemptOrdinal>plan.maxAttemptsPerStage||input.settled.length!==index)throw Error("STAGE_SEQUENCE_MISMATCH");
+    if(index<0||input.attemptOrdinal>plan.maxAttemptsPerStage||input.settled.length!==index||(input.retryOrigin&&input.retryOrigin.ordinal+1!==input.attemptOrdinal))throw Error("STAGE_SEQUENCE_MISMATCH");
     for(const [i,cp] of input.settled.entries()){
         if(cp.taskKey!==steps[i].key)throw Error("STAGE_SEQUENCE_MISMATCH");
         validateStageCheckpoint(cp,plan,source,directory,parent,input.settled.slice(0,i),{taskKey:cp.taskKey,taskId:cp.taskId,attemptId:cp.attemptId,
@@ -52,8 +52,10 @@ export function stagePrompt(input:StageHostInput){
     const {directory,step}=validateStageHostInput(input);
     return JSON.stringify({stage:step.stage,taskKey:step.key,chapterKey:step.chapterKey,sourceRef:input.plan.sourceRef,sourceSha:input.plan.sourceSha,
         directorySha:input.plan.directorySha,parentRef:input.plan.expectedParent,previousKeys:input.plan.previousKeys,targetKeys:input.plan.targetKeys,
-        chapters:directory.chapters.map(({segments,...c})=>c),previous:input.settled.map(c=>({taskKey:c.taskKey,sha256:scriptCheckpointSha(c),summary:c.payload.summary})),
-        attempt:input.attemptOrdinal,maxAttempts:input.plan.maxAttemptsPerStage});
+        chapters:directory.chapters.map(({segments,...c})=>c),previous:input.settled.map(c=>({taskKey:c.taskKey,sha256:scriptCheckpointSha(c),summary:c.payload.summary.slice(0,1200)})),
+        remaining:scriptStageSteps(input.plan).slice(input.settled.length).map(s=>({key:s.key,stage:s.stage,chapterKey:s.chapterKey})),
+        parentSummary:input.parent?{sha256:input.parent.sha256,overall:Object.fromEntries(Object.entries(input.parent.candidate.overall).map(([k,v])=>[k,typeof v==="string"?v.slice(0,600):v])),gaps:input.parent.candidate.gaps.slice(0,20).map(g=>({ref:g.ref,summary:JSON.stringify(g).slice(0,400)}))}:null,
+        attempt:input.attemptOrdinal,maxAttempts:input.plan.maxAttemptsPerStage,remainingRetries:input.plan.maxAttemptsPerStage-input.attemptOrdinal});
 }
 export function stageDefinition(stage:ScriptAnalysisStage,skill:DirectorTextSkill,execution?:{
     input:StageHostInput;taskId:string;attemptId:string;state:StageRunState;save:()=>Promise<unknown>;signal:AbortSignal;
@@ -110,7 +112,9 @@ export function stageDefinition(stage:ScriptAnalysisStage,skill:DirectorTextSkil
                 if(dispositions!==undefined)d.dispositions=dispositions;
                 if(impacts!==undefined)d.impacts=impacts;
                 const previousDraft=s.stageDraft;s.stageDraft=d;
-                try{await x.save();}catch(e){s.stageDraft=previousDraft;throw e;}
+                const previousBatches=s.stageBudget?.batches;
+                if(s.stageBudget)s.stageBudget.batches++;
+                try{await x.save();}catch(e){s.stageDraft=previousDraft;if(s.stageBudget&&previousBatches!==undefined)s.stageBudget.batches=previousBatches;throw e;}
                 if(!finalize)return {status:"partial",committed:false,directory:scriptDraftDirectory(d.candidate)};
                 const {plan,settled,parent,source}=x.input;
                 const reads=s.stageReads??[];

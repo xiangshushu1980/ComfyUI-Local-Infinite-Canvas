@@ -16,9 +16,9 @@ import {nativeScriptStageExecutor,nativeStageProfiles} from "../../../ai-directo
 const sha=(s:string)=>createHash("sha256").update(s).digest("hex");
 async function listen(s:Server){s.listen(0,"127.0.0.1");await once(s,"listening");return "http://127.0.0.1:"+(s.address() as {port:number}).port;}
 async function close(s:Server){s.closeAllConnections();await new Promise<void>(r=>s.close(()=>r()));}
-test("WAR174 I3c actual native host HTTP, stage skills, scoped reads, batch finalize and Coordinator publication",async()=>{
+test("WAR174 I3d native host bounded retry, resumable draft and exact receipt across host and Coordinator restart",async()=>{
     const root=await mkdtemp(join(tmpdir(),"war174-stage-host-"));
-    const storage=await FsStorage.open(join(root,"host"));
+    let storage=await FsStorage.open(join(root,"host"));
     const canvasId="stage-host",projectId="stage-story",groupId="fixture",text="甲开门。",tail="秘密尾部。";
     const chapter={ref:"NewC1.Ch",title:"一",scenes:["NewC1.Sc"]};
     const scene={ref:"NewC1.Sc",chapter:chapter.ref,title:"场",location:"未知",details:{mentions:[],perspectives:[]},evidence:[{quote:text}]};
@@ -28,7 +28,8 @@ test("WAR174 I3c actual native host HTTP, stage skills, scoped reads, batch fina
         T0:[{name:"stage_submit",args:{summary:"scope",finalize:true}},null],
         T1:[{name:"stage_read_range",args:{chapterKey:"C2",start:text.length,end:text.length+tail.length}},
             {name:"stage_read_range",args:{chapterKey:"C1",start:0,end:text.length}},
-            {name:"stage_submit",args:{candidate:{chapters:[chapter]},finalize:false}},
+            {name:"stage_submit",args:{candidate:{chapters:[chapter]},finalize:false}},null,
+            {name:"stage_read_draft",args:{}},
             {name:"stage_submit",args:{candidate:{scenes:[scene]},summary:"chapter",dispositions:[{start:0,end:text.length,status:"analyzed"}],finalize:true}},null],
         T2:[{name:"stage_read_checkpoint",args:{taskKey:"T1-1",collection:"chapters"}},
             {name:"stage_submit",args:{candidate:{overall},summary:"integrated",impacts:[],finalize:true}},null],
@@ -65,7 +66,7 @@ test("WAR174 I3c actual native host HTTP, stage skills, scoped reads, batch fina
             res.end();
         }catch(e){modelError=e;res.writeHead(500);res.end();}
     });
-    const app=express();app.use(express.json({limit:"4mb"}));const host=createServer(app);
+    const app=express();app.use(express.json({limit:"4mb"}));let host=createServer(app);
     try{
         const modelUrl=await listen(model),hostUrl=await listen(host),now=new Date().toISOString();
         await storage.save("projects",canvasId,{id:canvasId,schemaVersion:1,title:"fixture",createdAt:now,updatedAt:now,nodes:[],connections:[]},"test");
@@ -76,7 +77,9 @@ test("WAR174 I3c actual native host HTTP, stage skills, scoped reads, batch fina
         const profiles=await nativeStageProfiles(hostUrl);
         assert.equal(new Set(Object.values(profiles.skills)).size,4);
         assert.equal(new Set(Object.values(profiles.baseConfigs)).size,4);
-        service=new DirectorRuntime(join(root,"story"),{projectId,canvasId,sceneId:"scope"},"python3",undefined,{scriptStage:nativeScriptStageExecutor(hostUrl)});
+        let cut=false;
+        const adapter=nativeScriptStageExecutor(hostUrl);
+        service=new DirectorRuntime(join(root,"story"),{projectId,canvasId,sceneId:"scope"},"python3",undefined,{scriptStage:async job=>{const result=await adapter(job);if(cut&&job.step.stage==="T4"&&!job.recoveryOnly){cut=false;throw Error("injected lost response");}return result;}});
         service.initialize();const source=service.importScriptSource(text+tail);
         service.freezeScriptDirectory(source.ref,source.sha256,[{key:"C1",kind:"analytical",title:"一",start:0,end:text.length},{key:"C2",kind:"analytical",title:"二",start:text.length,end:source.text.length}]);
         service.startScriptStages({commandId:"stage-first",groupId,model:"gpt-6-luna",sourceSha:source.sha256,expectedKnowledge:null,targetThrough:1,contractSha:sha("fixture"),...profiles,maxAttemptsPerStage:2});
@@ -92,7 +95,19 @@ test("WAR174 I3c actual native host HTTP, stage skills, scoped reads, batch fina
         assert.equal(n.candidate.coverage?.sourceLength,source.text.length);
         assert.equal(n.candidate.analysis.length,2);
         assert.equal(service.snapshot().tasks.filter(t=>t.status==="succeeded").length,4);
-        assert.deepEqual(counts,{T0:2,T1:5,T2:3,T4:3});
+        assert.deepEqual(counts,{T0:2,T1:7,T2:3,T4:3});
+        const retryTask=service.snapshot().tasks.find(t=>t.key==="T1-1")!;
+        assert.deepEqual(retryTask.stageBudget,{maxAttempts:2,usedAttempts:2,remainingAttempts:0,maxStepsPerAttempt:24});
+        const [failed,resumed]=service.snapshot().attempts.filter(a=>a.taskId===retryTask.id);
+        assert.equal(failed.state,"failed");assert.equal(resumed.state,"success");
+        const previous=(await storage.read<any>("privateConfig","director-text-history-"+failed.id))!.value;
+        const continuation=(await storage.read<any>("privateConfig","director-text-history-"+resumed.id))!.value;
+        assert.equal(continuation.stageResume.attemptId,failed.id);
+        assert.equal(continuation.stageResume.draftSha,previous.stageDraftSha);
+        assert.equal(previous.stageBudget.started,4);assert.equal(previous.stageBudget.completed,4);
+        assert.equal(continuation.stageBudget.started,3);assert.equal(continuation.stageBudget.completed,3);
+        assert.equal(previous.stageBudget.knownInputTokens,68);
+        assert.equal(continuation.stageBudget.knownOutputTokens,12);
         for(const [stage,p] of Object.entries(initialRequests)){
             assert.ok(!JSON.stringify(p.input).includes(tail),stage);
             assert.ok(!JSON.stringify(p.input).includes(text),stage);
@@ -119,7 +134,30 @@ test("WAR174 I3c actual native host HTTP, stage skills, scoped reads, batch fina
             {name:"stage_submit",args:{summary:"integrated two",impacts:impact,finalize:true}},null];
         actions.T4=[{name:"stage_read_draft",args:{}},{name:"stage_submit",args:{candidate:{chapters:[{...ch2,functionRef:"NewC2.A1"}],scenes:[{...sc2,functionRef:"NewC2.A2"}],analysis:[doc2("NewC2.A1",ch2.ref),doc2("NewC2.A2",sc2.ref)]},summary:"deepened two",finalize:true}},null];
         for(const k of Object.keys(counts))delete counts[k];
+        cut=true;
         service.startScriptStages({commandId:"stage-second",groupId,model:"gpt-6-luna",sourceSha:next.sha256,expectedKnowledge:"N@1",targetThrough:2,contractSha:sha("fixture"),...profiles,maxAttemptsPerStage:2});
+        for(let i=0;i<400&&!service.snapshot().fault;i++){
+            if(modelError)throw modelError;
+            await new Promise(r=>setTimeout(r,50));
+        }
+        assert.ok(service.snapshot().fault);
+        assert.equal(service.readScriptCandidate("N@2"),null);
+        assert.deepEqual(service.readScriptCandidate("N@1"),n);
+        const lost=await runs.read(canvasId,professionalMainThreadId(canvasId,"script"));
+        const oldSeq=seq;
+        await service.stop();await runs.close();await close(host);
+        await storage.save("privateConfig","director-text-"+lost.threadId,{...lost,status:"running",loadedSkillSha:undefined,finishedAt:undefined},"test");
+        await storage.close();storage=await FsStorage.open(join(root,"host"));
+        const app2=express();app2.use(express.json({limit:"4mb"}));let posts=0;
+        app2.use((req,_res,next)=>{if(req.method==="POST")posts++;next();});
+        runs=new DirectorTextRuns(storage,{}, {loadSkill:professionalSkillFiles(resolve("../../plugins/canvas-lab-director"))});
+        await runs.ready;mountDirectorText(app2,runs);
+        app2.get("/api/storage/chats/:id",async(req,res)=>{res.json(await storage.read("chats",req.params.id));});
+        host=createServer(app2);const host2=await listen(host);
+        const recovered=await runs.read(canvasId,lost.threadId);
+        assert.equal(recovered.status,"completed");assert.deepEqual(recovered.stageResult,lost.stageResult);
+        assert.deepEqual(recovered.stageBudget,lost.stageBudget);
+        service=new DirectorRuntime(join(root,"story"),{projectId,canvasId,sceneId:"scope"},"python3",undefined,{scriptStage:nativeScriptStageExecutor(host2)});
         let n2;
         for(let i=0;i<400;i++){
             const snap=service.snapshot();
@@ -128,7 +166,7 @@ test("WAR174 I3c actual native host HTTP, stage skills, scoped reads, batch fina
             n2=service.readScriptCandidate("N@2");if(n2)break;
             await new Promise(r=>setTimeout(r,50));
         }
-        assert.ok(n2);assert.equal(n2.candidate.sourceRef,"S@2");
+        assert.ok(n2);assert.equal(n2.candidate.sourceRef,"S@2");assert.equal(seq,oldSeq);assert.equal(posts,0);
         assert.equal(n2.candidate.coverage?.chapters.length,2);
         assert.equal(n2.candidate.coverage?.sourceLength,next.text.length);
         assert.deepEqual(n2.candidate.chapters[0],n.candidate.chapters[0]);

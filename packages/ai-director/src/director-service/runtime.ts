@@ -132,6 +132,14 @@ export class ServiceStore extends TakeManagerStore {
     }
     protected afterReceiptSettled(r:Receipt,t:TaskRow,applicable:boolean){
         super.afterReceiptSettled(r,t,applicable);
+        if(r.outcome==="failed"&&t.executor==="native-professional-text"&&t.role==="script"){
+            const stage=frozenTextParameters.parse(JSON.parse(t.parameters)).stageExecution;
+            const a=this.latest(r.projectId,t.id);
+            // Only verified deterministic delivery failures are eligible for bounded retry.
+            if(stage&&a&&!a.disputed&&!a.cancel_requested&&Number(a.ordinal)<stage.plan.maxAttemptsPerStage&&
+                ["invalid_script_stage_checkpoint","native_stage_failed:STAGE_DELIVERY_MISSING","native_stage_failed:TEXT_INCOMPLETE","native_stage_interrupted:HOST_RESTARTED"].includes(r.evidence))
+                this.taskState(r.projectId,t.id,"waiting","stage_retry");
+        }
         if(applicable&&t.executor==="native-professional-text"&&t.role==="script"&&frozenTextParameters.parse(JSON.parse(t.parameters)).sourceSha){
             const canvasId=String(this.db.prepare("SELECT canvas_id FROM projects WHERE id=?").get(r.projectId)?.canvas_id);
             const params=frozenTextParameters.parse(JSON.parse(t.parameters));
@@ -895,7 +903,12 @@ export class DirectorRuntime {
         return {...s,storyShortId:this.#storyShortId,sceneShortId,revision,gate,batches:labels.batches,blockingBundles:labels.blocks,profile:this.#fixture.professional?"professional":"fixture",observation:this.observation(),initialized:true,fault:this.#fault,instances:this.instances(),recovery:this.#recovery,objects:this.#store.objects(s).map(o=>({...o,shortId:o.kind==="take"?labels.takeObject(o.id,o.versionId):labels.label(o.kind as ShortKind,String(o.id)),versionShortId:labels.version(o.id,o.versionId),shotId:o.id===this.#shotId("S01")?"S01":o.id===this.#shotId("S02")?"S02":null})),
             relations:this.#store.relations(p),
             processes:data.processes.map(r=>({id:r.id,commandId:r.command_id,paused:!!r.paused,workflowApproved:this.#store.workflowApproved(p,String(r.id))})),
-            tasks:data.tasks.map(r=>({id:r.id,shortId:labels.label("task",String(r.id)),processId:r.process_id,key:r.task_key,role:r.role,instanceId:this.instanceId(String(r.role)),targetId:r.target_id,status:r.status,reason:r.reason,policy:r.policy,resultKind:r.result_kind,executor:r.executor,expectedParent:r.expected_parent})),
+            tasks:data.tasks.map(r=>({...(r.executor==="native-professional-text"&&r.role==="script"?(()=>{
+                const stage=frozenTextParameters.parse(JSON.parse(String(r.parameters))).stageExecution;
+                if(!stage)return {};
+                const used=data.attempts.filter(a=>a.task_id===r.id).length;
+                return {stageBudget:{maxAttempts:stage.plan.maxAttemptsPerStage,usedAttempts:used,remainingAttempts:Math.max(0,stage.plan.maxAttemptsPerStage-used),maxStepsPerAttempt:24}};
+            })():{}),id:r.id,shortId:labels.label("task",String(r.id)),processId:r.process_id,key:r.task_key,role:r.role,instanceId:this.instanceId(String(r.role)),targetId:r.target_id,status:r.status,reason:r.reason,policy:r.policy,resultKind:r.result_kind,executor:r.executor,expectedParent:r.expected_parent})),
             attempts:data.attempts.map(r=>{
                 // Only verified persisted request metadata; never expose raw prompts or arbitrary receipt text.
                 const valid=typeof r.request_json==="string"&&hash(r.request_json)===r.request_sha;
@@ -960,10 +973,15 @@ export class DirectorRuntime {
             if(row.executor==="h3-native")continue;
             const taskId=String(row.id);
             let a:AttemptIdentity|null=null;
+            let recovering=false;
             if(row.status==="waiting") a=this.#store.claim(p,taskId);
             else if(row.status==="active"){
                 const claimed=data.attempts.find(r=>r.task_id===taskId&&r.state==="claimed");
                 if(claimed) a={projectId:p,attemptId:String(claimed.id),executor:String(claimed.executor),requestId:String(claimed.request_id),requestSha:String(claimed.request_sha)};
+                else if(row.executor==="native-professional-text"&&this.#fixture.scriptStage&&frozenTextParameters.parse(JSON.parse(String(row.parameters))).stageExecution){
+                    const unknown=data.attempts.find(r=>r.task_id===taskId&&r.state==="unknown"&&!r.disputed);
+                    if(unknown){a={projectId:p,attemptId:String(unknown.id),executor:String(unknown.executor),requestId:String(unknown.request_id),requestSha:String(unknown.request_sha)};recovering=true;}
+                }
             }
             if(!a) continue;
             this.notify();
@@ -977,7 +995,7 @@ export class DirectorRuntime {
             const frameDelay=this.#fixture.frameDelayMs??this.#codex?.fixtureDelayMs??0;
             if(frameDelay&&a.executor==="cpu-frame") await new Promise(r=>setTimeout(r,frameDelay));
             if(this.#closed)return false;
-            const request=this.#store.beginSend(a);
+            const request=recovering?String(data.attempts.find(r=>r.id===a!.attemptId)!.request_json):this.#store.beginSend(a);
             if(request===null) continue;
             this.notify();
             if(a.executor==="native-professional-text"){
@@ -990,11 +1008,14 @@ export class DirectorRuntime {
                     const current=this.#store.snapshot(p).attempts.find(x=>x.id===a.attemptId)!;
                     const ordinal=Number(current.ordinal);
                     if(ordinal>stage.plan.maxAttemptsPerStage)throw Error("stage attempt budget exhausted");
+                    const prior=ordinal>1?data.attempts.find(x=>x.task_id===row.id&&Number(x.ordinal)===ordinal-1&&x.state==="failed"&&!x.disputed&&x.receipt_json!==null):undefined;
+                    const retryOrigin=prior?{attemptId:String(prior.id),requestSha:String(prior.request_sha),ordinal:Number(prior.ordinal)}:undefined;
                     const observedReads:Omit<ReturnType<typeof readScriptRange>,"text">[]=[];
+                    const record=(receipt:Receipt)=>recovering?this.#store.reconcileUnknown(this.#resource,receipt,"director-recovery","Verified exact native stage run, configuration and archive"):this.#store.recordAdapterReceipt(this.#resource,receipt);
                     let received=false,accepting=false;
                     try{
                         const output=await executor({plan:stage.plan,step:ctx.step,directory:ctx.directory,source:ctx.source,parent:ctx.parent,settled:ctx.settled,groupId:params.groupId,model:params.model,
-                            taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha,attemptOrdinal:ordinal,baseConfigSha:stage.baseConfigSha,
+                            taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha,attemptOrdinal:ordinal,baseConfigSha:stage.baseConfigSha,recoveryOnly:recovering,retryOrigin,
                             previous:ctx.settled.map(c=>({taskKey:c.taskKey,attemptId:c.attemptId,sha256:scriptCheckpointSha(c),summary:c.payload.summary})),
                             readRange:(chapterKey,start,end)=>{
                                 if(!stage.plan.cumulativeKeys.includes(chapterKey)||ctx.step.stage==="T1"&&chapterKey!==ctx.step.chapterKey)throw Error("stage read outside scope");
@@ -1020,12 +1041,18 @@ export class DirectorRuntime {
                             scriptDelivery={role:"script",projectId:p,canvasId:s.canvasId,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha,threadId,runId:a.attemptId,sourceSha:ctx.source.sha256,expectedParent:stage.plan.expectedParent,candidate,sha256:hash(JSON.stringify(candidate))};
                         }
                         accepting=true;
-                        this.#store.recordAdapterReceipt(this.#resource,{...a,outcome:"success",externalId:a.attemptId,evidence:"D7 verified stage checkpoint",content:Buffer.from(JSON.stringify({role:"script",projectId:p,canvasId:s.canvasId,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha,threadId,runId:a.attemptId,stageCheckpoint:cp,observedReads,text:output.text,usage:output.usage,approved:false,...(scriptDelivery?{scriptDelivery}:{})}))});
+                        record({...a,outcome:"success",externalId:a.attemptId,evidence:"D7 verified stage checkpoint",content:Buffer.from(JSON.stringify({role:"script",projectId:p,canvasId:s.canvasId,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha,threadId,runId:a.attemptId,stageCheckpoint:cp,observedReads,text:output.text,usage:output.usage,approved:false,...(scriptDelivery?{scriptDelivery}:{})}))});
                     }catch(e){
                         // A completed adapter response can be rejected deterministically; a
                         // transport or publication transaction fault remains ambiguous.
-                        if(accepting||(!received&&!(e instanceof NativeTextTerminalError)))throw e;
-                        this.#store.recordAdapterReceipt(this.#resource,{...a,outcome:"failed",externalId:a.attemptId,evidence:e instanceof NativeTextTerminalError?"native_stage_"+e.status:"invalid_script_stage_checkpoint"});
+                        if(accepting||(!received&&!(e instanceof NativeTextTerminalError))){
+                            if(recovering){
+                                this.#recovery.push({attemptId:a.attemptId,state:"stage_receipt_unresolved"});
+                                return false; // no positive evidence; remain unknown, never resend
+                            }
+                            throw e;
+                        }
+                        record({...a,outcome:"failed",externalId:a.attemptId,evidence:e instanceof NativeTextTerminalError?"native_stage_"+e.status+(e.reason?":"+e.reason:""):"invalid_script_stage_checkpoint"});
                     }
                     return true;
                 }
