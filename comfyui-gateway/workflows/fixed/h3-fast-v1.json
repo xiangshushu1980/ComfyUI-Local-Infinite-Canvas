@@ -71,7 +71,7 @@
     }
   },
   "references": {
-    "maximum": 4,
+    "maximum": 9,
     "node": "9",
     "input_prefix": "ref_images.ref_image_",
     "loader": "LoadImage",

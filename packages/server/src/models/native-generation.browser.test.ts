@@ -320,17 +320,7 @@ test("NG3 browser native generation against isolated host and mocked model HTTP"
         await ui.generate();
         await page.getByRole("alert").filter({ hasText: "请输入提示词，再生成本地工作流。" }).waitFor();
         assert.equal(local.length, 1);
-        await fillPrompt("short invalid prompt");
-        await ui.generate();
-        await page.getByRole("alert").filter({ hasText: "H3 Ref2VA 需要六段式有序提示词" }).waitFor();
-        assert.equal(local.length, 1);
-        console.log("PASS empty and invalid video prompts explain rejection; no submission");
-        await page.getByText(/image-node · 参考图片 1 · <Picture 1>/).waitFor();
-        await button("补齐 H3 六段结构").click();
-        const template = (await eventually(() => metadata("video-node"), meta => meta?.composerContent?.includes("non_diegetic_music:"))).composerContent;
-        assert.match(template, /subject_definitions: <Picture 1>/);
-        assert.match(template, /summary: short invalid prompt/);
-        const valid = template.replace("summary: short invalid prompt", "summary: edited fixture");
+        const valid = "A cinematic scene using <Picture 1>.";
         await fillPrompt(valid);
         await ui.generate();
         const submittedVideo = (await ui.waitPost(2))!;

@@ -153,9 +153,9 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
         });
     };
 
-    const referenceCheck = h3 && descriptor ? (onConnect: () => void) => <CanvasH3ReferenceCheck
+    const referenceCheck = h3 && descriptor ? <CanvasH3ReferenceCheck
         prompt={preview?.prompt ?? prompt} media={media} descriptor={descriptor} nodes={nodes} connectedNodes={connectedNodes} scope={ctx.scope}
-        inputError={inputError} onConnect={onConnect} onUseCompatible={local?.workflowId==="tela-h3-ref2va"&&catalog.options.some(d=>d.id==="h3-fast-v1")?()=>additional?.onChange("h3-fast-v1"):undefined} /> : undefined;
+        inputError={preflight} /> : null;
     const openExpandedEditor = () => {
         setExpanded(true);
     };
@@ -174,7 +174,7 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
             <CanvasNodeReferenceBar nodeId={node.id} scope={ctx.scope} nodes={nodes} connectedNodes={connectedNodes} onDisconnect={onDisconnectReference} onStartSelection={onStartReferenceSelection} />
             {descriptor && !h3 && <CanvasNativeInputSummary descriptor={descriptor} nodeId={node.id} nodes={nodes}
                 connections={connections} scope={ctx.scope} prompt={prompt} media={media} />}
-            {referenceCheck?.(() => onStartReferenceSelection(node.id))}
+            {referenceCheck}
             <CanvasPromptChipInput
                 value={prompt}
                 references={mentionReferences}
@@ -255,7 +255,7 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
             <CanvasDialog title="编辑提示词" open={expanded} width={760} onClose={() => setExpanded(false)}>
                 <div data-canvas-no-zoom className="pt-2" onWheelCapture={(event) => event.stopPropagation()}>
                     <CanvasNodeReferenceBar nodeId={node.id} scope={ctx.scope} nodes={nodes} connectedNodes={connectedNodes} onDisconnect={onDisconnectReference} onStartSelection={(nodeId) => { setExpanded(false); onStartReferenceSelection?.(nodeId); }} />
-                    {referenceCheck?.(() => { setExpanded(false); onStartReferenceSelection(node.id); })}
+                    {referenceCheck}
                     {!h3 && preflight && <p className="my-1 text-xs text-destructive">{preflight}</p>}
                     <CanvasPromptChipInput
                         value={prompt}

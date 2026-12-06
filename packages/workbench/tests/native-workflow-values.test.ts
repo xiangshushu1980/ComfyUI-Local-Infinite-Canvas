@@ -57,9 +57,11 @@ test("native submissions retain T2I without media and bind H3 to ordered local r
     assert.equal(createH3PromptTemplate(2, partial), partial);
     const request = buildNativeWorkflowRequest(catalog, "video", selection(video.id), context);
     assert.deepEqual(request.inputs, refs.map(ref => ({ kind: "image", role: "reference", collection: "images", key: ref.id })));
-    assert.throws(() => buildNativeWorkflowRequest(catalog, "video", selection(video.id), { ...context, prompt: "invalid" }), /六段式/);
+    assert.equal(buildNativeWorkflowRequest(catalog, "video", selection(video.id), { ...context, prompt: "ordinary prompt" }).parameters.prompt,"ordinary prompt");
+    assert.equal(buildNativeWorkflowRequest(catalog, "video", selection(video.id),
+        { ...context, prompt: createH3PromptTemplate(1, "") }).inputs.length,2);
     assert.throws(() => buildNativeWorkflowRequest(catalog, "video", selection(video.id),
-        { ...context, prompt: createH3PromptTemplate(1, "") }), /缺少有序参考图/);
+        { ...context, prompt: "Use <Picture 3>" }), /越界/);
     assert.throws(() => buildNativeWorkflowRequest(catalog, "video", selection(video.id),
         { ...context, referenceImages: [...refs, ...refs, refs[0]] }), /已选择 5 个/);
     assert.throws(() => buildNativeWorkflowRequest(catalog, "video", selection(video.id),

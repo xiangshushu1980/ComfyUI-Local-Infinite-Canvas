@@ -700,8 +700,8 @@ test("fixed H3 shared definition, ordered reference binding, exact model checks 
         assert.equal(plan.graph["9"].inputs.length,192);assert.equal(plan.graph["12"].inputs.noise_seed,42);assert.equal(plan.graph["6"].inputs.strength_model,1);assert.equal(plan.graph["19"].inputs.sigmas.split(",").length,9);
         assert.deepEqual(plan.graph["16"].inputs.audio,["18",0]);assert.deepEqual(plan.graph["9"].inputs["ref_images.ref_image_0"],["ref_0",0]);assert.equal(plan.graph.ref_0.inputs.image,plan.uploads![0].filename);
         assert.equal(plan.graph.ref_1.inputs.image,plan.uploads![1].filename);
-        await assert.rejects(()=>catalog.resolve({...req,parameters:{...req.parameters,prompt:"bad"}},context),/六段式/);
-        await assert.rejects(()=>catalog.resolve({...req,parameters:{...req.parameters,prompt:fastPrompt.replace("<Picture 2>","scene")}},context),/有序参考图/);
+        assert.equal((await catalog.resolve({...req,parameters:{...req.parameters,prompt:"ordinary prompt"}},context)).graph["9"].inputs.prompt,"ordinary prompt");
+        await catalog.resolve({...req,parameters:{...req.parameters,prompt:fastPrompt.replace("<Picture 2>","scene")}},context);
         for(const params of [{length:95},{width:2048},{width:1025},{seed:9007199254740992},{steps:9},{length:121.5}]){
             await assert.rejects(()=>catalog.resolve({...req,parameters:{...req.parameters,...params}},context));
         }
@@ -726,7 +726,7 @@ test("native registration publishes only two workflows; dynamic fixed fields and
         assert.equal(q.parameters.find(p=>p.key==="resolution")?.label,"基础分辨率");
         assert.equal(q.parameters.find(p=>p.key==="steps")?.default,8);
         assert.equal(q.parameters.find(p=>p.key==="seed")?.default,undefined);
-        assert.deepEqual(h.inputs,[{role:"reference",kind:"image",min:0,max:4}]);
+        assert.deepEqual(h.inputs.map(r=>[r.kind,r.min,r.max]),[["image",0,9],["video",0,3],["audio",0,3]]);
         const ctx={storage,runId:randomUUID()};
         const prompt=fastPrompt.replace("<Picture 1>","subject").replace("<Picture 2>","scene");
         const request={entryPoint:"native" as const,workflowId:h.id,revision:h.revision,parameters:{prompt},inputs:[]};
@@ -830,7 +830,7 @@ test("fixed H3 resolves real CPU media references and independent ordinals", {ti
     const f=await fixture(t),catalog=createWorkflowCatalog({directory:f.workflowDir,objectInfo:async()=>f.info});
     const d=(await catalog.list()).find(x=>x.id==="h3-fast-v1")!;
     assert.equal(d.resourceState,"ready");
-    assert.deepEqual(d.inputs.map(r=>[r.kind,r.max]),[["image",4],["video",3],["audio",3]]);
+    assert.deepEqual(d.inputs.map(r=>[r.kind,r.max]),[["image",9],["video",3],["audio",3]]);
     const storage=await FsStorage.open(f.workspace);
     const dir=await mkdtemp(join(tmpdir(),"h3-mixed-media-"));
     try{

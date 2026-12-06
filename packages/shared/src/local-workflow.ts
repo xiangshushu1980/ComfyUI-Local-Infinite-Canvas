@@ -84,24 +84,20 @@ const h3Headings = new RegExp("^(" + h3PromptSections.join("|") + "):\\s*", "gm"
 export type H3ReferenceCounts = { image: number; video: number; audio: number };
 export function h3PromptFormatIssue(prompt: string) {
     const headings = [...prompt.matchAll(h3Headings)].map(match => match[1]);
-    if (headings.join("|") !== h3PromptSections.join("|")) return "H3 Ref2VA 需要六段式有序提示词";
-    // Explicit cloud aliases are not native H3 reference tags. Do not silently
-    // accept a request whose reference was detected by the UI but not by H3.
+    if (headings.join("|") !== h3PromptSections.join("|")) return "建议优化为 H3 六段式提示词";
+    // Advisory only: cloud aliases may not bind natively; preserve the author’s text.
     for (const match of prompt.matchAll(/(?:<|\[|@\s*)(?:Picture|Image|Video|Audio|参考图|图片|视频|音频)\s*\d+(?:>|\])?|@\[[^\]\n]{1,120}\]/gi)) {
-        if (!/^<(?:Picture|Video|Audio) [1-9]\d*>$/.test(match[0])) return "H3 引用格式需调整为 <Picture N>、<Video N> 或 <Audio N>";
+        if (!/^<(?:Picture|Video|Audio) [1-9]\d*>$/.test(match[0])) return "建议使用标准 Picture / Video / Audio 编号";
     }
 }
 
 export function h3PromptIssue(prompt: string, counts: number | H3ReferenceCounts) {
-    const formatIssue = h3PromptFormatIssue(prompt);
-    if (formatIssue) return formatIssue;
+    if (!prompt.trim()) return "请输入提示词";
     const refs = typeof counts === "number" ? { image: counts, video: 0, audio: 0 } : counts;
     for (const [kind, label, zh] of [["image","Picture","参考图"],["video","Video","参考视频"],["audio","Audio","参考音频"]] as const) {
         const indices = [...prompt.matchAll(new RegExp("<"+label+" (\\d+)>","g"))].map(match => Number(match[1]));
         if (indices.some(index => !Number.isSafeInteger(index) || index < 1 || index > refs[kind])) return "提示词包含越界"+zh+"编号";
-        for (let index = 1; index <= refs[kind]; index++) {
-            if (!indices.includes(index)) return `提示词缺少有序${zh} <${label} ${index}>`;
-        }
+
     }
 }
 

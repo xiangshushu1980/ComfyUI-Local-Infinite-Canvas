@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
-import { h3PromptIssue } from "@infinite-canvas/shared/local-workflow";
+import { h3PromptIssue, h3PromptFormatIssue } from "@infinite-canvas/shared/local-workflow";
 import { readFixedWorkflow, bindFixedWorkflow } from "./fixed-workflow.js";
 const root=fileURLToPath(new URL("../../../../comfyui-gateway/workflows",import.meta.url));
 const prompt="subject_definitions: <Picture 1> subject; <Video 1> motion; <Audio 1> voice.\nsummary: test.\nretention_analysis: preserve.\ndetailed_description: motion.\noverall_soundscape: voice.\nnon_diegetic_music: none.";
@@ -9,8 +9,12 @@ test("independent typed reference contract and mixed fixed graph",async()=>{
  const f=await readFixedWorkflow(root);assert.ok(f);
  assert.equal(h3PromptIssue(prompt,{image:1,video:1,audio:1}),undefined);
  assert.match(h3PromptIssue(prompt,1)!,/参考视频/);
- assert.match(h3PromptIssue(prompt.replace("<Video 1>","@Video1"),{image:1,video:1,audio:1})!,/引用格式/);
- assert.match(h3PromptIssue(prompt.replace("<Audio 1>","voice"),{image:1,video:1,audio:1})!,/参考音频/);
+ assert.equal(h3PromptIssue(prompt.replace("<Video 1>","@Video1"),{image:1,video:1,audio:1}),undefined);
+ assert.match(h3PromptFormatIssue(prompt.replace("<Video 1>","@Video1"))!,/建议使用标准/);
+ assert.equal(h3PromptIssue(prompt.replace("<Audio 1>","voice"),{image:1,video:1,audio:1}),undefined);
+ assert.equal(h3PromptIssue("Natural language prompt",0),undefined);
+ assert.match(h3PromptIssue("Use <Video 2>",{image:0,video:1,audio:0})!,/越界/);
+ assert.match(h3PromptFormatIssue("Natural language prompt")!,/六段式/);
  const graph=bindFixedWorkflow(f,{prompt,width:1024,height:576,length:124,seed:42},[{kind:"image",filename:"p.png"},{kind:"video",filename:"v.mp4"},{kind:"audio",filename:"a.wav"}],"fixture");
  assert.deepEqual(graph["9"].inputs["ref_images.ref_image_0"],["ref_0",0]);
  assert.deepEqual(graph["9"].inputs["ref_videos.ref_video_0"],["ref_video_0",0]);

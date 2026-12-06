@@ -22,7 +22,7 @@ const definition=z.object({
  source:z.object({sha256:z.string().regex(/^[a-f0-9]{64}$/)}),
  template:z.literal("h3-fast-v1.api.json"),
  parameters:z.object({prompt:z.object({type:z.literal("string"),required:z.literal(true),target,format:z.literal("h3-ref2va")}),seed:integer,width:integer,height:integer,length:integer}).catchall(scalar),
- references:z.object({maximum:z.literal(4),node:z.string(),input_prefix:z.literal("ref_images.ref_image_"),loader:z.literal("LoadImage"),field:z.literal("image"),minimum:z.number().int().min(0).max(4).optional(),index_start:z.number().int().optional()}),
+ references:z.object({maximum:z.literal(9),node:z.string(),input_prefix:z.literal("ref_images.ref_image_"),loader:z.literal("LoadImage"),field:z.literal("image"),minimum:z.number().int().min(0).max(9).optional(),index_start:z.number().int().optional()}),
  output:z.object({node:z.string(),field:z.literal("images"),extension:z.literal(".mp4"),prefix_target:target,media:z.literal("video+audio"),audio_node:z.string(),audio_field:z.literal("audio")}),
  models:z.array(target),
 });
@@ -40,7 +40,7 @@ export async function readFixedWorkflow(directory:string):Promise<FixedWorkflow|
  if(!isApiWorkflow(graph)||graph[d.output.node]?.class_type!=="SaveVideo"||!graph[d.references.node]||graph[d.references.node].class_type!=="MiniMaxH3ReferenceToVideo"||graph[d.output.audio_node]?.class_type!=="VAEDecodeAudio")throw invalid("固定工作流结构不匹配");
  for(const [node,key] of [...Object.values(d.parameters).map(p=>p.target),d.output.prefix_target,...d.models])if(!graph[node]||!(key in graph[node].inputs))throw invalid("固定工作流绑定不存在");
  if(Object.keys(graph[d.references.node].inputs).some(k=>k.startsWith(d.references.input_prefix))||Object.keys(graph).some(k=>k.startsWith("ref_")))throw invalid("固定图已包含参考素材");
- const fields:FixedWorkflow["fields"]=[{key:"prompt",type:"textarea",label:"H3 Ref2VA 六段式提示词",required:true,description:"按共享 H3 skill 编写；分别用 <Picture N>、<Video N>、<Audio N> 对应参考素材。"}];
+ const fields:FixedWorkflow["fields"]=[{key:"prompt",type:"textarea",label:"H3 提示词",required:true,description:"按共享 H3 skill 编写；分别用 <Picture N>、<Video N>、<Audio N> 对应参考素材。"}];
  const targets=new Set<string>();
  for(const [key,p] of Object.entries(d.parameters)){
   const binding=p.target.join(":");
@@ -55,7 +55,7 @@ export async function readFixedWorkflow(directory:string):Promise<FixedWorkflow|
    fields.push({key,type:"number",label:key==="length"?"请求帧数（24fps，实际帧数由模型对齐）":key,default:p.default,min:p.minimum,max,step:p.multipleOf??(p.type==="integer"?1:undefined)});
   }else fields.push({key,type:p.type==="boolean"?"boolean":"text",label:key,default:p.default});
  }
- return {graph,fields,definition:d,revision:hash(Buffer.concat([raw,bytes,Buffer.from("multimodal-v1")]))};
+ return {graph,fields,definition:d,revision:hash(Buffer.concat([raw,bytes,Buffer.from("multimodal-v2-advisory")]))};
 }
 export function bindFixedWorkflow(f:FixedWorkflow,values:Record<string,unknown>,filenames:(string|{kind:"image"|"video"|"audio";filename:string})[],runId:string):Graph{
  const d=f.definition,prompt=String(values.prompt);
