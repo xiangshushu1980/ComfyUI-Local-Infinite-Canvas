@@ -42,8 +42,9 @@ export function assignScriptIdentities(c:ScriptCandidate,parent:ScriptCandidate|
     mapping.set(input,input);continue;
    }
    if(item.derivedFrom&&(new Set(item.derivedFrom).size!==item.derivedFrom.length||item.derivedFrom.some(r=>!existing.has(r))))throw Error("lineage requires distinct parent objects of the same type");
-   // Existing numbers may only be preserved from the exact parent. New objects use local aliases.
-   if(!/^New[A-Za-z0-9.]+$/.test(input))throw Error("new professional object requires New alias: "+input);
+   // First publication: every validated ref is a local alias, even if it looks like a formal number.
+   // Revisions: existing numbers are preserved only from the exact parent; new refs use New aliases.
+   if(parent!==null&&!/^New[A-Za-z0-9.]+$/.test(input))throw Error("new professional object requires New alias: "+input);
    item.ref=prefixes[kind]+allocate(kind);
    mapping.set(input,item.ref);
   }
@@ -61,7 +62,7 @@ export function validateScriptIdentityInputs(c:ScriptCandidate,parent:ScriptCand
   const existing=new Set(parent?.[kind].map(x=>x.ref)??[]);
   for(const item of c[kind]){
    if(!existing.has(item.ref)){
-    if(!/^New[A-Za-z0-9.]+$/.test(item.ref))throw Error("new professional object requires New alias: "+item.ref);
+    if(parent!==null&&!/^New[A-Za-z0-9.]+$/.test(item.ref))throw Error("new professional object requires New alias: "+item.ref);
     if(item.derivedFrom&&(new Set(item.derivedFrom).size!==item.derivedFrom.length||item.derivedFrom.some(r=>!existing.has(r))))throw Error("lineage requires distinct parent objects of the same type");
    }else if(JSON.stringify(parent![kind].find(x=>x.ref===item.ref)!.derivedFrom??[])!==JSON.stringify(item.derivedFrom??[]))throw Error("existing lineage is immutable");
   }

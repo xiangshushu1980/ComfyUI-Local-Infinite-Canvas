@@ -11,6 +11,7 @@ import type { CanvasSession } from "../canvas/session.js";
 import { createOpenAI } from "@ai-sdk/openai";
 import { professionalUsage } from "./professional-usage.js";
 import { z } from "zod";
+import {validateScriptIdentityInputs} from "../../../ai-director/src/director-domain/professional-identities.js";
 import { scriptCandidateSchema, applyScriptPatch, scriptCandidatePartInput, scriptPatchModelSchema, resolveScriptPatches, mergeScriptDraft, removeScriptDraftRefs, finalizeScriptDraft, scriptDraftDirectory, type ScriptDraft, scriptObjectView } from "../../../ai-director/src/director-domain/script-knowledge.js";
 import {scriptObjectVersionRef} from "../../../ai-director/src/director-domain/script-object-revisions.js";
 import { documentCommit, workCommit, creativeDecisionInput, knowledgeRef, knowledgeSource } from "../../../ai-director/src/director-domain/knowledge-documents.js";
@@ -245,7 +246,7 @@ export class DirectorTextRuns {
         }).sort((a,b)=>Number(!!a.parentThreadId)-Number(!!b.parentThreadId)||a.startedAt-b.startedAt);
         // Presentation is driven by committed business versions, not by a
         // particular chat or task. Polling already exists for NPC state.
-        const catalog=z.object({entries:z.array(z.object({ref:z.string(),kind:z.string(),sha256:z.string(),status:z.string(),owner:z.string().optional(),decisionRef:z.string().optional()}))}).safeParse(await this.directorRead(projectId,"knowledge/catalog"));
+        const catalog=z.object({entries:z.array(z.object({ref:z.string(),kind:z.string(),sha256:z.string(),status:z.string(),owner:z.string().optional(),decisionRef:z.string().optional(),attemptId:z.string().optional()}))}).safeParse(await this.directorRead(projectId,"knowledge/catalog"));
         const entries=catalog.success?catalog.data.entries:[];
         const latest=entries.filter(e=>e.kind==="script").at(-1);
         const documents=new Map<string,typeof entries[number]>();
@@ -279,7 +280,7 @@ export class DirectorTextRuns {
                 }).catch(()=>{this.projectionRetry.set(id,Date.now()+5000);}).finally(()=>this.presenting.delete(projectId));
             }
         }
-        const taskState=z.object({tasks:z.array(z.object({id:z.string(),role:z.string().optional(),executor:z.string().optional(),status:z.string(),reason:z.string().optional().nullable()}))}).safeParse(await this.directorRead(projectId,"status"));
+        const taskState=z.object({tasks:z.array(z.object({id:z.string(),role:z.string().optional(),executor:z.string().optional(),status:z.string(),reason:z.string().optional().nullable()})),attempts:z.array(z.object({id:z.string(),taskId:z.string(),state:z.string()})).optional()}).safeParse(await this.directorRead(projectId,"status"));
         const scriptTasks=taskState.success?taskState.data.tasks.filter(t=>t.role==="script"&&t.executor==="native-professional-text"):[];
         const currentTask=scriptTasks.find(t=>["waiting","active"].includes(t.status));
         const parents=new Map<string,Promise<ArchiveThread|undefined>>();
@@ -295,7 +296,12 @@ export class DirectorTextRuns {
             const formal=original.role==="script"&&!original.parentThreadId&&!original.archived&&currentTask;
             const target=currentTask?.id===original.revisionTaskId?(original.focusTarget??"script:overall"):"source:S";
             const r={...original,...(original.role==="script"&&!original.parentThreadId?{responsibilities,knowledgeVersion:latest?.ref}:{}),...(formal?{operationStatus:"working",operationTargets:[...new Set([target,...original.operationTargets])],focusTarget:original.focusTarget??target,activity:original.status==="running"?original.activity:(target==="source:S"?"剧本分析":"剧本修订")+" · "+(formal.status==="waiting"?"等待执行":"正在提交成果")}:{})};
-            const taskId=r.revisionTaskId??r.deliveryTaskId??(r.execution?r.taskId:undefined);
+            let taskId=r.revisionTaskId??r.deliveryTaskId??(r.execution?r.taskId:undefined);
+            // A recovered first delivery uses the original model archive but a new Coordinator attempt.
+            if(!r.parentThreadId&&!r.archived&&r.role==="script"&&latest?.attemptId&&taskState.success&&scriptTasks.some(t=>t.id===taskId&&t.status==="failed"&&t.reason==="invalid_script_candidate")){
+                const committedAttempt=taskState.data.attempts?.find(a=>a.id===latest.attemptId&&a.state==="success");
+                if(committedAttempt&&scriptTasks.some(t=>t.id===committedAttempt.taskId&&t.status==="succeeded"))taskId=committedAttempt.taskId;
+            }
             if(r.archived||r.parentThreadId||!taskId)return r;
             try{
                 const receipt=await this.directorCommand(r,"script/receipt",{taskId});
@@ -872,6 +878,7 @@ export class DirectorTextRuns {
                         const complete=Object.values(directory()).every(v=>v!==null&&v!==false);
                         if(!(finalize===true||finalize===undefined&&complete))return {status:"partial",committed:false,directory:directory()};
                         const validated=finalizeScriptDraft(source,run.scriptDraft?.candidate??{});
+                        if(run.execution.expectedParent===null)validateScriptIdentityInputs(validated,null);
                         const staged={candidate:validated,sha256:hash(JSON.stringify(validated)),execution:run.execution};
                         if(run.stagedScript&&(run.stagedScript.sha256!==staged.sha256||JSON.stringify(run.stagedScript.execution)!==JSON.stringify(staged.execution)))throw Error("staged candidate conflict");
                         run.stagedScript=staged;calls.push({file:"script_candidate_stage",sha256:staged.sha256});await this.save(run);

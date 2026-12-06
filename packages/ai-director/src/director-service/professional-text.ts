@@ -12,9 +12,10 @@ export type TextParameters=z.infer<typeof textParameters>;
 export const interactiveRevisionSchema=z.object({threadId:z.string().uuid(),runId:z.string().uuid(),skillSha:z.string().regex(/^[a-f0-9]{64}$/),candidate:scriptCandidateSchema,decision:creativeDecisionInput.optional()}).strict();
 export const frozenTextParameters=textParameters.extend({interactiveRevision:interactiveRevisionSchema.optional(),sourceSha:z.string().regex(/^[a-f0-9]{64}$/).optional(),expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/).nullable().optional()}).strict();
 export type FrozenTextParameters=z.infer<typeof frozenTextParameters>;
-export type TextJob=FrozenTextParameters & {scriptSource?:{ref:"S@1";sha256:string;text:string};canvasId:string;projectId:string;taskId:string;attemptId:string;requestSha:string};
+export type DeliveryRecovery={taskId:string;attemptId:string;requestSha:string};
+export type TextJob=FrozenTextParameters & {recoverDeliveries?:DeliveryRecovery[];scriptSource?:{ref:"S@1";sha256:string;text:string};canvasId:string;projectId:string;taskId:string;attemptId:string;requestSha:string};
 export type ScriptDelivery={projectId:string;canvasId:string;role:"script";threadId:string;runId:string;taskId:string;attemptId:string;requestSha:string;sourceSha:string;expectedParent:string|null;candidate:unknown;sha256:string};
-export type TextResult={role:TextRole;projectId:string;canvasId:string;taskId:string;attemptId:string;requestSha:string;threadId:string;runId:string;skillSha:string;model:string;usage:unknown;toolCalls:unknown[];reusedInputs?:unknown[];text:string;interactiveOrigin?:{threadId:string;runId:string};scriptDelivery?:ScriptDelivery};
+export type TextResult={role:TextRole;projectId:string;canvasId:string;taskId:string;attemptId:string;requestSha:string;threadId:string;runId:string;skillSha:string;model:string;usage:unknown;toolCalls:unknown[];reusedInputs?:unknown[];text:string;interactiveOrigin?:{threadId:string;runId:string};recoveryOrigin?:DeliveryRecovery & {threadId:string;candidateSha:string;usage:unknown};scriptDelivery?:ScriptDelivery};
 export type TextExecutor=(job:TextJob)=>Promise<TextResult>;
 export function roleThreadId(projectId:string,role:TextRole){
     const h=createHash("sha256").update(JSON.stringify([projectId,role,"professional-main"])).digest("hex");
@@ -34,6 +35,7 @@ export function validateScriptDelivery(job:TextJob,threadId:string,runId:string,
         return {...e,role:"script",threadId,runId,candidate:staged.candidate,sha256:staged.sha256};
     }catch{throw new NativeTextTerminalError("failed");}
 }
+const archiveSchema=z.object({value:z.object({id:z.string(),projectId:z.string(),managedRole:textRole,items:z.array(z.object({role:z.string(),text:z.string(),managedRunId:z.string().optional(),managedTaskId:z.string().optional()}))})});
 export function nativeTextExecutor(base="http://127.0.0.1:3000"):TextExecutor{
     return async job=>{
         const threadId=roleThreadId(job.canvasId,job.role),runId=job.attemptId;
@@ -47,6 +49,25 @@ export function nativeTextExecutor(base="http://127.0.0.1:3000"):TextExecutor{
         const prior=await get();
         const recoverFailedScript=(prior?.status==="failed"||prior?.status==="interrupted"&&(prior.error==="USER_STOPPED"||prior.error==="HOST_RESTARTED"))&&prior.taskId!==job.taskId&&(!!prior.interactive||job.role==="script"&&!!job.scriptSource);
         if(prior&&(prior.role!==job.role||prior.groupId!==job.groupId||prior.model!==job.model||(prior.status!=="completed"&&prior.status!=="idle"&&!recoverFailedScript)))throw Error("native main thread unavailable");
+        // Recover only a Coordinator-confirmed rejected first delivery. The original
+        // completed model run and archive are immutable; the new receipt records provenance.
+        const recovery=job.expectedKnowledge===null&&job.scriptSource&&prior?.status==="completed"?
+            job.recoverDeliveries?.find(x=>x.taskId===prior.taskId&&x.attemptId===prior.runId):undefined;
+        if(recovery&&prior){
+            if(prior.projectId!==job.canvasId||prior.threadId!==threadId)throw new NativeTextTerminalError("failed");
+            const oldJob={...job,taskId:recovery.taskId,attemptId:recovery.attemptId,requestSha:recovery.requestSha};
+            const old=validateScriptDelivery(oldJob,threadId,prior.runId,prior.stagedScript);
+            const archive=await fetch(base+"/api/storage/chats/"+threadId,{signal:AbortSignal.timeout(5000)});
+            if(!archive.ok)throw new NativeTextTerminalError("failed");
+            const thread=archiveSchema.parse(await archive.json()).value,last=thread.items.at(-1);
+            if(thread.id!==threadId||thread.projectId!==job.canvasId||thread.managedRole!==job.role||last?.role!=="assistant"||last.managedRunId!==prior.runId||last.managedTaskId!==recovery.taskId||!last.text.trim())throw new NativeTextTerminalError("failed");
+            const calls=prior.toolCalls??[],reusedInputs=prior.reusedInputs??[],available=[...calls,...reusedInputs];
+            if(!calls.some(c=>c.file==="script_candidate_stage"&&c.sha256===old.sha256)||
+                !available.some(c=>c.file==="S@1"&&c.sha256===job.scriptSource!.sha256)||
+                (prior.loadedSkillSha!==prior.skillSha&&!available.some(c=>c.file==="SKILL.md"&&c.sha256===prior.skillSha)))throw new NativeTextTerminalError("failed");
+            const scriptDelivery={...old,taskId:job.taskId,attemptId:runId,runId,requestSha:job.requestSha};
+            return {role:job.role,projectId:job.projectId,canvasId:job.canvasId,taskId:job.taskId,attemptId:runId,requestSha:job.requestSha,threadId,runId,skillSha:prior.skillSha,model:prior.model,usage:{inputTokens:0,outputTokens:0,recovered:true},toolCalls:calls,reusedInputs,text:last.text,scriptDelivery,recoveryOrigin:{...recovery,threadId,candidateSha:old.sha256,usage:prior.usage}};
+        }
         const res=await fetch(base+"/api/models/director-text",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({projectId:job.canvasId,threadId,runId,taskId:job.taskId,role:job.role,groupId:job.groupId,model:job.model,prompt:job.prompt,...(job.scriptSource?{scriptSource:job.scriptSource,execution:{projectId:job.projectId,canvasId:job.canvasId,taskId:job.taskId,attemptId:job.attemptId,requestSha:job.requestSha,sourceSha:job.scriptSource.sha256,expectedParent:job.expectedKnowledge??null}}:{}),...(prior?{expectedRunId:prior.runId}:{})}),signal:AbortSignal.timeout(5000)});
         if(!res.ok)throw Error("native text submit rejected: "+res.status);
         let state=statusSchema.parse(await res.json());
@@ -64,7 +85,7 @@ export function nativeTextExecutor(base="http://127.0.0.1:3000"):TextExecutor{
         if(state.status!=="completed")throw Error("native text not completed: "+state.status);
         const archive=await fetch(base+"/api/storage/chats/"+threadId,{signal:AbortSignal.timeout(5000)});
         if(!archive.ok)throw Error("native archive unavailable");
-        const thread=z.object({value:z.object({id:z.string(),projectId:z.string(),managedRole:textRole,items:z.array(z.object({role:z.string(),text:z.string(),managedRunId:z.string().optional(),managedTaskId:z.string().optional()}))})}).parse(await archive.json()).value;
+        const thread=archiveSchema.parse(await archive.json()).value;
         const last=thread.items.at(-1);
         if(thread.id!==threadId||thread.projectId!==job.canvasId||thread.managedRole!==job.role||last?.role!=="assistant"||last.managedRunId!==runId||last.managedTaskId!==job.taskId||!last.text.trim())throw Error("native archive mismatch");
         const calls=state.toolCalls??[],reusedInputs=state.reusedInputs??[];

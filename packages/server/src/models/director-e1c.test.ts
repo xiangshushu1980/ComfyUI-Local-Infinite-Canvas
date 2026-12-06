@@ -28,6 +28,7 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         chapters:[{ref:"NewC1",title:"fixture",function:"fixture",scenes:["NewS1"]}],
         scenes:[{ref:"NewS1",chapter:"NewC1",title:"fixture",location:"fixture",seconds:10,goal:"fixture",conflict:"fixture",turn:"fixture",inState:"fixture",outState:"fixture",continuity:"fixture",evidence:[{quote:text,start:0,end:text.length}]}],
         events:[{ref:"NewE1",kind:"fact",text:"fixture",scene:"NewS1",causes:[],evidence:[{quote:text,start:0,end:text.length}]}],reveal:[],gaps:[],analysis:[]};
+    const initialCandidate=JSON.parse(JSON.stringify(candidate).replaceAll("NewC1","C1").replaceAll("NewS1","S1").replaceAll("NewE1","E1")) as typeof candidate;
     let phase:"partial"|"formal"|"missing"|"revision"|"noop"|"markdown"|"side"|"stop"|"resume"|"work"|"preference"|"adopt"|"adopt-patch"|"node"="partial",step=0,requests=0,connected=false;
     let runs:DirectorTextRuns|undefined,service:DirectorRuntime|undefined;
     const presentCalls:unknown[]=[];
@@ -39,10 +40,10 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         let name:string|undefined,args:unknown;
         if(phase==="partial"||phase==="formal"){
             if(index===0){name="script_source";args={ref:"S@1"};}
-            if(phase==="partial"&&index===1){name="script_candidate_stage";args={candidate:{overall:candidate.overall,chapters:candidate.chapters},finalize:false};}
+            if(phase==="partial"&&index===1){name="script_candidate_stage";args={candidate:{overall:initialCandidate.overall,chapters:initialCandidate.chapters},finalize:false};}
             if(phase==="formal"&&index===1){name="script_candidate_stage";args={readDraft:true};}
-            if(phase==="formal"&&index===2){name="script_candidate_stage";args={candidate:{scenes:[{...candidate.scenes[0],evidence:[{quote:"不存在"}]}]},finalize:false};}
-            if(phase==="formal"&&index===3){name="script_candidate_stage";args={candidate:{scenes:candidate.scenes,events:candidate.events},finalize:false};}
+            if(phase==="formal"&&index===2){name="script_candidate_stage";args={candidate:{scenes:[{...initialCandidate.scenes[0],evidence:[{quote:"不存在"}]}]},finalize:false};}
+            if(phase==="formal"&&index===3){name="script_candidate_stage";args={candidate:{scenes:initialCandidate.scenes,events:initialCandidate.events},finalize:false};}
             if(phase==="formal"&&index===4){name="script_candidate_stage";args={candidate:{reveal:[],gaps:[],analysis:[]},finalize:true};}
         }else if((phase==="revision"||phase==="noop")&&index===0){
             name="script_candidate_revise";args={expectedKnowledge:phase==="noop"?"N@2":"N@1",patches:[{kind:"overall",changes:{theme:"revised"}}]};

@@ -923,7 +923,11 @@ export class DirectorRuntime {
                         const candidate=validateScriptCandidate(source,r.candidate),sha256=hash(JSON.stringify(candidate));
                         const scriptDelivery={role:"script" as const,projectId:p,canvasId:s.canvasId,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha,threadId:r.threadId,runId:a.attemptId,sourceSha:source.sha256,expectedParent:params.expectedKnowledge??null,candidate,sha256};
                         output={role:"script",projectId:p,canvasId:s.canvasId,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha,threadId:r.threadId,runId:a.attemptId,skillSha:r.skillSha,model:params.model,usage:{},toolCalls:[{file:"script_candidate_stage",sha256}],text:"用户显式修订的本地验证与提交",interactiveOrigin:{threadId:r.threadId,runId:r.runId},scriptDelivery};
-                    }else output=await this.#fixture.professionalText({...params,...(source?{scriptSource:{ref:source.ref,sha256:source.sha256,text:source.text}}:{}),projectId:p,canvasId:s.canvasId,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha});}catch(e){
+                     }else {
+                        const rejected=new Set(data.tasks.filter(t=>t.role==="script"&&t.executor==="native-professional-text"&&t.status==="failed"&&t.reason==="invalid_script_candidate").map(t=>String(t.id)));
+                        const recoverDeliveries=source&&params.expectedKnowledge===null?data.attempts.filter(x=>rejected.has(String(x.task_id))&&x.state==="failed"&&!x.disputed).map(x=>({taskId:String(x.task_id),attemptId:String(x.id),requestSha:String(x.request_sha)})):undefined;
+                        output=await this.#fixture.professionalText({...params,...(recoverDeliveries?.length?{recoverDeliveries}:{}),...(source?{scriptSource:{ref:source.ref,sha256:source.sha256,text:source.text}}:{}),projectId:p,canvasId:s.canvasId,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha});}
+                }catch(e){
                     if(!(e instanceof NativeTextTerminalError))throw e;
                     this.#store.recordAdapterReceipt(this.#resource,{...a,outcome:"failed",externalId:a.attemptId,evidence:"native_text_"+e.status});
                     return true;
@@ -933,11 +937,17 @@ export class DirectorRuntime {
                    output.threadId!==roleThreadId(s.canvasId,params.role)||output.model!==params.model||!output.text.trim())throw Error("professional result binding mismatch");
                 if(source){
                     try{
+                        if(output.recoveryOrigin){
+                            const origin=output.recoveryOrigin,old=data.attempts.find(x=>x.id===origin.attemptId&&x.task_id===origin.taskId&&x.request_sha===origin.requestSha&&x.state==="failed"&&!x.disputed);
+                            const task=data.tasks.find(t=>t.id===origin.taskId&&t.status==="failed"&&t.reason==="invalid_script_candidate"&&t.role==="script"&&t.executor==="native-professional-text");
+                            if(params.expectedKnowledge!==null||!old||!task||origin.threadId!==output.threadId||origin.candidateSha!==output.scriptDelivery?.sha256)throw Error("invalid recovery origin");
+                        }
                         const delivery=output.scriptDelivery;
                         if(!delivery||delivery.role!=="script"||delivery.projectId!==p||delivery.canvasId!==s.canvasId||delivery.threadId!==output.threadId||delivery.runId!==output.runId||delivery.taskId!==m.taskId||delivery.attemptId!==a.attemptId||delivery.requestSha!==a.requestSha||delivery.sourceSha!==source.sha256||delivery.expectedParent!==(params.expectedKnowledge??null)||delivery.sha256!==hash(JSON.stringify(delivery.candidate))||!output.toolCalls.some(c=>(c as {file?:string}).file==="script_candidate_stage"))throw Error("script tool delivery binding mismatch");
                         validateScriptIdentityInputs(validateScriptCandidate(source,delivery.candidate),params.expectedKnowledge?this.readScriptCandidate(params.expectedKnowledge)?.candidate??null:null);
                     }
-                    catch{
+                    catch(e){
+                        console.warn("SCRIPT_CANDIDATE_REJECTED",JSON.stringify({runId:output.runId,category:e instanceof Error?e.name:"Error"}));
                         this.#store.recordAdapterReceipt(this.#resource,{...a,outcome:"failed",externalId:output.runId,evidence:"invalid_script_candidate"});
                         return true;
                     }

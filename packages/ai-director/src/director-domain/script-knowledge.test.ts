@@ -274,3 +274,18 @@ test("D6 incremental candidate validates evidence per batch, then references ato
   assert.equal(next.scenes[0].storyTime,"当日");assert.equal(next.scenes[0].evidence[0].start,0);
   assert.deepEqual(next.events,n.events);
 });
+
+test("D6 first publication accepts arbitrary local short aliases but revisions cannot claim new formal IDs",async()=>{
+ const {validateScriptIdentityInputs,assignScriptIdentities}=await import("./professional-identities.js");
+ const c=validateScriptCandidate(source,candidate());
+ validateScriptIdentityInputs(c,null);
+ const assigned=assignScriptIdentities(c,null,()=>1);
+ assert.equal(assigned.chapters[0].ref,"CH1");
+ assert.equal(assigned.scenes[0].ref,"SC1");
+ assert.equal(assigned.events[0].ref,"EV1");
+ assert.deepEqual(assigned.chapters[0].scenes,["SC1"]);
+ assert.equal(assigned.events[0].scene,"SC1");
+ assert.throws(()=>validateScriptIdentityInputs(c,assigned),/requires New alias/);
+ const bad=structuredClone(c);bad.scenes[0].derivedFrom=["SC1"];
+ assert.throws(()=>validateScriptIdentityInputs(bad,null),/lineage/);
+});

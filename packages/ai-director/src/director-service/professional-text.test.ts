@@ -57,6 +57,15 @@ test("E0c native HTTP adapter binds role, task, attempt, archive and rejects mis
         assert.equal(continued.toolCalls.length,1);
         assert.equal(continued.scriptDelivery?.sha256,createHash("sha256").update("{}").digest("hex"));
         assert.deepEqual(continued.reusedInputs,[{file:"SKILL.md",sha256:"b".repeat(64)},{file:"S@1",sha256:"a".repeat(64)}]);
+        const retry={...scriptJob,taskId:randomUUID(),attemptId:randomUUID(),requestSha:"d".repeat(64),recoverDeliveries:[{taskId:scriptJob.taskId,attemptId:scriptJob.attemptId,requestSha:scriptJob.requestSha}]};
+        const recovered=await run(retry);
+        assert.equal(recovered.recoveryOrigin?.attemptId,scriptJob.attemptId);
+        assert.equal(recovered.scriptDelivery?.attemptId,retry.attemptId);
+        assert.equal(recovered.scriptDelivery?.sha256,continued.scriptDelivery?.sha256);
+        assert.equal((recovered.usage as any).inputTokens,0);
+        assert.equal(submissions,5);
+        await assert.rejects(run({...retry,recoverDeliveries:[{...retry.recoverDeliveries[0],requestSha:"e".repeat(64)}]}),NativeTextTerminalError);
+        assert.equal(submissions,5);
         missingSource=true;
         await assert.rejects(run({...scriptJob,taskId:randomUUID(),attemptId:randomUUID()}),/script source not available/);
         wrongArchive=true;await assert.rejects(run(job("entity")),/native archive mismatch/);
