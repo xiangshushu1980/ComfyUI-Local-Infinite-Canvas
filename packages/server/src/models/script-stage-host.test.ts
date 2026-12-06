@@ -35,7 +35,7 @@ for(const failure of ["lost-response","atomic-publish","source-cas","parent-cas"
             {name:"stage_submit",args:{candidate:{scenes:[scene]},summary:"chapter",dispositions:[{start:0,end:text.length,status:"analyzed"}],finalize:true}},null],
         T2:[{name:"stage_read_checkpoint",args:{taskKey:"T1-1",collection:"chapters"}},
             {name:"stage_submit",args:{candidate:{overall},summary:"integrated",impacts:[],finalize:true}},null],
-        T4:[{name:"stage_read_draft",args:{}},{name:"stage_submit",args:{candidate:{chapters:[{...chapter,functionRef:"NewC1.A1"}],scenes:[{...scene,functionRef:"NewC1.A2"}],analysis:[doc("NewC1.A1",chapter.ref),doc("NewC1.A2",scene.ref)]},summary:"deepened",finalize:true}},null]
+        T4:[{name:"stage_read_draft",args:{}},{name:"stage_submit",args:{candidate:{analysis:[doc("NewC1.A1",chapter.ref),doc("NewC1.A2",scene.ref)]},summary:"deepened",finalize:true}},null]
     };
     let seq=0,modelError:unknown;const counts:Record<string,number>={},initialRequests:Record<string,any>={};
     let runs:DirectorTextRuns|undefined,service:DirectorRuntime|undefined;
@@ -140,7 +140,7 @@ for(const failure of ["lost-response","atomic-publish","source-cas","parent-cas"
         actions.T2=[{name:"stage_read_parent",args:{collection:"chapters"}},
             {name:"stage_submit",args:{candidate:{overall:updatedOverall,scenes:[revisedScene]},summary:"missing impact rejected",impacts:impact.slice(0,1),finalize:true}},
             {name:"stage_submit",args:{summary:"integrated two",impacts:impact,finalize:true}},null];
-        actions.T4=[{name:"stage_read_draft",args:{}},{name:"stage_submit",args:{candidate:{chapters:[{...ch2,functionRef:"NewC2.A1"}],scenes:[{...sc2,functionRef:"NewC2.A2"}],analysis:[doc2("NewC2.A1",ch2.ref),doc2("NewC2.A2",sc2.ref)]},summary:"deepened two",finalize:true}},null];
+        actions.T4=[{name:"stage_read_draft",args:{}},{name:"stage_submit",args:{candidate:{analysis:[doc2("NewC2.A1",ch2.ref),doc2("NewC2.A2",sc2.ref)]},summary:"deepened two",finalize:true}},null];
         for(const k of Object.keys(counts))delete counts[k];
         const second={commandId:"stage-second",groupId,model:"gpt-6-luna" as const,sourceSha:next.sha256,expectedKnowledge:"N@1",targetThrough:2,contractSha:sha("fixture"),...profiles,maxAttemptsPerStage:2};
         assert.throws(()=>service!.startScriptStages({...second,sourceSha:source.sha256}),/stale stage source or parent/);

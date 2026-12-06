@@ -93,7 +93,7 @@ export function stageDefinition(stage:ScriptAnalysisStage,skill:DirectorTextSkil
             const x=live();return x.input.parent?readCandidate(x.input.parent.candidate,collection,ref):null;
         }}),
         stage_read_draft:tool({description:"读取本阶段暂存目录；必要时读取指定集合或对象。",inputSchema:z.object({collection:z.enum([...collections,"overall"]).optional(),ref:z.string().optional()}).strict(),providerOptions:ns,execute:async({collection,ref})=>{
-            const x=live(),d=x.state.stageDraft??initial(x.input,stage);return collection?readCandidate(d.candidate,collection,ref):scriptDraftDirectory(d.candidate);
+            const x=live(),d=x.state.stageDraft??initial(x.input,stage);return collection?readCandidate(d.candidate,collection,ref):{...scriptDraftDirectory(d.candidate),...(stage==="T4"?{missingFunctionRefs:[...(d.candidate.chapters??[]),...(d.candidate.scenes??[])].filter(o=>!o.functionRef).map(o=>o.ref)}:{})};
         }}),
         stage_submit:tool({description:"按1–2场分批暂存专业对象，候选同 ref 替换，未提交对象保留。依据给逐字 quote，重复时给全局 line；T1 提交语义覆盖 dispositions；T2/T4 提交完整 impacts。仅显式 finalize=true 完成阶段，绝不发布 N。",inputSchema:z.object({
             candidate:scriptCandidatePartInput.optional().describe("仅本批对象集合；所有 chapters/scenes/events/reveal/gaps/analysis 都放在 candidate 内，不放根层。顶层对象 kind 仅 fact/inference/candidate/unknown。T1 每批建议一场，使用 aliasPrefix；先暂存，最后单独 finalize。"),removeRefs:z.array(z.string()).max(50).optional(),summary:z.string().min(1).max(4000).optional(),
@@ -108,6 +108,19 @@ export function stageDefinition(stage:ScriptAnalysisStage,skill:DirectorTextSkil
                 if((stage==="T2"||stage==="T4")&&dispositions)throw Error("COVERAGE_PROGRAM_OWNED");
                 if(removeRefs?.length)d.candidate=removeScriptDraftRefs(d.candidate,removeRefs);
                 if(candidate)d.candidate=mergeScriptDraft(x.input.source,d.candidate,candidate);
+                if(stage==="T4"){
+                    // A function document explicitly scoped to one chapter/scene
+                    // binds only that object's functionRef, preserving all L1 fields.
+                    for(const a of candidate?.analysis??[]){
+                        const doc=a.document;
+                        if(doc?.method!=="scene_function")continue;
+                        const targets=doc.scope.filter(r=>!r.key&&[...(d.candidate.chapters??[]),...(d.candidate.scenes??[])].some(o=>o.ref===r.object));
+                        if(targets.length!==1||doc.scope.length!==1)throw Error("scene_function requires exactly one chapter or scene scope: "+a.ref);
+                        const target=[...(d.candidate.chapters??[]),...(d.candidate.scenes??[])].find(o=>o.ref===targets[0].object)!;
+                        if(target.functionRef&&target.functionRef!==a.ref)throw Error("function already bound: "+target.ref+" -> "+target.functionRef);
+                        target.functionRef=a.ref;
+                    }
+                }
                 if(summary!==undefined)d.summary=summary;
                 if(dispositions!==undefined)d.dispositions=dispositions;
                 if(impacts!==undefined)d.impacts=impacts;

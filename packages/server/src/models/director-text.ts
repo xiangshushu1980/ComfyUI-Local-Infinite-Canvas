@@ -1047,7 +1047,8 @@ export class DirectorTextRuns {
                 const thread=archiveThreadSchema.parse({...source,updatedAt:nextRecordUpdatedAt(source.updatedAt),items:[...source.items,{id:randomUUID(),role:"user",text:prompt,modelBoundary:{messages:source.messages.length,context:(source.contextMessages??source.messages).length,failed:true}},{id:randomUUID(),role:"error",text:"本轮未完成："+reason}]});
                 await this.storage.writeManagedChat(run.threadId,storedChatSyncRecord({key:run.threadId,value:thread}),baseline).catch(()=>{});
             }
-            await this.save({ ...run, status: signal.aborted ? "interrupted" : "failed", activity:signal.aborted?(signal.reason==="USER_STOPPED"?"用户已停止本轮":"执行已中断"):"执行失败，请查看原因",finishedAt: Date.now(), toolCalls: calls,error:reason });
+            Object.assign(run,{status:signal.aborted?"interrupted":"failed",activity:signal.aborted?(signal.reason==="USER_STOPPED"?"用户已停止本轮":"执行已中断"):"执行失败，请查看原因",finishedAt:Date.now(),toolCalls:calls,error:reason});
+            await this.save(run);
         }
     }
     async close() {
