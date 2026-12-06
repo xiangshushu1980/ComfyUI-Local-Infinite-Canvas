@@ -28,7 +28,7 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         chapters:[{ref:"NewC1",title:"fixture",function:"fixture",scenes:["NewS1"]}],
         scenes:[{ref:"NewS1",chapter:"NewC1",title:"fixture",location:"fixture",seconds:10,goal:"fixture",conflict:"fixture",turn:"fixture",inState:"fixture",outState:"fixture",continuity:"fixture",evidence:[{quote:text,start:0,end:text.length}]}],
         events:[{ref:"NewE1",kind:"fact",text:"fixture",scene:"NewS1",causes:[],evidence:[{quote:text,start:0,end:text.length}]}],reveal:[],gaps:[],analysis:[]};
-    let phase:"formal"|"missing"|"revision"|"noop"|"markdown"|"side"|"stop"|"resume"|"work"|"preference"|"adopt"|"adopt-patch"|"node"="formal",step=0,requests=0,connected=false;
+    let phase:"partial"|"formal"|"missing"|"revision"|"noop"|"markdown"|"side"|"stop"|"resume"|"work"|"preference"|"adopt"|"adopt-patch"|"node"="partial",step=0,requests=0,connected=false;
     let runs:DirectorTextRuns|undefined,service:DirectorRuntime|undefined;
     const presentCalls:unknown[]=[];
     const payloads:any[]=[];
@@ -37,9 +37,13 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         const payload=JSON.parse(Buffer.concat(chunks).toString());payloads.push(payload);
         const seq=++requests,index=step++;
         let name:string|undefined,args:unknown;
-        if(phase==="formal"){
+        if(phase==="partial"||phase==="formal"){
             if(index===0){name="script_source";args={ref:"S@1"};}
-            if(index===1||index===2){name="script_candidate_stage";args={candidate:(({role,domain,sourceRef,sourceSha,approved,...body})=>body)(candidate)};}
+            if(phase==="partial"&&index===1){name="script_candidate_stage";args={candidate:{overall:candidate.overall,chapters:candidate.chapters},finalize:false};}
+            if(phase==="formal"&&index===1){name="script_candidate_stage";args={readDraft:true};}
+            if(phase==="formal"&&index===2){name="script_candidate_stage";args={candidate:{scenes:[{...candidate.scenes[0],evidence:[{quote:"不存在"}]}]},finalize:false};}
+            if(phase==="formal"&&index===3){name="script_candidate_stage";args={candidate:{scenes:candidate.scenes,events:candidate.events},finalize:false};}
+            if(phase==="formal"&&index===4){name="script_candidate_stage";args={candidate:{reveal:[],gaps:[],analysis:[]},finalize:true};}
         }else if((phase==="revision"||phase==="noop")&&index===0){
             name="script_candidate_revise";args={expectedKnowledge:phase==="noop"?"N@2":"N@1",patches:[{kind:"overall",changes:{theme:"revised"}}]};
         }
@@ -94,6 +98,15 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         service=new DirectorRuntime(join(root,"story"),scope,"python3",undefined,{professionalText:nativeTextExecutor(hostUrl)});
         service.initialize();const source=service.importScriptSource(text);
         const cmd={commandId:"formal",groupId,model:"gpt-6-luna" as const,sourceSha:source.sha256,expectedKnowledge:null};
+        const partial=service.startScriptAnalysis({...cmd,commandId:"partial"});
+        await until(async()=>service!.snapshot().tasks.find(t=>t.id===partial.tasks[0].id&&t.status==="failed"));
+        const failed=await runs.read(canvasId,professionalMainThreadId(canvasId,"script"));
+        assert.equal(failed.error,"SCRIPT_DELIVERY_MISSING");assert.ok(failed.scriptDraft?.candidate.overall);
+        assert.equal(failed.scriptDraft?.candidate.scenes,undefined);assert.ok(failed.diagnostics?.text);
+        assert.equal(failed.usage?.steps.length,3);
+        assert.equal(service.latestScriptCandidate(),null);
+        assert.equal((await storage.read<ArchiveThread>("chats",professionalMainThreadId(canvasId,"script"))),null);
+        phase="formal";step=0;requests=0;payloads.length=0;
         const job=service.startScriptAnalysis(cmd);
         const committed=await until(async()=>{const snap=service!.snapshot();if(snap.fault)throw Error(snap.fault);const r=service!.scriptReceipt(String(job.tasks[0].id));if(r.status==="failed")throw Error(JSON.stringify(await runs!.read(canvasId,professionalMainThreadId(canvasId,"script"))));return r.status==="committed"?r:undefined;});
         assert.equal(committed.ref,"N@1");
@@ -105,7 +118,9 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         const threadId=professionalMainThreadId(canvasId,"script");
         const archived=(await storage.read<ArchiveThread>("chats",threadId))!.value!;
         assert.match(archived.items.at(-1)!.text,/核对工具回执/);
-        assert.equal(archived.items.filter(i=>i.toolName==="script_candidate_stage").length,2);
+        assert.ok(archived.items.some(i=>i.toolName==="script_candidate_stage"&&i.status==="failed"));
+        assert.equal(service.readScriptCandidate("N@1")?.candidate.scenes[0].seconds,undefined);
+        assert.equal(archived.items.filter(i=>i.toolName==="script_candidate_stage").length,4);
         assert.match((await runs.listAgents(canvasId))[0].activity!,/已保存 N@1.*待呈现/);
         assert.equal(presentCalls.length,0);
         connected=true;

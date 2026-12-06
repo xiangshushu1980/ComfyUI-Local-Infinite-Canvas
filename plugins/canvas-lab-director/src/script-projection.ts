@@ -6,7 +6,7 @@ type Knowledge={
     sourceSha?:string;
     overall:{story:string;theme:string;arc:string;structure:string;reveal:string};
     chapters:{ref:string;title:string;function:string;scenes:string[]}[];
-    scenes:{ref:string;chapter:string;title:string;location:string;seconds:number;goal:string;conflict:string;turn:string;inState:string;outState:string;continuity:string;evidence:{quote:string;start:number;end:number}[]}[];
+    scenes:{ref:string;chapter:string;title:string;location:string;seconds?:number;storyTime?:string;eventDuration?:string;narrativeMode?:string;goal:string;conflict:string;turn:string;inState:string;outState:string;continuity:string;evidence:{quote:string;start:number;end:number}[]}[];
     events:{ref:string;kind:string;text:string;scene:string;causes:string[]}[];
     reveal:{ref:string;kind:string;text:string;scene:string}[];
     gaps:{ref:string;kind:string;text:string}[];
@@ -49,8 +49,9 @@ export function scriptSemanticTerms(knowledge:Knowledge,hints:SemanticTerm[]=[])
  const k=knowledge.candidate,terms:SemanticTerm[]=[...hints];
  for(const sc of k.scenes){
   for(const loc of [sc.location,...sc.location.split(/[，、,；;]/).map(s=>s.trim())])if(loc)terms.push({kind:"location",text:loc});
-  const time=sceneSourceTime(sc.evidence);if(time)terms.push({kind:"time",text:time});
-  terms.push({kind:"time",text:sc.seconds+" 秒"},{kind:"time",text:sc.seconds+"秒"});
+  const time=sc.storyTime??sceneSourceTime(sc.evidence);if(time&&time!=="未知")terms.push({kind:"time",text:time});
+  if(sc.eventDuration&&sc.eventDuration!=="未知")terms.push({kind:"time",text:sc.eventDuration});
+  if(sc.seconds!==undefined)terms.push({kind:"time",text:sc.seconds+" 秒"},{kind:"time",text:sc.seconds+"秒"});
  }
  for(const e of k.events)terms.push({kind:"event",text:e.ref});
  return [...new Map(terms.filter(t=>t.text.trim()&&t.text.length<=100).map(t=>[t.kind+":"+t.text,t])).values()];
@@ -114,8 +115,8 @@ export function projectScript(snapshot:CanvasSnapshot,sourceNodeId:string,knowle
         let sceneY=chapter.y;
         ch.scenes.forEach((ref,j)=>{
             const s=k.scenes.find(v=>v.ref===ref);if(!s)throw Error("场次引用缺失");
-            const sceneTime=sceneSourceTime(s.evidence);
-            const header=["**地点：** "+s.location,...(sceneTime?["**时间：** "+sceneTime]:[]),"**时长：** "+s.seconds+" 秒"].join("\n\n");
+            const sceneTime=s.storyTime??sceneSourceTime(s.evidence);
+            const header=["**地点：** "+s.location,...(sceneTime?["**时间：** "+sceneTime]:[]),...(s.eventDuration?["**事件持续时间：** "+s.eventDuration]:[]),...(s.seconds!==undefined?["**原有播放时长约束：** "+s.seconds+" 秒"]:[]),...(s.narrativeMode?["**叙事类型：** "+({present:"当前",memory:"回忆",reported:"转述",hypothetical:"假设",unknown:"未知"} as Record<string,string>)[s.narrativeMode]]:[])].join("\n\n");
             card(ref,knowledge.objectVersions?.[ref]?s.title:ref+" · "+s.title+" · "+knowledge.ref,["# "+s.title,header,"**转折：** "+s.turn.slice(0,240),"## 关键事件",claims(k.events.filter(e=>e.scene===ref)).slice(0,400),"详情中查看正文与原文依据。"].join("\n\n"),chapter.x+chapter.width+120,sceneY,["# "+s.title,knowledge.objectVersions?.[ref]?header:header+"\n\n"+knowledge.ref,"## 目标与冲突",s.goal,s.conflict,"## 转折及状态",s.turn,"进入："+s.inState,"离开："+s.outState,"承接："+s.continuity,"## 事件与因果",claims(k.events.filter(e=>e.scene===ref)),...k.events.filter(e=>e.scene===ref&&e.causes.length).map(e=>e.ref+" 关联："+e.causes.join("、")),"## 揭示",claims(k.reveal.filter(e=>e.scene===ref)),"## 原文依据 S@1",...s.evidence.map(a=>"> "+a.quote+"\n\n范围 "+a.start+"–"+a.end)].join("\n\n"),key(ch.ref));
             const scene=placed.get(key(ref));
             sceneY=(scene?.y??sceneY)+(scene?.height??350)+70;

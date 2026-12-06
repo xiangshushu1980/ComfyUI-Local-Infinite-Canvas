@@ -11,7 +11,7 @@ import type { CanvasSession } from "../canvas/session.js";
 import { createOpenAI } from "@ai-sdk/openai";
 import { professionalUsage } from "./professional-usage.js";
 import { z } from "zod";
-import { scriptCandidateSchema, bindScriptCandidate, applyScriptPatch, scriptCandidateInput, scriptPatchSchema, scriptObjectView } from "../../../ai-director/src/director-domain/script-knowledge.js";
+import { scriptCandidateSchema, applyScriptPatch, scriptCandidatePartInput, scriptPatchModelSchema, resolveScriptPatches, mergeScriptDraft, removeScriptDraftRefs, finalizeScriptDraft, scriptDraftDirectory, type ScriptDraft, scriptObjectView } from "../../../ai-director/src/director-domain/script-knowledge.js";
 import {scriptObjectVersionRef} from "../../../ai-director/src/director-domain/script-object-revisions.js";
 import { documentCommit, workCommit, creativeDecisionInput, knowledgeRef, knowledgeSource } from "../../../ai-director/src/director-domain/knowledge-documents.js";
 import { archiveThreadSchema, type ArchiveThread } from "@infinite-canvas/shared/chat";
@@ -97,6 +97,9 @@ type Run = Omit<Input, "prompt" | "role" | "scriptSource"> & {
     deliveryTaskId?:string;
     revisionTaskId?:string;
     stagedScript?: {candidate:unknown;sha256:string;execution:NonNullable<Input["execution"]>};
+    scriptDraft?: {candidate:ScriptDraft;sha256:string};
+    diagnostics?: {text:string;tools:LiveItem[];finishReason?:string};
+
 };
 export class DirectorTextError extends Error {}
 function reject(code: string): never { throw new DirectorTextError(code); }
@@ -133,8 +136,7 @@ export function inheritedProfessionalInputs(
                 v.sha256 === skill.sha256 && v.markdown === skill.markdown)
                 add("SKILL.md", skill.sha256);
             if (role === "script" && scriptSource && part.toolName === "script_source" &&
-                typeof v.ref==="string" && internalKnowledgeRef(v.ref) === scriptSource.ref && v.sha256 === scriptSource.sha256 &&
-                v.text === scriptSource.text) {
+                typeof v.ref==="string" && internalKnowledgeRef(v.ref) === scriptSource.ref && v.sha256 === scriptSource.sha256) {
                 // The original line-offset evidence must be present too.
                 let start = 0;
                 const lines = scriptSource.text.split("\n").map(quote => {
@@ -143,7 +145,9 @@ export function inheritedProfessionalInputs(
                 });
                 const schema = z.array(z.object({quote:z.string(),start:z.number(),end:z.number()}).strict());
                 const parsed = schema.safeParse(v.lines);
-                if (parsed.success && JSON.stringify(parsed.data) === JSON.stringify(lines))
+                const numbered=scriptSource.text.split("\n").map((quote,i)=>({line:i+1,quote}));
+                if ((v.text===scriptSource.text&&parsed.success&&JSON.stringify(parsed.data)===JSON.stringify(lines))||
+                    JSON.stringify(v.lines)===JSON.stringify(numbered))
                     add(scriptSource.ref, scriptSource.sha256);
             }
         }
@@ -231,7 +235,13 @@ export class DirectorTextRuns {
             const r=row.value as Run|null;
             if(!r||row.key!==key(r.threadId)||r.projectId!==projectId||!r.role)return [];
             const live=this.live.get(r.threadId);
-            return [{...r,activity:live?.activity??r.activity,liveItems:live?.items??[],operationTargets:live?.targets??[],focusTarget:live?.focusTarget,canStop:r.status==="running"&&!!live&&!live.commitInProgress&&!live.stopping}];
+            const {diagnostics,scriptDraft,...publicRun}=r;
+            const failureItems=diagnostics&&(r.status==="failed"||r.status==="interrupted")?[
+                {id:r.runId+"-diagnostic",role:"notice" as const,text:"上次分析未提交。以下是保留的工具调用与模型回复，不代表正式知识。"},
+                ...diagnostics.tools.map(item=>({...item,status:item.status==="running"?"failed" as const:item.status})),
+                ...(diagnostics.text?[{id:r.runId+"-reply",role:"assistant" as const,text:diagnostics.text}]:[]),
+            ]:undefined;
+            return [{...publicRun,activity:live?.activity??r.activity,liveItems:live?.items??[],failureItems,operationTargets:live?.targets??[],focusTarget:live?.focusTarget,canStop:r.status==="running"&&!!live&&!live.commitInProgress&&!live.stopping}];
         }).sort((a,b)=>Number(!!a.parentThreadId)-Number(!!b.parentThreadId)||a.startedAt-b.startedAt);
         // Presentation is driven by committed business versions, not by a
         // particular chat or task. Polling already exists for NPC state.
@@ -603,8 +613,8 @@ export class DirectorTextRuns {
         if (existing) {
             // Explicit new script task may recover a failed first run with no committed chat.
             // Do not replay interrupted or partially archived runs, or change role/model.
-            const recoverable=existing.status==="failed"||(existing.status==="interrupted"&&(existing.error==="USER_STOPPED"||(existing.error==="HOST_RESTARTED"&&!!current?.value?.activeBranch)));
-            const explicitInteractiveRecovery=recoverable&&!!current?.value&&(!!input.interactive||(!existing.parentThreadId&&!!taskId&&taskId!==existing.taskId&&(!!existing.interactive||(role==="script"&&!!input.scriptSource&&existing.error==="USER_STOPPED"))));
+            const recoverable=existing.status==="failed"||(existing.status==="interrupted"&&(existing.error==="USER_STOPPED"||(existing.error==="HOST_RESTARTED"&&(!!current?.value?.activeBranch||!!existing.scriptDraft))));
+            const explicitInteractiveRecovery=recoverable&&!!current?.value&&(!!input.interactive||(!existing.parentThreadId&&!!taskId&&taskId!==existing.taskId&&(!!existing.interactive||!!input.execution||(role==="script"&&!!input.scriptSource&&existing.error==="USER_STOPPED"))));
             const idle=existing.status==="idle"&&!!current?.value;
             const emptyFailedScript = role === "script" && !!input.scriptSource && !!taskId &&
                 recoverable && !current?.value && !existing.parentThreadId &&
@@ -645,6 +655,13 @@ export class DirectorTextRuns {
         const reusedInputs = inheritedProfessionalInputs(source?.contextMessages ?? source?.messages ?? [], role, skill, input.scriptSource);
         const run: Run = { projectId, threadId, runId, groupId, model, parentThreadId: parentThreadId ?? existing?.parentThreadId,
             expectedRunId, role, taskId, deliveryTaskId:input.execution?taskId:existing?.deliveryTaskId??(existing?.execution?existing.taskId:undefined),revisionTaskId:input.execution?undefined:existing?.revisionTaskId, execution:input.execution, skillSha: skill.sha256, fingerprint, forkRevision, inheritedPrefix:inherited, nodeTalk:existing?.nodeTalk, reusedInputs, interactive:input.interactive,allowCanvas:input.allowCanvas,title:existing?.title,status: "running", activity:input.interactive?"正在处理你的消息":"正在执行专业分析",startedAt: Date.now() };
+        // Reuse only a failed formal draft with exactly the same authority/source/parent.
+        if(input.execution&&existing?.execution&&existing.scriptDraft&&(existing.status==="failed"||existing.status==="interrupted")&&
+            existing.execution.projectId===input.execution.projectId&&existing.execution.canvasId===input.execution.canvasId&&
+            existing.execution.sourceSha===input.execution.sourceSha&&existing.execution.expectedParent===input.execution.expectedParent&&
+            existing.scriptDraft.sha256===hash(JSON.stringify(existing.scriptDraft.candidate))){
+            run.scriptDraft=structuredClone(existing.scriptDraft);
+        }
         run.baseConfigHash=await this.identifyConfig(run,skill);
         if(existing?.baseConfigHash&&existing.baseConfigHash!==run.baseConfigHash)run.previousBaseConfigHash=existing.baseConfigHash;
         if(input.edit&&source){
@@ -746,7 +763,7 @@ export class DirectorTextRuns {
                     return {status:"committed",ref:publicKnowledgeRef(result.ref)};
                 }}),
                 ...(run.role==="script"?{
-                    candidate_apply:tool({description:"仅当本轮用户明确采用某一精确 CP 版本或明确授权你决定时调用。普通偏好不是决定。先按需读取候选、当前 N 和目标，核对过期依据，重大语义变化询问。authorization 必须逐字复制整条当前用户消息；明确 direction 与 rationale，target 为当前 N 对象。无需修改 N 则 patches=[]；不得把改编、导演表演当原文事实。真实回执才代表生效。",inputSchema:creativeDecisionInput.omit({candidateSha:true,sourceSha:true,threadId:true,runId:true}).extend({candidateRef:z.string().regex(/^(?:CP-[1-9][0-9]*@[1-9][0-9]*|CP[1-9][0-9]*\.v[1-9][0-9]*)$/),patches:z.array(scriptPatchSchema).max(50)}),providerOptions:namespace,execute:async({patches,...input})=>{
+                    candidate_apply:tool({description:"仅当本轮用户明确采用某一精确 CP 版本或明确授权你决定时调用。普通偏好不是决定。先按需读取候选、当前 N 和目标，核对过期依据，重大语义变化询问。authorization 必须逐字复制整条当前用户消息；明确 direction 与 rationale，target 为当前 N 对象。无需修改 N 则 patches=[]；不得把改编、导演表演当原文事实。真实回执才代表生效。",inputSchema:creativeDecisionInput.omit({candidateSha:true,sourceSha:true,threadId:true,runId:true}).extend({candidateRef:z.string().regex(/^(?:CP-[1-9][0-9]*@[1-9][0-9]*|CP[1-9][0-9]*\.v[1-9][0-9]*)$/),patches:z.array(scriptPatchModelSchema).max(50)}),providerOptions:namespace,execute:async({patches,...input})=>{
                         await this.mainWrite(run,signal);
                         if(!scriptSource)throw Error("script source unavailable");
                         if(!explicitCreativeAuthorization(prompt,input.authorization))throw Error("本轮尚无明确创作采用/授权；请澄清后再应用");
@@ -760,7 +777,7 @@ export class DirectorTextRuns {
                         const base=await this.knowledgeRead(run.projectId,input.expectedKnowledge);
                         if(base.status!=="available")throw Error("knowledge parent unavailable");
                         const old=scriptCandidateSchema.parse((base.result as {body:unknown}).body);
-                        const valid=patches.length?applyScriptPatch({projectId:"bound",canvasId:run.projectId,...scriptSource},old,patches):old;
+                        const valid=patches.length?applyScriptPatch({projectId:"bound",canvasId:run.projectId,...scriptSource},old,resolveScriptPatches({projectId:"bound",canvasId:run.projectId,...scriptSource},patches)):old;
                         const decision={...input,candidateSha:cp.sha256,sourceSha:scriptSource.sha256,threadId:run.threadId,runId:run.runId};
                         await this.mainWrite(run,signal);
                         if(progress)progress.commitInProgress=true;
@@ -784,12 +801,12 @@ export class DirectorTextRuns {
                             return {status:"pending"};
                         }finally{if(progress)progress.commitInProgress=false;}
                     }}),
-                    script_candidate_revise:tool({description:"主会话发现当前 N 中有原文证据能确定的错误或遗漏时必须使用本工具实际修正，核对型问题也适用，无需另请用户批准保存（明确仅讨论除外）；明确采用候选须使用 candidate_apply，不以本工具替代创作决定；不得改变原作事实、作者约束或已生效创作决定。普通问答无有效变化不提交。提供当前内部提交父版及对象级局部 patches；增删用 add/remove（新增 New 临时别名），移动/重组同时更新场次 chapter 及各章 scenes 顺序，章节顺序用 chapter_order；事件/揭示/因果必须完整处理。保持仍代表同一业务对象的原短号；不要重建未变化对象；拆分、合并新增对象通过 derivedFrom 列出同类型原身份，保留已有对象的派生记录。程序原子验证并保存；返回确定性提交状态。",inputSchema:z.object({expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/),patches:z.array(scriptPatchSchema).min(1).max(50)}).strict(),providerOptions:namespace,execute:async({expectedKnowledge,patches})=>{
+                    script_candidate_revise:tool({description:"主会话发现当前 N 中有原文证据能确定的错误或遗漏时必须使用本工具实际修正，核对型问题也适用，无需另请用户批准保存（明确仅讨论除外）；明确采用候选须使用 candidate_apply，不以本工具替代创作决定；不得改变原作事实、作者约束或已生效创作决定。普通问答无有效变化不提交。提供当前内部提交父版及对象级局部 patches；增删用 add/remove（新增 New 临时别名），移动/重组同时更新场次 chapter 及各章 scenes 顺序，章节顺序用 chapter_order；事件/揭示/因果必须完整处理。保持仍代表同一业务对象的原短号；不要重建未变化对象；拆分、合并新增对象通过 derivedFrom 列出同类型原身份，保留已有对象的派生记录。程序原子验证并保存；返回确定性提交状态。",inputSchema:z.object({expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/),patches:z.array(scriptPatchModelSchema).min(1).max(50)}).strict(),providerOptions:namespace,execute:async({expectedKnowledge,patches})=>{
                         await this.mainWrite(run,signal);
                         if(!scriptSource)throw Error("script source unavailable");
                         const base=await this.knowledgeRead(run.projectId,expectedKnowledge);
                         if(base.status!=="available")throw Error("knowledge parent unavailable");
-                        const valid=applyScriptPatch({projectId:"bound",canvasId:run.projectId,...scriptSource},(base.result as {body:unknown}).body,patches);
+                        const valid=applyScriptPatch({projectId:"bound",canvasId:run.projectId,...scriptSource},(base.result as {body:unknown}).body,resolveScriptPatches({projectId:"bound",canvasId:run.projectId,...scriptSource},patches));
                         const latest=await this.directorRead(run.projectId,"script/latest") as {ref?:string}|null;
                         if(latest?.ref!==expectedKnowledge)throw Error("父版已变化，请重新读取最新版本");
                         if(JSON.stringify(valid)===JSON.stringify(scriptCandidateSchema.parse((base.result as {body:unknown}).body)))return {status:"unchanged",ref:expectedKnowledge};
@@ -821,30 +838,48 @@ export class DirectorTextRuns {
             script_present:tool({description:"用户要求呈现/刷新专业知识节点时调用。省略 ref 即最新剧本；N@版本或 MD-文档@版本查看历史，MD-文档名刷新最新文档；scope related 补齐关联节点，existing 更新已呈现节点。程序化执行，不分析或修改知识。",inputSchema:z.object({ref:z.string().regex(/^(?:N@[1-9][0-9]*|(?:MD|WK|CP)-[A-Za-z0-9_-]{1,80}(?:@[1-9][0-9]*)?|(?:MD|WK|CP)[1-9][0-9]*(?:\.v[1-9][0-9]*)?)$/).optional(),scope:z.enum(["existing","related"]).optional()}),providerOptions:namespace,execute:async({ref,scope})=>{const r=await this.present(run.projectId,ref?internalDocumentId(internalKnowledgeRef(ref)):undefined,undefined,"manual",signal,scope);track(r.nodeIds??[],false);return {status:r.status,ref:r.ref,ops:r.ops};}}),
         }:{};
         return {
-            instructions: "你是当前作品的" + config.title + "（" + config.domain + "）。自动接续当前专业会话。当前角色专业 Skill 已由宿主直接载入，不要调用 Skill 工具重新读取；仅当用户明确要求查看 Skill 时调用。已有原文工具结果时直接使用，缺失或版本变化时才读取。正式任务只暂存；"+(run.role==="script"?"交互主会话发现当前 N 有证据明确的专业错误或遗漏时必须用 script_candidate_revise 实际修正（包括用户要求核对时），无需另请保存授权，明确仅讨论除外；无有效变化的普通讨论不写；创作探索与生效决定分离，不擅改原作、作者约束或创作决定。主动发现问题、解释依据与反证、给出建议，关键不确定时询问。":"交互主会话仅在用户明确要求保存或修订时使用受控专业提交工具。")+"交互会话默认主会话；历史尾部出现【会话运行模式】Side Talk 标记时，严格按 Side Talk 工作，不调用主会话专属写工具。Side Talk 不写权威知识。工具返回未确认、暂存或待处理时不得声称已保存。当前作品已由宿主绑定。" + (skill.agentsMarkdown?"\n"+skill.agentsMarkdown:"") + "\n【当前角色专业 Skill】\n"+skill.markdown + (run.interactive?"\n自然地与用户聊天；初始化信息是快照，工作进度和知识按需查询。用户消息 @node:ID 是当前画布普通节点引用，按 ID（若有百分号编码先 URI 解码）调用 canvas_get_nodes 读取；不能用知识库工具解析普通节点，不猜不存在的节点。用户消息 @SC3.v2 等是独立对象的精确版本（调用 knowledge_read 时去掉开头 @）；所有业务引用使用单 @ 加类型短号及 .v版本，如 @S.v1、@WK1.v2、@CP1.v1；CD1 为不可变决定，内部 N@提交号只用于事务父版；不得混淆对象版本与快照版本。历史只读，修订前重新查询最新父版，冲突请说明。"+"仅按用户明确要求创建独立文本草稿、调整画布布局、按明确节点 ID 删除画布视图或呈现已保存成果；普通讨论无有效专业修订不修改权威数据，发现当前 N 明确事实性错误则主会话提交修正；剧本 Agent 可自主创建独立持久工作/候选，使用 professional_work_save，不用临时画布草稿代替。明确采用候选时主会话使用 candidate_apply，固定可见版本；偏好不采用。Side Talk 仅可把精确引用、目标及必要依据转交主会话，不能应用。":(run.execution?"\n本次正式剧本任务必须调用 script_candidate_stage 提交完整结构化 N 候选。该工具只暂存；最终是否保存以系统回执为准。完成后用自然语言汇报，不要输出机器 JSON 代替工具交付。":"\n仅完成本次正式专业任务，遵守输出契约。")),
+            instructions: "你是当前作品的" + config.title + "（" + config.domain + "）。自动接续当前专业会话。当前角色专业 Skill 已由宿主直接载入，不要调用 Skill 工具重新读取；仅当用户明确要求查看 Skill 时调用。已有原文工具结果时直接使用，缺失或版本变化时才读取。正式任务只暂存；"+(run.role==="script"?"交互主会话发现当前 N 有证据明确的专业错误或遗漏时必须用 script_candidate_revise 实际修正（包括用户要求核对时），无需另请保存授权，明确仅讨论除外；无有效变化的普通讨论不写；创作探索与生效决定分离，不擅改原作、作者约束或创作决定。主动发现问题、解释依据与反证、给出建议，关键不确定时询问。":"交互主会话仅在用户明确要求保存或修订时使用受控专业提交工具。")+"交互会话默认主会话；历史尾部出现【会话运行模式】Side Talk 标记时，严格按 Side Talk 工作，不调用主会话专属写工具。Side Talk 不写权威知识。工具返回未确认、暂存或待处理时不得声称已保存。当前作品已由宿主绑定。" + (skill.agentsMarkdown?"\n"+skill.agentsMarkdown:"") + "\n【当前角色专业 Skill】\n"+skill.markdown + (run.interactive?"\n自然地与用户聊天；初始化信息是快照，工作进度和知识按需查询。用户消息 @node:ID 是当前画布普通节点引用，按 ID（若有百分号编码先 URI 解码）调用 canvas_get_nodes 读取；不能用知识库工具解析普通节点，不猜不存在的节点。用户消息 @SC3.v2 等是独立对象的精确版本（调用 knowledge_read 时去掉开头 @）；所有业务引用使用单 @ 加类型短号及 .v版本，如 @S.v1、@WK1.v2、@CP1.v1；CD1 为不可变决定，内部 N@提交号只用于事务父版；不得混淆对象版本与快照版本。历史只读，修订前重新查询最新父版，冲突请说明。"+"仅按用户明确要求创建独立文本草稿、调整画布布局、按明确节点 ID 删除画布视图或呈现已保存成果；普通讨论无有效专业修订不修改权威数据，发现当前 N 明确事实性错误则主会话提交修正；剧本 Agent 可自主创建独立持久工作/候选，使用 professional_work_save，不用临时画布草稿代替。明确采用候选时主会话使用 candidate_apply，固定可见版本；偏好不采用。Side Talk 仅可把精确引用、目标及必要依据转交主会话，不能应用。":(run.execution?"\n本次正式剧本任务直接分析小说，调用 script_candidate_stage 分批暂存结构化 N；先 finalize=false 增量提交，最后 finalize=true 完整校验。可用 readDraft=true 查询暂存。该工具只暂存；最终是否保存以系统回执为准。完成后用自然语言汇报，不要输出机器 JSON 代替工具交付。":"\n仅完成本次正式专业任务，遵守输出契约。")),
             tools: { [config.skillTool]: tool({
                 description: "当前角色 Skill 已由宿主自动载入。仅在用户明确要求查看该 Skill 时读取；不要作为初始化步骤调用。",
                 inputSchema: z.object({ file: z.literal("SKILL.md") }),
                 providerOptions: { openai: { namespace: { name: "canvas_1", description: "Current canvas tools" } } },
                 execute: async ({file}) => { signal.throwIfAborted(); calls.push({file, sha256: skill.sha256}); return {file, ...skill}; },
         }), ...(run.role==="script"?{script_source:tool({
-                description:"读取当前任务冻结的 S.v1 原文和精确行范围。只读，不改变业务数据。",
+                description:"读取当前任务冻结的 S.v1 原文（按从1计数的行号排列，每行 quote 为原文）。只读，不改变业务数据。",
                 inputSchema:z.object({ref:z.enum(["S.v1","S@1"])}),
                 providerOptions: { openai: { namespace: { name: "canvas_1", description: "Current canvas tools" } } },
                 execute:async()=>{signal.throwIfAborted();if(!scriptSource)throw Error("script source unavailable");calls.push({file:"S@1",sha256:scriptSource.sha256});
-                    let start=0;const lines=scriptSource.text.split("\n").map(quote=>{const line={quote,start,end:start+quote.length};start=line.end+1;return line;});
-                    return {...scriptSource,ref:publicKnowledgeRef(scriptSource.ref),lines};}
+                    const lines=scriptSource.text.split("\n").map((quote,i)=>({line:i+1,quote}));
+                    return {ref:publicKnowledgeRef(scriptSource.ref),sha256:scriptSource.sha256,lines};}
             })}:{}), ...(run.execution?{script_candidate_stage:tool({
-                description:"提交本次正式运行的 N 结构化候选。只校验并暂存，绝不发布；必须含完整 Script 候选结构，工具回执表示已暂存而非已保存。",
-                inputSchema:z.object({candidate:scriptCandidateInput}).strict(),providerOptions:namespace,
-                execute:async({candidate})=>{
+                description:"分批暂存小说 N 专业对象。candidate 可只含本批集合，同 ref 替换、其他保留；每批 finalize=false，最后 finalize=true（可不带 candidate）。空集合用 [] 明确提交。证据只提供 quote，重复时加 1-based line。readDraft=true 读取已有暂存。removeRefs 可删除尚未最终校验的错误临时引用。暂存不是正式保存。",
+                inputSchema:z.object({candidate:scriptCandidatePartInput.optional(),finalize:z.boolean().optional(),readDraft:z.boolean().optional(),removeRefs:z.array(z.string().regex(/^[A-Za-z][A-Za-z0-9.]*$/)).max(50).optional()}).strict(),providerOptions:namespace,
+                execute:async({candidate,finalize,readDraft,removeRefs})=>{
                     signal.throwIfAborted();
                     if(run.role!=="script"||!run.execution||!scriptSource)throw Error("script execution binding missing");
-                    const validated=bindScriptCandidate({projectId:run.execution.projectId,canvasId:run.projectId,...scriptSource},candidate);
-                    const staged={candidate:validated,sha256:hash(JSON.stringify(validated)),execution:run.execution};
-                    if(run.stagedScript&&(run.stagedScript.sha256!==staged.sha256||JSON.stringify(run.stagedScript.execution)!==JSON.stringify(staged.execution)))throw Error("staged candidate conflict");
-                    run.stagedScript=staged;calls.push({file:"script_candidate_stage",sha256:staged.sha256});await this.save(run);
-                    return {status:"staged",committed:false};
+                    const source={projectId:run.execution.projectId,canvasId:run.projectId,...scriptSource};
+                    const directory=()=>scriptDraftDirectory(run.scriptDraft?.candidate??{});
+                    if(readDraft)return {status:"draft",committed:false,directory:directory(),candidate:run.scriptDraft?.candidate??{}};
+                    try{
+                        if(candidate||removeRefs?.length){
+                            const base=removeRefs?.length?removeScriptDraftRefs(run.scriptDraft?.candidate??{},removeRefs):run.scriptDraft?.candidate;
+                            const merged=mergeScriptDraft(source,base,candidate??{});
+                            const sha256=hash(JSON.stringify(merged));
+                            if(run.stagedScript&&sha256!==run.scriptDraft?.sha256)throw Error("staged candidate conflict");
+                            run.scriptDraft={candidate:merged,sha256};await this.save(run);
+                        }
+                        // Complete legacy callers may omit finalize; new agents explicitly finalize.
+                        const complete=Object.values(directory()).every(v=>v!==null&&v!==false);
+                        if(!(finalize===true||finalize===undefined&&complete))return {status:"partial",committed:false,directory:directory()};
+                        const validated=finalizeScriptDraft(source,run.scriptDraft?.candidate??{});
+                        const staged={candidate:validated,sha256:hash(JSON.stringify(validated)),execution:run.execution};
+                        if(run.stagedScript&&(run.stagedScript.sha256!==staged.sha256||JSON.stringify(run.stagedScript.execution)!==JSON.stringify(staged.execution)))throw Error("staged candidate conflict");
+                        run.stagedScript=staged;calls.push({file:"script_candidate_stage",sha256:staged.sha256});await this.save(run);
+                        return {status:"staged",committed:false};
+                    }catch(e){
+                        const errors=e instanceof z.ZodError?e.issues.map(i=>({path:i.path.join("."),message:i.message})): [{path:"candidate",message:e instanceof Error?e.message.slice(0,600):"VALIDATION_FAILED"}];
+                        return {status:"invalid",committed:false,errors,directory:directory()};
+                    }
                 }
             })}:{}), ...knowledgeTools, ...interactiveTools },
         };
@@ -853,7 +888,7 @@ export class DirectorTextRuns {
         const calls: NonNullable<Run["toolCalls"]> = [];
         const config = professionalRoles[run.role];
         try {
-            const user = { role: "user" as const, content: prompt };
+            const user = { role: "user" as const, content: prompt+(run.scriptDraft?"\n上次失败运行的有效暂存已恢复。先调用 script_candidate_stage(readDraft=true) 查看，补齐或纠错后 finalize=true，不重复已完成分析。":"") };
             const inherited=source?.contextMessages??source?.messages??[];
             const initialized=inherited.some(m=>m.role==="user"&&typeof m.content==="string"&&m.content.startsWith(initPrefix));
             const seed=run.interactive&&!initialized?[{role:"user" as const,content:initPrefix+"\n"+JSON.stringify(await this.contextSummary(run.projectId,run.role))}]:[];
@@ -874,10 +909,17 @@ export class DirectorTextRuns {
                 ...definition,
                 providerOptions: { openai: { store: false, forceReasoning: true, systemMessageMode: "developer", reasoningEffort: "medium", reasoningSummary: "detailed" } },
                 include: {requestBody:true},
-                stopWhen: stepCountIs(run.interactive?12:scriptSource?8:4), toolCallConcurrency: 1, maxRetries: 0, onError: () => {},
+                stopWhen: stepCountIs(run.interactive?12:scriptSource?16:4), toolCallConcurrency: 1, maxRetries: 0, onError: () => {},
             });
             const result = await agent.stream({ messages: context as ModelMessage[], abortSignal: AbortSignal.any([signal, AbortSignal.timeout(scriptSource||run.interactive ? 300000 : 120000)]) });
             let streamed="";
+            const persistDiagnostic=async()=>{
+                if(run.execution){
+                    run.diagnostics={text:streamed,tools:structuredClone(liveTools)};
+                    run.toolCalls=[...calls];
+                    await this.save(run);
+                }
+            };
             for await (const event of result.fullStream) {
                 if(event.type==="error")throw event.error;
                 if(event.type==="tool-call"){
@@ -886,16 +928,19 @@ export class DirectorTextRuns {
                     if(progress){progress.items.push(item);progress.activity=({script_skill:"读取专业方法",script_source:"核对剧本原文",knowledge_catalog:"查询知识目录",knowledge_read:"读取专业资料",script_candidate_stage:"校验并暂存剧本分析",script_candidate_revise:"修订并提交剧本成果",knowledge_document_save:"保存专业文档",professional_work_save:"保存专业工作成果",candidate_apply:"应用创作决定",creative_decision_read:"读取创作决定",script_present:"呈现已保存成果"} as Record<string,string>)[event.toolName]??("正在调用 "+event.toolName);track(operationTargets(event.toolName,event.input));}
                 }else if(event.type==="tool-result"){
                     const item=liveTools.find(x=>x.id===event.toolCallId);
-                    if(item){item.status="done";const encoded=JSON.stringify(event.output);item.toolOutput=encoded&&encoded.length>16000?{truncated:true,preview:encoded.slice(0,16000)}:event.output;}
+                    if(item){item.status=event.output&&typeof event.output==="object"&&"status" in event.output&&event.output.status==="invalid"?"failed":"done";const encoded=JSON.stringify(event.output);item.toolOutput=encoded&&encoded.length>16000?{truncated:true,preview:encoded.slice(0,16000)}:event.output;}
                     if(progress){progress.activity="正在分析工具返回";track(operationResultTargets(event.toolName,event.output),false);}
+                    await persistDiagnostic();
                 }else if(event.type==="tool-error"){
                     const item=liveTools.find(x=>x.id===event.toolCallId);
-                    if(item){item.status="failed";item.text="工具调用失败："+event.toolName;}
+                    if(item){item.status="failed";item.text="工具调用失败："+event.toolName;item.toolOutput={error:event.error instanceof z.ZodError?event.error.issues.map(i=>({path:i.path.join("."),message:i.message})):event.error instanceof Error?event.error.name:"TOOL_ERROR"};}
                     if(progress)progress.activity="工具调用失败，正在处理";
+                    await persistDiagnostic();
                 }else if(event.type==="text-delta"){
                     if(progress)progress.activity="正在组织回复";
+                    streamed+=event.text;
+                    if(run.execution)run.diagnostics={text:streamed,tools:liveTools};
                     if(run.interactive&&progress){
-                        streamed+=event.text;
                         const previous=progress.items.find(x=>x.role==="assistant");
                         if(previous)previous.text=streamed;
                         else progress.items.push({id:run.runId,role:"assistant",text:streamed,status:"running"});
@@ -904,7 +949,9 @@ export class DirectorTextRuns {
             }
             const text = await result.text, response = await result.responseMessages;
             const usage = professionalUsage(await result.totalUsage, await result.steps);
-            if (await result.finishReason !== "stop" || !text.trim()) reject("TEXT_INCOMPLETE");
+            const finishReason=await result.finishReason;
+            if(run.execution){run.usage=usage;run.diagnostics={text:text||streamed,tools:structuredClone(liveTools),finishReason};await this.save(run);}
+            if (finishReason !== "stop" || !text.trim()) reject("TEXT_INCOMPLETE");
             const available = [...(run.reusedInputs ?? []), ...calls];
             if (run.execution && !run.stagedScript) reject("SCRIPT_DELIVERY_MISSING");
             if (scriptSource && !run.interactive && !available.some(x => x.file === scriptSource.ref && x.sha256 === scriptSource.sha256)) reject("SCRIPT_SOURCE_NOT_LOADED");
@@ -913,7 +960,7 @@ export class DirectorTextRuns {
                 id: run.threadId, projectId: run.projectId, managedRole: run.role, title: source?.id === run.threadId ? source.title : run.title??config.title + (run.parentThreadId ? " · Side Talk" : " · 主会话"),
                 updatedAt: nextRecordUpdatedAt(source?.updatedAt),
                 activeBranch:source?.id===run.threadId?source.activeBranch:undefined,branches:source?.id===run.threadId?source.branches:undefined,
-                items: [...recoveredSubscriptionItems(source?.items ?? []).items, ...(run.previousBaseConfigHash?[{id:randomUUID(),role:"notice" as const,text:"基础配置已更新 · "+run.previousBaseConfigHash.slice(0,8)+" → "+run.baseConfigHash!.slice(0,8)+"；历史保留。"}]:[]), ...(seed.length?[{id:randomUUID(),role:"notice",text:"已加载当前角色、画布及工作进度初始化上下文。"}]:[]), {id:randomUUID(),role:"user",text:prompt,modelBoundary:{messages:messages.length-1,context:context.length-1}},
+                items: [...recoveredSubscriptionItems(source?.items ?? []).items, ...(run.previousBaseConfigHash?[{id:randomUUID(),role:"notice" as const,text:"基础配置已更新 · "+run.previousBaseConfigHash.slice(0,8)+" → "+run.baseConfigHash!.slice(0,8)+"；历史保留。"}]:[]), ...(seed.length?[{id:randomUUID(),role:"notice",text:"已加载当前角色、画布及工作进度初始化上下文。"}]:[]), {id:randomUUID(),role:"user",text:user.content,modelBoundary:{messages:messages.length-1,context:context.length-1}},
                     ...(liveTools.length?liveTools.map(t=>({...t,status:t.status==="running"?"done":t.status})):calls.map(c => ({id:randomUUID(),role:"tool",toolName:c.file==="S@1"?"script_source":config.skillTool,text:"读取 " + c.file + " · " + c.sha256.slice(0,8)}))), {id:randomUUID(),role:"assistant",text,managedRunId:run.runId,managedTaskId:run.taskId,usage:{inputTokens:usage.inputTokens,outputTokens:usage.outputTokens,cacheReadTokens:usage.cacheReadTokens,reasoningTokens:usage.reasoningTokens,contextTokens:usage.contextTokens,stepCount:usage.steps.length},usageSteps:usage.steps.map(({request,...step})=>step)}],
                 messages: [...messages, ...response], contextMessages: [...context, ...response], contextTokens: usage.contextTokens,
             });

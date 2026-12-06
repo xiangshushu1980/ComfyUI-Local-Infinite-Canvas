@@ -248,3 +248,29 @@ test("D5 structural patches add, move, reorder and retire objects in a validated
  assert.throws(()=>applyScriptPatch(source,old,[{kind:"remove",collection:"scene",ref:"SC1"}]),/order mismatch/);
  assert.throws(()=>applyScriptPatch(source,old,[{kind:"add",object:{kind:"scene",value:{...old.scenes[0],ref:"SC9"}}}]),/New alias/);
 });
+
+test("D6 exact quotation resolution uses UTF-16 offsets and rejects ambiguous quotes",async()=>{
+  const {resolveScriptEvidence}=await import("./script-knowledge.js");
+  const novel=scriptSource("story","canvas","😀他说你好。\n她也说你好。");
+  assert.deepEqual(resolveScriptEvidence(novel,{quote:"你好",line:1},"scenes.NewS1.evidence.0"),{quote:"你好",start:4,end:6});
+  assert.throws(()=>resolveScriptEvidence(novel,{quote:"你好"},"events.NewE1.evidence.0"),/AMBIGUOUS_QUOTE.*1,2/);
+  assert.throws(()=>resolveScriptEvidence(novel,{quote:"你好",line:3},"test"),/QUOTE_NOT_FOUND/);
+  assert.throws(()=>resolveScriptEvidence(novel,{quote:"不存在"},"test"),/QUOTE_NOT_FOUND/);
+});
+test("D6 incremental candidate validates evidence per batch, then references atomically",async()=>{
+  const {mergeScriptDraft,finalizeScriptDraft,resolveScriptPatches,applyScriptPatch}=await import("./script-knowledge.js");
+  const c=candidate(),{role,domain,sourceRef,sourceSha,approved,scenes,events,...body}=c;
+  const {seconds,...sc}=scenes[0];
+  const a=mergeScriptDraft(source,undefined,{overall:body.overall,chapters:body.chapters});
+  assert.throws(()=>finalizeScriptDraft(source,a));
+  const b=mergeScriptDraft(source,a,{scenes:[{...sc,storyTime:"未知",eventDuration:"未知",narrativeMode:"present",evidence:[{quote:"你好"}]}]});
+  assert.throws(()=>mergeScriptDraft(source,b,{events:[{...events[0],evidence:[{quote:"错误"}]}]}),/QUOTE_NOT_FOUND/);
+  assert.equal(b.events,undefined);
+  const full=mergeScriptDraft(source,b,{events:[{...events[0],evidence:[{quote:"你好"}]}],reveal:[],gaps:[],analysis:[]});
+  const n=finalizeScriptDraft(source,full);
+  assert.equal(n.scenes[0].seconds,undefined);assert.equal(n.scenes[0].storyTime,"未知");
+  assert.deepEqual(n.scenes[0].evidence,[{quote:"你好",start:2,end:4}]);
+  const next=applyScriptPatch(source,n,resolveScriptPatches(source,[{kind:"scene",ref:"SC1",changes:{evidence:[{quote:"甲说"}],storyTime:"当日"}}]));
+  assert.equal(next.scenes[0].storyTime,"当日");assert.equal(next.scenes[0].evidence[0].start,0);
+  assert.deepEqual(next.events,n.events);
+});

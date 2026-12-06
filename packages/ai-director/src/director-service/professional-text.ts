@@ -45,7 +45,7 @@ export function nativeTextExecutor(base="http://127.0.0.1:3000"):TextExecutor{
             return statusSchema.parse(await res.json());
         };
         const prior=await get();
-        const recoverFailedScript=(prior?.status==="failed"||prior?.status==="interrupted"&&prior.error==="USER_STOPPED")&&prior.taskId!==job.taskId&&(!!prior.interactive||job.role==="script"&&!!job.scriptSource);
+        const recoverFailedScript=(prior?.status==="failed"||prior?.status==="interrupted"&&(prior.error==="USER_STOPPED"||prior.error==="HOST_RESTARTED"))&&prior.taskId!==job.taskId&&(!!prior.interactive||job.role==="script"&&!!job.scriptSource);
         if(prior&&(prior.role!==job.role||prior.groupId!==job.groupId||prior.model!==job.model||(prior.status!=="completed"&&prior.status!=="idle"&&!recoverFailedScript)))throw Error("native main thread unavailable");
         const res=await fetch(base+"/api/models/director-text",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({projectId:job.canvasId,threadId,runId,taskId:job.taskId,role:job.role,groupId:job.groupId,model:job.model,prompt:job.prompt,...(job.scriptSource?{scriptSource:job.scriptSource,execution:{projectId:job.projectId,canvasId:job.canvasId,taskId:job.taskId,attemptId:job.attemptId,requestSha:job.requestSha,sourceSha:job.scriptSource.sha256,expectedParent:job.expectedKnowledge??null}}:{}),...(prior?{expectedRunId:prior.runId}:{})}),signal:AbortSignal.timeout(5000)});
         if(!res.ok)throw Error("native text submit rejected: "+res.status);

@@ -163,3 +163,14 @@ test("object revisions display natural titles and update only the changed object
     assert.deepEqual(updated.nodes.find(n=>n.id===key("SC1"))?.position,old.position);
     assert.deepEqual(projectScript(updated,"source",next),[]);
 });
+
+test("D6 novel scene uses story time and duration without inventing playback seconds",()=>{
+    const novel={...k,candidate:{...k.candidate,scenes:k.candidate.scenes.map(({seconds,...scene})=>({...scene,storyTime:"三年前",eventDuration:"未知",narrativeMode:"memory"}))}};
+    const view=apply(initial,projectScript(initial,"source",novel));
+    const scene=view.nodes.find(n=>n.id===key("SC1"))!;
+    assert.match(JSON.stringify(scene.metadata),/三年前/);
+    assert.match(JSON.stringify(scene.metadata),/事件持续时间/);
+    assert.doesNotMatch(JSON.stringify(scene.metadata),/undefined 秒/);
+    assert.ok(scriptSemanticTerms(novel).some(t=>t.text==="三年前"));
+    assert.ok(!scriptSemanticTerms(novel).some(t=>t.text==="undefined 秒"||t.text==="未知"));
+});

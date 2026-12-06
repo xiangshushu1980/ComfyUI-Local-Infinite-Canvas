@@ -114,7 +114,7 @@ export function AgentChat() {
     const hasDraft = Boolean(prompt || images.length || adding || shortcutRefs.length);
     useLayoutEffect(() => { if (threadId && hasDraft) return holdChatDraft(threadId); }, [threadId, hasDraft]);
     const ready = useAgentChatStore((state) => state.ready);
-    const items = managed ? [...(thread?.items??[]),...(professional?.status==="running"?(professional.liveItems??[]):[])] : runningThreadId === threadId ? liveItems : thread?.items;
+    const items = managed ? [...(thread?.items??[]),...(professional?.status==="running"?(professional.liveItems??[]):(professional?.failureItems??[]))] : runningThreadId === threadId ? liveItems : thread?.items;
     const recoveryRunId=professional?.status==="failed"&&!professional.archived&&subscriptionLoginRequired(professional.error)?professional.runId:undefined;
     const [recovery,setRecovery]=useState<{runId:string;ready:boolean}>();
     const subscriptionReady=!!recoveryRunId&&recovery?.runId===recoveryRunId&&recovery.ready;

@@ -16,7 +16,7 @@ export const professionalAgentRoles={
 export type ProfessionalAgent={
     projectId:string;threadId:string;runId:string;role:ProfessionalRole;parentThreadId?:string;inheritanceStatus?:"same"|"advanced"|"edited"|"unknown";nodeTalk?:{identity:string;initialRef:string;prefixItems:number};
     title?:string;archived?:boolean;model:string;groupId:string;status:"idle"|"running"|"completed"|"failed"|"interrupted";
-    knowledgeVersion?:string;canStop?:boolean;responsibilities?:{ref:string;label:string;target:string}[];operationStatus?:"working";operationTargets?:string[];focusTarget?:string;activity?:string;error?:string;liveItems?:AgentChatItem[];startedAt:number;finishedAt?:number;
+    knowledgeVersion?:string;canStop?:boolean;responsibilities?:{ref:string;label:string;target:string}[];operationStatus?:"working";operationTargets?:string[];focusTarget?:string;activity?:string;error?:string;liveItems?:AgentChatItem[];failureItems?:AgentChatItem[];startedAt:number;finishedAt?:number;
 };
 type State={projectId:string;available:boolean;agents:ProfessionalAgent[];pending:string[];error:string;};
 export const useProfessionalAgentStore=create<State>(()=>({projectId:"",available:false,agents:[],pending:[],error:""}));

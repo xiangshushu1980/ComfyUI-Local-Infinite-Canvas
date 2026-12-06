@@ -10,7 +10,7 @@ const anchor = z.object({quote: z.string().min(1), start: z.number().int().nonne
 const lineage=z.array(short).min(1).optional();
 const claim = z.object({ref:short,derivedFrom:lineage, kind:z.enum(["fact","inference","candidate","unknown"]), text:nonempty, evidence:z.array(anchor)}).strict();
 const chapter = z.object({ref:short,derivedFrom:lineage,title:nonempty,function:nonempty, scenes:z.array(short).min(1)}).strict();
-const scene = z.object({ref:short,derivedFrom:lineage,chapter:short,title:nonempty,location:nonempty,seconds:z.number().positive(),goal:nonempty,conflict:nonempty,turn:nonempty,inState:nonempty,outState:nonempty,continuity:nonempty,evidence:z.array(anchor).min(1)}).strict();
+const scene = z.object({ref:short,derivedFrom:lineage,chapter:short,title:nonempty,location:nonempty,seconds:z.number().positive().optional(),storyTime:nonempty.optional(),eventDuration:nonempty.optional(),narrativeMode:z.enum(["present","memory","reported","hypothetical","unknown"]).optional(),goal:nonempty,conflict:nonempty,turn:nonempty,inState:nonempty,outState:nonempty,continuity:nonempty,evidence:z.array(anchor).min(1)}).strict();
 const event = claim.extend({scene:short,causes:z.array(short)});
 const reveal = claim.extend({scene:short});
 export const scriptSourceSchema = z.object({projectId:nonempty,canvasId:nonempty,ref:z.literal("S@1"),text:z.string().min(1),sha256:sha}).strict();
@@ -26,8 +26,76 @@ export type ScriptCandidate = z.infer<typeof scriptCandidateSchema>;
 
 // Model-facing contract: program supplies source/role/approval metadata.
 export const scriptCandidateInput=scriptCandidateSchema.omit({role:true,domain:true,sourceRef:true,sourceSha:true,approved:true});
+// The durable contract keeps exact UTF-16 anchors; the model only selects quotations.
+export const scriptEvidenceInput=z.object({quote:z.string().min(1),line:z.number().int().positive().optional()});
+const modelClaim=claim.extend({evidence:z.array(scriptEvidenceInput)});
+const modelScene=scene.omit({seconds:true}).extend({evidence:z.array(scriptEvidenceInput).min(1)}).strip();
+const modelEvent=event.extend({evidence:z.array(scriptEvidenceInput)});
+const modelReveal=reveal.extend({evidence:z.array(scriptEvidenceInput)});
+export const scriptCandidateModelInput=scriptCandidateInput.extend({
+  scenes:z.array(modelScene).min(1),events:z.array(modelEvent).min(1),
+  reveal:z.array(modelReveal),gaps:z.array(modelClaim),analysis:z.array(modelClaim)
+});
+export const scriptCandidatePartInput=scriptCandidateModelInput.partial();
+export type ScriptDraft=Partial<z.infer<typeof scriptCandidateInput>>;
+export function resolveScriptEvidence(source:ScriptSource,input:z.infer<typeof scriptEvidenceInput>,path:string){
+  const matches:number[]=[];
+  for(let at=source.text.indexOf(input.quote);at>=0;at=source.text.indexOf(input.quote,at+1))matches.push(at);
+  const lineAt=(at:number)=>source.text.slice(0,at).split("\n").length;
+  const candidates=input.line===undefined?matches:matches.filter(at=>lineAt(at)===input.line);
+  if(candidates.length!==1)throw Error(path+": "+(candidates.length?"AMBIGUOUS_QUOTE":"QUOTE_NOT_FOUND")+(matches.length?" candidate lines "+matches.slice(0,12).map(lineAt).join(","):""));
+  return {quote:input.quote,start:candidates[0],end:candidates[0]+input.quote.length};
+}
+function normalizeEvidence(source:ScriptSource,object:{evidence?:z.infer<typeof scriptEvidenceInput>[]},path:string){
+  return object.evidence===undefined?object:{...object,evidence:object.evidence.map((a,i)=>resolveScriptEvidence(source,a,path+".evidence."+i))};
+}
+export function mergeScriptDraft(source:ScriptSource,previous:ScriptDraft|undefined,input:unknown):ScriptDraft{
+  const part=scriptCandidatePartInput.parse(input);
+  const draft=structuredClone(previous??{});
+  if(part.overall)draft.overall=part.overall;
+  const keys=["chapters","scenes","events","reveal","gaps","analysis"] as const;
+  for(const key of keys){
+    const entries=part[key];if(!entries)continue;
+    const map=new Map((draft[key]??[]).map(x=>[x.ref,x]));
+    const seen=new Set<string>();
+    for(const entry of entries){
+      if(seen.has(entry.ref))throw Error(key+"."+entry.ref+": duplicate reference");
+      seen.add(entry.ref);
+      const value="evidence" in entry?normalizeEvidence(source,entry,key+"."+entry.ref):entry;
+      if("kind" in entry&&entry.kind==="fact"&&"evidence" in entry&&!entry.evidence.length)throw Error(key+"."+entry.ref+": fact requires source evidence");
+      map.set(entry.ref,value as never);
+    }
+    // Preserve existing insertion order, replacing only submitted objects.
+    Object.assign(draft,{[key]:[...map.values()]});
+  }
+  return scriptCandidateInput.partial().parse(draft);
+}
+export function removeScriptDraftRefs(previous:ScriptDraft,refs:string[]):ScriptDraft{
+  const draft=structuredClone(previous);
+  for(const ref of new Set(refs)){
+    let found=0;
+    for(const key of ["chapters","scenes","events","reveal","gaps","analysis"] as const){
+      const items=draft[key];if(!items)continue;
+      const next=items.filter(x=>x.ref!==ref);found+=items.length-next.length;
+      Object.assign(draft,{[key]:next});
+    }
+    if(found!==1)throw Error("removeRefs."+ref+": unknown or ambiguous draft reference");
+  }
+  return draft;
+}
+export function finalizeScriptDraft(source:ScriptSource,draft:ScriptDraft){
+  const full=scriptCandidateInput.parse(draft);
+  const order=full.chapters.flatMap(ch=>ch.scenes);
+  const byRef=new Map(full.scenes.map(sc=>[sc.ref,sc]));
+  if(order.length!==full.scenes.length||new Set(order).size!==order.length||order.some(ref=>!byRef.has(ref)))throw Error("chapter scene order mismatch");
+  full.scenes=order.map(ref=>byRef.get(ref)!);
+  return validateScriptCandidate(source,{...full,role:"script",domain:"N",sourceRef:"S@1",sourceSha:source.sha256,approved:false});
+}
 export function bindScriptCandidate(source:ScriptSource,input:unknown){
-  return validateScriptCandidate(source,{...scriptCandidateInput.parse(input),role:"script",domain:"N",sourceRef:"S@1",sourceSha:source.sha256,approved:false});
+  return finalizeScriptDraft(source,mergeScriptDraft(source,undefined,input));
+}
+export function scriptDraftDirectory(draft:ScriptDraft){
+  return {overall:!!draft.overall,...Object.fromEntries((["chapters","scenes","events","reveal","gaps","analysis"] as const).map(k=>[k,draft[k]?.map(x=>x.ref)??null]))};
 }
 export const scriptPatchSchema=z.discriminatedUnion("kind",[
   z.object({kind:z.literal("overall"),changes:scriptCandidateSchema.shape.overall.partial()}).strict(),
@@ -49,6 +117,33 @@ export const scriptPatchSchema=z.discriminatedUnion("kind",[
   z.object({kind:z.literal("chapter_order"),refs:z.array(short).min(1)}).strict(),
 
 ]);
+export const scriptPatchModelSchema=z.discriminatedUnion("kind",[
+  z.object({kind:z.literal("overall"),changes:scriptCandidateSchema.shape.overall.partial()}).strict(),
+  z.object({kind:z.literal("chapter"),ref:short,changes:chapter.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("scene"),ref:short,changes:modelScene.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("event"),ref:short,changes:modelEvent.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("reveal"),ref:short,changes:modelReveal.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("gap"),ref:short,changes:modelClaim.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("analysis"),ref:short,changes:modelClaim.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("add"),object:z.discriminatedUnion("kind",[
+    z.object({kind:z.literal("chapter"),value:chapter}).strict(),
+    z.object({kind:z.literal("scene"),value:modelScene}).strict(),
+    z.object({kind:z.literal("event"),value:modelEvent}).strict(),
+    z.object({kind:z.literal("reveal"),value:modelReveal}).strict(),
+    z.object({kind:z.literal("gap"),value:modelClaim}).strict(),
+    z.object({kind:z.literal("analysis"),value:modelClaim}).strict(),
+  ])}).strict(),
+  z.object({kind:z.literal("remove"),collection:z.enum(["chapter","scene","event","reveal","gap","analysis"]),ref:short}).strict(),
+  z.object({kind:z.literal("chapter_order"),refs:z.array(short).min(1)}).strict(),
+
+]);
+export function resolveScriptPatches(source:ScriptSource,raw:unknown){
+  return z.array(scriptPatchModelSchema).parse(raw).map((p,i)=>{
+    if(p.kind==="add"&&"evidence" in p.object.value)return {...p,object:{...p.object,value:normalizeEvidence(source,p.object.value,"patches."+i)}};
+    if("changes" in p&&"evidence" in p.changes)return {...p,changes:normalizeEvidence(source,p.changes,"patches."+i)};
+    return p;
+  });
+}
 const collections={chapter:"chapters",scene:"scenes",event:"events",reveal:"reveal",gap:"gaps",analysis:"analysis"} as const;
 export function applyScriptPatch(source:ScriptSource,base:unknown,raw:unknown){
   const c=structuredClone(validateScriptCandidate(source,base));
@@ -145,8 +240,8 @@ export function scriptAnalysisPrompt(_sourceSha:string){
   return [
     "使用宿主已直接载入的 Script Skill 与冻结 S@1。已有同版本原文时直接复用上下文；缺失时调用 script_source。仅依据原文自主分析，不注入冻结示例答案。",
     "首次任务独立分析；后续任务自动接续当前专业会话，根据本次要求继续工作，不重复已完成的工作。",
-    "根据当前用户任务完成分析后，必须调用 script_candidate_stage 提交完整 N 候选。字段按工具 schema 提供；使用章节、场次、事件、揭示、缺口及分析数组。仅 events/reveal/gaps/analysis 使用 kind/text/evidence；事实必须有原文证据。证据 quote/start/end 必须逐字复制 script_source 的原文及 UTF-16 偏移。",
-    "身份及原文版本由程序补全。章节与场次按原文顺序，时长按原文，引用全局唯一；后续版本先读取当前 N，保留同一章节/场次的既有引用（不是顺序号），新增对象使用本次提交临时别名 NewC1、NewS1、NewE1 等（New 开头、批内唯一），程序原子分配正式整数短号；移除对象不回收引用；不要因为改标题、顺序或局部修订重新编号。causes 仅引用已有事件；未知不得冒充事实。工具回执只表示暂存，不代表保存成功。",
+    "直接分析小说原文。用 script_candidate_stage 分批暂存 N：可先 overall/chapters，再 scenes/events，再 reveal/gaps/analysis，空集合明确提交 []。每批 finalize=false；最后 finalize=true 完整校验。仅 events/reveal/gaps/analysis 使用 kind/text/evidence；事实必须有逐字 quote；重复时提供从1开始的原文行号 line，程序计算偏移。校验错误按返回路径局部修正。",
+    "身份及原文版本由程序补全。章场按叙述顺序，另用 storyTime 描述故事时序、eventDuration 描述事件持续时间，未知填未知；不要估计影视播放时长。narrativeMode 区分当前、回忆、转述、假设；引用全局唯一；后续版本先读取当前 N，保留同一章节/场次的既有引用（不是顺序号），新增对象使用本次提交临时别名 NewC1、NewS1、NewE1 等（New 开头、批内唯一），程序原子分配正式整数短号；移除对象不回收引用；不要因为改标题、顺序或局部修订重新编号。causes 仅引用已有事件；未知不得冒充事实。工具回执只表示暂存，不代表保存成功。",
     "工具完成后以自然语言简洁汇报分析重点及系统给出的保存状态；不要把候选 JSON 放进聊天正文，也不要声称工具未确认的版本已保存。"
   ].join("\n");
 }
