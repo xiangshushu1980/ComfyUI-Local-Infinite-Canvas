@@ -24,7 +24,9 @@ import {cameraWorkerSha,executeProfessionalFrame,verifyCameraEvidence,type Camer
 import type { RoleBinding } from "../director-domain/authorized-store.js";
 import {validateScriptIdentityInputs} from "../director-domain/professional-identities.js";
 import {scriptAnalysisPrompt,validateScriptCandidate} from "../director-domain/script-knowledge.js";
-import {textParameters,frozenTextParameters,roleThreadId,NativeTextTerminalError,type TextExecutor,type TextParameters,type FrozenTextParameters} from "./professional-text.js";
+import {freezeScriptStagePlan,scriptStageSteps,scriptStagePlanSha,scriptCheckpointSha,validateStageCheckpoint,stageSkillVersions,type StageCheckpoint,type ScriptStagePlan} from "../director-domain/script-stage.js";
+import type {ChapterInput,readScriptRange} from "../director-domain/script-source-directory.js";
+import {textParameters,frozenTextParameters,roleThreadId,NativeTextTerminalError,type TextExecutor,type TextParameters,type FrozenTextParameters,type ScriptStageExecutor,type StageExecution} from "./professional-text.js";
 
 const contractRoot = fileURLToPath(new URL("../../director-contract/", import.meta.url));
 export function preflightDirector(python: string) {
@@ -43,7 +45,7 @@ type Scope = { projectId:string; canvasId:string; sceneId:string };
 type StartInput = { commandId:string; shot1Version:string; shot2Version:string; segmentParent:string|null; takeParent:string|null };
 type FrozenInput = VersionRef & {sha256:string;bytes:number};
 type FrozenDependency = {taskId:string;attemptId:string;result:{sha256:string;bytes:number};version?:VersionRef};
-type FixtureOptions={professionalText?:TextExecutor;storyWorkspace?:string;cameraCPU?:string;cameraLocalCPU?:string;nativeH3?:NativeH3Config;professional?:boolean;workflowRunner?:WorkflowRunner;takeReviewFixture?:boolean;frameDelayMs?:number;receiptCut?:(cut:"before-receipt"|"after-receipt")=>void};
+type FixtureOptions={professionalText?:TextExecutor;scriptStage?:ScriptStageExecutor;storyWorkspace?:string;cameraCPU?:string;cameraLocalCPU?:string;nativeH3?:NativeH3Config;professional?:boolean;workflowRunner?:WorkflowRunner;takeReviewFixture?:boolean;frameDelayMs?:number;receiptCut?:(cut:"before-receipt"|"after-receipt")=>void};
 type FrozenRequest = AttemptIdentity & { taskId:string; role:string; policy:string; parameters:string; inputs:FrozenInput[]; dependencies:FrozenDependency[] };
 const SEGMENT = "segment-main", TAKE = "take-main";
 const baseBindings:RoleBinding[] = [
@@ -104,6 +106,14 @@ export class ServiceStore extends TakeManagerStore {
         const reason=super.authorizationReason(p,t,attemptId);
         if(reason)return reason;
         if(t.executor==="h3-compiler-offline"&&!this.planGate(p,t))return "gate";
+        if(t.executor==="native-professional-text"&&t.role==="script"){
+            const stage=frozenTextParameters.parse(JSON.parse(t.parameters)).stageExecution;
+            if(stage){
+                try{this.stageContext(p,t,stage);}catch{return "stage_scope_stale";}
+                const count=Number(this.db.prepare("SELECT count(*) AS n FROM attempts WHERE project_id=? AND task_id=?").get(p,t.id)?.n??0);
+                if(count>=stage.plan.maxAttemptsPerStage&&!attemptId)return "stage_budget_exhausted";
+            }
+        }
         return null;
     }
     protected receiptApplicable(p:string,t:TaskRow,a:AttemptRow){
@@ -124,8 +134,42 @@ export class ServiceStore extends TakeManagerStore {
         super.afterReceiptSettled(r,t,applicable);
         if(applicable&&t.executor==="native-professional-text"&&t.role==="script"&&frozenTextParameters.parse(JSON.parse(t.parameters)).sourceSha){
             const canvasId=String(this.db.prepare("SELECT canvas_id FROM projects WHERE id=?").get(r.projectId)?.canvas_id);
-            this.persistScriptCandidateInTransaction(r.projectId,canvasId,r.attemptId);
+            const params=frozenTextParameters.parse(JSON.parse(t.parameters));
+            if(!params.stageExecution||params.stageExecution.taskKey==="T4")this.persistScriptCandidateInTransaction(r.projectId,canvasId,r.attemptId);
         }
+    }
+    stageParent(s:{projectId:string;canvasId:string},ref:string|null){
+        if(!ref)return null;
+        const c=this.readScriptCandidate(s.projectId,s.canvasId,ref);
+        if(!c)throw Error("stage parent unavailable");
+        const source=this.readScriptSource(s.projectId,s.canvasId,c.candidate.sourceRef);
+        if(!source||source.sha256!==c.candidate.sourceSha)throw Error("stage parent source unavailable");
+        return {...c,source};
+    }
+    stageContext(p:string,task:TaskRow,stage:StageExecution){
+        const plan=stage.plan,steps=scriptStageSteps(plan),step=steps.find(x=>x.key===stage.taskKey);
+        if(plan.projectId!==p||!step||step.key!==task.task_key)throw Error("stage task scope mismatch");
+        this.binding(p,plan.canvasId);
+        const source=this.readScriptSource(p,plan.canvasId,plan.sourceRef),directory=this.readScriptDirectory(p,plan.canvasId,plan.sourceRef);
+        const parent=this.stageParent(plan,plan.expectedParent);
+        if(!source||!directory||this.readScriptSource(p,plan.canvasId)?.sha256!==plan.sourceSha||
+            (this.latestScriptCandidate(p,plan.canvasId)?.ref??null)!==plan.expectedParent||
+            scriptStagePlanSha(freezeScriptStagePlan(source,directory,parent,plan.cumulativeKeys.length,{contractSha:plan.contractSha,skills:plan.skills,maxAttemptsPerStage:plan.maxAttemptsPerStage}))!==scriptStagePlanSha(plan))throw Error("stage scope stale");
+        const settled:StageCheckpoint[]=[];
+        for(const prior of steps.slice(0,steps.indexOf(step))){
+            const row=this.db.prepare("SELECT * FROM tasks WHERE project_id=? AND process_id=? AND task_key=?").get(p,task.process_id,prior.key) as TaskRow|undefined;
+            if(!row||row.status!=="succeeded")throw Error("preceding stage not settled");
+            const a=this.latest(p,row.id);
+            if(!a||a.state!=="success"||a.disputed||!a.applicable||this.attemptProvenanceReason(p,a))throw Error("stage receipt not applicable");
+            const params=frozenTextParameters.parse(JSON.parse(row.parameters));
+            const receipt=JSON.parse(this.readAttemptResult(p,a.id).toString("utf8"));
+            if(!params.stageExecution||params.stageExecution.taskKey!==prior.key||scriptStagePlanSha(params.stageExecution.plan)!==scriptStagePlanSha(plan)||
+                receipt.role!=="script"||receipt.projectId!==p||receipt.canvasId!==plan.canvasId||receipt.approved!==false||receipt.taskId!==row.id||receipt.attemptId!==a.id||receipt.requestSha!==a.request_sha)throw Error("prior stage receipt binding mismatch");
+            settled.push(validateStageCheckpoint(receipt.stageCheckpoint,plan,source,directory,parent,settled,{
+                taskKey:prior.key,taskId:row.id,attemptId:a.id,requestSha:a.request_sha,ordinal:Number(a.ordinal),baseConfigSha:params.stageExecution.baseConfigSha,observedReads:receipt.observedReads
+            }));
+        }
+        return {source,directory,parent,settled,step};
     }
     protected readArtifactObservation(p:string,a:AttemptRow):Buffer {
         const bytes=super.readArtifactObservation(p,a);
@@ -386,7 +430,7 @@ export class DirectorRuntime {
             const scopeJson=JSON.stringify({...this.#scope,...(codex?{executor:"codex",model:codex.model,effort:codex.effort,cwd:resolve(codex.cwd)}:{}),...(fixture.takeReviewFixture?{takeReviewFixture:true}:{}),...(fixture.professional?{professional:true,workflowRunner:fixture.workflowRunner}:{}) ,...(fixture.nativeH3?{nativeH3:fixture.nativeH3}:{}),...(fixture.cameraCPU?{cameraCPU:fixture.cameraCPU}:{}) ,...(fixture.cameraLocalCPU?{cameraLocalCPU:fixture.cameraLocalCPU}:{})});
             if(existsSync(marker)){if(readFileSync(marker,"utf8")!==scopeJson) throw new Error("director storage scope mismatch");}
             else {if(existsSync(join(dir,"domain.sqlite"))) throw new Error("existing unmarked director database refused");writeFileSync(marker,scopeJson,{flag:"wx",mode:0o600});}
-            const bindings=[...baseBindings,...(fixture.professionalText?["script","entity","director"].map(role=>({role,executor:"native-professional-text",policy:"local" as const,targetKind:"scene" as const,resultKind:"receipt" as const})):[])].map(b=>codex&&b.executor==="cpu-compiler"?{...b,executor:"codex-compiler"}:fixture.nativeH3&&b.executor==="h3-disabled"?{...b,executor:"h3-native"}:b);
+            const bindings=[...baseBindings,...((fixture.professionalText?["script","entity","director"]:fixture.scriptStage?["script"]:[]).map(role=>({role,executor:"native-professional-text",policy:"local" as const,targetKind:"scene" as const,resultKind:"receipt" as const})))].map(b=>codex&&b.executor==="cpu-compiler"?{...b,executor:"codex-compiler"}:fixture.nativeH3&&b.executor==="h3-disabled"?{...b,executor:"h3-native"}:b);
             store=new ServiceStore(dir,{user:this.#user,reviewer:this.#reviewer,resource:this.#resource},adapter,{bindings,simulation:false,...(fixture.nativeH3?{realResource:{verify:l=>verifyHiveLease(fixture.nativeH3!,l)}}:{})});
             if(fixture.takeReviewFixture)store.enableFixtureSelectionForTest();
             this.#store=store;
@@ -483,6 +527,33 @@ export class DirectorRuntime {
     listScriptObjectRevisions(snapshotRef?:string){const s=this.#scope;return this.#store.listScriptObjectRevisions(s.projectId,s.canvasId,snapshotRef);}
     scriptObjectHistory(objectRef:string){const s=this.#scope;return this.#store.scriptObjectHistory(s.projectId,s.canvasId,objectRef);}
     readScriptObjectRevision(ref:string){const s=this.#scope;return this.#store.readScriptObjectRevision(s.projectId,s.canvasId,ref);}
+    freezeScriptDirectory(ref:string,sha:string,chapters:ChapterInput[]){const s=this.#scope;return this.#store.freezeScriptDirectory(s.projectId,s.canvasId,ref,sha,chapters);}
+    appendScriptSource(ref:string,sha:string,text:string,chapters:ChapterInput[]){const s=this.#scope;
+        if(this.#store.snapshot(s.projectId).tasks.some(t=>t.role==="script"&&["waiting","active"].includes(String(t.status))))throw Error("script task already pending");
+        return this.#store.appendScriptSource(s.projectId,s.canvasId,ref,sha,text,chapters);
+    }
+    startScriptStages(input:{commandId:string;groupId:string;model:TextParameters["model"];sourceSha:string;expectedKnowledge:string|null;targetThrough:number;contractSha:string;skills:ScriptStagePlan["skills"];baseConfigs:ScriptStagePlan["skills"];maxAttemptsPerStage:number}){
+        if(!this.#fixture.scriptStage)throw Error("D7 stage executor unavailable");
+        const s=this.#scope,p=s.projectId,source=this.readScriptSource();
+        const data=this.#store.snapshot(p);
+        if(!source||source.sha256!==input.sourceSha||(this.latestScriptCandidate()?.ref??null)!==input.expectedKnowledge)throw Error("stale stage source or parent");
+        if(data.tasks.some(t=>t.role==="script"&&["waiting","active"].includes(String(t.status)))&&!this.#store.hasProcessCommand(p,input.commandId))throw Error("script task already pending");
+        if(data.attempts.some(a=>a.executor==="native-professional-text"&&(a.disputed||a.state==="unknown")))throw Error("unresolved professional task");
+        const directory=this.#store.readScriptDirectory(p,s.canvasId,source.ref);
+        if(!directory)throw Error("frozen source directory required");
+        const {contractSha,skills,maxAttemptsPerStage}=input,baseConfigs=stageSkillVersions.parse(input.baseConfigs);
+        const plan=freezeScriptStagePlan(source,directory,this.#store.stageParent(s,input.expectedKnowledge),input.targetThrough,{contractSha,skills,maxAttemptsPerStage});
+        const tasks=scriptStageSteps(plan).map(step=>({
+            key:step.key,role:"script",executor:"native-professional-text",targetId:s.sceneId,expectedParent:this.#store.current(p,s.sceneId)?.versionId??null,
+            policy:"local" as const,parameters:JSON.stringify(frozenTextParameters.parse({role:"script",groupId:input.groupId,model:input.model,
+                prompt:"执行冻结的剧本分析阶段 "+step.key,sourceSha:source.sha256,expectedKnowledge:plan.expectedParent,stageExecution:{plan,taskKey:step.key,baseConfigSha:baseConfigs[step.stage]}})),
+            inputs:[],dependencies:step.dependencies,dependencyMode:"exact" as const,resultKind:"receipt" as const
+        }));
+        const result=this.#store.startProcess({projectId:p,canvasId:s.canvasId,commandId:input.commandId,tasks});
+        const process=this.#store.snapshot(p).processes.find(r=>r.id===result.processId)!;
+        this.#store.approveWorkflow(this.#user,p,s.canvasId,result.processId,String(process.digest),result.tasks.map(t=>String(t.id)),"local-owner");
+        this.notify();this.kick();return result;
+    }
     startScriptAnalysis(input:{commandId:string;groupId:string;model:TextParameters["model"];sourceSha:string;expectedKnowledge:string|null}){
         const source=this.readScriptSource();if(!source||source.sha256!==input.sourceSha)throw Error("stale source");
         if(source.ref!=="S@1")throw Error("D7 stage execution not enabled");
@@ -910,9 +981,55 @@ export class DirectorRuntime {
             if(request===null) continue;
             this.notify();
             if(a.executor==="native-professional-text"){
-                if(!this.#fixture.professionalText)throw Error("native professional text unavailable");
                 const {m}=this.frozen(a,request),params=frozenTextParameters.parse(JSON.parse(m.parameters));
                 if(m.role!==params.role||row.role!==params.role||row.result_kind!=="receipt")throw Error("professional role mismatch");
+                if(params.stageExecution){
+                    const stage=params.stageExecution,executor=this.#fixture.scriptStage;
+                    if(!executor)throw Error("D7 stage executor unavailable");
+                    const ctx=this.#store.stageContext(p,row as TaskRow,stage);
+                    const current=this.#store.snapshot(p).attempts.find(x=>x.id===a.attemptId)!;
+                    const ordinal=Number(current.ordinal);
+                    if(ordinal>stage.plan.maxAttemptsPerStage)throw Error("stage attempt budget exhausted");
+                    const observedReads:Omit<ReturnType<typeof readScriptRange>,"text">[]=[];
+                    let received=false,accepting=false;
+                    try{
+                        const output=await executor({plan:stage.plan,step:ctx.step,directory:ctx.directory,groupId:params.groupId,model:params.model,
+                            taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha,attemptOrdinal:ordinal,baseConfigSha:stage.baseConfigSha,
+                            previous:ctx.settled.map(c=>({taskKey:c.taskKey,attemptId:c.attemptId,sha256:scriptCheckpointSha(c),summary:c.payload.summary})),
+                            readRange:(chapterKey,start,end)=>{
+                                if(!stage.plan.cumulativeKeys.includes(chapterKey)||ctx.step.stage==="T1"&&chapterKey!==ctx.step.chapterKey)throw Error("stage read outside scope");
+                                const result=this.#store.readScriptSourceRange(p,s.canvasId,stage.plan.sourceRef,chapterKey,start,end);
+                                const {text,...proof}=result;observedReads.push(proof);return result;
+                            },
+                            readCheckpoint:(key)=>{const cp=ctx.settled.find(c=>c.taskKey===key);if(!cp)throw Error("stage checkpoint unavailable");return structuredClone(cp);},
+                            readParent:()=>ctx.parent?structuredClone(ctx.parent.candidate):null
+                        });
+                        received=true;
+                        if(!output.text.trim())throw Error("stage result empty");
+                        const cp=validateStageCheckpoint({
+                            planSha:scriptStagePlanSha(stage.plan),taskKey:ctx.step.key,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha,
+                            attemptOrdinal:ordinal,skillSha:output.skillSha,baseConfigSha:output.baseConfigSha,
+                            inputs:ctx.step.dependencies.map(k=>{const c=ctx.settled.find(x=>x.taskKey===k)!;return {taskKey:k,attemptId:c.attemptId,sha256:scriptCheckpointSha(c)};}),
+                            payload:output.payload
+                        },stage.plan,ctx.source,ctx.directory,ctx.parent,ctx.settled,{taskKey:ctx.step.key,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha,ordinal,baseConfigSha:stage.baseConfigSha,observedReads});
+                        const threadId=roleThreadId(s.canvasId,"script");
+                        let scriptDelivery;
+                        if(cp.payload.stage==="T4"){
+                            const candidate=cp.payload.candidate;
+                            validateScriptIdentityInputs(candidate,ctx.parent?.candidate??null);
+                            scriptDelivery={role:"script",projectId:p,canvasId:s.canvasId,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha,threadId,runId:a.attemptId,sourceSha:ctx.source.sha256,expectedParent:stage.plan.expectedParent,candidate,sha256:hash(JSON.stringify(candidate))};
+                        }
+                        accepting=true;
+                        this.#store.recordAdapterReceipt(this.#resource,{...a,outcome:"success",externalId:a.attemptId,evidence:"D7 verified stage checkpoint",content:Buffer.from(JSON.stringify({role:"script",projectId:p,canvasId:s.canvasId,taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha,threadId,runId:a.attemptId,stageCheckpoint:cp,observedReads,text:output.text,usage:output.usage,approved:false,...(scriptDelivery?{scriptDelivery}:{})}))});
+                    }catch(e){
+                        // A completed adapter response can be rejected deterministically; a
+                        // transport or publication transaction fault remains ambiguous.
+                        if(accepting||(!received&&!(e instanceof NativeTextTerminalError)))throw e;
+                        this.#store.recordAdapterReceipt(this.#resource,{...a,outcome:"failed",externalId:a.attemptId,evidence:e instanceof NativeTextTerminalError?"native_stage_"+e.status:"invalid_script_stage_checkpoint"});
+                    }
+                    return true;
+                }
+                if(!this.#fixture.professionalText)throw Error("native professional text unavailable");
                 // A transport failure after send intent is ambiguous: the existing loop
                 // marks unknown and stops dispatch; it must not blindly resubmit.
                 const source=params.sourceSha?this.readScriptSource():null;

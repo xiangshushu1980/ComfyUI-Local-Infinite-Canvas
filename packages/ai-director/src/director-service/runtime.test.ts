@@ -516,3 +516,73 @@ test("I3 V18 migration and append retain two legacy N versions and original rece
         }finally{checked.close();}
     }finally{await service.stop();}
 });
+
+test("WAR174 I3 controlled stage dispatch, cumulative atomic publication and exact history",async()=>{
+    const root=mkdtempSync(join(tmpdir(),"war174-stages-"));
+    const scope={projectId:"stage-story",canvasId:"stage-canvas",sceneId:"stage-scope"};
+    const skills={T0:"0".repeat(64),T1:"1".repeat(64),T2:"2".repeat(64),T4:"4".repeat(64)};
+    const baseConfigs={T0:"a".repeat(64),T1:"b".repeat(64),T2:"c".repeat(64),T4:"d".repeat(64)};
+    let service:DirectorRuntime;
+    const seen:string[]=[];
+    const options={scriptStage:async(job:import("./professional-text.js").ScriptStageJob)=>{
+        const {plan,step}=job;
+        seen.push(step.key);
+        assert.equal(job.baseConfigSha,baseConfigs[step.stage]);
+        assert.equal(job.previous.length,seen.length%4===0?3:(seen.length-1)%4);
+        assert.equal(service.latestScriptCandidate()?.ref??null,plan.expectedParent);
+        const result={skillSha:skills[step.stage],baseConfigSha:baseConfigs[step.stage],text:"stage fixture",usage:{inputTokens:1,outputTokens:1}};
+        if(step.stage==="T0")return {...result,payload:{stage:"T0",summary:"scope",directorySha:plan.directorySha,targetKeys:plan.targetKeys}};
+        if(step.stage==="T1"){
+            const ch=job.directory.chapters.find(c=>c.key===step.chapterKey)!;
+            const {text,...read}=job.readRange(ch.key,ch.start,ch.end);
+            assert.throws(()=>job.readRange(ch.key,ch.start,ch.end+1),/range/);
+            const prefix="New"+ch.key+".",evidence={quote:text,start:ch.start,end:ch.end};
+            const draft={chapters:[{ref:prefix+"Ch",title:ch.title,scenes:[prefix+"Sc"]}],scenes:[{ref:prefix+"Sc",chapter:prefix+"Ch",title:"场",location:"未知",details:{mentions:[],perspectives:[]},evidence:[evidence]}],events:[],reveal:[],gaps:[],analysis:[]};
+            return {...result,payload:{stage:"T1",chapterKey:ch.key,summary:"read scope",reads:[read],dispositions:[{start:ch.start,end:ch.end,status:"analyzed"}],draft}};
+        }
+        if(step.stage==="T2"){
+            const cp=job.readCheckpoint("T1-1");if(cp.payload.stage!=="T1")throw Error("wrong checkpoint");
+            const d=cp.payload.draft,prior=job.readParent() as any;
+            const ch=job.directory.chapters.find(x=>x.key===cp.payload.chapterKey)!;
+            const candidate={role:"script",domain:"N",sourceRef:plan.sourceRef,sourceSha:plan.sourceSha,approved:false,
+                overall:prior?.overall??{story:"story",theme:"theme",arc:"arc",structure:"structure",reveal:"reveal"},
+                chapters:[...(prior?.chapters??[]),...d.chapters],scenes:[...(prior?.scenes??[]),...d.scenes],events:prior?.events??[],reveal:prior?.reveal??[],gaps:prior?.gaps??[],analysis:prior?.analysis??[],
+                coverage:{sourceLength:job.directory.sourceLength,targetChapters:[d.chapters[0].ref],chapters:[...(prior?.coverage.chapters??[]),{ref:d.chapters[0].ref,kind:ch.kind,range:{start:ch.start,end:ch.end},reads:cp.payload.reads.map(({start,end})=>({start,end})),dispositions:cp.payload.dispositions}]}};
+            const impacts=prior?[{object:"N",action:"reviewed",reason:"global review",evidence:[{start:ch.start,end:ch.end}]}]:[];
+            return {...result,payload:{stage:"T2",summary:"integrated",candidate,impacts}};
+        }
+        const cp=job.readCheckpoint("T2");if(cp.payload.stage!=="T2")throw Error("wrong checkpoint");
+        const c=structuredClone(cp.payload.candidate),ch=c.chapters.at(-1)!,sc=c.scenes.at(-1)!;
+        const prefix="New"+plan.targetKeys[0]+".";
+        const doc=(ref:string,target:string)=>({ref,kind:"inference" as const,text:"短结论",evidence:sc.evidence,document:{status:"draft" as const,title:"功能",method:"scene_function" as const,scope:[{object:target}],dependencies:[],markdown:"# 功能\n依据与限制。"}});
+        ch.functionRef=prefix+"A1";sc.functionRef=prefix+"A2";c.analysis.push(doc(ch.functionRef,ch.ref),doc(sc.functionRef,sc.ref));
+        return {...result,payload:{stage:"T4",summary:"deepened",candidate:c,impacts:cp.payload.impacts}};
+    }};
+    service=new DirectorRuntime(join(root,"story"),scope,python,undefined,options);
+    try{
+        service.initialize();
+        const s1=service.importScriptSource("第一章。");
+        service.freezeScriptDirectory(s1.ref,s1.sha256,[{key:"C1",kind:"analytical",title:"第一章",start:0,end:s1.text.length}]);
+        const run=(commandId:string,sourceSha:string,expectedKnowledge:string|null,targetThrough:number)=>service.startScriptStages({commandId,groupId:"fixture",model:"gpt-6-luna",sourceSha,expectedKnowledge,targetThrough,contractSha:"f".repeat(64),skills,baseConfigs,maxAttemptsPerStage:2});
+        const r1=run("first",s1.sha256,null,1);
+        const n1=await wait(async()=>{const s=service.snapshot();if(s.fault)throw Error(s.fault);return service.readScriptCandidate("N@1")??undefined;});
+        assert.deepEqual(seen,["T0","T1-1","T2","T4"]);
+        assert.equal(service.snapshot().tasks.filter(t=>t.status==="succeeded").length,4);
+        assert.equal(n1.candidate.coverage?.chapters.length,1);
+        assert.equal(n1.candidate.analysis.length,2);
+        const oldDoc=n1.candidate.analysis[0].document!;assert.equal(oldDoc.status,"bound");
+        const s2=service.appendScriptSource(s1.ref,s1.sha256,s1.text+"第二章。第三章。",[{key:"C2",kind:"analytical",title:"第二章",start:s1.text.length,end:s1.text.length+4},{key:"C3",kind:"analytical",title:"第三章",start:s1.text.length+4,end:s1.text.length+8}]);
+        await service.stop();service=new DirectorRuntime(join(root,"story"),scope,python,undefined,options);
+        assert.deepEqual(service.readScriptCandidate("N@1"),n1);
+        assert.throws(()=>run("stale",s1.sha256,"N@1",2),/stale/);
+        run("second",s2.sha256,"N@1",2);
+        const n2=await wait(async()=>{const s=service.snapshot();if(s.fault)throw Error(s.fault);return service.readScriptCandidate("N@2")??undefined;});
+        assert.equal(n2.candidate.sourceRef,"S@2");
+        assert.equal(n2.candidate.coverage?.chapters.length,2);
+        assert.equal(n2.candidate.coverage?.sourceLength,s2.text.length);
+        assert.deepEqual(n2.candidate.chapters[0],n1.candidate.chapters[0]);
+        assert.deepEqual(service.readScriptCandidate("N@1"),n1);
+        if(oldDoc.status==="bound")assert.equal(service.readKnowledge(oldDoc.ref)?.sha256,oldDoc.sha256);
+        assert.equal(service.snapshot().tasks.filter(t=>t.status==="succeeded").length,8);
+    }finally{await service.stop();}
+});
