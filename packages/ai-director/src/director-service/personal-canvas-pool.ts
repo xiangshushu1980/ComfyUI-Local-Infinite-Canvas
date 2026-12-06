@@ -6,7 +6,7 @@ import {join,resolve} from "node:path";
 import {StoryRegistry,type StoryEntry} from "../director-domain/story-registry.js";
 import {hash} from "../director-domain/store.js";
 import {DirectorRuntime} from "./runtime.js";
-import {nativeTextExecutor,type TextExecutor} from "./professional-text.js";
+import {nativeTextExecutor,nativeScriptStageExecutor,type TextExecutor,type ScriptStageExecutor} from "./professional-text.js";
 
 const valid=(id:string)=>/^[A-Za-z0-9_-]{1,128}$/.test(id);
 export class PersonalCanvasPool{
@@ -16,7 +16,7 @@ export class PersonalCanvasPool{
     private readonly runner:{script:string;sha256:string};
     private readonly runtimes=new Map<string,DirectorRuntime>();
     private stopped=false;
-    constructor(root:string,private readonly python="python3",private readonly executor:TextExecutor=nativeTextExecutor()){
+    constructor(root:string,private readonly python="python3",private readonly executor:TextExecutor=nativeTextExecutor(),private readonly stageExecutor:ScriptStageExecutor=nativeScriptStageExecutor()){
         this.root=resolve(root);
         this.workspace=join(this.root,"registry");
         mkdirSync(this.workspace,{recursive:true,mode:0o700});
@@ -37,7 +37,7 @@ export class PersonalCanvasPool{
         const marker=join(entry.authorityRoot,"director-scope.json");
         const sceneId=existsSync(marker)?JSON.parse(readFileSync(marker,"utf8")).sceneId:"SC-SCRIPT";
         const runtime=new DirectorRuntime(entry.authorityRoot,{projectId:entry.projectId,canvasId:entry.canvasId,sceneId},this.python,undefined,
-            {storyWorkspace:this.workspace,professional:true,professionalText:this.executor,workflowRunner:this.runner});
+            {storyWorkspace:this.workspace,professional:true,professionalText:this.executor,scriptStage:this.stageExecutor,workflowRunner:this.runner});
         try{if(!runtime.snapshot().initialized)runtime.initialize();}
         catch(e){runtime.close();throw e;}
         this.runtimes.set(entry.canvasId,runtime);

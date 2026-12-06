@@ -993,7 +993,7 @@ export class DirectorRuntime {
                     const observedReads:Omit<ReturnType<typeof readScriptRange>,"text">[]=[];
                     let received=false,accepting=false;
                     try{
-                        const output=await executor({plan:stage.plan,step:ctx.step,directory:ctx.directory,groupId:params.groupId,model:params.model,
+                        const output=await executor({plan:stage.plan,step:ctx.step,directory:ctx.directory,source:ctx.source,parent:ctx.parent,settled:ctx.settled,groupId:params.groupId,model:params.model,
                             taskId:m.taskId,attemptId:a.attemptId,requestSha:a.requestSha,attemptOrdinal:ordinal,baseConfigSha:stage.baseConfigSha,
                             previous:ctx.settled.map(c=>({taskKey:c.taskKey,attemptId:c.attemptId,sha256:scriptCheckpointSha(c),summary:c.payload.summary})),
                             readRange:(chapterKey,start,end)=>{

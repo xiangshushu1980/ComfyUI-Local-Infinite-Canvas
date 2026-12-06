@@ -37,6 +37,9 @@ export function mountDirectorText(app: Express, runs: DirectorTextRuns) {
         try{res.status(202).json(await runs.chat(input.data));}catch(error){res.status(409).json({error:error instanceof DirectorTextError?error.message:"CHAT_SUBMISSION_FAILED"});}
     });
 
+    app.get("/api/models/director-text/stage-config",async(_req,res)=>{
+        try{res.json(await runs.stageProfiles());}catch{res.status(409).json({error:"STAGE_CONFIG_UNAVAILABLE"});}
+    });
     app.post("/api/models/director-text", async (req,res) => {
         const input = directorTextRequest.safeParse(req.body);
         if (!input.success) return void res.status(400).json({error:"INVALID_TEXT_REQUEST"});

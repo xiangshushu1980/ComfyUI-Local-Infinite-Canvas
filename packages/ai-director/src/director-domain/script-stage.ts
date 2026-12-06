@@ -51,14 +51,14 @@ export function scriptStageSteps(raw:ScriptStagePlan):StageStep[]{
 }
 const range=z.object({start:z.number().int().nonnegative(),end:z.number().int().positive()}).strict();
 const rangeReceipt=range.extend({sourceRef,sourceSha:sha,chapterKey:key,sha256:sha});
-const disposition=range.extend({status:z.enum(["analyzed","no_event","context","whitespace"])});
+export const stageDisposition=range.extend({status:z.enum(["analyzed","no_event","context","whitespace"])});
 const chapterDraft=scriptCandidateSchema.omit({role:true,domain:true,sourceRef:true,sourceSha:true,approved:true,overall:true,coverage:true});
-const impact=z.object({object:key,action:z.enum(["reviewed","changed","removed"]),reason:z.string().trim().min(1),evidence:z.array(range).min(1)}).strict();
-const stagePayload=z.discriminatedUnion("stage",[
+export const stageImpact=z.object({object:key,action:z.enum(["reviewed","changed","removed"]),reason:z.string().trim().min(1),evidence:z.array(range).min(1)}).strict();
+export const stagePayload=z.discriminatedUnion("stage",[
  z.object({stage:z.literal("T0"),summary:z.string().trim().min(1),directorySha:sha,targetKeys:z.array(key).min(1)}).strict(),
- z.object({stage:z.literal("T1"),chapterKey:key,summary:z.string().trim().min(1),reads:z.array(rangeReceipt).min(1),dispositions:z.array(disposition).min(1),draft:chapterDraft}).strict(),
- z.object({stage:z.literal("T2"),summary:z.string().trim().min(1),candidate:scriptCandidateSchema,impacts:z.array(impact)}).strict(),
- z.object({stage:z.literal("T4"),summary:z.string().trim().min(1),candidate:scriptCandidateSchema,impacts:z.array(impact)}).strict()
+ z.object({stage:z.literal("T1"),chapterKey:key,summary:z.string().trim().min(1),reads:z.array(rangeReceipt).min(1),dispositions:z.array(stageDisposition).min(1),draft:chapterDraft}).strict(),
+ z.object({stage:z.literal("T2"),summary:z.string().trim().min(1),candidate:scriptCandidateSchema,impacts:z.array(stageImpact)}).strict(),
+ z.object({stage:z.literal("T4"),summary:z.string().trim().min(1),candidate:scriptCandidateSchema,impacts:z.array(stageImpact)}).strict()
 ]);
 export const stageCheckpointSchema=z.object({
  planSha:sha,taskKey,taskId:z.string().min(1),attemptId:z.string().min(1),requestSha:sha,attemptOrdinal:z.number().int().positive(),
@@ -69,7 +69,7 @@ export type StageCheckpoint=z.infer<typeof stageCheckpointSchema>;
 export function scriptStagePlanSha(p:ScriptStagePlan){return digest(scriptStagePlanSchema.parse(p));}
 export function scriptCheckpointSha(c:StageCheckpoint){return digest(stageCheckpointSchema.parse(c));}
 
-function verifySpans(source:ScriptSource,start:number,end:number,reads:{start:number;end:number}[],dispositions:z.infer<typeof disposition>[]){
+function verifySpans(source:ScriptSource,start:number,end:number,reads:{start:number;end:number}[],dispositions:z.infer<typeof stageDisposition>[]){
  let reached=start;
  for(const r of [...reads].sort((a,b)=>a.start-b.start||a.end-b.end)){
   if(r.start<start||r.end>end||r.start>=r.end||r.start>reached)throw Error("stage read coverage gap");
@@ -94,7 +94,7 @@ function validateAnchors(source:ScriptSource,value:unknown,start:number,end:numb
  }
 }
 const collections=["chapters","scenes","events","reveal","gaps","analysis"] as const;
-function stageCoverage(plan:ScriptStagePlan,directory:ScriptDirectory,parent:ParentSnapshot|null,checkpoints:StageCheckpoint[],candidate:ScriptCandidate):ScriptCoverage{
+export function stageCoverage(plan:ScriptStagePlan,directory:ScriptDirectory,parent:ParentSnapshot|null,checkpoints:StageCheckpoint[],candidate:ScriptCandidate):ScriptCoverage{
  const old=parent?.candidate.coverage?.chapters??[];
  const chapters=plan.cumulativeKeys.map((key,i)=>{
   const ch=directory.chapters.find(x=>x.key===key)!;
@@ -112,7 +112,7 @@ function stageCoverage(plan:ScriptStagePlan,directory:ScriptDirectory,parent:Par
  if(candidate.chapters.length!==chapters.length)throw Error("cumulative candidate chapter count mismatch");
  return {sourceLength:directory.sourceLength,targetChapters:chapters.slice(old.length).map(ch=>ch.ref),chapters};
 }
-function checkParentImpact(source:ScriptSource,parent:ParentSnapshot|null,candidate:ScriptCandidate,impacts:z.infer<typeof impact>[]){
+function checkParentImpact(source:ScriptSource,parent:ParentSnapshot|null,candidate:ScriptCandidate,impacts:z.infer<typeof stageImpact>[]){
  if(!parent){if(impacts.length)throw Error("unexpected parent impacts");return;}
  const old=new Map<string,unknown>(),next=new Map<string,unknown>();
  for(const k of collections){for(const x of parent.candidate[k])old.set(x.ref,x);for(const x of candidate[k])next.set(x.ref,x);}

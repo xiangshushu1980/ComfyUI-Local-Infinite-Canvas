@@ -3,19 +3,31 @@
 import {createHash} from "node:crypto";
 import {z} from "zod";
 import {creativeDecisionInput} from "../director-domain/knowledge-documents.js";
-import {scriptCandidateSchema} from "../director-domain/script-knowledge.js";
+import {scriptCandidateSchema,scriptSourceSchema} from "../director-domain/script-knowledge.js";
 
 export const textRole=z.enum(["script","entity","director"]);
 export type TextRole=z.infer<typeof textRole>;
 export const textParameters=z.object({role:textRole,groupId:z.string().min(1),model:z.enum(["gpt-6-luna","gpt-6.1-terra"]),prompt:z.string().trim().min(1).max(14000)}).strict();
 export type TextParameters=z.infer<typeof textParameters>;
 export const interactiveRevisionSchema=z.object({threadId:z.string().uuid(),runId:z.string().uuid(),skillSha:z.string().regex(/^[a-f0-9]{64}$/),candidate:scriptCandidateSchema,decision:creativeDecisionInput.optional()}).strict();
-import {scriptStagePlanSchema,type ScriptStagePlan,type StageCheckpoint,type StageStep} from "../director-domain/script-stage.js";
-import type {ScriptDirectory,readScriptRange} from "../director-domain/script-source-directory.js";
+import {scriptStagePlanSchema,stageCheckpointSchema,stagePayload,stageSkillVersions,scriptStagePlanSha,type ParentSnapshot,type ScriptStagePlan,type StageCheckpoint,type StageStep} from "../director-domain/script-stage.js";
+import {chapterInputs,type ScriptDirectory,type readScriptRange} from "../director-domain/script-source-directory.js";
 export const stageExecutionSchema=z.object({plan:scriptStagePlanSchema,taskKey:z.string(),baseConfigSha:z.string().regex(/^[a-f0-9]{64}$/)}).strict();
 export type StageExecution=z.infer<typeof stageExecutionSchema>;
+// Frozen local transport envelope. The host receives source bytes privately;
+// only explicitly scoped tool reads reach the model.
+export const stageHostInputSchema=z.object({
+    plan:scriptStagePlanSchema,taskKey:z.string(),baseConfigSha:z.string().regex(/^[a-f0-9]{64}$/),
+    attemptOrdinal:z.number().int().positive(),requestSha:z.string().regex(/^[a-f0-9]{64}$/),
+    source:scriptSourceSchema,chapters:chapterInputs,settled:z.array(stageCheckpointSchema),
+    parent:z.object({ref:z.string(),sha256:z.string(),candidate:scriptCandidateSchema,source:scriptSourceSchema}).strict().nullable()
+}).strict();
+export type StageHostInput=z.infer<typeof stageHostInputSchema>;
+export const stageReadProof=z.object({sourceRef:z.string(),sourceSha:z.string(),chapterKey:z.string(),start:z.number().int(),end:z.number().int(),sha256:z.string()}).strict();
+export const stageHostBinding=z.object({planSha:z.string(),taskKey:z.string(),requestSha:z.string(),attemptOrdinal:z.number().int()}).strict();
+export const stageHostResult=z.object({payload:stagePayload,reads:z.array(stageReadProof),sha256:z.string().regex(/^[a-f0-9]{64}$/)}).strict();
 export type ScriptStageJob={
-    plan:ScriptStagePlan; step:StageStep; directory:ScriptDirectory; groupId:string; model:TextParameters["model"];
+    plan:ScriptStagePlan; step:StageStep; directory:ScriptDirectory; source:z.infer<typeof scriptSourceSchema>; parent:ParentSnapshot|null; settled:StageCheckpoint[]; groupId:string; model:TextParameters["model"];
     taskId:string; attemptId:string; requestSha:string; attemptOrdinal:number; baseConfigSha:string;
     previous:{taskKey:string;attemptId:string;sha256:string;summary:string}[];
     readRange:(chapterKey:string,start:number,end:number)=>ReturnType<typeof readScriptRange>;
@@ -109,5 +121,62 @@ export function nativeTextExecutor(base="http://127.0.0.1:3000"):TextExecutor{
         const staged=state.stagedScript;
         const scriptDelivery=job.scriptSource?validateScriptDelivery(job,threadId,runId,staged):undefined;
         return {role:job.role,projectId:job.projectId,canvasId:job.canvasId,taskId:job.taskId,attemptId:job.attemptId,requestSha:job.requestSha,threadId,runId,skillSha:state.skillSha,model:state.model,usage:state.usage,toolCalls:calls,reusedInputs,text:last.text,...(scriptDelivery?{scriptDelivery}:{})};
+    };
+}
+
+// Explicit stage adapter. No model credentials or new task system; the native
+// host archives the attempt and the Coordinator replays the exact read receipts.
+export async function nativeStageProfiles(base="http://127.0.0.1:3000"){
+    const r=await fetch(base+"/api/models/director-text/stage-config",{signal:AbortSignal.timeout(5000)});
+    if(!r.ok)throw Error("native stage configuration unavailable");
+    return z.object({skills:stageSkillVersions,baseConfigs:stageSkillVersions}).strict().parse(await r.json());
+}
+export function nativeScriptStageExecutor(base="http://127.0.0.1:3000"):ScriptStageExecutor{
+    return async job=>{
+        const threadId=roleThreadId(job.plan.canvasId,"script"),runId=job.attemptId;
+        const path="/api/models/director-text/"+encodeURIComponent(job.plan.canvasId)+"/"+threadId;
+        const schema=statusSchema.extend({baseConfigHash:z.string().optional(),stageResult:stageHostResult.optional(),stageBinding:stageHostBinding.optional()});
+        const get=async()=>{
+            const r=await fetch(base+path,{signal:AbortSignal.timeout(5000)});
+            if(r.status===404)return null;
+            if(!r.ok)throw Error("native stage state unavailable");
+            return schema.parse(await r.json());
+        };
+        let state=await get();
+        if(state?.runId!==runId){
+            const envelope=stageHostInputSchema.parse({plan:job.plan,taskKey:job.step.key,baseConfigSha:job.baseConfigSha,attemptOrdinal:job.attemptOrdinal,
+                requestSha:job.requestSha,source:job.source,chapters:job.directory.chapters.map(({segments,...ch})=>ch),settled:job.settled,parent:job.parent?{ref:job.parent.ref,sha256:job.parent.sha256,candidate:job.parent.candidate,source:job.parent.source}:null});
+            const res=await fetch(base+"/api/models/director-text",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({
+                projectId:job.plan.canvasId,threadId,runId,taskId:job.taskId,role:"script",groupId:job.groupId,model:job.model,
+                prompt:"执行冻结阶段 "+job.step.key,stageInput:envelope,...(state?{expectedRunId:state.runId}:{})
+            }),signal:AbortSignal.timeout(5000)});
+            if(!res.ok)throw Error("native stage submit rejected: "+res.status);
+            state=schema.parse(await res.json());
+        }
+        const check=()=>{
+            if(!state||state.projectId!==job.plan.canvasId||state.threadId!==threadId||state.runId!==runId||state.taskId!==job.taskId||
+                state.role!=="script"||state.model!==job.model||state.groupId!==job.groupId||state.skillSha!==job.plan.skills[job.step.stage]||
+                state.baseConfigHash!==job.baseConfigSha||state.stageBinding?.planSha!==scriptStagePlanSha(job.plan)||state.stageBinding.taskKey!==job.step.key||state.stageBinding.requestSha!==job.requestSha||state.stageBinding.attemptOrdinal!==job.attemptOrdinal)throw Error("native stage task/config mismatch");
+        };
+        check();
+        const deadline=Date.now()+495000;
+        while(state!.status==="running"&&Date.now()<deadline){
+            await new Promise(r=>setTimeout(r,500));state=await get();check();
+        }
+        if(state!.status==="failed"||state!.status==="interrupted")throw new NativeTextTerminalError(state!.status);
+        if(state!.status!=="completed")throw Error("native stage not completed");
+        const result=stageHostResult.parse(state!.stageResult);
+        if(state!.loadedSkillSha!==state!.skillSha||result.sha256!==createHash("sha256").update(JSON.stringify({payload:result.payload,reads:result.reads})).digest("hex"))
+            throw Error("native stage receipt mismatch");
+        for(const proof of result.reads){
+            const {text,...actual}=job.readRange(proof.chapterKey,proof.start,proof.end);
+            if(JSON.stringify(stageReadProof.parse(actual))!==JSON.stringify(proof))throw Error("native stage range mismatch");
+        }
+        const archive=await fetch(base+"/api/storage/chats/"+threadId,{signal:AbortSignal.timeout(5000)});
+        if(!archive.ok)throw Error("native stage archive unavailable");
+        const thread=archiveSchema.parse(await archive.json()).value,last=thread.items.at(-1);
+        if(thread.id!==threadId||thread.projectId!==job.plan.canvasId||thread.managedRole!=="script"||last?.role!=="assistant"||
+            last.managedRunId!==runId||last.managedTaskId!==job.taskId||!last.text.trim())throw Error("native stage archive mismatch");
+        return {skillSha:state!.skillSha,baseConfigSha:state!.baseConfigHash!,payload:result.payload,text:last.text,usage:state!.usage};
     };
 }

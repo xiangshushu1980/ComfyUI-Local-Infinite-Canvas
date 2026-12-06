@@ -3,6 +3,8 @@
 import {z} from "zod";
 import {timingSafeEqual} from "node:crypto";
 import type {DirectorRuntime} from "./runtime.js";
+import {stageSkillVersions} from "../director-domain/script-stage.js";
+import {chapterInputs} from "../director-domain/script-source-directory.js";
 import {textParameters,interactiveRevisionSchema} from "./professional-text.js";
 import {scriptObjectId,scriptObjectVersionRef} from "../director-domain/script-object-revisions.js";
 import {knowledgeRef,documentCommit,workCommit,creativeDecisionInput} from "../director-domain/knowledge-documents.js";
@@ -41,6 +43,8 @@ export const operatorRoutes={
     "/director/operator/knowledge/decision/save":route("owner",creativeDecisionInput,(r,v)=>r.saveCreativeDecision(v)),
     "/director/operator/script/import":route("owner",z.object({text:z.string().min(1).max(100000)}).strict(),(r,v)=>r.importScriptSource(v.text)),
     "/director/operator/script/source":route("read",empty,(r)=>r.readScriptSource()),
+    "/director/operator/script/stages/directory":route("owner",z.object({ref:z.string().regex(/^S@[1-9][0-9]*$/),sourceSha:digest,chapters:chapterInputs}).strict(),(r,v)=>r.freezeScriptDirectory(v.ref,v.sourceSha,v.chapters)),
+    "/director/operator/script/stages/start":route("owner",z.object({commandId:identity,groupId:z.string().min(1),model:z.enum(["gpt-6-luna","gpt-6.1-terra"]),sourceSha:digest,expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/).nullable(),targetThrough:z.number().int().positive(),contractSha:digest,skills:stageSkillVersions,baseConfigs:stageSkillVersions,maxAttemptsPerStage:z.number().int().min(1).max(4)}).strict(),(r,v)=>r.startScriptStages(v)),
     "/director/operator/script/process":route("owner",z.object({commandId:identity,groupId:z.string().min(1),model:z.enum(["gpt-6-luna","gpt-6.1-terra"]),sourceSha:digest,expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/).nullable()}).strict(),(r,v)=>r.startScriptAnalysis(v)),
     "/director/operator/script/revise":route("owner",z.object({groupId:z.string().min(1),model:z.enum(["gpt-6-luna","gpt-6.1-terra"]),sourceSha:digest,expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/),revision:interactiveRevisionSchema}).strict(),(r,v)=>r.startScriptRevision(v)),
     "/director/operator/script/receipt":route("read",z.object({taskId:identity}).strict(),(r,v)=>r.scriptReceipt(v.taskId)),

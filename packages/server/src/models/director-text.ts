@@ -9,6 +9,9 @@ import { compactCanvasState, readCanvasNodes } from "@infinite-canvas/shared/can
 import { toolInputSchemas, toolDescriptions } from "@infinite-canvas/shared/canvas/tools/schemas";
 import type { CanvasSession } from "../canvas/session.js";
 import { createOpenAI } from "@ai-sdk/openai";
+import {stageHostInputSchema,stageHostBinding,type StageHostInput} from "../../../ai-director/src/director-service/professional-text.js";
+import {scriptStagePlanSha} from "../../../ai-director/src/director-domain/script-stage.js";
+import {stageDefinition,stagePrompt,validateStageHostInput,type StageRunState} from "./script-stage-tools.js";
 import { professionalUsage } from "./professional-usage.js";
 import { z } from "zod";
 import {validateScriptIdentityInputs} from "../../../ai-director/src/director-domain/professional-identities.js";
@@ -67,6 +70,7 @@ export const directorTextRequest = z.object({
     prompt: z.string().trim().min(1).max(16000),
     expectedRunId: uuid.optional(), parentThreadId: uuid.optional(), edit:editRequest.optional(),
     scriptSource: z.object({ref:z.literal("S@1"),sha256:z.string().regex(/^[a-f0-9]{64}$/),text:z.string().min(1).max(100000)}).strict().optional(),
+    stageInput:stageHostInputSchema.optional(),
     interactive: z.boolean().optional(), allowCanvas: z.boolean().optional(),
     role: professionalRole.optional(), taskId: z.string().min(1).max(128).optional(),
     execution: z.object({projectId:z.string().min(1),canvasId:z.string().min(1),taskId:z.string().min(1),attemptId:uuid,requestSha:z.string().regex(/^[a-f0-9]{64}$/),sourceSha:z.string().regex(/^[a-f0-9]{64}$/),expectedParent:z.string().regex(/^N@[1-9][0-9]*$/).nullable()}).strict().optional(),
@@ -86,7 +90,8 @@ export async function professionalBaseConfigHash(role:ProfessionalRole,instructi
     })));
     return hash(JSON.stringify(["professional-base-v1",role,instructions,manifest]));
 }
-type Run = Omit<Input, "prompt" | "role" | "scriptSource"> & {
+type Run = Omit<Input, "prompt" | "role" | "scriptSource" | "stageInput"> & StageRunState & {
+    stageName?:ScriptAnalysisStage;stageBinding?:z.infer<typeof stageHostBinding>;
     role: ProfessionalRole; skillSha: string; fingerprint: string; baseConfigHash?:string; previousBaseConfigHash?:string;
     status: "idle" | "running" | "completed" | "failed" | "interrupted";
     activity?: string; title?: string; archived?: boolean;
@@ -194,15 +199,24 @@ export class DirectorTextRuns {
         }
         this.ready = this.restore();
     }
-    private async loadSkill(role:ProfessionalRole):Promise<DirectorTextSkill>{
-        const skill=this.interactiveOptions.loadSkill?await this.interactiveOptions.loadSkill(role):this.skills[role];
+    private async loadSkill(role:ProfessionalRole,stage?:ScriptAnalysisStage):Promise<DirectorTextSkill>{
+        const skill=this.interactiveOptions.loadSkill?await this.interactiveOptions.loadSkill(role,stage):stage?undefined:this.skills[role];
         if(!skill)reject("ROLE_SKILL_UNAVAILABLE");
         if(hash(skill.markdown)!==skill.sha256)reject("ROLE_SKILL_SHA_MISMATCH");
         return {...skill};
     }
     private async identifyConfig(run:Run,skill:DirectorTextSkill){
-        const d=this.agentDefinition(run,skill,"",new AbortController().signal,undefined,[],()=>{});
+        const d=run.stageName?stageDefinition(run.stageName,skill):this.agentDefinition(run,skill,"",new AbortController().signal,undefined,[],()=>{});
         return professionalBaseConfigHash(run.role,d.instructions,d.tools);
+    }
+    async stageProfiles(){
+        await this.ready;
+        const stages=["T0","T1","T2","T4"] as const;
+        const entries=await Promise.all(stages.map(async stage=>{
+            const skill=await this.loadSkill("script",stage),d=stageDefinition(stage,skill);
+            return {stage,skill:skill.sha256,base:await professionalBaseConfigHash("script",d.instructions,d.tools)};
+        }));
+        return {skills:Object.fromEntries(entries.map(e=>[e.stage,e.skill])),baseConfigs:Object.fromEntries(entries.map(e=>[e.stage,e.base]))};
     }
     private async restore() {
         for (const row of await this.storage.list("privateConfig")) {
@@ -237,7 +251,7 @@ export class DirectorTextRuns {
             const r=row.value as Run|null;
             if(!r||row.key!==key(r.threadId)||r.projectId!==projectId||!r.role)return [];
             const live=this.live.get(r.threadId);
-            const {diagnostics,scriptDraft,...publicRun}=r;
+            const {diagnostics,scriptDraft,stageDraft,stageReads,stageResult,...publicRun}=r;
             const failureItems=diagnostics&&(r.status==="failed"||r.status==="interrupted")?[
                 {id:r.runId+"-diagnostic",role:"notice" as const,text:"上次分析未提交。以下是保留的工具调用与模型回复，不代表正式知识。"},
                 ...diagnostics.tools.map(item=>({...item,status:item.status==="running"?"failed" as const:item.status})),
@@ -591,8 +605,11 @@ export class DirectorTextRuns {
         const { projectId, threadId, runId, groupId, model, prompt, expectedRunId, parentThreadId } = input;
         const fingerprint = hash(JSON.stringify(input));
         const role = input.role ?? "director";
-        const skill = await this.loadSkill(role);
+        const stageInput=input.stageInput,stageName=stageInput?validateStageHostInput(stageInput).step.stage:undefined;
+        const skill = await this.loadSkill(role,stageName);
         const taskId = input.taskId;
+        if(stageInput&&(role!=="script"||!taskId||input.interactive||input.parentThreadId||input.execution||input.scriptSource||input.edit||
+            threadId!==professionalMainThreadId(projectId,"script")||stageInput.plan.canvasId!==projectId||stageInput.plan.skills[stageName!]!==skill.sha256))reject("STAGE_BINDING_MISMATCH");
         if(input.execution&&(input.interactive||input.parentThreadId||threadId!==professionalMainThreadId(projectId,role)||role!=="script"||input.execution.canvasId!==projectId||input.execution.taskId!==taskId||input.execution.attemptId!==runId||!input.scriptSource||input.scriptSource.sha256!==input.execution.sourceSha))reject("EXECUTION_BINDING_MISMATCH");
         if(!input.interactive&&role==="script"&&input.scriptSource&&!input.execution)reject("EXECUTION_BINDING_REQUIRED");
         if(input.scriptSource&&(role!=="script"||(!taskId&&!input.interactive)||input.scriptSource.sha256!==hash(input.scriptSource.text)))reject("SCRIPT_SOURCE_INVALID");
@@ -628,9 +645,9 @@ export class DirectorTextRuns {
                 existing.taskId !== taskId;
             if (expectedRunId !== existing.runId || parentThreadId ||
                 existing.model !== model || existing.groupId !== groupId || existing.role !== role ||
-                (existing.parentThreadId !== undefined && existing.taskId !== taskId) || (!input.interactive && !input.execution && existing.skillSha !== skill.sha256) ||
+                (existing.parentThreadId !== undefined && existing.taskId !== taskId) || (!input.interactive && !input.execution && !stageInput && existing.skillSha !== skill.sha256) ||
                 (!emptyFailedScript && !idle && !explicitInteractiveRecovery && (existing.status !== "completed" || !current?.value || current.value.projectId !== projectId))) reject("STALE_OR_INCOMPATIBLE_THREAD");
-            if (emptyFailedScript||explicitInteractiveRecovery) {
+            if (emptyFailedScript||explicitInteractiveRecovery||stageInput&&existing.stageName) {
                 await this.storage.save("privateConfig", "director-text-history-" + existing.runId, existing, "director-text");
             }
             source = current?.value ?? undefined;
@@ -659,9 +676,9 @@ export class DirectorTextRuns {
             if(!edited)reject("EDIT_BOUNDARY_UNAVAILABLE");
             source=edited;
         }
-        const reusedInputs = inheritedProfessionalInputs(source?.contextMessages ?? source?.messages ?? [], role, skill, input.scriptSource);
+        const reusedInputs = stageInput?[]:inheritedProfessionalInputs(source?.contextMessages ?? source?.messages ?? [], role, skill, input.scriptSource);
         const run: Run = { projectId, threadId, runId, groupId, model, parentThreadId: parentThreadId ?? existing?.parentThreadId,
-            expectedRunId, role, taskId, deliveryTaskId:input.execution?taskId:existing?.deliveryTaskId??(existing?.execution?existing.taskId:undefined),revisionTaskId:input.execution?undefined:existing?.revisionTaskId, execution:input.execution, skillSha: skill.sha256, fingerprint, forkRevision, inheritedPrefix:inherited, nodeTalk:existing?.nodeTalk, reusedInputs, interactive:input.interactive,allowCanvas:input.allowCanvas,title:existing?.title,status: "running", activity:input.interactive?"正在处理你的消息":"正在执行专业分析",startedAt: Date.now() };
+            expectedRunId, role, taskId,stageName,stageBinding:stageInput?{planSha:scriptStagePlanSha(stageInput.plan),taskKey:stageInput.taskKey,requestSha:stageInput.requestSha,attemptOrdinal:stageInput.attemptOrdinal}:undefined, deliveryTaskId:input.execution||stageInput?taskId:existing?.deliveryTaskId??(existing?.execution?existing.taskId:undefined),revisionTaskId:input.execution?undefined:existing?.revisionTaskId, execution:input.execution, skillSha: skill.sha256, fingerprint, forkRevision, inheritedPrefix:inherited, nodeTalk:existing?.nodeTalk, reusedInputs, interactive:input.interactive,allowCanvas:input.allowCanvas,title:existing?.title,status: "running", activity:input.interactive?"正在处理你的消息":"正在执行专业分析",startedAt: Date.now() };
         // Reuse only a failed formal draft with exactly the same authority/source/parent.
         if(input.execution&&existing?.execution&&existing.scriptDraft&&(existing.status==="failed"||existing.status==="interrupted")&&
             existing.execution.projectId===input.execution.projectId&&existing.execution.canvasId===input.execution.canvasId&&
@@ -670,6 +687,7 @@ export class DirectorTextRuns {
             run.scriptDraft=structuredClone(existing.scriptDraft);
         }
         run.baseConfigHash=await this.identifyConfig(run,skill);
+        if(stageInput&&run.baseConfigHash!==stageInput.baseConfigSha)reject("STAGE_BASE_CONFIG_MISMATCH");
         if(existing?.baseConfigHash&&existing.baseConfigHash!==run.baseConfigHash)run.previousBaseConfigHash=existing.baseConfigHash;
         if(input.edit&&source){
             const next=storedChatSyncRecord({key:threadId,value:source});
@@ -679,7 +697,7 @@ export class DirectorTextRuns {
         await this.save(run);
         this.live.set(threadId,{activity:run.activity!,targets:input.execution?["source:S"]:[],focusTarget:input.execution?"source:S":undefined,items:input.interactive?[{id:randomUUID(),role:"user",text:prompt}]:[]});
         const controller = new AbortController();
-        const done = this.execute(run, skill, prompt, source && structuredClone(source), baseline ?? null, address.href, group.apiKey, controller.signal, input.scriptSource)
+        const done = this.execute(run, skill, prompt, source && structuredClone(source), baseline ?? null, address.href, group.apiKey, controller.signal, input.scriptSource,stageInput)
             .finally(() => {this.workers.delete(threadId);this.live.delete(threadId);});
         this.workers.set(threadId, { controller, done });
         // Handle unexpected storage failures without claiming completion.
@@ -892,12 +910,12 @@ export class DirectorTextRuns {
             })}:{}), ...knowledgeTools, ...interactiveTools },
         };
     }
-    private async execute(run: Run, skill:DirectorTextSkill, prompt: string, source: ArchiveThread | undefined, baseline: string | null, baseURL: string, apiKey: string, signal: AbortSignal, scriptSource?:Input["scriptSource"]) {
+    private async execute(run: Run, skill:DirectorTextSkill, prompt: string, source: ArchiveThread | undefined, baseline: string | null, baseURL: string, apiKey: string, signal: AbortSignal, scriptSource?:Input["scriptSource"],stageInput?:StageHostInput) {
         const calls: NonNullable<Run["toolCalls"]> = [];
         const config = professionalRoles[run.role];
         try {
-            const user = { role: "user" as const, content: prompt+(run.scriptDraft?"\n上次失败运行的有效暂存已恢复。先调用 script_candidate_stage(readDraft=true) 查看，保留已有总览及章节；后续每次只提交1–2个场次及其事件，不要一次生成所有场次。补齐或纠错后 finalize=true，不重复已完成分析。":"") };
-            const inherited=source?.contextMessages??source?.messages??[];
+            const user = { role: "user" as const, content: (stageInput?stagePrompt(stageInput):prompt)+(run.scriptDraft?"\n上次失败运行的有效暂存已恢复。先调用 script_candidate_stage(readDraft=true) 查看，保留已有总览及章节；后续每次只提交1–2个场次及其事件，不要一次生成所有场次。补齐或纠错后 finalize=true，不重复已完成分析。":"") };
+            const inherited=stageInput?[]:source?.contextMessages??source?.messages??[];
             const initialized=inherited.some(m=>m.role==="user"&&typeof m.content==="string"&&m.content.startsWith(initPrefix));
             const seed=run.interactive&&!initialized?[{role:"user" as const,content:initPrefix+"\n"+JSON.stringify(await this.contextSummary(run.projectId,run.role))}]:[];
             if(run.interactive&&run.parentThreadId&&!inherited.some(m=>m.role==="user"&&m.content===sideMode))seed.push({role:"user",content:sideMode});
@@ -910,19 +928,19 @@ export class DirectorTextRuns {
                 progress.targets=[...new Set([...progress.targets,...targets])];
                 if(focus)progress.focusTarget=targets[0];
             };
-            const definition=this.agentDefinition(run,skill,prompt,signal,scriptSource,calls,track);
+            const definition=stageInput?stageDefinition(run.stageName!,skill,{input:stageInput,taskId:run.taskId!,attemptId:run.runId,state:run,save:()=>this.save(run),signal}):this.agentDefinition(run,skill,prompt,signal,scriptSource,calls,track);
             if(await professionalBaseConfigHash(run.role,definition.instructions,definition.tools)!==run.baseConfigHash)reject("BASE_CONFIG_CHANGED");
             const agent = new ToolLoopAgent({
                 model: createOpenAI({ baseURL: baseURL.replace(/\/$/, ""), apiKey, headers: siwcSessionHeaders(baseURL,run) }).responses(run.model),
                 ...definition,
                 providerOptions: { openai: { store: false, forceReasoning: true, systemMessageMode: "developer", reasoningEffort: "medium", reasoningSummary: "detailed" } },
                 include: {requestBody:true},
-                stopWhen: stepCountIs(run.interactive?12:run.execution?24:scriptSource?8:4), toolCallConcurrency: 1, maxRetries: 0, onError: () => {},
+                stopWhen: stepCountIs(run.interactive?12:run.execution||stageInput?24:scriptSource?8:4), toolCallConcurrency: 1, maxRetries: 0, onError: () => {},
             });
-            const result = await agent.stream({ messages: context as ModelMessage[], abortSignal: AbortSignal.any([signal, AbortSignal.timeout(run.execution?480000:scriptSource||run.interactive?300000:120000)]) });
+            const result = await agent.stream({ messages: context as ModelMessage[], abortSignal: AbortSignal.any([signal, AbortSignal.timeout(run.execution||stageInput?480000:scriptSource||run.interactive?300000:120000)]) });
             let streamed="";
             const persistDiagnostic=async()=>{
-                if(run.execution){
+                if(run.execution||stageInput){
                     run.diagnostics={text:streamed,tools:structuredClone(liveTools)};
                     run.toolCalls=[...calls];
                     await this.save(run);
@@ -947,7 +965,7 @@ export class DirectorTextRuns {
                 }else if(event.type==="text-delta"){
                     if(progress)progress.activity="正在组织回复";
                     streamed+=event.text;
-                    if(run.execution)run.diagnostics={text:streamed,tools:liveTools};
+                    if(run.execution||stageInput)run.diagnostics={text:streamed,tools:liveTools};
                     if(run.interactive&&progress){
                         const previous=progress.items.find(x=>x.role==="assistant");
                         if(previous)previous.text=streamed;
@@ -958,10 +976,11 @@ export class DirectorTextRuns {
             const text = await result.text, response = await result.responseMessages;
             const usage = professionalUsage(await result.totalUsage, await result.steps);
             const finishReason=await result.finishReason;
-            if(run.execution){run.usage=usage;run.diagnostics={text:text||streamed,tools:structuredClone(liveTools),finishReason};await this.save(run);}
+            if(run.execution||stageInput){run.usage=usage;run.diagnostics={text:text||streamed,tools:structuredClone(liveTools),finishReason};await this.save(run);}
             if (finishReason !== "stop" || !text.trim()) reject("TEXT_INCOMPLETE");
             const available = [...(run.reusedInputs ?? []), ...calls];
             if (run.execution && !run.stagedScript) reject("SCRIPT_DELIVERY_MISSING");
+            if(stageInput&&!run.stageResult)reject("STAGE_DELIVERY_MISSING");
             if (scriptSource && !run.interactive && !available.some(x => x.file === scriptSource.ref && x.sha256 === scriptSource.sha256)) reject("SCRIPT_SOURCE_NOT_LOADED");
             signal.throwIfAborted();
             const thread = archiveThreadSchema.parse({
@@ -983,7 +1002,7 @@ export class DirectorTextRuns {
             const status = typeof e?.statusCode === "number" && Number.isInteger(e.statusCode) && e.statusCode >= 400 && e.statusCode <= 599 ? e.statusCode : undefined;
             const category = typeof e?.name === "string" && /^[A-Za-z_]{1,80}$/.test(e.name) ? e.name : undefined;
             console.warn("DIRECTOR_TEXT_FAILURE", JSON.stringify({runId:run.runId,status,category}));
-            if(run.execution)run.diagnostics={...(run.diagnostics??{text:"",tools:[]}),terminalError:{category,status}};
+            if(run.execution||stageInput)run.diagnostics={...(run.diagnostics??{text:"",tools:[]}),terminalError:{category,status}};
             const reason=signal.aborted ? (signal.reason==="USER_STOPPED"?"USER_STOPPED":"HOST_STOPPED") : error instanceof DirectorTextError ? error.message : category === "TimeoutError" ? "MODEL_TIMEOUT" : status === 401 ? "CHATGPT_SUBSCRIPTION_RELOGIN_REQUIRED" : status ? "MODEL_HTTP_" + status : "MODEL_FAILED";
             if(run.interactive&&source){
                 const thread=archiveThreadSchema.parse({...source,updatedAt:nextRecordUpdatedAt(source.updatedAt),items:[...source.items,{id:randomUUID(),role:"user",text:prompt,modelBoundary:{messages:source.messages.length,context:(source.contextMessages??source.messages).length,failed:true}},{id:randomUUID(),role:"error",text:"本轮未完成："+reason}]});
