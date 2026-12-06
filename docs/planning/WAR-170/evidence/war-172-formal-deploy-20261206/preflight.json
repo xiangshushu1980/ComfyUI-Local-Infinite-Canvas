@@ -1,0 +1,133 @@
+{
+  "hive_leases": 0,
+  "health": {
+    "ok": true,
+    "protocolVersion": 12,
+    "clients": 1,
+    "hasCanvas": true
+  },
+  "status": {
+    "workspace/private/config/director-text*.json": {
+      "unset": 15,
+      "failed": 4,
+      "idle": 1,
+      "completed": 6
+    },
+    "workspace/private/task/*.json": {
+      "unset": 2
+    }
+  },
+  "config_hashes": {
+    "workspace/private/config/director-text-8b02adab-b026-456d-80dc-0f41c106be60.json": "5e850600492f1441136bc17dc813684324cc5ce9e26d6f87cf3b1a6dd44268ed",
+    "workspace/private/config/director-text-history-b714a38b-ffad-4beb-a055-c113eb0dc718.json": "cd41e5acfb8729fd30160feaa28b158993c035e365a1374ea58b34881f208171",
+    "workspace/private/config/director-text-2c50bc84-c643-4c19-b252-40d7f6101bb3.json": "f8ef8ccb719bc139a6acc4c1596de6d39fea915ea1c293f31473c77589bdb8a3",
+    "workspace/private/config/director-text-history-fc16971e-85b3-46f3-8796-424b3f224987.json": "be9310c7cfad16398e4947330f357a9e48c7529d1c93b3c70d5c0de7375e32a2",
+    "workspace/private/config/director-text-6bccab79-30cf-4be1-aa7a-640253968e6e.json": "038e4954d5cd3e9b680d2c489249e535a5660719845042df02eb92fda7dedfde",
+    "workspace/private/config/director-text-3a950ea6-6994-427b-8883-50bd420f2cb7.json": "f595432bfa2d73864c53d43ea9efdc7ba470c6f62462edb46de929443bf16ee4",
+    "workspace/private/config/director-text-16226704-2417-48c5-8780-4535eb5647ec.json": "0668e1e9ddfdcd7b1954212186547a45fe01b8446337ad582c18bf644ed82148",
+    "workspace/private/config/director-text-70522d30-f08f-446c-b4c9-a884bff467d9.json": "8687efcb03b4e25e54b3e576dc5f8951df99fbcdab837bb7402be3aa93b20b80",
+    "workspace/private/config/director-text-a9313faa-f710-45f4-87ca-fe71ff2c1ebb.json": "418856736c3a0768abdf038b75d88f9f403e0816dd748b5977551d6aa66a45f5",
+    "workspace/private/config/director-text-history-e6a5a758-2708-4374-9c9c-e450a584299a.json": "ce3c5270778042603d64697e2156bd6aaeb054fc3f870a38b325871a7a6fff3c",
+    "workspace/private/config/director-text-f3a32a10-8300-456b-a910-afa241a148c2.json": "ff1412b145e12a5774024de57b8272e2cb1b7b6476afe2e694e8c1d987e7363a",
+    "workspace/private/config/director-text-history-8738fc65-44ec-40f0-9a61-8d0a91345d0e.json": "eceb5b15b151ad85bdc793d06f5521cf3c31eb0f905f0c5b75fd9d1ee4e3dd6f",
+    "workspace/private/config/director-text-dda8f935-5024-4fe1-9374-fac026f217a1.json": "b0118e619ed3a57845477e41a887a0a1ccdbb81e0a47bcd56eb777c8a674c6c6",
+    "workspace/private/config/director-text-fabe8217-b0cc-4bc5-8359-a97cc0ac39f1.json": "2080608c621d75e046998546f654cc9ac61ca8b1235b07911db1b5cf957d5a69",
+    "workspace/private/config/director-text-fd5b0e6b-b582-43fe-9915-1b619a5af2bb.json": "990d6fa6eddb42c5cd0ad5e96241d2038a2af41eeb93f0227736109ce85ed8ab",
+    "workspace/private/config/director-text-6a099d21-a14a-4436-88e4-65d13e3a9e55.json": "87f079eaf48fdf06c237eb57509da65931464f62a090ef47d3b28c0b8c941f09",
+    "workspace/private/config/director-text-7f0cd17c-94df-45cf-9fcc-59456ed75efb.json": "7e7a45df4dcb520d55a0dfd45b10c1b1a299ce5446eb917bf08932c55fd5b450",
+    "workspace/private/config/director-text-f54d99b0-abb6-40d2-a0e7-0cb1702cc4b1.json": "c719565db217a4a1ce3340447810554727340ad9f0452ea79dc9475e94f3f105",
+    "workspace/private/config/director-text-a034048a-e79e-4d97-8bb6-17dd1a3cfc25.json": "c5c37e624951d0c475a006cb2521588247345d3833200fc32f223fd20f7389f0",
+    "workspace/private/config/director-text-0525ee8e-694c-4cc2-b1db-924ff8957aeb.json": "b3ec4b3f295f6f7f799137099ae3a125668b3b3de454aa4bae66aada65cd257d",
+    "workspace/private/config/director-text-593e936f-b7e6-4823-865f-a9a98b700272.json": "debcbb9a6ae7e2a09319ca5a110d1b3264ed7f18fded8de3d845feb954f8735d",
+    "workspace/private/config/director-text-5b889ca0-f02c-4cce-99fb-80fb0466df1e.json": "41e539712d85d305e74f9b16d14378f97e14c8ed2ac98fc122465d8cd72df074",
+    "workspace/private/config/director-text-e907b3b9-2018-424f-94b9-51613f6527b7.json": "866d2d1f1a50055cc0d8daa3512588f55c09b175a4aa23fd5a61a1d9be18b154",
+    "workspace/private/config/director-text-8de31558-32ca-4c99-a5ac-e5041c80c2aa.json": "9d6c17d8b0f6325c460edea6b4a5f7c7edf1c313888324e65aad93436c4bbca1",
+    "workspace/private/config/director-text-6dba1d73-07bc-4f41-8a52-a5c22fdcfed8.json": "d4bef963ed341e844a78e41c2cc8684bd2417055b0c4d3a4f54b80e3f6e67a17",
+    "workspace/private/config/director-text-b842705c-f6d3-4b6f-b09b-04684b00da55.json": "3d15dd34273d1bb3c1ef2aa33ae60a9bf9b2bcac4bd493b7157da26e9c6a4241",
+    "workspace/private/task/6b0dc351-bfa3-4cf9-8d22-b2f1b128cd15.json": "4e5778767be496e3379ede11d39698574f9f45148cec767387554c156bc0e8be",
+    "workspace/private/task/ca3c4e6b-0d20-43fa-9fe6-638a1b92196f.json": "82b96e5548f4650d4de0163cc1d7b7d930393a247f0746741e0c3f9914ba18e0"
+  },
+  "db": {
+    "war170-e1-story": {
+      "quick_check": "ok",
+      "tasks": [
+        [
+          "failed",
+          3
+        ],
+        [
+          "succeeded",
+          6
+        ]
+      ],
+      "attempts": [
+        [
+          "failed",
+          3
+        ],
+        [
+          "success",
+          6
+        ]
+      ],
+      "table_counts": {
+        "attempt_external_ids": 0,
+        "attempt_permits": 0,
+        "attempts": 9,
+        "batch_manifests": 0,
+        "blobs": 12,
+        "blocking_ids": 0,
+        "business_ids": 11,
+        "creative_decisions": 0,
+        "current_take_choices": 0,
+        "generation_batches": 0,
+        "knowledge_document_commands": 0,
+        "knowledge_document_versions": 0,
+        "knowledge_documents": 0,
+        "objects": 3,
+        "output_invalidations": 0,
+        "plan_candidate_acceptances": 0,
+        "plan_decisions": 0,
+        "plan_reviews": 0,
+        "plan_revisions": 0,
+        "processes": 9,
+        "professional_identity_counters": 7,
+        "professional_work_versions": 0,
+        "projects": 1,
+        "publications": 0,
+        "receipt_conflicts": 0,
+        "reconciliation_notes": 0,
+        "recycle_items": 4,
+        "resource_grants": 0,
+        "revision_blockers": 0,
+        "revision_edits": 0,
+        "revision_projects": 1,
+        "revision_task_blockers": 0,
+        "revision_task_scope": 0,
+        "script_candidates": 6,
+        "script_sources": 1,
+        "shot_projections": 0,
+        "submissions": 0,
+        "take_assessments": 0,
+        "take_choices": 0,
+        "task_artifacts": 0,
+        "task_deps": 0,
+        "task_inputs": 0,
+        "task_revisions": 0,
+        "tasks": 9,
+        "versions": 0,
+        "workflow_grants": 9
+      },
+      "business_hashes": {
+        "business_ids": "14b73b8e4b802d75018b5b4edc9954346282be1455fe0a6c98e4c404d4cb760c",
+        "creative_decisions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "knowledge_document_versions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "knowledge_documents": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "professional_work_versions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "recycle_items": "f640dae94a209639d98254ec407710011ddf1683e6f6fd88d4b4b41939aa4c5c",
+        "script_candidates": "4bd9c6d79663155c46a4a551a73b30434afa308fdba6f73c87f5117f620fd110",
+        "script_sources": "b49a083f1c04b5d8d172f9a5e6cb817684ffc1c7a34d1bf0e637500d2c1a01b8"
+      }
+    }
+  }
+}

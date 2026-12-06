@@ -1,4 +1,7 @@
 # WAR-170 · 专业 Agent 主线现行检查点与接续规划
+
+> **2026-12-06 接续更新：** WAR-172 已在主线 `a43d483` 正式部署，限定真实浏览器 smoke PASS；完整人工使用待验，WAR-170 仍处于 D4 人工体验。以下现场基线为原检查点历史快照，部署后状态及证据以 [war-172-formal-deployment-and-d4-human-entry-20261206.md](war-172-formal-deployment-and-d4-human-entry-20261206.md) 为准。
+
 日期：2026-12-06。状态：In Progress，剧本 Agent D4 实施及限定真实验收完成，待人工体验与反馈收口。此文是接续索引，不重冻设计、不替代原始证据、不授权提前开发 W/D。
 
 ## 1. 现场基线

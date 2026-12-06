@@ -1,0 +1,45 @@
+import {createRequire} from "node:module";
+import {writeFile} from "node:fs/promises";
+import assert from "node:assert/strict";
+const {chromium}=createRequire(import.meta.url)("/home/sean/.npm/_npx/e41f203b7505f1fb/node_modules/playwright");
+const id="war170-e1-last-letter",base="http://canvas.localhost";
+const get=async path=>fetch("http://127.0.0.1:3000"+path).then(r=>{assert.ok(r.ok);return r.json()});
+const before=(await get("/api/storage/projects/"+id)).value;
+const beforeAgents=await get("/api/models/director-agents/"+id);
+const browser=await chromium.launch({headless:true,executablePath:"/home/sean/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome",args:["--host-resolver-rules=MAP canvas.localhost 127.0.0.1","--no-proxy-server","--disable-gpu","--disable-background-networking","--no-first-run","--disable-dev-shm-usage"]});
+try{
+ const p=await browser.newPage({viewport:{width:1800,height:1100}});
+ const errors=[];p.on("pageerror",e=>errors.push(e.message));
+ await p.goto(base+"/canvas/"+id);
+ const headings=p.locator("[data-professional-title]");
+ await headings.first().waitFor({timeout:15000});
+ const titles=await headings.allTextContents();
+ const open=p.getByRole("button",{name:"打开 剧本 Agent",exact:true});
+ await open.click({timeout:10000});
+ await p.getByRole("textbox",{name:"聊天内容"}).waitFor({timeout:10000});
+ const edits=p.getByRole("button",{name:"编辑消息",exact:true});
+ await edits.first().waitFor({timeout:10000});
+ const n=await edits.count();
+ await edits.last().click({force:true});
+ const editor=p.getByRole("textbox",{name:"编辑历史消息"});
+ await editor.waitFor();
+ const recent=await editor.inputValue();
+ assert.ok(recent.trim());
+ assert.ok(await p.getByText("从此消息重新生成。原分支保留，已提交的作品成果不会回滚。",{exact:true}).isVisible());
+ await p.screenshot({path:new URL("./formal-editor.png",import.meta.url).pathname});
+ await p.getByRole("button",{name:"取消",exact:true}).click();
+ assert.equal(await editor.count(),0);
+ if(n>1){await edits.first().scrollIntoViewIfNeeded();await edits.first().hover();await edits.first().click({timeout:5000});await editor.waitFor({timeout:5000});assert.ok((await editor.inputValue()).trim());await p.getByRole("button",{name:"取消",exact:true}).click();}
+ await p.reload();await headings.first().waitFor();
+ if(!await p.getByRole("textbox",{name:"聊天内容"}).isVisible())await open.click();
+ await p.getByRole("textbox",{name:"聊天内容"}).waitFor();
+ await edits.first().waitFor();
+ const after=(await get("/api/storage/projects/"+id)).value;
+ const afterAgents=await get("/api/models/director-agents/"+id);
+ assert.deepEqual(after.nodes.map(n=>[n.id,n.title,n.metadata?.content]),before.nodes.map(n=>[n.id,n.title,n.metadata?.content]));
+ assert.deepEqual(afterAgents.map(a=>[a.threadId,a.runId,a.status]),beforeAgents.map(a=>[a.threadId,a.runId,a.status]));
+ assert.deepEqual(errors,[]);
+ const proof={titles,editControls:n,recentOpenCancel:true,earlierOpenCancel:n>1,reloadControls:await edits.count(),pageErrors:errors,storedContentUnchanged:true,agentRunsUnchanged:true,modelCalls:0,branchSubmission:false};
+ await writeFile(new URL("./formal-smoke.json",import.meta.url),JSON.stringify(proof,null,2));
+ console.log(JSON.stringify(proof));
+}finally{await browser.close();}
