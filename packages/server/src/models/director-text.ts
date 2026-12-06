@@ -3,7 +3,7 @@ import {publicKnowledgeRef,internalKnowledgeRef,internalDocumentId,publicVersion
 // WAR-170 E0: bounded server-owned Director text adapter. Reuses native
 // ToolLoopAgent, saved model channel and native chat archive. No domain writes.
 import { createHash, randomUUID } from "node:crypto";
-import { ToolLoopAgent, tool, stepCountIs, asSchema, type ToolSet, type ModelMessage } from "ai";
+import { ToolLoopAgent, tool, stepCountIs, asSchema, InvalidToolInputError, type ToolSet, type ModelMessage } from "ai";
 import type { CanvasDocument } from "@infinite-canvas/shared/canvas/schema/canvas";
 import type { ModelChannel } from "@infinite-canvas/shared/channels";
 import { compactCanvasState, readCanvasNodes } from "@infinite-canvas/shared/canvas/tools/tools";
@@ -997,7 +997,7 @@ export class DirectorTextRuns {
                     await persistDiagnostic();
                 }else if(event.type==="tool-error"){
                     const item=liveTools.find(x=>x.id===event.toolCallId);
-                    if(item){item.status="failed";item.text="工具调用失败："+event.toolName;item.toolOutput={error:event.error instanceof z.ZodError?event.error.issues.map(i=>({path:i.path.join("."),message:i.message})):event.error instanceof Error?event.error.name:"TOOL_ERROR"};}
+                    if(item){item.status="failed";item.text="工具调用失败："+event.toolName;item.toolOutput={error:event.error instanceof z.ZodError?event.error.issues.map(i=>({path:i.path.join("."),message:i.message})):stageInput&&InvalidToolInputError.isInstance(event.error)?event.error.message.slice(0,1500):event.error instanceof Error?event.error.name:"TOOL_ERROR"};}
                     if(progress)progress.activity="工具调用失败，正在处理";
                     await persistDiagnostic();
                 }else if(event.type==="text-delta"){
