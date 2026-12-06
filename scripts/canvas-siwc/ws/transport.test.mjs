@@ -43,10 +43,10 @@ class Socket extends EventEmitter{
  close(){this.socket.readyState=3;this.emit('close')}
 }
 function fixture(modes=[]){
- const sockets=[],http=[],events=[],logs=[];
- const t=createWsTransport({openSocket:()=>{const s=new Socket(modes.shift());sockets.push(s);return s},httpStream:async(token,{body,onEvent})=>{http.push(body);await onEvent({type:'response.completed'})},log:e=>logs.push(e)});
- const run=(body,sessionKey='main',signal=new AbortController().signal,token='fake-token',onEvent=e=>events.push(e))=>t.run(token,{body,sessionKey,signal,onEvent});
- return {t,sockets,http,events,logs,run};
+ const sockets=[],http=[],httpAffinities=[],events=[],logs=[];
+ const t=createWsTransport({openSocket:affinity=>{const s=new Socket(modes.shift());s.affinity=affinity;sockets.push(s);return s},httpStream:async(token,{body,onEvent,affinity})=>{http.push(body);httpAffinities.push(affinity);await onEvent({type:'response.completed'})},log:e=>logs.push(e)});
+ const run=(body,sessionKey='main',signal=new AbortController().signal,token='fake-token',onEvent=e=>events.push(e),affinity)=>t.run(token,{body,sessionKey,signal,onEvent,affinity});
+ return {t,sockets,http,httpAffinities,events,logs,run};
 }
 test('same session deltas; independent sessions and changed canonical history go full',async()=>{
  const f=fixture();try{
@@ -98,4 +98,26 @@ test('concurrent separate sessions; busy same session uses HTTP and does not sha
  assert.equal(f.http.length,1);assert.equal(f.sockets.length,2);
  ctrl.abort();await assert.rejects(first);assert.equal(f.sockets[0].socket.readyState,3);
  }finally{ctrl.abort();f.t.closeAll()}
+});
+
+test('shared cache affinity never shares response chain; changing affinity reopens; HTTP fallback keeps affinity',async()=>{
+ const f=fixture(['ok','ok','ok','early-error']);const affinity='test-affinity',other='different-affinity';
+ const run=(body,key,aff)=>f.run(body,key,new AbortController().signal,'fake-token',undefined,aff);
+ try{
+   await run(b([u('main')]),'main',affinity);
+   await run(b([u('side')]),'side',affinity);
+   assert.equal(f.sockets.length,2);
+   assert.deepEqual(f.sockets.map(s=>s.affinity),[affinity,affinity]);
+   assert.equal(f.sockets[1].sent[0].previous_response_id,undefined);
+   await run(b([u('main'),a('answer'),u('next')]),'main',affinity);
+   assert.equal(f.sockets[0].sent[1].previous_response_id,'resp_1');
+   const changed=b([u('main'),a('answer'),u('next'),a('answer'),u('later')]);
+   await run(changed,'main',other);
+   assert.equal(f.sockets[0].socket.readyState,3);
+   assert.equal(f.sockets[2].affinity,other);
+   assert.equal(f.sockets[2].sent[0].previous_response_id,undefined);
+   const retry=b([u('retry')]);
+   await run(retry,'retry',affinity);
+   assert.deepEqual(f.http,[retry]);assert.deepEqual(f.httpAffinities,[affinity]);
+ }finally{f.t.closeAll()}
 });

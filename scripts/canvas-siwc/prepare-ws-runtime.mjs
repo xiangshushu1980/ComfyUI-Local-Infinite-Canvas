@@ -1,5 +1,5 @@
 // Prepare a separate, reproducible runtime; never modify the HTTP DevKit or auth data.
-// Only the authenticated operation wrapper is overlaid on the validated DevKit build.
+// Overlay the authenticated WS operation and optional HTTP cache-affinity header on the validated DevKit build.
 import {cp,mkdir,readFile,writeFile,rename,rm,lstat,realpath} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {homedir} from 'node:os';
@@ -8,12 +8,17 @@ import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
 const here=dirname(fileURLToPath(import.meta.url));
 const source=resolve(process.argv[2]??join(homedir(),'.local/share/canvas-lab/siwc'));
-const target=resolve(process.argv[3]??join(homedir(),'.local/share/canvas-lab/siwc-ws-v1'));
+const target=resolve(process.argv[3]??join(homedir(),'.local/share/canvas-lab/siwc-ws-v2'));
 if(source===target||target.startsWith(source+'/')||source.startsWith(target+'/'))throw Error('Use a separate runtime root');
 const base=join(source,'devkit');
 const index=await readFile(join(base,'packages/local/dist/index.js'),'utf8');
 const digest=createHash('sha256').update(index).digest('hex');
 if(digest!=='54a5ab343866849a80e9f7d2ff5d83fa02f9153e12dcfe832824cafeb58adecc')throw Error('Unvalidated DevKit build; keep HTTP runtime and review overlay');
+const raw=await readFile(join(base,'packages/local/dist/raw-responses.js'),'utf8');
+const rawDigest=createHash('sha256').update(raw).digest('hex');
+if(rawDigest!=='5e6b8ab777b71588d506793a9917dc5775b9b4d913359918f5e752f10a3004e2')throw Error('Unvalidated DevKit raw Responses build');
+const rawAnchor='headers: { accept: "text/event-stream" }';
+if(raw.split(rawAnchor).length!==2)throw Error('DevKit HTTP affinity overlay anchor changed');
 const sdkPackage=JSON.parse(await readFile(join(base,'node_modules/openai/package.json'),'utf8'));
 if(sdkPackage.version!=='7.21.0')throw Error('Unvalidated OpenAI SDK version');
 const require=createRequire(join(here,'../../packages/server/package.json'));
@@ -40,7 +45,8 @@ try{
         closeWsResponses(){ wsTransport.closeAll(); },
         async signIn(options = {}) {`);
  await writeFile(join(dist,'index.js'),patched);
- await writeFile(join(stage,'manifest.json'),JSON.stringify({baseIndexSha256:digest,openai:sdkPackage.version,ws:'8.23.0',transport:'siwc-ws-v1'},null,2)+'\n');
+ await writeFile(join(dist,'raw-responses.js'),raw.replace(rawAnchor,'headers: { accept: "text/event-stream", ...(options.affinity ? {"session-id":options.affinity}: {}) }'));
+ await writeFile(join(stage,'manifest.json'),JSON.stringify({baseIndexSha256:digest,baseRawSha256:rawDigest,openai:sdkPackage.version,ws:'8.23.0',transport:'siwc-ws-v2'},null,2)+'\n');
  await rename(stage,target);
  console.log('Prepared separate SIWC runtime: '+target);
 }catch(e){await rm(stage,{recursive:true,force:true});throw e}

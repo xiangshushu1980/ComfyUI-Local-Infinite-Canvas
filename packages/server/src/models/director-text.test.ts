@@ -7,7 +7,22 @@ import {join} from "node:path";
 import type {ArchiveThread} from "@infinite-canvas/shared/chat";
 import {storedChatSyncRecord} from "@infinite-canvas/shared/storage-data";
 import {FsStorage} from "../storage/fs-storage.js";
-import {completeTextContext, inheritedProfessionalInputs, DirectorTextRuns, professionalMainThreadId} from "./director-text.js";
+import {completeTextContext, inheritedProfessionalInputs, DirectorTextRuns, professionalMainThreadId, siwcSessionHeaders} from "./director-text.js";
+
+test("SIWC affinity groups are stable across independent threads but separate projects, roles, models and channels",()=>{
+    const origin="http://127.0.0.1:17390/v1";
+    const run={projectId:"project-a",threadId:"thread-a",groupId:"group-a",model:"gpt-6-luna",role:"script"};
+    const a=siwcSessionHeaders(origin,run),b=siwcSessionHeaders(origin,{...run,threadId:"thread-b"});
+    assert.match(a["x-canvas-siwc-affinity"],/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-8[0-9a-f]{3}-[0-9a-f]{12}$/);
+    assert.equal(a["x-canvas-siwc-affinity"],b["x-canvas-siwc-affinity"]);
+    assert.notEqual(a["x-canvas-siwc-session"],b["x-canvas-siwc-session"]);
+    assert.deepEqual(a,siwcSessionHeaders(origin,run));
+    for(const change of [{projectId:"project-b"},{role:"entity"},{model:"gpt-6.2-sol"},{groupId:"group-b"}]){
+        assert.notEqual(a["x-canvas-siwc-affinity"],siwcSessionHeaders(origin,{...run,...change})["x-canvas-siwc-affinity"]);
+    }
+    assert.deepEqual(siwcSessionHeaders("https://api.openai.com/v1",run),{});
+    assert.deepEqual(siwcSessionHeaders("http://127.0.0.1:17391/v1",run),{});
+});
 
 const call = {role:"assistant" as const,content:[{type:"tool-call",toolCallId:"c1",toolName:"director_skill",input:{file:"SKILL.md"}}]};
 const result = {role:"tool" as const,content:[{type:"tool-result",toolCallId:"c1",toolName:"director_skill",output:{type:"text",value:"skill"}}]};

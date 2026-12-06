@@ -11,14 +11,14 @@ export function createWsTransport({maxConnections=4,idleMs=120000,maxAgeMs=25*60
  const expire=(key,entry)=>{clearTimeout(entry.timer);entry.timer=setTimeout(()=>{if(!busy.has(key))dispose(key,entry)},idleMs);entry.timer.unref?.()};
  const closeAll=()=>{for(const [k,e] of pool)dispose(k,e)};
  const failure=()=>new ChatGPTError('stream_interrupted','WebSocket response interrupted.',true);
- function create(token){
+ function create(token,affinity){
    const client=new OpenAI({apiKey:token,baseURL:'https://api.openai.com/v1',organization:null,project:null,logLevel:'off',maxRetries:0,fetchOptions:{redirect:'error'}});
-   return new ResponsesWS(client);
+   return new ResponsesWS(client,affinity?{headers:{'session-id':affinity}}:undefined);
  }
- async function connect(key,token,fp,signal){
+ async function connect(key,token,fp,signal,affinity){
    if(pool.size>=maxConnections){const idle=[...pool].find(([k])=>!busy.has(k));if(idle)dispose(...idle);else throw failure()}
    const started=performance.now();
-   const ws=openSocket?openSocket():create(token);const entry={ws,fp,created:Date.now(),state:null};
+   const ws=openSocket?openSocket(affinity):create(token,affinity);const entry={ws,fp,affinity,created:Date.now(),state:null};
    pool.set(key,entry);
    ws.on('error',()=>{if(!busy.has(key))dispose(key,entry)});
    ws.on('close',()=>{if(pool.get(key)===entry){pool.delete(key);clearTimeout(entry.timer);entry.state=null}});
@@ -29,7 +29,7 @@ export function createWsTransport({maxConnections=4,idleMs=120000,maxAgeMs=25*60
      ws.socket.on('open',open);ws.on('error',err);ws.on('close',closed);signal.addEventListener('abort',abort,{once:true});
      if(signal.aborted)abort();else if(ws.socket.readyState===1)open();
    }).catch(e=>{dispose(key,entry);throw e});
-   emit({kind:'ws-open',ms:Math.round(performance.now()-started)});return entry;
+   emit({kind:'ws-open',ms:Math.round(performance.now()-started),affinityHeader:!!affinity});return entry;
  }
  async function request(entry,wire,signal,onEvent){
    let rx=0,first=null;const start=performance.now();
@@ -51,18 +51,18 @@ export function createWsTransport({maxConnections=4,idleMs=120000,maxAgeMs=25*60
      if(signal.aborted)abort();else try{ws.send(wire)}catch(e){finish(e)}
    });
  }
- async function run(token,{body,sessionKey,signal,onEvent}){
+ async function run(token,{body,sessionKey,signal,onEvent,affinity}){
    validateRawRequest(body);signal.throwIfAborted();
-   if(!sessionKey||busy.has(sessionKey))return httpStream(token,{body,onEvent},signal);
+   if(!sessionKey||busy.has(sessionKey))return httpStream(token,{body,onEvent,affinity},signal);
    busy.add(sessionKey);let emitted=false;
    try{
      const fp=authFingerprint(token);let entry=pool.get(sessionKey);
-     if(entry&&(entry.fp!==fp||Date.now()-entry.created>=maxAgeMs||entry.ws.socket.readyState!==1)){dispose(sessionKey,entry);entry=null}
-     if(!entry)entry=await connect(sessionKey,token,fp,signal);
+     if(entry&&(entry.fp!==fp||entry.affinity!==affinity||Date.now()-entry.created>=maxAgeMs||entry.ws.socket.readyState!==1)){dispose(sessionKey,entry);entry=null}
+     if(!entry)entry=await connect(sessionKey,token,fp,signal,affinity);
      clearTimeout(entry.timer);
      const delta=chooseDelta(entry.state,body);
      // If the canonical history differs, use a new connection instead of trusting a stale response chain.
-     if(!delta&&entry.state){dispose(sessionKey,entry);entry=await connect(sessionKey,token,fp,signal)}
+     if(!delta&&entry.state){dispose(sessionKey,entry);entry=await connect(sessionKey,token,fp,signal,affinity)}
      const wire={type:'response.create',...config(body),...(delta??{input:body.input})};
      const result=await request(entry,wire,signal,async e=>{emitted=true;await onEvent(e)});
      const r=result.r;
@@ -74,7 +74,7 @@ export function createWsTransport({maxConnections=4,idleMs=120000,maxAgeMs=25*60
      if(emitted){emit({kind:'ws-interrupted',fallback:false});throw e}
      emit({kind:'http-fallback',reason:'ws-before-first-event'});
      // Full canonical input only. Once any event is exposed, never replay automatically.
-     await httpStream(token,{body,onEvent},signal);
+     await httpStream(token,{body,onEvent,affinity},signal);
    }finally{busy.delete(sessionKey)}
  }
  return {run,closeAll};

@@ -27,11 +27,17 @@ export function explicitCreativeAuthorization(prompt:string,quote:string){
     return !!q&&user===q&&/^(?:(?:请|我决定|我们|就|直接|确认|同意)\s*)*(?:采用|选用|选定|选择|决定使用|授权你|你来决定|你决定|adopt\b|choose\b|use\b)/i.test(q)
         && !/(?:不采用|不要|不选|先不|暂不|不用|如果|是否|要不要|可以吗|怎么样|不错|[?？]|\bnot\b|\bif\b)/i.test(q);
 }
-// A local-only, opaque transport hint. Full canonical messages still go to the
-// bridge; the hint is never added to the upstream model input or tool schemas.
+// Two independent opaque hints, scoped to the local SIWC bridge. The thread
+// key owns transport state; the stable group UUID only suggests cache affinity.
+// Neither is added to model input or tool schemas.
 export function siwcSessionHeaders(baseURL:string,run:{projectId:string;threadId:string;groupId:string;model:string;role:string}):Record<string,string> {
     if(new URL(baseURL).origin!=="http://127.0.0.1:17390")return {};
-    return {"x-canvas-siwc-session":hash(JSON.stringify(["siwc-ws-v1",run.projectId,run.threadId,run.groupId,run.model,run.role]))};
+    const affinity=hash(JSON.stringify(["siwc-affinity-v1",run.groupId,run.projectId,run.role,run.model]));
+    const affinityId=affinity.slice(0,8)+"-"+affinity.slice(8,12)+"-4"+affinity.slice(13,16)+"-8"+affinity.slice(17,20)+"-"+affinity.slice(20,32);
+    return {
+        "x-canvas-siwc-session":hash(JSON.stringify(["siwc-ws-v1",run.projectId,run.threadId,run.groupId,run.model,run.role])),
+        "x-canvas-siwc-affinity":affinityId,
+    };
 }
 const key = (id: string) => "director-text-" + id;
 const uuid = z.string().uuid();
