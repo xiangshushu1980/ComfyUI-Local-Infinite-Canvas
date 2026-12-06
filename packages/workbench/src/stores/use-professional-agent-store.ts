@@ -31,6 +31,9 @@ const errors:Record<string,string>={
     CHANNEL_UNSUPPORTED:"请先配置可用的 Luna 或 Terra 文本模型。",
     STALE_OR_INCOMPATIBLE_THREAD:"会话配置或状态已经改变，请核对 Agent 记录。",
     FORK_CONFIG_MISMATCH:"当前会话与角色配置不匹配。",
+    EDIT_BOUNDARY_UNAVAILABLE:"这条历史消息没有可靠的完整模型上下文边界，不能编辑。",
+    CHAT_CHANGED:"对话已变化，请刷新后重试。",
+    BRANCH_NOT_FOUND:"该分支已变化或不可用。",
     PROJECT_NOT_FOUND:"当前画布不存在或尚未保存。",
 };
 async function request<T>(url:string,body?:object):Promise<T>{
@@ -79,17 +82,30 @@ export async function spawnProfessionalAgent(projectId:string,role:ProfessionalR
     }catch(error){if(store.getState().projectId===projectId)store.setState({error:error instanceof Error?error.message:"创建 Agent 未确认"});throw error;}
     finally{if(store.getState().projectId===projectId)store.setState(s=>({pending:s.pending.filter(x=>x!==pending)}));}
 }
-export async function sendProfessionalMessage(projectId:string,threadId:string,prompt:string,allowCanvas:boolean){
+export async function sendProfessionalMessage(projectId:string,threadId:string,prompt:string,allowCanvas:boolean,edit?:{itemId:string;updatedAt:string;expectedRunId:string}){
     const current=store.getState();
     if(current.projectId!==projectId||current.pending.includes(threadId)||current.agents.some(a=>a.threadId===threadId&&(a.status==="running"||a.operationStatus==="working")))throw Error("会话正在工作或结算");
     store.setState({pending:[...current.pending,threadId],error:""});
     try{
         await useCanvasStore.getState().flush(projectId);
-        const agent=await request<ProfessionalAgent>(base+"/chat",{projectId,threadId,prompt,allowCanvas});
+        const agent=await request<ProfessionalAgent>(base+"/chat",{projectId,threadId,prompt,allowCanvas,...(edit?{expectedRunId:edit.expectedRunId,edit:{itemId:edit.itemId,updatedAt:edit.updatedAt}}:{})});
+        if(edit)await refreshManagedChat(projectId,threadId);
         if(store.getState().projectId===projectId)store.setState(s=>({agents:s.agents.map(a=>a.threadId===threadId?{...agent,liveItems:[{id:agent.runId,role:"user",text:prompt}]}:a)}));
         // A submitted run belongs to the native server and is not cancelled by changing panels.
         void refreshProfessionalAgents(projectId).catch(()=>{});
     }finally{if(store.getState().projectId===projectId)store.setState(s=>({pending:s.pending.filter(x=>x!==threadId)}));}
+}
+
+export async function switchProfessionalBranch(agent:ProfessionalAgent,updatedAt:string,branchId:string){
+    const current=store.getState();
+    if(current.projectId!==agent.projectId||current.pending.includes(agent.threadId)||agent.status==="running"||agent.operationStatus==="working")throw Error("会话正在工作或结算");
+    store.setState({pending:[...current.pending,agent.threadId],error:""});
+    try{
+        const result=await request<ProfessionalAgent>(base+"/branch",{projectId:agent.projectId,threadId:agent.threadId,expectedRunId:agent.runId,updatedAt,branchId});
+        await refreshManagedChat(agent.projectId,agent.threadId);
+        if(store.getState().projectId===agent.projectId)store.setState(s=>({agents:s.agents.map(a=>a.threadId===agent.threadId?result:a)}));
+        await refreshProfessionalAgents(agent.projectId);
+    }finally{if(store.getState().projectId===agent.projectId)store.setState(s=>({pending:s.pending.filter(x=>x!==agent.threadId)}));}
 }
 
 export async function manageProfessionalConversation(agent:ProfessionalAgent,action:"replace"|"delete"){

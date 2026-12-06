@@ -6,7 +6,7 @@ import { PluginError } from "@infinite-canvas/shared/plugins";
 import {subscriptionLoginRequired,subscriptionRecoveryPrefix,type SubscriptionRecoveryStatus} from "@infinite-canvas/shared/subscription-status";
 import { nanoid } from "nanoid";
 import { Textarea } from "@infinite-canvas/plugin-sdk/ui/textarea";
-import { ArrowDownLeft, ArrowUp, ArrowUpRight, ChartPie, Gauge, ImagePlus, Square, AtSign, Send, GitMerge, Database } from "lucide-react";
+import { ArrowDownLeft, ArrowUp, ArrowUpRight, ChartPie, Gauge, ImagePlus, Square, AtSign, Send, GitMerge, Database, Pencil } from "lucide-react";
 import { Conversation, ConversationContent, ConversationScrollButton } from "@workbench/components/ai-elements/conversation";
 import { Message, MessageContent, MessageResponse } from "@workbench/components/ai-elements/message";
 import { Shimmer } from "@workbench/components/ai-elements/shimmer";
@@ -20,7 +20,7 @@ import { encodeGroupModel, findGroupModel, useConfigStore } from "@workbench/sto
 import { useAgentStore } from "@workbench/stores/use-agent-store";
 import { holdChatDraft, useAgentChatStore, refreshManagedChat, type ChatSubmission } from "@workbench/stores/use-agent-chat-store";
 import { createChatSubmission, sendAgentMessage } from "@workbench/services/api/agent-chat";
-import { sendProfessionalMessage, useProfessionalAgentStore, professionalAgentRoles, spawnProfessionalAgent, stopProfessionalAgent, professionalNodeRef, readProfessionalDraft, writeProfessionalDraft, openProfessionalAgent } from "@workbench/stores/use-professional-agent-store";
+import { switchProfessionalBranch, sendProfessionalMessage, useProfessionalAgentStore, professionalAgentRoles, spawnProfessionalAgent, stopProfessionalAgent, professionalNodeRef, readProfessionalDraft, writeProfessionalDraft, openProfessionalAgent } from "@workbench/stores/use-professional-agent-store";
 import { CanvasResourceMentionTextarea } from "../canvas/canvas-resource-mention-textarea";
 import { AgentChatSettings } from "./agent-chat-settings";
 import { AgentChatImages } from "./agent-chat-images";
@@ -66,6 +66,21 @@ export function AgentChat() {
     const fileRef = useRef<HTMLInputElement>(null);
     const activeImagePreview = useRef<(() => void) | null>(null);
     const [prompt, setPrompt] = useState("");
+    const [editing,setEditing]=useState<{itemId:string;text:string;updatedAt:string;expectedRunId:string}>();
+    const [branchError,setBranchError]=useState("");
+    useEffect(()=>{setEditing(undefined);setBranchError("");},[threadId]);
+    const submitEdit=async()=>{
+        if(!editing||!professional||!threadId||!editing.text.trim()||managedBusy)return;
+        setBranchError("");
+        try{await sendProfessionalMessage(projectId,threadId,editing.text,true,editing);setEditing(undefined);}
+        catch(e){setBranchError(e instanceof Error?e.message:String(e));}
+    };
+    const changeBranch=async(branchId:string)=>{
+        if(!professional||!thread||managedBusy)return;
+        setBranchError("");
+        try{await switchProfessionalBranch(professional,thread.updatedAt,branchId);setEditing(undefined);}
+        catch(e){setBranchError(e instanceof Error?e.message:String(e));}
+    };
     const [handoff,setHandoff]=useState("");
     const [handoffStatus,setHandoffStatus]=useState("");
     const [handoffBusy,setHandoffBusy]=useState(false);
@@ -195,6 +210,8 @@ export function AgentChat() {
     return (
         <>
             {managed&&professional?<div className="shrink-0 border-b px-4 py-2 text-xs"><strong>{professionalAgentRoles[professional.role].title}{professional.archived?" · 历史对话":professional.parentThreadId?" · Side Talk":" · 主会话"}</strong><span className="ml-2 opacity-70">{professional.model}</span><p className="mt-1 opacity-70" role="status">{professional.activity??"等待对话"}{professional.error?<> · {subscriptionReady?<span className="text-green-600 dark:text-green-400">上一轮认证失败 · 当前登录已恢复，可重试</span>:<SubscriptionError value={professional.error}/>}</>:""}</p>{!professional.archived&&!professional.parentThreadId?<button type="button" className="mt-1 underline underline-offset-2" onClick={()=>void spawnProfessionalAgent(projectId,professional.role,professional.threadId).catch(()=>{})}>开启 Side Talk</button>:null}</div>:null}
+            {managed&&professional&&thread?.activeBranch&&thread.branches?.length?<div className="shrink-0 border-b px-4 py-2 text-xs flex items-center gap-2"><label htmlFor="professional-chat-branch">对话分支</label><select id="professional-chat-branch" className="min-w-0 flex-1 rounded border bg-background p-1" value={thread.activeBranch.id} disabled={managedBusy||professional.archived} onChange={e=>void changeBranch(e.target.value)}>{[thread.activeBranch,...thread.branches].map(b=><option key={b.id} value={b.id}>{b.label}</option>)}</select></div>:null}
+            {branchError?<p className="shrink-0 px-4 py-2 text-xs text-red-600" role="alert">{branchError}</p>:null}
             {!items?.length ? (
                 <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 px-5 text-center">
                     <h3 className="text-sm font-medium">描述你想在画布上完成的事情</h3>
@@ -212,7 +229,8 @@ export function AgentChat() {
                     ) : item.role === "user" ? (
                         <Message key={item.id} from="user" className="max-w-[85%]">
                             {item.images?.length ? <AgentChatImages key={`${projectId}:${threadId}`} images={item.images} activePreview={activeImagePreview} /> : null}
-                            {item.text ? <MessageContent className="whitespace-pre-wrap break-words leading-7">{item.text}</MessageContent> : null}
+                            {editing?.itemId===item.id?<div className="w-full space-y-2"><Textarea aria-label="编辑历史消息" value={editing.text} onChange={e=>setEditing({...editing,text:e.target.value})} rows={4}/><p className="text-xs opacity-70">从此消息重新生成。原分支保留，已提交的作品成果不会回滚。</p><div className="flex justify-end gap-2"><Button type="button" variant="ghost" size="sm" onClick={()=>setEditing(undefined)} disabled={managedBusy}>取消</Button><Button type="button" size="sm" disabled={managedBusy||!editing.text.trim()} onClick={()=>void submitEdit()}>保存并重新生成</Button></div></div>:<>{item.text ? <MessageContent className="whitespace-pre-wrap break-words leading-7">{item.text}</MessageContent> : null}
+                            {managed&&professional&&!professional.archived&&!managedBusy&&thread?.items.some(i=>i.id===item.id)&&item.text&&!item.images?.length?<IconAction label="编辑消息" onClick={()=>{setBranchError("");setEditing({itemId:item.id,text:item.text,updatedAt:thread.updatedAt,expectedRunId:professional.runId});}}><Pencil/></IconAction>:null}</>}
                         </Message>
                     ) : item.role === "error" || item.role === "notice" ? (
                         <p key={item.id} role="status" className="text-sm leading-6" style={{ color: item.role==="notice"&&item.id.startsWith(subscriptionRecoveryPrefix)?undefined:theme.node.muted }}><span className={item.role==="notice"&&item.id.startsWith(subscriptionRecoveryPrefix)?"text-green-600 dark:text-green-400":undefined}><SubscriptionError value={item.text}/></span></p>

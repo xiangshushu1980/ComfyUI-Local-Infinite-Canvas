@@ -19,6 +19,9 @@ import { findChannelGroup } from "./channels.js";
 import {operationTargets,operationResultTargets} from "./professional-activity.js";
 import {subscriptionLoginRequired,subscriptionRecoveryPrefix,subscriptionRecoveryText,type SubscriptionRecoveryStatus} from "@infinite-canvas/shared/subscription-status";
 
+import {completeTextContext,conversationPrefix,forkEditedConversation,switchConversationBranch,initPrefix,sideMode} from "./professional-chat-fork.js";
+export {completeTextContext} from "./professional-chat-fork.js";
+
 const hash = (value: string) => createHash("sha256").update(value).digest("hex");
 /** Require an actual affirmative user instruction, never a model-created quote or preference.
  * Ambiguous/conditional/negative language stays in exploration and should be clarified. */
@@ -41,6 +44,7 @@ export function siwcSessionHeaders(baseURL:string,run:{projectId:string;threadId
 }
 const key = (id: string) => "director-text-" + id;
 const uuid = z.string().uuid();
+const editRequest=z.object({itemId:z.string().min(1),updatedAt:z.string().datetime({offset:true})}).strict();
 // Same deterministic main-session identity used by the existing Coordinator.
 export function professionalMainThreadId(projectId:string,role:ProfessionalRole){
     const h=hash(JSON.stringify([projectId,role,"professional-main"]));
@@ -57,7 +61,7 @@ export const directorTextRequest = z.object({
     projectId: z.string().min(1).max(128), threadId: uuid, runId: uuid,
     groupId: z.string().min(1), model: z.enum(["gpt-6-luna", "gpt-6.1-terra"]),
     prompt: z.string().trim().min(1).max(16000),
-    expectedRunId: uuid.optional(), parentThreadId: uuid.optional(),
+    expectedRunId: uuid.optional(), parentThreadId: uuid.optional(), edit:editRequest.optional(),
     scriptSource: z.object({ref:z.literal("S@1"),sha256:z.string().regex(/^[a-f0-9]{64}$/),text:z.string().min(1).max(100000)}).strict().optional(),
     interactive: z.boolean().optional(), allowCanvas: z.boolean().optional(),
     role: professionalRole.optional(), taskId: z.string().min(1).max(128).optional(),
@@ -94,28 +98,6 @@ type Run = Omit<Input, "prompt" | "role" | "scriptSource"> & {
 export class DirectorTextError extends Error {}
 function reject(code: string): never { throw new DirectorTextError(code); }
 
-// Never inherit half a tool exchange or an unsupported media message.
-export function completeTextContext(messages: ArchiveThread["messages"]): boolean {
-    const pending = new Set<string>();
-    for (const message of messages) {
-        if (typeof message.content === "string") {
-            if (pending.size || message.role === "tool") return false;
-            continue;
-        }
-        if (pending.size && message.role !== "tool") return false;
-        for (const part of message.content) {
-            if (part.type === "file" || part.type === "image") return false;
-            if (part.type === "tool-call") {
-                if (message.role !== "assistant" || typeof part.toolCallId !== "string" || pending.has(part.toolCallId)) return false;
-                pending.add(part.toolCallId);
-            }
-            if (part.type === "tool-result") {
-                if (message.role !== "tool" || typeof part.toolCallId !== "string" || !pending.delete(part.toolCallId)) return false;
-            }
-        }
-    }
-    return pending.size === 0;
-}
 /** Reuse only exact tool results already present in the effective native context.
  * The full conversation remains unchanged, including complete tool pairs.
  * A hash in old assistant prose or a previous run receipt alone is not sufficient.
@@ -166,10 +148,10 @@ export function inheritedProfessionalInputs(
     return inputs;
 }
 type LiveItem = {id:string;role:"user"|"assistant"|"tool"|"notice"|"error";text:string;toolName?:string;toolInput?:unknown;toolOutput?:unknown;status?:"running"|"done"|"failed"};
-const initPrefix="【Agent 工作初始化】";
-const sideMode="【会话运行模式】Side Talk：独立探索，可保存 WK/CP，不可提交权威知识或创作决定；需要生效时转交主会话。";
+
 export const spawnProfessionalAgentRequest=z.object({projectId:z.string().min(1).max(128),role:professionalRole,parentThreadId:uuid.optional(),groupId:z.string().optional(),model:z.enum(["gpt-6-luna","gpt-6.1-terra"]).optional()}).strict();
-export const professionalChatRequest=z.object({projectId:z.string().min(1).max(128),threadId:uuid,prompt:z.string().trim().min(1).max(16000),allowCanvas:z.boolean().optional()}).strict();
+export const professionalChatRequest=z.object({projectId:z.string().min(1).max(128),threadId:uuid,prompt:z.string().trim().min(1).max(16000),allowCanvas:z.boolean().optional(),expectedRunId:uuid.optional(),edit:editRequest.optional()}).strict();
+export const professionalBranchRequest=z.object({projectId:z.string().min(1).max(128),threadId:uuid,expectedRunId:uuid,updatedAt:z.string().datetime({offset:true}),branchId:uuid}).strict();
 export const professionalManageRequest=z.object({projectId:z.string().min(1).max(128),threadId:uuid,expectedRunId:uuid,action:z.enum(["replace","delete"])}).strict();
 export const professionalStopRequest=z.object({projectId:z.string().min(1).max(128),threadId:uuid,expectedRunId:uuid}).strict();
 export const subscriptionRecoveryRequest=z.object({projectId:z.string().min(1).max(128),threadId:uuid,expectedRunId:uuid}).strict();
@@ -454,6 +436,38 @@ export class DirectorTextRuns {
         await this.storage.save("privateConfig",key(prior.threadId),null,"director-text");
         return null;
     }
+    private async assertBranchMutable(run:Run){
+        if(run.archived||run.status==="running"||this.workers.has(run.threadId))reject("THREAD_BUSY");
+        if(!run.parentThreadId){
+            const taskId=run.revisionTaskId??run.deliveryTaskId??(run.execution?run.taskId:undefined);
+            if(taskId){
+                const receipt=await this.directorCommand(run,"script/receipt",{taskId}).catch(()=>null);
+                const status=(receipt?.result as {status?:string}|undefined)?.status;
+                if(!status||!["committed","failed","cancelled","skipped"].includes(status))reject("DELIVERY_PENDING");
+            }
+        }
+    }
+    switchBranch(input:z.infer<typeof professionalBranchRequest>):Promise<Run>{
+        const pending=this.queue.then(async()=>{
+            await this.ready;
+            if(this.closing)reject("HOST_CLOSING");
+            const prior=await this.read(input.projectId,input.threadId);
+            if(prior.runId!==input.expectedRunId)reject("STALE_OR_INCOMPATIBLE_THREAD");
+            await this.assertBranchMutable(prior);
+            const raw=await this.storage.read<ArchiveThread>("chats",prior.threadId);
+            if(!raw?.value||raw.value.updatedAt!==input.updatedAt)reject("CHAT_CHANGED");
+            const next=switchConversationBranch(raw.value,input.branchId);
+            if(!next)reject("BRANCH_NOT_FOUND");
+            if(next===raw.value)return prior;
+            const before=hash(chatSyncBaseline(storedChatSyncRecord(raw)));
+            if(await this.storage.writeManagedChat(prior.threadId,storedChatSyncRecord({key:prior.threadId,value:next}),before)===false)reject("CHAT_CHANGED");
+            const fresh:Run={...prior,runId:randomUUID(),status:"idle",activity:"已切换对话分支",error:undefined,usage:undefined,execution:undefined,stagedScript:undefined,startedAt:Date.now(),finishedAt:undefined};
+            await this.save(fresh);
+            return fresh;
+        });
+        this.queue=pending.catch(()=>{});
+        return pending;
+    }
     spawn(input:SpawnInput):Promise<Run>{
         const pending=this.queue.then(()=>this.spawnInternal(input));
         this.queue=pending.catch(()=>{});
@@ -482,9 +496,10 @@ export class DirectorTextRuns {
         const run:Run={...choice,projectId,threadId,runId:randomUUID(),role,skillSha:skill.sha256,fingerprint:hash(JSON.stringify(input)),status:"idle",startedAt:Date.now(),title,parentThreadId,taskId:parent?.taskId,forkRevision,activity:"已就绪，等待对话"};
         run.baseConfigHash=await this.identifyConfig({...run,interactive:true},skill);
         const seed=old?null:initPrefix+"\n"+JSON.stringify(await this.contextSummary(projectId,role));
-        const items:ArchiveThread["items"]=old?[...old.items,{id:randomUUID(),role:"notice",text:"Side Talk · 从主会话最近一次完整归档分叉；后续独立。"+(parent?.baseConfigHash&&parent.baseConfigHash!==run.baseConfigHash?" 当前基础配置已更新，使用新版本。":"")}]:[{id:randomUUID(),role:"notice",text:parentThreadId?"主会话尚无完整归档；按当前角色初始化。":"已初始化角色、画布及工作上下文；等待你的消息。"}];
-        const messages=old?old.messages:[{role:"user" as const,content:seed!}];
-        const contextMessages=old?(old.contextMessages??old.messages):messages;
+        const prefix=old?conversationPrefix(old):undefined;
+        const items:ArchiveThread["items"]=prefix?[...prefix.items,{id:randomUUID(),role:"notice",text:"Side Talk · 从主会话最近一次完整归档分叉；后续独立。"+(parent?.baseConfigHash&&parent.baseConfigHash!==run.baseConfigHash?" 当前基础配置已更新，使用新版本。":"")}]:[{id:randomUUID(),role:"notice",text:parentThreadId?"主会话尚无完整归档；按当前角色初始化。":"已初始化角色、画布及工作上下文；等待你的消息。"}];
+        const messages=prefix?prefix.messages:[{role:"user" as const,content:seed!}];
+        const contextMessages=prefix?prefix.contextMessages:messages;
         const previous=await this.storage.read<ArchiveThread>("chats",threadId);
         if(previous?.value)reject("THREAD_CONFLICT");
         const archive=archiveThreadSchema.parse({id:threadId,projectId,title,updatedAt:nextRecordUpdatedAt(previous?.deletedAt??old?.updatedAt),managedRole:role,items,messages,contextMessages});
@@ -496,6 +511,7 @@ export class DirectorTextRuns {
         const prior=await this.read(input.projectId,input.threadId);
         if(prior.archived)reject("ARCHIVED_THREAD");
         if(prior.status==="running")reject("THREAD_BUSY");
+        if(input.edit&&input.expectedRunId!==prior.runId)reject("STALE_OR_INCOMPATIBLE_THREAD");
 
         const source=prior.role==="script"?await this.directorRead(input.projectId,"script/source"):null;
         const raw=source as {text?:string;sha256?:string;ref?:string}|null;
@@ -509,7 +525,7 @@ export class DirectorTextRuns {
                 if(object&&!scriptObjectView(scriptCandidateSchema.parse((read.result as {body:unknown}).body),object))reject("REFERENCE_UNAVAILABLE");
             }
         }
-        return this.submit({projectId:prior.projectId,threadId:prior.threadId,runId:randomUUID(),groupId:prior.groupId,model:prior.model,role:prior.role,taskId:prior.taskId,expectedRunId:prior.runId,prompt:input.prompt,interactive:true,allowCanvas:true,...(parsed.success&&parsed.data?{scriptSource:parsed.data}:{})});
+        return this.submit({projectId:prior.projectId,threadId:prior.threadId,runId:randomUUID(),groupId:prior.groupId,model:prior.model,role:prior.role,taskId:prior.taskId,expectedRunId:prior.runId,edit:input.edit,prompt:input.prompt,interactive:true,allowCanvas:true,...(parsed.success&&parsed.data?{scriptSource:parsed.data}:{})});
     }
     submit(input: Input): Promise<Run> {
         const pending = this.queue.then(() => this.start(input));
@@ -550,7 +566,7 @@ export class DirectorTextRuns {
         if (existing) {
             // Explicit new script task may recover a failed first run with no committed chat.
             // Do not replay interrupted or partially archived runs, or change role/model.
-            const recoverable=existing.status==="failed"||(existing.status==="interrupted"&&existing.error==="USER_STOPPED");
+            const recoverable=existing.status==="failed"||(existing.status==="interrupted"&&(existing.error==="USER_STOPPED"||(existing.error==="HOST_RESTARTED"&&!!current?.value?.activeBranch)));
             const explicitInteractiveRecovery=recoverable&&!!current?.value&&(!!input.interactive||(!existing.parentThreadId&&!!taskId&&taskId!==existing.taskId&&(!!existing.interactive||(role==="script"&&!!input.scriptSource&&existing.error==="USER_STOPPED"))));
             const idle=existing.status==="idle"&&!!current?.value;
             const emptyFailedScript = role === "script" && !!input.scriptSource && !!taskId &&
@@ -578,13 +594,25 @@ export class DirectorTextRuns {
             }
         }
         if(input.allowCanvas&&!input.interactive)reject("INTERACTIVE_REQUIRED");
-        if (source && (!completeTextContext(source.messages) || !completeTextContext(source.contextMessages ?? source.messages))) reject("INCOMPLETE_TEXT_CONTEXT");
-        const baseline = current && hash(chatSyncBaseline(storedChatSyncRecord(current)));
+        if (source && !conversationPrefix(source)) reject("INCOMPLETE_TEXT_CONTEXT");
+        let baseline = current && hash(chatSyncBaseline(storedChatSyncRecord(current)));
+        if(input.edit){
+            if(!input.interactive||!existing||!source||!current?.value||source.updatedAt!==input.edit.updatedAt)reject("CHAT_CHANGED");
+            await this.assertBranchMutable(existing);
+            const edited=forkEditedConversation(source,input.edit.itemId);
+            if(!edited)reject("EDIT_BOUNDARY_UNAVAILABLE");
+            source=edited;
+        }
         const reusedInputs = inheritedProfessionalInputs(source?.contextMessages ?? source?.messages ?? [], role, skill, input.scriptSource);
         const run: Run = { projectId, threadId, runId, groupId, model, parentThreadId: parentThreadId ?? existing?.parentThreadId,
             expectedRunId, role, taskId, deliveryTaskId:input.execution?taskId:existing?.deliveryTaskId??(existing?.execution?existing.taskId:undefined),revisionTaskId:input.execution?undefined:existing?.revisionTaskId, execution:input.execution, skillSha: skill.sha256, fingerprint, forkRevision, reusedInputs, interactive:input.interactive,allowCanvas:input.allowCanvas,title:existing?.title,status: "running", activity:input.interactive?"正在处理你的消息":"正在执行专业分析",startedAt: Date.now() };
         run.baseConfigHash=await this.identifyConfig(run,skill);
         if(existing?.baseConfigHash&&existing.baseConfigHash!==run.baseConfigHash)run.previousBaseConfigHash=existing.baseConfigHash;
+        if(input.edit&&source){
+            const next=storedChatSyncRecord({key:threadId,value:source});
+            if(await this.storage.writeManagedChat(threadId,next,baseline??null)===false)reject("CHAT_CHANGED");
+            baseline=hash(chatSyncBaseline(next));
+        }
         await this.save(run);
         this.live.set(threadId,{activity:run.activity!,targets:input.execution?["source:S"]:[],focusTarget:input.execution?"source:S":undefined,items:input.interactive?[{id:randomUUID(),role:"user",text:prompt}]:[]});
         const controller = new AbortController();
@@ -833,7 +861,8 @@ export class DirectorTextRuns {
             const thread = archiveThreadSchema.parse({
                 id: run.threadId, projectId: run.projectId, managedRole: run.role, title: source?.id === run.threadId ? source.title : run.title??config.title + (run.parentThreadId ? " · Side Talk" : " · 主会话"),
                 updatedAt: nextRecordUpdatedAt(source?.updatedAt),
-                items: [...recoveredSubscriptionItems(source?.items ?? []).items, ...(run.previousBaseConfigHash?[{id:randomUUID(),role:"notice" as const,text:"基础配置已更新 · "+run.previousBaseConfigHash.slice(0,8)+" → "+run.baseConfigHash!.slice(0,8)+"；历史保留。"}]:[]), ...(seed.length?[{id:randomUUID(),role:"notice",text:"已加载当前角色、画布及工作进度初始化上下文。"}]:[]), {id:randomUUID(),role:"user",text:prompt},
+                activeBranch:source?.id===run.threadId?source.activeBranch:undefined,branches:source?.id===run.threadId?source.branches:undefined,
+                items: [...recoveredSubscriptionItems(source?.items ?? []).items, ...(run.previousBaseConfigHash?[{id:randomUUID(),role:"notice" as const,text:"基础配置已更新 · "+run.previousBaseConfigHash.slice(0,8)+" → "+run.baseConfigHash!.slice(0,8)+"；历史保留。"}]:[]), ...(seed.length?[{id:randomUUID(),role:"notice",text:"已加载当前角色、画布及工作进度初始化上下文。"}]:[]), {id:randomUUID(),role:"user",text:prompt,modelBoundary:{messages:messages.length-1,context:context.length-1}},
                     ...(liveTools.length?liveTools.map(t=>({...t,status:t.status==="running"?"done":t.status})):calls.map(c => ({id:randomUUID(),role:"tool",toolName:c.file==="S@1"?"script_source":config.skillTool,text:"读取 " + c.file + " · " + c.sha256.slice(0,8)}))), {id:randomUUID(),role:"assistant",text,managedRunId:run.runId,managedTaskId:run.taskId,usage:{inputTokens:usage.inputTokens,outputTokens:usage.outputTokens,cacheReadTokens:usage.cacheReadTokens,reasoningTokens:usage.reasoningTokens,contextTokens:usage.contextTokens,stepCount:usage.steps.length},usageSteps:usage.steps.map(({request,...step})=>step)}],
                 messages: [...messages, ...response], contextMessages: [...context, ...response], contextTokens: usage.contextTokens,
             });
@@ -850,7 +879,7 @@ export class DirectorTextRuns {
             console.warn("DIRECTOR_TEXT_FAILURE", JSON.stringify({runId:run.runId,status,category}));
             const reason=signal.aborted ? (signal.reason==="USER_STOPPED"?"USER_STOPPED":"HOST_STOPPED") : error instanceof DirectorTextError ? error.message : category === "TimeoutError" ? "MODEL_TIMEOUT" : status === 401 ? "CHATGPT_SUBSCRIPTION_RELOGIN_REQUIRED" : status ? "MODEL_HTTP_" + status : "MODEL_FAILED";
             if(run.interactive&&source){
-                const thread=archiveThreadSchema.parse({...source,updatedAt:nextRecordUpdatedAt(source.updatedAt),items:[...source.items,{id:randomUUID(),role:"user",text:prompt},{id:randomUUID(),role:"error",text:"本轮未完成："+reason}]});
+                const thread=archiveThreadSchema.parse({...source,updatedAt:nextRecordUpdatedAt(source.updatedAt),items:[...source.items,{id:randomUUID(),role:"user",text:prompt,modelBoundary:{messages:source.messages.length,context:(source.contextMessages??source.messages).length,failed:true}},{id:randomUUID(),role:"error",text:"本轮未完成："+reason}]});
                 await this.storage.writeManagedChat(run.threadId,storedChatSyncRecord({key:run.threadId,value:thread}),baseline).catch(()=>{});
             }
             await this.save({ ...run, status: signal.aborted ? "interrupted" : "failed", activity:signal.aborted?(signal.reason==="USER_STOPPED"?"用户已停止本轮":"执行已中断"):"执行失败，请查看原因",finishedAt: Date.now(), toolCalls: calls,error:reason });

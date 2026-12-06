@@ -1,5 +1,5 @@
 import type { Express } from "express";
-import { DirectorTextError, directorTextRequest, spawnProfessionalAgentRequest, professionalChatRequest, professionalManageRequest, subscriptionRecoveryRequest, professionalStopRequest, type DirectorTextRuns } from "../models/director-text.js";
+import { DirectorTextError, directorTextRequest, spawnProfessionalAgentRequest, professionalChatRequest, professionalManageRequest, professionalBranchRequest, subscriptionRecoveryRequest, professionalStopRequest, type DirectorTextRuns } from "../models/director-text.js";
 
 export function mountDirectorText(app: Express, runs: DirectorTextRuns) {
     app.get("/api/models/director-agents/:projectId",async(req,res)=>{
@@ -14,6 +14,11 @@ export function mountDirectorText(app: Express, runs: DirectorTextRuns) {
         const input=professionalManageRequest.safeParse(req.body);
         if(!input.success)return void res.status(400).json({error:"INVALID_MANAGE_REQUEST"});
         try{res.json(await runs.manage(input.data));}catch(error){res.status(409).json({error:error instanceof DirectorTextError?error.message:"MANAGE_FAILED"});}
+    });
+    app.post("/api/models/director-agents/branch",async(req,res)=>{
+        const input=professionalBranchRequest.safeParse(req.body);
+        if(!input.success)return void res.status(400).json({error:"INVALID_BRANCH_REQUEST"});
+        try{res.json(await runs.switchBranch(input.data));}catch(error){res.status(409).json({error:error instanceof DirectorTextError?error.message:"BRANCH_SWITCH_FAILED"});}
     });
     app.post("/api/models/director-agents/subscription-recovery",async(req,res)=>{
         res.set("Cache-Control","no-store");
