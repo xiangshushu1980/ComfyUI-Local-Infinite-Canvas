@@ -1,6 +1,7 @@
 // ADC: independent uint32 counters per project/type. Only call within the domain write transaction.
 import type {DatabaseSync} from "node:sqlite";
 import type {ScriptCandidate} from "./script-knowledge.js";
+import {mapScriptDetailRefs} from "./script-narrative-details.js";
 export const professionalIdentitySchema=`
 CREATE TABLE IF NOT EXISTS professional_identity_counters (
  project_id TEXT NOT NULL REFERENCES projects(id), kind TEXT NOT NULL,
@@ -54,6 +55,8 @@ export function assignScriptIdentities(c:ScriptCandidate,parent:ScriptCandidate|
  for(const sc of next.scenes)sc.chapter=ref(sc.chapter);
  for(const ev of next.events){ev.scene=ref(ev.scene);ev.causes=ev.causes.map(ref);}
  for(const rv of next.reveal)rv.scene=ref(rv.scene);
+ if(next.coverage){next.coverage.targetChapters=next.coverage.targetChapters.map(ref);for(const ch of next.coverage.chapters)ch.ref=ref(ch.ref);}
+ mapScriptDetailRefs(next,ref);
  return next;
 }
 

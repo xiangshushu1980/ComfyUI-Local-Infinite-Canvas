@@ -368,7 +368,8 @@ test("WAR170 E1 controlled Script Process imports immutable source and persists 
         assert.equal(job.scriptSource?.text,a.quote);
         assert.equal(job.sourceSha,job.scriptSource?.sha256);
         if(mode==="terminal")throw new NativeTextTerminalError("failed");
-        const candidate=fixtureScriptCandidate(mode==="invalid"?"0".repeat(64):job.sourceSha!,a);
+        const candidate={...fixtureScriptCandidate(mode==="invalid"?"0".repeat(64):job.sourceSha!,a),
+            analysis:mode==="valid"?[{ref:"NewA1",kind:"inference",text:"简短专业结论",evidence:[a],document:{status:"draft",title:"章场功能分析",method:"scene_function",scope:[{object:"NewS1"}],dependencies:[{object:"NewE1"}],markdown:"# 章场功能\n原文依据及限制。"}}]:[]};
         return {role:job.role,projectId:job.projectId,canvasId:job.canvasId,taskId:job.taskId,attemptId:job.attemptId,requestSha:job.requestSha,
             threadId:roleThreadId(job.canvasId,job.role),runId:job.attemptId,skillSha:"a".repeat(64),model:job.model,usage:{},toolCalls:[{file:"script_candidate_stage",sha256:hash(JSON.stringify(candidate))}],text:"已完成分析并提交候选工具。",scriptDelivery:mode==="missing"?undefined:{role:"script",projectId:job.projectId,canvasId:job.canvasId,threadId:roleThreadId(job.canvasId,job.role),runId:job.attemptId,taskId:job.taskId,attemptId:job.attemptId,requestSha:job.requestSha,sourceSha:job.sourceSha!,expectedParent:job.expectedKnowledge??null,candidate,sha256:hash(JSON.stringify(candidate))}};
     }});
@@ -379,6 +380,14 @@ test("WAR170 E1 controlled Script Process imports immutable source and persists 
         const result=service.startScriptAnalysis({commandId:"script1",groupId:"fixture",model:"gpt-6-luna",sourceSha:source.sha256,expectedKnowledge:null});
         const knowledge=await wait(async()=>{const s=service.snapshot();if(s.fault)throw Error(s.fault);return service.readScriptCandidate("N@1")??undefined;});
         assert.equal(knowledge.candidate.sourceSha,source.sha256);assert.equal(knowledge.approved,false);
+        const doc=knowledge.candidate.analysis[0].document!;
+        assert.equal(doc.status,"bound");
+        assert.ok(!("markdown" in doc));
+        assert.equal(doc.status==="bound"?doc.ref:null,"MD-1@1");
+        assert.deepEqual(doc.scope,[{object:"SC1"}]);
+        assert.equal(service.readKnowledge("MD-1@1")?.body,"# 章场功能\n原文依据及限制。");
+        assert.equal(doc.status==="bound"?doc.sha256:null,service.readKnowledge("MD-1@1")?.sha256);
+        assert.equal(service.readScriptObjectRevision("AN1.v1")?.body?.object.document?.status,"bound");
         assert.equal(service.listScriptObjectRevisions().find(x=>x.objectRef==="N")?.ref,"N.v1");
         assert.deepEqual(service.readScriptObjectRevision("SC1.v1")?.body,{kind:"scene",object:knowledge.candidate.scenes[0]});
         const attempt=service.snapshot().attempts.find(x=>x.id===knowledge.attemptId)!;
@@ -410,18 +419,40 @@ test("WAR170 E1 controlled Script Process imports immutable source and persists 
         assert.equal(service.scriptReceipt(String(replay.tasks[0].id)).sha256,receipt.sha256);
         assert.throws(()=>service.startScriptRevision({...revise,revision:{...revise.revision,runId:randomUUID()}}),/stale knowledge parent/);
         assert.equal(service.readScriptCandidate("N@3"),null);
+        const n2=service.readScriptCandidate("N@2")!.candidate;
+        const previousDocument=n2.analysis[0].document!;
+        assert.equal(previousDocument.status,"bound");
+        if(previousDocument.status!=="bound")throw Error("expected bound document");
+        const {status:previousStatus,ref:previousRef,sha256:previousSha,...draftMeta}=previousDocument;
+        const nextDocument={...draftMeta,status:"draft" as const,markdown:"# 修订章场功能"};
+        const newCandidate={...n2,analysis:[{...n2.analysis[0],document:nextDocument}]};
+        const changedDocument=service.startScriptRevision({...revise,expectedKnowledge:"N@2",revision:{...revise.revision,runId:randomUUID(),candidate:newCandidate}});
+        await wait(async()=>service.scriptReceipt(String(changedDocument.tasks[0].id)).status==="committed"?true:undefined);
+        assert.equal(service.readKnowledge("MD-1@2")?.body,"# 修订章场功能");
+        assert.equal(service.readKnowledge("MD-1@1")?.body,"# 章场功能\n原文依据及限制。");
+        const historical=service.readScriptCandidate("N@1")!.candidate.analysis[0].document!;
+        const currentDocument=service.readScriptCandidate("N@3")!.candidate.analysis[0].document!;
+        assert.equal(historical.status==="bound"?historical.ref:null,"MD-1@1");
+        assert.equal(currentDocument.status==="bound"?currentDocument.ref:null,"MD-1@2");
         mode="valid";
         // Simulate a SQLite failure during N insert, after receipt/task updates in the same transaction.
         const db=new DatabaseSync(join(root,"story","domain.sqlite"));
         try{db.exec("CREATE TRIGGER test_fail_n BEFORE INSERT ON script_candidates BEGIN SELECT RAISE(ABORT,'injected N insert failure'); END");}finally{db.close();}
-        const r=service.startScriptAnalysis({commandId:"rollback",groupId:"fixture",model:"gpt-6-luna",sourceSha:source.sha256,expectedKnowledge:"N@2"});
+        const r=service.startScriptAnalysis({commandId:"rollback",groupId:"fixture",model:"gpt-6-luna",sourceSha:source.sha256,expectedKnowledge:"N@3"});
         await wait(async()=>service.snapshot().fault||undefined);
         const s=service.snapshot();
         const failed=s.attempts.find(x=>x.taskId===r.tasks[0].id)!;
         assert.equal(failed.state,"unknown");
         assert.equal(failed.receiptRecorded,false);
         assert.notEqual(s.tasks.find(x=>x.id===failed.taskId)?.status,"succeeded");
-        assert.equal(service.readScriptCandidate("N@3"),null);
+        assert.equal(service.readScriptCandidate("N@4"),null);
+        const checked=new DatabaseSync(join(root,"story","domain.sqlite"),{readOnly:true});
+        try{
+            assert.equal(checked.prepare("SELECT count(*) AS n FROM knowledge_document_versions").get()?.n,2);
+            assert.equal(checked.prepare("SELECT count(*) AS n FROM knowledge_document_commands").get()?.n,2);
+            assert.equal(checked.prepare("SELECT last_id FROM professional_identity_counters WHERE kind='document'").get()?.last_id,1);
+        }finally{checked.close();}
+        assert.equal(service.readKnowledge("MD-1@1")?.body,"# 章场功能\n原文依据及限制。");
 
     }finally{await service.stop();}
 });

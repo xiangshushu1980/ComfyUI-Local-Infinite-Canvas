@@ -283,6 +283,8 @@ export class DomainStore {
             const decision=params.interactiveRevision?.decision?creativeDecisionInput.parse(params.interactiveRevision.decision):null;
             if(decision)this.assertCreativeDecision(projectId,canvasId,decision);
             const assigned=validateScriptCandidate(source,assignScriptIdentities(candidate,parent,kind=>allocateProfessionalId(this.db,projectId,kind)));
+            this.bindScriptDocuments(projectId,canvasId,attemptId,source,assigned,parent);
+            this.assertScriptDocumentBindings(projectId,assigned);
             const blob=this.blobs.put(Buffer.from(JSON.stringify(assigned)));
 
             this.db.prepare("INSERT INTO blobs(sha256,bytes) VALUES (?,?) ON CONFLICT(sha256) DO NOTHING").run(blob.sha256,blob.bytes);
@@ -304,7 +306,9 @@ export class DomainStore {
         if(!row)return null;
         const source=this.readScriptSource(projectId,canvasId);
         if(!source||source.sha256!==row.source_sha)throw Error("candidate source mismatch");
-        return {ref,attemptId:String(row.attempt_id),sha256:String(row.sha256),approved:false as const,candidate:validateScriptCandidate(source,JSON.parse(this.blobs.read({sha256:String(row.sha256),bytes:Number(row.bytes)}).toString("utf8")))};
+        const candidate=validateScriptCandidate(source,JSON.parse(this.blobs.read({sha256:String(row.sha256),bytes:Number(row.bytes)}).toString("utf8")));
+        this.assertScriptDocumentBindings(projectId,candidate);
+        return {ref,attemptId:String(row.attempt_id),sha256:String(row.sha256),approved:false as const,candidate};
     }
     listScriptObjectRevisions(projectId:string,canvasId:string,snapshotRef?:string){
         this.binding(projectId,canvasId);
@@ -450,12 +454,47 @@ export class DomainStore {
         if(!v.sources.length)throw Error("work requires precise source");
         return this.commitKnowledgeDocument(projectId,canvasId,actor,v);
     }
+    // Formal N documents are prepared and bound inside the existing N transaction.
+    // The immutable candidate stores only the exact MD binding, not a second Markdown body.
+    private bindScriptDocuments(projectId:string,canvasId:string,attemptId:string,source:ScriptSource,candidate:ScriptCandidate,parent:ScriptCandidate|null){
+        for(const a of candidate.analysis){
+            const doc=a.document;if(!doc)continue;
+            const previous=parent?.analysis.find(x=>x.ref===a.ref);
+            const prior=previous?.document;
+            const old=prior?.status==="bound"?prior:null;
+            if(doc.status==="bound"){
+                if(!old||doc.ref!==old.ref||doc.sha256!==old.sha256||doc.title!==old.title||JSON.stringify(a.evidence)!==JSON.stringify(previous?.evidence))throw Error("unbound script document");
+                continue;
+            }
+            const {markdown,status,...meta}=doc;
+            const sources=a.evidence.length?a.evidence.map(anchor=>({ref:source.ref,sha256:source.sha256,anchor})):[{ref:source.ref,sha256:source.sha256}];
+            const oldEntry=old?this.readKnowledge(projectId,canvasId,old.ref):null;
+            if(old&&oldEntry&&"sources" in oldEntry&&old.sha256===hash(markdown)&&old.title===doc.title&&JSON.stringify(oldEntry.sources)===JSON.stringify(sources)){
+                a.document={...meta,status:"bound",ref:old.ref,sha256:old.sha256};
+                continue;
+            }
+            const input=documentCommit.parse({documentId:old?old.ref.split("@")[0]:"MD-New"+a.ref,commandId:"NMD-"+hash(attemptId+":"+a.ref),owner:"script",expectedParent:old?.ref??null,title:doc.title,markdown,sources,status:"working"});
+            const saved=this.commitKnowledgeDocumentInTransaction(projectId,canvasId,"script",input);
+            a.document={...meta,status:"bound",ref:saved.ref,sha256:saved.sha256};
+        }
+    }
+    private assertScriptDocumentBindings(projectId:string,candidate:ScriptCandidate){
+        for(const a of candidate.analysis){
+            const d=a.document;if(!d)continue;
+            if(d.status!=="bound")throw Error("unpublished script document");
+            const [id,ordinal]=d.ref.split("@");
+            const row=this.db.prepare("SELECT d.owner,v.title,v.sha256 FROM knowledge_document_versions v JOIN knowledge_documents d ON d.project_id=v.project_id AND d.id=v.document_id WHERE v.project_id=? AND v.document_id=? AND v.ordinal=?").get(projectId,id,Number(ordinal));
+            if(!row||row.owner!=="script"||row.title!==d.title||row.sha256!==d.sha256)throw Error("script document binding mismatch");
+        }
+    }
     private commitKnowledgeDocument(projectId:string,canvasId:string,actor:KnowledgeRole,v:DocumentCommit|WorkCommit){
+        return this.transaction(()=>this.commitKnowledgeDocumentInTransaction(projectId,canvasId,actor,v));
+    }
+    private commitKnowledgeDocumentInTransaction(projectId:string,canvasId:string,actor:KnowledgeRole,v:DocumentCommit|WorkCommit){
         this.binding(projectId,canvasId);
         knowledgeRole.parse(actor);
         if(v.owner!==actor)throw Error("knowledge owner mismatch");
         const digest=hash(JSON.stringify([canvasId,actor,v]));
-        return this.transaction(()=>{
             this.binding(projectId,canvasId);
             const prior=this.db.prepare("SELECT * FROM knowledge_document_commands WHERE project_id=? AND command_id=?").get(projectId,v.commandId);
             if(prior){
@@ -503,7 +542,6 @@ export class DomainStore {
             if(work)this.db.prepare("INSERT INTO professional_work_versions VALUES (?,?,?,?)").run(projectId,documentId,ordinal,v.originThread);
             this.db.prepare("INSERT INTO knowledge_document_commands VALUES (?,?,?,?,?)").run(projectId,v.commandId,digest,documentId,ordinal);
             return this.readKnowledge(projectId,canvasId,documentId+"@"+ordinal)!;
-        });
     }
     /** Trusted user command only. Stage verified bytes before CAS; orphan bytes are not accepted results. */
     saveEntity(command: EntityCommit): CommitResult {

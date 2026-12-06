@@ -289,3 +289,76 @@ test("D6 first publication accepts arbitrary local short aliases but revisions c
  const bad=structuredClone(c);bad.scenes[0].derivedFrom=["SC1"];
  assert.throws(()=>validateScriptIdentityInputs(bad,null),/lineage/);
 });
+
+test("WAR-174 I1a: embedded claims keep attribution, stable keys, exact anchors and typed references",async()=>{
+ const {mergeScriptDraft,finalizeScriptDraft}=await import("./script-knowledge.js");
+ const {assignScriptIdentities}=await import("./professional-identities.js");
+ const {isD7OccurredEvent}=await import("./script-narrative-details.js");
+ const {role,domain,sourceRef,sourceSha,approved,...input}=candidate();
+ const {seconds,...scene}=input.scenes[0];
+ const quote=[{quote:"你好"}];
+ const raw={...input,scenes:[{...scene,evidence:quote,details:{
+   mentions:[{key:"speaker",surface:"甲",category:"person",evidence:[{quote:"甲"}]}],
+   perspectives:[{key:"p",focalizer:{object:"SC1",key:"speaker"},access:"仅言语",evidence:quote}]
+ }}],events:[{...input.events[0],evidence:quote,details:{
+   eventKind:"speech",status:"occurred",participants:[{mention:{object:"SC1",key:"speaker"},role:"发言者"}],
+   claims:[{key:"c",proposition:"你好",attribution:"甲",mode:"assertion",polarity:"affirm",truthStatus:"asserted",evidence:quote}],
+   storyTimes:[],links:[]
+ }}],reveal:[],gaps:input.gaps,analysis:[]};
+ const result=finalizeScriptDraft(source,mergeScriptDraft(source,undefined,raw));
+ assert.equal(result.scenes[0].details?.mentions[0].evidence[0].start,0);
+ assert.equal(result.events[0].details?.claims[0].evidence[0].end,4);
+ assert.equal(isD7OccurredEvent(result.events[0]),true);
+ assert.equal(isD7OccurredEvent(validateScriptCandidate(source,candidate()).events[0]),false);
+ const assigned=validateScriptCandidate(source,assignScriptIdentities(result,null,()=>2));
+ assert.deepEqual(assigned.events[0].details?.participants[0].mention,{object:"SC2",key:"speaker"});
+ assert.equal(assigned.events[0].details?.claims[0].truthStatus,"asserted");
+ const report=structuredClone(result);
+ report.events[0].details!.status="reported";
+ assert.throws(()=>validateScriptCandidate(source,report),/fact\/status mismatch/);
+ report.events[0].kind="unknown";
+ assert.equal(isD7OccurredEvent(validateScriptCandidate(source,report).events[0]),false);
+ const dangling=structuredClone(result);
+ dangling.events[0].details!.participants[0].mention.key="missing";
+ assert.throws(()=>validateScriptCandidate(source,dangling),/invalid script local ref/);
+ const duplicated=structuredClone(result);
+ duplicated.scenes[0].details!.mentions.push(duplicated.scenes[0].details!.mentions[0]);
+ assert.throws(()=>validateScriptCandidate(source,duplicated),/duplicate script local key/);
+ const tampered=structuredClone(result);
+ tampered.events[0].details!.claims[0].evidence[0].quote="伪造";
+ assert.throws(()=>validateScriptCandidate(source,tampered),/detail source anchor mismatch/);
+});
+
+test("WAR-174 I1 coverage separates reads from analysis and pins unique chapter/scene Markdown",async()=>{
+ const {assignScriptIdentities}=await import("./professional-identities.js");
+ const {mergeScriptDraft}=await import("./script-knowledge.js");
+ const text="甲说你好。\n后文未分析。";
+ const s=scriptSource("story","canvas",text);
+ const base=candidate();
+ const {function:oldFunction,...ch}=base.chapters[0];
+ const {goal,conflict,turn,inState,outState,continuity,seconds,...sc}=base.scenes[0];
+ const doc=(ref:string,target:string)=>({ref,kind:"inference",text:"短结论",evidence:[a],document:{status:"draft",title:"功能",method:"scene_function",scope:[{object:target}],dependencies:[],markdown:"# 功能\n依据与限制。"}});
+ const raw={...base,sourceSha:s.sha256,chapters:[{...ch,functionRef:"A1"}],scenes:[{...sc,functionRef:"A2",details:{mentions:[],perspectives:[]}}],events:[],gaps:[],analysis:[doc("A1","C1"),doc("A2","SC1")],coverage:{
+   sourceLength:text.length,targetChapters:["C1"],chapters:[{ref:"C1",kind:"analytical",range:{start:0,end:6},reads:[{start:0,end:6}],dispositions:[{start:0,end:5,status:"analyzed"},{start:5,end:6,status:"whitespace"}]}]
+ }};
+ const c=validateScriptCandidate(s,raw);
+ let seq=0;
+ const assigned=validateScriptCandidate(s,assignScriptIdentities(c,null,kind=>kind==="analysis"?++seq:1));
+ assert.equal(assigned.coverage?.chapters[0].ref,"CH1");
+ assert.equal(assigned.chapters[0].functionRef,"AN1");
+ assert.equal(assigned.scenes[0].functionRef,"AN2");
+ assert.deepEqual(assigned.analysis[1].document?.scope,[{object:"SC1"}]);
+ const readGap=structuredClone(c);
+ readGap.coverage!.chapters[0].reads=[{start:0,end:5}];
+ assert.throws(()=>validateScriptCandidate(s,readGap),/read coverage incomplete/);
+ const semanticGap=structuredClone(c);
+ semanticGap.coverage!.chapters[0].dispositions.pop();
+ assert.throws(()=>validateScriptCandidate(s,semanticGap),/semantic coverage incomplete/);
+ const outside=structuredClone(c);
+ outside.analysis[0].evidence=[{quote:"后文",start:6,end:8}];
+ assert.throws(()=>validateScriptCandidate(s,outside),/outside published coverage/);
+ const duplicate=structuredClone(c);
+ duplicate.chapters[0].function="重复正文";
+ assert.throws(()=>validateScriptCandidate(s,duplicate),/one authority/);
+ assert.throws(()=>mergeScriptDraft(s,undefined,{coverage:c.coverage}),/Unrecognized key/);
+});

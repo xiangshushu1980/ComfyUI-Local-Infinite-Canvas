@@ -1,6 +1,8 @@
 // WAR-170 E1: minimal structured Script candidate contract; no approval implied.
 import {z} from "zod";
 import {createHash} from "node:crypto";
+import {scriptDetails,scriptModelDetails,scriptAnalysisDocument,validateScriptDetails} from "./script-narrative-details.js";
+import {scriptCoverageSchema,validateScriptCoverage,coveredThrough} from "./script-coverage.js";
 const hash=(text:string)=>createHash("sha256").update(text).digest("hex");
 
 const nonempty = z.string().trim().min(1);
@@ -9,17 +11,19 @@ const sha = z.string().regex(/^[a-f0-9]{64}$/);
 const anchor = z.object({quote: z.string().min(1), start: z.number().int().nonnegative(), end: z.number().int().positive()}).strict();
 const lineage=z.array(short).min(1).optional();
 const claim = z.object({ref:short,derivedFrom:lineage, kind:z.enum(["fact","inference","candidate","unknown"]), text:nonempty, evidence:z.array(anchor)}).strict();
-const chapter = z.object({ref:short,derivedFrom:lineage,title:nonempty,function:nonempty, scenes:z.array(short).min(1)}).strict();
-const scene = z.object({ref:short,derivedFrom:lineage,chapter:short,title:nonempty,location:nonempty,seconds:z.number().positive().optional(),storyTime:nonempty.optional(),eventDuration:nonempty.optional(),narrativeMode:z.enum(["present","memory","reported","hypothetical","unknown"]).optional(),goal:nonempty,conflict:nonempty,turn:nonempty,inState:nonempty,outState:nonempty,continuity:nonempty,evidence:z.array(anchor).min(1)}).strict();
-const event = claim.extend({scene:short,causes:z.array(short)});
-const reveal = claim.extend({scene:short});
+const analysis=claim.extend({document:scriptAnalysisDocument.optional()});
+const gap=claim.extend({details:scriptDetails.gap.optional()});
+const chapter = z.object({ref:short,derivedFrom:lineage,title:nonempty,function:nonempty.optional(),functionRef:short.optional(), scenes:z.array(short).min(1)}).strict();
+const scene = z.object({ref:short,derivedFrom:lineage,chapter:short,title:nonempty,location:nonempty,seconds:z.number().positive().optional(),storyTime:nonempty.optional(),eventDuration:nonempty.optional(),narrativeMode:z.enum(["present","memory","reported","hypothetical","unknown"]).optional(),goal:nonempty.optional(),conflict:nonempty.optional(),turn:nonempty.optional(),inState:nonempty.optional(),outState:nonempty.optional(),continuity:nonempty.optional(),functionRef:short.optional(),evidence:z.array(anchor).min(1),details:scriptDetails.scene.optional()}).strict();
+const event = claim.extend({scene:short,causes:z.array(short),details:scriptDetails.event.optional()});
+const reveal = claim.extend({scene:short,details:scriptDetails.reveal.optional()});
 export const scriptSourceSchema = z.object({projectId:nonempty,canvasId:nonempty,ref:z.literal("S@1"),text:z.string().min(1),sha256:sha}).strict();
 export const scriptCandidateSchema = z.object({
   role:z.literal("script"), domain:z.literal("N"), sourceRef:z.literal("S@1"), sourceSha:sha,
-  approved:z.literal(false),
+  approved:z.literal(false),coverage:scriptCoverageSchema.optional(),
   overall:z.object({story:nonempty,theme:nonempty,arc:nonempty,structure:nonempty,reveal:nonempty}).strict(),
-  chapters:z.array(chapter).min(1),scenes:z.array(scene).min(1),events:z.array(event).min(1),
-  reveal:z.array(reveal),gaps:z.array(claim),analysis:z.array(claim),
+  chapters:z.array(chapter).min(1),scenes:z.array(scene).min(1),events:z.array(event),
+  reveal:z.array(reveal),gaps:z.array(gap),analysis:z.array(analysis),
 }).strict();
 export type ScriptSource = z.infer<typeof scriptSourceSchema>;
 export type ScriptCandidate = z.infer<typeof scriptCandidateSchema>;
@@ -29,12 +33,14 @@ export const scriptCandidateInput=scriptCandidateSchema.omit({role:true,domain:t
 // The durable contract keeps exact UTF-16 anchors; the model only selects quotations.
 export const scriptEvidenceInput=z.object({quote:z.string().min(1),line:z.number().int().positive().optional()});
 const modelClaim=claim.extend({evidence:z.array(scriptEvidenceInput)});
-const modelScene=scene.omit({seconds:true}).extend({evidence:z.array(scriptEvidenceInput).min(1)}).strip();
-const modelEvent=event.extend({evidence:z.array(scriptEvidenceInput)});
-const modelReveal=reveal.extend({evidence:z.array(scriptEvidenceInput)});
-export const scriptCandidateModelInput=scriptCandidateInput.extend({
-  scenes:z.array(modelScene).min(1),events:z.array(modelEvent).min(1),
-  reveal:z.array(modelReveal),gaps:z.array(modelClaim),analysis:z.array(modelClaim)
+const modelGap=gap.extend({evidence:z.array(scriptEvidenceInput),details:scriptModelDetails.gap.optional()});
+const modelAnalysis=analysis.extend({evidence:z.array(scriptEvidenceInput)});
+const modelScene=scene.omit({seconds:true}).extend({evidence:z.array(scriptEvidenceInput).min(1),details:scriptModelDetails.scene.optional()}).strip();
+const modelEvent=event.extend({evidence:z.array(scriptEvidenceInput),details:scriptModelDetails.event.optional()});
+const modelReveal=reveal.extend({evidence:z.array(scriptEvidenceInput),details:scriptModelDetails.reveal.optional()});
+export const scriptCandidateModelInput=scriptCandidateInput.omit({coverage:true}).extend({
+  scenes:z.array(modelScene).min(1),events:z.array(modelEvent),
+  reveal:z.array(modelReveal),gaps:z.array(modelGap),analysis:z.array(modelAnalysis)
 });
 export const scriptCandidatePartInput=scriptCandidateModelInput.partial();
 export type ScriptDraft=Partial<z.infer<typeof scriptCandidateInput>>;
@@ -46,8 +52,13 @@ export function resolveScriptEvidence(source:ScriptSource,input:z.infer<typeof s
   if(candidates.length!==1)throw Error(path+": "+(candidates.length?"AMBIGUOUS_QUOTE":"QUOTE_NOT_FOUND")+(matches.length?" candidate lines "+matches.slice(0,12).map(lineAt).join(","):""));
   return {quote:input.quote,start:candidates[0],end:candidates[0]+input.quote.length};
 }
-function normalizeEvidence(source:ScriptSource,object:{evidence?:z.infer<typeof scriptEvidenceInput>[]},path:string){
-  return object.evidence===undefined?object:{...object,evidence:object.evidence.map((a,i)=>resolveScriptEvidence(source,a,path+".evidence."+i))};
+function normalizeEvidence(source:ScriptSource,object:unknown,path:string){
+  const walk=(value:unknown,p:string):unknown=>{
+    if(Array.isArray(value))return value.map((x,i)=>walk(x,p+"."+i));
+    if(value===null||typeof value!=="object")return value;
+    return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,k==="evidence"&&Array.isArray(v)?v.map((a,i)=>resolveScriptEvidence(source,scriptEvidenceInput.parse(a),p+".evidence."+i)):walk(v,p+"."+k)]));
+  };
+  return walk(object,path);
 }
 export function mergeScriptDraft(source:ScriptSource,previous:ScriptDraft|undefined,input:unknown):ScriptDraft{
   const part=scriptCandidatePartInput.parse(input);
@@ -103,15 +114,15 @@ export const scriptPatchSchema=z.discriminatedUnion("kind",[
   z.object({kind:z.literal("scene"),ref:short,changes:scene.omit({ref:true,derivedFrom:true}).partial()}).strict(),
   z.object({kind:z.literal("event"),ref:short,changes:event.omit({ref:true,derivedFrom:true}).partial()}).strict(),
   z.object({kind:z.literal("reveal"),ref:short,changes:reveal.omit({ref:true,derivedFrom:true}).partial()}).strict(),
-  z.object({kind:z.literal("gap"),ref:short,changes:claim.omit({ref:true,derivedFrom:true}).partial()}).strict(),
-  z.object({kind:z.literal("analysis"),ref:short,changes:claim.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("gap"),ref:short,changes:gap.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("analysis"),ref:short,changes:analysis.omit({ref:true,derivedFrom:true}).partial()}).strict(),
   z.object({kind:z.literal("add"),object:z.discriminatedUnion("kind",[
     z.object({kind:z.literal("chapter"),value:chapter}).strict(),
     z.object({kind:z.literal("scene"),value:scene}).strict(),
     z.object({kind:z.literal("event"),value:event}).strict(),
     z.object({kind:z.literal("reveal"),value:reveal}).strict(),
-    z.object({kind:z.literal("gap"),value:claim}).strict(),
-    z.object({kind:z.literal("analysis"),value:claim}).strict(),
+    z.object({kind:z.literal("gap"),value:gap}).strict(),
+    z.object({kind:z.literal("analysis"),value:analysis}).strict(),
   ])}).strict(),
   z.object({kind:z.literal("remove"),collection:z.enum(["chapter","scene","event","reveal","gap","analysis"]),ref:short}).strict(),
   z.object({kind:z.literal("chapter_order"),refs:z.array(short).min(1)}).strict(),
@@ -123,15 +134,15 @@ export const scriptPatchModelSchema=z.discriminatedUnion("kind",[
   z.object({kind:z.literal("scene"),ref:short,changes:modelScene.omit({ref:true,derivedFrom:true}).partial()}).strict(),
   z.object({kind:z.literal("event"),ref:short,changes:modelEvent.omit({ref:true,derivedFrom:true}).partial()}).strict(),
   z.object({kind:z.literal("reveal"),ref:short,changes:modelReveal.omit({ref:true,derivedFrom:true}).partial()}).strict(),
-  z.object({kind:z.literal("gap"),ref:short,changes:modelClaim.omit({ref:true,derivedFrom:true}).partial()}).strict(),
-  z.object({kind:z.literal("analysis"),ref:short,changes:modelClaim.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("gap"),ref:short,changes:modelGap.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("analysis"),ref:short,changes:modelAnalysis.omit({ref:true,derivedFrom:true}).partial()}).strict(),
   z.object({kind:z.literal("add"),object:z.discriminatedUnion("kind",[
     z.object({kind:z.literal("chapter"),value:chapter}).strict(),
     z.object({kind:z.literal("scene"),value:modelScene}).strict(),
     z.object({kind:z.literal("event"),value:modelEvent}).strict(),
     z.object({kind:z.literal("reveal"),value:modelReveal}).strict(),
-    z.object({kind:z.literal("gap"),value:modelClaim}).strict(),
-    z.object({kind:z.literal("analysis"),value:modelClaim}).strict(),
+    z.object({kind:z.literal("gap"),value:modelGap}).strict(),
+    z.object({kind:z.literal("analysis"),value:modelAnalysis}).strict(),
   ])}).strict(),
   z.object({kind:z.literal("remove"),collection:z.enum(["chapter","scene","event","reveal","gap","analysis"]),ref:short}).strict(),
   z.object({kind:z.literal("chapter_order"),refs:z.array(short).min(1)}).strict(),
@@ -140,7 +151,7 @@ export const scriptPatchModelSchema=z.discriminatedUnion("kind",[
 export function resolveScriptPatches(source:ScriptSource,raw:unknown){
   return z.array(scriptPatchModelSchema).parse(raw).map((p,i)=>{
     if(p.kind==="add"&&"evidence" in p.object.value)return {...p,object:{...p.object,value:normalizeEvidence(source,p.object.value,"patches."+i)}};
-    if("changes" in p&&"evidence" in p.changes)return {...p,changes:normalizeEvidence(source,p.changes,"patches."+i)};
+    if("changes" in p&&("evidence" in p.changes||"details" in p.changes))return {...p,changes:normalizeEvidence(source,p.changes,"patches."+i)};
     return p;
   });
 }
@@ -182,6 +193,8 @@ export function applyScriptPatch(source:ScriptSource,base:unknown,raw:unknown){
     const target=p.kind==="overall"?c.overall:c[collections[p.kind]].find(o=>o.ref===p.ref);
     if(!target)throw Error("unknown patch object");
     Object.assign(target,p.changes);
+    if(p.kind==="chapter"&&p.changes.functionRef)delete (target as ScriptCandidate["chapters"][number]).function;
+    if(p.kind==="scene"&&p.changes.functionRef)for(const field of ["goal","conflict","turn","inState","outState","continuity"] as const)delete (target as ScriptCandidate["scenes"][number])[field];
   }
   // Order derives from chapter membership, not the mutable array index.
   const byScene=new Map(c.scenes.map(sc=>[sc.ref,sc]));
@@ -191,7 +204,7 @@ export function applyScriptPatch(source:ScriptSource,base:unknown,raw:unknown){
   return validateScriptCandidate(source,c);
 }
 export function scriptObjectView(c:ScriptCandidate,ref:string){
-  if(ref==="overall")return c.overall;
+  if(ref==="overall")return c.coverage?{...c.overall,sourceLength:c.coverage.sourceLength,coveredThrough:coveredThrough(c.coverage)}:c.overall;
   if(ref==="directory")return {
     chapters:c.chapters.map(({ref,title,scenes})=>({ref,title,scenes})),
     scenes:c.scenes.map(({ref,title,chapter})=>({ref,title,chapter})),
@@ -201,7 +214,7 @@ export function scriptObjectView(c:ScriptCandidate,ref:string){
   };
   for(const kind of Object.keys(collections) as (keyof typeof collections)[]){
     const object=c[collections[kind]].find(x=>x.ref===ref);
-    if(object)return {kind,object};
+    if(object)return {kind,object,...(kind==="chapter"&&c.coverage?{sourceRange:c.coverage.chapters.find(ch=>ch.ref===ref)?.range}:{} )};
   }
   return null;
 }
@@ -224,6 +237,11 @@ export function validateScriptCandidate(source:ScriptSource,raw:unknown):ScriptC
   const events=new Set(c.events.map(x=>x.ref));
   const order=c.chapters.flatMap(x=>x.scenes);
   if(order.length!==c.scenes.length||new Set(order).size!==order.length||order.some((ref,i)=>c.scenes[i]?.ref!==ref))throw Error("chapter scene order mismatch");
+  for(const ch of c.chapters)if(ch.functionRef?ch.function!==undefined:!ch.function)throw Error("chapter function requires one authority");
+  for(const sc of c.scenes){
+    const fields=[sc.goal,sc.conflict,sc.turn,sc.inState,sc.outState,sc.continuity];
+    if(sc.functionRef?fields.some(x=>x!==undefined):fields.some(x=>!x))throw Error("scene function requires one authority");
+  }
   for(const ch of c.chapters)for(const ref of ch.scenes)if(scenes.get(ref)?.chapter!==ch.ref)throw Error("chapter scene mismatch");
   for(const sc of c.scenes)if(!chapters.has(sc.chapter))throw Error("unknown chapter");
   for(const x of [...c.events,...c.reveal])if(!scenes.has(x.scene))throw Error("unknown scene");
@@ -232,6 +250,9 @@ export function validateScriptCandidate(source:ScriptSource,raw:unknown):ScriptC
     if("kind" in x&&x.kind==="fact"&&!x.evidence.length)throw Error("fact requires source evidence");
     for(const a of x.evidence)if(a.start>=a.end||a.end>s.text.length||s.text.slice(a.start,a.end)!==a.quote)throw Error("source anchor mismatch");
   }
+  if(!c.coverage&&!c.events.length)throw Error("legacy script requires an event");
+  validateScriptDetails(s,c);
+  validateScriptCoverage(s,c);
   return c;
 }
 
