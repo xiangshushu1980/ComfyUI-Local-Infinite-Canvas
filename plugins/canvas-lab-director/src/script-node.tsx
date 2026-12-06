@@ -10,6 +10,7 @@ import {documentIdOf} from "./document-projection";
 import {scriptPresent} from "./tools";
 import {changeRecycle,RecycleGlyph,recycleEvent} from "./recycle";
 const type="multi-format-renderer:document";
+const displayRef=(ref:string)=>ref.replace(/^(MD|WK|CP)-([1-9][0-9]*)@([1-9][0-9]*)$/,"$1$2.v$3").replace(/^S@1$/,"S.v1");
 type Source={text:string;sha256:string};
 type Task={id:string;role?:string;executor?:string;status:string;shortId?:string;reason?:string};
 type Status={tasks:Task[];attempts:{taskId:string;state:string;disputed:boolean}[]};
@@ -33,7 +34,7 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
     };
     useEffect(()=>{
         let active=true;
-        const poll=async()=>{try{const [s,agents,latest]=await Promise.all([request(ctx,"status",{}) as Promise<Status>,fetch("/api/models/director-agents/"+encodeURIComponent(canvas.projectId),{signal:ctx.signal,cache:"no-store"}).then(r=>r.ok?r.json():[]),request(ctx,"script/latest",{})]);if(active){setStatus(s);setInitialized(!!latest);setMainRunning(agents.some((a:any)=>a.role==="script"&&!a.parentThreadId&&!a.archived&&(a.status==="running"||a.operationStatus==="working")));}}catch{}};
+        const poll=async()=>{try{const [s,agents,latest,objects]=await Promise.all([request(ctx,"status",{}) as Promise<Status>,fetch("/api/models/director-agents/"+encodeURIComponent(canvas.projectId),{signal:ctx.signal,cache:"no-store"}).then(r=>r.ok?r.json():[]),request(ctx,"script/latest",{}),request(ctx,"script/objects",{})]);if(active){setStatus(s);setInitialized(!!latest&&Array.isArray(objects)&&objects.length>0);setMainRunning(agents.some((a:any)=>a.role==="script"&&!a.parentThreadId&&!a.archived&&(a.status==="running"||a.operationStatus==="working")));}}catch{}};
         void poll();const timer=setInterval(()=>void poll(),3000);
         return()=>{active=false;clearInterval(timer);};
     },[ctx.scope.projectId]);
@@ -42,15 +43,16 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
         pending.current=true;setBusy(true);
         try{
             const text=currentText();
-            const [s,k,state,channels,agents]=await Promise.all([
+            const [s,k,state,channels,agents,objects]=await Promise.all([
                 request(ctx,"script/source",{}) as Promise<Source|null>,
                 request(ctx,"script/latest",{}) as Promise<ScriptKnowledge|null>,
                 request(ctx,"status",{}) as Promise<Status>,
                 fetch("/api/channels",{signal:ctx.signal,cache:"no-store"}).then(r=>{if(!r.ok)throw Error("读取模型失败");return r.json();}),
-                fetch("/api/models/director-agents/"+encodeURIComponent(canvas.projectId),{signal:ctx.signal,cache:"no-store"}).then(r=>{if(!r.ok)throw Error("读取剧本 Agent 失败");return r.json();})
+                fetch("/api/models/director-agents/"+encodeURIComponent(canvas.projectId),{signal:ctx.signal,cache:"no-store"}).then(r=>{if(!r.ok)throw Error("读取剧本 Agent 失败");return r.json();}),
+                request(ctx,"script/objects",{}) as Promise<unknown[]>
             ]);
             setStatus(state);
-            if(k){setInitialized(true);throw Error("已完成首次分析，请通过剧本 Agent 维护现有知识");}
+            if(k&&objects.length){setInitialized(true);throw Error("已完成首次分析，请通过剧本 Agent 维护现有知识");}
             if(unresolved(state))throw Error("已有未结任务，请先核对状态");
             if(s&&s.text!==text)throw Error("原文已修改；当前 S@1 不可覆盖");
             const models:Model[]=[];
@@ -64,7 +66,7 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
             if(currentText()!==text)throw Error("导入后原文发生变化，请核对");
             await canvas.transact([{type:"update_node",id,metadata:{war170SourceRef:"S@1",war170SourceSha:imported.sha256,businessProjection:"source:S",projectionOwner:"script",projectionVersion:"S@1"}}]);
             await canvas.flush();
-            await request(ctx,"script/process",{commandId:crypto.randomUUID(),groupId:selected.groupId,model:selected.model,sourceSha:imported.sha256,expectedKnowledge:null});
+            await request(ctx,"script/process",{commandId:crypto.randomUUID(),groupId:selected.groupId,model:selected.model,sourceSha:imported.sha256,expectedKnowledge:k?.ref??null});
             setStatus(await request(ctx,"status",{}));
         }catch(e){if(!ctx.signal.aborted)window.dispatchEvent(new CustomEvent("canvas-lab:professional-notice",{detail:{projectId:canvas.projectId,role:"script",message:e instanceof Error?e.message:"提交未确认，请核对任务"}}));}
         finally{pending.current=false;if(!ctx.signal.aborted)setBusy(false);}
@@ -143,11 +145,11 @@ function ProjectionControls({ctx,canvas,target}:PluginMenuItemContentProps){
       {doc&&/^(WK|CP)-/.test(doc)?<IconAction label="回收整个工作成果" disabled={busy||!versions[0]} onClick={()=>void recycleWork()}><RecycleGlyph name="trash"/></IconAction>:null}
       {!doc&&(businessRef==="overall"||isChapter)?<IconAction label={branchLabel} disabled={busy||node?.metadata?.projectionStatus==="absent"} onClick={()=>void run(version||undefined,{ref:String(businessRef),action:branchOpen?"collapse":"expand"})}><Glyph name={branchOpen?"collapse":"expand"}/></IconAction>:null}
       {doc||objectHistory||businessRef==="overall"?<Popover open={versionOpen} onOpenChange={open=>{setVersionOpen(open);setPreview(null);setPreviewError("");}}>
-        <Tooltip><TooltipTrigger asChild><PopoverTrigger asChild><button type="button" aria-label={versionLabel} disabled={busy} className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-40"><Glyph name="history"/></button></PopoverTrigger></TooltipTrigger><TooltipContent>{versionLabel} · {objectVersion||version||"未选择"}</TooltipContent></Tooltip>
+        <Tooltip><TooltipTrigger asChild><PopoverTrigger asChild><button type="button" aria-label={versionLabel} disabled={busy} className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-40"><Glyph name="history"/></button></PopoverTrigger></TooltipTrigger><TooltipContent>{versionLabel} · {displayRef(objectVersion||version||"未选择")}</TooltipContent></Tooltip>
         <PopoverContent align="center" side="bottom" className="w-60 p-2" data-canvas-no-zoom data-canvas-shortcuts-ignore onMouseDown={e=>e.stopPropagation()} onPointerDown={e=>e.stopPropagation()}>
-          <p className="px-2 py-1 text-xs opacity-70">当前：{objectVersion||version||"未选择"}</p>
+          <p className="px-2 py-1 text-xs opacity-70">当前：{displayRef(objectVersion||version||"未选择")}</p>
           {!objectHistory?<button type="button" className="w-full rounded px-2 py-2 text-left text-xs hover:bg-accent" onClick={()=>choose(doc)}>最新版本</button>:<p className="px-2 text-xs opacity-70">只读查看，不切换整体分析或回退其他对象。</p>}
-          {versionChoices.map(v=><div key={v} className="flex items-center gap-1"><button type="button" aria-label={v} className="flex flex-1 items-center justify-between rounded px-2 py-2 text-left text-xs hover:bg-accent" disabled={busy} onClick={()=>choose(v)}>{v}{v===(objectVersion||version)?<Glyph name="check"/>:null}</button>{!objectHistory&&v!==versions[0]?<IconAction label={"删除 "+v} disabled={busy} onClick={()=>void recycle(v)}><RecycleGlyph name="trash"/></IconAction>:<span className="w-9 text-center text-xs text-muted-foreground" title={objectHistory?"历史只读":"最新版本不可回收"}>{v===versions[0]?"最新":""}</span>}</div>)}
+          {versionChoices.map(v=><div key={v} className="flex items-center gap-1"><button type="button" aria-label={displayRef(v)} className="flex flex-1 items-center justify-between rounded px-2 py-2 text-left text-xs hover:bg-accent" disabled={busy} onClick={()=>choose(v)}>{displayRef(v)}{v===(objectVersion||version)?<Glyph name="check"/>:null}</button>{!objectHistory&&v!==versions[0]?<IconAction label={"删除 "+displayRef(v)} disabled={busy} onClick={()=>void recycle(v)}><RecycleGlyph name="trash"/></IconAction>:<span className="w-9 text-center text-xs text-muted-foreground" title={objectHistory?"历史只读":"最新版本不可回收"}>{v===versions[0]?"最新":""}</span>}</div>)}
           {objectHistory&&preview?<div className="mt-2 max-h-64 overflow-y-auto rounded border p-2 text-xs"><strong>{preview.ref} · {preview.status==="removed"?"已退休":"只读历史"}</strong>{preview.body===null?<p>对象在此版本已退休。</p>:<div className="space-y-1 mt-2">{Object.entries((preview.body as any)?.object??preview.body as object).map(([key,value])=><div key={key} className="break-words"><span className="opacity-70">{key}：</span>{typeof value==="string"?value:Array.isArray(value)?value.map(v=>typeof v==="string"?v:v.quote??JSON.stringify(v)).join("；"):JSON.stringify(value)}</div>)}</div>}</div>:null}
           {previewError?<p role="status" className="px-2 text-xs">{previewError}</p>:null}
         </PopoverContent>

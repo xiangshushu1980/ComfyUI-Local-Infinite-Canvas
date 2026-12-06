@@ -133,7 +133,7 @@ export function inheritedProfessionalInputs(
                 v.sha256 === skill.sha256 && v.markdown === skill.markdown)
                 add("SKILL.md", skill.sha256);
             if (role === "script" && scriptSource && part.toolName === "script_source" &&
-                v.ref === scriptSource.ref && v.sha256 === scriptSource.sha256 &&
+                typeof v.ref==="string" && internalKnowledgeRef(v.ref) === scriptSource.ref && v.sha256 === scriptSource.sha256 &&
                 v.text === scriptSource.text) {
                 // The original line-offset evidence must be present too.
                 let start = 0;
@@ -542,8 +542,13 @@ export class DirectorTextRuns {
         const raw=source as {text?:string;sha256?:string;ref?:string}|null;
         const parsed=directorTextRequest.shape.scriptSource.safeParse(raw?{ref:"S@1",text:raw.text,sha256:raw.sha256}:undefined);
         if(prior.role==="script"){
-            const tokens=[...input.prompt.matchAll(/(?:^|[\s，。；、！？（(])@((?:S\.v1|(?:MD|WK|CP)[1-9][0-9]*\.v[1-9][0-9]*|(?:N|(?:CH|SC|EV|RV|GP|AN)[1-9][0-9]*)\.v[1-9][0-9]*|N@[1-9][0-9]*:[A-Za-z][A-Za-z0-9.]*|S@1|(?:MD|WK|CP)-[A-Za-z0-9_-]+@[1-9][0-9]*))(?=$|[\s，。；、！？])/g)].map(m=>m[1]);
+            const tokens=[...input.prompt.matchAll(/(?:^|[\s，。；、！？（(])@((?:CD[1-9][0-9]*|S\.v1|(?:MD|WK|CP)[1-9][0-9]*\.v[1-9][0-9]*|(?:N|(?:CH|SC|EV|RV|GP|AN)[1-9][0-9]*)\.v[1-9][0-9]*|N@[1-9][0-9]*:[A-Za-z][A-Za-z0-9.]*|S@1|(?:MD|WK|CP)-[A-Za-z0-9_-]+@[1-9][0-9]*))(?=$|[\s，。；、！？])/g)].map(m=>m[1]);
             for(const token of new Set(tokens)){
+                if(/^CD[1-9][0-9]*$/.test(token)){
+                    const read=await this.knowledgeRead(input.projectId);
+                    if(read.status!=="available"||!z.object({decisions:z.array(z.object({ref:z.string()}))}).catch({decisions:[]}).parse(read.result).decisions.some(d=>d.ref===internalKnowledgeRef(token)))reject("REFERENCE_UNAVAILABLE");
+                    continue;
+                }
                 if(scriptObjectVersionRef.safeParse(token).success){
                     const read=await this.directorRead(input.projectId,"script/object",{ref:token});
                     if(!read)reject("REFERENCE_UNAVAILABLE");
@@ -688,7 +693,7 @@ export class DirectorTextRuns {
         };
         const publicSource=knowledgeSource.omit({sha256:true}).extend({ref:userKnowledgeRef});
         const knowledgeTools={
-            knowledge_catalog:tool({description:"查询当前作品知识目录，不读取正文；区分未绑定和不可用。",inputSchema:z.object({}),providerOptions:namespace,execute:async()=>{const read=await this.knowledgeRead(run.projectId);if(read.status!=="available")return read;const objectVersions=await this.directorRead(run.projectId,"script/objects");const v=read.result as {entries:{ref:string;kind:string;status:string;title?:string;owner?:string;workKind?:string;decisionRef?:string}[];decisions?:{ref:string;candidateRef:string;target:string;direction:string;appliedKnowledge:string}[]};return {status:"available",result:{objects:objectVersions,entries:v.entries.map(({ref,kind,status,title,owner,workKind,decisionRef})=>({ref:publicKnowledgeRef(ref),kind,status:kind==="script"&&status==="candidate"?"current":status,title,owner,workKind,decisionRef:decisionRef?publicKnowledgeRef(decisionRef):undefined})),decisions:(v.decisions??[]).map(({ref,candidateRef,target,appliedKnowledge})=>({ref:publicKnowledgeRef(ref),candidateRef:publicKnowledgeRef(candidateRef),target,appliedKnowledge}))}};}}),
+            knowledge_catalog:tool({description:"查询当前作品知识目录，不读取正文；区分未绑定和不可用。",inputSchema:z.object({}),providerOptions:namespace,execute:async()=>{const read=await this.knowledgeRead(run.projectId);if(read.status!=="available")return read;const objectVersions=await this.directorRead(run.projectId,"script/objects");const v=read.result as {entries:{ref:string;kind:string;status:string;title?:string;owner?:string;workKind?:string;decisionRef?:string}[];decisions?:{ref:string;candidateRef:string;target:string;direction:string;appliedKnowledge:string}[]};return {status:"available",result:{objects:objectVersions,entries:v.entries.filter(e=>e.kind!=="script"||e===v.entries.filter(x=>x.kind==="script").at(-1)).map(({ref,kind,status,title,owner,workKind,decisionRef})=>({ref:publicKnowledgeRef(ref),kind,status:kind==="script"&&status==="candidate"?"current":status,title,owner,workKind,decisionRef:decisionRef?publicKnowledgeRef(decisionRef):undefined})),decisions:(v.decisions??[]).map(({ref,candidateRef,target,appliedKnowledge})=>({ref:publicKnowledgeRef(ref),candidateRef:publicKnowledgeRef(candidateRef),target,appliedKnowledge}))}};}}),
             ...(run.role==="script"?{
                     creative_decision_read:tool({description:"按 CD 短号读取正式创作决定及生效版本；不将决定当原文事实。",inputSchema:z.object({ref:z.string().regex(/^CD-?[1-9][0-9]*$/)}),providerOptions:namespace,execute:async({ref})=>{
                         const read=await this.knowledgeRead(run.projectId);if(read.status!=="available")return read;
@@ -823,12 +828,12 @@ export class DirectorTextRuns {
                 providerOptions: { openai: { namespace: { name: "canvas_1", description: "Current canvas tools" } } },
                 execute: async ({file}) => { signal.throwIfAborted(); calls.push({file, sha256: skill.sha256}); return {file, ...skill}; },
         }), ...(run.role==="script"?{script_source:tool({
-                description:"读取当前任务冻结的 S@1 原文和精确行范围。只读，不改变业务数据。",
-                inputSchema:z.object({ref:z.literal("S@1")}),
+                description:"读取当前任务冻结的 S.v1 原文和精确行范围。只读，不改变业务数据。",
+                inputSchema:z.object({ref:z.enum(["S.v1","S@1"])}),
                 providerOptions: { openai: { namespace: { name: "canvas_1", description: "Current canvas tools" } } },
                 execute:async()=>{signal.throwIfAborted();if(!scriptSource)throw Error("script source unavailable");calls.push({file:"S@1",sha256:scriptSource.sha256});
                     let start=0;const lines=scriptSource.text.split("\n").map(quote=>{const line={quote,start,end:start+quote.length};start=line.end+1;return line;});
-                    return {...scriptSource,lines};}
+                    return {...scriptSource,ref:publicKnowledgeRef(scriptSource.ref),lines};}
             })}:{}), ...(run.execution?{script_candidate_stage:tool({
                 description:"提交本次正式运行的 N 结构化候选。只校验并暂存，绝不发布；必须含完整 Script 候选结构，工具回执表示已暂存而非已保存。",
                 inputSchema:z.object({candidate:scriptCandidateInput}).strict(),providerOptions:namespace,
