@@ -21,3 +21,13 @@ export function localWorkflowDisplay(status: LocalWorkflowStatus | undefined, of
     }
     return { connected, queue, stale };
 }
+
+/** Compact toolbar indicators are only useful while their readings are nonzero.
+ * Preserve nonzero stale readings with the existing stale marker; unknown is
+ * not treated as a zero reading or displayed as a placeholder. */
+export function localWorkflowCompactVisibility(display: ReturnType<typeof localWorkflowDisplay>, gpu: LocalWorkflowStatus["gpu"] | undefined) {
+    return {
+        queue: !!display.queue && display.queue.running + display.queue.pending > 0,
+        gpu: !!gpu && gpu.state !== "unavailable" && gpu.value.usedBytes > 0,
+    };
+}

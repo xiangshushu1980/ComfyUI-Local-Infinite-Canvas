@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Workflow, Film, ListOrdered, Cpu } from "lucide-react";
 import type { LocalWorkflowReading } from "@infinite-canvas/shared/local-workflow";
-import { localWorkflowDisplay } from "@workbench/lib/canvas/local-workflow-display";
+import { localWorkflowDisplay, localWorkflowCompactVisibility } from "@workbench/lib/canvas/local-workflow-display";
 import { models } from "@workbench/services/api/models/runtime";
 
 function reading<T>(value: LocalWorkflowReading<T> | undefined, format: (value: T) => string, offline: boolean) {
@@ -36,6 +36,8 @@ export function CanvasLocalWorkflowStatus() {
     const Connection = connection === "tela" ? Film : Workflow;
     const backendStatus = offline ? "不可用" : tela ? service : connection ? "已连接" : status ? "未连接" : "读取中";
     const q=status?.queue,g=status?.gpu;
+    const visibility=localWorkflowCompactVisibility(display,g);
+    if (!connection && !visibility.queue && !visibility.gpu) return null;
     const queueValue=display.queue;
     const gpuValue=g&&g.state!=="unavailable"?g.value:undefined;
     const staleQueue=display.stale;
@@ -57,8 +59,8 @@ export function CanvasLocalWorkflowStatus() {
         className="pointer-events-auto relative min-w-0 group/local-status cursor-default text-xs tabular-nums max-lg:absolute max-lg:left-1/2 max-lg:top-full max-lg:w-max max-lg:max-w-[90%] max-lg:-translate-x-1/2" title={title}>
         <div className="flex items-center gap-3 whitespace-nowrap" data-local-status-compact>
             {connection && <span data-status="connection" aria-label={connection === "tela" ? "Tela 已连接" : "ComfyUI 已连接"} className={"flex items-center "+good}><Connection aria-hidden="true" size={17}/></span>}
-            <span data-status="queue" aria-label={"队列 "+queue} className={"flex items-center gap-1 font-medium "+queueTone}><ListOrdered aria-hidden="true" size={16}/><span>{queueValue?(staleQueue?"~":"")+queueValue.running+"/"+queueValue.pending:"—"}</span></span>
-            <span data-status="gpu" aria-label={"GPU 全局显存 "+gpu} className={"flex items-center gap-1 font-medium "+gpuTone}><Cpu aria-hidden="true" size={16}/><span>{gpuValue?(staleGpu?"~":"")+gib(gpuValue.usedBytes)+"/"+gib(gpuValue.totalBytes,0)+"G":"—"}</span></span>
+            {visibility.queue && <span data-status="queue" aria-label={"队列 "+queue} className={"flex items-center gap-1 font-medium "+queueTone}><ListOrdered aria-hidden="true" size={16}/><span>{queueValue?(staleQueue?"~":"")+queueValue.running+"/"+queueValue.pending:"—"}</span></span>}
+            {visibility.gpu && <span data-status="gpu" aria-label={"GPU 全局显存 "+gpu} className={"flex items-center gap-1 font-medium "+gpuTone}><Cpu aria-hidden="true" size={16}/><span>{gpuValue?(staleGpu?"~":"")+gib(gpuValue.usedBytes)+"/"+gib(gpuValue.totalBytes,0)+"G":"—"}</span></span>}
         </div>
         <div className="pointer-events-none absolute left-1/2 top-full z-10 mt-2 hidden w-max max-w-[75vw] -translate-x-1/2 whitespace-pre-line rounded-md border border-border bg-popover px-3 py-2 text-popover-foreground shadow-sm group-hover/local-status:block group-focus-visible/local-status:block">
             {title}
