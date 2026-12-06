@@ -18,7 +18,7 @@ export function professionalHeading(node:ReadonlyCanvasNode){
     const kind=professionalKind(node),m=node.metadata,version=String(m?.projectionVersion??"");
     const identity=kind==="chapter"||kind==="scene"?String(m?.war170Projection??""):version;
     const objectVersion=typeof m?.scriptObjectVersion==="string"?m.scriptObjectVersion:"";
-    const ref=objectVersion?objectVersion.replace(/\.v([0-9]+)$/," · V$1"):identity;
+    const ref=objectVersion?objectVersion.replace(/\.v([0-9]+)$/," · V$1"):identity.replace(/^(MD|WK|CP)-([1-9][0-9]*)@([1-9][0-9]*)$/,"$1$2 · V$3").replace(/^S@1$/,"S · V1");
     let title=node.title.trim();
     if((kind==="chapter"||kind==="scene")&&identity&&title.startsWith(identity+" · "))title=title.slice(identity.length+3);
     if(kind==="overall"||kind==="document"||kind==="work"||kind==="candidate")title=title.replace(/ · (最新|历史)$/,"");

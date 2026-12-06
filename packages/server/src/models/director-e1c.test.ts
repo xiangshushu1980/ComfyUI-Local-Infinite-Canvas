@@ -46,14 +46,14 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         if(phase==="markdown"){
             if(index===0){name="knowledge_catalog";args={};}
             if(index===1){name="knowledge_read";args={ref:"N.v2"};}
-            if(index===2||index===3){name="knowledge_document_save";args={documentId:"MD-New",expectedParent:null,title:"note",markdown:"# Revision note",sources:[{ref:"S@1"}],status:"working"};}
-            if(index===4){name="knowledge_read";args={ref:"MD-1@1"};}
+            if(index===2||index===3){name="knowledge_document_save";args={documentId:"MDNew",expectedParent:null,title:"note",markdown:"# Revision note",sources:[{ref:"S.v1"}],status:"working"};}
+            if(index===4){name="knowledge_read";args={ref:"MD1.v1"};}
         }
         if(phase==="work"&&index<2){
-            name="professional_work_save";args={documentId:index?"CP-NewB":"CP-NewA",expectedParent:null,title:index?"候选 B":"候选 A",markdown:index?"强化情绪释放":"保持开放结尾",sources:[{ref:"N@3",object:"overall",relation:"target"}],status:"candidate"};
+            name="professional_work_save";args={documentId:index?"CPNewB":"CPNewA",expectedParent:null,title:index?"候选 B":"候选 A",markdown:index?"强化情绪释放":"保持开放结尾",sources:[{ref:"N.v3",relation:"target"}],status:"candidate"};
         }
         if((phase==="preference"||phase==="adopt"||phase==="adopt-patch")&&index===0){
-            name="candidate_apply";args={candidateRef:phase==="adopt-patch"?"CP-2@1":"CP-1@1",expectedKnowledge:"N@3",target:"overall",direction:"保持开放，情绪更充分",rationale:"核对当前场次和来源；不改原文",authorization:phase==="preference"?"B不错":phase==="adopt"?"采用 @CP-1@1":"采用 @CP-2@1",patches:phase==="adopt-patch"?[{kind:"overall",changes:{theme:"direction applied"}}]:[]};
+            name="candidate_apply";args={candidateRef:phase==="adopt-patch"?"CP2.v1":"CP1.v1",expectedKnowledge:"N@3",target:"overall",direction:"保持开放，情绪更充分",rationale:"核对当前场次和来源；不改原文",authorization:phase==="preference"?"B不错":phase==="adopt"?"采用 @CP1.v1":"采用 @CP2.v1",patches:phase==="adopt-patch"?[{kind:"overall",changes:{theme:"direction applied"}}]:[]};
         }
         if(phase==="side"){
             if(index===0){name="knowledge_document_save";args={documentId:"MD-NewDenied",expectedParent:null,title:"denied",markdown:"# denied",sources:[{ref:"S@1"}],status:"working"};}
@@ -224,7 +224,7 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         await until(async()=>{const r=await runs!.read(canvasId,threadId);return r.status!=="running"?r:undefined;});
         assert.equal(service.knowledgeCatalog().decisions.length,0);
         phase="adopt";step=0;
-        await runs.chat({projectId:canvasId,threadId,prompt:"采用 @CP-1@1"});
+        await runs.chat({projectId:canvasId,threadId,prompt:"采用 @CP1.v1"});
         await until(async()=>{const r=await runs!.read(canvasId,threadId);return r.status!=="running"?r:undefined;});
         assert.equal(service.knowledgeCatalog().decisions.length,1);
         assert.equal(service.knowledgeCatalog().decisions[0].appliedKnowledge,"N@3");
@@ -235,7 +235,7 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         assert.equal(service.saveCreativeDecision(replay).ref,"CD-1");
         assert.throws(()=>service!.saveCreativeDecision({...replay,direction:"changed"}),/conflict/);
         phase="adopt-patch";step=0;
-        await runs.chat({projectId:canvasId,threadId,prompt:"采用 @CP-2@1"});
+        await runs.chat({projectId:canvasId,threadId,prompt:"采用 @CP2.v1"});
         await until(async()=>{const r=await runs!.read(canvasId,threadId);return r.status!=="running"?r:undefined;});
         await until(async()=>service!.latestScriptCandidate()?.ref==="N@4"?true:undefined);
         assert.equal(service.knowledgeCatalog().decisions.length,2);

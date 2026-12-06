@@ -1,3 +1,4 @@
+import {publicKnowledgeRef} from "@infinite-canvas/shared/professional-ref";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useMatch } from "react-router-dom";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
@@ -89,7 +90,7 @@ export function AgentChat() {
         for(const n of canvasContext.snapshot.nodes){const ref=professionalNodeRef(n);if(ref)entries.set(ref,{ref,title:n.title});}
         for(const o of main?.responsibilities??[]){
             const ref=o.target.startsWith("script:")&&main?.knowledgeVersion?(/\.v[1-9][0-9]*$/.test(o.ref)?o.ref:main.knowledgeVersion+":"+o.target.slice(7)):o.target.startsWith("document:")?o.ref:undefined;
-            if(ref&&!entries.has(ref))entries.set(ref,{ref,title:o.label});
+            if(ref&&!entries.has(publicKnowledgeRef(ref)))entries.set(publicKnowledgeRef(ref),{ref:publicKnowledgeRef(ref),title:o.label});
         }
         return [...entries.values()].map(x=>({id:x.ref,nodeId:x.ref,kind:"text" as const,label:"@"+x.ref,title:x.title,signal:canvasContext.signal,active:true}));
     },[canvasContext,projectId,main?.responsibilities,main?.knowledgeVersion]);

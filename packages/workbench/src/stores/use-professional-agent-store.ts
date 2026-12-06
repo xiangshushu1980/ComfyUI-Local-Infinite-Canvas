@@ -1,3 +1,4 @@
+import {publicKnowledgeRef,internalKnowledgeRef} from "@infinite-canvas/shared/professional-ref";
 // Canvas activity view of the native managed conversation host. No duplicate chat persistence.
 import { create } from "zustand";
 import { useAgentStore } from "./use-agent-store";
@@ -136,9 +137,9 @@ export function professionalNodeRef(node:{metadata?:Record<string,unknown>}):str
  const v=String(m.projectionVersion??m.war170Knowledge??"");
  const objectVersion=String(m.scriptObjectVersion??"");
  if(/^(?:N|(?:CH|SC|EV|RV|GP|AN)[1-9][0-9]*)\.v[1-9][0-9]*$/.test(objectVersion))return objectVersion;
- if(m.war170SourceRef==="S@1")return "S@1";
+ if(m.war170SourceRef==="S@1")return "S.v1";
  if(/^N@[1-9][0-9]*$/.test(v)&&typeof m.war170Projection==="string")return v+":"+m.war170Projection;
- if(/^(?:MD|WK|CP)-[A-Za-z0-9_-]+@[1-9][0-9]*$/.test(v))return v;
+ if(/^(?:MD|WK|CP)-[A-Za-z0-9_-]+@[1-9][0-9]*$/.test(v))return publicKnowledgeRef(v);
 }
 const draftKey=(projectId:string,threadId:string)=>"professional-draft:"+projectId+":"+threadId;
 export function readProfessionalDraft(projectId:string,threadId:string){return localStorage.getItem(draftKey(projectId,threadId))??"";}
@@ -151,9 +152,9 @@ export async function openNodeQuestion(projectId:string,refs:string[],intent?:"a
  if(!main)main=await spawnProfessionalAgent(projectId,"script");
  if(!main)throw Error("主会话未确认");
  const existing=readProfessionalDraft(projectId,main.threadId);
- const additions=[...new Set(refs)].map(r=>"@"+r).filter(r=>!existing.split(/\s+/).includes(r));
- if(intent==="adopt"&&(refs.length!==1||!/^CP-[1-9][0-9]*@[1-9][0-9]*$/.test(refs[0])))throw Error("需要精确候选版本");
- const draft=intent==="adopt"?"采用 @"+refs[0]+(existing.trim()?"\n"+existing:""):existing+(existing&&!/\s$/.test(existing)?" ":"")+additions.join(" ")+(additions.length?" ":"");
+ const additions=[...new Set(refs)].map(r=>"@"+publicKnowledgeRef(r)).filter(r=>!existing.split(/\s+/).includes(r));
+ if(intent==="adopt"&&(refs.length!==1||!/^CP-[1-9][0-9]*@[1-9][0-9]*$/.test(internalKnowledgeRef(refs[0]))))throw Error("需要精确候选版本");
+ const draft=intent==="adopt"?"采用 @"+publicKnowledgeRef(refs[0])+(existing.trim()?"\n"+existing:""):existing+(existing&&!/\s$/.test(existing)?" ":"")+additions.join(" ")+(additions.length?" ":"");
  writeProfessionalDraft(projectId,main.threadId,draft);
  await openProfessionalAgent(main);
  window.dispatchEvent(new CustomEvent("canvas-lab:professional-draft",{detail:{projectId,threadId:main.threadId,text:draft}}));
