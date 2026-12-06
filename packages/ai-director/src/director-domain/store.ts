@@ -306,9 +306,10 @@ export class DomainStore {
         if(!source||source.sha256!==row.source_sha)throw Error("candidate source mismatch");
         return {ref,attemptId:String(row.attempt_id),sha256:String(row.sha256),approved:false as const,candidate:validateScriptCandidate(source,JSON.parse(this.blobs.read({sha256:String(row.sha256),bytes:Number(row.bytes)}).toString("utf8")))};
     }
-    listScriptObjectRevisions(projectId:string,canvasId:string){
+    listScriptObjectRevisions(projectId:string,canvasId:string,snapshotRef?:string){
         this.binding(projectId,canvasId);
-        return listScriptObjectRevisions(this.db,projectId);
+        if(snapshotRef&&!this.readScriptCandidate(projectId,canvasId,snapshotRef))throw Error("script snapshot not found");
+        return listScriptObjectRevisions(this.db,projectId,snapshotRef?Number(snapshotRef.slice(2)):undefined);
     }
     readScriptObjectRevision(projectId:string,canvasId:string,ref:string){
         this.binding(projectId,canvasId);

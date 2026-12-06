@@ -45,7 +45,7 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         }
         if(phase==="markdown"){
             if(index===0){name="knowledge_catalog";args={};}
-            if(index===1){name="knowledge_read";args={ref:"N@2"};}
+            if(index===1){name="knowledge_read";args={ref:"N.v2"};}
             if(index===2||index===3){name="knowledge_document_save";args={documentId:"MD-New",expectedParent:null,title:"note",markdown:"# Revision note",sources:[{ref:"S@1"}],status:"working"};}
             if(index===4){name="knowledge_read";args={ref:"MD-1@1"};}
         }
@@ -134,14 +134,18 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         phase="noop";step=0;
         const countBeforeNoop=requests;
         await assert.rejects(runs.chat({projectId:canvasId,threadId,prompt:"@N@2:SC999 核对"}),/REFERENCE_UNAVAILABLE/);
+        await assert.rejects(runs.chat({projectId:canvasId,threadId,prompt:"@SC999.v1 核对"}),/REFERENCE_UNAVAILABLE/);
         assert.equal(requests,countBeforeNoop);
         await runs.chat({projectId:canvasId,threadId,prompt:"@N@1:SC1 主题无需变化，核对后保存。"});
         await until(async()=>{const r=await runs!.read(canvasId,threadId);if(r.status==="failed")throw Error(r.error);return r.status==="completed"?r:undefined;});
         assert.equal(service.readScriptCandidate("N@3"),null);
         assert.match(JSON.stringify((await storage.read<ArchiveThread>("chats",threadId))!.value!.items.at(-2)),/unchanged/);
         phase="markdown";step=0;
-        await runs.chat({projectId:canvasId,threadId,prompt:"请读目录及 N@2，保存专业 Markdown 笔记。"});
+        await runs.chat({projectId:canvasId,threadId,prompt:"请读目录及 @N.v2 ，保存专业 Markdown 笔记。"});
         await until(async()=>{const r=await runs!.read(canvasId,threadId);if(r.status==="failed")throw Error(r.error);return r.status==="completed"?r:undefined;});
+        const revisedRead=(await storage.read<ArchiveThread>("chats",threadId))!.value!.items.filter(i=>i.toolName==="knowledge_read").at(-2);
+        assert.equal(revisedRead?.status,"done");
+        assert.match(JSON.stringify(revisedRead),/N\.v2/);
         assert.equal(service.readKnowledge("MD-1@1")?.body,"# Revision note");
         assert.equal(service.readKnowledge("MD-1@2"),null);
         await until(async()=>{await runs!.listAgents(canvasId);return presentCalls.some(x=>(x as any).ref==="MD-1@1")?true:undefined;});

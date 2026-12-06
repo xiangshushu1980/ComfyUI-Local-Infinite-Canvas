@@ -122,7 +122,7 @@ function ProjectionControls({ctx,canvas,target}:PluginMenuItemContentProps){
         finally{pending.current=false;if(!ctx.signal.aborted)setBusy(false);}
     };
     return <>
-      <IconAction label="问剧本 Agent" disabled={!version||node?.metadata?.projectionStatus==="absent"} onClick={()=>ask(canvas.projectId,[doc?version:version+":"+businessRef])}><Glyph name="chat"/></IconAction>
+      <IconAction label="问剧本 Agent" disabled={!version||node?.metadata?.projectionStatus==="absent"} onClick={()=>ask(canvas.projectId,[doc?version:typeof node?.metadata?.scriptObjectVersion==="string"?node.metadata.scriptObjectVersion:version+":"+businessRef])}><Glyph name="chat"/></IconAction>
       {doc?.startsWith("CP-")?<IconAction label="采用当前候选版本" disabled={busy||!version||!!node?.metadata?.projectionDecision} onClick={()=>ask(canvas.projectId,[version],"adopt")}><Glyph name="check"/></IconAction>:null}
       {doc&&/^(WK|CP)-/.test(doc)?<IconAction label="回收整个工作成果" disabled={busy||!versions[0]} onClick={()=>void recycleWork()}><RecycleGlyph name="trash"/></IconAction>:null}
       {!doc&&(businessRef==="overall"||isChapter)?<IconAction label={branchLabel} disabled={busy||node?.metadata?.projectionStatus==="absent"} onClick={()=>void run(version||undefined,{ref:String(businessRef),action:branchOpen?"collapse":"expand"})}><Glyph name={branchOpen?"collapse":"expand"}/></IconAction>:null}

@@ -149,3 +149,17 @@ test("R2 semantic terms derive only from explicit scene metadata, time header an
  for(const term of [{kind:"person",text:"林雨"},{kind:"location",text:"咖啡馆"},{kind:"time",text:"傍晚"},{kind:"time",text:"20 秒"},{kind:"event",text:"EV1"}])assert.ok(terms.some(t=>t.kind===term.kind&&t.text===term.text));
  assert.equal(sceneSourceTime([{quote:"没有明确时间",start:0,end:7}]),"");
 });
+
+test("object revisions display natural titles and update only the changed object's revision metadata",()=>{
+    const first={...k,objectVersions:{N:"N.v1",C1:"CH1.v1",C2:"CH2.v1",SC1:"SC1.v1",SC2:"SC2.v1",SC3:"SC3.v1",SC4:"SC4.v1"}};
+    const view=apply(initial,projectScript(initial,"source",first));
+    const old=view.nodes.find(n=>n.id===key("SC1"))!;
+    assert.equal(old.metadata?.scriptObjectVersion,"SC1.v1");
+    assert.equal(old.title,scenes[0].title);
+    const next={...first,ref:"N@3",objectVersions:{...first.objectVersions,SC1:"SC1.v2"},candidate:{...k.candidate,scenes:[{...scenes[0],turn:"changed"},...scenes.slice(1)]}};
+    const updated=apply(view,projectScript(view,"source",next));
+    assert.equal(updated.nodes.find(n=>n.id===key("SC1"))?.metadata?.scriptObjectVersion,"SC1.v2");
+    assert.equal(updated.nodes.find(n=>n.id===key("SC2"))?.metadata?.scriptObjectVersion,"SC2.v1");
+    assert.deepEqual(updated.nodes.find(n=>n.id===key("SC1"))?.position,old.position);
+    assert.deepEqual(projectScript(updated,"source",next),[]);
+});

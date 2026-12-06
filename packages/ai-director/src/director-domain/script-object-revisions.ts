@@ -23,10 +23,10 @@ function rowRevision(row:Record<string,unknown>):ScriptObjectRevision{
     return {objectRef:String(row.object_ref),version:Number(row.revision),ref:row.object_ref+".v"+row.revision,
         snapshotRef:"N@"+row.snapshot_ordinal,sha256:row.content_sha===null?null:String(row.content_sha),status:row.content_sha===null?"removed":"present"};
 }
-export function listScriptObjectRevisions(db:DatabaseSync,projectId:string){
-    return db.prepare(`SELECT r.* FROM script_object_revisions r WHERE r.project_id=? AND r.revision=(
-        SELECT max(x.revision) FROM script_object_revisions x WHERE x.project_id=r.project_id AND x.object_ref=r.object_ref
-    ) ORDER BY r.object_ref`).all(projectId).map(rowRevision);
+export function listScriptObjectRevisions(db:DatabaseSync,projectId:string,snapshotOrdinal=Number.MAX_SAFE_INTEGER){
+    return db.prepare(`SELECT r.* FROM script_object_revisions r WHERE r.project_id=? AND r.snapshot_ordinal<=? AND r.revision=(
+        SELECT max(x.revision) FROM script_object_revisions x WHERE x.project_id=r.project_id AND x.object_ref=r.object_ref AND x.snapshot_ordinal<=?
+    ) ORDER BY r.object_ref`).all(projectId,snapshotOrdinal,snapshotOrdinal).map(rowRevision);
 }
 export function readScriptObjectRevision(db:DatabaseSync,projectId:string,ref:string){
     scriptObjectVersionRef.parse(ref);

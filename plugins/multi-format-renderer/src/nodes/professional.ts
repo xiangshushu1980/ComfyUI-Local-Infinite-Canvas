@@ -16,9 +16,11 @@ export function professionalKind(node:ReadonlyCanvasNode):ProfessionalKind|undef
 }
 export function professionalHeading(node:ReadonlyCanvasNode){
     const kind=professionalKind(node),m=node.metadata,version=String(m?.projectionVersion??"");
-    const ref=kind==="chapter"||kind==="scene"?String(m?.war170Projection??""):version;
+    const identity=kind==="chapter"||kind==="scene"?String(m?.war170Projection??""):version;
+    const objectVersion=typeof m?.scriptObjectVersion==="string"?m.scriptObjectVersion:"";
+    const ref=objectVersion?objectVersion.replace(/\.v([0-9]+)$/," · V$1"):identity;
     let title=node.title.trim();
-    if((kind==="chapter"||kind==="scene")&&ref&&title.startsWith(ref+" · "))title=title.slice(ref.length+3);
+    if((kind==="chapter"||kind==="scene")&&identity&&title.startsWith(identity+" · "))title=title.slice(identity.length+3);
     if(kind==="overall"||kind==="document"||kind==="work"||kind==="candidate")title=title.replace(/ · (最新|历史)$/,"");
     if(version&&title.endsWith(" · "+version))title=title.slice(0,-version.length-3);
     if(kind==="source")title=title.replace(/ · 剧本原文$/,"");

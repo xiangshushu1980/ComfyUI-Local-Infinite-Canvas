@@ -88,7 +88,7 @@ export function AgentChat() {
         const entries=new Map<string,{ref:string;title:string}>();
         for(const n of canvasContext.snapshot.nodes){const ref=professionalNodeRef(n);if(ref)entries.set(ref,{ref,title:n.title});}
         for(const o of main?.responsibilities??[]){
-            const ref=o.target.startsWith("script:")&&main?.knowledgeVersion?main.knowledgeVersion+":"+o.target.slice(7):o.target.startsWith("document:")?o.ref:undefined;
+            const ref=o.target.startsWith("script:")&&main?.knowledgeVersion?(/\.v[1-9][0-9]*$/.test(o.ref)?o.ref:main.knowledgeVersion+":"+o.target.slice(7)):o.target.startsWith("document:")?o.ref:undefined;
             if(ref&&!entries.has(ref))entries.set(ref,{ref,title:o.label});
         }
         return [...entries.values()].map(x=>({id:x.ref,nodeId:x.ref,kind:"text" as const,label:"@"+x.ref,title:x.title,signal:canvasContext.signal,active:true}));

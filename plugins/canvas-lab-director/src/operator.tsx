@@ -31,6 +31,7 @@ export async function presentScript(ctx:PluginContext,c:CapabilityHandle<CanvasS
     if(!ref)return {status:"empty",ref:"",ops:0};
     if(input.mode==="auto"&&latest?.ref!==ref)return {status:"skipped",ref,ops:0};
     const s=await read("script/source",{}),k=await read("knowledge/read",{ref});
+    const objects=await read("script/objects",{snapshotRef:ref}) as {objectRef:string;ref:string;status:string}[];
     signal.throwIfAborted();ctx.signal.throwIfAborted();
     if(k?.recycledAt)throw Error("该版本已移入回收站，请先恢复");
     if(!s||!k||k.kind!=="script"||k.ref!==ref||(input.sha256&&k.sha256!==input.sha256)||k.sourceSha!==s.sha256)throw Error("知识引用或原文校验失败");
@@ -48,7 +49,7 @@ export async function presentScript(ctx:PluginContext,c:CapabilityHandle<CanvasS
     if(input.mode==="auto"&&!prefix.length&&summary?.metadata?.projectionAppliedLatest===ref+":"+k.sha256&&summary?.metadata?.scriptLayout===layoutVersion){await c.flush(undefined);return {status:"presented",ref,ops:0};}
     const rangeKey="script-view-range:"+canvasId;
     const saved=await ctx.storage.get(rangeKey) as ScriptRange|undefined;
-    const knowledge:ScriptKnowledge={ref:k.ref,sha256:k.sha256,status:k.status,candidate:k.body};
+    const knowledge:ScriptKnowledge={ref:k.ref,sha256:k.sha256,status:k.status,candidate:k.body,objectVersions:Object.fromEntries(objects.filter(o=>o.status==="present").map(o=>[o.objectRef,o.ref]))};
     const full:ScriptRange={chapters:true,expanded:knowledge.candidate.chapters.map(c=>c.ref)};
     // Explicit collapsing is local to the current version; new versions and manual version selection expand fully.
     const sameView=summary?.metadata?.projectionVersion===ref&&summary?.metadata?.scriptLayout===layoutVersion;

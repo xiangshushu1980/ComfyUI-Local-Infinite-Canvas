@@ -134,6 +134,8 @@ export function professionalNodeRef(node:{metadata?:Record<string,unknown>}):str
  const m=node.metadata;
  if(!m||m.projectionStatus==="absent")return;
  const v=String(m.projectionVersion??m.war170Knowledge??"");
+ const objectVersion=String(m.scriptObjectVersion??"");
+ if(/^(?:N|(?:CH|SC|EV|RV|GP|AN)[1-9][0-9]*)\.v[1-9][0-9]*$/.test(objectVersion))return objectVersion;
  if(m.war170SourceRef==="S@1")return "S@1";
  if(/^N@[1-9][0-9]*$/.test(v)&&typeof m.war170Projection==="string")return v+":"+m.war170Projection;
  if(/^(?:MD|WK|CP)-[A-Za-z0-9_-]+@[1-9][0-9]*$/.test(v))return v;

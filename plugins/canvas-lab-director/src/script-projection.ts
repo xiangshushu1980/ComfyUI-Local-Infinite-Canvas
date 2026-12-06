@@ -1,7 +1,7 @@
 import type {CanvasSnapshot,CanvasSessionCapability} from "@infinite-canvas/plugin-sdk";
 type Op=Parameters<CanvasSessionCapability["transact"]>[0]["ops"][number];
 type Knowledge={
-  ref:string;sha256:string;status?:string;
+  ref:string;sha256:string;status?:string;objectVersions?:Record<string,string>;
   candidate:{
     sourceSha?:string;
     overall:{story:string;theme:string;arc:string;structure:string;reveal:string};
@@ -95,27 +95,28 @@ export function projectScript(snapshot:CanvasSnapshot,sourceNodeId:string,knowle
         if(ref!=="overall"&&(scope==="summary"||scope==="existing")&&!old)return;
         if(ref!=="overall"&&scope==="summary")return;
         const pos=position(id,old,px,py);if(nodes.has(parent)||placed.has(parent))link(parent,id);
-        const metadata={scriptLayout:layoutVersion,scriptSemanticTerms:semanticTerms,scriptObjectKind:ref==="overall"?"overall":k.chapters.some(c=>c.ref===ref)?"chapter":"scene",scriptChapterRef:k.scenes.find(s=>s.ref===ref)?.chapter??null,businessProjection:"script:"+ref,projectionVersion:knowledge.ref,projectionLatest:latestRef,projectionStatus:"present",projectionOwner:"script",content,scriptDetail:detail,format:"markdown",status:"success" as const,war170Projection:ref,war170Knowledge:knowledge.ref,war170Source:"S@1",war170KnowledgeSha:knowledge.sha256,war170KnowledgeStatus:knowledge.status??"candidate"};
+        const objectVersion=knowledge.objectVersions?.[ref==="overall"?"N":ref];
+        const metadata={scriptObjectVersion:objectVersion??null,scriptLayout:layoutVersion,scriptSemanticTerms:semanticTerms,scriptObjectKind:ref==="overall"?"overall":k.chapters.some(c=>c.ref===ref)?"chapter":"scene",scriptChapterRef:k.scenes.find(s=>s.ref===ref)?.chapter??null,businessProjection:"script:"+ref,projectionVersion:knowledge.ref,projectionLatest:latestRef,projectionStatus:"present",projectionOwner:"script",content,scriptDetail:detail,format:"markdown",status:"success" as const,war170Projection:ref,war170Knowledge:knowledge.ref,war170Source:"S@1",war170KnowledgeSha:knowledge.sha256,war170KnowledgeStatus:knowledge.status??"candidate"};
         if(old){
             if(old.metadata?.war170Projection!==ref)throw Error("投影标识冲突");
-            if(old.metadata?.scriptLayout!==layoutVersion||JSON.stringify(old.metadata?.scriptSemanticTerms)!==JSON.stringify(semanticTerms)||old.metadata?.businessProjection!==metadata.businessProjection||old.metadata?.projectionStatus!==metadata.projectionStatus||old.metadata?.projectionLatest!==latestRef||old.metadata?.content!==content||old.metadata?.scriptDetail!==detail||old.title!==title||old.metadata?.war170Knowledge!==knowledge.ref||old.metadata?.war170KnowledgeSha!==knowledge.sha256||old.metadata?.war170KnowledgeStatus!==metadata.war170KnowledgeStatus)ops.push({type:"update_node",id,patch:{title,...(canRelayout(old)?{position:pos}:{})},metadata});
+            if(old.metadata?.scriptLayout!==layoutVersion||old.metadata?.scriptObjectVersion!==(objectVersion??null)||JSON.stringify(old.metadata?.scriptSemanticTerms)!==JSON.stringify(semanticTerms)||old.metadata?.businessProjection!==metadata.businessProjection||old.metadata?.projectionStatus!==metadata.projectionStatus||old.metadata?.projectionLatest!==latestRef||old.metadata?.content!==content||old.metadata?.scriptDetail!==detail||old.title!==title||old.metadata?.war170Knowledge!==knowledge.ref||old.metadata?.war170KnowledgeSha!==knowledge.sha256||old.metadata?.war170KnowledgeStatus!==metadata.war170KnowledgeStatus)ops.push({type:"update_node",id,patch:{title,...(canRelayout(old)?{position:pos}:{})},metadata});
         }else ops.push({type:"add_node",node:{id,type:"multi-format-renderer:document",title,position:pos,width:420,height:350,metadata}});
     }
     const claims=(a:{ref:string;kind:string;text:string}[])=>a.map(e=>"- **"+e.ref+" · "+({fact:"事实",inference:"推断",candidate:"候选",unknown:"未知"}[e.kind]??e.kind)+"**："+e.text).join("\n");
-    card("overall","剧本分析 · "+knowledge.ref+(historical?" · 历史":" · 最新"),["# 剧本分析成果",label+" · S@1 · "+knowledge.ref+(historical?"（历史）":"（最新）"),k.chapters.length+" 章 · "+k.scenes.length+" 场 · "+k.events.length+" 个事件", "## 主题",k.overall.theme.slice(0,240),"## 故事摘要",k.overall.story.slice(0,500),"在工具栏收合或展开；选择版本恢复完整分支。" ].join("\n\n"),x,y,["# 叙事总览 · "+knowledge.ref,"## 故事",k.overall.story,"## 主题",k.overall.theme,"## 弧光",k.overall.arc,"## 结构",k.overall.structure,"## 揭示",k.overall.reveal,"## 分析",claims(k.analysis),"## 未知与缺口",claims(k.gaps)].join("\n\n"));
+    card("overall",knowledge.objectVersions?.N?"剧本分析":"剧本分析 · "+knowledge.ref+(historical?" · 历史":" · 最新"),["# 剧本分析成果",knowledge.objectVersions?.N?label:label+" · S@1 · "+knowledge.ref+(historical?"（历史）":"（最新）"),k.chapters.length+" 章 · "+k.scenes.length+" 场 · "+k.events.length+" 个事件", "## 主题",k.overall.theme.slice(0,240),"## 故事摘要",k.overall.story.slice(0,500),knowledge.objectVersions?.N?"在工具栏收合或展开；各对象独立保留历史。":"在工具栏收合或展开；选择版本恢复完整分支。" ].join("\n\n"),x,y,[knowledge.objectVersions?.N?"# 叙事总览":"# 叙事总览 · "+knowledge.ref,"## 故事",k.overall.story,"## 主题",k.overall.theme,"## 弧光",k.overall.arc,"## 结构",k.overall.structure,"## 揭示",k.overall.reveal,"## 分析",claims(k.analysis),"## 未知与缺口",claims(k.gaps)].join("\n\n"));
     const overview=placed.get(key("overall"))??{x,y,width:420,height:350};
     const cx=overview.x+overview.width+120;
     let chapterY=overview.y;
     k.chapters.forEach((ch,i)=>{
         const cy=chapterY;
-        card(ch.ref,ch.ref+" · "+ch.title+" · "+knowledge.ref,"# "+ch.title+"\n\n"+ch.function+"\n\n"+"**场次：** "+ch.scenes.join(" · "),cx,cy,["# "+ch.title,"## 章节功能",ch.function,"## 场次目录",...ch.scenes.map(ref=>ref+" · "+(k.scenes.find(s=>s.ref===ref)?.title??"未知"))].join("\n\n"),key("overall"));
+        card(ch.ref,knowledge.objectVersions?.[ch.ref]?ch.title:ch.ref+" · "+ch.title+" · "+knowledge.ref,"# "+ch.title+"\n\n"+ch.function+"\n\n"+"**场次：** "+ch.scenes.join(" · "),cx,cy,["# "+ch.title,"## 章节功能",ch.function,"## 场次目录",...ch.scenes.map(ref=>ref+" · "+(k.scenes.find(s=>s.ref===ref)?.title??"未知"))].join("\n\n"),key("overall"));
         const chapter=placed.get(key(ch.ref))??{x:cx,y:cy,width:420,height:350};
         let sceneY=chapter.y;
         ch.scenes.forEach((ref,j)=>{
             const s=k.scenes.find(v=>v.ref===ref);if(!s)throw Error("场次引用缺失");
             const sceneTime=sceneSourceTime(s.evidence);
             const header=["**地点：** "+s.location,...(sceneTime?["**时间：** "+sceneTime]:[]),"**时长：** "+s.seconds+" 秒"].join("\n\n");
-            card(ref,ref+" · "+s.title+" · "+knowledge.ref,["# "+s.title,header,"**转折：** "+s.turn.slice(0,240),"## 关键事件",claims(k.events.filter(e=>e.scene===ref)).slice(0,400),"详情中查看正文与原文依据。"].join("\n\n"),chapter.x+chapter.width+120,sceneY,["# "+s.title,header+"\n\n"+knowledge.ref,"## 目标与冲突",s.goal,s.conflict,"## 转折及状态",s.turn,"进入："+s.inState,"离开："+s.outState,"承接："+s.continuity,"## 事件与因果",claims(k.events.filter(e=>e.scene===ref)),...k.events.filter(e=>e.scene===ref&&e.causes.length).map(e=>e.ref+" 关联："+e.causes.join("、")),"## 揭示",claims(k.reveal.filter(e=>e.scene===ref)),"## 原文依据 S@1",...s.evidence.map(a=>"> "+a.quote+"\n\n范围 "+a.start+"–"+a.end)].join("\n\n"),key(ch.ref));
+            card(ref,knowledge.objectVersions?.[ref]?s.title:ref+" · "+s.title+" · "+knowledge.ref,["# "+s.title,header,"**转折：** "+s.turn.slice(0,240),"## 关键事件",claims(k.events.filter(e=>e.scene===ref)).slice(0,400),"详情中查看正文与原文依据。"].join("\n\n"),chapter.x+chapter.width+120,sceneY,["# "+s.title,knowledge.objectVersions?.[ref]?header:header+"\n\n"+knowledge.ref,"## 目标与冲突",s.goal,s.conflict,"## 转折及状态",s.turn,"进入："+s.inState,"离开："+s.outState,"承接："+s.continuity,"## 事件与因果",claims(k.events.filter(e=>e.scene===ref)),...k.events.filter(e=>e.scene===ref&&e.causes.length).map(e=>e.ref+" 关联："+e.causes.join("、")),"## 揭示",claims(k.reveal.filter(e=>e.scene===ref)),"## 原文依据 S@1",...s.evidence.map(a=>"> "+a.quote+"\n\n范围 "+a.start+"–"+a.end)].join("\n\n"),key(ch.ref));
             const scene=placed.get(key(ref));
             sceneY=(scene?.y??sceneY)+(scene?.height??350)+70;
         });
