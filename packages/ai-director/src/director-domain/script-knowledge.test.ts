@@ -404,3 +404,91 @@ test("I3 source versions retain immutable chapters, range receipts and exact his
   try{assert.deepEqual(db.prepare("PRAGMA foreign_key_check").all(),[]);}finally{db.close();}
  }finally{rmSync(root,{recursive:true,force:true});}
 });
+
+test("I3 stage plans freeze scope and ordered receipts, with observed reads and independent T4",async()=>{
+ const {buildScriptDirectory,readScriptRange}=await import("./script-source-directory.js");
+ const {freezeScriptStagePlan,scriptStageSteps,scriptStagePlanSha,scriptCheckpointSha,validateStageCheckpoint}=await import("./script-stage.js");
+ const s=scriptSource("story","canvas","甲说你好。\n后文未分析。");
+ const d=buildScriptDirectory(s,[{key:"C1",kind:"analytical",title:"第一章",start:0,end:6},{key:"C2",kind:"analytical",title:"第二章",start:6,end:s.text.length}]);
+ const config={contractSha:"a".repeat(64),skills:{T0:"0".repeat(64),T1:"1".repeat(64),T2:"2".repeat(64),T4:"4".repeat(64)},maxAttemptsPerStage:4};
+ const plan=freezeScriptStagePlan(s,d,null,1,config);
+ assert.deepEqual(scriptStageSteps(plan).map(x=>x.key),["T0","T1-1","T2","T4"]);
+ assert.deepEqual(scriptStageSteps(freezeScriptStagePlan(s,d,null,2,config)).map(x=>x.key),["T0","T1-1","T1-2","T2","T4"]);
+ assert.throws(()=>freezeScriptStagePlan(s,d,null,3,config),/invalid cumulative target/);
+ const {text,...read}=readScriptRange(s,d,"C1",0,6);
+ const dispositions=[{start:0,end:5,status:"analyzed" as const},{start:5,end:6,status:"whitespace" as const}];
+ const {role,domain,sourceRef,sourceSha,approved,overall,...rest}=candidate();
+ const {function:_f,...chapter}=rest.chapters[0];
+ const {seconds,goal,conflict,turn,inState,outState,continuity,...scene}=rest.scenes[0];
+ const draft={chapters:[{...chapter,ref:"NewC1.Ch",scenes:["NewC1.Sc"]}],scenes:[{...scene,ref:"NewC1.Sc",chapter:"NewC1.Ch",details:{mentions:[],perspectives:[]}}],events:[],reveal:[],gaps:[],analysis:[]};
+ const integrated={role,domain,sourceRef,sourceSha:s.sha256,approved,overall,...draft,coverage:{sourceLength:s.text.length,targetChapters:["NewC1.Ch"],chapters:[{ref:"NewC1.Ch",kind:"analytical",range:{start:0,end:6},reads:[{start:0,end:6}],dispositions}]}};
+ const doc=(ref:string,target:string)=>({ref,kind:"inference",text:"短结论",evidence:[a],document:{status:"draft",title:"功能",method:"scene_function",scope:[{object:target}],dependencies:[],markdown:"# 功能\n依据与限制。"}});
+ const full={...integrated,chapters:[{...draft.chapters[0],functionRef:"NewC1.A1"}],scenes:[{...draft.scenes[0],functionRef:"NewC1.A2"}],analysis:[doc("NewC1.A1","NewC1.Ch"),doc("NewC1.A2","NewC1.Sc")]};
+ const settled:import("./script-stage.js").StageCheckpoint[]=[];
+ function make(taskKey:string,payload:unknown){
+  const step=scriptStageSteps(plan).find(x=>x.key===taskKey)!;
+  const attempt={taskKey,taskId:"task-"+taskKey,attemptId:"attempt-"+taskKey,requestSha:"b".repeat(64),ordinal:1,baseConfigSha:"c".repeat(64),...(step.stage==="T1"?{observedReads:[read]}:{})};
+  const raw={planSha:scriptStagePlanSha(plan),taskKey,taskId:attempt.taskId,attemptId:attempt.attemptId,requestSha:attempt.requestSha,attemptOrdinal:1,skillSha:plan.skills[step.stage],baseConfigSha:attempt.baseConfigSha,inputs:step.dependencies.map(k=>{const cp=settled.find(x=>x.taskKey===k)!;return {taskKey:k,attemptId:cp.attemptId,sha256:scriptCheckpointSha(cp)};}),payload};
+  return {raw,attempt,accept:()=>validateStageCheckpoint(raw,plan,s,d,null,settled,attempt)};
+ }
+ const t0=make("T0",{stage:"T0",summary:"目录确认",directorySha:plan.directorySha,targetKeys:plan.targetKeys});
+ assert.throws(()=>validateStageCheckpoint({...t0.raw,skillSha:"f".repeat(64)},plan,s,d,null,settled,t0.attempt),/stage attempt binding/);
+ assert.throws(()=>validateStageCheckpoint(t0.raw,plan,s,d,null,settled,{...t0.attempt,baseConfigSha:"f".repeat(64)}),/stage attempt binding/);
+ assert.throws(()=>validateStageCheckpoint({...t0.raw,attemptOrdinal:5},plan,s,d,null,settled,{...t0.attempt,ordinal:5}),/stage attempt binding/);
+ settled.push(t0.accept());
+ const t1=make("T1-1",{stage:"T1",chapterKey:"C1",summary:"局部发现",reads:[read],dispositions,draft});
+ assert.throws(()=>validateStageCheckpoint(t1.raw,plan,s,d,null,[],t1.attempt),/preceding stage/);
+ assert.throws(()=>validateStageCheckpoint(t1.raw,plan,s,d,null,settled,{...t1.attempt,observedReads:[]}),/actual read receipt/);
+ const badRead=structuredClone(t1.raw) as any;badRead.payload.reads[0].sha256="f".repeat(64);
+ assert.throws(()=>validateStageCheckpoint(badRead,plan,s,d,null,settled,{...t1.attempt,observedReads:badRead.payload.reads}),/read receipt mismatch/);
+ const badScope=structuredClone(t1.raw) as any;badScope.payload.draft.scenes[0].ref="Other.Sc";
+ assert.throws(()=>validateStageCheckpoint(badScope,plan,s,d,null,settled,t1.attempt),/alias namespace/);
+ const gap=structuredClone(t1.raw) as any;gap.payload.dispositions.pop();
+ assert.throws(()=>validateStageCheckpoint(gap,plan,s,d,null,settled,t1.attempt),/semantic coverage incomplete/);
+ settled.push(t1.accept());
+ const t2=make("T2",{stage:"T2",summary:"跨章整合",candidate:integrated,impacts:[]});
+ settled.push(t2.accept());
+ assert.throws(()=>validateScriptCandidate(s,integrated),/one authority|function binding/);
+ const t4=make("T4",{stage:"T4",summary:"独立深化",candidate:full,impacts:[]});
+ const noL2=make("T4",{stage:"T4",summary:"缺少深化",candidate:integrated,impacts:[]});
+ assert.throws(()=>noL2.accept(),/one authority|function binding/);
+ assert.throws(()=>validateStageCheckpoint(t4.raw,plan,s,d,null,settled.slice(1),t4.attempt),/preceding stage/);
+ const stale=structuredClone(t4.raw);stale.inputs[0].sha256="f".repeat(64);
+ assert.throws(()=>validateStageCheckpoint(stale,plan,s,d,null,settled,t4.attempt),/dependency receipt mismatch/);
+ assert.equal(t4.accept().payload.stage,"T4");
+
+ // New source version, existing published prefix and independent suffix target.
+ const {assignScriptIdentities}=await import("./professional-identities.js");
+ const {createHash}=await import("node:crypto");
+ let count=0;
+ const old=validateScriptCandidate(s,assignScriptIdentities(validateScriptCandidate(s,full),null,k=>k==="analysis"?++count:1));
+ const parent={ref:"N@1",sha256:createHash("sha256").update(JSON.stringify(old)).digest("hex"),source:s,candidate:old};
+ const next=scriptSource("story","canvas",s.text+"末章。","S@2");
+ const directory=buildScriptDirectory(next,[...d.chapters.map(({segments,...ch})=>ch),{key:"C3",kind:"analytical",title:"第三章",start:s.text.length,end:next.text.length}]);
+ const nextPlan=freezeScriptStagePlan(next,directory,parent,2,config);
+ assert.deepEqual(nextPlan.previousKeys,["C1"]);
+ assert.deepEqual(nextPlan.targetKeys,["C2"]);
+ assert.deepEqual(nextPlan.cumulativeKeys,["C1","C2"]);
+ assert.throws(()=>freezeScriptStagePlan(next,directory,parent,1,config),/invalid cumulative target/);
+ const {text:nextText,...nextRead}=readScriptRange(next,directory,"C2",6,s.text.length);
+ const nextDisposition=[{start:6,end:s.text.length,status:"analyzed" as const}];
+ const nextDraft={...draft,chapters:[{ref:"NewC2.Ch",title:"第二章",scenes:["NewC2.Sc"]}],scenes:[{...draft.scenes[0],ref:"NewC2.Sc",chapter:"NewC2.Ch",evidence:[{quote:"后文",start:6,end:8}]}]};
+ const nextCandidate={...old,sourceRef:next.ref,sourceSha:next.sha256,chapters:[...old.chapters,...nextDraft.chapters],scenes:[...old.scenes,...nextDraft.scenes],coverage:{sourceLength:next.text.length,targetChapters:["NewC2.Ch"],chapters:[...old.coverage!.chapters,{ref:"NewC2.Ch",kind:"analytical",range:{start:6,end:s.text.length},reads:[{start:6,end:s.text.length}],dispositions:nextDisposition}]}};
+ const prior:import("./script-stage.js").StageCheckpoint[]=[];
+ function nextReceipt(taskKey:string,payload:unknown){
+  const step=scriptStageSteps(nextPlan).find(x=>x.key===taskKey)!;
+  const attempt={taskKey,taskId:"next-task-"+taskKey,attemptId:"next-attempt-"+taskKey,requestSha:"d".repeat(64),ordinal:1,baseConfigSha:"e".repeat(64),...(step.stage==="T1"?{observedReads:[nextRead]}:{})};
+  const raw={planSha:scriptStagePlanSha(nextPlan),taskKey,taskId:attempt.taskId,attemptId:attempt.attemptId,requestSha:attempt.requestSha,attemptOrdinal:1,skillSha:nextPlan.skills[step.stage],baseConfigSha:attempt.baseConfigSha,inputs:step.dependencies.map(k=>{const cp=prior.find(x=>x.taskKey===k)!;return {taskKey:k,attemptId:cp.attemptId,sha256:scriptCheckpointSha(cp)};}),payload};
+  return validateStageCheckpoint(raw,nextPlan,next,directory,parent,prior,attempt);
+ }
+ prior.push(nextReceipt("T0",{stage:"T0",summary:"追加计划",directorySha:nextPlan.directorySha,targetKeys:nextPlan.targetKeys}));
+ prior.push(nextReceipt("T1-1",{stage:"T1",chapterKey:"C2",summary:"追加发现",reads:[nextRead],dispositions:nextDisposition,draft:nextDraft}));
+ const global={object:"N",action:"reviewed",reason:"新增章不改变全局暂定结论",evidence:[{start:6,end:8}]};
+ assert.throws(()=>nextReceipt("T2",{stage:"T2",summary:"未检查全局",candidate:nextCandidate,impacts:[]}),/global conclusion review required/);
+ const changed=structuredClone(nextCandidate);changed.scenes[0].title="擅改旧场";
+ assert.throws(()=>nextReceipt("T2",{stage:"T2",summary:"旧场未说明",candidate:changed,impacts:[global]}),/undeclared prior object impact/);
+ const wrong=structuredClone(nextCandidate);wrong.chapters[1].ref="NewC2.Other";wrong.coverage.chapters[1].ref="NewC2.Other";
+ assert.throws(()=>nextReceipt("T2",{stage:"T2",summary:"错误别名",candidate:wrong,impacts:[global]}),/chapter checkpoint identity mismatch/);
+ prior.push(nextReceipt("T2",{stage:"T2",summary:"累计整合",candidate:nextCandidate,impacts:[global]}));
+ assert.equal(prior.at(-1)!.payload.stage,"T2");
+});

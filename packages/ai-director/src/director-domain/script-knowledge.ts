@@ -251,7 +251,7 @@ export function scriptObjectView(c:ScriptCandidate,ref:string){
 export function scriptSource(projectId:string,canvasId:string,text:string,ref="S@1"):ScriptSource {
   return scriptSourceSchema.parse({projectId,canvasId,ref,text,sha256:hash(text)});
 }
-export function validateScriptCandidate(source:ScriptSource,raw:unknown):ScriptCandidate {
+export function validateScriptCandidate(source:ScriptSource,raw:unknown,mode:"publication"|"integration"="publication"):ScriptCandidate {
   const s=scriptSourceSchema.parse(source);
   if(s.sha256!==hash(s.text))throw Error("source integrity mismatch");
   const c=scriptCandidateSchema.parse(raw);
@@ -266,10 +266,10 @@ export function validateScriptCandidate(source:ScriptSource,raw:unknown):ScriptC
   const events=new Set(c.events.map(x=>x.ref));
   const order=c.chapters.flatMap(x=>x.scenes);
   if(order.length!==c.scenes.length||new Set(order).size!==order.length||order.some((ref,i)=>c.scenes[i]?.ref!==ref))throw Error("chapter scene order mismatch");
-  for(const ch of c.chapters)if(ch.functionRef?ch.function!==undefined:!ch.function)throw Error("chapter function requires one authority");
+  for(const ch of c.chapters)if(ch.functionRef?ch.function!==undefined:mode==="publication"&&!ch.function)throw Error("chapter function requires one authority");
   for(const sc of c.scenes){
     const fields=[sc.goal,sc.conflict,sc.turn,sc.inState,sc.outState,sc.continuity];
-    if(sc.functionRef?fields.some(x=>x!==undefined):fields.some(x=>!x))throw Error("scene function requires one authority");
+    if(sc.functionRef?fields.some(x=>x!==undefined):mode==="publication"&&fields.some(x=>!x))throw Error("scene function requires one authority");
   }
   for(const ch of c.chapters)for(const ref of ch.scenes)if(scenes.get(ref)?.chapter!==ch.ref)throw Error("chapter scene mismatch");
   for(const sc of c.scenes)if(!chapters.has(sc.chapter))throw Error("unknown chapter");
@@ -280,7 +280,7 @@ export function validateScriptCandidate(source:ScriptSource,raw:unknown):ScriptC
     for(const a of x.evidence)if(a.start>=a.end||a.end>s.text.length||s.text.slice(a.start,a.end)!==a.quote)throw Error("source anchor mismatch");
   }
   if(!c.coverage&&!c.events.length)throw Error("legacy script requires an event");
-  validateScriptDetails(s,c);
+  validateScriptDetails(s,c,mode==="publication");
   validateScriptCoverage(s,c);
   return c;
 }

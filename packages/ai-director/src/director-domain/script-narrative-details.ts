@@ -58,7 +58,7 @@ export function mapScriptDetailRefs(candidate:ScriptCandidate,map:(ref:string)=>
  }
 }
 
-export function validateScriptDetails(source:ScriptSource,candidate:ScriptCandidate){
+export function validateScriptDetails(source:ScriptSource,candidate:ScriptCandidate,requireL2=true){
  if(candidate.coverage&&[...candidate.chapters,...candidate.scenes,...candidate.events,...candidate.reveal,...candidate.gaps,...candidate.analysis].some(x=>x.ref==="N"))throw Error("N reserved for work scope");
  const objects=new Set(["N",...[...candidate.chapters,...candidate.scenes,...candidate.events,...candidate.reveal,...candidate.gaps,...candidate.analysis].map(x=>x.ref)]);
  const locals=new Map<string,string>();
@@ -97,13 +97,13 @@ export function validateScriptDetails(source:ScriptSource,candidate:ScriptCandid
    for(const a of g.details?.counterEvidence?.evidence??[])if(a.start>=a.end||a.end>source.text.length||source.text.slice(a.start,a.end)!==a.quote)throw Error("gap counter evidence mismatch");
  }
  for(const a of candidate.analysis){
-   if(candidate.coverage&&!a.document)throw Error("missing professional document: "+a.ref);
+   if(candidate.coverage&&requireL2&&!a.document)throw Error("missing professional document: "+a.ref);
    if(a.document)for(const r of [...a.document.scope,...a.document.dependencies])check(r);
  }
  const functions=new Set<string>();
  for(const o of [...candidate.chapters,...candidate.scenes]){
    if(!o.functionRef){
-     if(candidate.coverage)throw Error("missing chapter/scene function binding: "+o.ref);
+     if(candidate.coverage&&requireL2)throw Error("missing chapter/scene function binding: "+o.ref);
      continue;
    }
    const doc=candidate.analysis.find(a=>a.ref===o.functionRef)?.document;
