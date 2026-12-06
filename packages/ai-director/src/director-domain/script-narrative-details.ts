@@ -58,7 +58,7 @@ export function mapScriptDetailRefs(candidate:ScriptCandidate,map:(ref:string)=>
  }
 }
 
-export function validateScriptDetails(source:ScriptSource,candidate:ScriptCandidate,requireL2=true){
+export function validateScriptDetails(source:ScriptSource,candidate:Pick<ScriptCandidate,"chapters"|"scenes"|"events"|"reveal"|"gaps"|"analysis"|"coverage">,requireL2=true,chapterScope?:{prefix:string;externalPrefixes:string[];parentRefs:string[]}){
  if(candidate.coverage&&[...candidate.chapters,...candidate.scenes,...candidate.events,...candidate.reveal,...candidate.gaps,...candidate.analysis].some(x=>x.ref==="N"))throw Error("N reserved for work scope");
  const objects=new Set(["N",...[...candidate.chapters,...candidate.scenes,...candidate.events,...candidate.reveal,...candidate.gaps,...candidate.analysis].map(x=>x.ref)]);
  const locals=new Map<string,string>();
@@ -78,7 +78,11 @@ export function validateScriptDetails(source:ScriptSource,candidate:ScriptCandid
    add(e.ref,"claim",d.claims);add(e.ref,"time",d.storyTimes);add(e.ref,"link",d.links);
  }
  const check=(r:LocalRef,kind?:string)=>{
-   if(!objects.has(r.object))throw Error("unknown script detail object: "+r.object);
+   if(kind&&!r.key)throw Error("script local key required: "+r.object+" (expected "+kind+")");
+   if(!objects.has(r.object)){
+     if(chapterScope&&!r.object.startsWith(chapterScope.prefix)&&(chapterScope.externalPrefixes.some(p=>r.object.startsWith(p))||chapterScope.parentRefs.includes(r.object)))return;
+     throw Error("unknown script detail object: "+r.object);
+   }
    if(r.key!==undefined){
      const actual=locals.get(r.object+":"+r.key);
      if(!actual||kind&&actual!==kind)throw Error("invalid script local ref: "+r.object+":"+r.key);
@@ -92,7 +96,7 @@ export function validateScriptDetails(source:ScriptSource,candidate:ScriptCandid
    for(const l of d.links)check(l.target);
  }
  for(const g of candidate.gaps){
-   if(candidate.coverage&&!g.details)throw Error("missing gap details: "+g.ref);
+   if((candidate.coverage||chapterScope)&&!g.details)throw Error("missing gap details: "+g.ref);
    for(const r of g.details?.scope??[])check(r);
    for(const a of g.details?.counterEvidence?.evidence??[])if(a.start>=a.end||a.end>source.text.length||source.text.slice(a.start,a.end)!==a.quote)throw Error("gap counter evidence mismatch");
  }
@@ -110,7 +114,7 @@ export function validateScriptDetails(source:ScriptSource,candidate:ScriptCandid
    if(!doc||doc.method!=="scene_function"||!doc.scope.some(r=>r.object===o.ref&&!r.key)||functions.has(o.functionRef))throw Error("invalid chapter/scene function binding: "+o.ref);
    functions.add(o.functionRef);
  }
- if(candidate.coverage){
+ if(candidate.coverage||chapterScope){
    if(candidate.scenes.some(s=>!s.details)||candidate.events.some(e=>!e.details||e.causes.length)||candidate.reveal.some(r=>!r.details))throw Error("missing D7 details or legacy causal duplication");
  }
  for(const r of candidate.reveal){

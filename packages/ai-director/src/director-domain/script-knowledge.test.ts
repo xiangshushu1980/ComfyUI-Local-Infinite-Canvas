@@ -445,6 +445,13 @@ test("I3 stage plans freeze scope and ordered receipts, with observed reads and 
  assert.throws(()=>validateStageCheckpoint(badScope,plan,s,d,null,settled,t1.attempt),/alias namespace/);
  const gap=structuredClone(t1.raw) as any;gap.payload.dispositions.pop();
  assert.throws(()=>validateStageCheckpoint(gap,plan,s,d,null,settled,t1.attempt),/semantic coverage incomplete/);
+ const duplicateLocal=structuredClone(t1.raw) as any;
+ duplicateLocal.payload.draft.scenes[0].details.mentions=[{key:"m1",surface:"甲",category:"person",evidence:[{quote:"甲",start:0,end:1}]}];
+ duplicateLocal.payload.draft.scenes[0].details.perspectives=[{key:"m1",access:"甲所见",evidence:[{quote:"甲",start:0,end:1}]}];
+ assert.throws(()=>validateStageCheckpoint(duplicateLocal,plan,s,d,null,settled,t1.attempt),/duplicate script local key/);
+ const badMention=structuredClone(t1.raw) as any;
+ badMention.payload.draft.scenes[0].details.perspectives=[{key:"p1",focalizer:{object:"NewC1.Sc"},access:"未知",evidence:[{quote:"甲",start:0,end:1}]}];
+ assert.throws(()=>validateStageCheckpoint(badMention,plan,s,d,null,settled,t1.attempt),/script local key required/);
  settled.push(t1.accept());
  const t2=make("T2",{stage:"T2",summary:"跨章整合",candidate:integrated,impacts:[]});
  settled.push(t2.accept());
