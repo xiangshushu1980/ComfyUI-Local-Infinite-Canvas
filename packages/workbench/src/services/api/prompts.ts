@@ -61,7 +61,7 @@ function cacheKey(sourceId: string) {
 }
 
 function sourceSignature(source: PromptSource) {
-    return JSON.stringify([source.name, source.url, source.homepage]);
+    return JSON.stringify([source.name, source.url, source.homepage, ...(source.id === H3_PROMPT_SOURCE_ID ? ["ref2va-picks-r3"] : [])]);
 }
 
 function withSourceMeta(source: PromptSource, items: RawPrompt[]): Prompt[] {

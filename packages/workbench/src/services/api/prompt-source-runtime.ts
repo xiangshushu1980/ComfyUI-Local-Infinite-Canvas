@@ -56,9 +56,10 @@ export function selectH3SourceCases(values: unknown[], homepage: string) {
     return values.flatMap(value => {
         const c = asRecord(value), pick = asRecord(c.featured);
         const official = c.promptProvenance === "official-verbatim" && c.sourceType === "official" && c.verified === true;
-        const community = c.promptProvenance === "creator-verbatim" && c.sourceType === "x" && ["manual", "trending"].includes(String(pick.basis));
+        const comparison = c.id === "x-endfolding-rainy-bar-comparison" && c.mode === "Ref2VA" && c.sourceUrl === "https://x.com/EndFolding79421/status/2086584639091536239";
+        const community = c.promptProvenance === "creator-verbatim" && c.sourceType === "x" && (["manual", "trending"].includes(String(pick.basis)) || comparison);
         if ((!official && !community) || !stringValue(c.prompt).trim() || !stringValue(c.sourceUrl) || !stringValue(c.mediaUrl) || !stringValue(c.posterUrl)) return [];
-        const provenance = official ? "官方原始提示词" : "社区精选 · 作者原词";
+        const provenance = official ? "官方原始提示词" : comparison ? "公开模型对照 · 作者原词" : "社区精选 · 作者原词";
         const mode = stringValue(c.mode) || "Unknown";
         const inputs = stringArray(c.inputTypes).join(" / ");
         return [{
@@ -69,7 +70,7 @@ export function selectH3SourceCases(values: unknown[], homepage: string) {
             sourceUrl: c.sourceUrl, coverUrl: absoluteUrl(homepage, stringValue(c.posterUrl)),
             videoUrl: absoluteUrl(homepage, stringValue(c.mediaUrl)), videoMode: mode,
         }];
-    });
+    }).sort((a, b) => Number(b.videoMode === "Ref2VA") - Number(a.videoMode === "Ref2VA"));
 }
 
 function normalizeItems(values: unknown[], source: PromptSource) {

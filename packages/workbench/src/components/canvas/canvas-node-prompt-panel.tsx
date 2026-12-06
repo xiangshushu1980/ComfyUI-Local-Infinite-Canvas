@@ -33,6 +33,8 @@ import { buildNodeGenerationContext, type NodeGenerationContext } from "./canvas
 import { CanvasNativeInputSummary } from "./canvas-native-input-summary";
 import { telaPerformance } from "@infinite-canvas/shared/tela-performance";
 import { createH3PromptTemplate, nativeInputIssue, nativeWorkflowMedia } from "@workbench/lib/canvas/native-workflow-request";
+import { inspectH3References } from "@workbench/lib/canvas/h3-reference-check";
+import { CanvasH3ReferenceCheck } from "./canvas-h3-reference-check";
 import { CanvasNodeReferenceBar } from "./canvas-node-reference-bar";
 
 export type CanvasNodeGenerationMode = CanvasGenerationMode;
@@ -79,7 +81,8 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
     const performance = local?.workflowId==="tela-h3-ref2va"?telaPerformance(local.values,media.image.length,catalog.query.data?.telaSamples):undefined;
     const h3 = descriptor?.promptFormat === "h3-ref2va";
     const h3Issue = h3 && preview && prompt.trim() ? h3PromptIssue(preview.prompt.trim(), media.image.length) : undefined;
-    const preflight = inputError ?? h3Issue;
+    const unsupportedH3 = h3 && preview && inspectH3References(preview.prompt, media.image.length, descriptor?.inputs.find(role => role.kind === "image")?.max ?? 0).unsupported;
+    const preflight = inputError ?? (unsupportedH3 && unsupportedH3.length ? "当前 H3 工作流不支持这些引用：" + unsupportedH3.join("、") : h3Issue);
     const report = (error: unknown, native = false) => {
         if (ctx.scope.signal.aborted) return;
         const cause = error instanceof PluginError ? error.cause : error;
@@ -152,6 +155,7 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
         });
     };
 
+    const referenceCheck = h3 && descriptor ? (onConnect: () => void) => <CanvasH3ReferenceCheck prompt={preview?.prompt ?? prompt} images={media.image} maxImages={descriptor.inputs.find(role => role.kind === "image")?.max ?? 0} onConnect={onConnect} /> : undefined;
     const templateButton = h3
         ? <Button type="button" variant="ghost" size="sm" onClick={() => updatePrompt(createH3PromptTemplate(media.image.length, prompt))}>
             {prompt.trim() ? "补齐 H3 六段结构" : "插入 H3 六段模板"}
@@ -174,6 +178,7 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
             <CanvasNodeReferenceBar nodeId={node.id} scope={ctx.scope} nodes={nodes} connectedNodes={connectedNodes} onDisconnect={onDisconnectReference} onStartSelection={onStartReferenceSelection} />
             {descriptor && <CanvasNativeInputSummary descriptor={descriptor} nodeId={node.id} nodes={nodes}
                 connections={connections} scope={ctx.scope} prompt={prompt} media={media} />}
+            {referenceCheck?.(() => onStartReferenceSelection(node.id))}
             {templateButton}
             <CanvasPromptChipInput
                 value={prompt}
@@ -255,6 +260,7 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
             <CanvasDialog title="编辑提示词" open={expanded} width={760} onClose={() => setExpanded(false)}>
                 <div data-canvas-no-zoom className="pt-2" onWheelCapture={(event) => event.stopPropagation()}>
                     <CanvasNodeReferenceBar nodeId={node.id} scope={ctx.scope} nodes={nodes} connectedNodes={connectedNodes} onDisconnect={onDisconnectReference} onStartSelection={(nodeId) => { setExpanded(false); onStartReferenceSelection?.(nodeId); }} />
+                    {referenceCheck?.(() => { setExpanded(false); onStartReferenceSelection(node.id); })}
                     {templateButton}
                     {preflight && <p className="my-1 text-xs text-destructive">{preflight}</p>}
                     <CanvasPromptChipInput
