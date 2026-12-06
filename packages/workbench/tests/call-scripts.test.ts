@@ -146,6 +146,30 @@ async function checkCase(script: CallScript, sample: Case) {
 
 const fixtures: Fixture[] = [
     {
+        id: "elevenlabs-tts",
+        cases: [{
+            name: "v4 情绪标签、稳定性、音色 ID 和二进制 MP3",
+            input: { model: "eleven_v4", options: { voice: "JBFqnCBsd6RMkjVDRZzb", instructions: "sadly", stability: "0.5" } },
+            steps: [{
+                method: "POST", url: "/v1/text-to-speech/JBFqnCBsd6RMkjVDRZzb?output_format=mp3_44100_128",
+                headers: { "xi-api-key": "test-key", "Content-Type": "application/json", Accept: "audio/mpeg" },
+                data: { text: "[sadly] 测试提示词", model_id: "eleven_v4", voice_settings: { stability: 0.5 } },
+                responseType: "blob", response: audioBlob,
+            }],
+            result: audioBlob,
+        }, {
+            name: "v2 语速限制、不发送标签",
+            input: { model: "eleven_multilingual_v2", options: { voice: "JBFqnCBsd6RMkjVDRZzb", speed: "2", instructions: "sadly", stability: "0.5" } },
+            steps: [{
+                method: "POST", url: "/v1/text-to-speech/JBFqnCBsd6RMkjVDRZzb?output_format=mp3_44100_128",
+                headers: { "xi-api-key": "test-key", "Content-Type": "application/json", Accept: "audio/mpeg" },
+                data: { text: "测试提示词", model_id: "eleven_multilingual_v2", voice_settings: { speed: 1.2, stability: 0.5 } },
+                responseType: "blob", response: audioBlob,
+            }],
+            result: audioBlob,
+        }],
+    },
+    {
         id: "grok-image",
         cases: [
             {

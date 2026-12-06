@@ -67,6 +67,7 @@ const generationOptionsSchema = z.object({
     audioFormat: z.string().optional(),
     audioSpeed: z.string().optional(),
     audioInstructions: z.string().optional(),
+    audioStability: z.string().optional(),
 });
 
 const generationFlowSchema = z.object({

@@ -98,6 +98,28 @@ export function mountModels(app: Express, storage: FsStorage, tasks: ModelTasks)
         if (!input.success) throw new StorageError("STORAGE_INVALID");
         res.json(await saveChannels(storage, input.data.channels, input.data.clientId));
     });
+    app.post("/api/channels/elevenlabs/voices", async (req, res) => {
+        const input = z.object({ groupId: z.string() }).safeParse(req.body);
+        if (!input.success) return void res.sendStatus(400);
+        try {
+            const { channel, group } = await findChannelGroup(storage, input.data.groupId);
+            if (channel.baseUrl.replace(/\/+$/, "") !== "https://api.elevenlabs.io" || !group.apiKey) return void res.status(400).json({ error: "请先配置 ElevenLabs API Key" });
+            const signal = AbortSignal.any([requestSignal(res), AbortSignal.timeout(20000)]);
+            const voices: { id: string; name: string; preview?: string; description?: string }[] = [];
+            let next: string | undefined;
+            do {
+                const url = new URL("https://api.elevenlabs.io/v2/voices");
+                url.searchParams.set("page_size", "100");
+                if (next) url.searchParams.set("next_page_token", next);
+                const response = await fetch(url, { headers: { "xi-api-key": group.apiKey }, signal });
+                if (!response.ok) return void res.status(response.status).json({ error: "ElevenLabs 音色读取失败 (" + response.status + ")" });
+                const data = await response.json();
+                for (const voice of data.voices ?? []) voices.push({ id: voice.voice_id, name: voice.name, preview: voice.preview_url, description: voice.description });
+                next = data.has_more ? data.next_page_token : undefined;
+            } while (next && voices.length < 1000);
+            res.set("Cache-Control", "no-store").json({ voices });
+        } catch { if (!res.headersSent) res.status(502).json({ error: "ElevenLabs 音色读取失败，请检查密钥和网络" }); }
+    });
     app.post("/api/channels/models", async (req, res) => {
         const input = z.object({ groupId: z.string(), format: z.enum(["openai", "gemini"]) }).safeParse(req.body);
         if (!input.success) return void res.sendStatus(400);

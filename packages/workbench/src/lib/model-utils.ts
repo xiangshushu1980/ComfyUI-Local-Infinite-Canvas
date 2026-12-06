@@ -10,6 +10,7 @@ const IMAGE_KEYWORDS = ["seedream", "gpt-image", "image", "dall-e", "dalle", "im
 export function guessCapability(name: string): ModelCapability {
     const value = name.toLowerCase();
     if (VIDEO_KEYWORDS.some((keyword) => value.includes(keyword))) return "video";
+    if (/^eleven_/.test(value)) return "audio";
     if (AUDIO_KEYWORDS.some((keyword) => value.includes(keyword))) return "audio";
     if (IMAGE_KEYWORDS.some((keyword) => value.includes(keyword))) return "image";
     if (/(?:^|[\/_-])wanx?\d/.test(value)) return "video";
@@ -23,7 +24,7 @@ export function defaultCallScriptId(name: string, capability: ModelCapability) {
     if (capability === "image" && /gemini|nano[-_ ]?banana/i.test(name)) return "gemini-image";
     if (capability === "image" && /grok.*image/i.test(name)) return "grok-image";
     if (capability === "video" && /grok.*video/i.test(name)) return "grok-video-generations";
-    if (capability === "audio") return "openai-chat-audio";
+    if (capability === "audio") return /^eleven_/.test(name) ? "elevenlabs-tts" : "openai-chat-audio";
     return `openai-${capability}`;
 }
 

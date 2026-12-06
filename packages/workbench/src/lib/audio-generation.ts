@@ -24,7 +24,7 @@ export const audioFormatOptions = [
 ];
 
 export function normalizeAudioVoiceValue(value: string) {
-    return audioVoiceOptions.some((item) => item.value === value) ? value : "alloy";
+    return audioVoiceOptions.some((item) => item.value === value) || /^[A-Za-z0-9_-]{10,100}$/.test(value) ? value : "alloy";
 }
 
 export function normalizeAudioFormatValue(value: string) {

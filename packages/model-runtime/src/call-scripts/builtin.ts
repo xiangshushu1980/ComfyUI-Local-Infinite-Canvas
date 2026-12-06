@@ -1,3 +1,4 @@
+import { elevenlabsScripts } from "./elevenlabs.js";
 import { openaiScripts } from "./openai.js";
 import { anthropicScripts } from "./anthropic.js";
 import { geminiScripts } from "./gemini.js";
@@ -14,6 +15,7 @@ import type { CallScript } from "@infinite-canvas/shared/models";
 // 新增内置脚本只需新增一个定义文件，并在此注册；OpenAI 始终优先。
 export const builtinCallScripts: CallScript[] = [
     ...openaiScripts,
+    ...elevenlabsScripts,
     ...anthropicScripts,
     ...geminiScripts,
     ...agnesScripts,

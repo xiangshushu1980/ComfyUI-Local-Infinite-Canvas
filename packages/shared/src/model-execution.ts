@@ -73,7 +73,7 @@ export type TextModelRequest = { call: ModelCall; messages: AiTextMessage[] };
 export type AudioModelRequest = {
     call: ModelCall;
     prompt: string;
-    options: { voice: string; format: string; speed: string; instructions: string };
+    options: { voice: string; format: string; speed: string; instructions: string; stability?: string };
 };
 
 export type VideoModelRequest = {

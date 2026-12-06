@@ -30,6 +30,14 @@ export function ConfigChannels({ signal }: { signal: AbortSignal }) {
         const next = { ...channel, groups: channel.groups.map((group) => ({ ...group, models: normalizeChannelModels(group.models) })) };
         saveChannels(useConfigStore.getState().config.channels.map((item) => item.id === channel.id ? next : item));
     };
+    const addElevenLabs = () => {
+        const existing = channels.find(channel => channel.baseUrl.replace(/\/+$/, "") === "https://api.elevenlabs.io");
+        if (existing) { useConfigStore.setState({ configSelection: { tab: "builtin:channels", channelId: existing.id, groupId: existing.groups[0]?.id } }); return; }
+        const group = createModelGroup({ name: "Default", models: ["eleven_v4", "eleven_v3", "eleven_multilingual_v2"].map(name => ({ name, capability: "audio", scriptId: "elevenlabs-tts" })) });
+        const channel = createModelChannel({ name: "ElevenLabs", baseUrl: "https://api.elevenlabs.io", groups: [group] });
+        saveChannels([...channels, channel]);
+        useConfigStore.setState({ configSelection: { tab: "builtin:channels", channelId: channel.id, groupId: group.id } });
+    };
     const addChannel = () => {
         const channel = createModelChannel({ name: `渠道 ${channels.length + 1}` });
         saveChannels([...channels, channel]);
@@ -63,6 +71,7 @@ export function ConfigChannels({ signal }: { signal: AbortSignal }) {
     const chooseChannel = (id: string) => useConfigStore.setState({ configSelection: { tab: "builtin:channels", channelId: id, groupId: channels.find((channel) => channel.id === id)!.groups[0]?.id } });
     const chooseGroup = (id: string) => useConfigStore.setState({ configSelection: { tab: "builtin:channels", channelId: selectedChannel!.id, groupId: id } });
     return <div className={`${styles.channels} flex min-h-0 flex-1 flex-col`}>
+        <div className="px-3 py-2 border-b"><Button type="button" variant="outline" size="sm" onClick={addElevenLabs}>ElevenLabs 配置</Button></div>
         <div data-channel-navigation className="settings-network generation-workspace-controls shrink-0 border-b border-(--channel-line) p-3 lg:hidden">
             <div className="mb-2 flex items-center justify-between text-xs"><span>渠道</span><Button type="button" variant="ghost" size="xs" aria-label="新增渠道" className="w-6 px-0!" onClick={addChannel}><Plus aria-hidden className="size-3.5" /></Button></div>
             <div className="flex items-center gap-2">
