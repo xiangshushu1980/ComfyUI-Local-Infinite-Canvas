@@ -41,13 +41,14 @@ export function inspectH3References(prompt: string, connectedCount: number, maxI
 }
 
 export function h3MediaIssue(kind: "image"|"video"|"audio", item: {type:string;durationMs?:number}, workflowId: string) {
-    if(workflowId!=="h3-fast-v1")return;
+    if(workflowId!=="h3-fast-v1"&&workflowId!=="tela-h3-ref2va")return;
     const formats={
         image:["image/png","image/jpeg","image/webp"],
         video:["video/mp4","video/webm"],
         audio:["audio/wav","audio/x-wav","audio/mpeg","audio/flac","audio/ogg","audio/mp4","audio/x-m4a"],
     };
     if(!formats[kind].includes(item.type))return "格式不支持："+item.type;
+    if(workflowId==="tela-h3-ref2va")return; // duration guidance is not a Tela admission limit
     const ms=item.durationMs;
     if(ms===undefined||!Number.isFinite(ms)||ms<=0)return;
     if(kind==="video"&&(ms<2000||ms>15000))return `视频 ${(ms/1000).toFixed(1)}s，需 2–15s`;

@@ -1,6 +1,6 @@
 import { ModelExecutionError } from "@infinite-canvas/shared/model-http";
 import { CanvasLocalWorkflowSettings, useNativeWorkflowCatalog } from "./canvas-local-workflow-settings";
-import { h3PromptIssue, reconcileNativeValues } from "@infinite-canvas/shared/local-workflow";
+import { h3PromptIssue, reconcileNativeValues, telaAudioIssue } from "@infinite-canvas/shared/local-workflow";
 import { useEffect, useState } from "react";
 import { ArrowUp, LoaderCircle, Maximize2, Square } from "lucide-react";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
@@ -77,7 +77,13 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
     }
     const media = nativeWorkflowMedia(preview);
     if (descriptor && preview) inputError = nativeInputIssue(descriptor, media);
-    const performance = local?.workflowId==="tela-h3-ref2va"?telaPerformance(local.values,media.image.length,catalog.query.data?.telaSamples):undefined;
+    const isTela=local?.workflowId==="tela-h3-ref2va";
+    if(isTela&&local&&!inputError)inputError=telaAudioIssue(local.values.audio,media.video.length,media.audio.length);
+    const performance = isTela&&local?telaPerformance(local.values,media.image.length,catalog.query.data?.telaSamples):undefined;
+    if(performance&&(media.video.length||media.audio.length||local?.values.audio==="none")){
+        performance.reference=undefined;
+        performance.warning=[performance.warning,"当前音视频输入组合尚无性能实测。"].filter(Boolean).join(" ");
+    }
     const h3 = descriptor?.promptFormat === "h3-ref2va";
     const h3Issue = h3 && preview && prompt.trim() ? h3PromptIssue(preview.prompt.trim(), {image:media.image.length,video:media.video.length,audio:media.audio.length}) : undefined;
     const preflight = inputError ?? h3Issue;

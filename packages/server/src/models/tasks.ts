@@ -130,6 +130,7 @@ export class ModelTasks {
                 .sort((a,b)=>b.snapshot.updatedAt-a.snapshot.updatedAt).slice(0,100);
             for(const row of rows){
                 const r=row.tela!.request, timing=row.snapshot.generationTiming!;
+                if(r.video||r.audioRef||r.audio==="none")continue;
                 samples.push({size:r.size??telaSizeDefault,frames:r.frames,mode:r.mode,text:r.text,refs:r.refs.length,elapsedMs:timing.elapsedMs!,renderMs:timing.renderMs,ditMs:timing.ditMs});
             }
         }

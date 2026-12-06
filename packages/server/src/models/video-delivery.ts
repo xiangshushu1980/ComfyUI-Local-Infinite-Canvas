@@ -32,24 +32,28 @@ export async function browserVideo(buffer:Buffer,signal:AbortSignal){
 
 /** Inspect the frozen reference before any upload or lease. H3's installed
  * conditioning node accepts 48..360 frames at 24fps. Do not silently trim. */
-export async function verifyH3Reference(buffer:Buffer){
+export async function verifyH3Reference(buffer:Buffer,requireAudio=false,limitDuration=true){
     const dir=await mkdtemp(join(tmpdir(),"canvas-h3-reference-"));
     try{
         const input=join(dir,"reference");
         await writeFile(input,buffer);
         const info=await probe(input,AbortSignal.timeout(30000));
         const duration=Number(info.format.duration);
-        if(!info.streams.some(s=>s.codec_type==="video")||!Number.isFinite(duration)||duration<2||duration>15)throw Error("H3 参考视频需为 2–15 秒");
+        if(!info.streams.some(s=>s.codec_type==="video")||!Number.isFinite(duration)||duration<=0)throw Error("参考视频无有效视频轨");
+        if(limitDuration&&(duration<2||duration>15))throw Error("H3 参考视频需为 2–15 秒");
+        const hasAudio=info.streams.some(s=>s.codec_type==="audio");
+        if(requireAudio&&!hasAudio)throw Error("参考视频没有音轨，请选择生成音频或无声模式");
+        return {hasAudio};
     }finally{await rm(dir,{recursive:true,force:true});}
 }
 
 /** Conservative initial local reference-audio limit; no silent truncation. */
-export async function verifyH3AudioReference(buffer:Buffer){
+export async function verifyH3AudioReference(buffer:Buffer,limitDuration=true){
     const dir=await mkdtemp(join(tmpdir(),"canvas-h3-audio-reference-"));
     try{
         const input=join(dir,"reference"); await writeFile(input,buffer);
         const info=await probe(input,AbortSignal.timeout(30000));
         const duration=Number(info.format.duration);
-        if(!info.streams.some(s=>s.codec_type==="audio")||!Number.isFinite(duration)||duration<=0||duration>15)throw Error("Invalid audio reference");
+        if(!info.streams.some(s=>s.codec_type==="audio")||!Number.isFinite(duration)||duration<=0||limitDuration&&duration>15)throw Error("Invalid audio reference");
     }finally{await rm(dir,{recursive:true,force:true});}
 }

@@ -2,6 +2,12 @@ import type { TelaTimingSample } from "./tela-performance.js";
 import { z } from "zod";
 
 export const telaWorkflowId = "tela-h3-ref2va";
+export function telaAudioIssue(mode: unknown, videos:number, audios:number) {
+    if(mode==="forced"&&!videos)return "保留原音需要参考视频";
+    if(mode==="external"&&!audios)return "外部音频模式需要连接音频";
+    if(audios&&mode!==undefined&&mode!=="auto"&&mode!=="external")return "已连接外部音频，请选择自动或外部音频模式";
+}
+
 
 const identifier=z.string().min(1).max(200);
 export const workflowValueSchema=z.union([z.string(),z.number().finite(),z.boolean()]);

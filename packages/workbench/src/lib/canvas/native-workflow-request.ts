@@ -1,6 +1,6 @@
 import { h3MediaIssue } from "./h3-reference-check";
 import {
-    h3PromptIssue, h3PromptSections, nativeWorkflowOptions, reconcileNativeValues, validWorkflowValue,
+    h3PromptIssue, telaAudioIssue, h3PromptSections, nativeWorkflowOptions, reconcileNativeValues, validWorkflowValue,
     type NativeWorkflowCatalog, type NativeWorkflowDescriptor, type WorkflowRole, type NativeWorkflowRequest, type NativeWorkflowSelection, type WorkflowValue,
 } from "@infinite-canvas/shared/local-workflow";
 import { ModelExecutionError } from "@infinite-canvas/shared/model-http";
@@ -39,6 +39,10 @@ export function buildNativeWorkflowRequest(
         if (!key) throw new ModelExecutionError("MODEL_REFERENCE_MISSING", "参考素材需先保存到本地工作区。");
         return { kind: role.kind, role: role.role, collection, key } as const;
     }));
+    if (descriptor.id==="tela-h3-ref2va") {
+        const issue=telaAudioIssue(parameters.audio,media.video.length,media.audio.length);
+        if(issue)throw new ModelExecutionError("MODEL_CONFIG_MISSING",issue);
+    }
     if (descriptor.promptFormat === "h3-ref2va") {
         const issue = h3PromptIssue(context.prompt.trim(), {image:media.image.length,video:media.video.length,audio:media.audio.length});
         if (issue) throw new ModelExecutionError("MODEL_CONFIG_MISSING", issue);

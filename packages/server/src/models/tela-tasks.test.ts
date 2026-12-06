@@ -72,3 +72,54 @@ test("ModelTasks Tela freeze, ordered refs, real CPU media, idempotence and reco
     assert.equal(calls,2);
     assert.equal(await tasks.cancel("lost"),"waiting-only");
 });
+
+test("Tela typed media staging and audio mode dispatch using real CPU media",async t=>{
+    const root=await mkdtemp(join(tmpdir(),"tela-media-"));
+    const storage=await FsStorage.open(join(root,"workspace"));
+    t.after(async()=>{await storage.close();await rm(root,{recursive:true,force:true});});
+    const av=join(root,"av.mp4"),silent=join(root,"silent.mp4"),wav=join(root,"voice.wav");
+    const ff=promisify(execFile);
+    await ff("ffmpeg",["-v","error","-f","lavfi","-i","color=size=1024x576:rate=24","-f","lavfi","-i","anullsrc=r=32000:cl=stereo","-frames:v","48","-t","2","-c:v","libx264","-threads","2","-pix_fmt","yuv420p","-c:a","aac",av]);
+    await ff("ffmpeg",["-v","error","-i",av,"-an","-c:v","copy",silent]);
+    await ff("ffmpeg",["-v","error","-i",av,"-vn",wav]);
+    for(const [key,path,mime] of [["clip",av,"video/mp4"],["silent",silent,"video/mp4"],["voice",wav,"audio/wav"]])await storage.saveAsset("media",key,Readable.from(await readFile(path)),mime,"models");
+    await storage.saveAsset("images","pic",Readable.from(Buffer.from("pic")),"image/png","models");
+    const dispatched:string[]=[];
+    const driver:TelaDriver=async (_,input)=>{
+        dispatched.push(input.audio);
+        if(input.refs.length)assert.match(input.refs[0],/\.png$/);
+        if(input.refs.length===2)assert.deepEqual(await readFile(input.refs[1]),await readFile(av));
+        if(input.audio.endsWith(".wav"))assert.deepEqual(await readFile(input.audio),await readFile(wav));
+        await copyFile(input.audio==="none"?silent:av,input.out);
+        return {out:input.out,width:1024,height:576,frames:48};
+    };
+    const executor=new TelaTaskExecutor(storage,driver);
+    for(const params of [
+        {...request,refs:["pic"],video:"clip",audioRef:"voice",audio:"auto" as const},
+        {...request,refs:["pic"],video:"clip",audio:"forced" as const},
+        {...request,refs:[],audio:"none" as const},
+        {...request,refs:[],audio:"generate" as const},
+    ]){
+        const run=await executor.prepare(params);
+        const result=await executor.execute(run,run.runId,target,new AbortController().signal,false,()=>{});
+        assert.equal(result.mimeType,"video/mp4");
+    }
+    assert.match(dispatched[0],/\.wav$/);assert.deepEqual(dispatched.slice(1),["forced","none","generate"]);
+    assert.equal((await executor.prepare({...request,refs:[],video:"silent",audio:"auto"})).request.audio,"generate");
+    await assert.rejects(executor.prepare({...request,refs:[],video:"silent",audio:"forced"}));
+    await assert.rejects(executor.prepare({...request,refs:[],video:"voice"}));
+    await assert.rejects(executor.prepare({...request,refs:[],audioRef:"clip"}));
+});
+
+test("Tela does not enforce the historical 2–15s input duration limits",async t=>{
+    const root=await mkdtemp(join(tmpdir(),"tela-duration-"));
+    const storage=await FsStorage.open(join(root,"workspace"));
+    t.after(async()=>{await storage.close();await rm(root,{recursive:true,force:true});});
+    const ff=promisify(execFile), short=join(root,"short.mp4"),long=join(root,"long.mp4"),audio=join(root,"long.wav");
+    for(const [file,duration] of [[short,"1"],[long,"16"]])await ff("ffmpeg",["-v","error","-f","lavfi","-i","color=size=64x64:rate=24","-t",duration,"-c:v","libx264","-threads","1",file]);
+    await ff("ffmpeg",["-v","error","-f","lavfi","-i","anullsrc=r=8000:cl=mono","-t","16",audio]);
+    for(const [key,file,mime] of [["short",short,"video/mp4"],["long",long,"video/mp4"],["audio",audio,"audio/wav"]])await storage.saveAsset("media",key,Readable.from(await readFile(file)),mime,"models");
+    const executor=new TelaTaskExecutor(storage,async()=>{throw Error("must not dispatch");});
+    for(const video of ["short","long"])assert.equal((await executor.prepare({...request,refs:[],video})).request.video,video);
+    assert.equal((await executor.prepare({...request,refs:[],audioRef:"audio"})).request.audio,"external");
+});

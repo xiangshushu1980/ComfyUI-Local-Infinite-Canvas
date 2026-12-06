@@ -26,7 +26,8 @@ test("Tela native model directory and strict ordered request conversion",()=>{
     assert.throws(()=>telaNativeRequest({...request,parameters:{...request.parameters,size:"1536x1536"}}));
     assert.throws(()=>telaNativeRequest({...request,revision:"stale"}));
     assert.throws(()=>telaNativeRequest({...request,parameters:{...request.parameters,mode:"window"}}));
-    assert.throws(()=>telaNativeRequest({...request,parameters:{...request.parameters,prompt:"bad"}}));
+    assert.equal(telaNativeRequest({...request,parameters:{...request.parameters,prompt:"Natural language prompt"}}).prompt,"Natural language prompt");
+    assert.throws(()=>telaNativeRequest({...request,parameters:{...request.parameters,prompt:" "}}));
     assert.throws(()=>telaNativeRequest({...request,parameters:{...request.parameters,output:"/tmp/other"}}));
 });
 test("native HTTP catalog, task submission, asset and real cancellation contract with mock driver",async t=>{
@@ -109,4 +110,21 @@ test("both native catalogs remain visible and share one admission slot across ba
         assert.equal(activation,1);
     }finally{finish.resolve();}
     assert.equal((await comfy).status,400);
+});
+
+test("Tela v4 supports zero refs, independent video/audio ordinals and rejects mismatches",()=>{
+    const v={role:"video",kind:"video" as const,collection:"media" as const,key:"clip"};
+    const a={role:"audio",kind:"audio" as const,collection:"media" as const,key:"voice"};
+    const plain=prompt.replace("<Picture 1> <Picture 2>","a garden");
+    const mixed={...request,parameters:{...request.parameters,prompt:prompt+" <Video 1> <Audio 1>"},inputs:[...request.inputs,v,a]};
+    const parsed=telaNativeRequest(mixed);
+    assert.deepEqual(parsed.refs,["b","a"]);assert.equal(parsed.video,"clip");assert.equal(parsed.audioRef,"voice");assert.equal(parsed.audio,"auto");
+    assert.deepEqual(telaNativeRequest({...request,parameters:{...request.parameters,prompt:plain},inputs:[]}).refs,[]);
+    assert.throws(()=>telaNativeRequest({...mixed,inputs:[...mixed.inputs,v]}));
+    assert.throws(()=>telaNativeRequest({...mixed,inputs:[...mixed.inputs,a]}));
+    assert.throws(()=>telaNativeRequest({...mixed,inputs:[...request.inputs,v]})); // explicit missing audio ordinal
+    assert.equal(telaNativeRequest({...mixed,parameters:{...mixed.parameters,prompt:"Use the supplied visual and audio references"}}).video,"clip");
+    assert.throws(()=>telaNativeRequest({...mixed,parameters:{...mixed.parameters,audio:"generate"}}));
+    assert.throws(()=>telaNativeRequest({...request,parameters:{...request.parameters,audio:"forced"}}));
+    assert.throws(()=>telaNativeRequest({...mixed,inputs:[...request.inputs,{...v,collection:"images"},a]}));
 });

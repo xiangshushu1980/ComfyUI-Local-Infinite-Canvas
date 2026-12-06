@@ -41,7 +41,7 @@ export type TelaRender = {
     size: string;
     frames: number;
     seed: number;
-    audio: "generate";
+    audio: string; // resolved mode or server-staged external audio path
     out: string;
 };
 const healthSchema = z.object({
@@ -52,7 +52,7 @@ const healthSchema = z.object({
 const resultSchema = z.object({
     ok: z.literal(true), out: z.string(), frames: z.number().int().positive(),
     width: z.number().int().positive(), height: z.number().int().positive(),
-    audio_samples: z.number().positive(), audio_rate: z.number().positive(),
+    audio_samples: z.number().nonnegative().optional(), audio_rate: z.number().nonnegative().optional(),
     wall_ms: z.number().nonnegative(), dit_ms: z.number().nonnegative(),
 }).passthrough();
 
@@ -78,6 +78,7 @@ export class TelaProtocol {
     }
     async render(input: TelaRender, signal: AbortSignal) {
         const result = resultSchema.parse(await this.json("/render", signal, input));
+        if(input.audio!=="none"&&(!(result.audio_samples!>0)||!(result.audio_rate!>0)))throw new ModelExecutionError("MODEL_RESULT_MISSING","Tela 缺少音频成品");
         const [width, height] = input.size.split("x").map(Number);
         if (result.out !== input.out || result.frames !== input.frames ||
             result.width !== width || result.height !== height) {

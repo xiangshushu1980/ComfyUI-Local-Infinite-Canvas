@@ -74,3 +74,22 @@ test("native submissions retain T2I without media and bind H3 to ordered local r
     assert.throws(() => buildNativeWorkflowRequest({ ...catalog, catalog: [ambiguous] }, "video",
         selection(video.id), context), /明确选择角色/);
 });
+
+test("Tela native request carries typed local video and external audio, validates selected audio mode",async()=>{
+    const {buildNativeWorkflowRequest}=await import("../src/lib/canvas/native-workflow-request");
+    const descriptor:NativeWorkflowDescriptor={id:"tela-h3-ref2va",revision:"r4",label:"Tela",description:"",
+        nativeGeneration:{enabled:true,kind:"video",label:"Tela"},promptFormat:"h3-ref2va",
+        parameters:[{key:"prompt",type:"textarea",required:true},{key:"audio",type:"select",options:["auto","generate","forced","external","none"],default:"auto"}],
+        inputs:[{role:"reference",kind:"image",min:0,max:9},{role:"video",kind:"video",min:0,max:1},{role:"audio",kind:"audio",min:0,max:1}],
+        output:{kind:"video",nodeId:"tela",field:"video"},resourceState:"ready",missingResources:[],loras:[]};
+    const catalog={executionAvailable:true,catalog:[descriptor]};
+    const selection={enabled:true,workflowId:descriptor.id,revision:descriptor.revision,values:{}};
+    const context={prompt:"subject_definitions: <Video 1> guide, <Audio 1> sound\nsummary: scene\nretention_analysis: preserve\ndetailed_description: action\noverall_soundscape: sound\nnon_diegetic_music: none",signal:new AbortController().signal,
+        referenceImages:[],referenceVideos:[{id:"v",name:"v",type:"video/mp4",storageKey:"v",durationMs:1000}],
+        referenceAudios:[{id:"a",name:"a",type:"audio/wav",storageKey:"a",durationMs:55000}],textCount:0,imageCount:0,videoCount:1,audioCount:1};
+    const result=buildNativeWorkflowRequest(catalog,"video",selection,context as any);
+    assert.deepEqual(result.inputs,[{role:"video",kind:"video",collection:"media",key:"v"},{role:"audio",kind:"audio",collection:"media",key:"a"}]);
+    assert.equal(result.parameters.audio,"auto");
+    assert.deepEqual(buildNativeWorkflowRequest(catalog,"video",selection,{...context,prompt:"Use the supplied clip and audio"} as any).inputs,result.inputs);
+    assert.throws(()=>buildNativeWorkflowRequest(catalog,"video",{...selection,values:{audio:"generate"}},context as any),/外部音频模式/);
+});

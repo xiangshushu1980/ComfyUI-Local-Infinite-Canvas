@@ -61,11 +61,12 @@ export function CanvasLocalWorkflowSettings({ selection, catalog, onChange }: {
             value,
             label:field.key==="frames"&&typeof value==="number"?value+" 帧（"+(value/24).toFixed(2)+"s）"+(value===recommended?" · 推荐":"")
                 :field.key==="mode"?(value==="direct"?"直出":"固定窗口")
+                :field.key==="audio"?(({auto:"自动",generate:"重新生成",forced:"保留原音",external:"外部音频",none:"无声"} as Record<string,string>)[String(value)]??String(value))
                 :String(value).toUpperCase(),
             warn:field.key==="frames"&&typeof value==="number"&&telaMode==="direct"&&value>telaWindowFrames(telaSize),
         }));
     };
-    const orderedFields=comfy?fields.filter(f=>!["width","height","length"].includes(f.key)):isTela?[...fields].filter(f=>f.key!=="size").sort((a,b)=>["size","mode","frames","text","seed"].indexOf(a.key)-["size","mode","frames","text","seed"].indexOf(b.key)):fields;
+    const orderedFields=comfy?fields.filter(f=>!["width","height","length"].includes(f.key)):isTela?[...fields].filter(f=>f.key!=="size").sort((a,b)=>["size","mode","frames","text","audio","seed"].indexOf(a.key)-["size","mode","frames","text","audio","seed"].indexOf(b.key)):fields;
     const promptHelp = descriptor?.parameters.find(field => field.key === "prompt")?.description;
     const update = (key: string, value?: WorkflowValue) => {
         if(isTela&&value!==undefined&&(key==="size"||key==="mode")){
