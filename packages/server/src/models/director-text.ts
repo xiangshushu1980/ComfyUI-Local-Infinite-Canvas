@@ -98,7 +98,7 @@ type Run = Omit<Input, "prompt" | "role" | "scriptSource"> & {
     revisionTaskId?:string;
     stagedScript?: {candidate:unknown;sha256:string;execution:NonNullable<Input["execution"]>};
     scriptDraft?: {candidate:ScriptDraft;sha256:string};
-    diagnostics?: {text:string;tools:LiveItem[];finishReason?:string};
+    diagnostics?: {text:string;tools:LiveItem[];finishReason?:string;terminalError?:{category?:string;status?:number}};
 
 };
 export class DirectorTextError extends Error {}
@@ -852,7 +852,7 @@ export class DirectorTextRuns {
                     const lines=scriptSource.text.split("\n").map((quote,i)=>({line:i+1,quote}));
                     return {ref:publicKnowledgeRef(scriptSource.ref),sha256:scriptSource.sha256,lines};}
             })}:{}), ...(run.execution?{script_candidate_stage:tool({
-                description:"分批暂存小说 N 专业对象。candidate 可只含本批集合，同 ref 替换、其他保留；每批 finalize=false，最后 finalize=true（可不带 candidate）。空集合用 [] 明确提交。证据只提供 quote，重复时加 1-based line。readDraft=true 读取已有暂存。removeRefs 可删除尚未最终校验的错误临时引用。暂存不是正式保存。",
+                description:"分批暂存小说 N 专业对象。candidate 可只含本批集合，同 ref 替换、其他保留；详细场次每批最多1–2场，避免一次超长输出；每批 finalize=false，最后 finalize=true（可不带 candidate）。空集合用 [] 明确提交。证据只提供 quote，重复时加 1-based line。readDraft=true 读取已有暂存。removeRefs 可删除尚未最终校验的错误临时引用。暂存不是正式保存。",
                 inputSchema:z.object({candidate:scriptCandidatePartInput.optional(),finalize:z.boolean().optional(),readDraft:z.boolean().optional(),removeRefs:z.array(z.string().regex(/^[A-Za-z][A-Za-z0-9.]*$/)).max(50).optional()}).strict(),providerOptions:namespace,
                 execute:async({candidate,finalize,readDraft,removeRefs})=>{
                     signal.throwIfAborted();
@@ -888,7 +888,7 @@ export class DirectorTextRuns {
         const calls: NonNullable<Run["toolCalls"]> = [];
         const config = professionalRoles[run.role];
         try {
-            const user = { role: "user" as const, content: prompt+(run.scriptDraft?"\n上次失败运行的有效暂存已恢复。先调用 script_candidate_stage(readDraft=true) 查看，补齐或纠错后 finalize=true，不重复已完成分析。":"") };
+            const user = { role: "user" as const, content: prompt+(run.scriptDraft?"\n上次失败运行的有效暂存已恢复。先调用 script_candidate_stage(readDraft=true) 查看，保留已有总览及章节；后续每次只提交1–2个场次及其事件，不要一次生成所有场次。补齐或纠错后 finalize=true，不重复已完成分析。":"") };
             const inherited=source?.contextMessages??source?.messages??[];
             const initialized=inherited.some(m=>m.role==="user"&&typeof m.content==="string"&&m.content.startsWith(initPrefix));
             const seed=run.interactive&&!initialized?[{role:"user" as const,content:initPrefix+"\n"+JSON.stringify(await this.contextSummary(run.projectId,run.role))}]:[];
@@ -909,9 +909,9 @@ export class DirectorTextRuns {
                 ...definition,
                 providerOptions: { openai: { store: false, forceReasoning: true, systemMessageMode: "developer", reasoningEffort: "medium", reasoningSummary: "detailed" } },
                 include: {requestBody:true},
-                stopWhen: stepCountIs(run.interactive?12:scriptSource?16:4), toolCallConcurrency: 1, maxRetries: 0, onError: () => {},
+                stopWhen: stepCountIs(run.interactive?12:run.execution?24:scriptSource?8:4), toolCallConcurrency: 1, maxRetries: 0, onError: () => {},
             });
-            const result = await agent.stream({ messages: context as ModelMessage[], abortSignal: AbortSignal.any([signal, AbortSignal.timeout(scriptSource||run.interactive ? 300000 : 120000)]) });
+            const result = await agent.stream({ messages: context as ModelMessage[], abortSignal: AbortSignal.any([signal, AbortSignal.timeout(run.execution?480000:scriptSource||run.interactive?300000:120000)]) });
             let streamed="";
             const persistDiagnostic=async()=>{
                 if(run.execution){
@@ -975,6 +975,7 @@ export class DirectorTextRuns {
             const status = typeof e?.statusCode === "number" && Number.isInteger(e.statusCode) && e.statusCode >= 400 && e.statusCode <= 599 ? e.statusCode : undefined;
             const category = typeof e?.name === "string" && /^[A-Za-z_]{1,80}$/.test(e.name) ? e.name : undefined;
             console.warn("DIRECTOR_TEXT_FAILURE", JSON.stringify({runId:run.runId,status,category}));
+            if(run.execution)run.diagnostics={...(run.diagnostics??{text:"",tools:[]}),terminalError:{category,status}};
             const reason=signal.aborted ? (signal.reason==="USER_STOPPED"?"USER_STOPPED":"HOST_STOPPED") : error instanceof DirectorTextError ? error.message : category === "TimeoutError" ? "MODEL_TIMEOUT" : status === 401 ? "CHATGPT_SUBSCRIPTION_RELOGIN_REQUIRED" : status ? "MODEL_HTTP_" + status : "MODEL_FAILED";
             if(run.interactive&&source){
                 const thread=archiveThreadSchema.parse({...source,updatedAt:nextRecordUpdatedAt(source.updatedAt),items:[...source.items,{id:randomUUID(),role:"user",text:prompt,modelBoundary:{messages:source.messages.length,context:(source.contextMessages??source.messages).length,failed:true}},{id:randomUUID(),role:"error",text:"本轮未完成："+reason}]});

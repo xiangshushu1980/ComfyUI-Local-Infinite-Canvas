@@ -240,7 +240,7 @@ export function scriptAnalysisPrompt(_sourceSha:string){
   return [
     "使用宿主已直接载入的 Script Skill 与冻结 S@1。已有同版本原文时直接复用上下文；缺失时调用 script_source。仅依据原文自主分析，不注入冻结示例答案。",
     "首次任务独立分析；后续任务自动接续当前专业会话，根据本次要求继续工作，不重复已完成的工作。",
-    "直接分析小说原文。用 script_candidate_stage 分批暂存 N：可先 overall/chapters，再 scenes/events，再 reveal/gaps/analysis，空集合明确提交 []。每批 finalize=false；最后 finalize=true 完整校验。仅 events/reveal/gaps/analysis 使用 kind/text/evidence；事实必须有逐字 quote；重复时提供从1开始的原文行号 line，程序计算偏移。校验错误按返回路径局部修正。",
+    "直接分析小说原文。用 script_candidate_stage 分批暂存 N：可先 overall/chapters；之后每批只提交1–2个场次及其事件，分批补充 reveal/gaps/analysis。不要在一个工具调用中写全部场次或所有详细事件；空集合明确提交 []。每批 finalize=false；最后 finalize=true 完整校验。仅 events/reveal/gaps/analysis 使用 kind/text/evidence；事实必须有逐字 quote；重复时提供从1开始的原文行号 line，程序计算偏移。校验错误按返回路径局部修正。",
     "身份及原文版本由程序补全。章场按叙述顺序，另用 storyTime 描述故事时序、eventDuration 描述事件持续时间，未知填未知；不要估计影视播放时长。narrativeMode 区分当前、回忆、转述、假设；引用全局唯一；后续版本先读取当前 N，保留同一章节/场次的既有引用（不是顺序号），新增对象使用本次提交临时别名 NewC1、NewS1、NewE1 等（New 开头、批内唯一），程序原子分配正式整数短号；移除对象不回收引用；不要因为改标题、顺序或局部修订重新编号。causes 仅引用已有事件；未知不得冒充事实。工具回执只表示暂存，不代表保存成功。",
     "工具完成后以自然语言简洁汇报分析重点及系统给出的保存状态；不要把候选 JSON 放进聊天正文，也不要声称工具未确认的版本已保存。"
   ].join("\n");

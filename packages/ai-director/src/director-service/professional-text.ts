@@ -55,7 +55,7 @@ export function nativeTextExecutor(base="http://127.0.0.1:3000"):TextExecutor{
         };
         check();
         // Allow the native host to finish its script-analysis deadline and persist the terminal receipt.
-        const deadline=Date.now()+(job.scriptSource?315000:130000);
+        const deadline=Date.now()+(job.scriptSource?495000:130000);
         while(state.status==="running"&&Date.now()<deadline){
             await new Promise(r=>setTimeout(r,500));
             const next=await get();if(!next)throw Error("native text state missing");state=next;check();
