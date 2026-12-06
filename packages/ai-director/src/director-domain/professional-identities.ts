@@ -36,7 +36,12 @@ export function assignScriptIdentities(c:ScriptCandidate,parent:ScriptCandidate|
   const existing=new Set(parent?.[kind].map(x=>x.ref)??[]);
   for(const item of next[kind]){
    const input=item.ref;
-   if(existing.has(input)){mapping.set(input,input);continue;}
+   if(existing.has(input)){
+    const old=parent![kind].find(x=>x.ref===input)!;
+    if(JSON.stringify(old.derivedFrom??[])!==JSON.stringify(item.derivedFrom??[]))throw Error("existing lineage is immutable");
+    mapping.set(input,input);continue;
+   }
+   if(item.derivedFrom&&(new Set(item.derivedFrom).size!==item.derivedFrom.length||item.derivedFrom.some(r=>!existing.has(r))))throw Error("lineage requires distinct parent objects of the same type");
    // Existing numbers may only be preserved from the exact parent. New objects use local aliases.
    if(!/^New[A-Za-z0-9.]+$/.test(input))throw Error("new professional object requires New alias: "+input);
    item.ref=prefixes[kind]+allocate(kind);
@@ -54,6 +59,11 @@ export function assignScriptIdentities(c:ScriptCandidate,parent:ScriptCandidate|
 export function validateScriptIdentityInputs(c:ScriptCandidate,parent:ScriptCandidate|null){
  for(const kind of Object.keys(prefixes) as ScriptCollection[]){
   const existing=new Set(parent?.[kind].map(x=>x.ref)??[]);
-  for(const item of c[kind])if(!existing.has(item.ref)&&!/^New[A-Za-z0-9.]+$/.test(item.ref))throw Error("new professional object requires New alias: "+item.ref);
+  for(const item of c[kind]){
+   if(!existing.has(item.ref)){
+    if(!/^New[A-Za-z0-9.]+$/.test(item.ref))throw Error("new professional object requires New alias: "+item.ref);
+    if(item.derivedFrom&&(new Set(item.derivedFrom).size!==item.derivedFrom.length||item.derivedFrom.some(r=>!existing.has(r))))throw Error("lineage requires distinct parent objects of the same type");
+   }else if(JSON.stringify(parent![kind].find(x=>x.ref===item.ref)!.derivedFrom??[])!==JSON.stringify(item.derivedFrom??[]))throw Error("existing lineage is immutable");
+  }
  }
 }

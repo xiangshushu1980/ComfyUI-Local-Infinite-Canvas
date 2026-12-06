@@ -768,7 +768,7 @@ export class DirectorTextRuns {
                             return {status:"pending"};
                         }finally{if(progress)progress.commitInProgress=false;}
                     }}),
-                    script_candidate_revise:tool({description:"主会话发现当前 N 中有原文证据能确定的错误或遗漏时必须使用本工具实际修正，核对型问题也适用，无需另请用户批准保存（明确仅讨论除外）；明确采用候选须使用 candidate_apply，不以本工具替代创作决定；不得改变原作事实、作者约束或已生效创作决定。普通问答无有效变化不提交。提供当前 N 父版及对象级局部 patches，程序合成完整专业分析；返回确定性提交状态。",inputSchema:z.object({expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/),patches:z.array(scriptPatchSchema).min(1).max(50)}).strict(),providerOptions:namespace,execute:async({expectedKnowledge,patches})=>{
+                    script_candidate_revise:tool({description:"主会话发现当前 N 中有原文证据能确定的错误或遗漏时必须使用本工具实际修正，核对型问题也适用，无需另请用户批准保存（明确仅讨论除外）；明确采用候选须使用 candidate_apply，不以本工具替代创作决定；不得改变原作事实、作者约束或已生效创作决定。普通问答无有效变化不提交。提供当前内部提交父版及对象级局部 patches；增删用 add/remove（新增 New 临时别名），移动/重组同时更新场次 chapter 及各章 scenes 顺序，章节顺序用 chapter_order；事件/揭示/因果必须完整处理。保持仍代表同一业务对象的原短号；不要重建未变化对象；拆分、合并新增对象通过 derivedFrom 列出同类型原身份，保留已有对象的派生记录。程序原子验证并保存；返回确定性提交状态。",inputSchema:z.object({expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/),patches:z.array(scriptPatchSchema).min(1).max(50)}).strict(),providerOptions:namespace,execute:async({expectedKnowledge,patches})=>{
                         await this.mainWrite(run,signal);
                         if(!scriptSource)throw Error("script source unavailable");
                         const base=await this.knowledgeRead(run.projectId,expectedKnowledge);

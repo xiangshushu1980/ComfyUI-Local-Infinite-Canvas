@@ -228,3 +228,23 @@ test("independent script revisions preserve unchanged objects, exact history and
   assert.deepEqual(db.prepare("PRAGMA foreign_key_check").all(),[]);
  }finally{db.close();}
 });
+
+test("D5 structural patches add, move, reorder and retire objects in a validated batch",async()=>{
+ const {applyScriptPatch}=await import("./script-knowledge.js");
+ const old=validateScriptCandidate(source,candidate());
+ const next=applyScriptPatch(source,old,[
+   {kind:"add",object:{kind:"chapter",value:{ref:"NewC2",title:"二",function:"转折",scenes:["SC1"]}}},
+   {kind:"add",object:{kind:"scene",value:{...old.scenes[0],ref:"NewS2",derivedFrom:["SC1"],title:"新场"}}},
+   {kind:"chapter",ref:"C1",changes:{scenes:["NewS2"]}},
+   {kind:"scene",ref:"SC1",changes:{chapter:"NewC2"}},
+   {kind:"chapter_order",refs:["NewC2","C1"]},
+   {kind:"remove",collection:"gap",ref:"G1"},
+ ]);
+ assert.deepEqual(next.scenes.map(s=>s.ref),["SC1","NewS2"]);
+ assert.equal(next.events[0].scene,"SC1");
+ assert.equal(next.gaps.length,0);
+ assert.equal(old.scenes[0].chapter,"C1");
+ assert.deepEqual(next.scenes[1].derivedFrom,["SC1"]);
+ assert.throws(()=>applyScriptPatch(source,old,[{kind:"remove",collection:"scene",ref:"SC1"}]),/order mismatch/);
+ assert.throws(()=>applyScriptPatch(source,old,[{kind:"add",object:{kind:"scene",value:{...old.scenes[0],ref:"SC9"}}}]),/New alias/);
+});

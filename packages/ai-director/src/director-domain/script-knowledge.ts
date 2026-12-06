@@ -7,9 +7,10 @@ const nonempty = z.string().trim().min(1);
 const short = z.string().regex(/^[A-Za-z][A-Za-z0-9.]*$/);
 const sha = z.string().regex(/^[a-f0-9]{64}$/);
 const anchor = z.object({quote: z.string().min(1), start: z.number().int().nonnegative(), end: z.number().int().positive()}).strict();
-const claim = z.object({ref:short, kind:z.enum(["fact","inference","candidate","unknown"]), text:nonempty, evidence:z.array(anchor)}).strict();
-const chapter = z.object({ref:short,title:nonempty,function:nonempty, scenes:z.array(short).min(1)}).strict();
-const scene = z.object({ref:short,chapter:short,title:nonempty,location:nonempty,seconds:z.number().positive(),goal:nonempty,conflict:nonempty,turn:nonempty,inState:nonempty,outState:nonempty,continuity:nonempty,evidence:z.array(anchor).min(1)}).strict();
+const lineage=z.array(short).min(1).optional();
+const claim = z.object({ref:short,derivedFrom:lineage, kind:z.enum(["fact","inference","candidate","unknown"]), text:nonempty, evidence:z.array(anchor)}).strict();
+const chapter = z.object({ref:short,derivedFrom:lineage,title:nonempty,function:nonempty, scenes:z.array(short).min(1)}).strict();
+const scene = z.object({ref:short,derivedFrom:lineage,chapter:short,title:nonempty,location:nonempty,seconds:z.number().positive(),goal:nonempty,conflict:nonempty,turn:nonempty,inState:nonempty,outState:nonempty,continuity:nonempty,evidence:z.array(anchor).min(1)}).strict();
 const event = claim.extend({scene:short,causes:z.array(short)});
 const reveal = claim.extend({scene:short});
 export const scriptSourceSchema = z.object({projectId:nonempty,canvasId:nonempty,ref:z.literal("S@1"),text:z.string().min(1),sha256:sha}).strict();
@@ -30,12 +31,23 @@ export function bindScriptCandidate(source:ScriptSource,input:unknown){
 }
 export const scriptPatchSchema=z.discriminatedUnion("kind",[
   z.object({kind:z.literal("overall"),changes:scriptCandidateSchema.shape.overall.partial()}).strict(),
-  z.object({kind:z.literal("chapter"),ref:short,changes:chapter.omit({ref:true,scenes:true}).partial()}).strict(),
-  z.object({kind:z.literal("scene"),ref:short,changes:scene.omit({ref:true,chapter:true}).partial()}).strict(),
-  z.object({kind:z.literal("event"),ref:short,changes:event.omit({ref:true,scene:true}).partial()}).strict(),
-  z.object({kind:z.literal("reveal"),ref:short,changes:reveal.omit({ref:true,scene:true}).partial()}).strict(),
-  z.object({kind:z.literal("gap"),ref:short,changes:claim.omit({ref:true}).partial()}).strict(),
-  z.object({kind:z.literal("analysis"),ref:short,changes:claim.omit({ref:true}).partial()}).strict(),
+  z.object({kind:z.literal("chapter"),ref:short,changes:chapter.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("scene"),ref:short,changes:scene.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("event"),ref:short,changes:event.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("reveal"),ref:short,changes:reveal.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("gap"),ref:short,changes:claim.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("analysis"),ref:short,changes:claim.omit({ref:true,derivedFrom:true}).partial()}).strict(),
+  z.object({kind:z.literal("add"),object:z.discriminatedUnion("kind",[
+    z.object({kind:z.literal("chapter"),value:chapter}).strict(),
+    z.object({kind:z.literal("scene"),value:scene}).strict(),
+    z.object({kind:z.literal("event"),value:event}).strict(),
+    z.object({kind:z.literal("reveal"),value:reveal}).strict(),
+    z.object({kind:z.literal("gap"),value:claim}).strict(),
+    z.object({kind:z.literal("analysis"),value:claim}).strict(),
+  ])}).strict(),
+  z.object({kind:z.literal("remove"),collection:z.enum(["chapter","scene","event","reveal","gap","analysis"]),ref:short}).strict(),
+  z.object({kind:z.literal("chapter_order"),refs:z.array(short).min(1)}).strict(),
+
 ]);
 const collections={chapter:"chapters",scene:"scenes",event:"events",reveal:"reveal",gap:"gaps",analysis:"analysis"} as const;
 export function applyScriptPatch(source:ScriptSource,base:unknown,raw:unknown){
@@ -43,6 +55,32 @@ export function applyScriptPatch(source:ScriptSource,base:unknown,raw:unknown){
   const patches=z.array(scriptPatchSchema).min(1).max(50).parse(raw);
   const seen=new Set<string>();
   for(const p of patches){
+    if(p.kind==="add"){
+      const {kind,value}=p.object;
+      if(!/^New[A-Za-z0-9.]+$/.test(value.ref))throw Error("new object requires New alias");
+      if(Object.values(collections).some(key=>c[key].some(o=>o.ref===value.ref)))throw Error("duplicate new object");
+      // All final references and evidence are validated below, so a batch may
+      // add a scene and update its chapter or events in either order.
+      (c[collections[kind]] as {ref:string}[]).push(value);
+      continue;
+    }
+    if(p.kind==="remove"){
+      const id=p.collection+":"+p.ref;
+      if(seen.has(id))throw Error("duplicate patch");
+      seen.add(id);
+      const list=c[collections[p.collection]];
+      const i=list.findIndex(o=>o.ref===p.ref);
+      if(i<0)throw Error("unknown removed object");
+      list.splice(i,1);
+      continue;
+    }
+    if(p.kind==="chapter_order"){
+      if(seen.has("chapter_order")||p.refs.length!==c.chapters.length||new Set(p.refs).size!==p.refs.length)throw Error("invalid chapter order");
+      seen.add("chapter_order");
+      const byRef=new Map(c.chapters.map(ch=>[ch.ref,ch]));
+      c.chapters=p.refs.map(ref=>{const ch=byRef.get(ref);if(!ch)throw Error("unknown chapter order ref");return ch;});
+      continue;
+    }
     const id=p.kind==="overall"?"overall":p.kind+":"+p.ref;
     if(seen.has(id)||!Object.keys(p.changes).length)throw Error("duplicate or empty patch");
     seen.add(id);
@@ -50,6 +88,11 @@ export function applyScriptPatch(source:ScriptSource,base:unknown,raw:unknown){
     if(!target)throw Error("unknown patch object");
     Object.assign(target,p.changes);
   }
+  // Order derives from chapter membership, not the mutable array index.
+  const byScene=new Map(c.scenes.map(sc=>[sc.ref,sc]));
+  const order=c.chapters.flatMap(ch=>ch.scenes);
+  if(order.length!==c.scenes.length||new Set(order).size!==order.length||order.some(ref=>!byScene.has(ref)))throw Error("chapter scene order mismatch");
+  c.scenes=order.map(ref=>byScene.get(ref)!);
   return validateScriptCandidate(source,c);
 }
 export function scriptObjectView(c:ScriptCandidate,ref:string){
