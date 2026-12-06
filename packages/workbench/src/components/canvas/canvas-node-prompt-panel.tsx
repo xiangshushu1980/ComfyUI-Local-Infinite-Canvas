@@ -190,7 +190,7 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
                     <Tooltip><TooltipTrigger asChild>
                         <Button type="button" variant="ghost" size="icon-sm" className="shrink-0 rounded-full" style={{ color: theme.node.text }} onClick={openExpandedEditor} aria-label="放大编辑"><Maximize2 className="size-3.5" /></Button>
                     </TooltipTrigger><TooltipContent>放大编辑</TooltipContent></Tooltip>
-                    <CanvasPromptLibrary onSelect={updatePrompt} />
+                    <CanvasPromptLibrary onSelect={updatePrompt} h3={h3} />
                     {mode === "image" ? (
                         <>
                             <ModelPicker config={config} value={local ? node.metadata?.model : config.model} onChange={chooseOnline} additional={additional} capability="image" onMissingConfig={() => openConfigDialog(true)} className="max-w-[190px]" />
