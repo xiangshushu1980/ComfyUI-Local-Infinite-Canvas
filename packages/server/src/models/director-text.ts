@@ -1042,7 +1042,7 @@ export class DirectorTextRuns {
             const category = typeof e?.name === "string" && /^[A-Za-z_]{1,80}$/.test(e.name) ? e.name : undefined;
             console.warn("DIRECTOR_TEXT_FAILURE", JSON.stringify({runId:run.runId,status,category}));
             if(run.execution||stageInput)run.diagnostics={...(run.diagnostics??{text:"",tools:[]}),terminalError:{category,status}};
-            const reason=signal.aborted ? (signal.reason==="USER_STOPPED"?"USER_STOPPED":"HOST_STOPPED") : error instanceof DirectorTextError ? error.message : category === "TimeoutError" ? "MODEL_TIMEOUT" : status === 401 ? "CHATGPT_SUBSCRIPTION_RELOGIN_REQUIRED" : status ? "MODEL_HTTP_" + status : "MODEL_FAILED";
+            const reason=signal.aborted ? (signal.reason==="USER_STOPPED"?"USER_STOPPED":"HOST_STOPPED") : error instanceof DirectorTextError ? error.message : stageInput&&category==="AI_ToolChoiceViolationError" ? "STAGE_DELIVERY_MISSING" : category === "TimeoutError" ? "MODEL_TIMEOUT" : status === 401 ? "CHATGPT_SUBSCRIPTION_RELOGIN_REQUIRED" : status ? "MODEL_HTTP_" + status : "MODEL_FAILED";
             if(run.interactive&&source){
                 const thread=archiveThreadSchema.parse({...source,updatedAt:nextRecordUpdatedAt(source.updatedAt),items:[...source.items,{id:randomUUID(),role:"user",text:prompt,modelBoundary:{messages:source.messages.length,context:(source.contextMessages??source.messages).length,failed:true}},{id:randomUUID(),role:"error",text:"本轮未完成："+reason}]});
                 await this.storage.writeManagedChat(run.threadId,storedChatSyncRecord({key:run.threadId,value:thread}),baseline).catch(()=>{});
