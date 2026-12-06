@@ -39,7 +39,7 @@ export function buildNativeWorkflowRequest(
         return { kind: role.kind, role: role.role, collection, key } as const;
     }));
     if (descriptor.promptFormat === "h3-ref2va") {
-        const issue = h3PromptIssue(context.prompt.trim(), inputs.length);
+        const issue = h3PromptIssue(context.prompt.trim(), {image:media.image.length,video:media.video.length,audio:media.audio.length});
         if (issue) throw new ModelExecutionError("MODEL_CONFIG_MISSING", issue);
     }
     return { entryPoint: "native", workflowId: descriptor.id, revision: descriptor.revision, parameters, inputs };

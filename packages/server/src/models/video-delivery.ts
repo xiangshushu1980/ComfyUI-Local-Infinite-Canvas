@@ -42,3 +42,14 @@ export async function verifyH3Reference(buffer:Buffer){
         if(!info.streams.some(s=>s.codec_type==="video")||!Number.isFinite(duration)||duration<2||duration>15)throw Error("H3 参考视频需为 2–15 秒");
     }finally{await rm(dir,{recursive:true,force:true});}
 }
+
+/** Conservative initial local reference-audio limit; no silent truncation. */
+export async function verifyH3AudioReference(buffer:Buffer){
+    const dir=await mkdtemp(join(tmpdir(),"canvas-h3-audio-reference-"));
+    try{
+        const input=join(dir,"reference"); await writeFile(input,buffer);
+        const info=await probe(input,AbortSignal.timeout(30000));
+        const duration=Number(info.format.duration);
+        if(!info.streams.some(s=>s.codec_type==="audio")||!Number.isFinite(duration)||duration<=0||duration>15)throw Error("Invalid audio reference");
+    }finally{await rm(dir,{recursive:true,force:true});}
+}

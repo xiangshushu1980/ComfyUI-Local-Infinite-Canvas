@@ -90,7 +90,7 @@ function buildComposerGenerationContext(inputs: NodeGenerationInput[], tokens: R
                 let label = labelByNodeId.get(resource.nodeId);
                 if (!label) {
                     const index = counts[resource.type]++;
-                    label = native && resource.type === "image" ? `<Picture ${index + 1}>` : generationLabel(resource.type, index);
+                    label = native && resource.type !== "text" ? `<${{image:"Picture",video:"Video",audio:"Audio"}[resource.type]} ${index + 1}>` : generationLabel(resource.type, index);
                     labelByNodeId.set(resource.nodeId, label);
                     signals.push(resource.signal);
                     if (resource.type === "text") textBlocks.push(textBlock(label, resource.text || ""));

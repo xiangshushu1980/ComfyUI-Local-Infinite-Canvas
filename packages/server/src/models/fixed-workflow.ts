@@ -40,7 +40,7 @@ export async function readFixedWorkflow(directory:string):Promise<FixedWorkflow|
  if(!isApiWorkflow(graph)||graph[d.output.node]?.class_type!=="SaveVideo"||!graph[d.references.node]||graph[d.references.node].class_type!=="MiniMaxH3ReferenceToVideo"||graph[d.output.audio_node]?.class_type!=="VAEDecodeAudio")throw invalid("固定工作流结构不匹配");
  for(const [node,key] of [...Object.values(d.parameters).map(p=>p.target),d.output.prefix_target,...d.models])if(!graph[node]||!(key in graph[node].inputs))throw invalid("固定工作流绑定不存在");
  if(Object.keys(graph[d.references.node].inputs).some(k=>k.startsWith(d.references.input_prefix))||Object.keys(graph).some(k=>k.startsWith("ref_")))throw invalid("固定图已包含参考素材");
- const fields:FixedWorkflow["fields"]=[{key:"prompt",type:"textarea",label:"H3 Ref2VA 六段式提示词",required:true,description:"按共享 H3 skill 编写；用 <Picture N> 对应参考图。"}];
+ const fields:FixedWorkflow["fields"]=[{key:"prompt",type:"textarea",label:"H3 Ref2VA 六段式提示词",required:true,description:"按共享 H3 skill 编写；分别用 <Picture N>、<Video N>、<Audio N> 对应参考素材。"}];
  const targets=new Set<string>();
  for(const [key,p] of Object.entries(d.parameters)){
   const binding=p.target.join(":");
@@ -55,12 +55,14 @@ export async function readFixedWorkflow(directory:string):Promise<FixedWorkflow|
    fields.push({key,type:"number",label:key==="length"?"请求帧数（24fps，实际帧数由模型对齐）":key,default:p.default,min:p.minimum,max,step:p.multipleOf??(p.type==="integer"?1:undefined)});
   }else fields.push({key,type:p.type==="boolean"?"boolean":"text",label:key,default:p.default});
  }
- return {graph,fields,definition:d,revision:hash(Buffer.concat([raw,bytes]))};
+ return {graph,fields,definition:d,revision:hash(Buffer.concat([raw,bytes,Buffer.from("multimodal-v1")]))};
 }
-export function bindFixedWorkflow(f:FixedWorkflow,values:Record<string,unknown>,filenames:string[],runId:string):Graph{
+export function bindFixedWorkflow(f:FixedWorkflow,values:Record<string,unknown>,filenames:(string|{kind:"image"|"video"|"audio";filename:string})[],runId:string):Graph{
  const d=f.definition,prompt=String(values.prompt);
  if(Number(values.width)*Number(values.height)>1344*768)throw invalid("H3 输出像素数超过约 1.03 MP 上限");
- const issue=h3PromptIssue(prompt,filenames.length);
+ const refs=filenames.map(file=>typeof file==="string"?{kind:"image" as const,filename:file}:file);
+ const counts={image:refs.filter(r=>r.kind==="image").length,video:refs.filter(r=>r.kind==="video").length,audio:refs.filter(r=>r.kind==="audio").length};
+ const issue=h3PromptIssue(prompt,counts);
  if(issue)throw invalid(issue);
  const graph=structuredClone(f.graph);
  for(const [key,spec] of Object.entries(d.parameters)){
@@ -69,10 +71,21 @@ export function bindFixedWorkflow(f:FixedWorkflow,values:Record<string,unknown>,
  }
  const [node,field]=d.output.prefix_target;
  graph[node].inputs[field]="canvas-h3-"+runId;
- for(const [i,name] of filenames.entries()){
-  const id="ref_"+i;
-  graph[id]={class_type:d.references.loader,inputs:{[d.references.field]:name}};
-  graph[d.references.node].inputs[d.references.input_prefix+(i+(d.references.index_start??0))]=[id,0];
+ const ordinals={image:0,video:0,audio:0};
+ for(const {kind,filename:name} of refs){
+  const i=ordinals[kind]++;
+  const id=kind==="image"?"ref_"+i:"ref_"+kind+"_"+i;
+  if(kind==="image"){
+   graph[id]={class_type:d.references.loader,inputs:{[d.references.field]:name}};
+   graph[d.references.node].inputs[d.references.input_prefix+(i+(d.references.index_start??0))]=[id,0];
+  }else if(kind==="video"){
+   // Visual reference only. Audio is explicitly a separate numbered input.
+   graph[id]={class_type:"VHS_LoadVideo",inputs:{video:name,force_rate:24,custom_width:0,custom_height:0,frame_load_cap:0,skip_first_frames:0,select_every_nth:1,format:"H3"}};
+   graph[d.references.node].inputs["ref_videos.ref_video_"+i]=[id,0];
+  }else{
+   graph[id]={class_type:"LoadAudio",inputs:{audio:name}};
+   graph[d.references.node].inputs["ref_audios.ref_audio_"+i]=[id,0];
+  }
  }
  return graph;
 }

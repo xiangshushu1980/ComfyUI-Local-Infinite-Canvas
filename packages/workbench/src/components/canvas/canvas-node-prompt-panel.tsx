@@ -32,8 +32,7 @@ import { isNodeGenerationStopped } from "@workbench/lib/canvas/confirm-node-stop
 import { buildNodeGenerationContext, type NodeGenerationContext } from "./canvas-node-generation";
 import { CanvasNativeInputSummary } from "./canvas-native-input-summary";
 import { telaPerformance } from "@infinite-canvas/shared/tela-performance";
-import { createH3PromptTemplate, nativeInputIssue, nativeWorkflowMedia } from "@workbench/lib/canvas/native-workflow-request";
-import { inspectH3References } from "@workbench/lib/canvas/h3-reference-check";
+import { nativeInputIssue, nativeWorkflowMedia } from "@workbench/lib/canvas/native-workflow-request";
 import { CanvasH3ReferenceCheck } from "./canvas-h3-reference-check";
 import { CanvasNodeReferenceBar } from "./canvas-node-reference-bar";
 
@@ -80,9 +79,8 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
     if (descriptor && preview) inputError = nativeInputIssue(descriptor, media);
     const performance = local?.workflowId==="tela-h3-ref2va"?telaPerformance(local.values,media.image.length,catalog.query.data?.telaSamples):undefined;
     const h3 = descriptor?.promptFormat === "h3-ref2va";
-    const h3Issue = h3 && preview && prompt.trim() ? h3PromptIssue(preview.prompt.trim(), media.image.length) : undefined;
-    const unsupportedH3 = h3 && preview && inspectH3References(preview.prompt, media.image.length, descriptor?.inputs.find(role => role.kind === "image")?.max ?? 0).unsupported;
-    const preflight = inputError ?? (unsupportedH3 && unsupportedH3.length ? "当前 H3 工作流不支持这些引用：" + unsupportedH3.join("、") : h3Issue);
+    const h3Issue = h3 && preview && prompt.trim() ? h3PromptIssue(preview.prompt.trim(), {image:media.image.length,video:media.video.length,audio:media.audio.length}) : undefined;
+    const preflight = inputError ?? h3Issue;
     const report = (error: unknown, native = false) => {
         if (ctx.scope.signal.aborted) return;
         const cause = error instanceof PluginError ? error.cause : error;
@@ -155,11 +153,9 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
         });
     };
 
-    const referenceCheck = h3 && descriptor ? (onConnect: () => void) => <CanvasH3ReferenceCheck prompt={preview?.prompt ?? prompt} images={media.image} maxImages={descriptor.inputs.find(role => role.kind === "image")?.max ?? 0} onConnect={onConnect} /> : undefined;
-    const templateButton = h3
-        ? <Button type="button" variant="ghost" size="sm" onClick={() => updatePrompt(createH3PromptTemplate(media.image.length, prompt))}>
-            {prompt.trim() ? "补齐 H3 六段结构" : "插入 H3 六段模板"}
-        </Button> : null;
+    const referenceCheck = h3 && descriptor ? (onConnect: () => void) => <CanvasH3ReferenceCheck
+        prompt={preview?.prompt ?? prompt} media={media} descriptor={descriptor} nodes={nodes} connectedNodes={connectedNodes} scope={ctx.scope}
+        inputError={inputError} promptError={h3Issue} onConnect={onConnect} /> : undefined;
     const openExpandedEditor = () => {
         setExpanded(true);
     };
@@ -176,10 +172,9 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
             onWheel={(event) => event.stopPropagation()}
         >
             <CanvasNodeReferenceBar nodeId={node.id} scope={ctx.scope} nodes={nodes} connectedNodes={connectedNodes} onDisconnect={onDisconnectReference} onStartSelection={onStartReferenceSelection} />
-            {descriptor && <CanvasNativeInputSummary descriptor={descriptor} nodeId={node.id} nodes={nodes}
+            {descriptor && !h3 && <CanvasNativeInputSummary descriptor={descriptor} nodeId={node.id} nodes={nodes}
                 connections={connections} scope={ctx.scope} prompt={prompt} media={media} />}
             {referenceCheck?.(() => onStartReferenceSelection(node.id))}
-            {templateButton}
             <CanvasPromptChipInput
                 value={prompt}
                 references={mentionReferences}
@@ -248,7 +243,7 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
             </div>
             {performance && <p data-tela-performance className="mt-2 text-xs text-muted-foreground">{performance.summary}{performance.reference?" · "+performance.reference:""}{performance.warning&&<span className="block text-amber-600 dark:text-amber-400">{performance.warning}</span>}</p>}
             {mode==="video"&&local&&lastLocal?.workflowId===local.workflowId&&node.metadata?.generationTiming?.elapsedMs!==undefined&&<p className="mt-1 text-xs text-muted-foreground">上次生成用时 {Math.round(node.metadata.generationTiming.elapsedMs/1000)}s{node.metadata.generationTiming.ditMs!==undefined?" · DiT "+Math.round(node.metadata.generationTiming.ditMs/1000)+"s":""}</p>}
-            {(localError || preflight) && <p role="alert" className="mt-2 text-xs text-destructive">{localError ?? preflight}</p>}
+            {(localError || (!h3 && preflight)) && <p role="alert" className="mt-2 text-xs text-destructive">{localError ?? preflight}</p>}
             {((local && catalog.status) || (pendingLocal && node.metadata?.errorDetails)) && <p role="status" className="mt-2 text-xs text-muted-foreground">{pendingLocal && node.metadata?.errorDetails || catalog.status}</p>}
             {!isRunning && (pendingLocal || lastLocal) && <Button type="button" variant="ghost" size="sm" className="mt-1" onClick={() => {
                 if (ctx.scope.signal.aborted) return;
@@ -261,8 +256,7 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
                 <div data-canvas-no-zoom className="pt-2" onWheelCapture={(event) => event.stopPropagation()}>
                     <CanvasNodeReferenceBar nodeId={node.id} scope={ctx.scope} nodes={nodes} connectedNodes={connectedNodes} onDisconnect={onDisconnectReference} onStartSelection={(nodeId) => { setExpanded(false); onStartReferenceSelection?.(nodeId); }} />
                     {referenceCheck?.(() => { setExpanded(false); onStartReferenceSelection(node.id); })}
-                    {templateButton}
-                    {preflight && <p className="my-1 text-xs text-destructive">{preflight}</p>}
+                    {!h3 && preflight && <p className="my-1 text-xs text-destructive">{preflight}</p>}
                     <CanvasPromptChipInput
                         value={prompt}
                         references={mentionReferences}

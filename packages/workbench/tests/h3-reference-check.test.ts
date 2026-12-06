@@ -12,3 +12,9 @@ test("cloud aliases, named refs, unsupported modality and gaps stay explicit",()
  assert.ok(c.named.includes("@[char ref]")); assert.ok(c.unsupported.includes("<Audio 1>")); assert.ok(c.unsupported.includes("@[video ref]")); assert.equal(c.namedContexts.length,1);
 });
 test("plain duration is not a media reference",()=>assert.deepEqual(inspectH3References("Create a video 15 seconds long.",0,4).unsupported,[]));
+
+test("multimodal ordinals are independent",()=>{
+ const p="subject_definitions: <Picture 1> character, <Video 1> motion, <Audio 1> voice, @Video2 pose.\nsummary: scene";
+ const v=inspectH3References(p,1,3,"video"), a=inspectH3References(p,1,3,"audio");
+ assert.deepEqual(v.slots.map(s=>s.index),[1,2]);assert.deepEqual(v.missing,[2]);assert.deepEqual(a.slots.map(s=>s.index),[1]);assert.deepEqual(a.missing,[]);
+});

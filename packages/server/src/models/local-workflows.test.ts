@@ -825,3 +825,33 @@ test("native local target follows resolved output, releases rejected preparation
     assert.equal(f.counts().prompts, 1);
     await f.stop(host.child);
 });
+
+test("fixed H3 resolves real CPU media references and independent ordinals", {timeout:20000},async t=>{
+    const f=await fixture(t),catalog=createWorkflowCatalog({directory:f.workflowDir,objectInfo:async()=>f.info});
+    const d=(await catalog.list()).find(x=>x.id==="h3-fast-v1")!;
+    assert.equal(d.resourceState,"ready");
+    assert.deepEqual(d.inputs.map(r=>[r.kind,r.max]),[["image",4],["video",3],["audio",3]]);
+    const storage=await FsStorage.open(f.workspace);
+    const dir=await mkdtemp(join(tmpdir(),"h3-mixed-media-"));
+    try{
+        const {execFileSync}=await import("node:child_process");
+        const ffmpeg=process.env.FFMPEG_BIN||"ffmpeg";
+        const vid=join(dir,"v.mp4"),aud=join(dir,"a.wav");
+        execFileSync(ffmpeg,["-v","error","-f","lavfi","-i","color=c=blue:s=64x64:r=24","-t","3","-an","-c:v","libx264","-threads","1",vid]);
+        execFileSync(ffmpeg,["-v","error","-f","lavfi","-i","sine=frequency=440:sample_rate=32000","-t","2","-c:a","pcm_s16le",aud]);
+        await storage.saveAsset("images","a",Readable.from(png),"image/png","fixture");
+        await storage.saveAsset("media","v",Readable.from(await readFile(vid)),"video/mp4","fixture");
+        await storage.saveAsset("media","a",Readable.from(await readFile(aud)),"audio/wav","fixture");
+        const prompt=fastPrompt.replace("<Picture 2> scene","<Video 1> motion; <Audio 1> voice");
+        const inputs=[{kind:"image",role:"reference",collection:"images",key:"a"},{kind:"video",role:"video",collection:"media",key:"v"},{kind:"audio",role:"audio",collection:"media",key:"a"}] as const;
+        const req={workflowId:d.id,revision:d.revision,parameters:{prompt,width:1024,height:576,length:192,seed:42},inputs:[...inputs]};
+        const context={storage,runId:randomUUID()};
+        const plan=await catalog.resolve(req,context);
+        assert.equal(plan.uploads?.length,3);
+        assert.deepEqual(plan.graph["9"].inputs["ref_videos.ref_video_0"],["ref_video_0",0]);
+        assert.deepEqual(plan.graph["9"].inputs["ref_audios.ref_audio_0"],["ref_audio_0",0]);
+        await assert.rejects(()=>catalog.resolve({...req,inputs:[...inputs.slice(0,2)]},context),/参考音频/);
+        await assert.rejects(()=>catalog.resolve({...req,inputs:[inputs[1],inputs[0],inputs[2]]},context),/顺序/);
+        await assert.rejects(()=>catalog.resolve({...req,inputs:[inputs[0],inputs[1],{...inputs[2],key:"v"}]},context),/参考素材格式/);
+    }finally{await storage.close();await rm(dir,{recursive:true,force:true});}
+});

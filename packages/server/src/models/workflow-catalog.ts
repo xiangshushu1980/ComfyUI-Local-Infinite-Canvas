@@ -6,7 +6,7 @@ import { ModelExecutionError } from "@infinite-canvas/shared/model-http";
 import { createFreeWorkflowStore, createRegistry, isApiWorkflow, applyBindings, buildContext, reorderQwenEditFiles, reorderQwenEditPrompt, applyLoraChain, type Graph, type RegistryEntry, type Parameter } from "../../../../comfyui-gateway/src/local-workflow-runtime.js";
 import type { FsStorage } from "../storage/fs-storage.js";
 import { readFixedWorkflow,bindFixedWorkflow,type FixedWorkflow } from "./fixed-workflow.js";
-import { verifyH3Reference } from "./video-delivery.js";
+import { verifyH3Reference, verifyH3AudioReference } from "./video-delivery.js";
 import { freePlan, type FreePlan } from "./free-workflow-plan.js";
 import type { FrozenWorkflowInput, LocalWorkflowRequest, LocalWorkflowPlan } from "./local-workflows.js";
 
@@ -223,9 +223,9 @@ export function createWorkflowCatalog(options:{directory:string; objectInfo?:()=
                         const message=key+": "+value;if(!missingResources.includes(message))missingResources.push(message);
                     }
                 }
-                if(!info.LoadImage)missingResources.push("节点 LoadImage");
+                for(const cls of ["LoadImage","VHS_LoadVideo","LoadAudio"])if(!info[cls])missingResources.push("节点 "+cls);
             }
-            out.push({fixed,mode:"fixed",descriptor:{id:def.id,revision:fixed.revision,nativeGeneration:publication(def.id,"video",def.nativeGeneration),label:"H3 LightX2V 8-step（图像参考）",description:def.description,promptFormat:def.parameters.prompt.format,parameters:fixed.fields.map(p=>fieldSchema.parse(p)),inputs:[{role:"reference",kind:"image",min:def.references.minimum??0,max:def.references.maximum}],output:{kind:"video",nodeId:def.output.node,field:def.output.field},loras:[],resourceState:info?(missingResources.length?"missing":"ready"):"unknown",missingResources}});
+            out.push({fixed,mode:"fixed",descriptor:{id:def.id,revision:fixed.revision,nativeGeneration:publication(def.id,"video",def.nativeGeneration),label:"H3 LightX2V 8-step（多模态参考）",description:def.description,promptFormat:def.parameters.prompt.format,parameters:fixed.fields.map(p=>fieldSchema.parse(p)),inputs:[{role:"reference",kind:"image",min:def.references.minimum??0,max:def.references.maximum},{role:"video",kind:"video",min:0,max:3,label:"参考视频（画面）"},{role:"audio",kind:"audio",min:0,max:3,label:"参考音频"}],output:{kind:"video",nodeId:def.output.node,field:def.output.field},loras:[],resourceState:info?(missingResources.length?"missing":"ready"):"unknown",missingResources}});
         }
         }catch(e){out.push(invalidEntry("h3-fast-v1","video","H3 LightX2V 8-step（图像参考）",e))}
         if(options.free){
@@ -294,15 +294,16 @@ export function createWorkflowCatalog(options:{directory:string; objectInfo?:()=
                     if(!ext||!asset.mime.startsWith(source.kind+"/"))throw invalid("不支持的参考素材格式");
                     const bytes=await asset.handle.readFile();
                     if(!bytes.length)throw invalid("空参考素材");
-                    if(mode==="h3-reference"&&source.kind==="video"){
+                    if((mode==="h3-reference"||item.fixed)&&source.kind==="video"){
                         try{await verifyH3Reference(bytes)}catch(error){throw invalid("H3 参考视频无法解码或不在 2–15 秒范围内")}
                     }
+                    if(item.fixed&&source.kind==="audio"){try{await verifyH3AudioReference(bytes)}catch{throw invalid("H3 参考音频无有效音轨或超出 15 秒")}}
                     uploads.push({source,filename:"canvas-"+context.runId+"-"+index+"."+ext,mime:asset.mime,sha256:sha(bytes)});
                 } finally { await asset.handle.close(); }
             }
             if(new Set(uploads.map(u=>u.sha256)).size!==uploads.length)throw invalid("参考图内容重复");
             if(item.fixed){
-                return {graph:bindFixedWorkflow(item.fixed,values,uploads.map(u=>u.filename),context.runId),uploads,output:descriptor.output};
+                return {graph:bindFixedWorkflow(item.fixed,values,uploads.map(u=>({kind:u.source.kind,filename:u.filename})),context.runId),uploads,output:descriptor.output};
             }
             if(item.free){
                 const graph=structuredClone(item.free.graph);
