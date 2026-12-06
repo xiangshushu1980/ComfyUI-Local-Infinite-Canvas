@@ -19,7 +19,7 @@ import { findChannelGroup } from "./channels.js";
 import {operationTargets,operationResultTargets} from "./professional-activity.js";
 import {subscriptionLoginRequired,subscriptionRecoveryPrefix,subscriptionRecoveryText,type SubscriptionRecoveryStatus} from "@infinite-canvas/shared/subscription-status";
 
-import {completeTextContext,conversationPrefix,forkEditedConversation,switchConversationBranch,initPrefix,sideMode} from "./professional-chat-fork.js";
+import {completeTextContext,conversationPrefix,forkEditedConversation,switchConversationBranch,initPrefix,sideMode,inheritedPrefix,inheritanceStatus,type InheritedPrefix} from "./professional-chat-fork.js";
 export {completeTextContext} from "./professional-chat-fork.js";
 
 const hash = (value: string) => createHash("sha256").update(value).digest("hex");
@@ -85,7 +85,7 @@ type Run = Omit<Input, "prompt" | "role" | "scriptSource"> & {
     role: ProfessionalRole; skillSha: string; fingerprint: string; baseConfigHash?:string; previousBaseConfigHash?:string;
     status: "idle" | "running" | "completed" | "failed" | "interrupted";
     activity?: string; title?: string; archived?: boolean;
-    forkRevision?: string; startedAt: number; finishedAt?: number;
+    forkRevision?: string; inheritedPrefix?:InheritedPrefix; startedAt: number; finishedAt?: number;
     toolCalls?: { file: string; sha256: string }[];
     reusedInputs?: { file: string; sha256: string }[];
     usage?: ReturnType<typeof professionalUsage>;
@@ -267,7 +267,16 @@ export class DirectorTextRuns {
         const taskState=z.object({tasks:z.array(z.object({id:z.string(),role:z.string().optional(),executor:z.string().optional(),status:z.string(),reason:z.string().optional().nullable()}))}).safeParse(await this.directorRead(projectId,"status"));
         const scriptTasks=taskState.success?taskState.data.tasks.filter(t=>t.role==="script"&&t.executor==="native-professional-text"):[];
         const currentTask=scriptTasks.find(t=>["waiting","active"].includes(t.status));
+        const parents=new Map<string,Promise<ArchiveThread|undefined>>();
+        const parentArchive=(id:string)=>{
+            let read=parents.get(id);
+            if(!read){read=this.storage.read<ArchiveThread>("chats",id).then(v=>v?.value??undefined);parents.set(id,read);}
+            return read;
+        };
         return Promise.all(agents.map(async original=>{
+            if(original.parentThreadId){
+                return {...original,inheritanceStatus:inheritanceStatus(original.inheritedPrefix,await parentArchive(original.parentThreadId))};
+            }
             const formal=original.role==="script"&&!original.parentThreadId&&!original.archived&&currentTask;
             const target=currentTask?.id===original.revisionTaskId?(original.focusTarget??"script:overall"):"source:S";
             const r={...original,...(original.role==="script"&&!original.parentThreadId?{responsibilities,knowledgeVersion:latest?.ref}:{}),...(formal?{operationStatus:"working",operationTargets:[...new Set([target,...original.operationTargets])],focusTarget:original.focusTarget??target,activity:original.status==="running"?original.activity:(target==="source:S"?"剧本分析":"剧本修订")+" · "+(formal.status==="waiting"?"等待执行":"正在提交成果")}:{})};
@@ -493,7 +502,7 @@ export class DirectorTextRuns {
         if(!choice)reject("CHANNEL_UNSUPPORTED");
         const forkRevision=old?hash(chatSyncBaseline(storedChatSyncRecord({key:old.id,value:old}))):undefined;
         const title=professionalRoles[role].title+(parentThreadId?" · Side Talk":" · 主会话");
-        const run:Run={...choice,projectId,threadId,runId:randomUUID(),role,skillSha:skill.sha256,fingerprint:hash(JSON.stringify(input)),status:"idle",startedAt:Date.now(),title,parentThreadId,taskId:parent?.taskId,forkRevision,activity:"已就绪，等待对话"};
+        const run:Run={...choice,projectId,threadId,runId:randomUUID(),role,skillSha:skill.sha256,fingerprint:hash(JSON.stringify(input)),status:"idle",startedAt:Date.now(),title,parentThreadId,taskId:parent?.taskId,forkRevision,inheritedPrefix:old?inheritedPrefix(old):undefined,activity:"已就绪，等待对话"};
         run.baseConfigHash=await this.identifyConfig({...run,interactive:true},skill);
         const seed=old?null:initPrefix+"\n"+JSON.stringify(await this.contextSummary(projectId,role));
         const prefix=old?conversationPrefix(old):undefined;
@@ -563,6 +572,7 @@ export class DirectorTextRuns {
         if(current?.value&&current.value.projectId!==projectId)reject("PROJECT_MISMATCH");
         let source: ArchiveThread | undefined;
         let forkRevision: string | undefined;
+        let inherited:InheritedPrefix|undefined;
         if (existing) {
             // Explicit new script task may recover a failed first run with no committed chat.
             // Do not replay interrupted or partially archived runs, or change role/model.
@@ -581,6 +591,7 @@ export class DirectorTextRuns {
             }
             source = current?.value ?? undefined;
             forkRevision = existing.forkRevision;
+            inherited=existing.inheritedPrefix;
         } else {
             if (expectedRunId || current?.value) reject("THREAD_CONFLICT");
             if (parentThreadId) {
@@ -591,6 +602,7 @@ export class DirectorTextRuns {
                 source = (await this.storage.read<ArchiveThread>("chats", parentThreadId))?.value ?? undefined;
                 if (!source || source.projectId !== projectId) reject("FORK_NO_COMPLETE_CONTEXT");
                 forkRevision = hash(chatSyncBaseline(storedChatSyncRecord({ key: source.id, value: source })));
+                inherited=inheritedPrefix(source);
             }
         }
         if(input.allowCanvas&&!input.interactive)reject("INTERACTIVE_REQUIRED");
@@ -605,7 +617,7 @@ export class DirectorTextRuns {
         }
         const reusedInputs = inheritedProfessionalInputs(source?.contextMessages ?? source?.messages ?? [], role, skill, input.scriptSource);
         const run: Run = { projectId, threadId, runId, groupId, model, parentThreadId: parentThreadId ?? existing?.parentThreadId,
-            expectedRunId, role, taskId, deliveryTaskId:input.execution?taskId:existing?.deliveryTaskId??(existing?.execution?existing.taskId:undefined),revisionTaskId:input.execution?undefined:existing?.revisionTaskId, execution:input.execution, skillSha: skill.sha256, fingerprint, forkRevision, reusedInputs, interactive:input.interactive,allowCanvas:input.allowCanvas,title:existing?.title,status: "running", activity:input.interactive?"正在处理你的消息":"正在执行专业分析",startedAt: Date.now() };
+            expectedRunId, role, taskId, deliveryTaskId:input.execution?taskId:existing?.deliveryTaskId??(existing?.execution?existing.taskId:undefined),revisionTaskId:input.execution?undefined:existing?.revisionTaskId, execution:input.execution, skillSha: skill.sha256, fingerprint, forkRevision, inheritedPrefix:inherited, reusedInputs, interactive:input.interactive,allowCanvas:input.allowCanvas,title:existing?.title,status: "running", activity:input.interactive?"正在处理你的消息":"正在执行专业分析",startedAt: Date.now() };
         run.baseConfigHash=await this.identifyConfig(run,skill);
         if(existing?.baseConfigHash&&existing.baseConfigHash!==run.baseConfigHash)run.previousBaseConfigHash=existing.baseConfigHash;
         if(input.edit&&source){

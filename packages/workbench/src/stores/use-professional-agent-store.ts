@@ -11,7 +11,7 @@ export const professionalAgentRoles={
     director:{title:"导演 Agent",color:"#9f7aea"},
 } as const;
 export type ProfessionalAgent={
-    projectId:string;threadId:string;runId:string;role:ProfessionalRole;parentThreadId?:string;
+    projectId:string;threadId:string;runId:string;role:ProfessionalRole;parentThreadId?:string;inheritanceStatus?:"same"|"advanced"|"edited"|"unknown";
     title?:string;archived?:boolean;model:string;groupId:string;status:"idle"|"running"|"completed"|"failed"|"interrupted";
     knowledgeVersion?:string;canStop?:boolean;responsibilities?:{ref:string;label:string;target:string}[];operationStatus?:"working";operationTargets?:string[];focusTarget?:string;activity?:string;error?:string;liveItems?:AgentChatItem[];startedAt:number;finishedAt?:number;
 };

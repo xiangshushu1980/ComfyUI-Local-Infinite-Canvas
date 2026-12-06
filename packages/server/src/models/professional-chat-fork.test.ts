@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {archiveThreadSchema} from "@infinite-canvas/shared/chat";
-import {conversationPrefix,forkEditedConversation,switchConversationBranch,messageBoundary,initPrefix,sideMode} from "./professional-chat-fork.js";
+import {conversationPrefix,forkEditedConversation,switchConversationBranch,messageBoundary,initPrefix,sideMode,inheritedPrefix,inheritanceStatus} from "./professional-chat-fork.js";
 const user=(text:string)=>({role:"user" as const,content:text});
 const answer=(text:string)=>({role:"assistant" as const,content:text});
 const base=()=>archiveThreadSchema.parse({id:"thread",projectId:"p",title:"test",managedRole:"script",updatedAt:"2026-12-06T00:00:00.000Z",items:[
@@ -52,4 +52,16 @@ test("fork/switch roundtrip preserves original paths, logical slot, and independ
     assert.deepEqual(edit.messages,f.messages);
     assert.equal(edit.branches!.length,1);
     assert.equal(switchConversationBranch(edit,"unknown"),undefined);
+});
+
+test("inheritance tracks exact original prefix, ignores metadata, and detects main edits or progress",()=>{
+    const original=base(),prefix=inheritedPrefix(original);
+    assert.equal(inheritanceStatus(prefix,{...original,updatedAt:"2026-12-06T01:00:00.000Z"}),"same");
+    assert.equal(inheritanceStatus(prefix,{...original,messages:[...original.messages,user("next"),answer("done")]}),"advanced");
+    const edited=forkEditedConversation(original,"second")!;
+    assert.equal(inheritanceStatus(prefix,edited),"edited");
+    assert.equal(inheritanceStatus(prefix,switchConversationBranch(edited,edited.branches![0].id)!),"same");
+    assert.equal(inheritanceStatus(undefined,original),"unknown");
+    assert.equal(inheritanceStatus(prefix,undefined),"unknown");
+    assert.equal(inheritanceStatus(prefix,{...original,contextMessages:[user("different"),...original.messages]}),"edited");
 });

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Bot, GitBranch, LoaderCircle, Plus, Crosshair, Layers, Square } from "lucide-react";
+import { Bot, GitBranch, LoaderCircle, Plus, Crosshair, Layers, Square, GitCommitHorizontal, GitFork, ArrowUpRight, CircleHelp } from "lucide-react";
 import { openProfessionalAgent, professionalAgentRoles, refreshProfessionalAgents, resetProfessionalAgents, spawnProfessionalAgent, stopProfessionalAgent, openNodeQuestion, useProfessionalAgentStore, type ProfessionalAgent, type ProfessionalRole } from "@workbench/stores/use-professional-agent-store";
 import { useThemeStore } from "@workbench/stores/use-theme-store";
 import { canvasThemes } from "@workbench/lib/canvas-theme";
@@ -13,6 +13,16 @@ function activeNodes(agent:ProfessionalAgent,nodes:CanvasNodeData[]){
     if(!working(agent))return [];
     const targets=new Set(agent.operationTargets??[]);
     return nodes.filter(n=>targets.has(n.id)||targets.has(projectionIdentity(n)??"")||targets.has("source:S")&&n.metadata?.war170SourceRef==="S@1");
+}
+const inheritanceIcons={
+    same:{Icon:GitCommitHorizontal,title:"保持：主会话仍与创建时继承的前缀一致",color:"#64748b"},
+    advanced:{Icon:ArrowUpRight,title:"新进度：主会话在继承前缀后继续，分支保持独立",color:"#0d9488"},
+    edited:{Icon:GitFork,title:"Edit：主会话已切换或改写继承历史，分支保留原历史",color:"#d97706"},
+    unknown:{Icon:CircleHelp,title:"继承来源暂不可核对",color:"#64748b"},
+};
+export function InheritanceIcon({status}:{status?:ProfessionalAgent["inheritanceStatus"]}){
+    const {Icon,title,color}=inheritanceIcons[status??"unknown"];
+    return <span title={title} aria-label={title} className="inline-flex shrink-0" style={{color}}><Icon className="size-3"/></span>;
 }
 const states={idle:"待命",running:"工作中",completed:"已完成",failed:"失败",interrupted:"已中断"};
 export function ProfessionalSpawnMenu({projectId,onClose}:{projectId:string;onClose:()=>void}){
@@ -46,7 +56,7 @@ function AgentNPC({agent,all,nodes,expanded,onToggle,onFocus,notice}:{agent:Prof
             <button type="button" aria-label={branch?"打开 Side Talk":"打开 "+meta.title} className="flex min-w-0 flex-1 items-start gap-2 px-2.5 py-2 text-left hover:bg-black/5 dark:hover:bg-white/10" onClick={()=>void openProfessionalAgent(agent).catch(()=>{})}>
                 <span className="mt-0.5 shrink-0" style={{color:meta.color}}>{branch?<GitBranch className="size-4"/>:<Bot className="size-5"/>}</span>
                 <span className="min-w-0 flex-1">
-                    <span className="flex items-center gap-1 text-xs font-semibold">{branch?"Side Talk":meta.title}{busy?<LoaderCircle className="ml-auto size-3 animate-spin"/>:<span className="ml-auto font-normal opacity-65">{states[agent.status]}</span>}</span>
+                    <span className="flex items-center gap-1 text-xs font-semibold">{branch?"Side Talk":meta.title}{branch?<InheritanceIcon status={agent.inheritanceStatus}/>:null}{busy?<LoaderCircle className="ml-auto size-3 animate-spin"/>:<span className="ml-auto font-normal opacity-65">{states[agent.status]}</span>}</span>
                     <span className="mt-0.5 block truncate text-[11px] opacity-70" title={notice?.role===agent.role&&!branch&&!busy?notice.message:agent.error??activity}>{activity}</span>
                 </span>
             </button>

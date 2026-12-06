@@ -1,6 +1,6 @@
 // Only complete, persisted model exchanges are eligible for historical forks.
 // Branch payloads are archive metadata, never part of the model request.
-import {randomUUID} from "node:crypto";
+import {createHash,randomUUID} from "node:crypto";
 import {type ArchiveThread, archiveThreadSchema} from "@infinite-canvas/shared/chat";
 import {nextRecordUpdatedAt} from "@infinite-canvas/shared/storage-data";
 export const initPrefix="【Agent 工作初始化】";
@@ -82,4 +82,19 @@ export function switchConversationBranch(thread:ArchiveThread,branchId:string):A
     const {id,label,...content}=branch;
     return archiveThreadSchema.parse({...thread,...content,contextMessages:content.contextMessages,contextTokens:content.contextTokens,activeBranch:{id,label},updatedAt:nextRecordUpdatedAt(thread.updatedAt),
         branches:[...(thread.branches??[]).filter(b=>b.id!==id),snapshot(thread)]});
+}
+
+// A fork remembers only the digest and length of its original complete model prefix.
+// UI notices, timestamps and the child's later turns cannot change inheritance.
+export type InheritedPrefix={messages:number;context:number;digest:string};
+const prefixDigest=(messages:ArchiveThread["messages"],context:ArchiveThread["messages"])=>createHash("sha256").update(JSON.stringify([messages,context])).digest("hex");
+export function inheritedPrefix(thread:ArchiveThread):InheritedPrefix{
+    const context=thread.contextMessages??thread.messages;
+    return {messages:thread.messages.length,context:context.length,digest:prefixDigest(thread.messages,context)};
+}
+export function inheritanceStatus(prefix:InheritedPrefix|undefined,parent:ArchiveThread|undefined):"same"|"advanced"|"edited"|"unknown"{
+    if(!prefix||!parent)return "unknown";
+    const messages=parent.messages,context=parent.contextMessages??messages;
+    if(messages.length<prefix.messages||context.length<prefix.context||prefixDigest(messages.slice(0,prefix.messages),context.slice(0,prefix.context))!==prefix.digest)return "edited";
+    return messages.length===prefix.messages&&context.length===prefix.context?"same":"advanced";
 }
