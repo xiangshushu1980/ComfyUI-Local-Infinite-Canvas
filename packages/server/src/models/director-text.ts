@@ -970,6 +970,7 @@ export class DirectorTextRuns {
                 providerOptions: { openai: { store: false, forceReasoning: true, systemMessageMode: "developer", reasoningEffort: "medium", reasoningSummary: "detailed" } },
                 include: {requestBody:true},
                 ...(stageInput?{
+                    prepareStep:()=>({toolChoice:run.stageResult?"none" as const:"required" as const}),
                     onStepStart:async()=>{const b=run.stageBudget!;b.started++;await this.save(run);},
                     onStepEnd:async(step)=>{const b=run.stageBudget!,u=professionalStepUsage(step);b.completed++;b.knownInputTokens+=u.inputTokens??0;b.knownOutputTokens+=u.outputTokens??0;if(u.inputTokens===undefined||u.outputTokens===undefined)b.unknownUsageSteps++;await this.save(run);}
                 }:{}),
