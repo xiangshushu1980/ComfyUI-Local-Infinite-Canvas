@@ -379,6 +379,8 @@ test("WAR170 E1 controlled Script Process imports immutable source and persists 
         const result=service.startScriptAnalysis({commandId:"script1",groupId:"fixture",model:"gpt-6-luna",sourceSha:source.sha256,expectedKnowledge:null});
         const knowledge=await wait(async()=>{const s=service.snapshot();if(s.fault)throw Error(s.fault);return service.readScriptCandidate("N@1")??undefined;});
         assert.equal(knowledge.candidate.sourceSha,source.sha256);assert.equal(knowledge.approved,false);
+        assert.equal(service.listScriptObjectRevisions().find(x=>x.objectRef==="N")?.ref,"N.v1");
+        assert.deepEqual(service.readScriptObjectRevision("SC1.v1")?.body,{kind:"scene",object:knowledge.candidate.scenes[0]});
         const attempt=service.snapshot().attempts.find(x=>x.id===knowledge.attemptId)!;
         assert.equal(attempt.taskId,result.tasks[0].id);
         assert.equal(attempt.state,"success");
@@ -398,6 +400,10 @@ test("WAR170 E1 controlled Script Process imports immutable source and persists 
         const receipt=await wait(async()=>{const r=service.scriptReceipt(String(changed.tasks[0].id));return r.status==="committed"?r:undefined;});
         assert.equal(receipt.ref,"N@2");assert.equal(receipt.approved,false);
         assert.equal(service.readScriptCandidate("N@2")?.candidate.overall.theme,"revised");
+        assert.equal(service.listScriptObjectRevisions().find(x=>x.objectRef==="N")?.ref,"N.v2");
+        assert.equal(service.listScriptObjectRevisions().find(x=>x.objectRef==="SC1")?.ref,"SC1.v1");
+        assert.deepEqual(service.readScriptObjectRevision("N.v1")?.body,knowledge.candidate.overall);
+        assert.equal(service.readScriptObjectRevision("N.v2")?.snapshotRef,"N@2");
         assert.equal(calls,beforeRevision);
         const replay=service.startScriptRevision(revise);
         assert.equal(replay.tasks[0].id,changed.tasks[0].id);

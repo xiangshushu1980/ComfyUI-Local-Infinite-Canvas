@@ -18,6 +18,7 @@ import { evidenceSchema,validatePublicationHistory } from "./business-evidence-s
 import { evidence,registerBlocking } from "./business-evidence.js";
 import {scriptSource,validateScriptCandidate,scriptObjectView,type ScriptSource,type ScriptCandidate} from "./script-knowledge.js";
 import {professionalIdentitySchema,allocateProfessionalId,assignScriptIdentities,seedScriptIdentities,reserveProfessionalId} from "./professional-identities.js";
+import {scriptObjectRevisionSchema,recordScriptObjectRevisions,listScriptObjectRevisions,readScriptObjectRevision,verifyScriptObjectRevision} from "./script-object-revisions.js";
 import {scriptKnowledgeSchema} from "./script-knowledge-schema.js";
 import {knowledgeDocumentSchema,professionalWorkSchema,creativeDecisionSchema,creativeDecisionInput,documentCommit,workCommit,knowledgeRef,knowledgeRole,type CreativeDecisionInput,type DocumentCommit,type WorkCommit,type KnowledgeRole} from "./knowledge-documents.js";
 
@@ -132,7 +133,7 @@ export class DomainStore {
         try {
             if (this.readOnly) {
                 this.db.exec("PRAGMA query_only=ON; PRAGMA busy_timeout=5000;");
-                if (Number(this.db.prepare("PRAGMA user_version").get()?.user_version)!==17) throw Error("read-only Story requires current schema");
+                if (Number(this.db.prepare("PRAGMA user_version").get()?.user_version)!==18) throw Error("read-only Story requires current schema");
                 return;
             }
             this.db.exec("PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;");
@@ -147,7 +148,7 @@ export class DomainStore {
                 if (version >= 0 && version <= 6) this.db.exec(conflictScopeSchema);
                 if (version >= 0 && version <= 7) this.db.exec(takeReviewSchema);
                 if (version >= 0 && version <= 8) this.db.exec(realResourceSchema);
-                else if (version !== 9 && version !== 10 && version !== 11 && version !== 12 && version !== 13 && version !== 14 && version !== 15 && version !== 16 && version !== 17) throw new Error("unsupported domain schema version");
+                else if (version !== 9 && version !== 10 && version !== 11 && version !== 12 && version !== 13 && version !== 14 && version !== 15 && version !== 16 && version !== 17 && version !== 18) throw new Error("unsupported domain schema version");
                 if (version >= 0 && version <= 9) {
                     this.db.exec(shortSchema);
                     backfillShort(this.db,(projectId,objectId,versionId)=>this.readVersion({projectId,objectId,versionId}));
@@ -159,6 +160,7 @@ export class DomainStore {
                 if(version>=0&&version<=14)this.db.exec(recycleSchema);
                 if(version>=0&&version<=15)this.db.exec(professionalWorkSchema);
                 if(version>=0&&version<=16)this.db.exec(creativeDecisionSchema);
+                if(version>=0&&version<=17)this.db.exec(scriptObjectRevisionSchema);
             });
         } catch (e) { this.db.close(); throw e; }
     }
@@ -285,6 +287,7 @@ export class DomainStore {
 
             this.db.prepare("INSERT INTO blobs(sha256,bytes) VALUES (?,?) ON CONFLICT(sha256) DO NOTHING").run(blob.sha256,blob.bytes);
             this.db.prepare("INSERT INTO script_candidates(project_id,ordinal,source_sha,attempt_id,sha256) VALUES (?,?,?,?,?)").run(projectId,ordinal,source.sha256,attemptId,blob.sha256);
+            recordScriptObjectRevisions(this.db,projectId,ordinal,assigned);
             if(decision)this.recordCreativeDecision(projectId,decision,"N@"+ordinal);
             return {ref:"N@"+ordinal,sha256:blob.sha256,approved:false as const};
         }
@@ -302,6 +305,18 @@ export class DomainStore {
         const source=this.readScriptSource(projectId,canvasId);
         if(!source||source.sha256!==row.source_sha)throw Error("candidate source mismatch");
         return {ref,attemptId:String(row.attempt_id),sha256:String(row.sha256),approved:false as const,candidate:validateScriptCandidate(source,JSON.parse(this.blobs.read({sha256:String(row.sha256),bytes:Number(row.bytes)}).toString("utf8")))};
+    }
+    listScriptObjectRevisions(projectId:string,canvasId:string){
+        this.binding(projectId,canvasId);
+        return listScriptObjectRevisions(this.db,projectId);
+    }
+    readScriptObjectRevision(projectId:string,canvasId:string,ref:string){
+        this.binding(projectId,canvasId);
+        const revision=readScriptObjectRevision(this.db,projectId,ref);
+        if(!revision)return null;
+        const snapshot=this.readScriptCandidate(projectId,canvasId,revision.snapshotRef);
+        if(!snapshot)throw Error("script object snapshot missing");
+        return {...revision,body:verifyScriptObjectRevision(revision,snapshot.candidate)};
     }
     listCreativeDecisions(projectId:string,canvasId:string){
         this.binding(projectId,canvasId);

@@ -84,7 +84,7 @@ test("E1c V12 migration, Markdown authority, exact version and role/project boun
       assert.ok(catalog.entries.every(e=>!("body" in e)));
     }finally{store.close();}
     const checked=new DatabaseSync(join(root,"domain.sqlite"),{readOnly:true});
-    assert.equal(checked.prepare("PRAGMA user_version").get()?.user_version,17);
+    assert.equal(checked.prepare("PRAGMA user_version").get()?.user_version,18);
     assert.deepEqual(checked.prepare("SELECT * FROM script_sources").all(),before);
     assert.deepEqual(checked.prepare("PRAGMA foreign_key_check").all(),[]);checked.close();
     store=new DomainStore(root,{readOnly:true});
@@ -197,4 +197,34 @@ test("D4 work and candidates share durable versioned documents without changing 
    assert.deepEqual(store.readKnowledge("story","canvas",one.ref),one);
   }finally{store.close();}
  }finally{rmSync(root,{recursive:true,force:true});}
+});
+
+test("independent script revisions preserve unchanged objects, exact history and removal",async()=>{
+ const {scriptObjectRevisionSchema,recordScriptObjectRevisions,readScriptObjectRevision,verifyScriptObjectRevision}=await import("./script-object-revisions.js");
+ const {assignScriptIdentities}=await import("./professional-identities.js");
+ const db=new DatabaseSync(":memory:");
+ try{
+  db.exec("PRAGMA foreign_keys=ON; CREATE TABLE script_candidates(project_id TEXT,ordinal INTEGER,PRIMARY KEY(project_id,ordinal)); INSERT INTO script_candidates VALUES ('a',1),('a',2),('a',3),('a',4),('b',1);"+scriptObjectRevisionSchema);
+  const original=validateScriptCandidate(source,candidate());
+  const aliases=JSON.parse(JSON.stringify(original).replaceAll('"C1"','"NewC1"').replaceAll('"SC1"','"NewSC1"').replaceAll('"E1"','"NewE1"').replaceAll('"G1"','"NewG1"'));
+  const first=assignScriptIdentities(aliases,null,()=>1);
+  const one=recordScriptObjectRevisions(db,"a",1,first);
+  assert.equal(one.find(x=>x.objectRef==="SC1")?.ref,"SC1.v1");
+  const changed=structuredClone(first);changed.scenes[0].turn="新的转折";
+  const two=recordScriptObjectRevisions(db,"a",2,changed);
+  assert.equal(two.find(x=>x.objectRef==="SC1")?.ref,"SC1.v2");
+  assert.equal(two.find(x=>x.objectRef==="CH1")?.ref,"CH1.v1");
+  assert.equal(two.find(x=>x.objectRef==="EV1")?.ref,"EV1.v1");
+  assert.equal(two.find(x=>x.objectRef==="N")?.ref,"N.v1");
+  assert.deepEqual(recordScriptObjectRevisions(db,"a",3,changed),two);
+  assert.deepEqual(verifyScriptObjectRevision(readScriptObjectRevision(db,"a","SC1.v1")!,first),{kind:"scene",object:first.scenes[0]});
+  assert.throws(()=>verifyScriptObjectRevision(readScriptObjectRevision(db,"a","SC1.v1")!,changed),/integrity/);
+  const removed=structuredClone(changed);removed.gaps=[];
+  const four=recordScriptObjectRevisions(db,"a",4,removed);
+  assert.equal(four.find(x=>x.objectRef==="GP1")?.status,"removed");
+  assert.equal(verifyScriptObjectRevision(readScriptObjectRevision(db,"a","GP1.v2")!,removed),null);
+  assert.notEqual(verifyScriptObjectRevision(readScriptObjectRevision(db,"a","GP1.v1")!,first),null);
+  assert.equal(readScriptObjectRevision(db,"b","SC1.v1"),null);
+  assert.deepEqual(db.prepare("PRAGMA foreign_key_check").all(),[]);
+ }finally{db.close();}
 });
