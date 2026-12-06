@@ -10,3 +10,8 @@ export function internalKnowledgeRef(ref:string):string{
     return ref.replace(/^(MD|WK|CP)([1-9][0-9]*)\.v([1-9][0-9]*)$/,"$1-$2@$3").replace(/^CD([1-9][0-9]*)$/,"CD-$1");
 }
 export const publicVersionPattern=/^(?:S\.v1|(?:N|(?:CH|SC|EV|RV|GP|AN|MD|WK|CP)[1-9][0-9]*)\.v[1-9][0-9]*)$/;
+
+export function nodeTalkIdentity(ref:string):string|undefined{
+    const value=publicKnowledgeRef(ref);
+    return publicVersionPattern.test(value)?value.replace(/\.v[1-9][0-9]*$/,""):undefined;
+}

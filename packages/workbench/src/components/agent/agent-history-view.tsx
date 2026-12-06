@@ -28,7 +28,7 @@ export function AgentHistoryView() {
     const pending=useProfessionalAgentStore(s=>s.pending);
     const busy = useAgentStore((state) => Boolean(state.runningThreadId));
     const panelOpen = useAgentStore((state) => state.panelOpen);
-    const items = threads.filter((thread) => thread.projectId === projectId).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+    const items = threads.filter((thread) => thread.projectId === projectId&&!agents.some(a=>a.threadId===thread.id&&a.nodeTalk)).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
     if (confirmation && (!panelOpen || !items.some((thread) => thread.id === confirmation.id))) setConfirmation(null);
     return (
         <div ref={list} className="min-h-0 flex-1 overflow-y-auto p-3">

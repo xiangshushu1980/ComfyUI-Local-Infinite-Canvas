@@ -1,4 +1,4 @@
-import {publicKnowledgeRef,internalKnowledgeRef} from "@infinite-canvas/shared/professional-ref";
+import {publicKnowledgeRef,internalKnowledgeRef,nodeTalkIdentity} from "@infinite-canvas/shared/professional-ref";
 // Canvas activity view of the native managed conversation host. No duplicate chat persistence.
 import { create } from "zustand";
 import { useAgentStore } from "./use-agent-store";
@@ -12,7 +12,7 @@ export const professionalAgentRoles={
     director:{title:"导演 Agent",color:"#9f7aea"},
 } as const;
 export type ProfessionalAgent={
-    projectId:string;threadId:string;runId:string;role:ProfessionalRole;parentThreadId?:string;inheritanceStatus?:"same"|"advanced"|"edited"|"unknown";
+    projectId:string;threadId:string;runId:string;role:ProfessionalRole;parentThreadId?:string;inheritanceStatus?:"same"|"advanced"|"edited"|"unknown";nodeTalk?:{identity:string;initialRef:string;prefixItems:number};
     title?:string;archived?:boolean;model:string;groupId:string;status:"idle"|"running"|"completed"|"failed"|"interrupted";
     knowledgeVersion?:string;canStop?:boolean;responsibilities?:{ref:string;label:string;target:string}[];operationStatus?:"working";operationTargets?:string[];focusTarget?:string;activity?:string;error?:string;liveItems?:AgentChatItem[];startedAt:number;finishedAt?:number;
 };
@@ -67,18 +67,19 @@ export async function openProfessionalAgent(agent:ProfessionalAgent){
     useAgentChatStore.getState().selectThread(agent.projectId,agent.threadId);
     const ui=useAgentStore.getState();
     ui.setAgentState({activeTab:"chat"});ui.openPanel();
+    window.dispatchEvent(new CustomEvent("canvas-lab:professional-active",{detail:{projectId:agent.projectId,threadId:agent.threadId}}));
 }
-export async function spawnProfessionalAgent(projectId:string,role:ProfessionalRole,parentThreadId?:string){
+export async function spawnProfessionalAgent(projectId:string,role:ProfessionalRole,parentThreadId?:string,options?:{nodeRef?:string;open?:boolean}){
     const current=store.getState();if(current.projectId!==projectId)return;
-    const pending=parentThreadId??role;
+    const pending=options?.nodeRef?"node:"+nodeTalkIdentity(options.nodeRef):parentThreadId??role;
     if(current.pending.includes(pending))return;
     store.setState({pending:[...current.pending,pending],error:""});
     try{
         await useCanvasStore.getState().flush(projectId);
         const selected=decodeGroupModel(useConfigStore.getState().config.textModel);
-        const agent=await request<ProfessionalAgent>(base+"/spawn",{projectId,role,parentThreadId,...(selected&&["gpt-6-luna","gpt-6.1-terra"].includes(selected.model)?selected:{})});
+        const agent=await request<ProfessionalAgent>(base+"/spawn",{projectId,role,parentThreadId,...(options?.nodeRef?{nodeRef:options.nodeRef}:{}),...(selected&&["gpt-6-luna","gpt-6.1-terra"].includes(selected.model)?selected:{})});
         await refreshProfessionalAgents(projectId);
-        await openProfessionalAgent(agent);
+        if(options?.open!==false)await openProfessionalAgent(agent);
         return agent;
     }catch(error){if(store.getState().projectId===projectId)store.setState({error:error instanceof Error?error.message:"创建 Agent 未确认"});throw error;}
     finally{if(store.getState().projectId===projectId)store.setState(s=>({pending:s.pending.filter(x=>x!==pending)}));}
@@ -109,7 +110,7 @@ export async function switchProfessionalBranch(agent:ProfessionalAgent,updatedAt
     }finally{if(store.getState().projectId===agent.projectId)store.setState(s=>({pending:s.pending.filter(x=>x!==agent.threadId)}));}
 }
 
-export async function manageProfessionalConversation(agent:ProfessionalAgent,action:"replace"|"delete"){
+export async function manageProfessionalConversation(agent:ProfessionalAgent,action:"replace"|"delete",options?:{open?:boolean}){
     const current=store.getState();if(current.projectId!==agent.projectId||current.pending.includes(agent.threadId))return;
     store.setState({pending:[...current.pending,agent.threadId],error:""});
     try{
@@ -117,8 +118,8 @@ export async function manageProfessionalConversation(agent:ProfessionalAgent,act
         const result=await request<ProfessionalAgent|null>(base+"/manage",{projectId:agent.projectId,threadId:agent.threadId,expectedRunId:agent.runId,action});
         await refreshProfessionalAgents(agent.projectId);
         await refreshManagedChat(agent.projectId,agent.threadId);
-        if(result)await openProfessionalAgent(result);
-        else if(store.getState().projectId===agent.projectId)useAgentStore.getState().setAgentState({activeTab:"history"});
+        if(result&&options?.open!==false)await openProfessionalAgent(result);
+        else if(!result&&options?.open!==false&&store.getState().projectId===agent.projectId)useAgentStore.getState().setAgentState({activeTab:"history"});
         return result;
     }catch(error){if(store.getState().projectId===agent.projectId)store.setState({error:error instanceof Error?error.message:"会话管理未确认"});throw error;}
     finally{if(store.getState().projectId===agent.projectId)store.setState(s=>({pending:s.pending.filter(x=>x!==agent.threadId)}));}
@@ -158,4 +159,26 @@ export async function openNodeQuestion(projectId:string,refs:string[],intent?:"a
  writeProfessionalDraft(projectId,main.threadId,draft);
  await openProfessionalAgent(main);
  window.dispatchEvent(new CustomEvent("canvas-lab:professional-draft",{detail:{projectId,threadId:main.threadId,text:draft}}));
+}
+
+export async function ensureNodeTalk(projectId:string,ref:string){
+    const identity=nodeTalkIdentity(ref);
+    if(!identity)throw Error("节点尚无独立业务版本，请先生成新的剧本分析");
+    const existing=store.getState().agents.find(a=>a.role==="script"&&!a.archived&&a.nodeTalk?.identity===identity);
+    if(existing)return existing;
+    let main=store.getState().agents.find(a=>a.role==="script"&&!a.parentThreadId&&!a.archived);
+    if(!main)main=await spawnProfessionalAgent(projectId,"script",undefined,{open:false});
+    if(!main)throw Error("主会话未确认");
+    return spawnProfessionalAgent(projectId,"script",main.threadId,{nodeRef:ref,open:false});
+}
+export async function appendActiveProfessionalReference(projectId:string,ref:string,overrideThreadId?:string){
+    if(store.getState().projectId!==projectId)return;
+    const threadId=overrideThreadId??useAgentChatStore.getState().activeThreadIds[projectId];
+    const active=store.getState().agents.find(a=>a.threadId===threadId&&!a.archived);
+    if(!active)throw Error("请先激活一个专业对话");
+    const existing=readProfessionalDraft(projectId,threadId),token="@"+publicKnowledgeRef(ref);
+    const draft=existing.split(/\s+/).includes(token)?existing:existing+(existing&&!/\s$/.test(existing)?" ":"")+token+" ";
+    writeProfessionalDraft(projectId,threadId,draft);
+    if(!active.nodeTalk)await openProfessionalAgent(active);
+    window.dispatchEvent(new CustomEvent("canvas-lab:professional-draft",{detail:{projectId,threadId,text:draft}}));
 }

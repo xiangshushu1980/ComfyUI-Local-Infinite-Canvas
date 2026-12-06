@@ -28,7 +28,7 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         chapters:[{ref:"NewC1",title:"fixture",function:"fixture",scenes:["NewS1"]}],
         scenes:[{ref:"NewS1",chapter:"NewC1",title:"fixture",location:"fixture",seconds:10,goal:"fixture",conflict:"fixture",turn:"fixture",inState:"fixture",outState:"fixture",continuity:"fixture",evidence:[{quote:text,start:0,end:text.length}]}],
         events:[{ref:"NewE1",kind:"fact",text:"fixture",scene:"NewS1",causes:[],evidence:[{quote:text,start:0,end:text.length}]}],reveal:[],gaps:[],analysis:[]};
-    let phase:"formal"|"missing"|"revision"|"noop"|"markdown"|"side"|"stop"|"resume"|"work"|"preference"|"adopt"|"adopt-patch"="formal",step=0,requests=0,connected=false;
+    let phase:"formal"|"missing"|"revision"|"noop"|"markdown"|"side"|"stop"|"resume"|"work"|"preference"|"adopt"|"adopt-patch"|"node"="formal",step=0,requests=0,connected=false;
     let runs:DirectorTextRuns|undefined,service:DirectorRuntime|undefined;
     const presentCalls:unknown[]=[];
     const payloads:any[]=[];
@@ -253,6 +253,43 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         assert.equal(service.recycleProfessionalWork("CP-2@2","restore").status,"restored");
         assert.equal((service.readKnowledge("CP-2@1") as any).decisionRef,"CD-2");
         assert.equal((service.readKnowledge("CP-2@2") as any).decisionRef,undefined);
+
+        // D5 Node Talk is a durable, independent fork keyed by business identity.
+        phase="node";step=0;
+        const currentObject=service.listScriptObjectRevisions().find(x=>x.objectRef==="N")!;
+        const node=await runs.spawn({projectId:canvasId,role:"script",parentThreadId:threadId,nodeRef:currentObject.ref});
+        assert.equal(node.nodeTalk?.identity,"N");
+        const mainBefore=(await storage.read<ArchiveThread>("chats",threadId))!.value!;
+        const childBefore=(await storage.read<ArchiveThread>("chats",node.threadId))!.value!;
+        assert.deepEqual(childBefore.contextMessages,mainBefore.contextMessages);
+        assert.equal(node.nodeTalk?.prefixItems,mainBefore.items.length);
+        assert.equal((await runs.listAgents(canvasId)).find(a=>a.threadId===node.threadId)?.inheritanceStatus,"same");
+        const reused=await runs.spawn({projectId:canvasId,role:"script",parentThreadId:threadId,nodeRef:"N.v1"});
+        assert.equal(reused.threadId,node.threadId);
+        await runs.chat({projectId:canvasId,threadId:node.threadId,prompt:"@"+currentObject.ref+"\n解释主题"});
+        await until(async()=>{const r=await runs!.read(canvasId,node.threadId);return r.status!=="running"?r:undefined;});
+        assert.equal((await runs.read(canvasId,node.threadId)).nodeTalk?.identity,"N");
+        const nodeSaved=(await storage.read<ArchiveThread>("chats",node.threadId))!.value!;
+        assert.deepEqual((await storage.read<ArchiveThread>("chats",threadId))!.value!,mainBefore);
+        await runs.chat({projectId:canvasId,threadId,prompt:"继续讨论主线"});
+        await until(async()=>{const r=await runs!.read(canvasId,threadId);return r.status!=="running"?r:undefined;});
+        assert.equal((await runs.listAgents(canvasId)).find(a=>a.threadId===node.threadId)?.inheritanceStatus,"advanced");
+        const currentMain=await runs.read(canvasId,threadId);
+        const latestMain=(await storage.read<ArchiveThread>("chats",threadId))!.value!;
+        const editItem=latestMain.items.find(i=>i.role==="user"&&i.text==="B不错")!;
+        await runs.chat({projectId:canvasId,threadId,prompt:"不采用，继续探索",expectedRunId:currentMain.runId,edit:{itemId:editItem.id,updatedAt:latestMain.updatedAt}});
+        await until(async()=>{const r=await runs!.read(canvasId,threadId);return r.status!=="running"?r:undefined;});
+        assert.equal((await runs.listAgents(canvasId)).find(a=>a.threadId===node.threadId)?.inheritanceStatus,"edited");
+        assert.deepEqual((await storage.read<ArchiveThread>("chats",node.threadId))!.value!,nodeSaved);
+        const forked=await runs.spawn({projectId:canvasId,role:"script",parentThreadId:threadId,nodeRef:"SC2.v1"});
+        assert.equal((await runs.listAgents(canvasId)).find(a=>a.threadId===forked.threadId)?.inheritanceStatus,"same");
+        const unchanged=service.knowledgeCatalog();
+        await runs.manage({projectId:canvasId,threadId:node.threadId,expectedRunId:(await runs.read(canvasId,node.threadId)).runId,action:"delete"});
+        const recreated=await runs.spawn({projectId:canvasId,role:"script",parentThreadId:threadId,nodeRef:currentObject.ref});
+        assert.notEqual(recreated.threadId,node.threadId);
+        assert.equal((await runs.listAgents(canvasId)).find(a=>a.threadId===recreated.threadId)?.inheritanceStatus,"same");
+        assert.deepEqual(service.knowledgeCatalog(),unchanged);
+
 
 
 

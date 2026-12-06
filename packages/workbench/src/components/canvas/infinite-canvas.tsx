@@ -30,6 +30,7 @@ export function InfiniteCanvas({ containerRef, viewport, tool, backgroundMode = 
         initialY: 0,
         hasMoved: false,
         startedOnBackground: false,
+        middleNodeId: undefined as string|undefined,
     });
     const scaleRef = useRef(viewport.k);
     const frameRef = useRef<number | null>(null);
@@ -134,6 +135,7 @@ export function InfiniteCanvas({ containerRef, viewport, tool, backgroundMode = 
                 initialY: viewport.y,
                 hasMoved: false,
                 startedOnBackground: isBackgroundClick,
+                middleNodeId:event.button===1?target.closest("[data-node-id]")?.getAttribute("data-node-id")??undefined:undefined,
             };
             setIsPanning(true);
             document.body.style.cursor = "grabbing";
@@ -163,6 +165,7 @@ export function InfiniteCanvas({ containerRef, viewport, tool, backgroundMode = 
                 panState.current.hasMoved = true;
             }
 
+            if(!panState.current.hasMoved)return;
             nextViewportRef.current = {
                 x: panState.current.initialX + dx,
                 y: panState.current.initialY + dy,
@@ -175,10 +178,13 @@ export function InfiniteCanvas({ containerRef, viewport, tool, backgroundMode = 
             });
         };
 
-        const handlePointerUp = () => {
+        const handlePointerUp = (event:PointerEvent) => {
             if (!panState.current.isPanning) return;
 
-            if (!panState.current.hasMoved && panState.current.startedOnBackground) {
+            if(event.type==="pointerup"&&!panState.current.hasMoved&&panState.current.middleNodeId){
+                window.dispatchEvent(new CustomEvent("canvas-lab:professional-middle-reference",{detail:{nodeId:panState.current.middleNodeId}}));
+            }
+            if (event.type==="pointerup"&&!panState.current.hasMoved && panState.current.startedOnBackground) {
                 onCanvasDeselect?.();
             }
             panState.current.isPanning = false;
