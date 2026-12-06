@@ -67,6 +67,7 @@ export function buildGenerationConfig(config: AiConfig, node: ReadonlyCanvasNode
         audioSpeed: node?.metadata?.audioSpeed || config.audioSpeed || defaultConfig.audioSpeed,
         audioInstructions: node?.metadata?.audioInstructions ?? config.audioInstructions ?? defaultConfig.audioInstructions,
         audioStability: node?.metadata?.audioStability ?? config.audioStability,
+        audioDialogueSpeakers: node?.metadata?.audioDialogueSpeakers ?? config.audioDialogueSpeakers,
         count: String(node?.metadata?.count || (mode === "image" ? config.canvasImageCount || config.count : config.count) || defaultConfig.count),
     };
 }

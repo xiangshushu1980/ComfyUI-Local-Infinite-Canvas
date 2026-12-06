@@ -31,6 +31,7 @@ const options = {
 };
 
 type Input = {
+    prompt?: string;
     model?: string;
     images?: string[];
     videos?: string[];
@@ -151,12 +152,26 @@ const fixtures: Fixture[] = [
             name: "v4 情绪标签、稳定性、音色 ID 和二进制 MP3",
             input: { model: "eleven_v4", options: { voice: "JBFqnCBsd6RMkjVDRZzb", instructions: "sadly", stability: "0.5" } },
             steps: [{
-                method: "POST", url: "/v1/text-to-speech/JBFqnCBsd6RMkjVDRZzb?output_format=mp3_44100_128",
+                method: "POST", url: "/v1/text-to-dialogue?output_format=mp3_44100_128",
                 headers: { "xi-api-key": "test-key", "Content-Type": "application/json", Accept: "audio/mpeg" },
-                data: { text: "[sadly] 测试提示词", model_id: "eleven_v4", voice_settings: { stability: 0.5 } },
+                data: { inputs: [{ text: "[sadly] 测试提示词", voice_id: "JBFqnCBsd6RMkjVDRZzb" }], model_id: "eleven_v4", settings: { stability: 0.5 } },
                 responseType: "blob", response: audioBlob,
             }],
             result: audioBlob,
+        }, {
+            name: "v3 多人对白按顺序分配音色",
+            input: { model: "eleven_v3", prompt: "A: [whispers] 你来了。\nB：我来晚了。\nA: 好。", options: { dialogueSpeakers: JSON.stringify(["JBFqnCBsd6RMkjVDRZzb", "Aw4FAjKCGjjNkVhN1Xmq"]), stability: "0.5" } },
+            steps: [{
+                method: "POST", url: "/v1/text-to-dialogue?output_format=mp3_44100_128",
+                headers: { "xi-api-key": "test-key", "Content-Type": "application/json", Accept: "audio/mpeg" },
+                data: { inputs: [{ text: "[whispers] 你来了。", voice_id: "JBFqnCBsd6RMkjVDRZzb" }, { text: "我来晚了。", voice_id: "Aw4FAjKCGjjNkVhN1Xmq" }, { text: "好。", voice_id: "JBFqnCBsd6RMkjVDRZzb" }], model_id: "eleven_v3", settings: { stability: 0.5 } },
+                responseType: "blob", response: audioBlob,
+            }],
+            result: audioBlob,
+        }, {
+            name: "未设置说话人时不发出请求",
+            input: { model: "eleven_v3", prompt: "C: test", options: { dialogueSpeakers: JSON.stringify(["JBFqnCBsd6RMkjVDRZzb", "Aw4FAjKCGjjNkVhN1Xmq"]) } },
+            steps: [], error: /未配置/,
         }, {
             name: "v2 语速限制、不发送标签",
             input: { model: "eleven_multilingual_v2", options: { voice: "JBFqnCBsd6RMkjVDRZzb", speed: "2", instructions: "sadly", stability: "0.5" } },

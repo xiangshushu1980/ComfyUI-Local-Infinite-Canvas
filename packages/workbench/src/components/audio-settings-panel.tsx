@@ -1,3 +1,4 @@
+import { ElevenLabsVoiceDesign } from "./elevenlabs-voice-design";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { normalizeAudioFormatValue, normalizeAudioSpeedValue, normalizeAudioVoiceValue } from "@workbench/lib/audio-generation";
@@ -5,7 +6,7 @@ import { normalizeGenerationOptions, visibleOptions } from "@workbench/lib/gener
 import { type CanvasTheme } from "@workbench/lib/canvas-theme";
 import { findGroupModel, channelWrites, type AiConfig } from "@workbench/stores/use-config-store";
 
-type AudioSettingKey = "audioVoice" | "audioFormat" | "audioSpeed" | "audioInstructions" | "audioStability";
+type AudioSettingKey = "audioVoice" | "audioFormat" | "audioSpeed" | "audioInstructions" | "audioStability" | "audioDialogueSpeakers";
 
 type AudioSettingsPanelProps = {
     config: AiConfig;
@@ -128,15 +129,32 @@ function ElevenLabsSettings({ config, onConfigChange, theme, groupId, model, cla
     }, [groupId, refresh]);
     const selected = voices.find(v => v.id === config.audioVoice);
     const expressive = model === "eleven_v4" || model === "eleven_v3";
+    const dialogue = expressive && Boolean(config.audioDialogueSpeakers);
+    let speakers: string[] = ["", ""];
+    if (dialogue) {
+        try { const parsed = JSON.parse(config.audioDialogueSpeakers!); if (Array.isArray(parsed) && parsed.length >= 2 && parsed.length <= 10 && parsed.every(s => typeof s === "string")) speakers = parsed; } catch { /* repair via selector */ }
+    }
+    const changeSpeakers = (next: string[]) => onConfigChange("audioDialogueSpeakers", JSON.stringify(next));
     return <div className={className} style={{ color: theme.node.text }}>
         <div className="flex items-center justify-between"><span className="font-semibold">ElevenLabs 音色</span><button type="button" onClick={() => setRefresh(n => n + 1)} disabled={loading} className="text-xs underline">{loading ? "读取中…" : "刷新"}</button></div>
         {error && <div className="text-xs text-red-500">{error}</div>}
+        {expressive && <div className="flex gap-2">
+            <OptionPill selected={!dialogue} theme={theme} onClick={() => onConfigChange("audioDialogueSpeakers", "")}>单人语音</OptionPill>
+            <OptionPill selected={dialogue} theme={theme} onClick={() => { if (!dialogue) changeSpeakers([selected?.id || "", ""]); }}>多人对白</OptionPill>
+        </div>}
+        {dialogue ? <SettingGroup title="说话人" color={theme.node.muted}>
+            {speakers.map((id, i) => <div key={i} className="flex items-center gap-2"><span className="w-5 text-sm font-medium">{String.fromCharCode(65+i)}</span><select aria-label={"说话人 " + String.fromCharCode(65+i)} className="min-w-0 flex-1 rounded-lg border bg-transparent p-2 text-sm" value={id} onChange={e => changeSpeakers(speakers.map((v,j) => i === j ? e.target.value : v))}><option value="">选择音色</option>{voices.map(v => <option key={v.id} value={v.id}>{v.name}</option>)}</select>{i === speakers.length-1 && i >= 2 && <button type="button" className="text-xs underline" onClick={() => changeSpeakers(speakers.slice(0,-1))}>移除</button>}</div>)}
+            {speakers.length < 10 && <button type="button" className="text-xs underline" onClick={() => changeSpeakers([...speakers, ""])}>+ 说话人</button>}
+            <p className="text-xs opacity-75">在节点对白文本中逐行输入，如 A: [whispers] 你来了。<br/>B: [sadly] 我来晚了。<br/>建议每次不超过 2000 字符。</p>
+        </SettingGroup> : <>
         <select aria-label="ElevenLabs 音色" className="w-full rounded-lg border bg-transparent p-2 text-sm" value={selected?.id || ""} onChange={e => { onConfigChange("audioVoice", e.target.value); }}>
             <option value="" disabled>选择账户音色</option>
             {voices.map(v => <option key={v.id} value={v.id}>{v.name}</option>)}
         </select>
         {selected?.description && <p className="text-xs opacity-70">{selected.description}</p>}
         {selected?.preview && <audio controls preload="none" src={selected.preview} className="w-full h-9" />}
+        </>}
+        <ElevenLabsVoiceDesign key={groupId} groupId={groupId} onSaved={id => { voiceCache.delete(groupId); setRefresh(n => n + 1); if (!dialogue) onConfigChange("audioVoice", id); }} />
         <SettingGroup title="稳定性 · MP3" color={theme.node.muted}>
             <div className="flex gap-1.5">{[["表现力","0"],["自然","0.5"],["稳定","1"]].map(([label, value]) => <OptionPill key={value} selected={(config.audioStability ?? "0.5") === value} theme={theme} onClick={() => onConfigChange("audioStability", value)}>{label}</OptionPill>)}</div>
         </SettingGroup>
@@ -144,7 +162,7 @@ function ElevenLabsSettings({ config, onConfigChange, theme, groupId, model, cla
             <input aria-label="语速" type="range" min={0.7} max={1.2} step={0.05} value={Math.min(1.2, Math.max(0.7, Number(config.audioSpeed) || 1))} onChange={e => onConfigChange("audioSpeed", e.target.value)} className="w-full" />
             <span className="text-xs">{Math.min(1.2, Math.max(0.7, Number(config.audioSpeed) || 1))}×</span>
         </SettingGroup>}
-        {expressive && <SettingGroup title="表演标签（置于对白开头）" color={theme.node.muted}>
+        {expressive && !dialogue && <SettingGroup title="表演标签（置于对白开头）" color={theme.node.muted}>
             <div className="flex flex-wrap gap-1.5">{[["自然",""],["悲伤","sadly"],["愤怒","angrily"],["紧张","nervously"],["低语","whispers"],["叹息","sighs"],["笑声","laughs"]].map(([label, tag]) => <OptionPill key={label} selected={config.audioInstructions === tag} theme={theme} onClick={() => onConfigChange("audioInstructions", tag)}>{label}</OptionPill>)}</div>
             <input aria-label="表演标签" placeholder="例如：sadly" value={config.audioInstructions || ""} onChange={e => onConfigChange("audioInstructions", e.target.value)} className="w-full rounded-lg border bg-transparent p-2 text-sm" />
             <p className="text-xs opacity-70">也可在对白中直接插入 [whispers] 等标签。</p>

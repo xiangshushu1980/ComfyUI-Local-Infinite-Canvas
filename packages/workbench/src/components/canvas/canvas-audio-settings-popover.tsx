@@ -9,7 +9,7 @@ import { canvasThemes } from "@workbench/lib/canvas-theme";
 import { useThemeStore } from "@workbench/stores/use-theme-store";
 import { findGroupModel, type AiConfig } from "@workbench/stores/use-config-store";
 
-export type CanvasAudioSettingKey = "audioVoice" | "audioFormat" | "audioSpeed" | "audioInstructions" | "audioStability";
+export type CanvasAudioSettingKey = "audioVoice" | "audioFormat" | "audioSpeed" | "audioInstructions" | "audioStability" | "audioDialogueSpeakers";
 
 type CanvasAudioSettingsPopoverProps = {
     config: AiConfig;

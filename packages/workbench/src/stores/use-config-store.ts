@@ -31,6 +31,7 @@ export type AiConfig = {
     audioSpeed: string;
     audioInstructions: string;
     audioStability?: string;
+    audioDialogueSpeakers?: string;
     videoSize: string;
     videoSeconds: string;
     vquality: string;

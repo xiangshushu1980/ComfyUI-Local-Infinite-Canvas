@@ -9,7 +9,7 @@ export async function requestAudioGeneration(config: AiConfig, prompt: string, o
     const requestConfig = resolveModelRequestConfig(config, config.model || config.audioModel);
     const result = await models.generateAudio({
         call: requestConfig, prompt,
-        options: { voice: config.audioVoice, format: requestConfig.scriptId === "elevenlabs-tts" ? "mp3" : config.audioFormat, speed: config.audioSpeed, instructions: config.audioInstructions, ...(requestConfig.scriptId === "elevenlabs-tts" && { stability: config.audioStability ?? "0.5" }) },
+        options: { voice: config.audioVoice, format: requestConfig.scriptId === "elevenlabs-tts" ? "mp3" : config.audioFormat, speed: config.audioSpeed, instructions: config.audioInstructions, ...(requestConfig.scriptId === "elevenlabs-tts" && { stability: config.audioStability ?? "0.5", dialogueSpeakers: config.audioDialogueSpeakers }) },
     }, options);
     return typeof result === "string" || result.type.startsWith("audio/") ? result : new Blob([result], { type: audioMimeType(config.audioFormat) });
 }

@@ -55,6 +55,7 @@ function generationFlowOps(input: Record<string, unknown>, state: CanvasSnapshot
         audioSpeed: input.audioSpeed,
         audioInstructions: input.audioInstructions,
         audioStability: input.audioStability,
+        audioDialogueSpeakers: input.audioDialogueSpeakers,
     });
     return [
         { type: "add_node", id, nodeType: mode, title: input.title || generationTitle(mode), metadata,

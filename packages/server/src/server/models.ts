@@ -120,6 +120,29 @@ export function mountModels(app: Express, storage: FsStorage, tasks: ModelTasks)
             res.set("Cache-Control", "no-store").json({ voices });
         } catch { if (!res.headersSent) res.status(502).json({ error: "ElevenLabs 音色读取失败，请检查密钥和网络" }); }
     });
+    app.post("/api/channels/elevenlabs/design", async (req, res) => {
+        const schema = z.discriminatedUnion("action", [
+            z.object({ action: z.literal("preview"), groupId: z.string(), description: z.string().trim().min(20).max(1000), text: z.string().trim().min(100).max(1000).optional(), model: z.enum(["eleven_ttv_v3", "eleven_multilingual_ttv_v2"]) }),
+            z.object({ action: z.literal("save"), groupId: z.string(), description: z.string().trim().min(20).max(1000), name: z.string().trim().min(1).max(100), generatedId: z.string().min(1).max(200) }),
+        ]);
+        const input = schema.safeParse(req.body);
+        if (!input.success) return void res.status(400).json({ error: "音色设计参数不符合要求" });
+        try {
+            const data = input.data;
+            const { channel, group } = await findChannelGroup(storage, data.groupId);
+            if (channel.baseUrl.replace(/\/+$/, "") !== "https://api.elevenlabs.io" || !group.apiKey) return void res.status(400).json({ error: "请先配置 ElevenLabs API Key" });
+            const preview = data.action === "preview";
+            const endpoint = preview ? "/v1/text-to-voice/design?output_format=mp3_44100_128" : "/v1/text-to-voice";
+            const body = data.action === "preview" ? { voice_description: data.description, model_id: data.model, ...(data.text ? { text: data.text } : { auto_generate_text: true }) } : { voice_name: data.name, voice_description: data.description, generated_voice_id: data.generatedId };
+            const response = await fetch("https://api.elevenlabs.io" + endpoint, { method: "POST", headers: { "xi-api-key": group.apiKey, "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.any([requestSignal(res), AbortSignal.timeout(120000)]) });
+            const result = await response.json();
+            if (!response.ok) {
+                const detail = result.detail;
+                return void res.status(response.status).json({ error: "ElevenLabs (" + response.status + ") " + String(detail?.message || detail?.status || "请求失败").slice(0, 500) });
+            }
+            res.set("Cache-Control", "no-store").json(preview ? { previews: (result.previews ?? []).map((p: { generated_voice_id: string; audio_base_64: string; media_type: string }) => ({ id: p.generated_voice_id, audio: p.audio_base_64, mime: p.media_type })), text: result.text } : { voice: { id: result.voice_id, name: result.name || (data.action === "save" ? data.name : ""), preview: result.preview_url, description: result.description } });
+        } catch { if (!res.headersSent) res.status(502).json({ error: "ElevenLabs 音色设计失败，请检查连接和权限" }); }
+    });
     app.post("/api/channels/models", async (req, res) => {
         const input = z.object({ groupId: z.string(), format: z.enum(["openai", "gemini"]) }).safeParse(req.body);
         if (!input.success) return void res.sendStatus(400);
