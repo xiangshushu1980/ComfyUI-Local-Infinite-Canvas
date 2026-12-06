@@ -1,6 +1,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
+import {DatabaseSync} from "node:sqlite";
 import {createServer,type Server} from "node:http";
 import {once} from "node:events";
 import {mkdtemp,rm} from "node:fs/promises";
@@ -12,11 +13,12 @@ import {DirectorTextRuns,professionalMainThreadId} from "./director-text.js";
 import {professionalSkillFiles} from "./professional-skill-files.js";
 import {mountDirectorText} from "../server/director-text.js";
 import {DirectorRuntime} from "../../../ai-director/src/director-service/runtime.js";
+import {ProjectBlobStore} from "../../../ai-director/src/director-domain/store.js";
 import {nativeScriptStageExecutor,nativeStageProfiles} from "../../../ai-director/src/director-service/professional-text.js";
 const sha=(s:string)=>createHash("sha256").update(s).digest("hex");
 async function listen(s:Server){s.listen(0,"127.0.0.1");await once(s,"listening");return "http://127.0.0.1:"+(s.address() as {port:number}).port;}
 async function close(s:Server){s.closeAllConnections();await new Promise<void>(r=>s.close(()=>r()));}
-test("WAR174 I3d native host bounded retry, resumable draft and exact receipt across host and Coordinator restart",async()=>{
+for(const failure of ["lost-response","atomic-publish","source-cas","parent-cas"] as const)test("WAR174 I3d/I3e native host retry and restart: "+failure,async()=>{
     const root=await mkdtemp(join(tmpdir(),"war174-stage-host-"));
     let storage=await FsStorage.open(join(root,"host"));
     const canvasId="stage-host",projectId="stage-story",groupId="fixture",text="甲开门。",tail="秘密尾部。";
@@ -45,6 +47,7 @@ test("WAR174 I3d native host bounded retry, resumable draft and exact receipt ac
             assert.ok(stage,JSON.stringify(payload).slice(0,500));assert.ok(actions[stage]);
             const index=counts[stage]??0;counts[stage]=index+1;
             if(index===0)initialRequests[stage]=payload;
+            if(stage==="T2"&&actions.T2.length===4&&index===2)assert.match(String(payload.input?.filter((x:any)=>x.type==="function_call_output").at(-1)?.output),/undeclared prior object impact/);
             assert.ok(index<actions[stage].length,stage+" unexpected call");
             const a=actions[stage][index],id=++seq;
             res.writeHead(200,{"content-type":"text/event-stream","cache-control":"no-cache"});
@@ -124,24 +127,63 @@ test("WAR174 I3d native host bounded retry, resumable draft and exact receipt ac
             [{key:"C3",kind:"analytical",title:"三",start:source.text.length,end:source.text.length+third.length}]);
         const ch2={ref:"NewC2.Ch",title:"二",scenes:["NewC2.Sc"]};
         const sc2={ref:"NewC2.Sc",chapter:ch2.ref,title:"二场",location:"未知",details:{mentions:[],perspectives:[]},evidence:[{quote:tail}]};
-        const impact=[{object:"N",action:"reviewed",reason:"global reviewed",evidence:[{start:text.length,end:source.text.length}]}];
+        const priorScene=n.candidate.scenes[0];
+        const revisedScene={...priorScene,title:"前章场次经后章复核",evidence:[{quote:text}]};
+        const updatedOverall={...n.candidate.overall,theme:"跨章修订"};
+        const impact=[{object:"N",action:"changed",reason:"global revised",evidence:[{start:text.length,end:source.text.length}]},
+            {object:priorScene.ref,action:"changed",reason:"later chapter evidence",evidence:[{start:text.length,end:source.text.length}]}];
         const doc2=(ref:string,target:string)=>({...doc(ref,target),evidence:[{quote:tail}]});
         actions.T1=[{name:"stage_read_range",args:{chapterKey:"C3",start:source.text.length,end:next.text.length}},
             {name:"stage_read_range",args:{chapterKey:"C2",start:text.length,end:source.text.length}},
             {name:"stage_submit",args:{candidate:{chapters:[ch2]},finalize:false}},
             {name:"stage_submit",args:{candidate:{scenes:[sc2]},summary:"chapter two",dispositions:[{start:text.length,end:source.text.length,status:"analyzed"}],finalize:true}},null];
         actions.T2=[{name:"stage_read_parent",args:{collection:"chapters"}},
+            {name:"stage_submit",args:{candidate:{overall:updatedOverall,scenes:[revisedScene]},summary:"missing impact rejected",impacts:impact.slice(0,1),finalize:true}},
             {name:"stage_submit",args:{summary:"integrated two",impacts:impact,finalize:true}},null];
         actions.T4=[{name:"stage_read_draft",args:{}},{name:"stage_submit",args:{candidate:{chapters:[{...ch2,functionRef:"NewC2.A1"}],scenes:[{...sc2,functionRef:"NewC2.A2"}],analysis:[doc2("NewC2.A1",ch2.ref),doc2("NewC2.A2",sc2.ref)]},summary:"deepened two",finalize:true}},null];
         for(const k of Object.keys(counts))delete counts[k];
-        cut=true;
-        service.startScriptStages({commandId:"stage-second",groupId,model:"gpt-6-luna",sourceSha:next.sha256,expectedKnowledge:"N@1",targetThrough:2,contractSha:sha("fixture"),...profiles,maxAttemptsPerStage:2});
+        const second={commandId:"stage-second",groupId,model:"gpt-6-luna" as const,sourceSha:next.sha256,expectedKnowledge:"N@1",targetThrough:2,contractSha:sha("fixture"),...profiles,maxAttemptsPerStage:2};
+        assert.throws(()=>service!.startScriptStages({...second,sourceSha:source.sha256}),/stale stage source or parent/);
+        assert.throws(()=>service!.startScriptStages({...second,expectedKnowledge:null}),/stale stage source or parent/);
+        const dbPath=join(root,"story","domain.sqlite");
+        const tables=["script_sources","script_source_directories","script_candidates","script_object_revisions","knowledge_document_versions","knowledge_document_commands","professional_identity_counters"];
+        const rows=()=>{const db=new DatabaseSync(dbPath,{readOnly:true});try{return tables.map(t=>db.prepare("SELECT * FROM "+t+" ORDER BY rowid").all());}finally{db.close();}};
+        const before=rows();
+        if(failure==="atomic-publish"){
+            const db=new DatabaseSync(dbPath);try{db.exec("CREATE TRIGGER test_fail_revision BEFORE INSERT ON script_object_revisions WHEN NEW.snapshot_ordinal=2 BEGIN SELECT RAISE(ABORT,'injected final object revision failure'); END");}finally{db.close();}
+        }else if(failure==="lost-response")cut=true;
+        else{
+            // Inject a competing head change *inside* the receipt transaction after
+            // applicable was computed. The final dual CAS must still abort it.
+            const db=new DatabaseSync(dbPath);
+            const when="WHEN NEW.applicable=1 AND NEW.state='success' AND EXISTS (SELECT 1 FROM tasks t WHERE t.id=NEW.task_id AND t.task_key='T4')";
+            try{
+                if(failure==="source-cas"){
+                    const blob=new ProjectBlobStore(join(root,"story")).put(Buffer.from(next.text+"第四章。"));
+                    db.exec("CREATE TRIGGER test_fail_revision AFTER UPDATE ON attempts "+when+" BEGIN INSERT INTO blobs VALUES ('"+blob.sha256+"',"+blob.bytes+"); INSERT INTO script_sources(project_id,ordinal,sha256,parent_ordinal,append_start) VALUES (NEW.project_id,3,'"+blob.sha256+"',2,"+next.text.length+"); END");
+                }else{
+                    // Synthetic competing N pointer; no valid N/MD is invented by
+                    // production code. Trigger and pointer must be rolled back.
+                    db.exec("CREATE TRIGGER test_fail_revision AFTER UPDATE ON attempts "+when+" BEGIN INSERT INTO script_candidates(project_id,ordinal,source_sha,attempt_id,sha256) SELECT project_id,2,source_sha,(SELECT a.id FROM attempts a JOIN tasks t ON a.task_id=t.id WHERE a.project_id=NEW.project_id AND t.process_id=(SELECT process_id FROM tasks WHERE id=NEW.task_id) AND t.task_key='T2' AND a.state='success'),sha256 FROM script_candidates WHERE project_id=NEW.project_id AND ordinal=1; END");
+                }
+            }finally{db.close();}
+        }
+        const secondProcess=service.startScriptStages(second);
         for(let i=0;i<400&&!service.snapshot().fault;i++){
             if(modelError)throw modelError;
             await new Promise(r=>setTimeout(r,50));
         }
         assert.ok(service.snapshot().fault);
+        const task=service.snapshot().tasks.find(t=>t.key==="T4"&&t.processId===secondProcess.processId)!;
+        const pending=service.snapshot().attempts.find(a=>a.taskId===task.id)!;
+        assert.equal(pending.state,"unknown");assert.equal(pending.receiptRecorded,false);
+        assert.notEqual(task.status,"succeeded");
         assert.equal(service.readScriptCandidate("N@2"),null);
+        assert.deepEqual(rows(),before);
+        if(failure!=="lost-response"){
+            assert.match(service.snapshot().fault!,failure==="source-cas"?/task source mismatch/:failure==="parent-cas"?/stale knowledge parent/:/injected final object revision failure/);
+            const db=new DatabaseSync(dbPath);try{db.exec("DROP TRIGGER test_fail_revision");}finally{db.close();}
+        }
         assert.deepEqual(service.readScriptCandidate("N@1"),n);
         const lost=await runs.read(canvasId,professionalMainThreadId(canvasId,"script"));
         const oldSeq=seq;
@@ -170,13 +212,21 @@ test("WAR174 I3d native host bounded retry, resumable draft and exact receipt ac
         assert.equal(n2.candidate.coverage?.chapters.length,2);
         assert.equal(n2.candidate.coverage?.sourceLength,next.text.length);
         assert.deepEqual(n2.candidate.chapters[0],n.candidate.chapters[0]);
+        assert.equal(n2.candidate.scenes[0].title,revisedScene.title);
+        assert.equal(n2.candidate.overall.theme,updatedOverall.theme);
+        assert.equal(n2.candidate.scenes[0].ref,priorScene.ref);
+        assert.deepEqual(service.readScriptObjectRevision(priorScene.ref+".v1")?.body,{kind:"scene",object:priorScene});
+        assert.deepEqual(service.readScriptObjectRevision(priorScene.ref+".v2")?.body,{kind:"scene",object:n2.candidate.scenes[0]});
+        assert.equal(service.listScriptObjectRevisions().find(x=>x.objectRef===n.candidate.chapters[0].ref)?.version,1);
+        const settled=service.snapshot().attempts.find(a=>a.id===pending.id)!;
+        assert.equal(settled.state,"success");assert.equal(settled.receiptRecorded,true);
         assert.deepEqual(n2.candidate.analysis[0],n.candidate.analysis[0]);
         assert.deepEqual(service.readScriptCandidate("N@1"),n);
         const oldDoc=n.candidate.analysis[0].document!;
         assert.equal(oldDoc.status,"bound");
         if(oldDoc.status==="bound")assert.equal(service.readKnowledge(oldDoc.ref)?.sha256,oldDoc.sha256);
         assert.equal(service.snapshot().tasks.filter(t=>t.status==="succeeded").length,8);
-        assert.deepEqual(counts,{T0:2,T1:5,T2:3,T4:3});
+        assert.deepEqual(counts,{T0:2,T1:5,T2:4,T4:3});
 
     }finally{await service?.stop();await runs?.close();await storage.close();await close(host);await close(model);await rm(root,{recursive:true,force:true});}
 });
