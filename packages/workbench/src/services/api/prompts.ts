@@ -4,7 +4,7 @@ import localforage from "localforage";
 import { runPromptSource, type RawPrompt } from "./prompt-source-runtime";
 import { usePromptSourceStore } from "@workbench/stores/use-prompt-source-store";
 
-import type { PromptSource } from "./prompt-source-presets";
+import { H3_PROMPT_SOURCE_ID, type PromptSource } from "./prompt-source-presets";
 
 export type Prompt = RawPrompt & {
     sourceId: string;
@@ -139,9 +139,9 @@ async function getSourcePrompts(source: PromptSource): Promise<Prompt[]> {
     return usePromptSourceStore.getState().sources.includes(source) ? latest?.items ?? [] : [];
 }
 
-async function getAllPrompts(): Promise<Prompt[]> {
+async function getAllPrompts(sources = enabledSources()): Promise<Prompt[]> {
     const settled = await Promise.all(
-        enabledSources().map(async (source) => {
+        sources.map(async (source) => {
             try {
                 return await getSourcePrompts(source);
             } catch {
@@ -152,14 +152,15 @@ async function getAllPrompts(): Promise<Prompt[]> {
     return settled.flat();
 }
 
-export async function fetchPrompts({ keyword = "", tag = [], category = ALL_PROMPTS_OPTION, page = 1, pageSize = 20 }: { keyword?: string; tag?: string[]; category?: string; page?: number; pageSize?: number } = {}) {
-    const items = await getAllPrompts();
+export async function fetchPrompts({ keyword = "", tag = [], category = ALL_PROMPTS_OPTION, page = 1, pageSize = 20, sourceKind }: { keyword?: string; tag?: string[]; category?: string; page?: number; pageSize?: number; sourceKind?: "image" | "h3" } = {}) {
+    const sources = enabledSources().filter(source => !sourceKind || (sourceKind === "h3") === (source.id === H3_PROMPT_SOURCE_ID));
+    const items = await getAllPrompts(sources);
     const normalizedKeyword = keyword.trim().toLowerCase();
     const normalizedPage = Math.max(1, page);
     const normalizedPageSize = Math.max(1, Math.min(100, pageSize));
     const withoutTagFilter = filterPrompts(items, { keyword: normalizedKeyword, category, tags: [] });
     const filtered = filterPrompts(items, { keyword: normalizedKeyword, category, tags: tag });
-    const categories = enabledSources().map((source) => source.name);
+    const categories = sources.map((source) => source.name);
 
     return {
         items: filtered.slice((normalizedPage - 1) * normalizedPageSize, normalizedPage * normalizedPageSize),

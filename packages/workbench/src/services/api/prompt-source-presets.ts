@@ -22,7 +22,15 @@ export function createPromptSource(source?: Partial<PromptSource>): PromptSource
     };
 }
 
+export const H3_PROMPT_SOURCE_ID = "minimax-h3-external-picks";
+export const H3_PROMPT_SOURCE: PromptSource = {
+    id: H3_PROMPT_SOURCE_ID, name: "MiniMax H3 · 官方与社区精选",
+    url: "https://raw.githubusercontent.com/SkyNotSilent/awesome-MiniMax-H3-cases/main/data/cases.json",
+    homepage: "https://awesome-minimax-h3-cases.zzskysilent.com", enabled: true, builtIn: true,
+};
+
 export const DEFAULT_PROMPT_SOURCES: PromptSource[] = [
+    H3_PROMPT_SOURCE,
     registrySource("banana-prompt-quicker", "Banana Prompt Quicker", "https://glidea.github.io/banana-prompt-quicker/"),
     registrySource("davidwu-gpt-image2-prompts", "DavidWu GPT Image 2", "https://github.com/davidwuw0811-boop/awesome-gpt-image2-prompts"),
     registrySource("freestylefly-gpt-image-2", "Freestylefly GPT Image 2", "https://github.com/freestylefly/awesome-gpt-image-2"),

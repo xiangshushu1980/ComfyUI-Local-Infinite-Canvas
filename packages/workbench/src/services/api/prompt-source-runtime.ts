@@ -1,5 +1,5 @@
 import { network } from "@workbench/services/network/runtime";
-import type { PromptSource } from "./prompt-source-presets";
+import { H3_PROMPT_SOURCE_ID, type PromptSource } from "./prompt-source-presets";
 
 export type RawPrompt = {
     id: string;
@@ -18,6 +18,8 @@ export type RawPrompt = {
     imageModel?: string;
     imageSize?: string;
     imageCount?: number;
+    videoUrl?: string;
+    videoMode?: string;
 };
 
 type RunOptions = { signal?: AbortSignal };
@@ -45,7 +47,29 @@ export async function runPromptSource(source: PromptSource, options?: RunOptions
 
 function parseJsonSource(data: unknown, source: PromptSource) {
     if (!Array.isArray(data)) throw new Error(`「${source.name}」格式错误：根节点必须是数组`);
-    return normalizeItems(data, source);
+    return normalizeItems(source.id === H3_PROMPT_SOURCE_ID ? selectH3SourceCases(data, source.homepage) : data, source);
+}
+
+/** Upstream editor picks only, with published original text and source attribution.
+ * An editor pick is not a claim of local reproduction or MiniMax endorsement. */
+export function selectH3SourceCases(values: unknown[], homepage: string) {
+    return values.flatMap(value => {
+        const c = asRecord(value), pick = asRecord(c.featured);
+        const official = c.promptProvenance === "official-verbatim" && c.sourceType === "official" && c.verified === true;
+        const community = c.promptProvenance === "creator-verbatim" && c.sourceType === "x" && ["manual", "trending"].includes(String(pick.basis));
+        if ((!official && !community) || !stringValue(c.prompt).trim() || !stringValue(c.sourceUrl) || !stringValue(c.mediaUrl) || !stringValue(c.posterUrl)) return [];
+        const provenance = official ? "官方原始提示词" : "社区精选 · 作者原词";
+        const mode = stringValue(c.mode) || "Unknown";
+        const inputs = stringArray(c.inputTypes).join(" / ");
+        return [{
+            id: c.id, title: c.title, prompt: c.prompt, author: c.author,
+            description: [stringValue(c.summary), provenance, "原始模式：" + mode, inputs && "原始输入：" + inputs, "保留原文；本地 H3 Ref2VA 需六段式及有序图片参考，其他格式须自行调整。"].filter(Boolean).join(" · "),
+            tags: [provenance, mode, ...stringArray(c.tags)],
+            createdAt: c.publishedAt, updatedAt: c.addedAt,
+            sourceUrl: c.sourceUrl, coverUrl: absoluteUrl(homepage, stringValue(c.posterUrl)),
+            videoUrl: absoluteUrl(homepage, stringValue(c.mediaUrl)), videoMode: mode,
+        }];
+    });
 }
 
 function normalizeItems(values: unknown[], source: PromptSource) {
@@ -78,6 +102,8 @@ function normalizeItems(values: unknown[], source: PromptSource) {
             imageModel: optionalString(record.imageModel),
             imageSize: optionalString(record.imageSize),
             imageCount: optionalNumber(record.imageCount),
+            videoUrl: optionalString(absoluteUrl(source.url, stringValue(record.videoUrl))),
+            videoMode: optionalString(record.videoMode),
         });
     });
     return items;

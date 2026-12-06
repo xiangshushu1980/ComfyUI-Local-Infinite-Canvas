@@ -50,7 +50,7 @@ export function PromptDetailDialog({ prompt: selected, onClose, onCopy, onSaveAs
                     <Dialog.Title className="mb-2 pr-8 text-base font-semibold leading-6">{prompt.title}</Dialog.Title>
                     <div className="flex h-[calc(85vh_-_55px)] min-h-0 flex-col overflow-hidden">
                         <div className="shrink-0 space-y-3 pb-4">
-                            {prompt.coverUrl
+                            {prompt.videoUrl ? <video src={prompt.videoUrl} poster={prompt.coverUrl} controls preload="metadata" className="h-48 w-full rounded-lg bg-black object-contain sm:h-56" /> : prompt.coverUrl
                                 ? <img src={prompt.coverUrl} alt={prompt.title} className="h-48 w-full rounded-lg object-cover sm:h-56" />
                                 : <div className="grid h-48 w-full place-items-center rounded-lg bg-stone-100 text-stone-400 dark:bg-stone-900 dark:text-stone-600 sm:h-56"><FileText className="size-9" /></div>}
                             {prompt.referenceImageUrls.length > 1 && <div className="grid grid-cols-6 gap-2">
@@ -64,6 +64,7 @@ export function PromptDetailDialog({ prompt: selected, onClose, onCopy, onSaveAs
                             <div className="flex flex-wrap gap-1.5">
                                 {prompt.tags.map((tag) => <span key={tag} className="prompt-detail-tag">{tag}</span>)}
                             </div>
+                            {prompt.videoUrl && <a href={prompt.githubUrl} target="_blank" rel="noreferrer" className="mt-2 block text-xs underline">查看原始来源 · {prompt.author || "MiniMax"}</a>}
                             {prompt.description && <p className="mt-4 text-sm leading-6 text-stone-500 dark:text-stone-400">{prompt.description}</p>}
                             {prompt.preview && <pre className="mt-4 whitespace-pre-wrap rounded-lg bg-stone-100 p-3 text-xs leading-5 text-stone-600 dark:bg-stone-900 dark:text-stone-300">{prompt.preview}</pre>}
                             <p className="mt-4 whitespace-pre-wrap text-sm leading-7 text-stone-800 dark:text-stone-300">{prompt.prompt}</p>

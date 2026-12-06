@@ -39,6 +39,11 @@ export function PromptCard({ item, onOpen, onCopy, onSave, compact = false }: Pr
             <button type="button" className="block w-full cursor-pointer text-left" onClick={onOpen}>
                 <div className="px-3 py-2.5"><h2 className="line-clamp-1 text-sm font-semibold text-stone-950 dark:text-stone-100">{item.title}</h2></div>
             </button>
+            {item.videoUrl && <div className="flex flex-wrap items-center justify-between gap-1 px-3 pb-2 text-[11px] opacity-80">
+                <span>{item.videoMode}</span>
+                <a href={item.videoUrl} target="_blank" rel="noreferrer" className="underline">成片</a>
+                <a href={item.githubUrl} target="_blank" rel="noreferrer" className="underline">来源</a>
+            </div>}
         </article>
     );
 }

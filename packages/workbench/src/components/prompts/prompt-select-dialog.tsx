@@ -10,7 +10,7 @@ import { PromptFilters, PromptLoading, PromptSearch } from "./prompt-list-contro
 import { ListEmpty } from "@workbench/components/ui/list-empty";
 import { usePromptList } from "./use-prompt-list";
 
-export function PromptSelectDialog({ open, onOpenChange, onSelect }: { open: boolean; onOpenChange: (open: boolean) => void; onSelect: (prompt: string) => void }) {
+export function PromptSelectDialog({ open, onOpenChange, onSelect, sourceKind = "image" }: { open: boolean; onOpenChange: (open: boolean) => void; onSelect: (prompt: string) => void; sourceKind?: "image" | "h3" }) {
     const trigger = useRef<HTMLElement | null>(null);
     const filterPane = useRef<HTMLElement>(null);
     const resultPane = useRef<HTMLDivElement>(null);
@@ -18,7 +18,7 @@ export function PromptSelectDialog({ open, onOpenChange, onSelect }: { open: boo
     const [keyword, setKeyword] = useState("");
     const [selectedTags, setSelectedTags] = useState<string[]>([]);
     const [selectedCategory, setSelectedCategory] = useState(ALL_PROMPTS_OPTION);
-    const { query, items, tags: promptTags, categories: promptCategories } = usePromptList({ keyword, tags: selectedTags, category: selectedCategory, enabled: open });
+    const { query, items, tags: promptTags, categories: promptCategories } = usePromptList({ keyword, tags: selectedTags, category: selectedCategory, enabled: open, sourceKind });
     const selectPrompt = (prompt: string) => {
         if (!open) return;
         onSelect(prompt);
@@ -58,7 +58,8 @@ export function PromptSelectDialog({ open, onOpenChange, onSelect }: { open: boo
                     <Dialog.Close aria-label="关闭" className="absolute right-3 top-3 grid size-8 cursor-pointer place-items-center rounded text-current/50 transition hover:bg-muted hover:text-current">
                         <X aria-hidden className="size-5" />
                     </Dialog.Close>
-                    <Dialog.Title className="mb-2 text-base font-semibold leading-6">提示词库</Dialog.Title>
+                    <Dialog.Title className="mb-2 text-base font-semibold leading-6">{sourceKind === "h3" ? "H3 提示词库" : "提示词库"}</Dialog.Title>
+                    {sourceKind === "h3" && <p className="mb-2 text-xs opacity-70">外部原词精选；点击填入，不自动改写。非本地六段式或其他参考模式需自行调整。</p>}
                     <div className="grid h-[62dvh] min-h-0 gap-5 sm:grid-cols-[200px_minmax(0,1fr)]" onWheelCapture={(event) => event.stopPropagation()}>
                         <aside ref={filterPane} onScroll={(event) => { scroll.current.filters = event.currentTarget.scrollTop; }} className="thin-scrollbar min-h-0 overflow-y-auto border-r border-stone-200 pr-4 dark:border-stone-800">
                             <PromptFilters className="space-y-5" categories={promptCategories} tags={promptTags} selectedCategory={selectedCategory} selectedTags={selectedTags}
