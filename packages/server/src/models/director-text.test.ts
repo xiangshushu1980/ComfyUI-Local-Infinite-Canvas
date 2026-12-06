@@ -4,7 +4,7 @@ import {createHash, randomUUID} from "node:crypto";
 import {mkdtemp, rm, mkdir, writeFile} from "node:fs/promises";
 import {tool} from "ai";
 import {z} from "zod";
-import {professionalSkillFiles} from "./professional-skill-files.js";
+import {professionalSkillFiles,readScriptMethod,scriptMethodNames} from "./professional-skill-files.js";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import type {ArchiveThread} from "@infinite-canvas/shared/chat";
@@ -84,6 +84,39 @@ test("professional skill files reload selected role AGENTS and Skill without res
         assert.notEqual(a3?.sha256,a?.sha256);
         assert.deepEqual(await load("entity"),b);
         assert.deepEqual(await load("director"),c);
+    }finally{await rm(dir,{recursive:true,force:true});}
+});
+
+test("D7 stage skill selects contracts and only required methods; legacy path and hashes remain stable",async()=>{
+    const dir=await mkdtemp(join(tmpdir(),"script-stage-skill-"));
+    try{
+        const sub=join(dir,"skills","script-skill");
+        await mkdir(join(sub,"contracts"),{recursive:true});
+        await mkdir(join(sub,"methods"),{recursive:true});
+        await writeFile(join(sub,"AGENTS.md"),"agents");
+        await writeFile(join(sub,"SKILL.md"),"core");
+        await writeFile(join(sub,"contracts","d6-legacy.md"),"legacy");
+        for(const stage of ["T0","T1","T2","T4"])await writeFile(join(sub,"contracts",stage+".md"),"contract "+stage);
+        for(const name of scriptMethodNames)await writeFile(join(sub,"methods",name+".md"),"method "+name);
+        const load=professionalSkillFiles(dir);
+        const legacy=await load("script"),t0=await load("script","T0"),t1=await load("script","T1"),t4=await load("script","T4");
+        assert.equal(legacy?.markdown,"legacy");
+        assert.equal(t0?.markdown,"core\n\ncontract T0");
+        assert.match(t1!.markdown,/method fact-analysis/);
+        assert.match(t1!.markdown,/method temporal-analysis/);
+        assert.doesNotMatch(t1!.markdown,/method motif-theme/);
+        assert.match(t4!.markdown,/method motif-theme/);
+        assert.notEqual(t1!.sha256,t4!.sha256);
+        assert.equal(t1!.sha256,createHash("sha256").update(t1!.markdown).digest("hex"));
+        await writeFile(join(sub,"methods","motif-theme.md"),"changed");
+        assert.deepEqual(await load("script","T1"),t1);
+        assert.notEqual((await load("script","T4"))!.sha256,t4!.sha256);
+        assert.equal((await readScriptMethod(dir,"motif-theme")).markdown,"changed");
+        await assert.rejects(readScriptMethod(dir,"../SKILL" as never),/SCRIPT_METHOD_UNKNOWN/);
+        await assert.rejects(load("entity","T1"),/SCRIPT_STAGE_INVALID/);
+        await rm(join(sub,"methods","fact-analysis.md"));
+        await assert.rejects(load("script","T1"),/ENOENT/);
+        assert.deepEqual(await load("script"),legacy);
     }finally{await rm(dir,{recursive:true,force:true});}
 });
 

@@ -74,7 +74,8 @@ export const directorTextRequest = z.object({
 type Input = z.infer<typeof directorTextRequest>;
 export type DirectorTextSkill = { markdown: string; sha256: string; agentsMarkdown?: string };
 export type ProfessionalTextSkills = Partial<Record<ProfessionalRole, DirectorTextSkill>>;
-export type ProfessionalSkillLoader = (role:ProfessionalRole)=>Promise<DirectorTextSkill|undefined>;
+export type ScriptAnalysisStage = "T0"|"T1"|"T2"|"T4";
+export type ProfessionalSkillLoader = (role:ProfessionalRole,stage?:ScriptAnalysisStage)=>Promise<DirectorTextSkill|undefined>;
 // Hash the ordered model-facing definition, not the project, thread, history,
 // credentials or executable closures. MCP function tools enter the same manifest.
 export async function professionalBaseConfigHash(role:ProfessionalRole,instructions:string,tools:ToolSet):Promise<string>{
