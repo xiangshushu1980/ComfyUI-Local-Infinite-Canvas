@@ -30,7 +30,7 @@ for(const failure of ["lost-response","atomic-publish","source-cas","parent-cas"
         T0:[{name:"stage_submit",args:{summary:"scope",finalize:true}},null],
         T1:[{name:"stage_read_range",args:{chapterKey:"C2",start:text.length,end:text.length+tail.length}},
             {name:"stage_read_range",args:{chapterKey:"C1",start:0,end:text.length}},
-            {name:"stage_submit",args:{candidate:{chapters:[chapter]},finalize:false}},null,
+            {name:"stage_submit",args:{candidate:{chapters:[chapter]}}},null, // omitted finalize stages only
             {name:"stage_read_draft",args:{}},
             {name:"stage_submit",args:{candidate:{scenes:[scene]},summary:"chapter",dispositions:[{start:0,end:text.length,status:"analyzed"}],finalize:true}},null],
         T2:[{name:"stage_read_checkpoint",args:{taskKey:"T1-1",collection:"chapters"}},

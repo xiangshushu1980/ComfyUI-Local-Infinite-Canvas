@@ -97,7 +97,7 @@ export function stageDefinition(stage:ScriptAnalysisStage,skill:DirectorTextSkil
         }}),
         stage_submit:tool({description:"按1–2场分批暂存专业对象，候选同 ref 替换，未提交对象保留。依据给逐字 quote，重复时给全局 line；T1 提交语义覆盖 dispositions；T2/T4 提交完整 impacts。仅显式 finalize=true 完成阶段，绝不发布 N。",inputSchema:z.object({
             candidate:scriptCandidatePartInput.optional().describe("仅本批对象集合；所有 chapters/scenes/events/reveal/gaps/analysis 都放在 candidate 内，不放根层。顶层对象 kind 仅 fact/inference/candidate/unknown。T1 每批建议一场，使用 aliasPrefix；先暂存，最后单独 finalize。"),removeRefs:z.array(z.string()).max(50).optional(),summary:z.string().min(1).max(4000).optional(),
-            dispositions:z.array(stageDisposition).optional(),impacts:z.array(stageImpact).optional(),finalize:z.boolean().describe("每次必填；false 暂存单批，true 仅在所有批次已接受并核对覆盖后使用。")
+            dispositions:z.array(stageDisposition).optional(),impacts:z.array(stageImpact).optional(),finalize:z.boolean().optional().describe("省略或 false 仅暂存单批；必须显式 true 才能完成阶段，且仅在全部批次接受并核对覆盖后使用。")
         }).strict(),providerOptions:ns,execute:async({candidate,removeRefs,summary,dispositions,impacts,finalize})=>{
             const x=live(),s=x.state;
             if(s.stageResult)return {status:"finalized",sha256:s.stageResult.sha256,committed:false};
