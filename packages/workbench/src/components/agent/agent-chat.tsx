@@ -6,7 +6,7 @@ import { PluginError } from "@infinite-canvas/shared/plugins";
 import {subscriptionLoginRequired,subscriptionRecoveryPrefix,type SubscriptionRecoveryStatus} from "@infinite-canvas/shared/subscription-status";
 import { nanoid } from "nanoid";
 import { Textarea } from "@infinite-canvas/plugin-sdk/ui/textarea";
-import { ArrowDownLeft, ArrowUp, ArrowUpRight, ChartPie, Gauge, ImagePlus, Square, AtSign, Send, GitMerge, Database, Pencil } from "lucide-react";
+import { ArrowDownLeft, ArrowUp, ArrowUpRight, ChartPie, Gauge, ImagePlus, Square, AtSign, Database, Pencil } from "lucide-react";
 import { Conversation, ConversationContent, ConversationScrollButton } from "@workbench/components/ai-elements/conversation";
 import { Message, MessageContent, MessageResponse } from "@workbench/components/ai-elements/message";
 import { Shimmer } from "@workbench/components/ai-elements/shimmer";
@@ -81,9 +81,6 @@ export function AgentChat() {
         try{await switchProfessionalBranch(professional,thread.updatedAt,branchId);setEditing(undefined);}
         catch(e){setBranchError(e instanceof Error?e.message:String(e));}
     };
-    const [handoff,setHandoff]=useState("");
-    const [handoffStatus,setHandoffStatus]=useState("");
-    const [handoffBusy,setHandoffBusy]=useState(false);
     const snapshot=canvasContext?.snapshot.projectId===projectId?canvasContext.snapshot:undefined;
     const selectedRefs=(snapshot?.nodes??[]).filter(n=>snapshot?.selectedNodeIds.includes(n.id)).map(professionalNodeRef).filter((r):r is string=>!!r);
     const references=useMemo(()=>{
@@ -96,23 +93,12 @@ export function AgentChat() {
         }
         return [...entries.values()].map(x=>({id:x.ref,nodeId:x.ref,kind:"text" as const,label:"@"+x.ref,title:x.title,signal:canvasContext.signal,active:true}));
     },[canvasContext,projectId,main?.responsibilities,main?.knowledgeVersion]);
-    const handoffKey="professional-handoff:"+projectId+":"+threadId;
-    useEffect(()=>{setHandoff(localStorage.getItem(handoffKey)??"");setHandoffStatus("");},[handoffKey]);
     useEffect(()=>{
         const receive=(e:Event)=>{const d=(e as CustomEvent).detail;if(d?.projectId===projectId&&d.threadId===threadId)setPrompt(d.text);};
         window.addEventListener("canvas-lab:professional-draft",receive);
         return()=>window.removeEventListener("canvas-lab:professional-draft",receive);
     },[projectId,threadId]);
     const updateManagedPrompt=(text:string)=>{setPrompt(text);if(threadId)writeProfessionalDraft(projectId,threadId,text);};
-    const transfer=async()=>{
-        if(!professional?.parentThreadId||!main||!handoff.trim()||handoffBusy)return;
-        const current=handoff.trim();
-        if(main.status==="running"||main.operationStatus==="working"){setHandoffStatus("主会话忙，内容已保留，空闲后可发送");return;}
-        setHandoffBusy(true);
-        try{await sendProfessionalMessage(projectId,main.threadId,current,true);localStorage.removeItem(handoffKey);setHandoff("");setHandoffStatus("已由主会话接收（不代表已保存成果）");}
-        catch(e){setHandoffStatus("未确认："+(e instanceof Error?e.message:String(e)));}
-        finally{setHandoffBusy(false);}
-    };
 
     const pending = useRef<ChatSubmission | undefined>(undefined);
     const [notice, setNotice] = useState<{ threadId?: string; text: string }>();
@@ -278,7 +264,6 @@ export function AgentChat() {
                 {managed ? <div className="rounded-2xl border px-3 pb-2 pt-2" style={{borderColor:theme.node.stroke}}>
                     {professional?.role==="script"&&selectedRefs.length&&!professional.archived?<IconAction label={"引用选中节点（"+selectedRefs.length+"）"} onClick={()=>updateManagedPrompt(prompt+" "+[...new Set(selectedRefs)].map(r=>"@"+r).join(" ")+" ")}><AtSign/></IconAction>:null}
                     <CanvasResourceMentionTextarea className="agent-chat-input w-full resize-none bg-transparent" rows={3} readOnly={Boolean(professional?.archived)} value={prompt} onChange={updateManagedPrompt} references={professional?.role==="script"?references:[]} placeholder={professional?.archived?"历史会话（只读）":"输入 @ 引用节点或短号，提出问题…"} aria-label="聊天内容" onSubmit={send}/>
-                    {professional?.parentThreadId&&professional.role==="script"&&!professional.archived?<details className="mt-2 text-xs"><summary className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg hover:bg-black/5 dark:hover:bg-white/10 list-none" aria-label="转交主会话" title="转交主会话"><GitMerge className="size-4"/></summary><Textarea rows={3} value={handoff} onChange={e=>{setHandoff(e.target.value);localStorage.setItem(handoffKey,e.target.value);}} placeholder="填写明确任务/授权、@CP-编号@版本、@N@版本:对象及依据；不合并聊天记录" aria-label="转交任务"/><IconAction label="加入选中引用" onClick={()=>{const v=[...new Set(selectedRefs)].map(r=>"@"+r).join(" ");setHandoff(handoff+" "+v+" ");localStorage.setItem(handoffKey,handoff+" "+v+" ");}}><AtSign/></IconAction><IconAction label="发送至主会话" disabled={!handoff.trim()||!main||handoffBusy} onClick={()=>void transfer()}><Send/></IconAction>{handoffStatus?<p role="status">{handoffStatus}</p>:handoff?<p role="status">未发送 · 草稿已保留</p>:null}</details>:null}
                     <div className="mt-2 flex items-center gap-2">
                         <span className="text-xs opacity-60">{professional?.parentThreadId?"Side Talk":"专业主会话"}</span>
                         <div className="flex-1"/>{professional?.canStop?<IconAction label="停止当前轮" onClick={()=>void stopProfessionalAgent(professional)}><Square/></IconAction>:null}<IconAction label="发送消息" className="agent-panel-action" disabled={managedBusy||!professional||professional.archived||!prompt.trim()} onClick={send}><ArrowUp/></IconAction>
