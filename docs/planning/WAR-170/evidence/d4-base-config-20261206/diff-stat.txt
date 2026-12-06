@@ -1,0 +1,6 @@
+f3ea890 WAR-170: version professional base configuration and share SIWC affinity across works
+ packages/server/src/index.ts                       |   6 +-
+ packages/server/src/models/director-text.test.ts   |  99 ++++-
+ packages/server/src/models/director-text.ts        | 404 +++++++++++----------
+ .../server/src/models/professional-skill-files.ts  |  23 ++
+ 4 files changed, 341 insertions(+), 191 deletions(-)

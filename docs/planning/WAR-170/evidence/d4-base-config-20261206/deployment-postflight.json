@@ -1,0 +1,9 @@
+{
+  "professional_records_unchanged": true,
+  "database_checks": {
+    "stories/war170-e1-story/domain.sqlite": {
+      "quick_check": "ok",
+      "counts_unchanged": true
+    }
+  }
+}
