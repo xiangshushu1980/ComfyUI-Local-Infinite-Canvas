@@ -15,6 +15,7 @@ export type WorkflowValue=z.infer<typeof workflowValueSchema>;
 export const nativeWorkflowSelectionSchema=z.object({
     enabled:z.boolean(),workflowId:identifier,revision:identifier,
     values:z.record(workflowValueSchema),
+    sizePreference:z.object({resolution:z.string(),ratio:z.string()}).optional(),
 }).strict();
 export type NativeWorkflowSelection=z.infer<typeof nativeWorkflowSelectionSchema>;
 

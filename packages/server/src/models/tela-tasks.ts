@@ -8,7 +8,7 @@ import { z } from "zod";
 import { ModelExecutionError, type LocalTaskProgress, type ModelAsset, type ModelTaskTarget } from "@infinite-canvas/shared/model-http";
 import type { FsStorage } from "../storage/fs-storage.js";
 import { type TelaRender, type TelaProfile, telaDefaultProfile } from "./tela-protocol.js";
-import { telaSizes, telaSizeDefault, telaWindowFrames, telaSizeTier } from "@infinite-canvas/shared/tela-performance";
+import { validTelaSize, telaSizeDefault, telaWindowFrames, telaSizeTier } from "@infinite-canvas/shared/tela-performance";
 import { telaAudioIssue } from "@infinite-canvas/shared/local-workflow";
 import { browserVideo, verifyH3Reference, verifyH3AudioReference } from "./video-delivery.js";
 const sha = (v: string | Buffer) => createHash("sha256").update(v).digest("hex");
@@ -20,7 +20,7 @@ export const telaRequestSchema = z.object({
     video:z.string().min(1).max(200).optional(), audioRef:z.string().min(1).max(200).optional(),
     audio:z.enum(["auto","generate","forced","external","none"]).default("auto"),
     frames: z.number().int().min(48).max(481).default(243),
-    size: z.enum(telaSizes).default(telaSizeDefault),
+    size: z.string().refine(validTelaSize).default(telaSizeDefault),
     seed: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
     mode: z.enum(["direct", "window"]).default("direct"),
     text: z.enum(["int8", "int4"]).default("int8"),

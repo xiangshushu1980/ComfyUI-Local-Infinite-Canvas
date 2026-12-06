@@ -1,0 +1,34 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import { h3VideoSize,h3VideoOptions,validComfyH3Size,preferredH3Frames } from "../src/lib/canvas/h3-video-options";
+import { parseVideoResolutionOption,computeVideoSize } from "../src/lib/media-size";
+import { normalizeGenerationOptions } from "../src/lib/generation-options";
+import { validTelaSize,telaPerformance } from "@infinite-canvas/shared/tela-performance";
+import { nativeWorkflowSelectionSchema,type WorkflowField } from "@infinite-canvas/shared/local-workflow";
+const fields:WorkflowField[]=[{key:"width",type:"number",min:256,max:1536,step:32},{key:"height",type:"number",min:256,max:1536,step:32}];
+test("MP and p share one resolution catalog and resolve to concrete aligned pixels",()=>{
+    assert.equal(parseVideoResolutionOption("0.59 MP")?.key,"0.59mp");
+    assert.equal(parseVideoResolutionOption("576p")?.key,"576");
+    assert.equal(computeVideoSize("0.59mp","16:9",32),"1024x576");
+    assert.equal(h3VideoSize("576p","16:9"),h3VideoSize("0.59mp","16:9"));
+    assert.equal(h3VideoSize("720","16:9"),"1280x736");
+    assert.equal(h3VideoSize("720","9:16"),"736x1280");
+    assert.equal(h3VideoSize("0.59mp","1:1"),"768x768");
+    assert.ok(validTelaSize("1280x736"));
+    assert.ok(validComfyH3Size("1280x736",fields));
+    assert.ok(!validTelaSize("1920x1088"));
+    assert.match(telaPerformance({size:"1280x736",frames:141}).summary,/0.94 MP/);
+});
+test("preferences filter choices and preserve saved node aliases and custom ratios",()=>{
+    const options=normalizeGenerationOptions({videoResolution:[{value:"576p",label:"短边",enabled:false},{value:"0.59 MP",label:"像素量",enabled:true}],videoRatio:[{value:"5:4",label:"5:4",enabled:true}]});
+    const saved={resolution:"576",ratio:"16:9"};
+    const view=h3VideoOptions("1024x576",options,validTelaSize,saved);
+    assert.equal(view.resolution,"576");
+    assert.ok(view.resolutions.some(o=>o.value==="576"));
+    assert.ok(view.resolutions.some(o=>o.value==="0.59mp"));
+    assert.ok(!view.resolutions.some(o=>o.value==="1080"));
+    assert.ok(view.ratios.some(o=>o.value==="5:4"));
+    assert.equal(view.resolve("576","1:1"),"576x576");
+    assert.deepEqual(nativeWorkflowSelectionSchema.parse({enabled:true,workflowId:"tela",revision:"1",values:{size:"1024x576"},sizePreference:saved}).sizePreference,saved);
+    assert.deepEqual(preferredH3Frames([124,243],normalizeGenerationOptions({videoFrames:[{value:"124",label:"124",enabled:false}]}),124),[124,243]);
+});

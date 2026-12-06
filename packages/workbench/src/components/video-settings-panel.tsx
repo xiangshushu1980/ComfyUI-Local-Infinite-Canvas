@@ -4,7 +4,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@infin
 
 import { type CanvasTheme } from "@workbench/lib/canvas-theme";
 import { normalizeGenerationOptions, visibleOptions } from "@workbench/lib/generation-options";
-import { clampVideoSeconds, computeVideoSize, inferVideoRatio, parseAspectRatio, parseVideoResolution, readVideoDimensions, VIDEO_SECONDS_MAX, VIDEO_SECONDS_MIN, videoRatioOptions } from "@workbench/lib/media-size";
+import { clampVideoSeconds, computeVideoSize, inferVideoRatio, parseAspectRatio, parseVideoResolution, parseVideoResolutionOption, readVideoDimensions, VIDEO_SECONDS_MAX, VIDEO_SECONDS_MIN, videoRatioOptions } from "@workbench/lib/media-size";
 import { ArrowLeftRight } from "lucide-react";
 import { type AiConfig } from "@workbench/stores/use-config-store";
 
@@ -37,7 +37,7 @@ export function VideoSettingsPanel({ config, onConfigChange, theme, showTitle = 
     const selectedRatio = inferVideoRatio(config.videoSize || "auto");
     const dimensions = readVideoDimensions(config.videoSize || "auto", resolution, selectedRatio);
     const options = normalizeGenerationOptions(config.generationOptions);
-    const resolutionList = visibleOptions(options.videoResolution.filter((option) => option.enabled), resolution);
+    const resolutionList = visibleOptions(options.videoResolution.filter((option) => option.enabled && parseVideoResolutionOption(option.value)?.unit === "p"), resolution);
     const ratioEntries = options.videoRatio.map((option) => ({ ...option, ...(parseAspectRatio(option.value) ?? { width: 0, height: 0 }) }));
     const ratioList = visibleOptions(ratioEntries.filter((option) => option.enabled), selectedRatio)
         .map((option) => ({ ...option, ...(parseAspectRatio(option.value) ?? { width: 0, height: 0 }) }));

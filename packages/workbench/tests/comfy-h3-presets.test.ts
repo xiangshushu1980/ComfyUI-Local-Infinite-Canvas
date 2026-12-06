@@ -24,3 +24,7 @@ test("radio choices follow descriptor limits, not Tela performance limits",()=>{
     assert.deepEqual(limited.frames,[124,141,158,192]);
     assert.equal(comfyH3Presets(fields.slice(0,2),{}),undefined);
 });
+
+test("custom preferred frames use the real descriptor rather than hard-coded options",()=>{
+    assert.deepEqual(comfyH3Presets(fields,{},[100,200,500])!.frames,[100,200]);
+});

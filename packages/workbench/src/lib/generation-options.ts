@@ -1,6 +1,6 @@
 import { generationLevelLabels } from "@workbench/constant/labels";
 import { audioFormatOptions, audioSpeedLabel, audioVoiceOptions } from "./audio-generation";
-import { mediaRatioOptions, mediaScaleOptions, videoRatioOptions } from "./media-size";
+import { mediaRatioOptions, mediaScaleOptions, parseVideoResolutionOption, videoResolutionOptionLabel } from "./media-size";
 
 /** 偏好设置中可增删的生成可选项，运行时面板只展示启用的项。 */
 export type GenerationOptionCategory =
@@ -10,6 +10,7 @@ export type GenerationOptionCategory =
     | "imageCount"
     | "videoResolution"
     | "videoRatio"
+    | "videoFrames"
     | "audioVoice"
     | "audioFormat"
     | "audioSpeed";
@@ -20,7 +21,7 @@ export type GenerationOptions = Record<GenerationOptionCategory, GenerationOptio
 
 const qualityValues = ["auto", "low", "medium", "high", "xhigh", "max"];
 const imageCountValues = ["1", "2", "3", "4", "5", "6"];
-const videoResolutionValues = ["480", "720", "1080"];
+const videoResolutionValues = ["480", "720", "1080", "576", "0.59mp", "0.99mp"];
 const audioSpeedValues = ["0.75", "1", "1.25", "1.5"];
 
 const ratioLabel = (value: string) => value === "auto" ? "自动" : value;
@@ -43,12 +44,16 @@ export const generationOptionCatalog: Record<GenerationOptionCategory, { label: 
         options: imageCountValues.map((value) => ({ value, label: `${value} 张` })),
     },
     videoResolution: {
-        label: "视频清晰度",
-        options: videoResolutionValues.map((value) => ({ value, label: `${value}p` })),
+        label: "视频分辨率",
+        options: videoResolutionValues.map((value) => ({ value, label: videoResolutionOptionLabel(value) })),
     },
     videoRatio: {
         label: "视频比例",
-        options: videoRatioOptions.map((item) => ({ value: item.value, label: ratioLabel(item.value) })),
+        options: mediaRatioOptions.map((item) => ({ value: item.value, label: ratioLabel(item.value) })),
+    },
+    videoFrames: {
+        label: "视频帧数",
+        options: [124,141,158,192,243,260,294,345,362,481].map(value=>({value:String(value),label:value+" 帧"})),
     },
     audioVoice: {
         label: "音频声音",
@@ -80,12 +85,16 @@ export function normalizeGenerationOptions(value?: Partial<GenerationOptions> | 
         Object.entries(generationOptionCatalog).map(([category, item]) => {
             const key = category as GenerationOptionCategory;
             const saved = Array.isArray(value?.[key]) ? value[key]!.map(optionEntry).filter((entry): entry is GenerationOption => Boolean(entry)) : [];
-            const byValue = new Map(saved.map((entry) => [entry.value, entry]));
+            const entries = key==="videoResolution" ? saved.flatMap(entry=>{
+                const parsed=parseVideoResolutionOption(entry.value);
+                return parsed?[{...entry,value:parsed.key}]:[];
+            }) : saved;
+            const byValue = new Map(entries.map((entry) => [entry.value, entry]));
             const options: GenerationOption[] = item.options.map((option) => {
                 const current = byValue.get(option.value);
                 return { value: option.value, label: current?.label || option.label, enabled: current?.enabled !== false };
             });
-            for (const entry of saved) if (!options.some((option) => option.value === entry.value)) options.push(entry);
+            for (const entry of entries) if (!options.some((option) => option.value === entry.value)) options.push(entry);
             if (!options.some((option) => option.enabled)) options[0] = { ...options[0], enabled: true };
             return [category, options];
         }),

@@ -8,15 +8,24 @@ export const h3SizePresets = {
 } as const;
 export type H3Tier = keyof typeof h3SizePresets;
 export type H3Ratio = keyof typeof h3SizePresets["0.59"];
-export type TelaSize = typeof h3SizePresets[H3Tier][H3Ratio];
+export type TelaSize = string;
 export const telaSizes = Object.values(h3SizePresets).flatMap(t=>Object.values(t)) as [TelaSize,...TelaSize[]];
 export function h3SizeInfo(size:unknown){
     for(const [tier,ratios] of Object.entries(h3SizePresets))for(const [ratio,value] of Object.entries(ratios)){
         if(size===value)return {tier:tier as H3Tier,ratio:ratio as H3Ratio,size:value as TelaSize};
     }
 }
-export function telaSizeTier(size:unknown):H3Tier{return h3SizeInfo(size)?.tier??"0.59";}
-export function telaSelectedSize(size:unknown):TelaSize{return h3SizeInfo(size)?.size??"1024x576";}
+export function validTelaSize(size:unknown):size is string {
+    if(typeof size!=="string"||!/^\d+x\d+$/.test(size))return false;
+    const [w,h]=size.split("x").map(Number);
+    return w>=256&&h>=256&&w<=1536&&h<=1536&&w%32===0&&h%32===0&&w*h<=1344*736;
+}
+export function telaSizeTier(size:unknown):H3Tier{
+    if(!validTelaSize(size))return "0.59";
+    const [w,h]=size.split("x").map(Number);
+    return h3SizeInfo(size)?.tier??(w*h<=1024*576?"0.59":"0.99");
+}
+export function telaSelectedSize(size:unknown):TelaSize{return validTelaSize(size)?size:"1024x576";}
 
 export const telaFrames = [124,141,158,192,243,260,294,345,362,481] as const;
 export const telaSizeDefault:TelaSize="1024x576";

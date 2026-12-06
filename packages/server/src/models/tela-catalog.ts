@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { h3PromptIssue, telaAudioIssue, telaWorkflowId, type NativeWorkflowCatalog, type LocalWorkflowRequest } from "@infinite-canvas/shared/local-workflow";
 import { ModelExecutionError } from "@infinite-canvas/shared/model-http";
-import { telaSizes, telaSizeDefault, telaFrames, telaProfileIssue, type TelaTimingSample } from "@infinite-canvas/shared/tela-performance";
+import { validTelaSize, telaSizeDefault, telaFrames, telaProfileIssue, type TelaTimingSample } from "@infinite-canvas/shared/tela-performance";
 import { telaRequestSchema, type TelaTaskRequest } from "./tela-tasks.js";
 export const telaRevision = "tela-v0.4.4-ref2va-v4";
 const frames = [...telaFrames];
@@ -14,7 +14,7 @@ export function telaCatalog(samples: TelaTimingSample[]=[]):NativeWorkflowCatalo
         promptFormat:"h3-ref2va",
         parameters:[
             {key:"prompt",type:"textarea",label:"H3 提示词",required:true,description:"建议六段式；参考编号用于检查素材，不强制逐项引用。外部音频用于强制音轨，不等同多音频语义引用。"},
-            {key:"size",type:"select",label:"输出尺寸",options:[...telaSizes],default:telaSizeDefault},
+            {key:"size",type:"text",label:"输出尺寸",required:true,default:telaSizeDefault,description:"32 像素对齐；当前验证范围内的宽高。"},
             {key:"frames",type:"select",label:"推荐帧数（24fps）",options:frames,default:243,description:"按实测分辨率与帧数选择；片长仅供参考。"},
             {key:"mode",type:"select",label:"生成模式",options:["direct","window"],default:"direct",description:"直出优先；固定窗口按分辨率使用 243 或 141 帧、39 帧重叠。"},
             {key:"text",type:"select",label:"文本编码器",options:["int8","int4"],default:"int8"},
@@ -26,7 +26,7 @@ export function telaCatalog(samples: TelaTimingSample[]=[]):NativeWorkflowCatalo
         resourceState:"ready",missingResources:[],
     }]};
 }
-const parameters=z.object({prompt:z.string(),size:z.enum(telaSizes).default(telaSizeDefault),frames:z.number().int(),mode:z.enum(["direct","window"]),text:z.enum(["int8","int4"]),seed:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),audio:z.enum(["auto","generate","forced","external","none"]).default("auto")}).strict();
+const parameters=z.object({prompt:z.string(),size:z.string().refine(validTelaSize).default(telaSizeDefault),frames:z.number().int(),mode:z.enum(["direct","window"]),text:z.enum(["int8","int4"]),seed:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),audio:z.enum(["auto","generate","forced","external","none"]).default("auto")}).strict();
 export function telaNativeRequest(request:LocalWorkflowRequest):TelaTaskRequest{
     if(request.workflowId!==telaWorkflowId||request.entryPoint!=="native"||request.revision!==telaRevision)throw invalid("Tela 模型版本或入口无效，请刷新");
     const parsed=parameters.safeParse(request.parameters);

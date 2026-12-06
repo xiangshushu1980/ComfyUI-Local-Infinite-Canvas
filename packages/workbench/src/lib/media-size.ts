@@ -143,14 +143,28 @@ export function inferVideoRatio(size: string) {
         }, "16:9");
 }
 
-export function computeVideoSize(resolution: string, ratio: string) {
+/** A resolution is a short edge (legacy bare number or p) or total megapixels. */
+export function parseVideoResolutionOption(value: string) {
+    const raw = value.trim().toLowerCase();
+    const mp = /^(\d+(?:\.\d+)?|\.\d+)\s*mp$/.exec(raw);
+    if (mp && Number(mp[1]) > 0 && Number.isFinite(Number(mp[1]))) return {unit:"mp" as const,value:Number(mp[1]),key:Number(mp[1])+"mp"};
+    const p = /^(\d+)p?$/.exec(raw);
+    if (p && Number(p[1]) > 0 && Number.isSafeInteger(Number(p[1]))) return {unit:"p" as const,value:Number(p[1]),key:String(Number(p[1]))};
+}
+export function videoResolutionOptionLabel(value:string) {
+    const parsed=parseVideoResolutionOption(value);
+    return parsed ? parsed.value+(parsed.unit==="mp"?" MP":"p") : value;
+}
+export function computeVideoSize(resolution: string, ratio: string, alignment=2) {
     if (ratio === "auto" || !ratio) return "auto";
     const parsed = parseAspectRatio(ratio);
     if (!parsed) return "auto";
-    const p = Math.max(1, Math.floor(Number(parseVideoResolution(resolution)) || 720));
-    const landscape = parsed.width >= parsed.height;
-    const width = evenRound(landscape ? (p * parsed.width) / parsed.height : p);
-    const height = evenRound(landscape ? p : (p * parsed.height) / parsed.width);
+    const option = parseVideoResolutionOption(resolution) ?? {unit:"p",value:Number(parseVideoResolution(resolution))};
+    const aspect = parsed.width / parsed.height;
+    const short = option.unit==="mp" ? Math.sqrt(option.value*1e6/Math.max(aspect,1/aspect)) : option.value;
+    const align = (n:number) => Math.max(alignment,Math.round(n/alignment)*alignment);
+    const width = align(short*Math.max(1,aspect));
+    const height = align(short*Math.max(1,1/aspect));
     return `${width}x${height}`;
 }
 
@@ -159,8 +173,4 @@ export function readVideoDimensions(size: string, resolution: string, ratio: str
     if (pixels) return pixels;
     const computed = computeVideoSize(resolution, ratio === "auto" ? "16:9" : ratio);
     return parsePixelSize(computed) || { width: 0, height: 0 };
-}
-
-function evenRound(value: number) {
-    return Math.max(2, Math.round(value / 2) * 2);
 }

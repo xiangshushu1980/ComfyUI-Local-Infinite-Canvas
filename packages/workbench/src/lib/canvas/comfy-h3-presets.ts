@@ -1,7 +1,7 @@
 import { validWorkflowValue, type WorkflowField, type WorkflowValue } from "@infinite-canvas/shared/local-workflow";
 import { telaSizes, telaFrames } from "@infinite-canvas/shared/tela-performance";
 
-export function comfyH3Presets(fields:readonly WorkflowField[],values:Record<string,WorkflowValue>){
+export function comfyH3Presets(fields:readonly WorkflowField[],values:Record<string,WorkflowValue>,preferredFrames:readonly number[]=telaFrames){
     const width=fields.find(f=>f.key==="width"),height=fields.find(f=>f.key==="height"),length=fields.find(f=>f.key==="length");
     if(!width||!height||!length)return undefined;
     const validSize=(size:string)=>{
@@ -11,7 +11,7 @@ export function comfyH3Presets(fields:readonly WorkflowField[],values:Record<str
     const selectedSize=values.width!==undefined&&values.height!==undefined?values.width+"x"+values.height:undefined;
     const sizes:string[]=telaSizes.filter(validSize);
     if(selectedSize&&validSize(selectedSize)&&!sizes.includes(selectedSize))sizes.push(selectedSize);
-    let frames:number[]=telaFrames.filter(f=>validWorkflowValue(length,f));
+    let frames:number[]=[...new Set(preferredFrames)].filter(f=>validWorkflowValue(length,f));
     const selectedFrame=typeof values.length==="number"&&validWorkflowValue(length,values.length)?values.length:undefined;
     if(selectedFrame!==undefined&&!frames.includes(selectedFrame)){
         // An existing request such as 121 aligns to 124 in Comfy. Keep its

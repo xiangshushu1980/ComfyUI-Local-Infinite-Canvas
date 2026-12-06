@@ -7,6 +7,7 @@ import { useId, useState } from "react";
 import type { ModelCapability } from "@infinite-canvas/shared/models";
 import { ModelPicker } from "@workbench/components/model-picker";
 import { generationOptionCatalog, normalizeGenerationOptions, type GenerationOptionCategory } from "@workbench/lib/generation-options";
+import { parseVideoResolutionOption, videoResolutionOptionLabel } from "@workbench/lib/media-size";
 import { useConfigStore } from "@workbench/stores/use-config-store";
 import styles from "./app-config-modal.module.css";
 import { SettingsNetworkSwitch } from "./settings-network-controls";
@@ -34,16 +35,18 @@ export function ConfigPreferences() {
     const addOption = (category: GenerationOptionCategory, value: string, label: string) => {
         const raw = value.trim();
         if (!raw) return;
-        const numeric = category === "imageCount" ? Number(raw) : null;
+        const resolution = category==="videoResolution"?parseVideoResolutionOption(raw):undefined;
+        if(category==="videoResolution"&&!resolution)return;
+        const numeric = category === "imageCount" || category==="videoFrames" ? Number(raw) : null;
         if (numeric !== null && (!/^\d+$/.test(raw) || numeric < 1)) return;
-        const text = numeric === null ? raw : String(numeric);
+        const text = resolution?.key ?? (numeric === null ? raw : String(numeric));
         const current = options[category];
         const existing = current.find((option) => option.value === text);
         if (existing) {
             // 同名值再次新增时允许更新中文名称，便于把英文值映射成中文显示。
             const nextLabel = label.trim() || existing.label;
             if (!existing.enabled || nextLabel !== existing.label) updateOptions(category, current.map((option) => option.value === text ? { ...option, enabled: true, label: nextLabel } : option));
-        } else updateOptions(category, [...current, { value: text, label: label.trim() || (category === "imageCount" ? `${text} 张` : text), enabled: true }]);
+        } else updateOptions(category, [...current, { value: text, label: label.trim() || (category === "imageCount" ? `${text} 张` : category==="videoFrames"?text+" 帧":resolution?videoResolutionOptionLabel(text):text), enabled: true }]);
     };
     return <>
         <section aria-labelledby={sectionId} className="mb-4">
@@ -97,7 +100,8 @@ function optionValuePlaceholder(category: GenerationOptionCategory) {
         imageScale: "值（如 6k）",
         imageRatio: "值（如 5:4）",
         imageCount: "数字（如 8）",
-        videoResolution: "值（如 1440）",
+        videoResolution: "如 720p 或 0.59MP",
+        videoFrames: "帧数（如 243）",
         videoRatio: "值（如 5:4）",
         audioVoice: "值（如 luna）",
         audioFormat: "值（如 m4a）",

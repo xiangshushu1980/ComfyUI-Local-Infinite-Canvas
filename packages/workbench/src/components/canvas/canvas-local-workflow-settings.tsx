@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { telaFrameChoices, telaRecommendedFrames, telaProfileSelection, telaPerformance, telaWindowFrames, h3SizeInfo, h3SizePresets, telaSelectedSize, type H3Tier, type H3Ratio } from "@infinite-canvas/shared/tela-performance";
+import { telaFrameChoices, telaRecommendedFrames, telaProfileSelection, telaPerformance, telaWindowFrames, telaSizeTier, telaSelectedSize } from "@infinite-canvas/shared/tela-performance";
 import { useQuery } from "@tanstack/react-query";
 import { RefreshCw, SlidersHorizontal } from "lucide-react";
 import {
@@ -10,6 +10,9 @@ import { Popover, PopoverContent, PopoverTrigger } from "@infinite-canvas/plugin
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
 import { comfyH3Presets, comfyH3SizeLabel, comfyH3FrameLabel } from "@workbench/lib/canvas/comfy-h3-presets";
 import { nativeRoleLabel } from "@workbench/lib/canvas/native-workflow-request";
+import { normalizeGenerationOptions } from "@workbench/lib/generation-options";
+import { useConfigStore } from "@workbench/stores/use-config-store";
+import { h3VideoOptions, h3SizeValidator, preferredH3Frames, type H3SizePreference } from "@workbench/lib/canvas/h3-video-options";
 import { models } from "@workbench/services/api/models/runtime";
 
 export function useNativeWorkflowCatalog(kind: "image" | "video" | undefined, selection: NativeWorkflowSelection | undefined) {
@@ -44,19 +47,21 @@ export function CanvasLocalWorkflowSettings({ selection, catalog, onChange }: {
     onChange: (selection: NativeWorkflowSelection) => void;
 }) {
     const { descriptor, status, query } = catalog;
+    const generationOptions=useConfigStore(state=>state.config.generationOptions);
+    const preferences=normalizeGenerationOptions(generationOptions);
     const fields = descriptor?.parameters.filter(field => field.key !== "prompt") ?? [];
     const compatible = reconcileNativeValues(fields, selection.values);
     const incompatible = [...compatible.incompatible, ...compatible.removed];
     const changed = descriptor && descriptor.revision !== selection.revision;
     const isTela=selection.workflowId==="tela-h3-ref2va";
-    const comfy=selection.workflowId==="h3-fast-v1"?comfyH3Presets(fields,compatible.values):undefined;
+    const comfy=selection.workflowId==="h3-fast-v1"?comfyH3Presets(fields,compatible.values,preferences.videoFrames.map(o=>Number(o.value))):undefined;
     const performance=isTela?telaPerformance(compatible.values):undefined;
     const telaSize=telaSelectedSize(compatible.values.size);
     const telaMode=compatible.values.mode==="window"?"window":"direct";
     const telaFrame=typeof compatible.values.frames==="number"?compatible.values.frames:243;
     const recommended=telaRecommendedFrames(telaSize,telaMode);
     const radioOptions=(field:WorkflowField)=> {
-        const choices=field.key==="frames"?telaFrameChoices(telaSize,telaMode,telaFrame).filter(v=>field.options?.includes(v)):field.options??[];
+        const choices=field.key==="frames"?preferredH3Frames(telaFrameChoices(telaSize,telaMode,telaFrame).filter(v=>field.options?.includes(v)),preferences,telaFrame,recommended):field.options??[];
         return choices.map(value=>({
             value,
             label:field.key==="frames"&&typeof value==="number"?value+" 帧（"+(value/24).toFixed(2)+"s）"+(value===recommended?" · 推荐":"")
@@ -110,18 +115,19 @@ export function CanvasLocalWorkflowSettings({ selection, catalog, onChange }: {
             {performance && <p className="text-xs text-muted-foreground">{performance.summary}{performance.reference?" · "+performance.reference:""}{performance.warning&&<span className="block text-amber-600 dark:text-amber-400">{performance.warning}</span>}</p>}
             {(comfy||isTela&&fields.some(f=>f.key==="size"))&&<H3SizeRadio
                 size={comfy?.selectedSize??telaSize}
-                sizes={comfy?.sizes??fields.find(f=>f.key==="size")?.options?.filter((v):v is string=>typeof v==="string")??[]}
-                onChange={value=>{
+                options={h3VideoOptions(comfy?.selectedSize??telaSize,preferences,h3SizeValidator(isTela,fields),selection.sizePreference)}
+                onChange={(value,sizePreference)=>{
                     if(isTela){
-                        const old=h3SizeInfo(telaSize),next=h3SizeInfo(value);
-                        if(old?.tier===next?.tier)onChange({...selection,values:{...selection.values,size:value}});
-                        else onChange({...selection,values:telaProfileSelection(compatible.values,"size",value)});
+                        const values=telaSizeTier(telaSize)===telaSizeTier(value)
+                            ? {...selection.values,size:value}
+                            : telaProfileSelection(compatible.values,"size",value);
+                        onChange({...selection,values,sizePreference});
                     }else{
                         const [width,height]=value.split("x").map(Number);
-                        onChange({...selection,values:{...selection.values,width,height}});
+                        onChange({...selection,values:{...selection.values,width,height},sizePreference});
                     }
                 }}/>}
-            {comfy && <WorkflowRadio label="帧数" value={comfy.selectedFrame} options={comfy.frames.map(value=>({value,label:comfyH3FrameLabel(value),warn:false}))} onChange={value=>update("length",value)}/>}
+            {comfy && <WorkflowRadio label="帧数" value={comfy.selectedFrame} options={preferredH3Frames(comfy.frames,preferences,comfy.selectedFrame).map(value=>({value,label:comfyH3FrameLabel(value),warn:false}))} onChange={value=>update("length",value)}/>}
             {orderedFields.map(field => (isTela||comfy)&&field.type==="select"
                 ? <WorkflowRadio key={field.key} label={field.key==="frames"?"帧数":field.label??field.key} value={compatible.values[field.key]??field.default} options={isTela?radioOptions(field):(field.options??[]).map(value=>({value,label:String(value),warn:false}))} onChange={value=>update(field.key,value)}/>
                 : <WorkflowParameter key={field.key} field={field} value={selection.values[field.key] ?? field.default} onChange={value => update(field.key, value)} />)}
@@ -129,16 +135,16 @@ export function CanvasLocalWorkflowSettings({ selection, catalog, onChange }: {
     </Popover>;
 }
 
-function H3SizeRadio({size,sizes,onChange}:{size:string;sizes:readonly string[];onChange:(size:string)=>void}){
-    const current=h3SizeInfo(size);
-    const tier=current?.tier??"0.59",ratio=current?.ratio??"16:9";
-    const available=(t:H3Tier,r:H3Ratio)=>sizes.includes(h3SizePresets[t][r]);
-    const tiers=(Object.keys(h3SizePresets) as H3Tier[]).filter(t=>available(t,ratio));
-    const ratios=(Object.keys(h3SizePresets[tier]) as H3Ratio[]).filter(r=>available(tier,r));
+function H3SizeRadio({size,options,onChange}:{size:string;options:ReturnType<typeof h3VideoOptions>;onChange:(size:string,preference:H3SizePreference)=>void}){
+    const {resolution,ratio,resolve}=options;
+    const change=(nextResolution:string,nextRatio:string)=>{
+        const next=resolve(nextResolution,nextRatio);
+        if(next)onChange(next,{resolution:nextResolution,ratio:nextRatio});
+    };
     return <div className="space-y-2">
-        <WorkflowRadio label="分辨率" value={current?.tier} options={tiers.map(value=>({value,label:value+" MP",warn:false}))} onChange={value=>onChange(h3SizePresets[value as H3Tier][ratio])}/>
-        <WorkflowRadio label="长宽比" value={current?.ratio} options={ratios.map(value=>({value,label:value,warn:false}))} onChange={value=>onChange(h3SizePresets[tier][value as H3Ratio])}/>
-        <p className="text-xs text-muted-foreground">{current?"实际输出 · ":"保留原尺寸 · "}{comfyH3SizeLabel(size)}</p>
+        <WorkflowRadio label="分辨率" value={resolution} options={options.resolutions.map(o=>({value:o.value,label:o.label,warn:false}))} onChange={value=>change(String(value),ratio)}/>
+        <WorkflowRadio label="长宽比" value={ratio} options={options.ratios.map(o=>({value:o.value,label:o.label,warn:false}))} onChange={value=>change(resolution,String(value))}/>
+        <p className="text-xs text-muted-foreground">实际输出 · {comfyH3SizeLabel(size)}</p>
     </div>;
 }
 

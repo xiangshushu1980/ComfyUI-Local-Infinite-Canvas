@@ -1,3 +1,4 @@
+import { validTelaSize } from "@infinite-canvas/shared/tela-performance";
 import { h3MediaIssue } from "./h3-reference-check";
 import {
     h3PromptIssue, telaAudioIssue, h3PromptSections, nativeWorkflowOptions, reconcileNativeValues, validWorkflowValue,
@@ -40,6 +41,7 @@ export function buildNativeWorkflowRequest(
         return { kind: role.kind, role: role.role, collection, key } as const;
     }));
     if (descriptor.id==="tela-h3-ref2va") {
+        if(parameters.size!==undefined&&!validTelaSize(parameters.size))throw new ModelExecutionError("MODEL_CONFIG_MISSING","Tela 输出尺寸超出当前支持范围。");
         const issue=telaAudioIssue(parameters.audio,media.video.length,media.audio.length);
         if(issue)throw new ModelExecutionError("MODEL_CONFIG_MISSING",issue);
     }
