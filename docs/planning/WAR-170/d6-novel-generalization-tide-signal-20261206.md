@@ -1,0 +1,11 @@
+# WAR-170 D6 通用性实测：《潮汐信号》
+2026-12-06，用户要求全新画布小说、真实内部流程分析及通用性评估。基线正式 99d35ae，无改代码、Skill、传输或既有作品。新画布「无限画布 9 · 潮汐信号」6143e7a058644e89bc2e6516d8fc0800，原文节点 3f9dbbc1-e385-404f-b01f-7b8eae78b7d6，原创597字符，SHA ee3802d099d37d4583a6e10f85806743c68427b9c76f9d9829873e8e340d21a7。样本特征：双人物异地同时、回忆/时间歧义、重复“别开门”、开放悬疑；未向 Luna 注入参考分析。标准 storage API 创建空白独立画布及小说节点，真实 Chromium 通过原生 Process 按钮启动（非直接造业务数据）。
+## 真实运行
+Process 681fab4c-8870-4cce-a77e-a3592813389d，task 07445bb2-ed91-4b01-819a-0747c249d7d1，run 11d0c232-4399-42af-bfdb-99a54b7fb191，gpt-6-luna，92.7s，input 53021/output4507/cacheRead34688/context10466，reasoning reported0。source + 4批暂存 + finalize，全部工具回执成功，host completed。候选 SHA f2eaa64339e8573cfac1b21d914127dbf87c92a2981af948b407ecd0c1bd0a72，1章5场12事件2揭示6缺口3分析+总览=30候选对象，36精确原文锚复核全部通过，5场无播放秒数。新库 N=0，task failed/invalid_script_candidate。没有正式投影。
+## 专业质量
+自主采用单章「停电夜与翌晨」，而非上作三章；5场「天台收到警告、车库按下红色按钮、便利店物件记忆、天台开门求助、桥头会合与信封」。SC2正确识别同时性、三天前交机，SC3记忆且未确定确切时间，SC5翌晨及后来主观回忆。识别重复警语三次不同出处，均有精确上下文证据，未把警语同源当作事实；将声音真实来源、蓝卡、物件、蜂鸣/电池/车票、袖口泥/信封及老人说法列为未知。保留人物行为与动机差异，不编造解谜。质量细节：总览把开门描述为“帮助求药老人”，实际后续帮助行为未叙述；“泡水录音机”三天前是否已泡水不确定；桥灯全灭条件是否实际满足未证明，E4→E5为约定动机关系。可后续局部纠错，未做人工全量创作质量验收。
+## 已定位提交缺陷与只读实证
+host 的 scriptCandidateSchema 接受 C1/S1/E1 等短别名，Coordinator validateScriptIdentityInputs 要求全新对象 /^New[A-Za-z0-9.]+$/，具体报错 new professional object requires New alias: C1；runtime catch 仅报 invalid_script_candidate。用实际 stagedScript candidate 和 source 调用真实源码函数只读复验：候选/hash/证据完整性通过；身份校验重现拒绝；纯内存为全新对象映射 New 前缀并同步所有类型化关联引用，validateScriptCandidate→validateScriptIdentityInputs→assignScriptIdentities→validateScriptCandidate 全通过。未改持久数据、未绕过 Coordinator、未二次调用模型、未生成假 N。下一步建议首次提交程序统一临时号并重写关联，finalize 执行与 Coordinator 相同校验；处理 host completed/Coordinator rejected 的恢复，以原真实 staged 候选重新绑定显式受控发布，不重分析或篡改原回执，保持既有局部对象身份规则。自然语言里临时短号（例如 S1）还需考虑展示语义，不宜机械全文替换。
+另只读发现旧画布8 source metadata 仍含 undefined 秒/undefined秒（当前源码已修正，实际旧投影/客户端插件缓存原因待查），不影响本轮候选证据；未改旧作品。
+## 状态
+证据 /home/sean/projects/canvas-lab/evidence/war170-d6-generalization-20261206/，source.md、input.json、process.json、process.png、browser-start.json、run.json（完整暂存）、read-only-validation.json。四库 quick_check ok，旧 N=0/1/7 不变，新 N=0，Web health ok；主线 tracked clean。不宣称 D6 通用端到端通过；专业分析通用性得到积极样本，发布机制有确定阻塞。仅研究与实测，下一步修复建议待执行。
