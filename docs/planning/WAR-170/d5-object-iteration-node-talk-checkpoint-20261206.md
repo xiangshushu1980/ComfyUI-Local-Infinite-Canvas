@@ -43,3 +43,7 @@
 
 ### 快捷引用正式统一发布
 核对并行 a57b496 名称的发布快照实际不含 2964b16，不能以提交祖先关系代替资源验收。使用干净完整 a57b496 Git archive 统一构建（Workbench 256/256、专业宿主与 Tela 定向25/25、CLI build PASS），保留 ElevenLabs 与 WAR-171 最新已提交功能。正式浏览器初次脚本将收起但仍挂载的面板误当可操作，fill 未保留正文；增加 eb3c1fd 普通对话正文持久草稿及避免重复打开面板，256/256、CLI build PASS。最终完整发布快照 /home/sean/.local/share/canvas-lab/releases/unified-eb3c1fd-reference，原服务及数据不变，健康 ok protocol12。正式 Chromium 改用中键先打开面板，再实际键盘输入，验证中键添加/移除、正文保持、R 单选添加/重复去重、芯片删除，0 pageError，PASS。多选批量由纯测试覆盖，尚未额外完成正式浏览器多选及主/Side/Node 各分支实测；当时原主会话已不在活动列表，未重新创建。未发送模型请求。部署前后知识目录比较一致；最终正文修复仅前端。证据 chat-refs-2964b16-20261206/production-reference-smoke.json、production-reference-chips.png、body-fix-health.json。后续统一发布仍核对 90-d5-release.conf，避免运行过期快照。
+
+### D5 任意画布首次剧本初始化
+用户确认：不引入项目概念、跨作品共享或管理界面；一张画布的专业知识独立维护，首次 Process 后局部互动。acaeb9a 将固定两画布运行时替换为 version-controlled personal-local.mts + PersonalCanvasPool，沿用内部注册表和独立 SQLite，首次显式 script/prepare 才初始化；普通状态查询不创建业务库。原有两画布及新已注册画布重启恢复。空白画布右键「创建剧本」生成 Markdown 编辑态原文节点，普通文本右键「设为剧本（Markdown）」保留；存在原文时不重复创建，删除原文视图后从已冻结原文恢复。首次 Process 前需填写原文，导入冻结后结束编辑，完成显示「已分析」而不再整体重做；原文 S.v1 仍冻结，修改原文版本演进待未来设计。内部 projectId 为自动派生标识，不作为产品概念。未实现实体/导演业务共享。
+测试：新画布 A/B 独立原文、重复初始化、读取不创建、重启恢复、错误作用域拒绝，operator/pool 3/3；Director 全量131/131、Workbench256/256、两插件 typecheck/build 与 CLI build PASS。正式已切换 unified-acaeb9a-canvas-init，health ok、NRestarts=0，前端和两插件产物匹配，部署前后两画布知识目录与注册表逐字节相同。正式浏览器创建菜单出现、旧原文「已分析」状态显示、0 pageErrors。未新建正式作品或调用真实 LLM/GPU；完整新作品首次分析人工验收仍待进行。证据 /home/sean/projects/canvas-lab/evidence/war170-canvas-init-acaeb9a-20261206/。正式服务继续使用 90-d5-release.conf 固定完整发布版本；后续发布更新该定向。
