@@ -655,6 +655,7 @@ function InfiniteCanvasPage({ project, session }: { project: CanvasProject; sess
             setDialogNodeId(null);
             if (pendingConnectionCreateRef.current) cancelPendingConnectionCreate();
             if (event.button !== 0) return;
+            if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
 
             const world = screenToCanvas(event.clientX, event.clientY);
             const nextSelectionBox = {
@@ -700,6 +701,7 @@ function InfiniteCanvasPage({ project, session }: { project: CanvasProject; sess
     const handleNodeSelectCapture = useCallback(
         (event: ReactMouseEvent, nodeId: string) => {
             if (event.button !== 0) return;
+            if(event.target instanceof Element&&!event.target.closest("input,textarea,select,button,[contenteditable='true'],[data-canvas-no-zoom]")&&document.activeElement instanceof HTMLElement)document.activeElement.blur();
             setContextMenu(null);
             setHoveredNodeId(null);
             setSelectedConnectionId(null);
@@ -941,6 +943,12 @@ function InfiniteCanvasPage({ project, session }: { project: CanvasProject; sess
             const isModifierShortcut = event.metaKey || event.ctrlKey;
 
             if (isModifierShortcut && key === "c" && window.getSelection()?.toString()) return;
+
+            if (key==="r"&&!isModifierShortcut&&!event.altKey&&!event.shiftKey&&!event.repeat&&!event.isComposing&&selectedNodeIdsRef.current.size){
+                event.preventDefault();
+                window.dispatchEvent(new CustomEvent("canvas-lab:batch-reference",{detail:{projectId:session.projectId,nodeIds:[...selectedNodeIdsRef.current]}}));
+                return;
+            }
 
             if (isModifierShortcut && !event.altKey && key === "z") {
                 event.preventDefault();

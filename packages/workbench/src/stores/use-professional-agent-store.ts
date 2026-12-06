@@ -1,9 +1,11 @@
-import {publicKnowledgeRef,internalKnowledgeRef,nodeTalkIdentity} from "@infinite-canvas/shared/professional-ref";
+import {publicKnowledgeRef,internalKnowledgeRef,nodeTalkIdentity,professionalCanvasNodeRef} from "@infinite-canvas/shared/professional-ref";
 // Canvas activity view of the native managed conversation host. No duplicate chat persistence.
 import { create } from "zustand";
 import { useAgentStore } from "./use-agent-store";
 import { useAgentChatStore, refreshManagedChat, type AgentChatItem } from "./use-agent-chat-store";
 import { decodeGroupModel, useConfigStore } from "./use-config-store";
+import {changeChatReferences} from "./use-chat-reference-store";
+import type {ChatReference} from "@workbench/lib/agent/chat-references";
 import { useCanvasStore } from "./canvas/use-canvas-store";
 export type ProfessionalRole="script"|"entity"|"director";
 export const professionalAgentRoles={
@@ -132,16 +134,7 @@ export async function stopProfessionalAgent(agent:ProfessionalAgent){
 }
 
 // Draft only: no automatic model invocation when a node is selected.
-export function professionalNodeRef(node:{metadata?:Record<string,unknown>}):string|undefined{
- const m=node.metadata;
- if(!m||m.projectionStatus==="absent")return;
- const v=String(m.projectionVersion??m.war170Knowledge??"");
- const objectVersion=String(m.scriptObjectVersion??"");
- if(/^(?:N|(?:CH|SC|EV|RV|GP|AN)[1-9][0-9]*)\.v[1-9][0-9]*$/.test(objectVersion))return objectVersion;
- if(m.war170SourceRef==="S@1")return "S.v1";
- if(/^N@[1-9][0-9]*$/.test(v)&&typeof m.war170Projection==="string")return v+":"+m.war170Projection;
- if(/^(?:MD|WK|CP)-[A-Za-z0-9_-]+@[1-9][0-9]*$/.test(v))return publicKnowledgeRef(v);
-}
+export const professionalNodeRef=professionalCanvasNodeRef;
 const draftKey=(projectId:string,threadId:string)=>"professional-draft:"+projectId+":"+threadId;
 export function readProfessionalDraft(projectId:string,threadId:string){return localStorage.getItem(draftKey(projectId,threadId))??"";}
 export function writeProfessionalDraft(projectId:string,threadId:string,text:string){
@@ -171,14 +164,15 @@ export async function ensureNodeTalk(projectId:string,ref:string){
     if(!main)throw Error("主会话未确认");
     return spawnProfessionalAgent(projectId,"script",main.threadId,{nodeRef:ref,open:false});
 }
-export async function appendActiveProfessionalReference(projectId:string,ref:string,overrideThreadId?:string){
-    if(store.getState().projectId!==projectId)return;
+/** Toggle a direct canvas attachment or add a selected batch to the active draft. */
+export function attachActiveCanvasReferences(projectId:string,refs:readonly ChatReference[],mode:"toggle"|"add",overrideThreadId?:string){
+    if(store.getState().projectId!==projectId||!refs.length)return;
     const threadId=overrideThreadId??useAgentChatStore.getState().activeThreadIds[projectId];
-    const active=store.getState().agents.find(a=>a.threadId===threadId&&!a.archived);
-    if(!active)throw Error("请先激活一个专业对话");
-    const existing=readProfessionalDraft(projectId,threadId),token="@"+publicKnowledgeRef(ref);
-    const draft=existing.split(/\s+/).includes(token)?existing:existing+(existing&&!/\s$/.test(existing)?" ":"")+token+" ";
-    writeProfessionalDraft(projectId,threadId,draft);
-    if(!active.nodeTalk)await openProfessionalAgent(active);
-    window.dispatchEvent(new CustomEvent("canvas-lab:professional-draft",{detail:{projectId,threadId,text:draft}}));
+    const active=store.getState().agents.find(a=>a.threadId===threadId);
+    if(active?.archived)throw Error("当前历史会话只读，请切换对话");
+    changeChatReferences(projectId,threadId,refs,mode);
+    if(!active?.nodeTalk){
+        const ui=useAgentStore.getState();
+        ui.setAgentState({activeTab:"chat"});ui.openPanel();
+    }
 }

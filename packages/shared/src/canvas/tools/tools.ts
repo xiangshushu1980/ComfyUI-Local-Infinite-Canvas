@@ -1,3 +1,4 @@
+import {professionalCanvasNodeRef} from "../../professional-ref.js";
 import { toolInputSchemas, toolNames, type ToolName } from "./schemas.js";
 import type { CanvasNode, CanvasSnapshot } from "./types.js";
 
@@ -55,6 +56,7 @@ function compactNodes(nodes: CanvasNode[], allNodes: CanvasNode[], detail = fals
     }
     return nodes.map((node) => {
         const data = node.metadata ?? {};
+        const businessRef=professionalCanvasNodeRef(node);
         const content = hasText(node) && typeof data.content === "string" ? data.content : undefined;
         const truncated = !detail && content !== undefined && content.length > 240;
         const keys = detail
@@ -62,6 +64,7 @@ function compactNodes(nodes: CanvasNode[], allNodes: CanvasNode[], detail = fals
             : ["status", "groupId"];
         return {
             id: node.id, type: node.type, title: node.title, position: node.position, width: node.width, height: node.height,
+            ...(businessRef?{businessRef}:{}),
             metadata: {
                 ...(isDocument(node) ? { format: ["markdown", "svg", "html"].includes(String(data.format)) ? data.format : "markdown" } : {}),
                 ...Object.fromEntries(keys.filter((key) => data[key] !== undefined).map((key) => [key, data[key]])),

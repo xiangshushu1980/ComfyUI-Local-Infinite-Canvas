@@ -12,6 +12,9 @@ import { CanvasZoomControls } from "./canvas-zoom-controls";
 const shortcuts = [
     { keys: ["Ctrl / Space", "拖动"], value: "临时切换选择 / 移动" },
     { keys: ["滚轮"], value: "缩放画布" },
+    { keys: ["中键", "点击"], value: "切换当前对话节点引用" },
+    { keys: ["中键", "拖动"], value: "平移画布" },
+    { keys: ["R"], value: "批量引用选中节点" },
     { keys: ["缩放滑杆"], value: "精确调整缩放" },
     { keys: ["拖动"], value: "框选多个节点" },
     { keys: ["Shift / Cmd", "点击"], value: "追加选择节点" },

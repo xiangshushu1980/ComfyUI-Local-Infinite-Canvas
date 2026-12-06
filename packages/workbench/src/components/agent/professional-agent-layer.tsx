@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Bot, GitBranch, LoaderCircle, Plus, Crosshair, Layers, Square } from "lucide-react";
-import { openProfessionalAgent, professionalAgentRoles, refreshProfessionalAgents, resetProfessionalAgents, spawnProfessionalAgent, stopProfessionalAgent, openNodeQuestion, appendActiveProfessionalReference, ensureNodeTalk, professionalNodeRef, useProfessionalAgentStore, type ProfessionalAgent, type ProfessionalRole } from "@workbench/stores/use-professional-agent-store";
+import { openProfessionalAgent, professionalAgentRoles, refreshProfessionalAgents, resetProfessionalAgents, spawnProfessionalAgent, stopProfessionalAgent, openNodeQuestion, attachActiveCanvasReferences, ensureNodeTalk, professionalNodeRef, useProfessionalAgentStore, type ProfessionalAgent, type ProfessionalRole } from "@workbench/stores/use-professional-agent-store";
 import { useThemeStore } from "@workbench/stores/use-theme-store";
 import { canvasThemes } from "@workbench/lib/canvas-theme";
 import {nodeTalkIdentity} from "@infinite-canvas/shared/professional-ref";
+import {canvasChatReference} from "@workbench/lib/agent/chat-references";
 import {NodeTalkPanel} from "./node-talk-panel";
 import {InheritanceIcon} from "./inheritance-icon";
 import {projectionIdentity} from "@infinite-canvas/shared/canvas/ops/projection";
@@ -79,18 +80,23 @@ export function ProfessionalAgentLayer({projectId,nodes,viewport,size,onFocus}:L
             setNodeError("");setNodeTalk({identity,ref,nodeId:n.id});setNodeFocused(true);
             void ensureNodeTalk(projectId,ref).catch(e=>setNodeError(String(e.message??e)));
         };
-        const middle=(e:Event)=>{
-            const n=latest.current.nodes.find(n=>n.id===(e as CustomEvent).detail?.nodeId),ref=n&&professionalNodeRef(n);
-            if(!ref)return;
+        const attach=(ids:readonly string[],mode:"toggle"|"add")=>{
+            const refs=latest.current.nodes.filter(n=>ids.includes(n.id)).map(n=>canvasChatReference(n,professionalNodeRef(n)));
+            if(!refs.length)return;
             const selected=latest.current.nodeTalk;
             const active=latest.current.nodeFocused&&selected?useProfessionalAgentStore.getState().agents.find(a=>!a.archived&&a.nodeTalk?.identity===selected.identity):undefined;
-            void appendActiveProfessionalReference(projectId,ref,active?.threadId).catch(e=>setNotice({role:"script",message:String(e.message??e)}));
+            if(latest.current.nodeFocused&&selected&&!active){setNodeError("节点对话尚未创建完成");return;}
+            try{attachActiveCanvasReferences(projectId,refs,mode,active?.threadId);}
+            catch(e){setNotice({role:"script",message:String((e as Error).message??e)});}
         };
+        const middle=(e:Event)=>{const id=(e as CustomEvent).detail?.nodeId;if(typeof id==="string")attach([id],"toggle");};
+        const batch=(e:Event)=>{const d=(e as CustomEvent).detail;if(d?.projectId===projectId&&Array.isArray(d.nodeIds))attach(d.nodeIds,"add");};
         const focus=(e:Event)=>{if((e as CustomEvent).detail?.projectId===projectId)setNodeFocused(false);};
         window.addEventListener("canvas-lab:node-talk",open);
         window.addEventListener("canvas-lab:professional-middle-reference",middle);
+        window.addEventListener("canvas-lab:batch-reference",batch);
         window.addEventListener("canvas-lab:professional-active",focus);
-        return()=>{window.removeEventListener("canvas-lab:node-talk",open);window.removeEventListener("canvas-lab:professional-middle-reference",middle);window.removeEventListener("canvas-lab:professional-active",focus);};
+        return()=>{window.removeEventListener("canvas-lab:node-talk",open);window.removeEventListener("canvas-lab:professional-middle-reference",middle);window.removeEventListener("canvas-lab:batch-reference",batch);window.removeEventListener("canvas-lab:professional-active",focus);};
     },[projectId]);
     useEffect(()=>{
         resetProfessionalAgents(projectId);setExpanded([]);setNotice(undefined);setNodeTalk(null);setNodeFocused(false);setNodeError("");

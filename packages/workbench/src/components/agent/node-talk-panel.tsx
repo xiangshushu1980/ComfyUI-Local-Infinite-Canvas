@@ -1,3 +1,9 @@
+import {canvasChatReference,composeChatReferencePrompt} from "@workbench/lib/agent/chat-references";
+import {useChatReferences,readChatReferences,clearSubmittedChatReferences,clearChatReferences} from "@workbench/stores/use-chat-reference-store";
+import {ChatReferenceChips} from "./chat-reference-chips";
+import {CanvasResourceMentionTextarea} from "../canvas/canvas-resource-mention-textarea";
+import {useAgentStore} from "@workbench/stores/use-agent-store";
+import {professionalNodeRef} from "@workbench/stores/use-professional-agent-store";
 import {useEffect,useRef,useState} from "react";
 import {ArrowUp,Square,Trash2,X,Bot,LoaderCircle} from "lucide-react";
 import {MessageResponse} from "@workbench/components/ai-elements/message";
@@ -7,6 +13,12 @@ import {InheritanceIcon} from "./inheritance-icon";
 
 export function NodeTalkPanel({projectId,agent,title,currentRef,missing,error,onClose,onCreate}:{projectId:string;agent?:ProfessionalAgent;title:string;currentRef:string;missing:boolean;error:string;onClose:()=>void;onCreate:()=>void}){
     const threadId=agent?.threadId;
+    const shortcutRefs=useChatReferences(projectId,threadId);
+    const context=useAgentStore(s=>s.canvasContext);
+    const references=context?.snapshot.projectId===projectId?context.snapshot.nodes.map(n=>{
+        const r=canvasChatReference(n,professionalNodeRef(n));
+        return {id:r.ref,nodeId:n.id,kind:"text" as const,label:"@"+r.ref,title:r.title,signal:context.signal,active:true};
+    }):[];
     const thread=useAgentChatStore(s=>s.threads.find(t=>t.id===threadId));
     const pending=useProfessionalAgentStore(s=>!!threadId&&s.pending.includes(threadId));
     const busy=pending||agent?.status==="running";
@@ -25,17 +37,18 @@ export function NodeTalkPanel({projectId,agent,title,currentRef,missing,error,on
     useEffect(()=>{if(list.current)list.current.scrollTop=list.current.scrollHeight;},[items.length,agent?.activity]);
     const update=(value:string)=>{setDraft(value);if(threadId)writeProfessionalDraft(projectId,threadId,value);};
     const send=async()=>{
-        if(!threadId||busy||!draft.trim())return;
+        if(!threadId||busy||(!draft.trim()&&!shortcutRefs.length))return;
         setNotice("");
-        const text=draft;
+        const text=draft,attached=readChatReferences(projectId,threadId);
         try{
-            await sendProfessionalMessage(projectId,threadId,"@"+currentRef+"\n"+text,true);
+            await sendProfessionalMessage(projectId,threadId,composeChatReferencePrompt(text,attached,currentRef),true);
+            clearSubmittedChatReferences(projectId,threadId,attached);
             if(readProfessionalDraft(projectId,threadId)===text)update("");
         }catch(e){setNotice(String((e as Error).message??e));}
     };
     const clear=async()=>{
         if(!agent||busy||!window.confirm("清理当前节点对话？已保存的专业成果不会删除。"))return;
-        try{await manageProfessionalConversation(agent,"delete",{open:false});writeProfessionalDraft(projectId,agent.threadId,"");onClose();}
+        try{await manageProfessionalConversation(agent,"delete",{open:false});writeProfessionalDraft(projectId,agent.threadId,"");clearChatReferences(projectId,agent.threadId);onClose();}
         catch(e){setNotice(String((e as Error).message??e));}
     };
     return <section aria-label="Node Talk" className="flex flex-col overflow-hidden rounded-xl border border-emerald-700/50 bg-background text-foreground shadow-xl" style={{height:420,maxHeight:"80vh"}} onPointerDown={e=>e.stopPropagation()}>
@@ -49,14 +62,17 @@ export function NodeTalkPanel({projectId,agent,title,currentRef,missing,error,on
         <div className="px-3 py-1 text-[11px] opacity-75">{currentRef}{missing?" · 当前画布未呈现此节点":""}{lastRef&&lastRef!==currentRef?" · 上次讨论 "+lastRef+"，本轮引用新版本":""}</div>
         <div ref={list} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 py-2 text-sm">
             {!agent?<div className="text-xs opacity-75">{error||"正在创建独立对话…"}{error?<button className="ml-2 underline" onClick={onCreate}>重试</button>:null}</div>:null}
-            {items.map(item=>item.role==="assistant"?<div key={item.id}><MessageResponse className="agent-streamdown" isAnimating={item.status==="running"}>{item.text}</MessageResponse></div>:item.role==="user"?<div key={item.id} className="ml-6 whitespace-pre-wrap break-words rounded-md bg-secondary p-2">{item.text.replace(/^@\S+\n/,"")}</div>:item.role==="tool"?<details key={item.id} className="rounded border p-1.5 text-xs"><summary>{item.text} · {item.status==="failed"?"失败":item.status==="running"?"执行中":"完成"}</summary><pre className="max-h-36 overflow-auto whitespace-pre-wrap break-all">{JSON.stringify(item.toolOutput??item.toolInput??{},null,2)}</pre></details>:<p key={item.id} className="text-xs opacity-70">{item.text}</p>)}
+            {items.map(item=>item.role==="assistant"?<div key={item.id}><MessageResponse className="agent-streamdown" isAnimating={item.status==="running"}>{item.text}</MessageResponse></div>:item.role==="user"?<div key={item.id} className="ml-6 whitespace-pre-wrap break-words rounded-md bg-secondary p-2">{item.text.replace(/^@\S+(?: +|\n)/,"")}</div>:item.role==="tool"?<details key={item.id} className="rounded border p-1.5 text-xs"><summary>{item.text} · {item.status==="failed"?"失败":item.status==="running"?"执行中":"完成"}</summary><pre className="max-h-36 overflow-auto whitespace-pre-wrap break-all">{JSON.stringify(item.toolOutput??item.toolInput??{},null,2)}</pre></details>:<p key={item.id} className="text-xs opacity-70">{item.text}</p>)}
             {busy?<p className="text-xs opacity-75" role="status">{agent?.activity??"正在提交…"}</p>:null}
         </div>
         {notice||agent?.error?<p className="px-3 py-1 text-xs text-red-600" role="status">{notice||agent?.error}</p>:null}
-        <div className="flex items-end gap-2 border-t p-2">
-            <textarea aria-label="节点讨论内容" value={draft} onChange={e=>update(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();void send();}}} rows={3} placeholder="围绕此节点继续讨论…" disabled={!agent} className="min-w-0 flex-1 resize-none rounded-md border bg-transparent p-2 text-sm"/>
+        <div className="border-t p-2">
+            {agent?<ChatReferenceChips projectId={projectId} threadId={threadId} refs={shortcutRefs}/>:null}
+            <div className="flex items-end gap-2">
+            <CanvasResourceMentionTextarea aria-label="节点讨论内容" value={draft} onChange={update} onSubmit={()=>void send()} references={references} rows={3} placeholder="围绕此节点继续讨论…" disabled={!agent} className="min-w-0 flex-1 resize-none rounded-md border bg-transparent p-2 text-sm" containerClassName="min-w-0 flex-1"/>
             {agent?.canStop?<button type="button" title="停止本轮" onClick={()=>void stopProfessionalAgent(agent)} className="rounded p-2 hover:bg-accent"><Square className="size-4"/></button>:null}
-            <button type="button" aria-label="发送节点问题" disabled={!agent||!!busy||!draft.trim()} onClick={()=>void send()} className="rounded-md bg-primary p-2 text-primary-foreground disabled:opacity-40"><ArrowUp className="size-4"/></button>
+            <button type="button" aria-label="发送节点问题" disabled={!agent||!!busy||(!draft.trim()&&!shortcutRefs.length)} onClick={()=>void send()} className="rounded-md bg-primary p-2 text-primary-foreground disabled:opacity-40"><ArrowUp className="size-4"/></button>
+            </div>
         </div>
     </section>;
 }
