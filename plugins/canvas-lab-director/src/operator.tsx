@@ -51,9 +51,9 @@ export async function presentScript(ctx:PluginContext,c:CapabilityHandle<CanvasS
     const saved=await ctx.storage.get(rangeKey) as ScriptRange|undefined;
     const knowledge:ScriptKnowledge={ref:k.ref,sha256:k.sha256,status:k.status,candidate:k.body,objectVersions:Object.fromEntries(objects.filter(o=>o.status==="present").map(o=>[o.objectRef,o.ref]))};
     const full:ScriptRange={chapters:true,expanded:knowledge.candidate.chapters.map(c=>c.ref)};
-    // Explicit collapsing is local to the current version; new versions and manual version selection expand fully.
-    const sameView=summary?.metadata?.projectionVersion===ref&&summary?.metadata?.scriptLayout===layoutVersion;
-    let range:ScriptRange=input.branch&&sameView&&saved&&typeof saved.chapters==="boolean"&&Array.isArray(saved.expanded)?saved:full;
+    // Keep the user's view range on ordinary commits; explicit related/expand restores.
+    const savedRange=saved&&typeof saved.chapters==="boolean"&&Array.isArray(saved.expanded)?saved:undefined;
+    let range:ScriptRange=savedRange?{chapters:savedRange.chapters,expanded:savedRange.expanded.filter(x=>full.expanded.includes(x))}:full;
     const rawHints=await ctx.storage.get("script-semantic-terms:"+canvasId) as {sourceSha?:string;terms?:SemanticTerm[]}|undefined;
     const hints=rawHints&&rawHints.sourceSha===s.sha256&&Array.isArray(rawHints.terms)?rawHints.terms.filter(t=>["person","location","time","event"].includes(t.kind)&&typeof t.text==="string"&&t.text.trim()&&t.text.length<=100&&s.text.includes(t.text)):[];
     const terms=scriptSemanticTerms(knowledge,hints);

@@ -481,6 +481,7 @@ export class DirectorRuntime {
     }
     latestScriptCandidate(){const s=this.#scope;return this.#store.latestScriptCandidate(s.projectId,s.canvasId);}
     listScriptObjectRevisions(snapshotRef?:string){const s=this.#scope;return this.#store.listScriptObjectRevisions(s.projectId,s.canvasId,snapshotRef);}
+    scriptObjectHistory(objectRef:string){const s=this.#scope;return this.#store.scriptObjectHistory(s.projectId,s.canvasId,objectRef);}
     readScriptObjectRevision(ref:string){const s=this.#scope;return this.#store.readScriptObjectRevision(s.projectId,s.canvasId,ref);}
     startScriptAnalysis(input:{commandId:string;groupId:string;model:TextParameters["model"];sourceSha:string;expectedKnowledge:string|null}){
         const source=this.readScriptSource();if(!source||source.sha256!==input.sourceSha)throw Error("stale source");

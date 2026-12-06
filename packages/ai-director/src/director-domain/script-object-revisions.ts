@@ -28,6 +28,10 @@ export function listScriptObjectRevisions(db:DatabaseSync,projectId:string,snaps
         SELECT max(x.revision) FROM script_object_revisions x WHERE x.project_id=r.project_id AND x.object_ref=r.object_ref AND x.snapshot_ordinal<=?
     ) ORDER BY r.object_ref`).all(projectId,snapshotOrdinal,snapshotOrdinal).map(rowRevision);
 }
+export function scriptObjectHistory(db:DatabaseSync,projectId:string,objectRef:string){
+    scriptObjectId.parse(objectRef);
+    return db.prepare("SELECT * FROM script_object_revisions WHERE project_id=? AND object_ref=? ORDER BY revision DESC").all(projectId,objectRef).map(rowRevision);
+}
 export function readScriptObjectRevision(db:DatabaseSync,projectId:string,ref:string){
     scriptObjectVersionRef.parse(ref);
     const [object,version]=ref.split(".v");

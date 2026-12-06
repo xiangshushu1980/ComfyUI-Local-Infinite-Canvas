@@ -23,6 +23,7 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
     const id=target.location==="canvas.nodeToolbar"?target.nodeId:"";
     const [busy,setBusy]=useState(false),[status,setStatus]=useState<Status|null>(null);
     const [mainRunning,setMainRunning]=useState(false);
+    const [initialized,setInitialized]=useState(false);
     const pending=useRef(false);
     const currentText=()=>{
         const n=canvas.getNodes().find(n=>n.id===id);
@@ -31,7 +32,7 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
     };
     useEffect(()=>{
         let active=true;
-        const poll=async()=>{try{const [s,agents]=await Promise.all([request(ctx,"status",{}) as Promise<Status>,fetch("/api/models/director-agents/"+encodeURIComponent(canvas.projectId),{signal:ctx.signal,cache:"no-store"}).then(r=>r.ok?r.json():[])]);if(active){setStatus(s);setMainRunning(agents.some((a:any)=>a.role==="script"&&!a.parentThreadId&&!a.archived&&(a.status==="running"||a.operationStatus==="working")));}}catch{}};
+        const poll=async()=>{try{const [s,agents,latest]=await Promise.all([request(ctx,"status",{}) as Promise<Status>,fetch("/api/models/director-agents/"+encodeURIComponent(canvas.projectId),{signal:ctx.signal,cache:"no-store"}).then(r=>r.ok?r.json():[]),request(ctx,"script/latest",{})]);if(active){setStatus(s);setInitialized(!!latest);setMainRunning(agents.some((a:any)=>a.role==="script"&&!a.parentThreadId&&!a.archived&&(a.status==="running"||a.operationStatus==="working")));}}catch{}};
         void poll();const timer=setInterval(()=>void poll(),3000);
         return()=>{active=false;clearInterval(timer);};
     },[ctx.scope.projectId]);
@@ -48,6 +49,7 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
                 fetch("/api/models/director-agents/"+encodeURIComponent(canvas.projectId),{signal:ctx.signal,cache:"no-store"}).then(r=>{if(!r.ok)throw Error("读取剧本 Agent 失败");return r.json();})
             ]);
             setStatus(state);
+            if(k){setInitialized(true);throw Error("已完成首次分析，请通过剧本 Agent 维护现有知识");}
             if(unresolved(state))throw Error("已有未结任务，请先核对状态");
             if(s&&s.text!==text)throw Error("原文已修改；当前 S@1 不可覆盖");
             const models:Model[]=[];
@@ -61,26 +63,39 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
             if(currentText()!==text)throw Error("导入后原文发生变化，请核对");
             await canvas.transact([{type:"update_node",id,metadata:{war170SourceRef:"S@1",war170SourceSha:imported.sha256,businessProjection:"source:S",projectionOwner:"script",projectionVersion:"S@1"}}]);
             await canvas.flush();
-            await request(ctx,"script/process",{commandId:crypto.randomUUID(),groupId:selected.groupId,model:selected.model,sourceSha:imported.sha256,expectedKnowledge:k?.ref??null});
+            await request(ctx,"script/process",{commandId:crypto.randomUUID(),groupId:selected.groupId,model:selected.model,sourceSha:imported.sha256,expectedKnowledge:null});
             setStatus(await request(ctx,"status",{}));
         }catch(e){if(!ctx.signal.aborted)window.dispatchEvent(new CustomEvent("canvas-lab:professional-notice",{detail:{projectId:canvas.projectId,role:"script",message:e instanceof Error?e.message:"提交未确认，请核对任务"}}));}
         finally{pending.current=false;if(!ctx.signal.aborted)setBusy(false);}
     };
-    return <>{canvas.getNodes().find(n=>n.id===id)?.metadata?.war170SourceRef==="S@1"?<IconAction label="问剧本 Agent" onClick={()=>ask(canvas.projectId,["S@1"])}><Glyph name="chat"/></IconAction>:null}<IconAction label="小说 Process" disabled={busy||!status||unresolved(status)||mainRunning} onClick={()=>void start()}><Glyph name="play"/></IconAction></>;
+    return <>{canvas.getNodes().find(n=>n.id===id)?.metadata?.war170SourceRef==="S@1"?<IconAction label="问剧本 Agent" onClick={()=>ask(canvas.projectId,["S@1"])}><Glyph name="chat"/></IconAction>:null}{!initialized?<IconAction label="小说 Process" disabled={busy||!status||unresolved(status)||mainRunning} onClick={()=>void start()}><Glyph name="play"/></IconAction>:null}</>;
 }
 function ProjectionControls({ctx,canvas,target}:PluginMenuItemContentProps){
     const id=target.location==="canvas.nodeToolbar"?target.nodeId:"",node=canvas.getNodes().find(n=>n.id===id);
     const doc=typeof node?.metadata?.businessProjection==="string"&&node.metadata.businessProjection.startsWith("document:")?node.metadata.businessProjection.slice(9):undefined;
     const [busy,setBusy]=useState(false),[versions,setVersions]=useState<string[]>([]),[versionOpen,setVersionOpen]=useState(false);
+    const objectVersion=typeof node?.metadata?.scriptObjectVersion==="string"?node.metadata.scriptObjectVersion:undefined;
+    const [preview,setPreview]=useState<{ref:string;body:unknown;status:string}|null>(null);
+    const [previewError,setPreviewError]=useState("");
+    const objectHistory=!!objectVersion&&!doc;
+    const previewVersion=async(ref:string)=>{
+        setPreviewError("");setPreview(null);
+        try{const result=await request(ctx,"script/object",{ref});if(!result)throw Error("历史对象不存在");setPreview(result);}
+        catch(e){setPreviewError(e instanceof Error?e.message:String(e));}
+    };
     const pending=useRef(false);
     useEffect(()=>{
         let active=true;
+        if(objectHistory&&objectVersion){
+            if(versionOpen)void request(ctx,"script/object-history",{objectRef:objectVersion.split(".v")[0]}).then((rows:{ref:string}[])=>{if(active)setVersions(rows.map(r=>r.ref));}).catch(e=>{if(active)setPreviewError(String(e.message??e));});
+            return ()=>{active=false;};
+        }
         if(!doc&&node?.metadata?.war170Projection!=="overall")return;
         const refresh=()=>request(ctx,"knowledge/catalog",{}).then(c=>{if(active)setVersions(c.entries.filter((e:any)=>doc?e.kind==="document"&&documentIdOf(e.ref)===doc:e.kind==="script").map((e:any)=>e.ref).reverse());}).catch(()=>{});
         const change=(event:Event)=>{if((event as CustomEvent).detail?.projectId===ctx.scope.projectId)void refresh();};
         void refresh();window.addEventListener(recycleEvent,change);
         return()=>{active=false;window.removeEventListener(recycleEvent,change);};
-    },[ctx.scope.projectId,node?.metadata?.projectionLatest,node?.metadata?.projectionVersion,versionOpen]);
+    },[ctx.scope.projectId,node?.metadata?.projectionLatest,node?.metadata?.projectionVersion,objectVersion,versionOpen]);
     const run=async(ref?:string,branch?:{ref:string;action:"expand"|"collapse"})=>{
         if(pending.current)return;pending.current=true;setBusy(true);
         try{
@@ -94,10 +109,10 @@ function ProjectionControls({ctx,canvas,target}:PluginMenuItemContentProps){
     const expanded=summary?.metadata?.scriptExpandedChapters as string[]|undefined;
     const isChapter=node?.metadata?.scriptObjectKind==="chapter"||typeof businessRef==="string"&&/^(?:CH|C)[1-9][0-9]*$/.test(businessRef);
     const branchOpen=businessRef==="overall"?!!summary?.metadata?.projectionExpanded:!!expanded?.includes(String(businessRef));
-    const versionLabel=doc?"文档呈现版本":"剧本呈现版本";
+    const versionLabel=doc?"文档呈现版本":objectHistory?"对象版本历史":"剧本呈现版本";
     const versionChoices=versions;
     const branchLabel=(branchOpen?"收合":"展开")+(businessRef==="overall"?"章节":"场次");
-    const choose=(ref?:string)=>{setVersionOpen(false);void run(ref);};
+    const choose=(ref?:string)=>{if(objectHistory){if(ref)void previewVersion(ref);return;}setVersionOpen(false);void run(ref);};
     const recycle=async(ref:string)=>{
         if(pending.current||!versions.includes(ref)||ref===versions[0])return;
         pending.current=true;setBusy(true);
@@ -126,12 +141,14 @@ function ProjectionControls({ctx,canvas,target}:PluginMenuItemContentProps){
       {doc?.startsWith("CP-")?<IconAction label="采用当前候选版本" disabled={busy||!version||!!node?.metadata?.projectionDecision} onClick={()=>ask(canvas.projectId,[version],"adopt")}><Glyph name="check"/></IconAction>:null}
       {doc&&/^(WK|CP)-/.test(doc)?<IconAction label="回收整个工作成果" disabled={busy||!versions[0]} onClick={()=>void recycleWork()}><RecycleGlyph name="trash"/></IconAction>:null}
       {!doc&&(businessRef==="overall"||isChapter)?<IconAction label={branchLabel} disabled={busy||node?.metadata?.projectionStatus==="absent"} onClick={()=>void run(version||undefined,{ref:String(businessRef),action:branchOpen?"collapse":"expand"})}><Glyph name={branchOpen?"collapse":"expand"}/></IconAction>:null}
-      {doc||businessRef==="overall"?<Popover open={versionOpen} onOpenChange={setVersionOpen}>
-        <Tooltip><TooltipTrigger asChild><PopoverTrigger asChild><button type="button" aria-label={versionLabel} disabled={busy} className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-40"><Glyph name="history"/></button></PopoverTrigger></TooltipTrigger><TooltipContent>{versionLabel} · {version||"未选择"}</TooltipContent></Tooltip>
+      {doc||objectHistory||businessRef==="overall"?<Popover open={versionOpen} onOpenChange={open=>{setVersionOpen(open);setPreview(null);setPreviewError("");}}>
+        <Tooltip><TooltipTrigger asChild><PopoverTrigger asChild><button type="button" aria-label={versionLabel} disabled={busy} className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-40"><Glyph name="history"/></button></PopoverTrigger></TooltipTrigger><TooltipContent>{versionLabel} · {objectVersion||version||"未选择"}</TooltipContent></Tooltip>
         <PopoverContent align="center" side="bottom" className="w-60 p-2" data-canvas-no-zoom data-canvas-shortcuts-ignore onMouseDown={e=>e.stopPropagation()} onPointerDown={e=>e.stopPropagation()}>
-          <p className="px-2 py-1 text-xs opacity-70">当前：{version||"未选择"}</p>
-          <button type="button" className="w-full rounded px-2 py-2 text-left text-xs hover:bg-accent" onClick={()=>choose(doc)}>最新版本</button>
-          {versionChoices.map(v=><div key={v} className="flex items-center gap-1"><button type="button" aria-label={v} className="flex flex-1 items-center justify-between rounded px-2 py-2 text-left text-xs hover:bg-accent" disabled={busy} onClick={()=>choose(v)}>{v}{v===version?<Glyph name="check"/>:null}</button>{v!==versions[0]?<IconAction label={"删除 "+v} disabled={busy} onClick={()=>void recycle(v)}><RecycleGlyph name="trash"/></IconAction>:<span className="w-9 text-center text-xs text-muted-foreground" title="最新版本不可回收">最新</span>}</div>)}
+          <p className="px-2 py-1 text-xs opacity-70">当前：{objectVersion||version||"未选择"}</p>
+          {!objectHistory?<button type="button" className="w-full rounded px-2 py-2 text-left text-xs hover:bg-accent" onClick={()=>choose(doc)}>最新版本</button>:<p className="px-2 text-xs opacity-70">只读查看，不切换整体分析或回退其他对象。</p>}
+          {versionChoices.map(v=><div key={v} className="flex items-center gap-1"><button type="button" aria-label={v} className="flex flex-1 items-center justify-between rounded px-2 py-2 text-left text-xs hover:bg-accent" disabled={busy} onClick={()=>choose(v)}>{v}{v===(objectVersion||version)?<Glyph name="check"/>:null}</button>{!objectHistory&&v!==versions[0]?<IconAction label={"删除 "+v} disabled={busy} onClick={()=>void recycle(v)}><RecycleGlyph name="trash"/></IconAction>:<span className="w-9 text-center text-xs text-muted-foreground" title={objectHistory?"历史只读":"最新版本不可回收"}>{v===versions[0]?"最新":""}</span>}</div>)}
+          {objectHistory&&preview?<div className="mt-2 max-h-64 overflow-y-auto rounded border p-2 text-xs"><strong>{preview.ref} · {preview.status==="removed"?"已退休":"只读历史"}</strong>{preview.body===null?<p>对象在此版本已退休。</p>:<div className="space-y-1 mt-2">{Object.entries((preview.body as any)?.object??preview.body as object).map(([key,value])=><div key={key} className="break-words"><span className="opacity-70">{key}：</span>{typeof value==="string"?value:Array.isArray(value)?value.map(v=>typeof v==="string"?v:v.quote??JSON.stringify(v)).join("；"):JSON.stringify(value)}</div>)}</div>}</div>:null}
+          {previewError?<p role="status" className="px-2 text-xs">{previewError}</p>:null}
         </PopoverContent>
       </Popover>:null}
     </>;

@@ -18,7 +18,7 @@ import { evidenceSchema,validatePublicationHistory } from "./business-evidence-s
 import { evidence,registerBlocking } from "./business-evidence.js";
 import {scriptSource,validateScriptCandidate,scriptObjectView,type ScriptSource,type ScriptCandidate} from "./script-knowledge.js";
 import {professionalIdentitySchema,allocateProfessionalId,assignScriptIdentities,seedScriptIdentities,reserveProfessionalId} from "./professional-identities.js";
-import {scriptObjectRevisionSchema,recordScriptObjectRevisions,listScriptObjectRevisions,readScriptObjectRevision,verifyScriptObjectRevision} from "./script-object-revisions.js";
+import {scriptObjectRevisionSchema,recordScriptObjectRevisions,listScriptObjectRevisions,scriptObjectHistory,readScriptObjectRevision,verifyScriptObjectRevision} from "./script-object-revisions.js";
 import {scriptKnowledgeSchema} from "./script-knowledge-schema.js";
 import {knowledgeDocumentSchema,professionalWorkSchema,creativeDecisionSchema,creativeDecisionInput,documentCommit,workCommit,knowledgeRef,knowledgeRole,type CreativeDecisionInput,type DocumentCommit,type WorkCommit,type KnowledgeRole} from "./knowledge-documents.js";
 
@@ -310,6 +310,10 @@ export class DomainStore {
         this.binding(projectId,canvasId);
         if(snapshotRef&&!this.readScriptCandidate(projectId,canvasId,snapshotRef))throw Error("script snapshot not found");
         return listScriptObjectRevisions(this.db,projectId,snapshotRef?Number(snapshotRef.slice(2)):undefined);
+    }
+    scriptObjectHistory(projectId:string,canvasId:string,objectRef:string){
+        this.binding(projectId,canvasId);
+        return scriptObjectHistory(this.db,projectId,objectRef);
     }
     readScriptObjectRevision(projectId:string,canvasId:string,ref:string){
         this.binding(projectId,canvasId);

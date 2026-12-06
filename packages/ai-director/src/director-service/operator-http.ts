@@ -4,7 +4,7 @@ import {z} from "zod";
 import {timingSafeEqual} from "node:crypto";
 import type {DirectorRuntime} from "./runtime.js";
 import {textParameters,interactiveRevisionSchema} from "./professional-text.js";
-import {scriptObjectVersionRef} from "../director-domain/script-object-revisions.js";
+import {scriptObjectId,scriptObjectVersionRef} from "../director-domain/script-object-revisions.js";
 import {knowledgeRef,documentCommit,workCommit,creativeDecisionInput} from "../director-domain/knowledge-documents.js";
 const identity=z.string().regex(/^[A-Za-z0-9_-]{1,128}$/);
 const digest=z.string().regex(/^[a-f0-9]{64}$/);
@@ -38,6 +38,7 @@ export const operatorRoutes={
     "/director/operator/script/receipt":route("read",z.object({taskId:identity}).strict(),(r,v)=>r.scriptReceipt(v.taskId)),
     "/director/operator/script/latest":route("read",empty,(r)=>r.latestScriptCandidate()),
     "/director/operator/script/objects":route("read",z.object({snapshotRef:z.string().regex(/^N@[1-9][0-9]*$/).optional()}).strict(),(r,v)=>r.listScriptObjectRevisions(v.snapshotRef)),
+    "/director/operator/script/object-history":route("read",z.object({objectRef:scriptObjectId}).strict(),(r,v)=>r.scriptObjectHistory(v.objectRef)),
     "/director/operator/script/object":route("read",z.object({ref:scriptObjectVersionRef}).strict(),(r,v)=>r.readScriptObjectRevision(v.ref)),
     "/director/operator/script/knowledge":route("read",z.object({ref:z.string().regex(/^N@[1-9][0-9]*$/)}).strict(),(r,v)=>r.readScriptCandidate(v.ref)),
     "/director/operator/professional-text/start":route("owner",textParameters.extend({commandId:identity}).strict(),(r,v)=>r.startProfessionalText(v)),
