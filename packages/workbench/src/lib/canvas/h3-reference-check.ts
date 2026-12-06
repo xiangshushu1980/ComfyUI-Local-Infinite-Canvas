@@ -18,7 +18,9 @@ export function inspectH3References(prompt: string, connectedCount: number, maxI
         const index = Number(m[1] ?? m[2]);
         if (!Number.isSafeInteger(index) || index < 1) { unsupported.add(m[0]); continue; }
         const native = m[0] === `<${label} ${index}>`;
-        const line = definitions.split("\n").find(s => new RegExp(`<${label}\\s+${index}>`, "i").test(s))
+        const lines = definitions.split("\n");
+        const line = lines.find(s => new RegExp(`^\\s*<${label}\\s+${index}>`, "i").test(s))
+            || lines.find(s => new RegExp(`<${label}\\s+${index}>`, "i").test(s))
             || contextAt(m.index!);
         const context = line.trim().slice(0, 240);
         const prior = refs.get(index);
@@ -36,4 +38,28 @@ export function inspectH3References(prompt: string, connectedCount: number, maxI
     const invalid = slots.filter(s=>s.index>maxImages).map(s=>s.index);
     const gaps = slots.length ? Array.from({length:Math.min(slots.at(-1)!.index,maxImages)},(_,i)=>i+1).filter(i=>!refs.has(i)) : [];
     return {slots, missing, unused, invalid, gaps, named:[...named], namedContexts:[...namedContexts].map(([label,context])=>({label,context})), unsupported:[...unsupported]};
+}
+
+export function h3MediaIssue(kind: "image"|"video"|"audio", item: {type:string;durationMs?:number}, workflowId: string) {
+    if(workflowId!=="h3-fast-v1")return;
+    const formats={
+        image:["image/png","image/jpeg","image/webp"],
+        video:["video/mp4","video/webm"],
+        audio:["audio/wav","audio/x-wav","audio/mpeg","audio/flac","audio/ogg","audio/mp4","audio/x-m4a"],
+    };
+    if(!formats[kind].includes(item.type))return "格式不支持："+item.type;
+    const ms=item.durationMs;
+    if(ms===undefined||!Number.isFinite(ms)||ms<=0)return;
+    if(kind==="video"&&(ms<2000||ms>15000))return `视频 ${(ms/1000).toFixed(1)}s，需 2–15s`;
+    if(kind==="audio"&&ms>15000)return `音频 ${(ms/1000).toFixed(1)}s，最长 15s`;
+}
+
+export function h3InputGroups(prompt: string, inputs: readonly {kind:"image"|"video"|"audio";min:number;max:number}[], counts: Record<"image"|"video"|"audio",number>) {
+    return (["image","video","audio"] as const).map(kind=>{
+        const role=inputs.find(role=>role.kind===kind);
+        const check=inspectH3References(prompt,counts[kind],role?.max??0,kind);
+        // Prompt requirements are not the same as backend minimums.
+        const required=check.slots.at(-1)?.index??0;
+        return {kind,role,check,required,connected:counts[kind],missing:check.missing.length,minimumMissing:Math.max(0,(role?.min??0)-counts[kind]),unsupported:!role&&(required>0||counts[kind]>0)};
+    });
 }

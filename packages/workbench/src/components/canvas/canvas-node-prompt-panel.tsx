@@ -155,7 +155,7 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
 
     const referenceCheck = h3 && descriptor ? (onConnect: () => void) => <CanvasH3ReferenceCheck
         prompt={preview?.prompt ?? prompt} media={media} descriptor={descriptor} nodes={nodes} connectedNodes={connectedNodes} scope={ctx.scope}
-        inputError={inputError} promptError={h3Issue} onConnect={onConnect} /> : undefined;
+        inputError={inputError} onConnect={onConnect} onUseCompatible={local?.workflowId==="tela-h3-ref2va"&&catalog.options.some(d=>d.id==="h3-fast-v1")?()=>additional?.onChange("h3-fast-v1"):undefined} /> : undefined;
     const openExpandedEditor = () => {
         setExpanded(true);
     };

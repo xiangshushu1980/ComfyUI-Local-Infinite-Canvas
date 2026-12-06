@@ -290,7 +290,7 @@ export function createWorkflowCatalog(options:{directory:string; objectInfo?:()=
                 const asset=await context.storage.openAsset(source.collection,source.key);
                 if(!asset)throw new ModelExecutionError("MODEL_REFERENCE_MISSING");
                 try {
-                    const ext=({"image/png":"png","image/jpeg":"jpg","image/webp":"webp","video/mp4":"mp4","video/webm":"webm","audio/wav":"wav","audio/x-wav":"wav","audio/mpeg":"mp3","audio/flac":"flac","audio/ogg":"ogg","audio/mp4":"m4a"} as Record<string,string>)[asset.mime];
+                    const ext=({"image/png":"png","image/jpeg":"jpg","image/webp":"webp","video/mp4":"mp4","video/webm":"webm","audio/wav":"wav","audio/x-wav":"wav","audio/mpeg":"mp3","audio/flac":"flac","audio/ogg":"ogg","audio/mp4":"m4a","audio/x-m4a":"m4a"} as Record<string,string>)[asset.mime];
                     if(!ext||!asset.mime.startsWith(source.kind+"/"))throw invalid("不支持的参考素材格式");
                     const bytes=await asset.handle.readFile();
                     if(!bytes.length)throw invalid("空参考素材");

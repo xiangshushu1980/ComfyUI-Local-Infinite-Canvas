@@ -1,3 +1,4 @@
+import { h3MediaIssue } from "./h3-reference-check";
 import {
     h3PromptIssue, h3PromptSections, nativeWorkflowOptions, reconcileNativeValues, validWorkflowValue,
     type NativeWorkflowCatalog, type NativeWorkflowDescriptor, type WorkflowRole, type NativeWorkflowRequest, type NativeWorkflowSelection, type WorkflowValue,
@@ -63,6 +64,12 @@ export function nativeInputIssue(descriptor: NativeWorkflowDescriptor, sources: 
         if (!role && count) return `此工作流不支持所选参考素材类型（${mediaLabels[kind]}）。`;
         if (role && (count < role.min || count > role.max)) {
             return `参考素材「${nativeRoleLabel(role)}」需要 ${role.min}–${role.max} 个（已选择 ${count} 个）。`;
+        }
+        if(role&&descriptor.promptFormat==="h3-ref2va"){
+            for(const item of sources[kind]){
+                const issue=h3MediaIssue(kind,item,descriptor.id);
+                if(issue)return `${item.name}：${issue}`;
+            }
         }
     }
 }
