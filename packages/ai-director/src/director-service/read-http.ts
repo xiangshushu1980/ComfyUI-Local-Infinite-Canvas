@@ -1,5 +1,5 @@
 /** Read-first adapter with optional explicitly authorized operator routes for the official Canvas SDK. The runtime is owned by the caller;
- * incoming requests cannot open a DB, create a story or directly dispatch resources. */
+ * only an explicit personal-local prepare operation may initialize the current canvas through a caller-owned provisioner. */
 import { createServer } from "node:http";
 import { timingSafeEqual } from "node:crypto";
 import { z } from "zod";
@@ -15,8 +15,9 @@ const routes={
     "/director/read/inspect":businessInspectInput.omit({projectId:true,sceneId:true}),
     "/director/read/context":z.object({canvasId,kind:z.enum(["resume","source","version","gate","take"]),ref:z.string().min(1).max(160).optional()}).strict(),
 } as const;
-export function createDirectorReadServer(options:{token:string;localPersonal?:boolean;origin:string;lookup:(canvasId:string)=>ReadRuntime|undefined;operator?:OperatorConfig;contextReader?:(canvasId:string,input:{kind:"resume"|"source"|"version"|"gate"|"take";ref?:string})=>unknown}){
+export function createDirectorReadServer(options:{token:string;localPersonal?:boolean;origin:string;lookup:(canvasId:string)=>ReadRuntime|undefined;operator?:OperatorConfig;prepareCanvas?:(canvasId:string)=>DirectorRuntime;contextReader?:(canvasId:string,input:{kind:"resume"|"source"|"version"|"gate"|"take";ref?:string})=>unknown}){
     const {token,origin,lookup,operator}=options;
+    if(options.prepareCanvas&&(!options.localPersonal||!operator))throw Error("canvas preparation requires personal local operator");
     if(!options.localPersonal){
         if(operator)validateOperatorConfig(operator,token);
         if(!/^[A-Za-z0-9_-]{32,128}$/.test(token))throw Error("invalid Director read token");
@@ -52,7 +53,12 @@ export function createDirectorReadServer(options:{token:string;localPersonal?:bo
             if(op&&operator){
                 const {canvasId:id,...input}=z.object({canvasId}).passthrough().parse(parsed);
                 op.parse(input);
-                const runtime=operator.lookup(id);if(!runtime){reply(404,{ok:false,error:"STORY_NOT_BOUND"});return;}
+                let runtime=operator.lookup(id);
+                if(!runtime&&options.localPersonal&&req.url==="/director/operator/script/state"){
+                    reply(200,{ok:true,value:{binding:{canvasId:id},result:{bound:false,sourceImported:false,complete:false,tasks:[],attempts:[]}}});return;
+                }
+                if(!runtime&&options.localPersonal&&req.url==="/director/operator/script/prepare"&&options.prepareCanvas)runtime=options.prepareCanvas(id);
+                if(!runtime){reply(404,{ok:false,error:"STORY_NOT_BOUND"});return;}
                 const scope=runtime.bindingForCanvas(id);
                 const result=op.run(runtime,input);
                 if(req.url==="/director/operator/take/media"){

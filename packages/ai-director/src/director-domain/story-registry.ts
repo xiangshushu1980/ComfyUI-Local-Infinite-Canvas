@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { constants, closeSync, lstatSync, openSync, realpathSync } from "node:fs";
 import { join } from "node:path";
-type Entry={projectId:string;canvasId:string;ordinal:number;authorityRoot?:string};
+export type StoryEntry={projectId:string;canvasId:string;ordinal:number;authorityRoot?:string};
 const helper=String.raw`
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const [root,mode,p,c,authority,oldRoot,expectedSha]=process.argv.slice(1);
@@ -32,6 +32,7 @@ for(const e of d.entries){
  ps.add(e.projectId);cs.add(e.canvasId);ns.add(e.ordinal);
 }
 if(mode==='init'){process.stdout.write('null');return}
+if(mode==='list'){process.stdout.write(JSON.stringify(d.entries));return}
 if(!valid(p)||!valid(c)||p===c)throw Error('invalid binding');
 let e=d.entries.find(e=>e.projectId===p);
 if(e&&e.canvasId!==c||!e&&cs.has(c))throw Error('registry binding mismatch');
@@ -75,7 +76,9 @@ process.stdout.write(JSON.stringify(e));
 export class StoryRegistry{
     private readonly root:string;
     constructor(root:string){this.root=realpathSync(root);if(!lstatSync(this.root).isDirectory())throw Error("invalid workspace root");}
-    private execute(mode:"init"|"register"|"read"|"bind"|"assert"|"transfer",projectId="",canvasId="",authority="",oldRoot="",expectedSha=""):Entry|null{
+    private execute(mode:"list"):StoryEntry[];
+    private execute(mode:"init"|"register"|"read"|"bind"|"assert"|"transfer",projectId?:string,canvasId?:string,authority?:string,oldRoot?:string,expectedSha?:string):StoryEntry|null;
+    private execute(mode:"init"|"register"|"read"|"bind"|"assert"|"transfer"|"list",projectId="",canvasId="",authority="",oldRoot="",expectedSha=""):StoryEntry|null|StoryEntry[]{
         const lock=join(this.root,"registry.lock"), file=join(this.root,"stories.json");
         if(mode==="init"){
             // Refuse to recreate a lost lock for an existing registry.
@@ -88,10 +91,11 @@ export class StoryRegistry{
             // Inherit the already-open lock descriptor; flock holds it through the helper.
             const result=spawnSync("/bin/sh",["-c",'flock -x -w 5 3 && exec "$@"',"registry",process.execPath,"-e","(()=>{"+helper+"})()",this.root,mode,projectId,canvasId,authority,oldRoot,expectedSha],{stdio:["ignore","pipe","pipe",fd],encoding:"utf8",timeout:10000});
             if(result.error||result.status!==0)throw Error("story registry rejected: "+(result.stderr||result.error?.message||"lock unavailable").slice(0,500));
-            return JSON.parse(result.stdout) as Entry|null;
+            return JSON.parse(result.stdout) as StoryEntry|null|StoryEntry[];
         }finally{closeSync(fd);}
     }
     initialize(){this.execute("init");}
+    list(){return this.execute("list");}
     register(p:string,c:string){return this.execute("register",p,c)!;}
     read(p:string,c:string){return this.execute("read",p,c)!;}
     /** Explicit trusted operator registration; runtime never calls bindAuthority. */

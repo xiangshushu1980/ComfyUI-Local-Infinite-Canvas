@@ -22,7 +22,15 @@ const empty=z.object({}).strict();
 function route<T>(role:"owner"|"reviewer"|"read",schema:z.ZodType<T>,run:(runtime:DirectorRuntime,input:T)=>unknown){
     return {role,parse:(input:unknown)=>schema.parse(input),run:(runtime:DirectorRuntime,input:unknown)=>run(runtime,schema.parse(input))};
 }
+function scriptState(r:DirectorRuntime){
+    const source=r.readScriptSource(),latest=r.latestScriptCandidate(),objects=r.listScriptObjectRevisions();
+    const s=r.snapshot();
+    return {bound:true,sourceImported:!!source,complete:!!latest&&objects.length>0,
+        tasks:s.tasks,attempts:s.attempts.map(a=>({taskId:a.taskId,state:a.state,disputed:a.disputed}))};
+}
 export const operatorRoutes={
+    "/director/operator/script/state":route("read",empty,r=>scriptState(r)),
+    "/director/operator/script/prepare":route("owner",empty,r=>scriptState(r)),
     "/director/operator/recycle/list":route("read",empty,(r)=>r.listRecycleItems()),
     "/director/operator/recycle/change":route("owner",z.object({kind:z.enum(["knowledge-version","professional-work"]),ref:knowledgeRef,action:z.enum(["recycle","restore"])}).strict(),(r,v)=>v.kind==="professional-work"?r.recycleProfessionalWork(v.ref,v.action):r.recycleKnowledgeVersion(v.ref,v.action)),
     "/director/operator/knowledge/catalog":route("read",empty,(r)=>r.knowledgeCatalog()),

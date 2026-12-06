@@ -14,6 +14,7 @@ const displayRef=(ref:string)=>ref.replace(/^(MD|WK|CP)-([1-9][0-9]*)@([1-9][0-9
 type Source={text:string;sha256:string};
 type Task={id:string;role?:string;executor?:string;status:string;shortId?:string;reason?:string};
 type Status={tasks:Task[];attempts:{taskId:string;state:string;disputed:boolean}[]};
+type ScriptState=Status&{bound:boolean;sourceImported:boolean;complete:boolean};
 type Model={groupId:string;model:string;label:string};
 const paths={play:"M8 5L19 12L8 19Z",chat:"M21 11.5a8 8 0 0 1-8 8H4l2.2-4A8 8 0 1 1 21 11.5Z",expand:"M6 6l6 6-6 6M13 6l6 6-6 6",collapse:"M18 6l-6 6 6 6M11 6l-6 6 6 6",history:"M3 12a9 9 0 1 1 2.6 6.4M3 5v7h7M12 7v5l3 2",check:"M5 12l4 4L19 6"} as const;
 function Glyph({name}:{name:keyof typeof paths}){return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d={paths[name]}/></svg>;}
@@ -26,6 +27,7 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
     const [busy,setBusy]=useState(false),[status,setStatus]=useState<Status|null>(null);
     const [mainRunning,setMainRunning]=useState(false);
     const [initialized,setInitialized]=useState(false);
+    const [hasContent,setHasContent]=useState(()=>!!canvas.getNodes().find(n=>n.id===id)?.metadata?.content?.trim());
     const pending=useRef(false);
     const currentText=()=>{
         const n=canvas.getNodes().find(n=>n.id===id);
@@ -34,15 +36,20 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
     };
     useEffect(()=>{
         let active=true;
-        const poll=async()=>{try{const [s,agents,latest,objects]=await Promise.all([request(ctx,"status",{}) as Promise<Status>,fetch("/api/models/director-agents/"+encodeURIComponent(canvas.projectId),{signal:ctx.signal,cache:"no-store"}).then(r=>r.ok?r.json():[]),request(ctx,"script/latest",{}),request(ctx,"script/objects",{})]);if(active){setStatus(s);setInitialized(!!latest&&Array.isArray(objects)&&objects.length>0);setMainRunning(agents.some((a:any)=>a.role==="script"&&!a.parentThreadId&&!a.archived&&(a.status==="running"||a.operationStatus==="working")));}}catch{}};
+        const poll=async()=>{try{const [s,agents]=await Promise.all([request(ctx,"script/state",{}) as Promise<ScriptState>,fetch("/api/models/director-agents/"+encodeURIComponent(canvas.projectId),{signal:ctx.signal,cache:"no-store"}).then(r=>r.ok?r.json():[])]);if(active){setStatus(s);setInitialized(s.complete);setMainRunning(agents.some((a:any)=>a.role==="script"&&!a.parentThreadId&&!a.archived&&(a.status==="running"||a.operationStatus==="working")));}}catch{if(active)setStatus(null);}};
+        const updateContent=()=>setHasContent(!!canvas.getNodes().find(n=>n.id===id)?.metadata?.content?.trim());
+        updateContent();const unsub=canvas.subscribe(updateContent);
         void poll();const timer=setInterval(()=>void poll(),3000);
-        return()=>{active=false;clearInterval(timer);};
-    },[ctx.scope.projectId]);
+        return()=>{active=false;clearInterval(timer);unsub();};
+    },[ctx.scope.projectId,id]);
     const start=async()=>{
         if(pending.current)return;
         pending.current=true;setBusy(true);
         try{
             const text=currentText();
+            const prepared:ScriptState=await request(ctx,"script/prepare",{});
+            setStatus(prepared);setInitialized(prepared.complete);
+            if(prepared.complete)throw Error("已完成首次分析，请通过剧本 Agent 维护现有知识");
             const [s,k,state,channels,agents,objects]=await Promise.all([
                 request(ctx,"script/source",{}) as Promise<Source|null>,
                 request(ctx,"script/latest",{}) as Promise<ScriptKnowledge|null>,
@@ -64,14 +71,14 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
             if(main?.status==="running")throw Error("剧本 Agent 正在工作");
             const imported:Source=await request(ctx,"script/import",{text});
             if(currentText()!==text)throw Error("导入后原文发生变化，请核对");
-            await canvas.transact([{type:"update_node",id,metadata:{war170SourceRef:"S@1",war170SourceSha:imported.sha256,businessProjection:"source:S",projectionOwner:"script",projectionVersion:"S@1"}}]);
+            await canvas.transact([{type:"update_node",id,metadata:{war170SourceRef:"S@1",war170SourceSha:imported.sha256,editing:false,businessProjection:"source:S",projectionOwner:"script",projectionVersion:"S@1"}}]);
             await canvas.flush();
             await request(ctx,"script/process",{commandId:crypto.randomUUID(),groupId:selected.groupId,model:selected.model,sourceSha:imported.sha256,expectedKnowledge:k?.ref??null});
             setStatus(await request(ctx,"status",{}));
         }catch(e){if(!ctx.signal.aborted)window.dispatchEvent(new CustomEvent("canvas-lab:professional-notice",{detail:{projectId:canvas.projectId,role:"script",message:e instanceof Error?e.message:"提交未确认，请核对任务"}}));}
         finally{pending.current=false;if(!ctx.signal.aborted)setBusy(false);}
     };
-    return <>{canvas.getNodes().find(n=>n.id===id)?.metadata?.war170SourceRef==="S@1"?<IconAction label="Node Talk" onClick={()=>nodeTalk(canvas.projectId,id)}><Glyph name="chat"/></IconAction>:null}{!initialized?<IconAction label="小说 Process" disabled={busy||!status||unresolved(status)||mainRunning} onClick={()=>void start()}><Glyph name="play"/></IconAction>:null}</>;
+    return <>{canvas.getNodes().find(n=>n.id===id)?.metadata?.war170SourceRef==="S@1"?<IconAction label="Node Talk" onClick={()=>nodeTalk(canvas.projectId,id)}><Glyph name="chat"/></IconAction>:null}{initialized?<span className="inline-flex items-center gap-1 px-1.5 text-xs text-emerald-600" role="status" title="首次分析已完成，后续通过剧本 Agent 局部维护"><Glyph name="check"/>已分析</span>:<IconAction label={!hasContent?"请先填写剧本原文":"剧本 Process · 首次分析"} disabled={busy||!hasContent||!status||unresolved(status)||mainRunning} onClick={()=>void start()}><Glyph name="play"/></IconAction>}</>;
 }
 function ProjectionControls({ctx,canvas,target}:PluginMenuItemContentProps){
     const id=target.location==="canvas.nodeToolbar"?target.nodeId:"",node=canvas.getNodes().find(n=>n.id===id);
@@ -157,8 +164,25 @@ function ProjectionControls({ctx,canvas,target}:PluginMenuItemContentProps){
     </>;
 }
 export const scriptMenu:PluginMenu={
-    id:"canvas-lab-director:script-node",locations:["canvas.nodeToolbar","canvas.nodeContext"],
-    transform:({canvas,target,items})=>{
+    id:"canvas-lab-director:script-node",locations:["canvas.create","canvas.nodeToolbar","canvas.nodeContext"],
+    transform:({ctx,canvas,target,items})=>{
+        const sourceExists=()=>canvas.getNodes().some(n=>n.metadata?.war170ScriptRole==="source");
+        if(target.location==="canvas.create"&&!target.extensions){
+            if(sourceExists())return items;
+            const position={...target.position};
+            return [...items,{id:"canvas-lab-director:create-script",type:"action",title:"创建剧本",description:"小说或剧本原文 · 首次分析",run:async()=>{
+                if(sourceExists())return;
+                try{
+                    const state:ScriptState=await request(ctx,"script/state",{});
+                    const source:Source|null=state.sourceImported?await request(ctx,"script/source",{}):null;
+                    if(sourceExists())return;
+                    const id=crypto.randomUUID();
+                    await canvas.transact([{type:"add_node",node:{id,type,title:"剧本原文",position,width:420,height:350,
+                        metadata:{content:source?.text??"",format:"markdown",editing:!source,war170ScriptRole:"source",businessProjection:"source:S",projectionOwner:"script",...(source?{war170SourceRef:"S@1",war170SourceSha:source.sha256,projectionVersion:"S@1"}:{})}}}]);
+                    canvas.setSelection({nodeIds:[id],connectionId:null});await canvas.flush();
+                }catch(e){if(!ctx.signal.aborted)window.dispatchEvent(new CustomEvent("canvas-lab:professional-notice",{detail:{projectId:canvas.projectId,role:"script",message:e instanceof Error?e.message:"创建剧本未确认"}}));}
+            }}];
+        }
         if(target.location!=="canvas.nodeToolbar"&&target.location!=="canvas.nodeContext")return items;
         const n=canvas.getNodes().find(n=>n.id===target.nodeId);
         if(!n)return items;
@@ -169,11 +193,17 @@ export const scriptMenu:PluginMenu={
         if(n.type===type&&n.metadata?.war170ScriptRole==="source"){
             return target.location==="canvas.nodeToolbar"?[...items,{id:"canvas-lab-director:script-process",type:"content",title:"小说 Process",Content:ScriptProcess}]:items;
         }
-        if(target.location!=="canvas.nodeContext"||canvas.getNodes().some(n=>n.metadata?.war170ScriptRole==="source"))return items;
-        return [...items,{id:"canvas-lab-director:mark-script",type:"action",title:"设为小说（Markdown）",run:async()=>{
+        if(target.location!=="canvas.nodeContext"||sourceExists())return items;
+        return [...items,{id:"canvas-lab-director:mark-script",type:"action",title:"设为剧本（Markdown）",run:async()=>{
             const current=canvas.getNodes().find(x=>x.id===n.id);
             if(!current||current.type!==n.type||current.metadata?.content!==n.metadata?.content)throw Error("节点已变化");
-            await canvas.transact([{type:"update_node",id:n.id,patch:{type,title:"小说 · "+n.title},metadata:{format:"markdown",war170ScriptRole:"source",businessProjection:"source:S",projectionOwner:"script"}}]);await canvas.flush();
+            const state:ScriptState=await request(ctx,"script/state",{});
+            const source:Source|null=state.sourceImported?await request(ctx,"script/source",{}):null;
+            if(source&&source.text!==current.metadata?.content)throw Error("该画布已有冻结原文；请使用创建剧本恢复原文节点");
+            if(sourceExists())return;
+            const latest=canvas.getNodes().find(x=>x.id===n.id);
+            if(!latest||latest.metadata?.content!==current.metadata?.content)throw Error("节点已变化");
+            await canvas.transact([{type:"update_node",id:n.id,patch:{type,title:"剧本 · "+n.title},metadata:{format:"markdown",war170ScriptRole:"source",businessProjection:"source:S",projectionOwner:"script",...(source?{war170SourceRef:"S@1",war170SourceSha:source.sha256,projectionVersion:"S@1",editing:false}:{})}}]);await canvas.flush();
         }}];
     }
 };

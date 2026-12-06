@@ -36,7 +36,7 @@ function DocumentContent({ ctx }: CanvasNodeContentProps) {
         const editor = format === "html" ? <HtmlEditor ctx={ctx} value={content} /> : format === "markdown" ? <MarkdownEditor ctx={ctx} /> : <SvgEditor ctx={ctx} />;
         return (
             <div style={{ display: "flex", flexDirection: "column", height: "100%", width: "100%", overflow: "hidden", borderRadius: 16, background: ctx.theme.node.fill, border: `1px solid ${ctx.theme.node.stroke}`, boxSizing: "border-box" }}>
-                <div style={{ flex: "0 0 auto", padding: "8px 10px", borderBottom: `1px solid ${ctx.theme.node.stroke}` }}><FormatTabs ctx={ctx} format={format} /></div>
+                <div style={{ flex: "0 0 auto", padding: "8px 10px", borderBottom: `1px solid ${ctx.theme.node.stroke}` }}>{ctx.node.metadata?.war170ScriptRole==="source"?<span style={{fontSize:12,opacity:.75}}>剧本原文 · Markdown</span>:<FormatTabs ctx={ctx} format={format} />}</div>
                 <div style={{ flex: "1 1 auto", minHeight: 0 }}>{editor}</div>
             </div>
         );
