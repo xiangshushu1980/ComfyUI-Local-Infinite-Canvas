@@ -1,3 +1,4 @@
+import {scriptQueryInput} from "../../../ai-director/src/director-domain/script-query.js";
 import {publicKnowledgeRef,internalKnowledgeRef,internalDocumentId,publicVersionPattern,nodeTalkIdentity} from "@infinite-canvas/shared/professional-ref";
 // WAR-170 E0: bounded server-owned Director text adapter. Reuses native
 // ToolLoopAgent, saved model channel and native chat archive. No domain writes.
@@ -349,7 +350,7 @@ export class DirectorTextRuns {
         const result=await session.callProjectPluginTool(projectId,"plugin_call_canvas-lab-director_script_present",{ref,sha256,mode,scope},signal);
         return z.object({status:z.string(),ref:z.string(),ops:z.number(),nodeIds:z.array(z.string()).optional()}).parse(result);
     }
-    private async directorRead(projectId:string,route:"status"|"script/latest"|"script/source"|"script/objects"|"script/object"|"knowledge/catalog"|"knowledge/read",input:Record<string,unknown>={}){
+    private async directorRead(projectId:string,route:"status"|"script/latest"|"script/source"|"script/objects"|"script/object"|"script/query"|"knowledge/catalog"|"knowledge/read",input:Record<string,unknown>={}){
         const base=this.interactiveOptions.directorEndpoint;
         if(!base)return null;
         try{
@@ -787,6 +788,7 @@ export class DirectorTextRuns {
             }}),
         };
         const interactiveTools=run.interactive?{
+            knowledge_query:tool({description:"按正式N快照查询事件、主张、实体原文提及、时间约束、关系、揭示、缺口和MD引用。默认仅已发生事件；提及是原文表面称谓，不证明身份同一；未分析范围不等于未知或不存在。固定snapshotRef翻页。",inputSchema:scriptQueryInput,providerOptions:namespace,execute:async(input)=>{const result=await this.directorRead(run.projectId,"script/query",input);return result??{resultStatus:"unavailable",rows:[]};}}),
             agent_context:tool({description:"查询当前项目、角色、真实任务进度、作品摘要及知识引用。",inputSchema:z.object({}),providerOptions:namespace,execute:()=>this.contextSummary(run.projectId,run.role)}),
             ...(run.role==="script"?{
                 professional_work_save:tool({description:"按需保存独立工作分析 WK 或创作候选 CP，主/Side Talk 共享。不写权威知识、不代表采用。每个独立可选择方案只对应一个 CP；多个方案须分别创建 CP，不能将 A/B/C 合并成一个 CP；比较可写 WK。回复逐项给出真实短引用。新建 WKNew/CPNew 加批内唯一别名，expectedParent=null；细化已有对象需精确最新父版；派生新候选时 sources 列出多个精确来源并标 relation=derived，关联 N 对象时指定 object 和 relation=target。程序分配短号并保存；刷新后可重新呈现。",inputSchema:workCommit.omit({owner:true,originThread:true,commandId:true,sources:true}).extend({documentId:z.string().regex(/^(?:WK|CP)-?(?:New[A-Za-z0-9_-]*|[1-9][0-9]*)$/),expectedParent:userKnowledgeRef.nullable(),sources:z.array(publicSource).min(1).max(100)}),providerOptions:namespace,execute:async(input)=>{

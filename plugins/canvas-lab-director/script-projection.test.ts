@@ -174,3 +174,17 @@ test("D6 novel scene uses story time and duration without inventing playback sec
     assert.ok(scriptSemanticTerms(novel).some(t=>t.text==="三年前"));
     assert.ok(!scriptSemanticTerms(novel).some(t=>t.text==="undefined 秒"||t.text==="未知"));
 });
+
+test("I4 D7 projects bound chapter/scene functions without undefined legacy fields or source drift",()=>{
+ const chapter={ref:"C1",title:"新章",scenes:["SC1"],functionRef:"A1"};
+ const scene={ref:"SC1",chapter:"C1",title:"新场",location:"室内",evidence:[{quote:"原文",start:0,end:2}],functionRef:"A2"};
+ const docs=[1,2].map(n=>({ref:"A"+n,kind:"inference",text:"功能摘要",document:{status:"bound",ref:"MD-"+n+"@2",sha256:"d".repeat(64)}}));
+ const d7:ScriptKnowledge={...k,ref:"N@3",candidate:{...k.candidate,sourceRef:"S@2",coverage:{sourceLength:10,chapters:[{range:{start:0,end:2}}]},chapters:[chapter],scenes:[scene],analysis:docs}};
+ const result=apply(initial,projectScript(initial,"source",d7));
+ const card=result.nodes.find(n=>n.id===key("SC1"))!;
+ assert.match(String(card.metadata?.scriptDetail),/MD-2@2/);
+ assert.match(String(card.metadata?.scriptDetail),/原文依据 S@2/);
+ assert.ok(!JSON.stringify(result.nodes).includes("undefined"));
+ assert.match(String(result.nodes.find(n=>n.id===key("overall"))?.metadata?.content),/尾部未分析/);
+ assert.equal(projectScript(result,"source",d7).length,0);
+});

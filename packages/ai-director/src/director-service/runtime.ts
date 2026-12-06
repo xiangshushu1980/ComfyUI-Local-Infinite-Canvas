@@ -1,3 +1,4 @@
+import {queryScriptSnapshot,scriptQueryInput} from "../director-domain/script-query.js";
 import { randomUUID } from "node:crypto";
 import { businessList,inspectResolved,type ListQuery,type QueryKind } from "../director-domain/business-query.js";
 import type { ShortScope } from "../director-domain/business-resolver.js";
@@ -518,7 +519,17 @@ export class DirectorRuntime {
         return this.startFrozenText(commandId,textParameters.parse(params));
     }
     importScriptSource(text:string){const s=this.#scope;return this.#store.importScriptSource(s.projectId,s.canvasId,text);}
-    readScriptSource(){const s=this.#scope;return this.#store.readScriptSource(s.projectId,s.canvasId);}
+    readScriptSource(ref?:string){const s=this.#scope;return this.#store.readScriptSource(s.projectId,s.canvasId,ref);}
+    queryScript(raw:unknown){
+        const q=scriptQueryInput.parse(raw),head=this.readScriptSource();
+        if(!head)return {resultStatus:"no_source",rows:[]};
+        const n=q.snapshotRef?this.readScriptCandidate(q.snapshotRef):this.latestScriptCandidate();
+        if(q.snapshotRef&&!n)throw Error("script snapshot not found");
+        const source=n?this.readScriptSource(n.candidate.sourceRef):head;
+        if(!source)throw Error("query source missing");
+        return queryScriptSnapshot(n,source,head,n?this.listScriptObjectRevisions(n.ref):[],q);
+    }
+    readScriptDirectory(ref:string){const s=this.#scope;return this.#store.readScriptDirectory(s.projectId,s.canvasId,ref);}
     readScriptCandidate(ref:string){const s=this.#scope;return this.#store.readScriptCandidate(s.projectId,s.canvasId,ref);}
     knowledgeCatalog(){const s=this.#scope;return this.#store.knowledgeCatalog(s.projectId,s.canvasId);}
     listRecycleItems(){const s=this.#scope;return this.#store.listRecycleItems(s.projectId,s.canvasId);}

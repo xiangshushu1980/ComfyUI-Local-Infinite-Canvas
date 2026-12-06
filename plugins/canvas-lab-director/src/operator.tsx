@@ -30,26 +30,27 @@ export async function presentScript(ctx:PluginContext,c:CapabilityHandle<CanvasS
     const latest=await read("script/latest",{}),ref=input.ref??latest?.ref;
     if(!ref)return {status:"empty",ref:"",ops:0};
     if(input.mode==="auto"&&latest?.ref!==ref)return {status:"skipped",ref,ops:0};
-    const s=await read("script/source",{}),k=await read("knowledge/read",{ref});
+    const k=await read("knowledge/read",{ref}),s=await read("script/source",{ref:k?.body?.sourceRef??"S@1"}),head=await read("script/source",{});
     const objects=await read("script/objects",{snapshotRef:ref}) as {objectRef:string;ref:string;status:string}[];
     signal.throwIfAborted();ctx.signal.throwIfAborted();
     if(k?.recycledAt)throw Error("该版本已移入回收站，请先恢复");
     if(!s||!k||k.kind!=="script"||k.ref!==ref||(input.sha256&&k.sha256!==input.sha256)||k.sourceSha!==s.sha256)throw Error("知识引用或原文校验失败");
     if(input.mode==="auto"&&k.status!=="candidate")return {status:"skipped",ref,ops:0};
     let snap=c.snapshot(undefined);if(snap.projectId!==canvasId)throw Error("画布作用域不匹配");
-    const sources=snap.nodes.filter(x=>x.metadata?.war170SourceSha===s.sha256&&x.metadata?.content===s.text&&!x.metadata?.war170Projection);
+    if(!head||!head.text.startsWith(s.text))throw Error("原文历史前缀校验失败");
+    const sources=snap.nodes.filter(x=>x.metadata?.war170ScriptRole==="source"&&x.metadata?.war170SourceSha===head.sha256&&x.metadata?.content===head.text&&!x.metadata?.war170Projection);
     if(sources.length>1||(!sources.length&&snap.nodes.some(n=>n.metadata?.war170ScriptRole==="source")))throw Error("原文节点重复或内容已修改");
     const prefix:Parameters<CanvasSessionCapability["transact"]>[0]["ops"]=[];
     if(!sources.length){
-        const node={id:"war170-original",type:"multi-format-renderer:document",title:"小说 · S@1",position:{x:Math.min(0,...snap.nodes.map(n=>n.position.x))-520,y:0},width:420,height:350,metadata:{content:s.text,format:"markdown",war170ScriptRole:"source",war170SourceRef:"S@1",war170SourceSha:s.sha256,businessProjection:"source:S",projectionOwner:"script",projectionVersion:"S@1"}};
+        const node={id:"war170-original",type:"multi-format-renderer:document",title:"小说 · "+head.ref,position:{x:Math.min(0,...snap.nodes.map(n=>n.position.x))-520,y:0},width:420,height:350,metadata:{content:head.text,format:"markdown",war170ScriptRole:"source",war170SourceRef:head.ref,war170SourceSha:head.sha256,businessProjection:"source:S",projectionOwner:"script",projectionVersion:head.ref}};
         prefix.push({type:"add_node",node});snap={...snap,nodes:[...snap.nodes,node]};sources.push(node);
     }
     const src=sources[0],summary=snap.nodes.find(n=>n.id===scriptProjectionId("overall"));
     // The summary, not the source or model run, is the durable presentation cursor.
-    if(input.mode==="auto"&&!prefix.length&&summary?.metadata?.projectionAppliedLatest===ref+":"+k.sha256&&summary?.metadata?.scriptLayout===layoutVersion){await c.flush(undefined);return {status:"presented",ref,ops:0};}
+    if(input.mode==="auto"&&!prefix.length&&summary?.metadata?.projectionAppliedLatest===ref+":"+k.sha256&&summary?.metadata?.scriptProjectedSourceHead===head.ref&&summary?.metadata?.scriptLayout===layoutVersion){await c.flush(undefined);return {status:"presented",ref,ops:0};}
     const rangeKey="script-view-range:"+canvasId;
     const saved=await ctx.storage.get(rangeKey) as ScriptRange|undefined;
-    const knowledge:ScriptKnowledge={ref:k.ref,sha256:k.sha256,status:k.status,candidate:k.body,objectVersions:Object.fromEntries(objects.filter(o=>o.status==="present").map(o=>[o.objectRef,o.ref]))};
+    const knowledge:ScriptKnowledge={ref:k.ref,sha256:k.sha256,status:k.status,candidate:k.body,sourceHead:{ref:head.ref,length:head.text.length},objectVersions:Object.fromEntries(objects.filter(o=>o.status==="present").map(o=>[o.objectRef,o.ref]))};
     const full:ScriptRange={chapters:true,expanded:knowledge.candidate.chapters.map(c=>c.ref)};
     // Keep the user's view range on ordinary commits; explicit related/expand restores.
     const savedRange=saved&&typeof saved.chapters==="boolean"&&Array.isArray(saved.expanded)?saved:undefined;
@@ -67,9 +68,9 @@ export async function presentScript(ctx:PluginContext,c:CapabilityHandle<CanvasS
     }else if(input.scope==="related")range={chapters:true,expanded:k.body.chapters.map((c:any)=>c.ref)};
     const scope=input.scope==="existing"?"existing":"related";
     const ops=[...prefix,...projectScript(snap,src.id,knowledge,scope,latest?.ref??ref,range,hints)];
-    const cursor:Record<string,unknown>={projectionExpanded:range.chapters,scriptExpandedChapters:range.expanded};
+    const cursor:Record<string,unknown>={projectionExpanded:range.chapters,scriptExpandedChapters:range.expanded,scriptProjectedSourceHead:head.ref};
     if(ref===latest?.ref&&summary?.metadata?.projectionAppliedLatest!==ref+":"+k.sha256)cursor.projectionAppliedLatest=ref+":"+k.sha256;
-    if(summary?.metadata?.projectionExpanded!==range.chapters||JSON.stringify(summary?.metadata?.scriptExpandedChapters)!==JSON.stringify(range.expanded)||cursor.projectionAppliedLatest)ops.push({type:"update_node",id:scriptProjectionId("overall"),metadata:cursor});
+    if(summary?.metadata?.projectionExpanded!==range.chapters||JSON.stringify(summary?.metadata?.scriptExpandedChapters)!==JSON.stringify(range.expanded)||cursor.projectionAppliedLatest||summary?.metadata?.scriptProjectedSourceHead!==head.ref)ops.push({type:"update_node",id:scriptProjectionId("overall"),metadata:cursor});
     signal.throwIfAborted();ctx.signal.throwIfAborted();
     if(ops.length)await c.transact({ops});
     await c.flush(undefined);

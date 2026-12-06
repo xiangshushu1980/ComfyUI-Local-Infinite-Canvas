@@ -492,3 +492,38 @@ test("I3 stage plans freeze scope and ordered receipts, with observed reads and 
  prior.push(nextReceipt("T2",{stage:"T2",summary:"累计整合",candidate:nextCandidate,impacts:[global]}));
  assert.equal(prior.at(-1)!.payload.stage,"T2");
 });
+
+test("I4 query keeps occurred separate from claims, exact mention conjunction, temporal constraints and unpublished tail",async()=>{
+ const {queryScriptSnapshot}=await import("./script-query.js");
+ const s=scriptSource("story","canvas","甲对乙说你好。");
+ const head={...scriptSource("story","canvas",s.text+"后来情况未明。"),ref:"S@2"};
+ const e={quote:s.text,start:0,end:s.text.length};
+ const legacy=validateScriptCandidate(source,candidate());
+ const c={...legacy,sourceSha:s.sha256,sourceRef:s.ref,
+  coverage:{sourceLength:s.text.length,targetChapters:["C1"],chapters:[{ref:"C1",kind:"author",range:{start:0,end:s.text.length},reads:[{start:0,end:s.text.length}],dispositions:[{start:0,end:s.text.length,status:"analyzed"}]}]},
+  scenes:[{...legacy.scenes[0],evidence:[e],details:{mentions:[{key:"a",surface:"甲",category:"person",evidence:[e]},{key:"b",surface:"乙",category:"person",evidence:[e]}],perspectives:[]}}],
+  events:[{...legacy.events[0],evidence:[e],details:{eventKind:"speech",status:"occurred",participants:[{mention:{object:"SC1",key:"a"},role:"speaker"},{mention:{object:"SC1",key:"b"},role:"recipient"}],claims:[{key:"claim1",proposition:"已进入",attribution:"甲",mode:"report",polarity:"affirm",truthStatus:"asserted",contentTime:"此前",evidence:[e]}],storyTimes:[{key:"t1",expression:"现在",status:"known",evidence:[e]}],links:[{key:"l1",target:{object:"E2"},type:"before",basis:"explicit",evidence:[e]}]}},{...legacy.events[0],ref:"E2",kind:"candidate",evidence:[e],details:{eventKind:"action",status:"reported",participants:[],claims:[],storyTimes:[],links:[]}}],
+  analysis:[{ref:"A1",kind:"inference",text:"分析",evidence:[e],document:{status:"bound",title:"功能",method:"scene_function",scope:[{object:"SC1"}],dependencies:[],ref:"MD-1@2",sha256:"a".repeat(64)}}]
+ } as import("./script-knowledge.js").ScriptCandidate;
+ const snapshot={ref:"N@1",sha256:"b".repeat(64),candidate:c};
+ const revs=["SC1","E1","E2","A1"].map(objectRef=>({objectRef,ref:objectRef+".v2",version:2,snapshotRef:"N@1",sha256:"c".repeat(64),status:"present" as const}));
+ const query=(raw:unknown)=>queryScriptSnapshot(snapshot,s,head,revs,raw);
+ const occurred=query({view:"events"});assert.equal(occurred.total,1);assert.equal(occurred.coverage.status,"partially_analyzed");
+ assert.equal((occurred.rows[0] as any).ref.version,"E1.v2");
+ assert.equal(query({view:"events",eventStatus:"all"}).total,2);
+ assert.equal(query({view:"events",mentions:["甲","乙"]}).total,1);
+ assert.equal(query({view:"events",mentions:["甲","丙"]}).total,0);
+ assert.equal(query({view:"events",mentions:["甲","丙"],match:"or"}).total,1);
+ assert.equal(query({view:"mentions",mentions:["甲","乙"]}).total,2);
+ const claim=query({view:"claims"}).rows[0] as any;
+ assert.equal(claim.ref.key,"claim1");assert.equal(claim.contentTime,"此前");assert.equal(claim.speechTimes[0].expression,"现在");
+ assert.equal((query({view:"relations"}).rows[0] as any).confirmed,false);
+ assert.equal((query({view:"documents"}).rows[0] as any).document.ref,"MD-1@2");
+ assert.equal(query({view:"events",scope:{start:s.text.length,end:head.text.length}}).resultStatus,"not_analyzed");
+ assert.equal(query({view:"events",snapshotRef:"N@1",mentions:["丙"]}).resultStatus,"no_matches");
+ assert.equal(query({view:"events",eventStatus:"all",limit:1}).nextOffset,1);
+ assert.equal(query({view:"events",offset:99}).resultStatus,"page_out_of_range");
+ assert.throws(()=>query({view:"events",snapshotRef:"N@9"}),/snapshot not found/);
+ assert.equal(queryScriptSnapshot(null,head,head,[],{view:"events"}).resultStatus,"not_analyzed");
+ assert.equal(queryScriptSnapshot({ref:"N@1",sha256:"",candidate:legacy},source,source,[],{view:"events"}).resultStatus,"legacy_unverified");
+});

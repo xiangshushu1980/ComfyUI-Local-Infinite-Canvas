@@ -1,3 +1,4 @@
+import {scriptQueryInput} from "../director-domain/script-query.js";
 /** Compatibility adapters for existing Director business operations.
  * No task dispatch, model, resource API, generic RPC or Agent authority. */
 import {z} from "zod";
@@ -42,7 +43,10 @@ export const operatorRoutes={
     "/director/operator/knowledge/work/save":route("owner",workCommit,(r,v)=>r.saveProfessionalWork(v.owner,v)),
     "/director/operator/knowledge/decision/save":route("owner",creativeDecisionInput,(r,v)=>r.saveCreativeDecision(v)),
     "/director/operator/script/import":route("owner",z.object({text:z.string().min(1).max(100000)}).strict(),(r,v)=>r.importScriptSource(v.text)),
-    "/director/operator/script/source":route("read",empty,(r)=>r.readScriptSource()),
+    "/director/operator/script/source":route("read",z.object({ref:z.string().regex(/^S@[1-9][0-9]*$/).optional()}).strict(),(r,v)=>r.readScriptSource(v.ref)),
+    "/director/operator/script/query":route("read",scriptQueryInput,(r,v)=>r.queryScript(v)),
+    "/director/operator/script/directory":route("read",z.object({ref:z.string().regex(/^S@[1-9][0-9]*$/)}).strict(),(r,v)=>r.readScriptDirectory(v.ref)),
+    "/director/operator/script/append":route("owner",z.object({ref:z.string().regex(/^S@[1-9][0-9]*$/),sourceSha:digest,text:z.string().min(1).max(2000000),chapters:chapterInputs}).strict(),(r,v)=>r.appendScriptSource(v.ref,v.sourceSha,v.text,v.chapters)),
     "/director/operator/script/stages/directory":route("owner",z.object({ref:z.string().regex(/^S@[1-9][0-9]*$/),sourceSha:digest,chapters:chapterInputs}).strict(),(r,v)=>r.freezeScriptDirectory(v.ref,v.sourceSha,v.chapters)),
     "/director/operator/script/stages/start":route("owner",z.object({commandId:identity,groupId:z.string().min(1),model:z.enum(["gpt-6-luna","gpt-6.1-terra"]),sourceSha:digest,expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/).nullable(),targetThrough:z.number().int().positive(),contractSha:digest,skills:stageSkillVersions,baseConfigs:stageSkillVersions,maxAttemptsPerStage:z.number().int().min(1).max(4)}).strict(),(r,v)=>r.startScriptStages(v)),
     "/director/operator/script/process":route("owner",z.object({commandId:identity,groupId:z.string().min(1),model:z.enum(["gpt-6-luna","gpt-6.1-terra"]),sourceSha:digest,expectedKnowledge:z.string().regex(/^N@[1-9][0-9]*$/).nullable()}).strict(),(r,v)=>r.startScriptAnalysis(v)),

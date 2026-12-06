@@ -10,8 +10,9 @@ import {documentIdOf} from "./document-projection";
 import {scriptPresent} from "./tools";
 import {changeRecycle,RecycleGlyph,recycleEvent} from "./recycle";
 const type="multi-format-renderer:document";
-const displayRef=(ref:string)=>ref.replace(/^(MD|WK|CP)-([1-9][0-9]*)@([1-9][0-9]*)$/,"$1$2.v$3").replace(/^S@1$/,"S.v1");
-type Source={text:string;sha256:string};
+const displayRef=(ref:string)=>ref.replace(/^(MD|WK|CP)-([1-9][0-9]*)@([1-9][0-9]*)$/,"$1$2.v$3").replace(/^S@([1-9][0-9]*)$/,"S.v$1");
+type Source={ref:string;text:string;sha256:string};
+type Directory={chapters:{key:string;kind:string;title:string;start:number;end:number}[]};
 type Task={id:string;role?:string;executor?:string;status:string;shortId?:string;reason?:string};
 type Status={tasks:Task[];attempts:{taskId:string;state:string;disputed:boolean}[]};
 type ScriptState=Status&{bound:boolean;sourceImported:boolean;complete:boolean};
@@ -22,6 +23,12 @@ const ask=(projectId:string,refs:string[],intent?:"adopt")=>window.dispatchEvent
 const nodeTalk=(projectId:string,nodeId:string)=>window.dispatchEvent(new CustomEvent("canvas-lab:node-talk",{detail:{projectId,nodeId}}));
 const related=(s:Status)=>s.tasks.filter(t=>t.role==="script"&&t.executor==="native-professional-text");
 const unresolved=(s:Status)=>related(s).some(t=>["waiting","active"].includes(t.status))||s.attempts.some(a=>related(s).some(t=>t.id===a.taskId)&&(a.disputed||a.state==="unknown"));
+function chapterBoundaries(text:string,starts:string,base=0,first=1,kind:"author"|"analytical"="analytical"){
+    const points=starts.trim().split(/[,，\s]+/).map(Number);
+    if(!starts.trim()||points[0]!==0||points.some((n,i)=>!Number.isSafeInteger(n)||n<0||n>=text.length||i>0&&n<=points[i-1]))throw Error("章起点必须从0开始、递增且位于原文内");
+    return points.map((start,i)=>({key:"C"+(first+i),kind,title:"第"+(first+i)+"章",start:base+start,end:base+(points[i+1]??text.length)}));
+}
+const d7ContractSha="77e6e7c0998cac1c71da396fe4c9d77e893fb673ea1efc98d8bee592da340094";
 function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
     const id=target.location==="canvas.nodeToolbar"?target.nodeId:"";
     const [busy,setBusy]=useState(false),[status,setStatus]=useState<Status|null>(null);
@@ -29,6 +36,8 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
     const [initialized,setInitialized]=useState(false);
     const [hasContent,setHasContent]=useState(()=>!!canvas.getNodes().find(n=>n.id===id)?.metadata?.content?.trim());
     const pending=useRef(false);
+    const [d7Open,setD7Open]=useState(false),[starts,setStarts]=useState("0"),[tail,setTail]=useState(""),[targetThrough,setTargetThrough]=useState(""),[author,setAuthor]=useState(false);
+    const [sourceInfo,setSourceInfo]=useState<Source|null>(null),[directory,setDirectory]=useState<Directory|null>(null),[published,setPublished]=useState<ScriptKnowledge|null>(null);
     const currentText=()=>{
         const n=canvas.getNodes().find(n=>n.id===id);
         if(n?.type!==type||n.metadata?.format!=="markdown"||n.metadata?.war170ScriptRole!=="source"||!n.metadata?.content?.trim())throw Error("请选择包含原文的小说节点");
@@ -50,6 +59,7 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
             const prepared:ScriptState=await request(ctx,"script/prepare",{});
             setStatus(prepared);setInitialized(prepared.complete);
             if(prepared.complete)throw Error("已完成首次分析，请通过剧本 Agent 维护现有知识");
+            if(d7Only)throw Error("已建立 D7 目录，请继续 D7 分析");
             const [s,k,state,channels,agents,objects]=await Promise.all([
                 request(ctx,"script/source",{}) as Promise<Source|null>,
                 request(ctx,"script/latest",{}) as Promise<ScriptKnowledge|null>,
@@ -61,7 +71,8 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
             setStatus(state);
             if(k&&objects.length){setInitialized(true);throw Error("已完成首次分析，请通过剧本 Agent 维护现有知识");}
             if(unresolved(state))throw Error("已有未结任务，请先核对状态");
-            if(s&&s.text!==text)throw Error("原文已修改；当前 S@1 不可覆盖");
+            if(s&&s.text!==text)throw Error("原文已修改；当前 S 不可覆盖");
+            if(s&&await request(ctx,"script/directory",{ref:s.ref}))throw Error("已建立 D7 目录，请继续 D7 分析");
             const models:Model[]=[];
             for(const c of channels?.channels??[])for(const g of c.groups??[])if(g.hasApiKey)for(const m of g.models??[])
                 if(m.capability==="text"&&m.scriptId==="canvas-lab-siwc-preview"&&["gpt-6-luna","gpt-6.1-terra"].includes(m.name))models.push({groupId:g.id,model:m.name,label:m.label??m.name});
@@ -78,7 +89,76 @@ function ScriptProcess({ctx,canvas,target}:PluginMenuItemContentProps){
         }catch(e){if(!ctx.signal.aborted)window.dispatchEvent(new CustomEvent("canvas-lab:professional-notice",{detail:{projectId:canvas.projectId,role:"script",message:e instanceof Error?e.message:"提交未确认，请核对任务"}}));}
         finally{pending.current=false;if(!ctx.signal.aborted)setBusy(false);}
     };
-    return <>{canvas.getNodes().find(n=>n.id===id)?.metadata?.war170SourceRef==="S@1"?<IconAction label="Node Talk" onClick={()=>nodeTalk(canvas.projectId,id)}><Glyph name="chat"/></IconAction>:null}{initialized?<span className="inline-flex items-center gap-1 px-1.5 text-xs text-emerald-600" role="status" title="首次分析已完成，后续通过剧本 Agent 局部维护"><Glyph name="check"/>已分析</span>:<IconAction label={!hasContent?"请先填写剧本原文":"剧本 Process · 首次分析"} disabled={busy||!hasContent||!status||unresolved(status)||mainRunning} onClick={()=>void start()}><Glyph name="play"/></IconAction>}</>;
+    const refreshD7=async()=>{
+        const state:ScriptState=await request(ctx,"script/state",{});
+        const source:Source|null=state.sourceImported?await request(ctx,"script/source",{}):null;
+        const latest:ScriptKnowledge|null=state.sourceImported?await request(ctx,"script/latest",{}):null;
+        const dir:Directory|null=source?await request(ctx,"script/directory",{ref:source.ref}):null;
+        setSourceInfo(source);setPublished(latest);setDirectory(dir);setStatus(state);
+        return {source,latest,dir};
+    };
+    const syncSource=async(source:Source,expectedText:string)=>{
+        if(currentText()!==expectedText)throw Error("原文节点在操作期间变化；已保存版本请重建原文节点读取");
+        await canvas.transact([{type:"update_node",id,metadata:{content:source.text,war170SourceRef:source.ref,war170SourceSha:source.sha256,editing:false,businessProjection:"source:S",projectionOwner:"script",projectionVersion:source.ref}}]);
+        await canvas.flush();
+    };
+    const d7=async(action:"start"|"append")=>{
+        if(pending.current)return;
+        pending.current=true;setBusy(true);
+        try{
+            const text=currentText();
+            const state:ScriptState=await request(ctx,"script/prepare",{});
+            if(unresolved(state))throw Error("已有未结任务");
+            let {source,latest,dir}=await refreshD7();
+            if(latest&&!latest.candidate.coverage)throw Error("当前是 D6 成果；D7 对照请使用新画布");
+            if(source&&source.text!==text)throw Error("原文节点与冻结版本不符，请先恢复原文");
+            if(action==="append"){
+                if(!source||!dir)throw Error("请先建立正式原文与章目录");
+                if(!tail.trim())throw Error("追加内容不能为空");
+                const chapters=chapterBoundaries(tail,starts,source.text.length,dir.chapters.length+1,author?"author":"analytical");
+                const appended:Source=await request(ctx,"script/append",{ref:source.ref,sourceSha:source.sha256,text:source.text+tail,chapters});
+                await syncSource(appended,text);
+                setTail("");setStarts("0");await refreshD7();
+                if(latest)await ctx.commands.execute(scriptPresent,{ref:latest.ref,mode:"manual",scope:"existing"},{scope:ctx.scope,signal:ctx.signal});
+                return;
+            }
+            const initialChapters=!dir?chapterBoundaries(text,starts,0,1,author?"author":"analytical"):null;
+            const [channels,agents,profiles]=await Promise.all([
+                fetch("/api/channels",{signal:ctx.signal,cache:"no-store"}).then(r=>{if(!r.ok)throw Error("读取模型失败");return r.json();}),
+                fetch("/api/models/director-agents/"+encodeURIComponent(canvas.projectId),{signal:ctx.signal,cache:"no-store"}).then(r=>{if(!r.ok)throw Error("读取剧本 Agent 失败");return r.json();}),
+                fetch("/api/models/director-text/stage-config",{signal:ctx.signal,cache:"no-store"}).then(r=>{if(!r.ok)throw Error("读取阶段配置失败");return r.json();})
+            ]);
+            const models:Model[]=[];
+            for(const c of channels?.channels??[])for(const g of c.groups??[])if(g.hasApiKey)for(const m of g.models??[])
+                if(m.capability==="text"&&m.scriptId==="canvas-lab-siwc-preview"&&["gpt-6-luna","gpt-6.1-terra"].includes(m.name))models.push({groupId:g.id,model:m.name,label:m.label??m.name});
+            const main=agents.find((a:any)=>a.role==="script"&&!a.parentThreadId&&!a.archived);
+            const selected=main?models.find(m=>m.groupId===main.groupId&&m.model===main.model):models.find(m=>m.model==="gpt-6-luna")??models[0];
+            if(!selected||main?.status==="running")throw Error("剧本模型不可用或正在工作");
+            if(!source){source=await request(ctx,"script/import",{text}) as Source;await syncSource(source,text);}
+            if(!dir)dir=await request(ctx,"script/stages/directory",{ref:source.ref,sourceSha:source.sha256,chapters:initialChapters}) as Directory;
+            const target=targetThrough.trim()?Number(targetThrough):dir.chapters.length;
+            const covered=latest?.candidate.coverage?.chapters.length??0;
+            if(!Number.isInteger(target)||target<=covered||target>dir.chapters.length)throw Error("目标须为超过已发布前缀的累计章数");
+            await request(ctx,"script/stages/start",{commandId:crypto.randomUUID(),groupId:selected.groupId,model:selected.model,sourceSha:source.sha256,expectedKnowledge:latest?.ref??null,targetThrough:target,contractSha:d7ContractSha,skills:profiles.skills,baseConfigs:profiles.baseConfigs,maxAttemptsPerStage:2});
+            await refreshD7();setD7Open(false);
+        }catch(e){if(!ctx.signal.aborted)window.dispatchEvent(new CustomEvent("canvas-lab:professional-notice",{detail:{projectId:canvas.projectId,role:"script",message:e instanceof Error?e.message:"D7 操作未确认"}}));}
+        finally{pending.current=false;if(!ctx.signal.aborted)setBusy(false);}
+    };
+    const d7Only=!!published?.candidate.coverage||!!directory;
+    return <>{typeof canvas.getNodes().find(n=>n.id===id)?.metadata?.war170SourceRef==="string"?<IconAction label="Node Talk" onClick={()=>nodeTalk(canvas.projectId,id)}><Glyph name="chat"/></IconAction>:null}{initialized?<span className="inline-flex items-center gap-1 px-1.5 text-xs text-emerald-600" role="status" title="首次分析已完成，后续通过剧本 Agent 局部维护"><Glyph name="check"/>已分析</span>:<IconAction label={!hasContent?"请先填写剧本原文":"剧本 Process · 首次分析"} disabled={busy||!hasContent||!status||unresolved(status)||mainRunning} onClick={()=>void start()}><Glyph name="play"/></IconAction>}
+      <Popover open={d7Open} onOpenChange={open=>{setD7Open(open);if(open)void refreshD7().catch(e=>window.dispatchEvent(new CustomEvent("canvas-lab:professional-notice",{detail:{projectId:canvas.projectId,role:"script",message:String(e.message??e)}})));}}>
+        <PopoverTrigger asChild><button type="button" aria-label="D7 增量分析" className="rounded px-2 py-1 text-xs hover:bg-accent" disabled={busy||mainRunning}>D7</button></PopoverTrigger>
+        <PopoverContent align="start" side="bottom" className="w-80 p-3 space-y-2" data-canvas-no-zoom data-canvas-shortcuts-ignore onMouseDown={e=>e.stopPropagation()} onPointerDown={e=>e.stopPropagation()}>
+          <p className="text-sm font-medium">D7 · 章级增量分析</p>
+          <p className="text-xs opacity-70">{sourceInfo?.ref??"未冻结原文"} · {published?.candidate.coverage?.chapters.length??0}/{directory?.chapters.length??"?"} 章已发布</p>
+          {directory?<p className="text-xs">已冻结目录；追加只创建新源版本。</p>:<p className="text-xs">首次目录：章起点为 UTF-16 字符位置，0 表示整篇一章。请确认后启动。</p>}
+          {directory?<textarea aria-label="追加原文" placeholder="追加原文（包括必要换行）" value={tail} onChange={e=>setTail(e.target.value)} className="w-full border rounded p-1 text-xs" rows={4}/>:null}
+          {(!directory||tail.length>0)?<><label className="block text-xs">章起点（相对本段，逗号分隔）<input aria-label="章起点" className="w-full border rounded p-1" value={starts} onChange={e=>setStarts(e.target.value)}/></label><label className="text-xs"><input type="checkbox" checked={author} onChange={e=>setAuthor(e.target.checked)}/> 作者原有章边界</label></>:null}
+          {directory&&tail.length>0?<button className="w-full border rounded p-1 text-xs" disabled={busy||mainRunning} onClick={()=>void d7("append")}>确认追加（不立即分析）</button>:null}
+          <label className="block text-xs">累计分析至第几章（留空为全部）<input aria-label="累计目标章数" type="number" min="1" className="w-full border rounded p-1" value={targetThrough} onChange={e=>setTargetThrough(e.target.value)}/></label>
+          <button className="w-full border rounded p-1 text-xs" disabled={busy||mainRunning||!!(status&&unresolved(status))||!!(published&&!published.candidate.coverage)} onClick={()=>void d7("start")}>启动 D7 分析</button>
+        </PopoverContent>
+      </Popover></>;
 }
 function ProjectionControls({ctx,canvas,target}:PluginMenuItemContentProps){
     const id=target.location==="canvas.nodeToolbar"?target.nodeId:"",node=canvas.getNodes().find(n=>n.id===id);
@@ -115,6 +195,7 @@ function ProjectionControls({ctx,canvas,target}:PluginMenuItemContentProps){
     };
     const version=String(node?.metadata?.projectionVersion??node?.metadata?.war170Knowledge??"");
     const businessRef=node?.metadata?.war170Projection;
+    const functionDoc=typeof node?.metadata?.scriptFunctionDocument==="string"?node.metadata.scriptFunctionDocument:undefined;
     const summary=canvas.getNodes().find(n=>n.metadata?.war170Projection==="overall");
     const expanded=summary?.metadata?.scriptExpandedChapters as string[]|undefined;
     const isChapter=node?.metadata?.scriptObjectKind==="chapter"||typeof businessRef==="string"&&/^(?:CH|C)[1-9][0-9]*$/.test(businessRef);
@@ -148,6 +229,7 @@ function ProjectionControls({ctx,canvas,target}:PluginMenuItemContentProps){
     };
     return <>
       <IconAction label="Node Talk" disabled={!version||node?.metadata?.projectionStatus==="absent"} onClick={()=>nodeTalk(canvas.projectId,id)}><Glyph name="chat"/></IconAction>
+      {functionDoc?<button type="button" title="打开绑定的专业正文" disabled={busy} className="rounded px-2 py-1 text-xs hover:bg-accent" onClick={()=>void run(functionDoc)}>MD</button>:null}
       {doc?.startsWith("CP-")?<IconAction label="采用当前候选版本" disabled={busy||!version||!!node?.metadata?.projectionDecision} onClick={()=>ask(canvas.projectId,[version],"adopt")}><Glyph name="check"/></IconAction>:null}
       {doc&&/^(WK|CP)-/.test(doc)?<IconAction label="回收整个工作成果" disabled={busy||!versions[0]} onClick={()=>void recycleWork()}><RecycleGlyph name="trash"/></IconAction>:null}
       {!doc&&(businessRef==="overall"||isChapter)?<IconAction label={branchLabel} disabled={busy||node?.metadata?.projectionStatus==="absent"} onClick={()=>void run(version||undefined,{ref:String(businessRef),action:branchOpen?"collapse":"expand"})}><Glyph name={branchOpen?"collapse":"expand"}/></IconAction>:null}
@@ -178,7 +260,7 @@ export const scriptMenu:PluginMenu={
                     if(sourceExists())return;
                     const id=crypto.randomUUID();
                     await canvas.transact([{type:"add_node",node:{id,type,title:"剧本原文",position,width:420,height:350,
-                        metadata:{content:source?.text??"",format:"markdown",editing:!source,war170ScriptRole:"source",businessProjection:"source:S",projectionOwner:"script",...(source?{war170SourceRef:"S@1",war170SourceSha:source.sha256,projectionVersion:"S@1"}:{})}}}]);
+                        metadata:{content:source?.text??"",format:"markdown",editing:!source,war170ScriptRole:"source",businessProjection:"source:S",projectionOwner:"script",...(source?{war170SourceRef:source.ref,war170SourceSha:source.sha256,projectionVersion:source.ref}:{})}}}]);
                     canvas.setSelection({nodeIds:[id],connectionId:null});await canvas.flush();
                 }catch(e){if(!ctx.signal.aborted)window.dispatchEvent(new CustomEvent("canvas-lab:professional-notice",{detail:{projectId:canvas.projectId,role:"script",message:e instanceof Error?e.message:"创建剧本未确认"}}));}
             }}];
@@ -203,7 +285,7 @@ export const scriptMenu:PluginMenu={
             if(sourceExists())return;
             const latest=canvas.getNodes().find(x=>x.id===n.id);
             if(!latest||latest.metadata?.content!==current.metadata?.content)throw Error("节点已变化");
-            await canvas.transact([{type:"update_node",id:n.id,patch:{type,title:"剧本 · "+n.title},metadata:{format:"markdown",war170ScriptRole:"source",businessProjection:"source:S",projectionOwner:"script",...(source?{war170SourceRef:"S@1",war170SourceSha:source.sha256,projectionVersion:"S@1",editing:false}:{})}}]);await canvas.flush();
+            await canvas.transact([{type:"update_node",id:n.id,patch:{type,title:"剧本 · "+n.title},metadata:{format:"markdown",war170ScriptRole:"source",businessProjection:"source:S",projectionOwner:"script",...(source?{war170SourceRef:source.ref,war170SourceSha:source.sha256,projectionVersion:source.ref,editing:false}:{})}}]);await canvas.flush();
         }}];
     }
 };
