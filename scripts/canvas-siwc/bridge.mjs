@@ -38,7 +38,10 @@ export function createBridge({client, localSecret, port=17390,onAuthFailure=()=>
    const s=await client.getSession();
    if(s.status!=='connected'||!s.sharing)throw new ChatGPTError('sign_in_required','Sign in and enable ChatGPT plan sharing.',false,401);
    let terminal=false;
-   await client.streamRawResponse({body,signal:controller.signal,onEvent:async e=>{
+   const sessionKey=req.headers['x-canvas-siwc-session'];
+   const useWs=process.env.SIWC_WS_MODE!=='http'&&typeof client.streamWsResponse==='function'&&typeof sessionKey==='string'&&/^[a-f0-9]{64}$/.test(sessionKey);
+   const stream=useWs?client.streamWsResponse.bind(client):client.streamRawResponse.bind(client);
+   await stream({body,sessionKey,signal:controller.signal,onEvent:async e=>{
     controller.signal.throwIfAborted();
     if(!res.headersSent)res.writeHead(200,{'content-type':'text/event-stream','cache-control':'no-store','x-accel-buffering':'no'});
     if(!res.write('data: '+JSON.stringify(e)+'\n\n'))await once(res,'drain',{signal:controller.signal});
@@ -53,6 +56,7 @@ export function createBridge({client, localSecret, port=17390,onAuthFailure=()=>
    else send(res,requiresLogin(e)?401:e instanceof ChatGPTError?(e.status??502):502,errorBody(e));
   }
  });
+ server.once('close',()=>client.closeWsResponses?.());
  server.requestTimeout=30_000;server.headersTimeout=10_000;
  return {server,listen:()=>new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',()=>{server.off('error',reject);resolve();})})};
 }

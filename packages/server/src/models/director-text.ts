@@ -27,6 +27,12 @@ export function explicitCreativeAuthorization(prompt:string,quote:string){
     return !!q&&user===q&&/^(?:(?:请|我决定|我们|就|直接|确认|同意)\s*)*(?:采用|选用|选定|选择|决定使用|授权你|你来决定|你决定|adopt\b|choose\b|use\b)/i.test(q)
         && !/(?:不采用|不要|不选|先不|暂不|不用|如果|是否|要不要|可以吗|怎么样|不错|[?？]|\bnot\b|\bif\b)/i.test(q);
 }
+// A local-only, opaque transport hint. Full canonical messages still go to the
+// bridge; the hint is never added to the upstream model input or tool schemas.
+export function siwcSessionHeaders(baseURL:string,run:{projectId:string;threadId:string;groupId:string;model:string;role:string}):Record<string,string> {
+    if(new URL(baseURL).origin!=="http://127.0.0.1:17390")return {};
+    return {"x-canvas-siwc-session":hash(JSON.stringify(["siwc-ws-v1",run.projectId,run.threadId,run.groupId,run.model,run.role]))};
+}
 const key = (id: string) => "director-text-" + id;
 const uuid = z.string().uuid();
 // Same deterministic main-session identity used by the existing Coordinator.
@@ -722,7 +728,7 @@ export class DirectorTextRuns {
                 script_present:tool({description:"用户要求呈现/刷新专业知识节点时调用。省略 ref 即最新剧本；N@版本或 MD-文档@版本查看历史，MD-文档名刷新最新文档；scope related 补齐关联节点，existing 更新已呈现节点。程序化执行，不分析或修改知识。",inputSchema:z.object({ref:z.string().regex(/^(?:N@[1-9][0-9]*|(?:MD|WK|CP)-[A-Za-z0-9_-]{1,80}(?:@[1-9][0-9]*)?)$/).optional(),scope:z.enum(["existing","related"]).optional()}),providerOptions:namespace,execute:async({ref,scope})=>{const r=await this.present(run.projectId,ref,undefined,"manual",signal,scope);track(r.nodeIds??[],false);return {status:r.status,ref:r.ref,ops:r.ops};}}),
             }:{};
             const agent = new ToolLoopAgent({
-                model: createOpenAI({ baseURL: baseURL.replace(/\/$/, ""), apiKey }).responses(run.model),
+                model: createOpenAI({ baseURL: baseURL.replace(/\/$/, ""), apiKey, headers: siwcSessionHeaders(baseURL,run) }).responses(run.model),
                 instructions: "你是当前作品的" + config.title + "（" + config.domain + "）。自动接续当前专业会话。当前角色专业 Skill 已由宿主直接载入，不要调用 Skill 工具重新读取；仅当用户明确要求查看 Skill 时调用。已有原文工具结果时直接使用，缺失或版本变化时才读取。正式任务只暂存；"+(run.role==="script"?"交互主会话发现当前 N 有证据明确的专业错误或遗漏时必须用 script_candidate_revise 实际修正（包括用户要求核对时），无需另请保存授权，明确仅讨论除外；无有效变化的普通讨论不写；创作探索与生效决定分离，不擅改原作、作者约束或创作决定。主动发现问题、解释依据与反证、给出建议，关键不确定时询问。":"交互主会话仅在用户明确要求保存或修订时使用受控专业提交工具。")+"交互会话默认主会话；历史尾部出现【会话运行模式】Side Talk 标记时，严格按 Side Talk 工作，不调用主会话专属写工具。Side Talk 不写权威知识。工具返回未确认、暂存或待处理时不得声称已保存。当前作品已由宿主绑定。" + (skill.agentsMarkdown?"\n"+skill.agentsMarkdown:"") + "\n【当前角色专业 Skill】\n"+skill.markdown + (run.interactive?"\n自然地与用户聊天；初始化信息是快照，工作进度和知识按需查询。用户消息 @N@版本:对象、@S@1、@MD-文档@版本、@WK-整数@版本、@CP-整数@版本 是固定引用，必须按该版本读取；历史只读，修订前重新查询最新父版，冲突请说明。"+"仅按用户明确要求创建独立文本草稿、调整画布布局、按明确节点 ID 删除画布视图或呈现已保存成果；普通讨论无有效专业修订不修改权威数据，发现当前 N 明确事实性错误则主会话提交修正；剧本 Agent 可自主创建独立持久工作/候选，使用 professional_work_save，不用临时画布草稿代替。明确采用候选时主会话使用 candidate_apply，固定可见版本；偏好不采用。Side Talk 仅可把精确引用、目标及必要依据转交主会话，不能应用。":(run.execution?"\n本次正式剧本任务必须调用 script_candidate_stage 提交完整结构化 N 候选。该工具只暂存；最终是否保存以系统回执为准。完成后用自然语言汇报，不要输出机器 JSON 代替工具交付。":"\n仅完成本次正式专业任务，遵守输出契约。")),
                 tools: { [config.skillTool]: tool({
                     description: "当前角色 Skill 已由宿主自动载入。仅在用户明确要求查看该 Skill 时读取；不要作为初始化步骤调用。",

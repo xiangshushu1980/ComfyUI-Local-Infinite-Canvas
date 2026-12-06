@@ -26,3 +26,10 @@ experiment directory. Keep the existing systemd user service and ports
   unavailable, fail closed and preserve files; do not silently regenerate
   the key or fall back to plaintext. Moving to a different machine needs
   normal authorization again.
+
+## Optional Responses WebSocket transport (WAR-170)
+- The server-owned professional Agent sends an opaque per-project/role/thread/model/channel local header only to the existing 127.0.0.1:17390 bridge. Its Provider still sends complete canonical input. Ordinary clients without the header use HTTP.
+- Prepare a separate runtime with `node scripts/canvas-siwc/prepare-ws-runtime.mjs`. It checks the validated DevKit build and OpenAI/ws versions and overlays only the authenticated WS operation; no auth files are copied or changed by preparation.
+- Test: `SIWC_DEPENDENCY_ROOT="$HOME/.local/share/canvas-lab/siwc-ws-v1" node --test scripts/canvas-siwc/ws/transport.test.mjs`. The optional `ws/probe.mjs` runs real subscription inference against an isolated bridge on port 17481 with synthetic data.
+- Deployment requires setting the existing SIWC service's dependency root to the prepared runtime and loading the updated server/bridge. Until then the original HTTP DevKit remains usable. `SIWC_WS_MODE=http` forces HTTP; the original dependency root is also a rollback path. Never replay automatically once any WS event has been exposed to the Agent.
+- Pool: up to four connections, two-minute idle timeout, 25-minute maximum connection age, one in-flight WS response per key. Exact canonical prefix, known output projection and request settings must match to use previous_response_id; otherwise send complete input on a fresh socket.

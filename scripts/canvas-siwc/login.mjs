@@ -95,5 +95,5 @@ async function restore(){
 }
 void restore().catch(e=>{phase="error";detail=safeError(e)});
 
-async function stop(){client.cancelSignIn();web.closeAllConnections();bridge.closeAllConnections();await Promise.all([new Promise(r=>web.close(r)),new Promise(r=>bridge.close(r))]);process.exit(0)}
+async function stop(){client.cancelSignIn();client.closeWsResponses?.();web.closeAllConnections();bridge.closeAllConnections();await Promise.all([new Promise(r=>web.close(r)),new Promise(r=>bridge.close(r))]);process.exit(0)}
 process.once("SIGTERM",()=>void stop());process.once("SIGINT",()=>void stop());
