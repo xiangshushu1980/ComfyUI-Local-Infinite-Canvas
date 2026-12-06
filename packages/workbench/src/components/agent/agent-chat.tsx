@@ -21,7 +21,7 @@ import { encodeGroupModel, findGroupModel, useConfigStore } from "@workbench/sto
 import { useAgentStore } from "@workbench/stores/use-agent-store";
 import { holdChatDraft, useAgentChatStore, refreshManagedChat, type ChatSubmission } from "@workbench/stores/use-agent-chat-store";
 import { createChatSubmission, sendAgentMessage } from "@workbench/services/api/agent-chat";
-import { switchProfessionalBranch, sendProfessionalMessage, useProfessionalAgentStore, professionalAgentRoles, spawnProfessionalAgent, stopProfessionalAgent, professionalNodeRef, readProfessionalDraft, writeProfessionalDraft, openProfessionalAgent } from "@workbench/stores/use-professional-agent-store";
+import { switchProfessionalBranch, sendProfessionalMessage, useProfessionalAgentStore, professionalAgentRoles, stopProfessionalAgent, professionalNodeRef, readProfessionalDraft, writeProfessionalDraft, openProfessionalAgent } from "@workbench/stores/use-professional-agent-store";
 import { CanvasResourceMentionTextarea } from "../canvas/canvas-resource-mention-textarea";
 import { AgentChatSettings } from "./agent-chat-settings";
 import { AgentChatImages } from "./agent-chat-images";
@@ -196,7 +196,7 @@ export function AgentChat() {
 
     return (
         <>
-            {managed&&professional?<div className="shrink-0 border-b px-4 py-2 text-xs"><strong>{professionalAgentRoles[professional.role].title}{professional.archived?" · 历史对话":professional.parentThreadId?" · Side Talk":" · 主会话"}</strong><span className="ml-2 opacity-70">{professional.model}</span><p className="mt-1 opacity-70" role="status">{professional.activity??"等待对话"}{professional.error?<> · {subscriptionReady?<span className="text-green-600 dark:text-green-400">上一轮认证失败 · 当前登录已恢复，可重试</span>:<SubscriptionError value={professional.error}/>}</>:""}</p>{!professional.archived&&!professional.parentThreadId?<button type="button" className="mt-1 underline underline-offset-2" onClick={()=>void spawnProfessionalAgent(projectId,professional.role,professional.threadId).catch(()=>{})}>开启 Side Talk</button>:null}</div>:null}
+            {managed&&professional?<div className="shrink-0 border-b px-4 py-2 text-xs"><strong>{professionalAgentRoles[professional.role].title}{professional.archived?" · 历史对话":professional.parentThreadId?" · Side Talk":" · 主会话"}</strong><span className="ml-2 opacity-70">{professional.model}</span><p className="mt-1 opacity-70" role="status">{professional.activity??"等待对话"}{professional.error?<> · {subscriptionReady?<span className="text-green-600 dark:text-green-400">上一轮认证失败 · 当前登录已恢复，可重试</span>:<SubscriptionError value={professional.error}/>}</>:""}</p></div>:null}
             {managed&&professional&&thread?.activeBranch&&thread.branches?.length?<div className="shrink-0 border-b px-4 py-2 text-xs flex items-center gap-2"><label htmlFor="professional-chat-branch">对话分支</label><select id="professional-chat-branch" className="min-w-0 flex-1 rounded border bg-background p-1" value={thread.activeBranch.id} disabled={managedBusy||professional.archived} onChange={e=>void changeBranch(e.target.value)}>{[thread.activeBranch,...thread.branches].map(b=><option key={b.id} value={b.id}>{b.label}</option>)}</select></div>:null}
             {branchError?<p className="shrink-0 px-4 py-2 text-xs text-red-600" role="alert">{branchError}</p>:null}
             {!items?.length ? (
