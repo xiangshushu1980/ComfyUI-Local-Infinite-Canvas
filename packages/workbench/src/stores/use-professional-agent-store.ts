@@ -173,6 +173,7 @@ export function attachActiveCanvasReferences(projectId:string,refs:readonly Chat
     changeChatReferences(projectId,threadId,refs,mode);
     if(!active?.nodeTalk){
         const ui=useAgentStore.getState();
-        ui.setAgentState({activeTab:"chat"});ui.openPanel();
+        if(ui.activeTab!=="chat")ui.setAgentState({activeTab:"chat"});
+        if(!ui.panelOpen||ui.panelClosing)ui.openPanel();
     }
 }

@@ -105,7 +105,8 @@ export function AgentChat() {
         window.addEventListener("canvas-lab:professional-draft",receive);
         return()=>window.removeEventListener("canvas-lab:professional-draft",receive);
     },[projectId,threadId]);
-    const updateManagedPrompt=(text:string)=>{setPrompt(text);if(threadId)writeProfessionalDraft(projectId,threadId,text);};
+    const bodyDraftId=threadId??"new";
+    const updateManagedPrompt=(text:string)=>{setPrompt(text);writeProfessionalDraft(projectId,bodyDraftId,text);};
 
     const pending = useRef<ChatSubmission | undefined>(undefined);
     const [notice, setNotice] = useState<{ threadId?: string; text: string }>();
@@ -161,7 +162,7 @@ export function AgentChat() {
     useLayoutEffect(() => {
         pending.current = undefined;
         setNotice((current) => current?.threadId === draftThread ? current : undefined);
-        setPrompt(threadId?readProfessionalDraft(projectId,threadId):"");
+        setPrompt(readProfessionalDraft(projectId,bodyDraftId));
     }, [projectId, draftThread]);
 
     const send = () => {
@@ -191,6 +192,7 @@ export function AgentChat() {
             }
             batch.received();
             clearSubmittedChatReferences(projectId,threadId,attached);
+            if(readProfessionalDraft(projectId,bodyDraftId)===prompt)writeProfessionalDraft(projectId,bodyDraftId,"");
             setPrompt((value) => value === prompt ? "" : value);
             if (state === "advanced") setNotice({ threadId: submission.threadId, text: "消息已保存，对话已有后续内容，本次未再请求回复。" });
         }, onSaveError(error) {
@@ -211,7 +213,7 @@ export function AgentChat() {
                 <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 px-5 text-center">
                     <h3 className="text-sm font-medium">描述你想在画布上完成的事情</h3>
                     <div className="flex w-full flex-col gap-1.5">
-                        {starterPrompts.map((text) => <Button key={text} type="button" variant="ghost" className="h-auto justify-center whitespace-normal rounded-xl px-3 py-2 text-center text-sm font-normal hover:bg-black/5 dark:hover:bg-white/10" style={{ color: theme.node.muted }} disabled={threadLocked} onClick={() => setPrompt(text)}>{text}</Button>)}
+                        {starterPrompts.map((text) => <Button key={text} type="button" variant="ghost" className="h-auto justify-center whitespace-normal rounded-xl px-3 py-2 text-center text-sm font-normal hover:bg-black/5 dark:hover:bg-white/10" style={{ color: theme.node.muted }} disabled={threadLocked} onClick={() => updateManagedPrompt(text)}>{text}</Button>)}
                     </div>
                 </div>
             ) : <Conversation className="min-h-0 flex-1">
@@ -282,7 +284,7 @@ export function AgentChat() {
                     {images.length ? <AgentChatImages key={`${projectId}:${threadId}`} images={images} activePreview={activeImagePreview} onRemove={removeImage} removeDisabled={saving} /> : null}
                     <ChatReferenceChips projectId={projectId} threadId={threadId} refs={shortcutRefs} disabled={threadLocked||saving}/>
                     {selectedRefs.length?<IconAction label={"引用选中节点（"+selectedRefs.length+"）"} disabled={threadLocked||saving} onClick={()=>changeChatReferences(projectId,threadId,selectedRefs,"add")}><AtSign/></IconAction>:null}
-                    <CanvasResourceMentionTextarea className="agent-chat-input w-full resize-none bg-transparent" rows={3} readOnly={threadLocked || saving} value={prompt} onChange={setPrompt} references={references} placeholder="告诉我你想做什么…（@ 引用节点）" aria-label="聊天内容" onSubmit={send}/>
+                    <CanvasResourceMentionTextarea className="agent-chat-input w-full resize-none bg-transparent" rows={3} readOnly={threadLocked || saving} value={prompt} onChange={updateManagedPrompt} references={references} placeholder="告诉我你想做什么…（@ 引用节点）" aria-label="聊天内容" onSubmit={send}/>
                     <div className="mt-2 flex items-center gap-2">
                         <input ref={fileRef} type="file" accept="image/*" multiple hidden onChange={(event) => { void addImages(Array.from(event.target.files!)); event.target.value = ""; }} />
                         <Button type="button" variant="ghost" size="icon-sm" className="agent-panel-action" aria-label="添加参考图" title="添加参考图，也可粘贴或拖入" disabled={busy || threadLocked || adding || !ready || storageError} onClick={() => fileRef.current?.click()}><ImagePlus className="size-4" /></Button>
