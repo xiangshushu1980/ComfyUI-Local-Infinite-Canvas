@@ -1,13 +1,16 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {createHash, randomUUID} from "node:crypto";
-import {mkdtemp, rm} from "node:fs/promises";
+import {mkdtemp, rm, mkdir, writeFile} from "node:fs/promises";
+import {tool} from "ai";
+import {z} from "zod";
+import {professionalSkillFiles} from "./professional-skill-files.js";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import type {ArchiveThread} from "@infinite-canvas/shared/chat";
 import {storedChatSyncRecord} from "@infinite-canvas/shared/storage-data";
 import {FsStorage} from "../storage/fs-storage.js";
-import {completeTextContext, inheritedProfessionalInputs, DirectorTextRuns, professionalMainThreadId, siwcSessionHeaders} from "./director-text.js";
+import {completeTextContext, inheritedProfessionalInputs, DirectorTextRuns, professionalMainThreadId, siwcSessionHeaders, professionalBaseConfigHash} from "./director-text.js";
 
 test("SIWC affinity groups are stable across independent threads but separate projects, roles, models and channels",()=>{
     const origin="http://127.0.0.1:17390/v1";
@@ -22,6 +25,66 @@ test("SIWC affinity groups are stable across independent threads but separate pr
     }
     assert.deepEqual(siwcSessionHeaders("https://api.openai.com/v1",run),{});
     assert.deepEqual(siwcSessionHeaders("http://127.0.0.1:17391/v1",run),{});
+});
+
+test("versioned affinity shares across projects and threads only for the same effective base profile and channel/model",()=>{
+    const origin="http://127.0.0.1:17390/v1";
+    const run={projectId:"p1",threadId:"t1",groupId:"g1",model:"gpt-6-luna",role:"script",baseConfigHash:"a".repeat(64)};
+    const a=siwcSessionHeaders(origin,run);
+    for(const change of [{projectId:"p2"},{threadId:"t2"}]){
+        const b=siwcSessionHeaders(origin,{...run,...change});
+        assert.equal(a["x-canvas-siwc-affinity"],b["x-canvas-siwc-affinity"]);
+        assert.notEqual(a["x-canvas-siwc-session"],b["x-canvas-siwc-session"]);
+    }
+    for(const change of [{baseConfigHash:"b".repeat(64)},{role:"entity"},{model:"gpt-6.1-terra"},{groupId:"g2"}]){
+        assert.notEqual(a["x-canvas-siwc-affinity"],siwcSessionHeaders(origin,{...run,...change})["x-canvas-siwc-affinity"]);
+    }
+    assert.deepEqual(siwcSessionHeaders(origin,run),a);
+});
+test("effective manifest fingerprints real tool schemas, order, descriptions, namespaces and instruction bytes",async()=>{
+    const make=(description="read",schema=z.object({ref:z.string()}),namespace="canvas_1")=>tool({description,inputSchema:schema,providerOptions:{openai:{namespace:{name:namespace,description:"tools"}}}});
+    const tools={read:make(),mcp_example:make()};
+    const h=await professionalBaseConfigHash("script","system\\nAGENTS\\nSKILL",tools);
+    assert.match(h,/^[a-f0-9]{64}$/);
+    assert.equal(h,await professionalBaseConfigHash("script","system\\nAGENTS\\nSKILL",{read:make(),mcp_example:make()}));
+    for(const instructions of ["system2\\nAGENTS\\nSKILL","system\\nAGENTS2\\nSKILL","system\\nAGENTS\\nSKILL2"]){
+        assert.notEqual(h,await professionalBaseConfigHash("script",instructions,tools));
+    }
+    for(const changed of [{read:make("read revised"),mcp_example:make()},
+        {read:tool({description:"read",inputSchema:z.object({ref:z.number()})}),mcp_example:make()},
+        {read:make("read",undefined,"canvas_2"),mcp_example:make()},
+        {mcp_example:make(),read:make()},
+        {read:make()}]){
+        assert.notEqual(h,await professionalBaseConfigHash("script","system\\nAGENTS\\nSKILL",changed));
+    }
+    assert.notEqual(h,await professionalBaseConfigHash("entity","system\\nAGENTS\\nSKILL",tools));
+});
+test("professional skill files reload selected role AGENTS and Skill without restart",async()=>{
+    const dir=await mkdtemp(join(tmpdir(),"professional-config-files-"));
+    try{
+        for(const role of ["script","entity","director"]){
+            const sub=join(dir,"skills",role+"-skill");
+            await mkdir(sub,{recursive:true});
+            await writeFile(join(sub,"AGENTS.md"),"agents "+role);
+            if(role!=="director")await writeFile(join(sub,"SKILL.md"),"skill "+role);
+        }
+        await mkdir(join(dir,"src"));
+        await writeFile(join(dir,"src","skills.json"),JSON.stringify({"SKILL.md":{markdown:"skill director"}}));
+        const load=professionalSkillFiles(dir);
+        const a=await load("script"),b=await load("entity"),c=await load("director");
+        assert.equal(c?.agentsMarkdown,"agents director");
+        assert.equal(c?.markdown,"skill director");
+        assert.equal(a?.agentsMarkdown,"agents script");
+        await writeFile(join(dir,"skills/script-skill/AGENTS.md"),"agents changed");
+        const a2=await load("script");
+        assert.equal(a2?.agentsMarkdown,"agents changed");
+        assert.equal(a2?.sha256,a?.sha256);
+        await writeFile(join(dir,"skills/script-skill/SKILL.md"),"skill changed");
+        const a3=await load("script");
+        assert.notEqual(a3?.sha256,a?.sha256);
+        assert.deepEqual(await load("entity"),b);
+        assert.deepEqual(await load("director"),c);
+    }finally{await rm(dir,{recursive:true,force:true});}
 });
 
 const call = {role:"assistant" as const,content:[{type:"tool-call",toolCallId:"c1",toolName:"director_skill",input:{file:"SKILL.md"}}]};
@@ -216,6 +279,8 @@ test("Spawn creates one main conversation per role; native chat and unlimited Si
         runs=new DirectorTextRuns(storage,skills,{session:session as any});await runs.ready;
         const mains=await Promise.all(roles.map(role=>runs!.spawn({projectId,role})));
         assert.equal(new Set(mains.map(r=>r.threadId)).size,3);
+        assert.equal(new Set(mains.map(r=>r.baseConfigHash)).size,3);
+        assert.ok(mains.every(r=>/^[a-f0-9]{64}$/.test(r.baseConfigHash??"")));
         const main=mains[0];
         assert.equal(main.status,"idle");assert.equal((await runs.spawn({projectId,role:"script"})).threadId,main.threadId);
         assert.equal(payloads.length,0);
@@ -233,6 +298,7 @@ test("Spawn creates one main conversation per role; native chat and unlimited Si
         assert.equal((await runs.read(projectId,main.threadId)).liveItems?.[0].text,"first question");
         const terminal=await wait(main.threadId);
         assert.equal(terminal.status,"completed",terminal.error);
+        assert.equal(terminal.baseConfigHash,main.baseConfigHash);
         assert.equal(terminal.toolCalls?.[0].file,"SKILL.md");
         assert.match(JSON.stringify(payloads[0].input),/AGENTS.md script/);
         assert.match(JSON.stringify(payloads[0].input),/Fixture script project/);
@@ -242,6 +308,7 @@ test("Spawn creates one main conversation per role; native chat and unlimited Si
         const branches=await Promise.all(Array.from({length:4},()=>runs!.spawn({projectId,role:"script",parentThreadId:main.threadId})));
         assert.equal(new Set(branches.map(r=>r.threadId)).size,4);
         const branch=branches[0];
+        assert.equal(branch.baseConfigHash,main.baseConfigHash);
         const branchArchive=(await storage.read<ArchiveThread>("chats",branch.threadId))!.value!;
         assert.deepEqual(branchArchive.contextMessages,saved.contextMessages);
         assert.equal((await runs.listAgents(projectId)).length,7);
@@ -282,6 +349,7 @@ test("Spawn creates one main conversation per role; native chat and unlimited Si
         const replacement=await runs.manage({projectId,threadId:main.threadId,expectedRunId:current.runId,action:"replace"});
         assert.equal(replacement?.threadId,main.threadId);
         assert.equal(replacement?.status,"idle");
+        assert.equal(replacement?.baseConfigHash,main.baseConfigHash);
         const clean=(await storage.read<ArchiveThread>("chats",main.threadId))!.value!;
         assert.doesNotMatch(JSON.stringify(clean.contextMessages),/first question|follow-up question/);
         assert.match(JSON.stringify(clean.contextMessages),/Fixture script project/);
@@ -316,6 +384,33 @@ test("Spawn creates one main conversation per role; native chat and unlimited Si
         assert.equal((await runs.listAgents(projectId)).filter(r=>r.role==="script"&&!r.archived).length,1);
         assert.equal((await runs.read(projectId,branch.threadId)).archived,true);
         assert.equal((await runs.read(projectId,main.threadId)).runId,respawn.runId);
+        // A second work shares only the model-facing base; its initialization/history is independent.
+        const second="npc-fixture-other";
+        await storage.save("projects",second,{id:second,schemaVersion:1,title:"Other work",createdAt:now,updatedAt:now,nodes:[],connections:[]},"test");
+        const other=await runs.spawn({projectId:second,role:"script"});
+        assert.equal(other.baseConfigHash,respawn.baseConfigHash);
+        const otherArchive=(await storage.read<ArchiveThread>("chats",other.threadId))!.value!;
+        assert.match(JSON.stringify(otherArchive.contextMessages),/Other work/);
+        assert.doesNotMatch(JSON.stringify(otherArchive.contextMessages),/Fixture script project/);
+        // Simulate the live loader updating AGENTS while leaving role Skill unchanged.
+        await runs.close();
+        runs=new DirectorTextRuns(storage,skills,{session:session as any,loadSkill:async role=>skills[role]});
+        await runs.ready;
+        skills.script.agentsMarkdown="AGENTS.md script changed";
+        const migrated=await runs.chat({projectId,threadId:main.threadId,prompt:"config migration fixture"});
+        assert.notEqual(migrated.baseConfigHash,respawn.baseConfigHash);
+        assert.equal(migrated.previousBaseConfigHash,respawn.baseConfigHash);
+        const migratedDone=await wait(main.threadId);
+        assert.equal(migratedDone.status,"completed",migratedDone.error);
+        const migrationArchive=(await storage.read<ArchiveThread>("chats",main.threadId))!.value!;
+        assert.ok(migrationArchive.items.some(i=>i.role==="notice"&&i.text.includes("基础配置已更新")));
+        assert.match(JSON.stringify(payloads.at(-1).input),/AGENTS.md script changed/);
+        const migratedSide=await runs.spawn({projectId,role:"script",parentThreadId:main.threadId});
+        assert.equal(migratedSide.baseConfigHash,migrated.baseConfigHash);
+        assert.deepEqual((await storage.read<ArchiveThread>("chats",migratedSide.threadId))!.value!.contextMessages,migrationArchive.contextMessages);
+        const otherFresh=await runs.manage({projectId:second,threadId:other.threadId,expectedRunId:other.runId,action:"replace"});
+        assert.equal(otherFresh?.baseConfigHash,migrated.baseConfigHash);
+
 
     }finally{await runs?.close();await storage.close();server.closeAllConnections();await new Promise<void>(r=>server.close(()=>r()));await rm(dir,{recursive:true,force:true});}
 });

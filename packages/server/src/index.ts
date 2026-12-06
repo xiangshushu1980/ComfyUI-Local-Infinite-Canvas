@@ -1,4 +1,4 @@
-import { DirectorTextRuns, type DirectorTextSkill, type ProfessionalTextSkills } from "./models/director-text.js";
+import { DirectorTextRuns, type DirectorTextSkill, type ProfessionalTextSkills, type ProfessionalSkillLoader } from "./models/director-text.js";
 import { TelaTaskExecutor, type TelaDriver } from "./models/tela-tasks.js";
 import { ModelTasks } from "./models/tasks.js";
 import { LocalWorkflowExecutor, type LocalWorkflowConfig } from "./models/local-workflows.js";
@@ -17,7 +17,7 @@ import { logger } from "./utils/logger.js";
 export type WebHost = { middleware: RequestHandler; close: () => Promise<void> };
 export type LocalWeb = { directory: string } | { create: (http: Server) => Promise<WebHost> };
 
-export async function startLocalServer(options: { dataDirectory: string; web: LocalWeb; port: number; skipThirdPartyPlugins?: boolean; mcp?: ServerConfig["mcp"]; localWorkflows?: LocalWorkflowConfig; tela?: { driver: TelaDriver; canCancel: boolean; admit?: () => Promise<void> }; directorTextSkill?: DirectorTextSkill | ProfessionalTextSkills; directorEndpoint?:string }) {
+export async function startLocalServer(options: { dataDirectory: string; web: LocalWeb; port: number; skipThirdPartyPlugins?: boolean; mcp?: ServerConfig["mcp"]; localWorkflows?: LocalWorkflowConfig; tela?: { driver: TelaDriver; canCancel: boolean; admit?: () => Promise<void> }; directorTextSkill?: DirectorTextSkill | ProfessionalTextSkills; directorTextSkillLoader?:ProfessionalSkillLoader; directorEndpoint?:string }) {
     if ("directory" in options.web) await access(path.join(options.web.directory, "index.html"));
     const storage = await FsStorage.open(options.dataDirectory);
     const plugins = new PluginManager(storage, options.skipThirdPartyPlugins);
@@ -53,7 +53,7 @@ export async function startLocalServer(options: { dataDirectory: string; web: Lo
         catch { logger.warn("Local workflow executor unavailable"); }
         tasks = new ModelTasks(storage, localWorkflows, options.tela ? new TelaTaskExecutor(storage,options.tela.driver,options.tela.canCancel,options.tela.admit) : undefined);
         await tasks.ready;
-        if (options.directorTextSkill) { directorText = new DirectorTextRuns(storage, options.directorTextSkill,{session,directorEndpoint:options.directorEndpoint}); await directorText.ready; }
+        if (options.directorTextSkill || options.directorTextSkillLoader) { directorText = new DirectorTextRuns(storage, options.directorTextSkill ?? {},{session,directorEndpoint:options.directorEndpoint,loadSkill:options.directorTextSkillLoader}); await directorText.ready; }
         const middleware = "directory" in options.web ? createStaticWeb(options.web.directory) : (web = await options.web.create(http)).middleware;
         http.on("request", createCanvasHttpApp(config, session, { storage, web: middleware, plugins, tasks, directorText }));
         mountEventSockets(http, session, storage);
