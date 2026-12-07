@@ -1,3 +1,4 @@
+import {DirectorLoopLock} from "./director-loop-lock.js";
 import { spawnSync } from "node:child_process";
 import { constants, closeSync, lstatSync, openSync, realpathSync } from "node:fs";
 import { join } from "node:path";
@@ -48,20 +49,18 @@ if(mode==='bind'||mode==='transfer'){
  if(mode==='bind'){
   if(e.authorityRoot&&e.authorityRoot!==authority)throw Error('story authority already bound; verified transfer required');
   if(!e.authorityRoot){
-   if(fs.existsSync(path.join(authority,'director-loop.lock')))throw Error('stop Director runtime before binding');
    const dbFile=path.join(authority,'domain.sqlite');
    if(fs.existsSync(dbFile)){
     if(fs.realpathSync(dbFile)!==dbFile||!fs.lstatSync(dbFile).isFile())throw Error('invalid story database path');
     const db=new (require('node:sqlite').DatabaseSync)(dbFile,{readOnly:true});
     try{const rows=db.prepare('SELECT id,canvas_id FROM projects').all();if(rows.length!==1||rows[0].id!==p||rows[0].canvas_id!==c)throw Error('authority database binding mismatch')}finally{db.close()}
-   }else if(fs.readdirSync(authority).length)throw Error('new story root must be empty');
+   }else if(fs.readdirSync(authority).some(name=>name!=='director-loop.lock'))throw Error('new story root must be empty');
    e.authorityRoot=authority;save(d);
   }
  }else{
   if(e.authorityRoot!==oldRoot||authority===oldRoot)throw Error('story authority transfer mismatch');
   if(crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')!==expectedSha)throw Error('registry changed during recovery transfer');
-  // Caller is the offline verified transfer operation, holding both story locks.
-  if(!fs.existsSync(path.join(oldRoot,'director-loop.lock'))||!fs.existsSync(path.join(authority,'director-loop.lock')))throw Error('recovery locks required');
+  // Parent holds both verified DirectorLoopLock descriptors through this helper.
   e.authorityRoot=authority;save(d);
  }
 }
@@ -99,10 +98,11 @@ export class StoryRegistry{
     register(p:string,c:string){return this.execute("register",p,c)!;}
     read(p:string,c:string){return this.execute("read",p,c)!;}
     /** Explicit trusted operator registration; runtime never calls bindAuthority. */
-    bindAuthority(p:string,c:string,root:string){return this.execute("bind",p,c,realpathSync(root))!;}
+    bindAuthority(p:string,c:string,root:string){const lock=new DirectorLoopLock(root);try{return this.execute("bind",p,c,lock.root)!;}finally{lock.close();}}
     assertAuthority(p:string,c:string,root:string){return this.execute("assert",p,c,realpathSync(root))!;}
     /** Internal commit step of transferIdentityRestore, not an HTTP/MCP operation. */
-    commitVerifiedTransfer(p:string,c:string,oldRoot:string,newRoot:string,registrySha:string){
+    commitVerifiedTransfer(p:string,c:string,oldRoot:string,newRoot:string,registrySha:string,oldLock:DirectorLoopLock,newLock:DirectorLoopLock){
+        oldLock.assertFor(oldRoot);newLock.assertFor(newRoot);
         return this.execute("transfer",p,c,realpathSync(newRoot),realpathSync(oldRoot),registrySha)!;
     }
 }

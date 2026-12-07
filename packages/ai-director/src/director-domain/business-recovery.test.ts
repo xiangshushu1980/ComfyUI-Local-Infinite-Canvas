@@ -1,4 +1,5 @@
 import {test} from "node:test";
+import {DirectorLoopLock} from "./director-loop-lock.js";
 import assert from "node:assert/strict";
 import {mkdtempSync,mkdirSync,cpSync,rmSync,writeFileSync} from "node:fs";
 import {join} from "node:path";
@@ -41,8 +42,9 @@ test("offline recovery refuses older story or registry history and preserves lat
             assert.equal(reopened.resolveBusiness(binding,"T02").taskId,t2.tasks[0].id);
             assert.equal(reopened.resolveBusiness(binding,"T03").taskId,t3.tasks[0].id);
         }finally{reopened.close();}
-        writeFileSync(join(same.story,"director-loop.lock"),"test");
-        assert.throws(()=>verifyIdentityRestore(current,same,binding),/stop Director runtime/);
+        writeFileSync(join(same.story,"director-loop.lock"),"");
+        const lock=new DirectorLoopLock(same.story);
+        try{assert.throws(()=>verifyIdentityRestore(current,same,binding),/stop Director runtime/);}finally{lock.close();}
     }finally{rmSync(root,{recursive:true,force:true});}
 });
 
@@ -65,9 +67,8 @@ test("explicit authority binding and verified transfer reject duplicate and stal
         assert.throws(()=>registry.bindAuthority(b.projectId,b.canvasId,candidate.story),/verified transfer required/);
         assert.throws(()=>transferIdentityRestore(a,older,b),/history differs/);
         assert.equal(registry.assertAuthority(b.projectId,b.canvasId,a.story).ordinal,1);
-        writeFileSync(join(candidate.story,"director-loop.lock"),"busy");
-        assert.throws(()=>transferIdentityRestore(a,candidate,b),/EEXIST/);
-        rmSync(join(candidate.story,"director-loop.lock"));
+        const lock=new DirectorLoopLock(candidate.story);
+        try{assert.throws(()=>transferIdentityRestore(a,candidate,b),/EEXIST/);}finally{lock.close();}
         assert.equal(transferIdentityRestore(a,candidate,b).authorityTransferred,true);
         assert.throws(()=>registry.assertAuthority(b.projectId,b.canvasId,a.story),/root mismatch/);
         assert.equal(registry.assertAuthority(b.projectId,b.canvasId,candidate.story).ordinal,1);

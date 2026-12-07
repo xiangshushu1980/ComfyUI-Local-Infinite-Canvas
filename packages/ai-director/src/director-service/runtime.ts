@@ -1,3 +1,4 @@
+import {DirectorLoopLock} from "../director-domain/director-loop-lock.js";
 import {queryScriptSnapshot,scriptQueryInput} from "../director-domain/script-query.js";
 import { randomUUID } from "node:crypto";
 import { businessList,inspectResolved,type ListQuery,type QueryKind } from "../director-domain/business-query.js";
@@ -6,7 +7,7 @@ import { StoryRegistry } from "../director-domain/story-registry.js";
 import { shortLabel,type ShortKind } from "../director-domain/business-schema.js";
 import { versionHistory } from "../director-domain/business-evidence-schema.js";
 import { spawnSync } from "node:child_process";
-import { closeSync, mkdirSync, openSync, readFileSync, unlinkSync, existsSync, writeFileSync, fsyncSync, renameSync, realpathSync } from "node:fs";
+import { closeSync, mkdirSync, openSync, readFileSync, existsSync, writeFileSync, fsyncSync, renameSync, realpathSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { TakeManagerStore } from "../director-domain/take-manager.js";
@@ -390,7 +391,7 @@ export class DirectorRuntime {
     readonly #user={};
     readonly #reviewer={};
     readonly #resource={};
-    readonly #lock:string;
+    readonly #lock:DirectorLoopLock;
     readonly #dir:string;
     readonly #python:string;
     readonly #codex?:CodexOptions;
@@ -424,10 +425,7 @@ export class DirectorRuntime {
         const dir=resolve(root);this.#dir=dir;this.#python=python;this.#codex=codex;this.#fixture=fixture;
         mkdirSync(dir,{recursive:true,mode:0o700});
         if(fixture.nativeH3&&realpathSync(dir)!==dir)throw Error("native storage root must be canonical");
-        this.#lock=join(dir,"director-loop.lock");
-        // An unclean process exit intentionally leaves the lock. The operator must verify
-        // the old loop is stopped before removing it; never steal based on timeout.
-        closeSync(openSync(this.#lock,"wx",0o600));
+        this.#lock=new DirectorLoopLock(dir);
         let store:ServiceStore|undefined;
         try {
             if(fixture.storyWorkspace){
@@ -445,7 +443,7 @@ export class DirectorRuntime {
             this.#store=store;
             if(store.hasProject(this.#scope)){store.initialize(this.#scope);store.recover(scope.projectId);this.recoverCompleted();}
             this.kick();
-        }catch(e){store?.close();unlinkSync(this.#lock);throw e;}
+        }catch(e){store?.close();this.#lock.close();throw e;}
     }
     check(projectId:string,canvasId:string) {
         if(this.#closed||projectId!==this.#scope.projectId||canvasId!==this.#scope.canvasId) throw new Error("project/canvas mismatch");
@@ -1278,12 +1276,12 @@ export class DirectorRuntime {
         if(this.#closed)return;
         this.#closed=true;if(this.#scheduled)clearImmediate(this.#scheduled);
         await this.#running;
-        this.#store.close();unlinkSync(this.#lock);
+        this.#store.close();this.#lock.close();
     }
     close() {
         if(this.#nativeRunning)throw Error("native worker still running; use stop");
         if(this.#closed)return;
         this.#closed=true;if(this.#scheduled)clearImmediate(this.#scheduled);
-        this.#store.close();unlinkSync(this.#lock);
+        this.#store.close();this.#lock.close();
     }
 }

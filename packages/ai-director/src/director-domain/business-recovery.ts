@@ -1,5 +1,6 @@
+import {DirectorLoopLock} from "./director-loop-lock.js";
 import {DatabaseSync} from "node:sqlite";
-import {existsSync,realpathSync,lstatSync,readFileSync,openSync,closeSync,unlinkSync} from "node:fs";
+import {realpathSync,lstatSync,readFileSync} from "node:fs";
 import {join} from "node:path";
 import {createHash} from "node:crypto";
 import {StoryRegistry} from "./story-registry.js";
@@ -14,9 +15,8 @@ function checkedFile(p:string){
 // Offline operator preflight, not a live service or an automatic restore mechanism.
 // Both roots must be stopped. Current authority must be independently trusted and
 // must not be rolled back together with the candidate.
-function inventory(root:Root,b:Binding,heldLocks=false){
+function inventory(root:Root,b:Binding){
  const story=realpathSync(root.story),workspace=realpathSync(root.workspace);
- if(!heldLocks&&existsSync(join(story,"director-loop.lock")))throw Error("stop Director runtime before recovery verification");
  const file=checkedFile(join(story,"domain.sqlite"));
  const registry=new StoryRegistry(workspace);
  const entry=registry.read(b.projectId,b.canvasId);
@@ -65,8 +65,8 @@ function inventory(root:Root,b:Binding,heldLocks=false){
   return {story,workspace,entry,registrySha:sha(registryRaw),histories};
  }finally{d.close()}
 }
-function verify(current:Root,candidate:Root,binding:Binding,heldLocks=false){
- const a=inventory(current,binding,heldLocks),b=inventory(candidate,binding,heldLocks);
+function verify(current:Root,candidate:Root,binding:Binding){
+ const a=inventory(current,binding),b=inventory(candidate,binding);
  if(a.story===b.story||a.workspace===b.workspace)throw Error("recovery candidate must be independently staged");
  const differences:string[]=[];
  if(a.registrySha!==b.registrySha)differences.push("workspace registry history differs");
@@ -78,7 +78,16 @@ function verify(current:Root,candidate:Root,binding:Binding,heldLocks=false){
 }
 
 
-export function verifyIdentityRestore(current:Root,candidate:Root,binding:Binding){return verify(current,candidate,binding);}
+function withStoryLocks<T>(roots:string[],fn:(locks:DirectorLoopLock[])=>T):T{
+ const canonical=roots.map(r=>realpathSync(r));
+ if(new Set(canonical).size!==canonical.length)throw Error("recovery candidate must be independently staged");
+ const locks:DirectorLoopLock[]=[];
+ try{for(const root of canonical.sort())locks.push(new DirectorLoopLock(root));return fn(locks);}
+ finally{for(const lock of locks.reverse())lock.close();}
+}
+export function verifyIdentityRestore(current:Root,candidate:Root,binding:Binding){
+ return withStoryLocks([current.story,candidate.story],()=>verify(current,candidate,binding));
+}
 
 /** Explicit stopped-root transfer. Locks serialize against runtime startup; registry
  * compare-and-swap rejects changes between verification and atomic commit. */
@@ -88,17 +97,12 @@ export function transferIdentityRestore(current:Root,candidate:Root,binding:Bind
  if(oldRoot===newRoot||workspace===candidateWorkspace)throw Error("recovery candidate must be independently staged");
  const registry=new StoryRegistry(workspace);
  registry.assertAuthority(binding.projectId,binding.canvasId,oldRoot);
- const locks:string[]=[];
- try{
-  for(const root of [oldRoot,newRoot].sort()){
-   const lock=join(root,"director-loop.lock");
-   closeSync(openSync(lock,"wx",0o600));locks.push(lock);
-  }
+ return withStoryLocks([oldRoot,newRoot],locks=>{
   // Re-check while both roots are locked. The candidate registry is a copy of the
   // original ledger, not an independently rebound workspace.
   registry.assertAuthority(binding.projectId,binding.canvasId,oldRoot);
-  const proof=verify({story:oldRoot,workspace},{story:newRoot,workspace:candidateWorkspace},binding,true);
-  const entry=registry.commitVerifiedTransfer(binding.projectId,binding.canvasId,oldRoot,newRoot,proof.registrySha256);
+  const proof=verify({story:oldRoot,workspace},{story:newRoot,workspace:candidateWorkspace},binding);
+  const entry=registry.commitVerifiedTransfer(binding.projectId,binding.canvasId,oldRoot,newRoot,proof.registrySha256,locks.find(l=>l.root===oldRoot)!,locks.find(l=>l.root===newRoot)!);
   return {...proof,observationOnly:false,authorityTransferred:true,storyShortId:"ST"+String(entry.ordinal).padStart(2,"0")};
- }finally{for(const lock of locks.reverse())unlinkSync(lock);}
+ });
 }
