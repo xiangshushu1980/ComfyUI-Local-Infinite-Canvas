@@ -26,7 +26,7 @@ export function ProfessionalSpawnMenu({projectId,onClose}:{projectId:string;onCl
     if(!available)return null;
     return <div className="border-t mt-1 pt-1"><p className="px-2 py-1 text-xs opacity-60">Spawn Agent</p>
         {(Object.keys(professionalAgentRoles) as ProfessionalRole[]).map(role=>{
-            const meta=professionalAgentRoles[role],existing=agents.find(a=>a.role===role&&!a.parentThreadId&&!a.archived);
+            const meta=professionalAgentRoles[role],existing=agents.find(a=>a.role===role&&!a.parentThreadId&&!a.nodeTalk&&!a.archived);
             return <button key={role} type="button" className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-50" disabled={pending.includes(role)} onClick={()=>{onClose();void (existing?openProfessionalAgent(existing):spawnProfessionalAgent(projectId,role)).catch(()=>{});}}>
                 <Bot className="size-4" style={{color:meta.color}}/>{meta.title}<span className="ml-auto text-xs opacity-60">{existing?"打开":"Spawn"}</span>
             </button>;
@@ -114,7 +114,7 @@ export function ProfessionalAgentLayer({projectId,nodes,viewport,size,onFocus}:L
         return ()=>{active=false;clearInterval(timer);window.removeEventListener("canvas-lab:professional-notice",receive);window.removeEventListener("canvas-lab:professional-question",question);if(useProfessionalAgentStore.getState().projectId===projectId)resetProfessionalAgents("");};
     },[projectId]);
     useEffect(()=>{
-        if(notice&&agents.some(a=>a.role===notice.role&&!a.parentThreadId&&working(a)))setNotice(undefined);
+        if(notice&&agents.some(a=>a.role===notice.role&&!a.parentThreadId&&!a.nodeTalk&&working(a)))setNotice(undefined);
     },[agents,notice]);
     useEffect(()=>{setExpanded(v=>v.filter(id=>agents.some(a=>id==="owned:"+a.threadId||a.threadId===id&&working(a))));},[agents]);
     const current=agents.filter(a=>!a.archived&&!a.nodeTalk);

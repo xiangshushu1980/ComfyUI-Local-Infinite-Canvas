@@ -58,7 +58,7 @@ export function AgentChat() {
     const managed = Boolean(thread?.managedRole||professional);
     const managedBusy=professional?.status==="running"||professional?.operationStatus==="working"||submittingProfessional;
     const canvasContext=useAgentStore(s=>s.canvasContext);
-    const main=useProfessionalAgentStore(s=>s.agents.find(a=>a.role==="script"&&!a.parentThreadId&&!a.archived));
+    const main=useProfessionalAgentStore(s=>s.agents.find(a=>a.role==="script"&&!a.parentThreadId&&!a.nodeTalk&&!a.archived));
     const storageError = useAgentChatStore((state) => state.storageError);
     const threadLocked = useAgentChatStore((state) => state.receiving.has(threadId) || state.deletions.has(threadId));
     const run = useAgentChatStore((state) => state.run);
@@ -206,7 +206,7 @@ export function AgentChat() {
 
     return (
         <>
-            {managed&&professional?<div className="shrink-0 border-b px-4 py-2 text-xs"><strong>{professionalAgentRoles[professional.role].title}{professional.archived?" · 历史对话":professional.parentThreadId?" · Side Talk":" · 主会话"}</strong><span className="ml-2 opacity-70">{professional.model}</span><p className="mt-1 opacity-70" role="status">{professional.activity??"等待对话"}{professional.error?<> · {subscriptionReady?<span className="text-green-600 dark:text-green-400">上一轮认证失败 · 当前登录已恢复，可重试</span>:<SubscriptionError value={professional.error}/>}</>:""}</p></div>:null}
+            {managed&&professional?<div className="shrink-0 border-b px-4 py-2 text-xs"><strong>{professionalAgentRoles[professional.role].title}{professional.archived?" · 历史对话":professional.nodeTalk?" · Node Talk":professional.parentThreadId?" · Side Talk":" · 主会话"}</strong><span className="ml-2 opacity-70">{professional.model}</span><p className="mt-1 opacity-70" role="status">{professional.activity??"等待对话"}{professional.error?<> · {subscriptionReady?<span className="text-green-600 dark:text-green-400">上一轮认证失败 · 当前登录已恢复，可重试</span>:<SubscriptionError value={professional.error}/>}</>:""}</p></div>:null}
             {managed&&professional&&thread?.activeBranch&&thread.branches?.length?<div className="shrink-0 border-b px-4 py-2 text-xs flex items-center gap-2"><label htmlFor="professional-chat-branch">对话分支</label><select id="professional-chat-branch" className="min-w-0 flex-1 rounded border bg-background p-1" value={thread.activeBranch.id} disabled={managedBusy||professional.archived} onChange={e=>void changeBranch(e.target.value)}>{[thread.activeBranch,...thread.branches].map(b=><option key={b.id} value={b.id}>{b.label}</option>)}</select></div>:null}
             {branchError?<p className="shrink-0 px-4 py-2 text-xs text-red-600" role="alert">{branchError}</p>:null}
             {!items?.length ? (
@@ -277,7 +277,7 @@ export function AgentChat() {
                     {selectedRefs.length&&!professional?.archived?<IconAction label={"引用选中节点（"+selectedRefs.length+"）"} onClick={()=>changeChatReferences(projectId,threadId,selectedRefs,"add")}><AtSign/></IconAction>:null}
                     <CanvasResourceMentionTextarea className="agent-chat-input w-full resize-none bg-transparent" rows={3} readOnly={Boolean(professional?.archived)} value={prompt} onChange={updateManagedPrompt} references={references} placeholder={professional?.archived?"历史会话（只读）":"输入 @ 引用节点或短号，提出问题…"} aria-label="聊天内容" onSubmit={send}/>
                     <div className="mt-2 flex items-center gap-2">
-                        <span className="text-xs opacity-60">{professional?.parentThreadId?"Side Talk":"专业主会话"}</span>
+                        <span className="text-xs opacity-60">{professional?.nodeTalk?"Node Talk":professional?.parentThreadId?"Side Talk":"专业主会话"}</span>
                         <div className="flex-1"/>{professional?.canStop?<IconAction label="停止当前轮" onClick={()=>void stopProfessionalAgent(professional)}><Square/></IconAction>:null}<IconAction label="发送消息" className="agent-panel-action" disabled={managedBusy||!professional||professional.archived||(!prompt.trim()&&!shortcutRefs.length)} onClick={send}><ArrowUp/></IconAction>
                     </div>
                 </div> : <div onPointerDownCapture={focusConversation} className="rounded-2xl border px-3 pb-2 pt-2" style={{ borderColor: theme.node.stroke }} onDragOver={(event) => { if (event.dataTransfer.types.includes("Files")) { event.preventDefault(); event.stopPropagation(); } }} onDrop={(event) => { if (event.dataTransfer.files.length) { event.preventDefault(); event.stopPropagation(); void addImages(Array.from(event.dataTransfer.files)); } }} onPaste={(event) => { const files = Array.from(event.clipboardData.files).filter((file) => file.type.startsWith("image/")); if (files.length) { event.preventDefault(); event.stopPropagation(); void addImages(files); } }}>

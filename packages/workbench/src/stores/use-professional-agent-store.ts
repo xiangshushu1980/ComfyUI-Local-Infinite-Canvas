@@ -142,7 +142,7 @@ export function writeProfessionalDraft(projectId:string,threadId:string,text:str
 }
 export async function openNodeQuestion(projectId:string,refs:string[],intent?:"adopt"){
  if(store.getState().projectId!==projectId||!refs.length)return;
- let main=store.getState().agents.find(a=>a.role==="script"&&!a.parentThreadId&&!a.archived);
+ let main=store.getState().agents.find(a=>a.role==="script"&&!a.parentThreadId&&!a.nodeTalk&&!a.archived);
  if(!main)main=await spawnProfessionalAgent(projectId,"script");
  if(!main)throw Error("主会话未确认");
  const existing=readProfessionalDraft(projectId,main.threadId);
@@ -159,10 +159,9 @@ export async function ensureNodeTalk(projectId:string,ref:string){
     if(!identity)throw Error("节点尚无独立业务版本，请先生成新的剧本分析");
     const existing=store.getState().agents.find(a=>a.role==="script"&&!a.archived&&a.nodeTalk?.identity===identity);
     if(existing)return existing;
-    let main=store.getState().agents.find(a=>a.role==="script"&&!a.parentThreadId&&!a.archived);
-    if(!main)main=await spawnProfessionalAgent(projectId,"script",undefined,{open:false});
-    if(!main)throw Error("主会话未确认");
-    return spawnProfessionalAgent(projectId,"script",main.threadId,{nodeRef:ref,open:false});
+    // The server resolves the active main if one exists. Node Talk does not
+    // create a hidden main conversation as a prerequisite.
+    return spawnProfessionalAgent(projectId,"script",undefined,{nodeRef:ref,open:false});
 }
 /** Toggle a direct canvas attachment or add a selected batch to the active draft. */
 export function attachActiveCanvasReferences(projectId:string,refs:readonly ChatReference[],mode:"toggle"|"add",overrideThreadId?:string){

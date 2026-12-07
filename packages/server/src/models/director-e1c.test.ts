@@ -14,6 +14,8 @@ import {DirectorRuntime} from "../../../ai-director/src/director-service/runtime
 import {nativeTextExecutor} from "../../../ai-director/src/director-service/professional-text.js";
 import {createDirectorReadServer} from "../../../ai-director/src/director-service/read-http.js";
 import type {ArchiveThread} from "@infinite-canvas/shared/chat";
+import {workContextPrefix,nodeContextPrefix} from "./professional-work-context.js";
+import {sideMode} from "./professional-chat-fork.js";
 const sha=(s:string)=>createHash("sha256").update(s).digest("hex");
 async function listen(s:Server){s.listen(0,"127.0.0.1");await once(s,"listening");return "http://127.0.0.1:"+(s.address() as {port:number}).port;}
 async function close(s:Server){s.closeAllConnections();await new Promise<void>(r=>s.close(()=>r()));}
@@ -277,7 +279,9 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         assert.equal(node.nodeTalk?.identity,"N");
         const mainBefore=(await storage.read<ArchiveThread>("chats",threadId))!.value!;
         const childBefore=(await storage.read<ArchiveThread>("chats",node.threadId))!.value!;
-        assert.deepEqual(childBefore.contextMessages,mainBefore.contextMessages);
+        assert.deepEqual(childBefore.contextMessages!.slice(0,mainBefore.contextMessages!.length),mainBefore.contextMessages);
+        assert.ok(childBefore.contextMessages!.slice(mainBefore.contextMessages!.length).some(m=>typeof m.content==="string"&&m.content.startsWith(workContextPrefix)&&m.content.includes("N@4")));
+        assert.ok(childBefore.contextMessages!.some(m=>typeof m.content==="string"&&m.content.startsWith(nodeContextPrefix)&&m.content.includes(currentObject.ref)));
         assert.equal(node.nodeTalk?.prefixItems,mainBefore.items.length);
         assert.equal((await runs.listAgents(canvasId)).find(a=>a.threadId===node.threadId)?.inheritanceStatus,"same");
         const reused=await runs.spawn({projectId:canvasId,role:"script",parentThreadId:threadId,nodeRef:"N.v1"});
@@ -306,9 +310,60 @@ test("E1c real ToolLoop → native archive → HTTP adapter → SQLite Coordinat
         assert.equal((await runs.listAgents(canvasId)).find(a=>a.threadId===recreated.threadId)?.inheritanceStatus,"same");
         assert.deepEqual(service.knowledgeCatalog(),unchanged);
 
+        {
+        // WAR-174: replace main (preserve its old archive) and remove the
+        // resulting empty active slot. An independent Node Talk must not
+        // spawn a new main, and its formal-write authority stays denied.
+        const activeMain=await runs.read(canvasId,threadId);
+        const clean=await runs.manage({projectId:canvasId,threadId,expectedRunId:activeMain.runId,action:"replace"});
+        assert.ok(clean);
+        const cleanArchive=(await storage.read<ArchiveThread>("chats",threadId))!.value!;
+        assert.ok(cleanArchive.contextMessages!.some(m=>typeof m.content==="string"&&m.content.startsWith(workContextPrefix)&&m.content.includes("N@4")));
+        const emptySide=await runs.spawn({projectId:canvasId,role:"script",parentThreadId:threadId});
+        const emptySideArchive=(await storage.read<ArchiveThread>("chats",emptySide.threadId))!.value!;
+        assert.deepEqual(emptySideArchive.contextMessages,cleanArchive.contextMessages);
+        await runs.manage({projectId:canvasId,threadId,expectedRunId:clean!.runId,action:"delete"});
+        const unused=service.listScriptObjectRevisions().find(x=>x.objectRef.startsWith("CH")&&x.status==="present")!;
+        const independent=await runs.spawn({projectId:canvasId,role:"script",nodeRef:unused.ref});
+        assert.ok(independent.nodeTalk);
+        assert.equal(independent.parentThreadId,undefined);
+        assert.notEqual(independent.threadId,threadId);
+        assert.ok(!(await runs.listAgents(canvasId)).some(x=>x.threadId===threadId));
+        const independentArchive=(await storage.read<ArchiveThread>("chats",independent.threadId))!.value!;
+        const independentWork=independentArchive.contextMessages!.find(m=>typeof m.content==="string"&&m.content.startsWith(workContextPrefix));
+        assert.deepEqual(independentWork,cleanArchive.contextMessages!.find(m=>typeof m.content==="string"&&m.content.startsWith(workContextPrefix)));
+        assert.ok(independentArchive.contextMessages!.some(m=>typeof m.content==="string"&&m.content.startsWith(nodeContextPrefix)&&m.content.includes(unused.ref)));
+        phase="side";step=0;
+        await runs.chat({projectId:canvasId,threadId:independent.threadId,prompt:"仅讨论，不保存"});
+        const finished=await until(async()=>{const r=await runs!.read(canvasId,independent.threadId);return r.status!=="running"?r:undefined;});
+        assert.equal(finished.status,"completed");
+        const afterIndependent=(await storage.read<ArchiveThread>("chats",independent.threadId))!.value!;
+        assert.ok(afterIndependent.contextMessages!.some(m=>m.content===sideMode));
+        assert.equal(afterIndependent.contextMessages!.filter(m=>typeof m.content==="string"&&m.content.startsWith(workContextPrefix)).length,1);
+        assert.equal(afterIndependent.contextMessages!.filter(m=>typeof m.content==="string"&&m.content.startsWith(nodeContextPrefix)).length,1);
+        assert.deepEqual(service.knowledgeCatalog(),unchanged);
+        // New blank main, then reset a standalone node into the new main's
+        // prefix. Old transcript is preserved and no active identity duplicated.
+        const newMain=await runs.spawn({projectId:canvasId,role:"script"});
+        const reset=await runs.manage({projectId:canvasId,threadId:independent.threadId,expectedRunId:finished.runId,action:"replace"});
+        assert.equal(reset?.threadId,independent.threadId);
+        assert.notEqual(reset?.runId,finished.runId);
+        assert.equal(reset?.parentThreadId,newMain.threadId);
+        const all=await runs.listAgents(canvasId);
+        assert.equal(all.filter(a=>!a.archived&&a.nodeTalk?.identity===independent.nodeTalk?.identity).length,1);
+        const archived=all.find(a=>a.archived&&a.nodeTalk?.identity===independent.nodeTalk?.identity)!;
+        assert.ok(archived);
+        const oldArchive=(await storage.read<ArchiveThread>("chats",archived.threadId))!.value!;
+        assert.deepEqual(oldArchive.messages,afterIndependent.messages);
+        await assert.rejects(runs.chat({projectId:canvasId,threadId:archived.threadId,prompt:"继续"}),/ARCHIVED_THREAD/);
+        const newArchive=(await storage.read<ArchiveThread>("chats",independent.threadId))!.value!;
+        const mainArchive=(await storage.read<ArchiveThread>("chats",threadId))!.value!;
+        assert.deepEqual(newArchive.contextMessages!.slice(0,mainArchive.contextMessages!.length),mainArchive.contextMessages);
+        assert.ok(!newArchive.items.some(i=>i.text==="仅讨论，不保存"));
+        assert.deepEqual(service.knowledgeCatalog(),unchanged);
 
 
-
+        }
     }finally{await service?.stop();await runs?.close();await Promise.all([close(model),close(host),close(domain)]);await storage.close();await rm(root,{recursive:true,force:true});}
 });
 

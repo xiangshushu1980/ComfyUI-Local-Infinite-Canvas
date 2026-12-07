@@ -28,7 +28,7 @@ export function AgentHistoryView() {
     const pending=useProfessionalAgentStore(s=>s.pending);
     const busy = useAgentStore((state) => Boolean(state.runningThreadId));
     const panelOpen = useAgentStore((state) => state.panelOpen);
-    const items = threads.filter((thread) => thread.projectId === projectId&&!agents.some(a=>a.threadId===thread.id&&a.nodeTalk)).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+    const items = threads.filter((thread) => thread.projectId === projectId&&!agents.some(a=>a.threadId===thread.id&&a.nodeTalk&&!a.archived)).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
     if (confirmation && (!panelOpen || !items.some((thread) => thread.id === confirmation.id))) setConfirmation(null);
     return (
         <div ref={list} className="min-h-0 flex-1 overflow-y-auto p-3">
@@ -40,7 +40,7 @@ export function AgentHistoryView() {
                 const close = () => setConfirmation((current) => current?.id === thread.id && current === confirmation ? null : current);
                 return <div key={thread.id} className="group flex items-center gap-1 rounded-lg px-2 hover:bg-black/5 dark:hover:bg-white/10" style={{ background: thread.id === activeThreadId ? theme.toolbar.activeBg : undefined }}>
                     <button type="button" disabled={disabled || Boolean(deletion)} aria-current={thread.id === activeThreadId} className="min-w-0 flex-1 py-3 text-left disabled:opacity-50" onClick={() => { useAgentChatStore.getState().selectThread(projectId, thread.id); useAgentStore.getState().setAgentState({ activeTab: "chat" }); }}>
-                        <div className="truncate text-sm">{thread.title}{agent?.archived&&agent.parentThreadId?" · 已归档":""}</div>
+                        <div className="truncate text-sm">{thread.title}{agent?.archived&&(agent.parentThreadId||agent.nodeTalk)?" · 已归档":""}</div>
                         <div className="mt-1 text-xs" style={{ color: theme.node.muted }}>{dayjs(thread.updatedAt).format("YYYY-MM-DD HH:mm:ss")}</div>
                         {deletion || notice?.id === thread.id ? <div role="status" className="mt-1 text-xs">{deletion === "pending" ? "正在删除对话…" : deletion ? "删除未完成，请重试。" : notice?.text}</div> : null}
                     </button>
@@ -60,7 +60,7 @@ export function AgentHistoryView() {
                             <div className="grid grid-cols-[14px_1fr] gap-x-2 gap-y-1">
                                 <CircleAlert aria-hidden className="agent-history-warning mt-1 size-3.5" />
                                 <strong className="font-semibold">删除这段对话？</strong>
-                                <p id={`history-confirm-${thread.id}`} className="col-start-2">画布与作品知识会保留。{agent&&!agent.archived&&!agent.parentThreadId?" 关联的 Side Talk 将归档。":""}</p>
+                                <p id={`history-confirm-${thread.id}`} className="col-start-2">画布与作品知识会保留。{agent&&!agent.archived&&!agent.parentThreadId&&!agent.nodeTalk?" 关联的 Side Talk 将归档。":""}</p>
                             </div>
                             <div className="mt-2 flex justify-end gap-2">
                                 <Button type="button" variant="outline" size="xs" aria-label="取消" onClick={close}>取 消</Button>

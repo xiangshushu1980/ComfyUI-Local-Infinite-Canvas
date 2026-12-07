@@ -26,6 +26,7 @@ import { findChannelGroup } from "./channels.js";
 import {operationTargets,operationResultTargets} from "./professional-activity.js";
 import {subscriptionLoginRequired,subscriptionRecoveryPrefix,subscriptionRecoveryText,type SubscriptionRecoveryStatus} from "@infinite-canvas/shared/subscription-status";
 
+import {ProfessionalWorkContext,missingContext} from "./professional-work-context.js";
 import {completeTextContext,conversationPrefix,forkEditedConversation,switchConversationBranch,retainContextBoundaries,initPrefix,sideMode,inheritedPrefix,inheritanceStatus,type InheritedPrefix} from "./professional-chat-fork.js";
 export {completeTextContext} from "./professional-chat-fork.js";
 
@@ -190,6 +191,7 @@ export class DirectorTextRuns {
     private queue: Promise<unknown> = Promise.resolve();
     private closing = false;
     private live = new Map<string,{activity:string;items:LiveItem[];targets:string[];focusTarget?:string;commitInProgress?:boolean;stopping?:boolean}>();
+    private workContext=new ProfessionalWorkContext((p,r,i)=>this.directorRead(p,r,i),(p,r)=>this.knowledgeRead(p,r));
     private responsibilityCache=new Map<string,{version:string;objects:{ref:string;label:string;target:string}[]}>();
     readonly ready: Promise<void>;
     private readonly skills: ProfessionalTextSkills;
@@ -321,8 +323,8 @@ export class DirectorTextRuns {
             return read;
         };
         return Promise.all(agents.map(async original=>{
-            if(original.parentThreadId){
-                return {...original,inheritanceStatus:inheritanceStatus(original.inheritedPrefix,await parentArchive(original.parentThreadId))};
+            if(original.parentThreadId||original.nodeTalk){
+                return {...original,knowledgeVersion:latest?.ref,inheritanceStatus:original.parentThreadId?inheritanceStatus(original.inheritedPrefix,await parentArchive(original.parentThreadId)):undefined};
             }
             const formal=original.role==="script"&&!original.parentThreadId&&!original.archived&&currentTask;
             const target=currentTask?.id===original.revisionTaskId?(original.focusTarget??"script:overall"):"source:S";
@@ -392,21 +394,21 @@ export class DirectorTextRuns {
     private async mainWrite(run:Run,signal:AbortSignal){
         signal.throwIfAborted();
         const current=(await this.storage.read<Run>("privateConfig",key(run.threadId)))?.value;
-        if(!run.interactive||run.parentThreadId||run.execution||run.threadId!==professionalMainThreadId(run.projectId,run.role)||current?.runId!==run.runId||current.status!=="running")throw Error("main interactive run required");
+        if(!run.interactive||run.parentThreadId||run.nodeTalk||run.execution||run.threadId!==professionalMainThreadId(run.projectId,run.role)||current?.runId!==run.runId||current.status!=="running")throw Error("main interactive run required");
     }
     private async canvasSnapshot(projectId:string){
         const p=(await this.storage.read<CanvasDocument>("projects",projectId))?.value;
         if(!p)reject("PROJECT_NOT_FOUND");
         return {projectId,title:p.title,nodes:p.nodes,connections:p.connections,selectedNodeIds:[],viewport:{x:0,y:0,k:1}};
     }
-    private async contextSummary(projectId:string,role:ProfessionalRole){
-        const [p,status,knowledge]=await Promise.all([this.canvasSnapshot(projectId),this.directorRead(projectId,"status"),this.directorRead(projectId,"script/latest")]);
+    private async contextSummary(projectId:string,role:ProfessionalRole,loaded?:Awaited<ReturnType<ProfessionalWorkContext["load"]>>){
+        const [p,status,work]=await Promise.all([this.canvasSnapshot(projectId),this.directorRead(projectId,"status"),loaded??this.workContext.load(projectId)]);
         const domain=status as {tasks?:{shortId:string;role?:string;status:string;reason?:string}[]}|null;
-        const n=knowledge as {ref?:string;sha256?:string;candidate?:{overall?:unknown;chapters?:unknown;approved?:boolean}}|null;
-        return {role,title:p.title,canvas:{nodeCount:p.nodes.length,professionalNodes:p.nodes.filter(x=>x.metadata?.war170Projection||x.metadata?.war170SourceRef).slice(0,80).map(x=>({title:x.title,ref:x.metadata?.war170Projection,source:x.metadata?.war170SourceRef,knowledge:x.metadata?.war170Knowledge}))},
+        const n=work.entries.filter(e=>e.kind==="script").at(-1);
+        return {role,title:p.title,canvas:{nodeCount:p.nodes.length,professionalNodes:p.nodes.filter(x=>x.metadata?.war170Projection||x.metadata?.war170SourceRef).slice(0,20).map(x=>({title:x.title,ref:x.metadata?.war170Projection,source:x.metadata?.war170SourceRef,knowledge:x.metadata?.war170Knowledge}))},
             directorBound:!!status,workProgress:(domain?.tasks??[]).slice(-20).map(t=>({task:t.shortId,role:t.role,status:t.status,reason:t.reason})),
             scriptKnowledge:n?{ref:n.ref}:null,
-            note:"画布为已保存快照；需要实时对象或正文时调用工具，专业知识以权威数据为准。"};
+            note:"画布为已保存快照，节点索引仅列前20项；需要实时对象或正文时调用工具，专业知识以权威数据为准。"};
     }
     recoverSubscription(input:SubscriptionRecoveryInput):Promise<SubscriptionRecoveryStatus>{
         const pending=this.queue.then(async()=>{
@@ -443,7 +445,11 @@ export class DirectorTextRuns {
         if(this.closing)reject("HOST_CLOSING");
         const prior=await this.read(input.projectId,input.threadId);
         if(prior.runId!==input.expectedRunId)reject("STALE_OR_INCOMPATIBLE_THREAD");
-        const isMain=!prior.archived&&!prior.parentThreadId&&prior.threadId===professionalMainThreadId(prior.projectId,prior.role);
+        const isMain=!prior.archived&&!prior.nodeTalk&&!prior.parentThreadId&&prior.threadId===professionalMainThreadId(prior.projectId,prior.role);
+        if(input.action==="replace"&&prior.nodeTalk&&!prior.archived){
+            if(prior.status==="running"||this.workers.has(prior.threadId))reject("THREAD_BUSY");
+            return this.spawnInternal({projectId:prior.projectId,role:prior.role,nodeRef:prior.nodeTalk.initialRef,groupId:prior.groupId,model:prior.model},prior);
+        }
         if(input.action==="replace"&&!isMain)reject("MAIN_THREAD_REQUIRED");
         const raw=await this.storage.read<ArchiveThread>("chats",prior.threadId);
         const rows=await this.storage.list("privateConfig");
@@ -473,9 +479,11 @@ export class DirectorTextRuns {
         let fresh:Run|undefined;
         if(input.action==="replace"){
             const skill=await this.loadSkill(prior.role);
-            const seed=initPrefix+"\n"+JSON.stringify(await this.contextSummary(prior.projectId,prior.role));
+            const work=await this.workContext.load(prior.projectId);
+            const seed=initPrefix+"\n"+JSON.stringify(await this.contextSummary(prior.projectId,prior.role,work));
+            const messages=[work.message,{role:"user" as const,content:seed}];
             const title=professionalRoles[prior.role].title+" · 主会话";
-            replacement=archiveThreadSchema.parse({id:prior.threadId,projectId:prior.projectId,title,managedRole:prior.role,updatedAt:nextRecordUpdatedAt(raw?.value?.updatedAt??raw?.deletedAt),items:[{id:randomUUID(),role:"notice",text:"新主对话 · 已重新加载作品上下文，不继承旧聊天。"}],messages:[{role:"user",content:seed}],contextMessages:[{role:"user",content:seed}]});
+            replacement=archiveThreadSchema.parse({id:prior.threadId,projectId:prior.projectId,title,managedRole:prior.role,updatedAt:nextRecordUpdatedAt(raw?.value?.updatedAt??raw?.deletedAt),items:[{id:randomUUID(),role:"notice",text:"新主对话 · 已重新加载作品上下文，不继承旧聊天。"}],messages,contextMessages:messages});
             fresh={projectId:prior.projectId,role:prior.role,threadId:prior.threadId,runId:randomUUID(),groupId:prior.groupId,model:prior.model,skillSha:skill.sha256,fingerprint:hash(JSON.stringify(input)),status:"idle",startedAt:Date.now(),title,activity:"新主对话 · 等待消息"};
             fresh.baseConfigHash=await this.identifyConfig({...fresh,interactive:true},skill);
             if(raw?.value){
@@ -499,7 +507,7 @@ export class DirectorTextRuns {
     }
     private async assertBranchMutable(run:Run){
         if(run.archived||run.status==="running"||this.workers.has(run.threadId))reject("THREAD_BUSY");
-        if(!run.parentThreadId){
+        if(!run.parentThreadId&&!run.nodeTalk){
             const taskId=run.revisionTaskId??run.deliveryTaskId??(run.execution?run.taskId:undefined);
             if(taskId){
                 const receipt=await this.directorCommand(run,"script/receipt",{taskId}).catch(()=>null);
@@ -534,31 +542,43 @@ export class DirectorTextRuns {
         this.queue=pending.catch(()=>{});
         return pending;
     }
-    private async spawnInternal(input:SpawnInput):Promise<Run>{
+    private async spawnInternal(input:SpawnInput,reset?:Run):Promise<Run>{
         await this.ready;
         if(this.closing)reject("HOST_CLOSING");
-        const {projectId,role,parentThreadId,nodeRef}=input;
+        const {projectId,role,nodeRef}=input;
+        let {parentThreadId}=input;
+        if(nodeRef&&!parentThreadId){
+            const id=professionalMainThreadId(projectId,role);
+            const main=(await this.storage.read<Run>("privateConfig",key(id)))?.value;
+            if(main&&!main.archived&&!main.nodeTalk&&main.role===role&&main.projectId===projectId)parentThreadId=id;
+        }
         const skill=await this.loadSkill(role);
         await this.canvasSnapshot(projectId);
-        const threadId=parentThreadId?randomUUID():professionalMainThreadId(projectId,role);
+        const threadId=reset?.threadId??(parentThreadId||nodeRef?randomUUID():professionalMainThreadId(projectId,role));
         const prior=(await this.storage.read<Run>("privateConfig",key(threadId)))?.value;
-        if(prior){if(prior.projectId!==projectId||prior.role!==role)reject("PROJECT_MISMATCH");return prior;}
+        if(prior&&!reset){if(prior.projectId!==projectId||prior.role!==role)reject("PROJECT_MISMATCH");return prior;}
         const parent=parentThreadId?await this.read(projectId,parentThreadId):undefined;
         if(parent&&parent.role!==role)reject("FORK_CONFIG_MISMATCH");
         if(parent&&(parent.archived||parent.parentThreadId||parent.threadId!==professionalMainThreadId(projectId,role)))reject("MAIN_THREAD_REQUIRED");
         const identity=nodeRef?nodeTalkIdentity(nodeRef):undefined;
         if(nodeRef){
-            if(!identity||!parent||role!=="script")reject("MAIN_THREAD_REQUIRED");
+            if(!identity||role!=="script")reject("REFERENCE_UNAVAILABLE");
             const rows=await this.storage.list("privateConfig");
             const existing=rows.map(row=>({row,r:row.value as Run|null})).find(({row,r})=>r&&row.key===key(r.threadId)&&r.projectId===projectId&&r.role===role&&!r.archived&&r.nodeTalk?.identity===identity)?.r;
-            if(existing)return existing;
-            if(scriptObjectVersionRef.safeParse(nodeRef).success){
-                const revision=await this.directorRead(projectId,"script/object",{ref:nodeRef}) as {status?:string}|null;
-                if(revision?.status!=="present")reject("REFERENCE_UNAVAILABLE");
-            }else if((await this.knowledgeRead(projectId,internalKnowledgeRef(nodeRef))).status!=="available")reject("REFERENCE_UNAVAILABLE");
+            if(existing&&!reset)return existing;
+            if(reset&&existing?.threadId!==reset.threadId)reject("THREAD_CONFLICT");
+            if(!reset){
+                if(scriptObjectVersionRef.safeParse(nodeRef).success){
+                    const revision=await this.directorRead(projectId,"script/object",{ref:nodeRef}) as {status?:string}|null;
+                    if(revision?.status!=="present")reject("REFERENCE_UNAVAILABLE");
+                }else if((await this.knowledgeRead(projectId,internalKnowledgeRef(nodeRef))).status!=="available")reject("REFERENCE_UNAVAILABLE");
+            }
         }
-        const old=parentThreadId?(await this.storage.read<ArchiveThread>("chats",parentThreadId))?.value:undefined;
-        if(old&&(!completeTextContext(old.messages)||!completeTextContext(old.contextMessages??old.messages)))reject("INCOMPLETE_TEXT_CONTEXT");
+        let old=parentThreadId?(await this.storage.read<ArchiveThread>("chats",parentThreadId))?.value:undefined;
+        if(old&&(!completeTextContext(old.messages)||!completeTextContext(old.contextMessages??old.messages))){
+            if(!identity)reject("INCOMPLETE_TEXT_CONTEXT");
+            old=undefined; // A node can recover without a usable parent archive.
+        }
         const channels=(await this.storage.read<ModelChannel[]>("privateChannels","channels"))?.value??[];
         const choices=channels.flatMap(c=>c.groups.flatMap(g=>g.apiKey?g.models.filter(m=>m.capability==="text"&&m.scriptId==="canvas-lab-siwc-preview"&&["gpt-6-luna","gpt-6.1-terra"].includes(m.name)).map(m=>({groupId:g.id,model:m.name as Input["model"]})):[]));
         const choice=parent?{groupId:parent.groupId,model:parent.model}:choices.find(m=>m.groupId===input.groupId&&m.model===input.model)??choices.find(m=>m.model==="gpt-6-luna")??choices[0];
@@ -567,14 +587,35 @@ export class DirectorTextRuns {
         const title=professionalRoles[role].title+(identity?" · Node Talk · "+identity:parentThreadId?" · Side Talk":" · 主会话");
         const run:Run={...choice,projectId,threadId,runId:randomUUID(),role,skillSha:skill.sha256,fingerprint:hash(JSON.stringify(input)),status:"idle",startedAt:Date.now(),title,parentThreadId,taskId:parent?.taskId,forkRevision,inheritedPrefix:old?inheritedPrefix(old):undefined,...(identity&&nodeRef?{nodeTalk:{identity,initialRef:nodeRef,prefixItems:old?.items.length??0}}:{}),activity:"已就绪，等待对话"};
         run.baseConfigHash=await this.identifyConfig({...run,interactive:true},skill);
-        const seed=old?null:initPrefix+"\n"+JSON.stringify(await this.contextSummary(projectId,role));
         const prefix=old?conversationPrefix(old):undefined;
-        const items:ArchiveThread["items"]=prefix?[...prefix.items,{id:randomUUID(),role:"notice",text:(identity?"Node Talk · "+nodeRef:"Side Talk")+" · 从主会话最近一次完整归档分叉；后续独立。"+(parent?.baseConfigHash&&parent.baseConfigHash!==run.baseConfigHash?" 当前基础配置已更新，使用新版本。":"")}]:[{id:randomUUID(),role:"notice",text:parentThreadId?"主会话尚无完整归档；按当前角色初始化。":"已初始化角色、画布及工作上下文；等待你的消息。"}];
-        const messages=prefix?prefix.messages:[{role:"user" as const,content:seed!}];
-        const contextMessages=prefix?prefix.contextMessages:messages;
+        const work=await this.workContext.load(projectId);
+        const inherited=prefix?.contextMessages??[];
+        const seeds:ArchiveThread["messages"]=[];
+        if(missingContext(inherited,work.message))seeds.push(work.message);
+        if(!prefix)seeds.push({role:"user",content:initPrefix+"\n"+JSON.stringify(await this.contextSummary(projectId,role,work))});
+        if(identity&&nodeRef){
+            let node=await this.workContext.node(projectId,nodeRef,work,!reset);
+            if(reset&&typeof node.content==="string"){
+                const current=JSON.parse(node.content.slice(node.content.indexOf("\n")+1));
+                if(current.currentStatus==="present"&&typeof current.currentRef==="string"&&nodeTalkIdentity(current.currentRef)===identity&&current.currentRef!==nodeRef){
+                    run.nodeTalk!.initialRef=current.currentRef;
+                    node=await this.workContext.node(projectId,current.currentRef,work);
+                }
+            }
+            seeds.push(node);
+        }
+        const items:ArchiveThread["items"]=prefix?[...prefix.items,{id:randomUUID(),role:"notice",text:(identity?"Node Talk · "+nodeRef:"Side Talk")+" · 从主会话最近一次完整归档分叉；后续独立。"+(parent?.baseConfigHash&&parent.baseConfigHash!==run.baseConfigHash?" 当前基础配置已更新，使用新版本。":"")}]:[{id:randomUUID(),role:"notice",text:identity?"Node Talk · "+nodeRef+" · 无可继承主会话，已从作品知识独立初始化。":parentThreadId?"主会话尚无完整归档；按当前角色初始化。":"已初始化角色、画布及工作上下文；等待你的消息。"}];
+        const messages=[...(prefix?.messages??[]),...seeds];
+        const contextMessages=[...(prefix?.contextMessages??[]),...seeds];
         const previous=await this.storage.read<ArchiveThread>("chats",threadId);
-        if(previous?.value)reject("THREAD_CONFLICT");
-        const archive=archiveThreadSchema.parse({id:threadId,projectId,title,updatedAt:nextRecordUpdatedAt(previous?.deletedAt??old?.updatedAt),managedRole:role,items,messages,contextMessages});
+        if(previous?.value&&!reset)reject("THREAD_CONFLICT");
+        if(reset&&!previous?.value)reject("CHAT_CHANGED");
+        const archive=archiveThreadSchema.parse({id:threadId,projectId,title,updatedAt:nextRecordUpdatedAt(previous?.value?.updatedAt??previous?.deletedAt??old?.updatedAt),managedRole:role,items,messages,contextMessages});
+        if(reset&&previous?.value){
+            const id=randomUUID(),historical=archiveThreadSchema.parse({...previous.value,id,title:previous.value.title+" · 历史"});
+            if(await this.storage.writeManagedChat(id,storedChatSyncRecord({key:id,value:historical}),null)===false)reject("CHAT_CHANGED");
+            await this.save({...reset,threadId:id,title:historical.title,archived:true});
+        }
         if(await this.storage.writeManagedChat(threadId,storedChatSyncRecord({key:threadId,value:archive}),previous?hash(chatSyncBaseline(storedChatSyncRecord(previous))):null)===false)reject("CHAT_CHANGED");
         await this.save(run);
         return run;
@@ -588,7 +629,7 @@ export class DirectorTextRuns {
 
         const source=prior.role==="script"?await this.directorRead(input.projectId,"script/source"):null;
         const raw=source as {text?:string;sha256?:string;ref?:string}|null;
-        const parsed=directorTextRequest.shape.scriptSource.safeParse(raw?{ref:"S@1",text:raw.text,sha256:raw.sha256}:undefined);
+        const parsed=directorTextRequest.shape.scriptSource.safeParse(raw?{ref:raw.ref,text:raw.text,sha256:raw.sha256}:undefined);
         if(prior.role==="script"){
             const tokens=[...input.prompt.matchAll(/(?:^|[\s，。；、！？（(])@((?:CD[1-9][0-9]*|S\.v1|(?:MD|WK|CP)[1-9][0-9]*\.v[1-9][0-9]*|(?:N|(?:CH|SC|EV|RV|GP|AN)[1-9][0-9]*)\.v[1-9][0-9]*|N@[1-9][0-9]*:[A-Za-z][A-Za-z0-9.]*|S@1|(?:MD|WK|CP)-[A-Za-z0-9_-]+@[1-9][0-9]*))(?=$|[\s，。；、！？])/g)].map(m=>m[1]);
             for(const token of new Set(tokens)){
@@ -634,6 +675,7 @@ export class DirectorTextRuns {
         const existing = (await this.storage.read<Run>("privateConfig", key(threadId)))?.value;
         if (existing && existing.projectId !== projectId) reject("PROJECT_MISMATCH");
         if(existing?.archived)reject("ARCHIVED_THREAD");
+        if(existing?.nodeTalk&&!input.interactive)reject("INTERACTIVE_REQUIRED");
         if (existing?.runId === runId) {
             if (existing.fingerprint !== fingerprint) reject("RUN_CONFLICT");
             return existing;
@@ -677,7 +719,7 @@ export class DirectorTextRuns {
             if (expectedRunId || current?.value) reject("THREAD_CONFLICT");
             if (parentThreadId) {
                 const parent = await this.read(projectId, parentThreadId);
-                if(parent.archived||parent.parentThreadId)reject("MAIN_THREAD_REQUIRED");
+                if(parent.archived||parent.parentThreadId||parent.nodeTalk)reject("MAIN_THREAD_REQUIRED");
                 if (parent.groupId !== groupId || parent.model !== model || parent.role !== role ||
                     parent.taskId !== taskId || (!input.interactive&&parent.skillSha !== skill.sha256)) reject("FORK_CONFIG_MISMATCH");
                 source = (await this.storage.read<ArchiveThread>("chats", parentThreadId))?.value ?? undefined;
@@ -773,7 +815,8 @@ export class DirectorTextRuns {
                         const data=read.result as {decisions?:{ref:string;candidateRef:string;expectedKnowledge:string;target:string;direction:string;rationale:string;authorization:string;appliedKnowledge:string}[]};const d=data.decisions?.find(d=>d.ref===internalKnowledgeRef(ref));return d?{ref:publicKnowledgeRef(d.ref),candidateRef:publicKnowledgeRef(d.candidateRef),expectedKnowledge:d.expectedKnowledge,target:d.target,direction:d.direction,rationale:d.rationale,authorization:d.authorization,appliedKnowledge:d.appliedKnowledge}:{status:"not_found"};
                     }}),
             }:{}),
-            knowledge_read:tool({description:"按精确版本读取；对象引用如 SC3.v2 或 CH1.v1，直接传 ref（不含 @），读取独立对象历史。N@ 内部快照支持 object=directory、overall 或具体对象短号。",inputSchema:z.object({ref:userKnowledgeRef,object:z.string().optional()}),providerOptions:namespace,execute:async({ref,object})=>{
+            knowledge_read:tool({description:"按精确版本读取；对象引用如 SC3.v2 或 CH1.v1，直接传 ref（不含 @），读取独立对象历史。N@ 内部快照支持 object=directory、overall 或具体对象短号；原文 S@版本可传 range={start,end}（UTF-16偏移、半开区间，最多12000字符），长原文默认返回首段并提示续读。",inputSchema:z.object({ref:userKnowledgeRef,object:z.string().optional(),range:z.object({start:z.number().int().nonnegative(),end:z.number().int().positive()}).strict().optional()}),providerOptions:namespace,execute:async({ref,object,range})=>{
+                if(range&&!/^S@[1-9][0-9]*$/.test(internalKnowledgeRef(ref)))throw Error("range 仅用于原文精确版本");
                 if(scriptObjectVersionRef.safeParse(ref).success){
                     if(object)throw Error("独立对象引用不再需要 object 参数");
                     const result=await this.directorRead(run.projectId,"script/object",{ref});
@@ -783,6 +826,11 @@ export class DirectorTextRuns {
                 const read=await this.knowledgeRead(run.projectId,ref);
                 if(read.status!=="available")return read;
                 const v=read.result as {ref:string;kind:string;status:string;title?:string;owner?:string;body:unknown;workKind?:string;sources?:unknown;decisionRef?:string;recycledAt?:number};
+                if(ref.startsWith("S@")&&typeof v.body==="string"&&(range||v.body.length>12000)){
+                    const start=range?.start??0,end=range?.end??Math.min(12000,v.body.length);
+                    if(start>=end||end>v.body.length||end-start>12000)throw Error("原文范围无效或超过12000字符");
+                    return {status:"available",result:{ref:publicKnowledgeRef(v.ref),kind:v.kind,status:v.status,range:{start,end},sourceLength:v.body.length,truncated:start!==0||end!==v.body.length,body:v.body.slice(start,end)}};
+                }
                 const body=ref.startsWith("N@")?(object?scriptObjectView(scriptCandidateSchema.parse(v.body),object):(({role,domain,sourceRef,sourceSha,approved,...body})=>body)(scriptCandidateSchema.parse(v.body))):v.body;
                 return body===null?{status:"not_found",ref,object}:{status:"available",result:{ref:publicKnowledgeRef(v.ref),kind:v.kind,status:v.recycledAt?"recycled":v.status,title:v.title,owner:v.owner,...(v.workKind?{workKind:v.workKind,sources:v.sources,decisionRef:v.decisionRef}:{}),body}};
             }}),
@@ -902,10 +950,10 @@ export class DirectorTextRuns {
                 providerOptions: { openai: { namespace: { name: "canvas_1", description: "Current canvas tools" } } },
                 execute: async ({file}) => { signal.throwIfAborted(); calls.push({file, sha256: skill.sha256}); return {file, ...skill}; },
         }), ...(run.role==="script"?{script_source:tool({
-                description:"读取当前任务冻结的 S.v1 原文（按从1计数的行号排列，每行 quote 为原文）。只读，不改变业务数据。",
+                description:"读取当前任务冻结的 S.v1 原文（按从1计数的行号排列，每行 quote 为原文）。长篇交互查询使用 knowledge_read 的精确 range；只读，不改变业务数据。",
                 inputSchema:z.object({ref:z.enum(["S.v1","S@1"])}),
                 providerOptions: { openai: { namespace: { name: "canvas_1", description: "Current canvas tools" } } },
-                execute:async()=>{signal.throwIfAborted();if(!scriptSource)throw Error("script source unavailable");calls.push({file:"S@1",sha256:scriptSource.sha256});
+                execute:async()=>{signal.throwIfAborted();if(!scriptSource)throw Error("script source unavailable; 使用 knowledge_read 查询精确原文版本");if(run.interactive&&scriptSource.text.length>12000)return {ref:publicKnowledgeRef(scriptSource.ref),sourceLength:scriptSource.text.length,truncated:true,note:"原文超过轻量交互读取限制；用 knowledge_read range 读取需要的范围。"};calls.push({file:"S@1",sha256:scriptSource.sha256});
                     const lines=scriptSource.text.split("\n").map((quote,i)=>({line:i+1,quote}));
                     return {ref:publicKnowledgeRef(scriptSource.ref),sha256:scriptSource.sha256,lines};}
             })}:{}), ...(run.execution?{script_candidate_stage:tool({
@@ -949,8 +997,14 @@ export class DirectorTextRuns {
             const user = { role: "user" as const, content: (stageInput?stagePrompt(stageInput)+(run.stageResume?"\n已核验同一任务、源版本及配置的旧 attempt 暂存。先读取 stage_read_draft，保留有效批次，核查后重新显式 finalize；不要把旧检查点当正式知识。原 attempt 校验摘要："+run.stageResume.draftSha.slice(0,12):""):prompt)+(run.scriptDraft?"\n上次失败运行的有效暂存已恢复。先调用 script_candidate_stage(readDraft=true) 查看，保留已有总览及章节；后续每次只提交1–2个场次及其事件，不要一次生成所有场次。补齐或纠错后 finalize=true，不重复已完成分析。":"") };
             const inherited=stageInput?[]:source?.contextMessages??source?.messages??[];
             const initialized=inherited.some(m=>m.role==="user"&&typeof m.content==="string"&&m.content.startsWith(initPrefix));
-            const seed=run.interactive&&!initialized?[{role:"user" as const,content:initPrefix+"\n"+JSON.stringify(await this.contextSummary(run.projectId,run.role))}]:[];
-            if(run.interactive&&run.parentThreadId&&!inherited.some(m=>m.role==="user"&&m.content===sideMode))seed.push({role:"user",content:sideMode});
+            const seed:ArchiveThread["messages"]=[];
+            if(run.interactive){
+                const work=await this.workContext.load(run.projectId);
+                if(missingContext(inherited,work.message))seed.push(work.message);
+                if(!initialized)seed.push({role:"user",content:initPrefix+"\n"+JSON.stringify(await this.contextSummary(run.projectId,run.role,work))});
+                if(run.nodeTalk){const node=await this.workContext.node(run.projectId,run.nodeTalk.initialRef,work);if(missingContext(inherited,node))seed.push(node);}
+                if((run.parentThreadId||run.nodeTalk)&&!inherited.some(m=>m.role==="user"&&m.content===sideMode))seed.push({role:"user",content:sideMode});
+            }
             const messages = [...(source?.messages ?? []), ...seed, user];
             const context = [...inherited, ...seed, user];
             const offset=messages.length-context.length;
@@ -1026,7 +1080,7 @@ export class DirectorTextRuns {
                 id: run.threadId, projectId: run.projectId, managedRole: run.role, title: source?.id === run.threadId ? source.title : run.title??config.title + (run.parentThreadId ? " · Side Talk" : " · 主会话"),
                 updatedAt: nextRecordUpdatedAt(source?.updatedAt),
                 activeBranch:source?.id===run.threadId?source.activeBranch:undefined,branches:source?.id===run.threadId?source.branches:undefined,
-                items: [...recoveredSubscriptionItems(source?(stageInput?retainContextBoundaries(source):source.items):[]).items, ...(run.previousBaseConfigHash?[{id:randomUUID(),role:"notice" as const,text:"基础配置已更新 · "+run.previousBaseConfigHash.slice(0,8)+" → "+run.baseConfigHash!.slice(0,8)+"；历史保留。"}]:[]), ...(seed.length?[{id:randomUUID(),role:"notice",text:"已加载当前角色、画布及工作进度初始化上下文。"}]:[]), {id:randomUUID(),role:"user",text:user.content,modelBoundary:{messages:messages.length-1,context:context.length-1,...(contextStart!==undefined?{contextStart}:{})}},
+                items: [...recoveredSubscriptionItems(source?(stageInput?retainContextBoundaries(source):source.items):[]).items, ...(run.previousBaseConfigHash?[{id:randomUUID(),role:"notice" as const,text:"基础配置已更新 · "+run.previousBaseConfigHash.slice(0,8)+" → "+run.baseConfigHash!.slice(0,8)+"；历史保留。"}]:[]), ...(seed.length?[{id:randomUUID(),role:"notice",text:"已核对并补充当前作品／节点知识或会话模式。"}]:[]), {id:randomUUID(),role:"user",text:user.content,modelBoundary:{messages:messages.length-1,context:context.length-1,...(contextStart!==undefined?{contextStart}:{})}},
                     ...(liveTools.length?liveTools.map(t=>({...t,status:t.status==="running"?"done":t.status})):calls.map(c => ({id:randomUUID(),role:"tool",toolName:c.file==="S@1"?"script_source":config.skillTool,text:"读取 " + c.file + " · " + c.sha256.slice(0,8)}))), {id:randomUUID(),role:"assistant",text,managedRunId:run.runId,managedTaskId:run.taskId,usage:{inputTokens:usage.inputTokens,outputTokens:usage.outputTokens,cacheReadTokens:usage.cacheReadTokens,reasoningTokens:usage.reasoningTokens,contextTokens:usage.contextTokens,stepCount:usage.steps.length},usageSteps:usage.steps.map(({request,...step})=>step)}],
                 messages: [...messages, ...response], contextMessages: [...context, ...response], contextTokens: usage.contextTokens,
             });

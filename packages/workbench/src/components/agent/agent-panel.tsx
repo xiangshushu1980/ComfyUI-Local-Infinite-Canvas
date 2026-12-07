@@ -22,7 +22,7 @@ export function AgentPanel() {
     const projectId = useMatch("/canvas/:id")?.params.id;
     const activeThreadId=useAgentChatStore(s=>projectId?s.activeThreadIds[projectId]:undefined);
     const selected=useProfessionalAgentStore(s=>s.agents.find(a=>a.projectId===projectId&&a.threadId===activeThreadId));
-    const main=selected&&!selected.parentThreadId&&!selected.archived?selected:undefined;
+    const main=selected&&!selected.parentThreadId&&!selected.nodeTalk&&!selected.archived?selected:undefined;
     const managing=useProfessionalAgentStore(s=>!!main&&s.pending.includes(main.threadId));
     const conversationKey=useAgentChatStore(s=>s.threads.find(t=>t.id===activeThreadId)?.items[0]?.id);
     const activeTab = useAgentStore((state) => state.activeTab);

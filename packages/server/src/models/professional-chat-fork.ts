@@ -27,7 +27,7 @@ export function completeTextContext(messages:ArchiveThread["messages"]):boolean{
     }
     return !pending.size;
 }
-const hidden=(s:string)=>s===sideMode||s.startsWith(initPrefix+"\n");
+const hidden=(s:string)=>s===sideMode||[initPrefix,"【作品知识上下文】","【节点知识上下文】"].some(prefix=>s.startsWith(prefix+"\n"));
 function legacyIndices(items:ArchiveThread["items"],messages:ArchiveThread["messages"]){
     if(messages.some(m=>m.role==="user"&&typeof m.content!=="string"))return;
     const visible=items.filter((item,i)=>item.role==="user"&&items[i+1]?.role!=="error");
