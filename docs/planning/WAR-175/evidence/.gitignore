@@ -1,0 +1,4 @@
+# Local deployment evidence, live logs and configuration backups. Do not publish.
+*.log
+*.json
+*.conf
