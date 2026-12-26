@@ -238,34 +238,34 @@ test('R2-C independent Runtime processes preserve Core arbitration, drain, fenci
   assert.equal((await b.next()).event, 'ready')
 
   // C1: an existing On-demand Claim reaches Core and returns the permitted Context.
-  a.sendCommand({ type: 'run', hold: true, mode: 'on-demand', context: { task: 'Agent A render', interruptible: false } })
+  a.sendCommand({ type: 'run', hold: true, context: { task: 'Agent A render', interruptible: false } })
   const held = await a.next()
   assert.equal(held.event, 'acquired', JSON.stringify(held))
-  b.sendCommand({ type: 'run', mode: 'on-demand', context: { task: 'Agent B render' } })
+  b.sendCommand({ type: 'run', context: { task: 'Agent B render' } })
   const wait = await b.next()
   assert.equal(wait.event, 'rejected')
   assert.equal(wait.code, 'CLAIM_WAIT')
   assert.equal(wait.body.conflicts[0].context, JSON.stringify({ task: 'Agent A render', interruptible: false }))
 
-  // C2: after A's normal drain and Adapter finish, the same B intent may retry and run.
+  // C2: after A's normal drain and Adapter finish, the B may apply again and run.
   a.sendCommand({ type: 'release' })
   assert.equal((await a.next()).event, 'completed')
-  b.sendCommand({ type: 'run', mode: 'on-demand', context: { task: 'Agent B render' } })
+  b.sendCommand({ type: 'run', context: { task: 'Agent B render' } })
   const bAcquired = await b.next()
   assert.equal(bAcquired.event, 'completed')
 
-  // C3: Reserved remains protected from a different principal.
-  a.sendCommand({ type: 'run', hold: true, mode: 'reserved', context: { task: 'reserved job' } })
+  // C3: long-running remains protected from a different principal.
+  a.sendCommand({ type: 'run', hold: true, context: { task: 'long job' } })
   assert.equal((await a.next()).event, 'acquired')
-  b.sendCommand({ type: 'run', mode: 'on-demand' })
+  b.sendCommand({ type: 'run' })
   const protectedResult = await b.next()
   assert.equal(protectedResult.event, 'rejected')
-  assert.equal(protectedResult.code, 'CLAIM_PROTECTED')
+  assert.equal(protectedResult.code, 'CLAIM_WAIT')
   a.sendCommand({ type: 'release' })
   assert.equal((await a.next()).event, 'completed')
 
   // C6: a draining Claim blocks new acquisition until exact fenced Adapter finish.
-  a.sendCommand({ type: 'run', hold: true, mode: 'on-demand', context: { task: 'drain fixture' } })
+  a.sendCommand({ type: 'run', hold: true, context: { task: 'drain fixture' } })
   const drainClaim = (await a.next()).claim
   const release = await coreRequest(coreUrl, 'r2c-owner-a', 'claims/release', {
     method: 'POST', body: {
@@ -275,7 +275,7 @@ test('R2-C independent Runtime processes preserve Core arbitration, drain, fenci
     },
   })
   assert.equal(release.status, 202)
-  b.sendCommand({ type: 'run', mode: 'on-demand' })
+  b.sendCommand({ type: 'run' })
   assert.equal((await b.next()).code, 'CLAIM_PROTECTED')
   const drainInspect = await coreRequest(coreUrl, 'r2c-adapter-token', 'claims?host=r2c-test&resource=gpu%3A0')
   assert.equal(drainInspect.payload.claim.state, 'draining')
@@ -305,11 +305,11 @@ test('R2-C independent Runtime processes preserve Core arbitration, drain, fenci
   assert.equal(dReady.event, 'ready')
   assert.notEqual(cReady.pid, dReady.pid)
   const { firstArrived, paired } = claimBarrierProxy.arm()
-  c.sendCommand({ type: 'run', hold: true, mode: 'on-demand', context: { task: 'race C' } })
+  c.sendCommand({ type: 'run', hold: true, context: { task: 'race C' } })
   // C's real idle observation has committed when its Claim request reaches the
   // proxy. Start D only then, so its idle sample cannot overtake C's.
   assert.ok(await firstArrived, 'First Runtime did not reach the claims/request barrier')
-  d.sendCommand({ type: 'run', hold: true, mode: 'on-demand', context: { task: 'race D' } })
+  d.sendCommand({ type: 'run', hold: true, context: { task: 'race D' } })
   assert.ok(await paired, 'Both Runtime processes did not reach the claims/request barrier')
   const [cOutcome, dOutcome] = await Promise.all([c.next(), d.next()])
   const first = [cOutcome, dOutcome].find(value => value.event === 'acquired')
@@ -346,7 +346,7 @@ test('R2-C independent Runtime processes preserve Core arbitration, drain, fenci
   const faultRuntime = spawnRuntime(coreUrl, path.join(scratch, 'runtime-fault'), 'r2c-owner-a')
   clients.push(faultRuntime)
   assert.equal((await faultRuntime.next()).event, 'ready')
-  faultRuntime.sendCommand({ type: 'run', hold: true, mode: 'on-demand', context: { task: 'fault fixture' } })
+  faultRuntime.sendCommand({ type: 'run', hold: true, context: { task: 'fault fixture' } })
   const faultClaim = (await faultRuntime.next()).claim
   const adapterCore = createCoreClient({ base: coreUrl, token: 'r2c-adapter-token' })
   const faultJournal = path.join(scratch, 'fault-journal')
@@ -390,7 +390,7 @@ test('R2-C independent Runtime processes preserve Core arbitration, drain, fenci
   const interruptedOwner = spawnRuntime(coreUrl, interruptedData, 'r2c-owner-a')
   clients.push(interruptedOwner)
   assert.equal((await interruptedOwner.next()).event, 'ready')
-  interruptedOwner.sendCommand({ type: 'run', hold: true, mode: 'on-demand', context: { task: 'process interruption' } })
+  interruptedOwner.sendCommand({ type: 'run', hold: true, context: { task: 'process interruption' } })
   const interruptionClaim = await interruptedOwner.next()
   assert.equal(interruptionClaim.event, 'acquired', JSON.stringify(interruptionClaim))
   await stopChild(interruptedOwner, 'SIGKILL')
@@ -405,11 +405,11 @@ test('R2-C independent Runtime processes preserve Core arbitration, drain, fenci
   const interrupted = spawnRuntime(coreUrl, interruptedData, 'r2c-owner-a')
   clients.push(interrupted)
   assert.equal((await interrupted.next()).event, 'ready')
-  interrupted.sendCommand({ type: 'run', mode: 'on-demand', context: { task: 'interrupted replay' } })
+  interrupted.sendCommand({ type: 'run', context: { task: 'interrupted replay' } })
   const recovery = await interrupted.next()
   assert.equal(recovery.event, 'rejected')
-  assert.ok(['CLAIM_NOT_OWNED_OR_UNAVAILABLE', 'RESOURCE_QUARANTINED'].includes(recovery.code))
-  interrupted.closeInput()
+  assert.equal(recovery.code, 'CLAIM_PROTECTED')
+
 
   const quarantined = await coreRequest(coreUrl, 'r2c-adapter-token', 'claims?host=r2c-test&resource=gpu%3A0')
   assert.equal(quarantined.payload.claim.state, 'quarantined')
@@ -422,6 +422,7 @@ test('R2-C independent Runtime processes preserve Core arbitration, drain, fenci
   })
   assert.equal(reconcile.status, 200)
   assert.equal(reconcile.payload.claim, null)
-  b.sendCommand({ type: 'run', mode: 'on-demand', context: { task: 'post-reconcile' } })
-  assert.equal((await b.next()).event, 'completed')
+  interrupted.sendCommand({ type: 'run', context: { task: 'post-reconcile' } })
+  assert.equal((await interrupted.next()).event, 'completed')
+  interrupted.closeInput()
 })

@@ -1,5 +1,15 @@
 # WAR-218 · Canvas Gateway Claim-only integration
 
+## 2026-12-26 · 单一独占 Claim 候选
+
+正式 Gateway 入口必须配置 Core。省略模式，旧客户端仅接受显式 exclusive。已移除 Reserved 选项和对应配置。每次调用独立申请，5 分钟存活期限，Gateway 每 100 秒续期。续期失败停止新提交，留给隔离恢复。只有同一次调用的重试能重用申请 ID，崩溃后新任务不得借用旧申请。排空等待 Worker 实际退出，退场证据不足时保留保护。HTTP 入口名称中的 on-demand 仅为原控制器路径。
+
+Hivemind 的 server/lib 为八个共享模块的维护入口。发布前从该仓库执行 `node server/scripts/check-canvas-resource-core.mjs /path/to/canvas-lab`。独立发布仍携带本地副本。受控桥来自 Canvas c6b1c77a，已同步到 docs/agent/scripts/hive_comfyui_dcr.py 并适配单一协议。
+
+在 comfyui-gateway 运行 `node --test test/resource-core-gateway.test.js test/resource-core-r2c-process.mjs`，18 项通过。覆盖临时 Go Core 跨进程争用、重启隔离后同一 Runtime 恢复、异步退出两轮清理和旧 Context 不串用。未运行全套 Gateway、真实 Worker、Tela 或 GPU。历史环境变量和双模式命令不再适用。
+
+## 以下为 R2 历史集成记录
+
 This is a code integration candidate on Canvas Lab main. It adapts the Gateway generation boundary to the Hivemind Resource Core API and the worker lifecycle accepted at Hivemind commit 420b4f0ad57708d9b1b37d2838e293b96a28e4ea. The Hivemind worktree is read-only for this integration.
 
 ## Call path

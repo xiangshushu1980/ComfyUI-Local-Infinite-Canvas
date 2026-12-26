@@ -1,3 +1,4 @@
+import { setTimeout as delay } from "node:timers/promises";
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -47,8 +48,6 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
   const stateDir = path.join(dataDir, "resource-core");
   const journalDir = path.join(stateDir, "submissions");
   const finishesDir = path.join(stateDir, "finishes");
-  const acquisitionsDir = path.join(stateDir, "acquisitions");
-  const acquireIntentPath = path.join(acquisitionsDir, encodeURIComponent(host + "/" + resource) + ".json");
   const resourceKey = host + "/" + resource;
   const coreOptions = { base: coreBase, timeoutMs: 5000, ...(request ? { request } : {}) };
   const ownerCore = createCoreClient({ ...coreOptions, token: ownerToken });
@@ -138,12 +137,21 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
     }
     if (transition.status !== "draining") throw new Error("Claim release is not draining");
     const commandPath = path.join(finishesDir, transition.transitionId + ".finish.json");
+    const deadline = performance.now() + 25000;
     for (let attempt = 0; attempt < 4; attempt += 1) {
       let command;
       try { command = JSON.parse(await readFile(commandPath, "utf8")); }
       catch (error) { if (error.code !== "ENOENT") throw error; }
       if (!command) {
-        command = await adapter.prepare("finish", { transitionId: transition.transitionId });
+        // retire() requests shutdown. Only later evidence can confirm it.
+        while (!command) {
+          try {
+            command = await adapter.prepare("finish", { transitionId: transition.transitionId });
+          } catch (error) {
+            if (error.code !== "COMFY_DRAIN_PENDING" || performance.now() >= deadline) throw error;
+            await delay(150);
+          }
+        }
         const temp = commandPath + "." + randomUUID() + ".tmp";
         await writeFile(temp, JSON.stringify(command), { flag: "wx", mode: 0o600 });
         await rename(temp, commandPath);
@@ -156,7 +164,7 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
         for (const [promptId, entry] of activePrompts) {
           if (entry.claimId === expected.id && entry.generation === expected.generation) activePrompts.delete(promptId);
         }
-        await (await getLifecycle()).complete(expected);
+        await (await getLifecycle()).complete({ claimId: expected.id, generation: expected.generation });
         return;
       } catch (error) {
         if (error.uncertain && attempt < 3) continue;
@@ -167,36 +175,25 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
     throw Object.assign(new Error("Fresh Adapter evidence did not confirm safe Claim release"), { code: "COMFY_DRAIN_PENDING" });
   }
 
-  async function run({ mode = "on-demand", context = {}, signal } = {}, operation) {
-    if (mode !== "on-demand" && mode !== "reserved") throw new Error("Resource mode must be on-demand or reserved");
+  async function run({ context = {}, signal } = {}, operation) {
     if (typeof operation !== "function") throw new TypeError("Claim execution requires a callback");
     await mkdir(journalDir, { recursive: true, mode: 0o700 });
     await mkdir(finishesDir, { recursive: true, mode: 0o700 });
-    await mkdir(acquisitionsDir, { recursive: true, mode: 0o700 });
     return withLock(signal, async () => {
       const principal = await ownerCore.identity();
-      let acquireIntent;
-      try { acquireIntent = JSON.parse(await readFile(acquireIntentPath, "utf8")); }
-      catch (error) { if (error.code !== "ENOENT") throw error; }
-      if (acquireIntent && (acquireIntent.principal !== principal || acquireIntent.mode !== mode)) {
-        throw Object.assign(new Error("An unresolved Claim acquisition for this resource must be recovered before changing principal or mode"), { code: "CLAIM_ACQUIRE_RECOVERY_REQUIRED" });
-      }
-      const workload = createResourceWorkload(ownerCore, { host, resource, workload: "comfyui", mode, principal });
+      const workload = createResourceWorkload(ownerCore, { host, resource, workload: "comfyui", principal });
       const adapter = createResourceAdapter(adapterCore, { host, resource, sample: input => provider.sample(input) });
       const admission = await adapter.prepareAdmission();
       if (admission.command) await adapter.submit(admission.command);
       abortIfNeeded(signal);
-      const ttlMs = acquireIntent?.ttlMs ?? (mode === "reserved" ? Number(env.HIVE_RESOURCE_RESERVED_TTL_MS || 300000) : undefined);
-      if (!acquireIntent) {
-        acquireIntent = { operationId: randomUUID(), principal, mode, context, ttlMs };
-        const temp = acquireIntentPath + "." + randomUUID() + ".tmp";
-        await writeFile(temp, JSON.stringify(acquireIntent), { flag: "wx", mode: 0o600 });
-        await rename(temp, acquireIntentPath);
-      }
+      // Retries belong to this invocation only. After a crash the Core
+      // blocks new work until expiry, quarantine and verified recovery.
+      const ttlMs = 300000;
+      const operationId = randomUUID();
       let claim;
       for (let attempt = 0; ; attempt += 1) {
         try {
-          claim = await workload.acquire({ context: acquireIntent.context, ttlMs: acquireIntent.ttlMs, operationId: acquireIntent.operationId });
+          claim = await workload.acquire({ context, ttlMs, operationId });
           break;
         } catch (error) {
           if (!error.uncertain || attempt >= 2) throw error;
@@ -205,18 +202,19 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
       const expected = { id: claim.id, generation: claim.generation };
       let renewalError = null;
       let renewing = Promise.resolve();
-      const heartbeatMs = renewIntervalMs ?? Math.max(1000, Math.floor((ttlMs || 300000) / 3));
-      const heartbeat = mode === "reserved" ? setInterval(() => {
+      const heartbeatMs = renewIntervalMs ?? ttlMs / 3;
+      const heartbeat = setInterval(() => {
         renewing = renewing.then(async () => {
+          if (renewalError) return;
           const current = await workload.verify(expected);
           const result = await ownerCore.mutate("claims/renew", { host, resource, ...claimCAS(current), ttlMs }, randomUUID());
-          if (!result?.claim || result.claim.id !== expected.id || result.claim.generation !== expected.generation || result.claim.state !== "held") {
-            throw new Error("Reserved Claim renewal was not confirmed");
+          if (!result || result.id !== expected.id || result.generation !== expected.generation || result.state !== "held") {
+            throw new Error("Claim renewal was not confirmed");
           }
-          claim = result.claim;
+          claim = result;
         }).catch(error => { renewalError ||= error; });
-      }, heartbeatMs) : null;
-      heartbeat?.unref?.();
+      }, heartbeatMs);
+      heartbeat.unref();
       try {
         await (await getLifecycle()).begin(claim);
         abortIfNeeded(signal);
@@ -224,8 +222,9 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
         const managedComfy = {
           ...client,
           submit: async (workflow, options = {}) => {
+            if (renewalError) throw renewalError;
             const submitted = await provider.submit(
-              { claimId: claim.id, generation: claim.generation, principal, mode },
+              { claimId: claim.id, generation: claim.generation, principal },
               { prompt: workflow }, { signal: options.signal },
             );
             activePrompts.set(submitted.prompt_id, { client, claimId: claim.id, generation: claim.generation });
@@ -233,15 +232,12 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
           },
         };
         const result = await operation({ comfy: managedComfy, claim, principal });
-        if (renewalError) throw Object.assign(new Error("Reserved Claim ownership was lost during the workload", { cause: renewalError }), { code: "CLAIM_RENEWAL_FAILED" });
         return result;
       } finally {
-        if (heartbeat) clearInterval(heartbeat);
+        clearInterval(heartbeat);
         await renewing;
-        if (!renewalError) {
-          await releaseClaim({ workload, adapter, claim, expected, principal });
-          await unlink(acquireIntentPath).catch(error => { if (error.code !== "ENOENT") throw error; });
-        }
+        if (renewalError) throw Object.assign(new Error("Claim heartbeat failed. Check worker and reconcile."), { code: "CLAIM_RENEWAL_FAILED", cause: renewalError });
+        await releaseClaim({ workload, adapter, claim, expected, principal });
       }
     });
   }

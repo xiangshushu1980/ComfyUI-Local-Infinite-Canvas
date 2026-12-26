@@ -61,7 +61,7 @@ export function createComfyResourceProvider(core, {
     }
   }
 
-  async function submit({ claimId, generation, principal, mode }, input, { signal, oneShot = false } = {}) {
+  async function submit({ claimId, generation, principal, sessionSecret }, input, { signal, oneShot = false } = {}) {
     requireAdmission(generation)
     if (!claimId || !principal || !input?.prompt || typeof input.prompt !== 'object' || Array.isArray(input.prompt)) {
       throw new Error('Submit requires an authenticated Claim binding and a ComfyUI workflow')
@@ -76,13 +76,14 @@ export function createComfyResourceProvider(core, {
     try {
       const checkClaim = async () => {
         const { claim } = await core.inspect(host, resource)
-        if (!ownsHeldClaim(claim, { id: claimId, principal, workload: 'comfyui', mode }) || claim.generation !== generation) {
+        if (!ownsHeldClaim(claim, { id: claimId, principal, sessionSecret, workload: 'comfyui' }) || claim.generation !== generation) {
           throw Object.assign(new Error('The current ComfyUI Claim does not match the submission'), { code: 'COMFY_CLAIM_MISMATCH' })
         }
         requireAdmission(generation)
         return claim
       }
-      if (workerLifecycle) await workerLifecycle.begin(await checkClaim())
+      const initial = await checkClaim()
+      if (workerLifecycle) await workerLifecycle.begin(initial)
       await requireExclusiveIngress()
       recordSubmission(journalDir, promptId)
       recorded = true

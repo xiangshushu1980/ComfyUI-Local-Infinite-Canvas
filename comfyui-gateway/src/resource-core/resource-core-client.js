@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto'
+import { randomUUID, createHash } from 'node:crypto'
 
 export const defaultCoreBase = () => `http://127.0.0.1:${process.env.HIVE_RESOURCE_PORT || 3190}`
 
@@ -36,19 +36,21 @@ export function claimResourceKey(host, resource) {
 export function validateClaim(claim, key) {
   if (!claim || typeof claim.id !== 'string' || !claim.id || claim.resourceKey !== key ||
       typeof claim.owner !== 'string' || !claim.owner || typeof claim.workload !== 'string' || !claim.workload ||
-      !['on-demand', 'reserved'].includes(claim.mode) || !['held', 'draining', 'quarantined'].includes(claim.state) ||
+      claim.mode !== undefined || !['held', 'draining', 'quarantined'].includes(claim.state) ||
       !Number.isSafeInteger(claim.generation) || claim.generation < 1 ||
       !Number.isSafeInteger(claim.revision) || claim.revision < 1 ||
-      (claim.mode === 'reserved' && !Number.isFinite(Date.parse(claim.expiresAt)))) {
+      (claim.expiresAt !== undefined && !Number.isFinite(Date.parse(claim.expiresAt)))) {
     throw new Error('Invalid Core Claim')
   }
   return claim
 }
 
-export function ownsHeldClaim(claim, { id, principal, workload, mode }) {
-  return Boolean(claim && claim.id === id && claim.owner === principal && claim.workload === workload &&
-    (!mode || claim.mode === mode) && claim.state === 'held' &&
-    (claim.mode === 'on-demand' || Date.parse(claim.expiresAt) > Date.now()))
+export function ownsHeldClaim(claim, { id, principal, workload, sessionSecret }) {
+  const binding = typeof sessionSecret === 'string' && sessionSecret
+    ? createHash('sha256').update(sessionSecret).digest('hex') : undefined
+  return Boolean(claim && claim.sessionBinding === binding && claim.id === id && claim.owner === principal && claim.workload === workload &&
+    claim.state === 'held' &&
+    (claim.expiresAt === undefined || Date.parse(claim.expiresAt) > Date.now()))
 }
 
 export function claimCAS(claim) {

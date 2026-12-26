@@ -30,7 +30,7 @@ import { createFreeWorkflowStore, applyFreeInputs } from "./free-workflows.js";
 import { applyMossLayoutPrompt } from "./layout-prompt.js";
 import { runImage, runVideo, runWorkflow } from "./runner.js";
 import { createClaimRuntime } from "./resource-core/claim-runtime.js";
-import { gatewayResourceMode as normalizeGatewayResourceMode } from "./resource-core/mode.js";
+import { checkExclusiveRequest } from "./resource-core/mode.js";
 import { createSkinUnlockStore } from "./skin-unlocks.js";
 import { readSystemStats } from "./system-stats.js";
 import { createTaskStore } from "./tasks.js";
@@ -109,9 +109,7 @@ function requestGatewayToken(req) {
   return match ? match[1].trim() : "";
 }
 
-function gatewayResourceMode(req) {
-  return normalizeGatewayResourceMode(req.body);
-}
+
 
 function gatewayTokenMatches(candidate, expected) {
   const left = Buffer.from(String(candidate || ""));
@@ -509,10 +507,14 @@ export async function createGatewayApp(overrides = {}) {
     logger,
     previewHub,
   });
+  function checkedClaims(req) {
+    checkExclusiveRequest(req.body);
+    return resourceClaims;
+  }
   async function withResourceClaim(req, signal, caller, operation) {
     if (!resourceClaims) return operation(comfy);
+    checkExclusiveRequest(req.body);
     return resourceClaims.run({
-      mode: gatewayResourceMode(req),
       context: { caller, requestId: req.id || null, purpose: "Canvas Gateway managed GPU workload" },
       signal,
     }, ({ comfy: managedComfy }) => operation(managedComfy));
@@ -1508,8 +1510,7 @@ export async function createGatewayApp(overrides = {}) {
         entry: { name: entry.name, type: "image", workflow, bindings: {}, defaults: {}, presets: {} },
         context: buildContext({ prompt: effectivePrompt, count: 1 }),
         comfy,
-        resourceClaims,
-        resourceMode: gatewayResourceMode(req),
+        resourceClaims: checkedClaims(req),
         timeoutMs: config.requestTimeoutMs,
         pollIntervalMs: config.pollIntervalMs,
         signal: abort.signal,
@@ -1582,8 +1583,7 @@ export async function createGatewayApp(overrides = {}) {
         entry: { name: entry.name, type: "video", workflow, bindings: {}, defaults: {}, presets: {} },
         context: buildContext({ prompt: effectivePrompt, count: 1 }),
         comfy,
-        resourceClaims,
-        resourceMode: gatewayResourceMode(req),
+        resourceClaims: checkedClaims(req),
         timeoutMs: config.videoTimeoutMs,
         pollIntervalMs: config.pollIntervalMs,
         signal,
@@ -1635,8 +1635,7 @@ export async function createGatewayApp(overrides = {}) {
         entry,
         context,
         comfy,
-        resourceClaims,
-        resourceMode: gatewayResourceMode(req),
+        resourceClaims: checkedClaims(req),
         timeoutMs: config.requestTimeoutMs,
         pollIntervalMs: config.pollIntervalMs,
         signal: abort.signal,
@@ -1694,8 +1693,7 @@ export async function createGatewayApp(overrides = {}) {
         entry,
         context,
         comfy,
-        resourceClaims,
-        resourceMode: gatewayResourceMode(req),
+        resourceClaims: checkedClaims(req),
         timeoutMs: config.requestTimeoutMs,
         pollIntervalMs: config.pollIntervalMs,
         signal: abort.signal,
@@ -1791,8 +1789,7 @@ export async function createGatewayApp(overrides = {}) {
         entry,
         context,
         comfy,
-        resourceClaims,
-        resourceMode: gatewayResourceMode(req),
+        resourceClaims: checkedClaims(req),
         timeoutMs: config.requestTimeoutMs,
         pollIntervalMs: config.pollIntervalMs,
         signal: abort.signal,
@@ -1977,8 +1974,7 @@ export async function createGatewayApp(overrides = {}) {
         entry,
         context,
         comfy,
-        resourceClaims,
-        resourceMode: gatewayResourceMode(req),
+        resourceClaims: checkedClaims(req),
         timeoutMs: config.videoTimeoutMs,
         pollIntervalMs: config.pollIntervalMs,
         signal,
@@ -2165,8 +2161,7 @@ export async function createGatewayApp(overrides = {}) {
         entry,
         context,
         comfy,
-        resourceClaims,
-        resourceMode: gatewayResourceMode(req),
+        resourceClaims: checkedClaims(req),
         timeoutMs: config.videoTimeoutMs,
         pollIntervalMs: config.pollIntervalMs,
         signal,

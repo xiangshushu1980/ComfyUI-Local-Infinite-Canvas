@@ -1,14 +1,14 @@
 import { randomUUID } from 'node:crypto'
 import { claimCAS, claimResourceKey, ownsHeldClaim, validateClaim } from './resource-core-client.js'
 
-export function createResourceWorkload(core, { host, resource, workload, mode, principal }) {
+export function createResourceWorkload(core, { host, resource, workload, principal }) {
   const key = claimResourceKey(host, resource)
   const scope = { host, resource }
 
   function requireCurrent(current, { id, generation }) {
-    if (!ownsHeldClaim(current, { id, principal, workload, mode }) || current.resourceKey !== key ||
+    if (!ownsHeldClaim(current, { id, principal, workload }) || current.resourceKey !== key ||
         (generation !== undefined && current.generation !== generation)) {
-      throw Object.assign(new Error('Claim and requested mode are no longer confirmed by the Core'), {
+      throw Object.assign(new Error('Claim is no longer confirmed by the Core'), {
         code: 'CLAIM_NOT_OWNED_OR_UNAVAILABLE',
       })
     }
@@ -32,7 +32,7 @@ export function createResourceWorkload(core, { host, resource, workload, mode, p
     requireCurrent,
     verify,
     async acquire({ context, ttlMs, operationId = randomUUID() } = {}) {
-      const receipt = await core.mutate('claims/request', { ...scope, mode, workload, ttlMs, context: coreContext(context) }, operationId)
+      const receipt = await core.mutate('claims/request', { ...scope, workload, ttlMs, context: coreContext(context) }, operationId)
       try {
         validateClaim(receipt, key)
         return await verify(receipt)

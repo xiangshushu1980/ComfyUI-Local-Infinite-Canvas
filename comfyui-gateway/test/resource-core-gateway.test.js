@@ -1,10 +1,11 @@
+import { createComfyWorkerLifecycle } from "../src/resource-core/comfy-worker-lifecycle.js";
 import assert from "node:assert/strict";
 import { mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { createClaimRuntime } from "../src/resource-core/claim-runtime.js";
-import { gatewayResourceMode } from "../src/resource-core/mode.js";
+import { checkExclusiveRequest } from "../src/resource-core/mode.js";
 import { createResourceAdapter } from "../src/resource-core/resource-adapter.js";
 
 const resourceKey = "canvas-test/gpu:0";
@@ -16,7 +17,7 @@ async function secondRuntime(t, fixture) {
   return fixture.createRuntime(dataDir);
 }
 
-async function makeFixture(t, { loseAcquireAck = false, loseReleaseAck = false, loseFinishAck = false, losePromptAck = false, initialClaim = null } = {}) {
+async function makeFixture(t, { loseAcquireAck = false, loseReleaseAck = false, loseFinishAck = false, losePromptAck = false, pairRequests = false, realLifecycle = false, initialClaim = null } = {}) {
   const dataDir = await mkdtemp(path.join(os.tmpdir(), "canvas-claim-runtime-"));
   t.after(() => rm(dataDir, { recursive: true, force: true }));
   let claim = initialClaim;
@@ -32,6 +33,7 @@ async function makeFixture(t, { loseAcquireAck = false, loseReleaseAck = false, 
   const mutationIds = { acquire: [], release: [], finish: [] };
   const acquisitionReceipts = new Map();
   const claimRequests = [];
+  const arrivals = Promise.withResolvers();
   const observations = [];
   const request = async (_base, endpoint, options = {}) => {
     const route = endpoint.replace("/api/core/", "");
@@ -50,20 +52,24 @@ async function makeFixture(t, { loseAcquireAck = false, loseReleaseAck = false, 
     }
     if (route === "claims/request") {
       claimRequests.push(options.body);
+      if (pairRequests) {
+        if (claimRequests.length === 2) arrivals.resolve();
+        await arrivals.promise;
+      }
       mutationIds.acquire.push(options.body.operationId);
       if (acquisitionReceipts.has(options.body.operationId)) return acquisitionReceipts.get(options.body.operationId);
       if (claim) {
-        throw Object.assign(new Error(claim.mode === "reserved" || claim.state !== "held" ? "Claim is protected" : "Claim is occupied"), {
-          status: 409, code: claim.mode === "reserved" || claim.state !== "held" ? "CLAIM_PROTECTED" : "CLAIM_WAIT",
+        throw Object.assign(new Error(claim.state !== "held" ? "Claim is protected" : "Claim is occupied"), {
+          status: 409, code: claim.state !== "held" ? "CLAIM_PROTECTED" : "CLAIM_WAIT",
           definitive: true,
-          body: { code: claim.mode === "reserved" || claim.state !== "held" ? "CLAIM_PROTECTED" : "CLAIM_WAIT", conflicts: [{ ...claim }] },
+          body: { code: claim.state !== "held" ? "CLAIM_PROTECTED" : "CLAIM_WAIT", conflicts: [{ ...claim }] },
         });
       }
       transition = null;
       claim = {
         id: "5f69e73d-7d35-4b01-8bbd-0bb8a972f3c1", resourceKey, owner: "canvas-gateway", workload: "comfyui",
-        mode: options.body.mode, state: "held", generation: 1, revision: 1,
-        ...(options.body.mode === "reserved" ? { expiresAt: new Date(Date.now() + options.body.ttlMs).toISOString() } : {}),
+        state: "held", generation: 1, revision: 1,
+        ...(options.body.ttlMs ? { expiresAt: new Date(Date.now() + options.body.ttlMs).toISOString() } : {}),
       };
       acquisitionReceipts.set(options.body.operationId, claim);
       if (loseAcquireAck && !acquireAckLost) {
@@ -75,7 +81,7 @@ async function makeFixture(t, { loseAcquireAck = false, loseReleaseAck = false, 
     if (route === "claims/renew") {
       renewals += 1;
       claim = { ...claim, revision: claim.revision + 1, expiresAt: new Date(Date.now() + options.body.ttlMs).toISOString() };
-      return { claim };
+      return claim;
     }
     if (route === "claims/release") {
       mutationIds.release.push(options.body.operationId);
@@ -133,7 +139,6 @@ async function makeFixture(t, { loseAcquireAck = false, loseReleaseAck = false, 
         HIVE_COMFY_CGROUP_PARENT: "/sys/fs/cgroup/test",
         HIVE_COMFY_GPU_PROBE_MODULE: probeModule,
         HIVE_COMFY_WORKER_PORT: "18188",
-        HIVE_RESOURCE_RESERVED_TTL_MS: "30000",
       },
       request,
       comfyRequest,
@@ -141,7 +146,18 @@ async function makeFixture(t, { loseAcquireAck = false, loseReleaseAck = false, 
         lifecycleEvents.push(["supervisor", claim.id, options.port]);
         return { isSealed: () => false };
       },
-      lifecycleFactory: ({ start }) => {
+      lifecycleFactory: ({ start, ...options }) => {
+        if (realLifecycle) return createComfyWorkerLifecycle({
+          ...options, createIngressCheck: () => async () => true,
+          start: async claim => {
+            let sealed = false;
+            return {
+              retire: () => setImmediate(() => { sealed = true; }),
+              isSealed: () => sealed, scope: { isEmpty: async () => sealed },
+              dispose: async () => lifecycleEvents.push(["dispose", claim.id]),
+            };
+          },
+        });
         let started = false;
         return {
           begin: async current => {
@@ -152,7 +168,7 @@ async function makeFixture(t, { loseAcquireAck = false, loseReleaseAck = false, 
             lifecycleEvents.push(["sample", purpose]);
             return { resourceKey: key, idle: true, observedAt: new Date().toISOString(), backendStopped: true };
           },
-          complete: async current => lifecycleEvents.push(["complete", current.id]),
+          complete: async current => lifecycleEvents.push(["complete", current.claimId]),
           checkIngress: async () => true,
         };
       },
@@ -179,8 +195,8 @@ async function makeFixture(t, { loseAcquireAck = false, loseReleaseAck = false, 
 
 test("On-demand generation binds submit, history, supervised lifecycle and release to one Claim", async t => {
   const fixture = await makeFixture(t);
-  const result = await fixture.runtime.run({ mode: "on-demand" }, async ({ comfy, claim }) => {
-    assert.equal(claim.mode, "on-demand");
+  const result = await fixture.runtime.run({  }, async ({ comfy, claim }) => {
+    assert.equal(claim.mode, undefined);
     const submitted = await comfy.submit({ "1": { class_type: "SyntheticNode", inputs: {} } });
     assert.match(submitted.promptId, /^[0-9a-f-]{36}$/);
     return { history: await comfy.history(submitted.promptId), promptId: submitted.promptId };
@@ -192,14 +208,14 @@ test("On-demand generation binds submit, history, supervised lifecycle and relea
   assert.deepEqual(fixture.lifecycleEvents.filter(([name]) => name === "complete").map(([name]) => name), ["complete"]);
 });
 
-test("Tela Exclusive maps to Reserved, renews during work and releases through the same lifecycle", async t => {
+test("Gateway renews during work and releases through the same lifecycle", async t => {
   const fixture = await makeFixture(t);
   let observedMode;
-  await fixture.runtime.run({ mode: "reserved", context: { caller: "tela" } }, async ({ claim }) => {
+  await fixture.runtime.run({ context: { caller: "tela" } }, async ({ claim }) => {
     observedMode = claim.mode;
     await new Promise(resolve => setTimeout(resolve, 25));
   });
-  assert.equal(observedMode, "reserved");
+  assert.equal(observedMode, undefined);
   assert.ok(fixture.getRenewals() >= 1);
   assert.equal(fixture.getClaim(), null);
 });
@@ -209,16 +225,16 @@ test("ComfyUI and Tela share one serialized Gateway admission path for the same 
   let firstStarted = false;
   let releaseFirst;
   const firstGate = new Promise(resolve => { releaseFirst = resolve; });
-  const first = fixture.runtime.run({ mode: "on-demand", context: { caller: "comfyui" } }, async () => {
+  const first = fixture.runtime.run({ context: { caller: "comfyui" } }, async () => {
     firstStarted = true;
     await firstGate;
     return "comfyui-done";
   });
   while (!firstStarted) await new Promise(resolve => setTimeout(resolve, 1));
   let telaStarted = false;
-  const second = fixture.runtime.run({ mode: "reserved", context: { caller: "tela" } }, async ({ claim }) => {
+  const second = fixture.runtime.run({ context: { caller: "tela" } }, async ({ claim }) => {
     telaStarted = true;
-    assert.equal(claim.mode, "reserved");
+    assert.equal(claim.mode, undefined);
     return "tela-done";
   });
   await new Promise(resolve => setTimeout(resolve, 10));
@@ -231,7 +247,7 @@ test("ComfyUI and Tela share one serialized Gateway admission path for the same 
 
 test("lost Core release and finish ACKs replay the exact immutable operation IDs", async t => {
   const fixture = await makeFixture(t, { loseReleaseAck: true, loseFinishAck: true });
-  await fixture.runtime.run({ mode: "on-demand" }, async () => "finished");
+  await fixture.runtime.run({  }, async () => "finished");
   assert.equal(new Set(fixture.mutationIds.release).size, 1);
   assert.equal(fixture.mutationIds.release.length, 2);
   assert.equal(new Set(fixture.mutationIds.finish).size, 1);
@@ -239,9 +255,9 @@ test("lost Core release and finish ACKs replay the exact immutable operation IDs
   assert.equal(fixture.getClaim(), null);
 });
 
-test("lost Core acquire ACK replays the persisted operation ID before worker startup", async t => {
+test("lost Core acquire ACK replays the same operation ID before worker startup", async t => {
   const fixture = await makeFixture(t, { loseAcquireAck: true });
-  await fixture.runtime.run({ mode: "on-demand" }, async () => "finished");
+  await fixture.runtime.run({  }, async () => "finished");
   assert.equal(fixture.mutationIds.acquire.length, 2);
   assert.equal(new Set(fixture.mutationIds.acquire).size, 1);
   assert.equal(fixture.lifecycleEvents.filter(([name]) => name === "supervisor").length, 1);
@@ -251,7 +267,7 @@ test("lost Core acquire ACK replays the persisted operation ID before worker sta
 test("lost ComfyUI submit ACK is not resent and the saved prompt ID is drained before release", async t => {
   const fixture = await makeFixture(t, { losePromptAck: true });
   await assert.rejects(
-    fixture.runtime.run({ mode: "on-demand" }, ({ comfy }) => comfy.submit({ "1": { class_type: "SyntheticNode", inputs: {} } })),
+    fixture.runtime.run({  }, ({ comfy }) => comfy.submit({ "1": { class_type: "SyntheticNode", inputs: {} } })),
     error => error.code === "COMFY_SUBMISSION_UNCERTAIN" && /^[0-9a-f-]{36}$/.test(error.promptId),
   );
   assert.equal(fixture.getPromptSubmissions(), 1);
@@ -260,7 +276,7 @@ test("lost ComfyUI submit ACK is not resent and the saved prompt ID is drained b
 
 test("prompt cancellation targets the managed worker associated with its Claim", async t => {
   const fixture = await makeFixture(t);
-  await fixture.runtime.run({ mode: "on-demand" }, async ({ comfy }) => {
+  await fixture.runtime.run({  }, async ({ comfy }) => {
     const submitted = await comfy.submit({ "1": { class_type: "SyntheticNode", inputs: {} } });
     await fixture.runtime.cancelPrompt(submitted.promptId);
   });
@@ -271,12 +287,12 @@ test("prompt cancellation targets the managed worker associated with its Claim",
 test("R2-C1: a second Runtime sends an occupied On-demand request to Core and retains permitted Claim Context", async t => {
   const existing = {
     id: "8b2f06ab-7e6d-4a1b-b07a-94e6dfe2d973", resourceKey, owner: "agent-a", workload: "comfyui",
-    mode: "on-demand", state: "held", generation: 3, revision: 7,
+    state: "held", generation: 3, revision: 7,
     context: JSON.stringify({ task: "A's active render", interruptible: false }),
   };
   const fixture = await makeFixture(t, { initialClaim: existing });
   const otherRuntime = await secondRuntime(t, fixture);
-  await assert.rejects(otherRuntime.run({ mode: "on-demand", context: { task: "B" } }, async () => "must not run"), error => {
+  await assert.rejects(otherRuntime.run({ context: { task: "B" } }, async () => "must not run"), error => {
     assert.equal(error.code, "CLAIM_WAIT");
     assert.equal(error.body.conflicts[0].id, existing.id);
     assert.equal(error.body.conflicts[0].context, existing.context);
@@ -292,32 +308,34 @@ test("R2-C2: On-demand contender waits, then succeeds after the holder drains an
   let releaseFirst;
   let firstStarted = false;
   const gate = new Promise(resolve => { releaseFirst = resolve; });
-  const first = fixture.runtime.run({ mode: "on-demand", context: { task: "A" } }, async () => {
+  const first = fixture.runtime.run({ context: { task: "A" } }, async () => {
     firstStarted = true;
     await gate;
   });
   while (!firstStarted) await new Promise(resolve => setTimeout(resolve, 1));
-  await assert.rejects(otherRuntime.run({ mode: "on-demand", context: { task: "B" } }, async () => "B"), error => error.code === "CLAIM_WAIT");
+  await assert.rejects(otherRuntime.run({ context: { task: "B" } }, async () => "B"), error => error.code === "CLAIM_WAIT");
   releaseFirst();
   await first;
-  const result = await otherRuntime.run({ mode: "on-demand", context: { task: "B" } }, async ({ claim }) => claim.id);
+  const result = await otherRuntime.run({ context: { task: "new" } }, async ({ claim }) => claim.id);
+  assert.notEqual(fixture.mutationIds.acquire[1], fixture.mutationIds.acquire[2]);
+  assert.equal(JSON.parse(fixture.claimRequests.at(-1).context).task, "new");
   assert.match(result, /^[0-9a-f-]{36}$/);
   assert.equal(fixture.getClaim(), null);
   assert.equal(fixture.observations.length, 2, "idle evidence was sampled only for the two unclaimed grants");
 });
 
-test("R2-C3: an active Reserved Claim is protected from a second Runtime", async t => {
+test("R2-C3: a long job blocks a second Runtime", async t => {
   const fixture = await makeFixture(t);
   const otherRuntime = await secondRuntime(t, fixture);
   let releaseFirst;
   let firstStarted = false;
   const gate = new Promise(resolve => { releaseFirst = resolve; });
-  const first = fixture.runtime.run({ mode: "reserved", context: { task: "reserved A" } }, async () => {
+  const first = fixture.runtime.run({ context: { task: "long job" } }, async () => {
     firstStarted = true;
     await gate;
   });
   while (!firstStarted) await new Promise(resolve => setTimeout(resolve, 1));
-  await assert.rejects(otherRuntime.run({ mode: "on-demand" }, async () => "must not run"), error => error.code === "CLAIM_PROTECTED");
+  await assert.rejects(otherRuntime.run({  }, async () => "must not run"), error => error.code === "CLAIM_WAIT");
   releaseFirst();
   await first;
   assert.equal(fixture.claimRequests.length, 2);
@@ -328,7 +346,7 @@ test("R2-C4: an explicit unsafe Adapter observation quarantines the active Claim
   const fixture = await makeFixture(t);
   const claim = {
     id: "8b2f06ab-7e6d-4a1b-b07a-94e6dfe2d973", resourceKey, owner: "canvas-gateway", workload: "comfyui",
-    mode: "on-demand", state: "held", generation: 1, revision: 1,
+    state: "held", generation: 1, revision: 1,
   };
   fixture.setClaim(claim);
   const purposes = [];
@@ -352,12 +370,12 @@ test("R2-C4: an explicit unsafe Adapter observation quarantines the active Claim
   assert.equal(fixture.getClaim().state, "quarantined");
 });
 
-test("R2-C5: simultaneous independent Runtime requests produce one holder", async t => {
-  const fixture = await makeFixture(t);
+test("R2-C5: simultaneous independent Runtime requests produce one holder", { timeout: 5000 }, async t => {
+  const fixture = await makeFixture(t, { pairRequests: true });
   const otherRuntime = await secondRuntime(t, fixture);
   const outcomes = await Promise.allSettled([
-    fixture.runtime.run({ mode: "on-demand", context: { caller: "A" } }, async ({ claim }) => claim.id),
-    otherRuntime.run({ mode: "on-demand", context: { caller: "B" } }, async ({ claim }) => claim.id),
+    fixture.runtime.run({ context: { caller: "A" } }, async ({ claim }) => claim.id),
+    otherRuntime.run({ context: { caller: "B" } }, async ({ claim }) => claim.id),
   ]);
   assert.equal(outcomes.filter(item => item.status === "fulfilled").length, 1);
   assert.equal(outcomes.filter(item => item.status === "rejected" && item.reason.code === "CLAIM_WAIT").length, 1);
@@ -366,7 +384,7 @@ test("R2-C5: simultaneous independent Runtime requests produce one holder", asyn
 });
 
 test("R2-C6: Adapter requires exact Drain and Quarantine boundaries", async () => {
-  let claim = { id: "claim-a", resourceKey, owner: "canvas-gateway", workload: "comfyui", mode: "on-demand", state: "held", generation: 1, revision: 1 };
+  let claim = { id: "claim-a", resourceKey, owner: "canvas-gateway", workload: "comfyui", state: "held", generation: 1, revision: 1 };
   const core = { inspect: async () => ({ claim, transition: null, fence: "fence" }), mutate: async () => ({}) };
   const adapter = createResourceAdapter(core, { host: "canvas-test", resource: "gpu:0", sample: async () => ({ safe: true, evidenceId: "e", observedAt: new Date().toISOString() }) });
   await assert.rejects(adapter.prepare("finish", { transitionId: "missing" }), /no longer pending/);
@@ -377,7 +395,7 @@ test("R2-C6: Adapter requires exact Drain and Quarantine boundaries", async () =
 
 test("R2-C7: uncertain acquisition reuses one operationId and never starts a worker without a verified held Claim", async t => {
   const fixture = await makeFixture(t, { loseAcquireAck: true });
-  await fixture.runtime.run({ mode: "on-demand" }, async () => "finished");
+  await fixture.runtime.run({  }, async () => "finished");
   assert.equal(fixture.mutationIds.acquire.length, 2);
   assert.equal(new Set(fixture.mutationIds.acquire).size, 1);
   assert.equal(fixture.lifecycleEvents.filter(([name]) => name === "supervisor").length, 1);
@@ -388,11 +406,17 @@ test("Core configuration is mandatory and unavailable admission cannot execute",
   assert.throws(() => createClaimRuntime({ dataDir: "/tmp/claim-runtime-test", env: {} }), /HIVE_RESOURCE_CORE_URL/);
 });
 
-test("Canvas maps Tela Exclusive and Reserved requests to one Reserved Claim mode", () => {
-  assert.equal(gatewayResourceMode({}), "on-demand");
-  assert.equal(gatewayResourceMode({ gpuMode: "exclusive" }), "reserved");
-  assert.equal(gatewayResourceMode({ gpuMode: "reserved" }), "reserved");
-  assert.equal(gatewayResourceMode({ resourceMode: "on-demand" }), "on-demand");
-  assert.throws(() => gatewayResourceMode({ gpuMode: "shared" }), error =>
+test("Canvas accepts default or exclusive and rejects other policies", () => {
+  assert.equal(checkExclusiveRequest({}), undefined);
+  assert.equal(checkExclusiveRequest({ gpuMode: "exclusive" }), undefined);
+  assert.throws(() => checkExclusiveRequest({ gpuMode: "reserved" }));
+  assert.throws(() => checkExclusiveRequest({ gpuMode: "shared" }), error =>
     error.status === 409 && error.code === "unsupported_resource_mode");
+});
+
+test("two consecutive jobs wait for async seal and dispose the actual lifecycle", async t => {
+  const fixture = await makeFixture(t, { realLifecycle: true });
+  for (let i = 0; i < 2; i++) await fixture.runtime.run({}, async () => "done");
+  assert.equal(fixture.lifecycleEvents.filter(([event]) => event === "dispose").length, 2);
+  assert.equal(fixture.getClaim(), null);
 });

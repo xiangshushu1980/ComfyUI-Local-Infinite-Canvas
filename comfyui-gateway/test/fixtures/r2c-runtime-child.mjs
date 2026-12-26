@@ -46,7 +46,7 @@ const runtime = createRuntime()
 
 async function run(command) {
   try {
-    const result = await runtime.run({ mode: command.mode, context: command.context || {} }, async ({ claim }) => {
+    const result = await runtime.run({ context: command.context || {} }, async ({ claim }) => {
       if (command.hold) {
         send({ event: 'acquired', claim })
         await new Promise(resolve => { releaseHold = resolve })
