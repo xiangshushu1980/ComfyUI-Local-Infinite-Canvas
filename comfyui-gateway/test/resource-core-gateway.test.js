@@ -23,6 +23,7 @@ async function makeFixture(t, { loseAcquireAck = false, loseReleaseAck = false, 
   let claim = initialClaim;
   let transition = null;
   let renewals = 0;
+  const workTransitions = [];
   let releaseAckLost = false;
   let acquireAckLost = false;
   let finishAckLost = false;
@@ -68,7 +69,7 @@ async function makeFixture(t, { loseAcquireAck = false, loseReleaseAck = false, 
       transition = null;
       claim = {
         id: "5f69e73d-7d35-4b01-8bbd-0bb8a972f3c1", resourceKey, owner: "canvas-gateway", workload: "comfyui",
-        state: "held", generation: 1, revision: 1,
+        state: "held", mode: options.body.mode || "dynamic", workState: "idle", activeWorks: {}, generation: 1, revision: 1,
         ...(options.body.ttlMs ? { expiresAt: new Date(Date.now() + options.body.ttlMs).toISOString() } : {}),
       };
       acquisitionReceipts.set(options.body.operationId, claim);
@@ -82,6 +83,14 @@ async function makeFixture(t, { loseAcquireAck = false, loseReleaseAck = false, 
       renewals += 1;
       claim = { ...claim, revision: claim.revision + 1, expiresAt: new Date(Date.now() + options.body.ttlMs).toISOString() };
       return claim;
+    }
+    if (route === "claims/begin-work" || route === "claims/end-work") {
+      const works = { ...(claim.activeWorks || {}) };
+      if (route.endsWith("begin-work")) works[options.body.workId] = { startedAt: new Date().toISOString() };
+      else delete works[options.body.workId];
+      claim = { ...claim, activeWorks: works, workState: Object.keys(works).length ? "busy" : "idle", revision: claim.revision + 1 };
+      workTransitions.push({ path: route, state: claim.workState, workId: options.body.workId });
+      return { claim, workState: claim.workState, activeWorkCount: Object.keys(works).length };
     }
     if (route === "claims/release") {
       mutationIds.release.push(options.body.operationId);
@@ -186,7 +195,7 @@ async function makeFixture(t, { loseAcquireAck = false, loseReleaseAck = false, 
     });
   }
   return {
-    runtime: createRuntime(), createRuntime, lifecycleEvents, mutationIds, claimRequests, observations,
+    runtime: createRuntime(), createRuntime, lifecycleEvents, mutationIds, claimRequests, workTransitions, observations,
     getClaim: () => claim, getRenewals: () => renewals,
     setClaim: value => { claim = value; },
     getPromptSubmissions: () => promptSubmissions, getCancellations: () => cancellations,
@@ -196,13 +205,17 @@ async function makeFixture(t, { loseAcquireAck = false, loseReleaseAck = false, 
 test("On-demand generation binds submit, history, supervised lifecycle and release to one Claim", async t => {
   const fixture = await makeFixture(t);
   const result = await fixture.runtime.run({  }, async ({ comfy, claim }) => {
-    assert.equal(claim.mode, undefined);
+    assert.equal(claim.mode, "work");
+    assert.equal(claim.workState, "busy");
     const submitted = await comfy.submit({ "1": { class_type: "SyntheticNode", inputs: {} } });
     assert.match(submitted.promptId, /^[0-9a-f-]{36}$/);
     return { history: await comfy.history(submitted.promptId), promptId: submitted.promptId };
   });
   assert.ok(result.history);
   assert.equal(fixture.getClaim(), null);
+  assert.deepEqual(fixture.workTransitions.map(item => [item.path, item.state]), [
+    ["claims/begin-work", "busy"], ["claims/end-work", "idle"],
+  ]);
   assert.equal(fixture.lifecycleEvents.filter(([name]) => name === "begin").length, 2);
   assert.equal(fixture.lifecycleEvents.filter(([name]) => name === "supervisor").length, 1);
   assert.deepEqual(fixture.lifecycleEvents.filter(([name]) => name === "complete").map(([name]) => name), ["complete"]);
@@ -215,7 +228,7 @@ test("Gateway renews during work and releases through the same lifecycle", async
     observedMode = claim.mode;
     await new Promise(resolve => setTimeout(resolve, 25));
   });
-  assert.equal(observedMode, undefined);
+  assert.equal(observedMode, "work");
   assert.ok(fixture.getRenewals() >= 1);
   assert.equal(fixture.getClaim(), null);
 });
@@ -234,7 +247,7 @@ test("ComfyUI and Tela share one serialized Gateway admission path for the same 
   let telaStarted = false;
   const second = fixture.runtime.run({ context: { caller: "tela" } }, async ({ claim }) => {
     telaStarted = true;
-    assert.equal(claim.mode, undefined);
+    assert.equal(claim.mode, "work");
     return "tela-done";
   });
   await new Promise(resolve => setTimeout(resolve, 10));

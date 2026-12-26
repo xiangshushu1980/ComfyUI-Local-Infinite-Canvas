@@ -197,7 +197,7 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
       let claim;
       for (let attempt = 0; ; attempt += 1) {
         try {
-          claim = await workload.acquire({ context, ttlMs, operationId });
+          claim = await workload.acquire({ context, ttlMs, mode: "work", operationId });
           break;
         } catch (error) {
           if (!error.uncertain || attempt >= 2) throw error;
@@ -219,7 +219,11 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
         }).catch(error => { renewalError ||= error; });
       }, heartbeatMs);
       heartbeat.unref();
+      const workId = randomUUID();
+      let workBegun = false;
       try {
+        claim = await workload.beginWork(claim, workId);
+        workBegun = true;
         await (await getLifecycle()).begin(claim);
         abortIfNeeded(signal);
         const client = clientFactory({ baseUrl: fixedBase, strictBase: true, retryAttempts: 1 });
@@ -241,6 +245,7 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
         clearInterval(heartbeat);
         await renewing;
         if (renewalError) throw Object.assign(new Error("Claim heartbeat failed. Check worker and reconcile."), { code: "CLAIM_RENEWAL_FAILED", cause: renewalError });
+        if (workBegun) claim = await workload.endWork(claim, workId);
         await releaseClaim({ workload, adapter, claim, expected, principal });
       }
     });

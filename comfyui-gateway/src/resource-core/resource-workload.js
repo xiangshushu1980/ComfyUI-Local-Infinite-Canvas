@@ -31,8 +31,8 @@ export function createResourceWorkload(core, { host, resource, workload, princip
   return {
     requireCurrent,
     verify,
-    async acquire({ context, ttlMs, operationId = randomUUID() } = {}) {
-      const receipt = await core.mutate('claims/request', { ...scope, workload, ttlMs, context: coreContext(context) }, operationId)
+    async acquire({ context, ttlMs, mode = 'dynamic', operationId = randomUUID() } = {}) {
+      const receipt = await core.mutate('claims/request', { ...scope, workload, mode, ttlMs, context: coreContext(context) }, operationId)
       try {
         validateClaim(receipt, key)
         return await verify(receipt)
@@ -43,6 +43,28 @@ export function createResourceWorkload(core, { host, resource, workload, princip
     async updateContext(claim, context, operationId) {
       await core.mutate('claims/context', { ...scope, ...claimCAS(requireCurrent(claim, claim)), context: coreContext(context) }, operationId)
       return verify(claim)
+    },
+    async beginWork(claim, workId, operationId = randomUUID()) {
+      const response = await core.mutate('claims/begin-work', { ...scope, ...claimCAS(requireCurrent(claim, claim)), workId }, operationId)
+      return requireCurrent(response.claim, response.claim)
+    },
+    async endWork(claim, workId, operationId = randomUUID()) {
+      const response = await core.mutate('claims/end-work', { ...scope, ...claimCAS(requireCurrent(claim, claim)), workId }, operationId)
+      return requireCurrent(response.claim, response.claim)
+    },
+    async requestTakeover(current, { context, ttlMs, mode = 'dynamic', reason = '', operationId = randomUUID() } = {}) {
+      validateClaim(current, key)
+      const response = await core.mutate('claims/takeover', {
+        ...scope, ...claimCAS(current), workload, mode, ttlMs, context: coreContext(context), reason,
+      }, operationId)
+      if (!response.transition || response.transition.kind !== 'takeover' || response.transition.fromClaimId !== current.id ||
+          response.transition.fromGeneration !== current.generation || response.transition.state !== 'draining') {
+        throw Object.assign(new Error('Takeover processing right was not confirmed'), { uncertain: true, operationId })
+      }
+      return response.transition
+    },
+    async appendContext(claim, message, operationId = randomUUID()) {
+      return core.mutate('bulletin', { ...scope, ...claimCAS(requireCurrent(claim, claim)), type: 'resource_usage', message }, operationId)
     },
     async prepareRelease(expected, operationId = randomUUID()) {
       return Object.freeze({ ...scope, ...claimCAS(await verify(expected)), operationId })

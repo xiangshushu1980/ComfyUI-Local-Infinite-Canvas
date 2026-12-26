@@ -36,7 +36,8 @@ export function claimResourceKey(host, resource) {
 export function validateClaim(claim, key) {
   if (!claim || typeof claim.id !== 'string' || !claim.id || claim.resourceKey !== key ||
       typeof claim.owner !== 'string' || !claim.owner || typeof claim.workload !== 'string' || !claim.workload ||
-      claim.mode !== undefined || !['held', 'draining', 'quarantined'].includes(claim.state) ||
+      !['dynamic', 'work', undefined].includes(claim.mode) || !['idle', 'busy', undefined].includes(claim.workState) ||
+      !['held', 'draining', 'quarantined'].includes(claim.state) ||
       !Number.isSafeInteger(claim.generation) || claim.generation < 1 ||
       !Number.isSafeInteger(claim.revision) || claim.revision < 1 ||
       (claim.expiresAt !== undefined && !Number.isFinite(Date.parse(claim.expiresAt)))) {

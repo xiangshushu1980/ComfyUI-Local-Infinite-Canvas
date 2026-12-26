@@ -95,15 +95,18 @@ export async function createComfyOnDemandController({
     }
     finishing.set(transitionId, { principal, claimId, generation })
     const path = join(finishDir, transitionId + '.json')
+    let mayRecordFailure = false
     try {
       let saved = await readRecord(path)
       if (!saved) {
         const { claim, transition } = await adapterCore.inspect(host, resource)
-        if (claim?.owner !== principal || claim.id !== claimId || claim.generation !== generation ||
-            claim.workload !== 'comfyui' ||
-            transition?.id !== transitionId || transition.kind !== 'release') {
-          throw failure(409, 'COMFY_RELEASE_MISMATCH', 'No matching On-demand release')
+        const isRelease = transition?.kind === 'release' && claim?.owner === principal
+        const isTakeover = transition?.kind === 'takeover' && transition.target?.owner === principal
+        if ((!isRelease && !isTakeover) || claim.id !== claimId || claim.generation !== generation ||
+            claim.workload !== 'comfyui' || transition?.id !== transitionId) {
+          throw failure(409, 'COMFY_TRANSITION_MISMATCH', 'No matching ComfyUI release or takeover')
         }
+        mayRecordFailure = true
         const command = await adapter.prepare('finish', { transitionId })
         saved = { principal, claimId, generation, command }
         await saveRecord(finishDir, path, saved)
@@ -111,14 +114,25 @@ export async function createComfyOnDemandController({
       if (saved.principal !== principal || saved.claimId !== claimId || saved.generation !== generation) {
         throw failure(403, 'COMFY_RELEASE_MISMATCH', 'This release belongs to another Claim')
       }
+      mayRecordFailure = true
       try {
         if (!workerLifecycle && await checkExclusiveIngress({ resourceKey }) !== true) {
           throw failure(503, 'COMFY_INGRESS_UNCONFIRMED', 'Exclusive ComfyUI ingress is unconfirmed')
         }
         const receipt = await adapter.submit(saved.command)
-        if (receipt.transition?.id !== transitionId || receipt.transition.state !== 'completed' || receipt.claim !== null) {
-          throw failure(502, 'COMFY_RELEASE_UNCONFIRMED', 'Release completion is unconfirmed')
+        if (receipt.transition?.id !== transitionId || receipt.transition.state !== 'completed') {
+          throw failure(502, 'COMFY_TRANSITION_UNCONFIRMED', 'Transition completion is unconfirmed')
         }
+        if (receipt.transition.kind === 'takeover') {
+          if (receipt.claim?.owner !== principal || receipt.claim.state !== 'held' ||
+              receipt.claim.generation <= generation) {
+            throw failure(502, 'COMFY_TAKEOVER_UNCONFIRMED', 'New Claim ownership is unconfirmed')
+          }
+          await workerLifecycle?.complete({ claimId, generation })
+          await workerLifecycle?.begin(receipt.claim)
+          return { status: 'TAKEN_OVER', claim: receipt.claim, transitionId }
+        }
+        if (receipt.claim !== null) throw failure(502, 'COMFY_RELEASE_UNCONFIRMED', 'Release completion is unconfirmed')
       } catch (error) {
         if (error.code !== 'EVIDENCE_STALE') throw error
         // A committed command replays before the Core checks freshness. A stale proof can be replaced.
@@ -129,6 +143,19 @@ export async function createComfyOnDemandController({
       return { status: 'RELEASED', claimId, transitionId }
     } catch (error) {
       if (error.code === 'COMFY_DRAIN_PENDING') return { status: 'RELEASE_PENDING' }
+      if (mayRecordFailure) {
+        try {
+          const current = await adapterCore.inspect(host, resource)
+          if (current.claim?.state === 'draining' && current.transition?.id === transitionId) {
+            await adapterCore.mutate('transitions/fail', {
+              host, resource, transitionId,
+              failureReason: String(error.message || error).slice(0, 1024),
+            })
+          }
+        } catch (recordError) {
+          error.failureRecordError = recordError.message
+        }
+      }
       throw error
     } finally {
       finishing.delete(transitionId)
@@ -139,7 +166,7 @@ export async function createComfyOnDemandController({
     try {
       if (!loopback.has(request.socket.remoteAddress)) throw failure(403, 'LOCAL_ONLY', 'The controller accepts loopback clients')
       const action = request.url?.startsWith(routePrefix) ? request.url.slice(routePrefix.length) : null
-      if (request.method !== 'POST' || !['ready', 'submit', 'finish'].includes(action)) {
+      if (request.method !== 'POST' || !['ready', 'submit', 'finish', 'takeover'].includes(action)) {
         throw failure(404, 'NOT_FOUND', 'Unknown ComfyUI controller route')
       }
       const auth = /^Bearer (\S+)$/.exec(request.headers.authorization || '')
@@ -171,7 +198,7 @@ export async function createComfyOnDemandController({
         return send(response, 202, { status: 'SUBMITTED', promptId: result.prompt_id })
       }
       const result = await finish(body, principal)
-      return send(response, result.status === 'RELEASED' ? 200 : 202, result)
+      return send(response, ['RELEASED', 'TAKEN_OVER'].includes(result.status) ? 200 : 202, result)
     } catch (error) {
       const status = ['COMFY_SUBMISSION_EXISTS', 'COMFY_CLAIM_MISMATCH', 'COMFY_ADMISSION_CLOSED', 'COMFY_DRAIN_PENDING'].includes(error.code)
         ? 409 : error.status || 503

@@ -267,10 +267,20 @@ test('R2-C independent Runtime processes preserve Core arbitration, drain, fenci
   // C6: a draining Claim blocks new acquisition until exact fenced Adapter finish.
   a.sendCommand({ type: 'run', hold: true, context: { task: 'drain fixture' } })
   const drainClaim = (await a.next()).claim
+  const activeWorkId = Object.keys(drainClaim.activeWorks || {})[0]
+  assert.ok(activeWorkId, 'Gateway registered its active work in the Core')
+  const ended = await coreRequest(coreUrl, 'r2c-owner-a', 'claims/end-work', {
+    method: 'POST', body: {
+      host: 'r2c-test', resource: 'gpu:0', claimId: drainClaim.id,
+      generation: drainClaim.generation, expectedRevision: drainClaim.revision, workId: activeWorkId,
+      operationId: 'r2c-end-work-' + Date.now(),
+    },
+  })
+  assert.equal(ended.status, 200)
   const release = await coreRequest(coreUrl, 'r2c-owner-a', 'claims/release', {
     method: 'POST', body: {
       host: 'r2c-test', resource: 'gpu:0', claimId: drainClaim.id,
-      generation: drainClaim.generation, expectedRevision: drainClaim.revision,
+      generation: drainClaim.generation, expectedRevision: ended.payload.claim.revision,
       operationId: 'r2c-release-' + Date.now(),
     },
   })
