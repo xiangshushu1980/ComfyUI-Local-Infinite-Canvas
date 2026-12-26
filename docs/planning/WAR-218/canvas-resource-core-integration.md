@@ -19,6 +19,12 @@ On-demand requests use an On-demand Claim. Canvas gpuMode=exclusive and gpuMode=
 
 The Gateway serializes local workloads for the configured GPU. The Core remains authoritative across processes and callers: a competing Claim request is rejected by the Core. A local mutex is only a queue for this one Gateway instance and does not grant ownership.
 
+### R2-C admission and Context boundary
+
+Before a new request, `ResourceAdapter.prepareAdmission()` inspects the bound Core resource. With no Claim, it samples and submits fresh `idle` evidence. With an existing Claim, it does not invoke the Provider or label occupancy as a fault; it sends `claims/request` so Core applies `CLAIM_WAIT` or `CLAIM_PROTECTED` and returns the Context allowed to that principal. If another process grants a Claim between the read and idle observation, Core returns the current boundary without storing the late idle evidence; the requester then enters normal Claim arbitration. Drain, reconcile and explicit fault observations remain separate Adapter actions. Fault isolation requires a fresh `probeFault` witness; absent or invalid fault evidence fails closed. Drain completion remains bound to the transition, source generation, Core fence and fresh cleanup evidence.
+
+Canvas accepts structured workflow Context and serializes it to JSON text at the workload boundary, matching the Core's UTF-8 text contract (maximum 2048 bytes). This keeps the Core contract stable and makes Context returned in a conflict response readable by the requesting caller.
+
 ## Required runtime configuration
 
 The executable Gateway entrypoint enables Claim control and fails during startup if the Resource Core and worker configuration is absent. It does not fall back to the old direct ComfyUI submit path.
@@ -37,7 +43,7 @@ The executable Gateway entrypoint enables Claim control and fails during startup
 | HIVE_COMFY_PYTHON | Absolute ComfyUI virtual-environment Python executable. |
 | HIVE_COMFY_CGROUP_PARENT | Absolute delegated cgroup v2 parent, exclusively managed for Gateway workers. |
 | HIVE_COMFY_WORKER_PORT | Fixed unused unprivileged loopback TCP port for the managed worker. |
-| HIVE_COMFY_GPU_PROBE_MODULE | Absolute JavaScript module exporting probeIdle and sampleGpuCleanup. |
+| HIVE_COMFY_GPU_PROBE_MODULE | Absolute JavaScript module exporting probeIdle and sampleGpuCleanup; `probeFault` is an optional fresh, resource-bound hardware fault witness. |
 | HIVE_COMFY_WORKER_ENV_JSON | Optional JSON object of additional worker environment values. Do not put Core or Adapter credentials here. |
 
 HIVE_COMFY_GPU_PROBE_MODULE is a remaining integration dependency. It must provide fresh, resource-bound idle and cleanup observations from WSL using read-only observation. Windows processes are not started, stopped, or assigned Claims. If the Windows observer is missing, incomplete, or unavailable, the probe must return Unknown or fail; it must not claim that the device is idle. The current module is not included in this candidate because the Canvas main tree has no verified WSL/Windows observer implementation. Without it, work fails closed before launching a worker.
@@ -52,7 +58,15 @@ After a Gateway or worker crash, Core recovery/quarantine is authoritative. The 
 
 ## Validation boundary
 
-Canvas focused integration and runner tests passed 21/21, including acquire, release and finish ACK replay, prompt ACK loss, cancellation, mode mapping, Reserved renewal, claim-bound completion, and serialized ComfyUI/Tela admission. The complete Gateway suite ran 284 tests: 277 passed, 1 skipped, and 6 failed. The failures are existing fixture/baseline mismatches in duplicate model filenames, Windows drive path handling (two tests), Qwen prompt template aliases, the Krea/four-view pack count, and third-party node manifest naming. No test in the new Resource Core integration file failed.
+The pre-R2-C Canvas baseline was 284 Gateway tests: 277 passed, 1 skipped, and 6 failed. Those failures were already present in the parent commit: duplicate model filenames, two path/extra-model-path fixture mismatches, Qwen prompt template aliases, the Krea/four-view pack count, and third-party node manifest naming.
+
+On 2026-12-26, `HOST=127.0.0.1 npm test` completed with 291 tests: 284 passed, 6 failed, and 1 skipped. All seven added Gateway regressions passed; the failure count is unchanged from the 284-test parent baseline. `node --test test/resource-core-gateway.test.js` passed 16/16. `node --test test/resource-core-r2c-process.mjs` passed 1/1.
+
+The independent process acceptance builds the Go Core into a temporary directory and starts separate Runtime child processes against a temporary state file. It covers On-demand WAIT with permitted Context, retry after safe drain, Reserved protection, an unsafe Adapter fault observation and Quarantine, simultaneous requests with one holder, draining transition protection, and process interruption/restart quarantine followed by explicit reconciliation. The process test also catches Core contract mismatches that the in-memory synthetic fixture cannot expose, including Context's text encoding. All fixtures use synthetic GPU/ComfyUI evidence and isolated files; they do not start a real service or access a GPU.
+
+The Hivemind Go module at `420b4f0ad57708d9b1b37d2838e293b96a28e4ea` passed `go test -count=1 ./...`, `go test -race -count=1 ./...`, and `go vet ./...`. No Hivemind code changed in this round.
+
+Final R2-C counts and exact command output are recorded after the full suite in this document's Git revision and Linear WAR-218 update.
 
 On the unchanged Hivemind R2 worktree at 420b4f0ad57708d9b1b37d2838e293b96a28e4ea, `go test -race -count=1 ./...` and `go vet ./...` passed. The isolated R2 Provider, Supervisor and temporary-Core Node suites passed 11/11 with the documented ComfyUI Python environment. The Guarded Launcher Python suite passed 2/2. No real cgroup parent, Core service, ComfyUI service, model, or GPU was used.
 

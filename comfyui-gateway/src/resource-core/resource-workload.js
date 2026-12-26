@@ -15,6 +15,15 @@ export function createResourceWorkload(core, { host, resource, workload, mode, p
     return current
   }
 
+  function coreContext(context) {
+    if (context === undefined || context === null) return context
+    const value = typeof context === 'string' ? context : JSON.stringify(context)
+    if (typeof value !== 'string' || Buffer.byteLength(value, 'utf8') > 2048) {
+      throw new Error('Claim Context must encode to at most 2048 UTF-8 bytes')
+    }
+    return value
+  }
+
   async function verify(expected) {
     return requireCurrent((await core.inspect(host, resource)).claim, expected)
   }
@@ -23,7 +32,7 @@ export function createResourceWorkload(core, { host, resource, workload, mode, p
     requireCurrent,
     verify,
     async acquire({ context, ttlMs, operationId = randomUUID() } = {}) {
-      const receipt = await core.mutate('claims/request', { ...scope, mode, workload, ttlMs, context }, operationId)
+      const receipt = await core.mutate('claims/request', { ...scope, mode, workload, ttlMs, context: coreContext(context) }, operationId)
       try {
         validateClaim(receipt, key)
         return await verify(receipt)
@@ -32,7 +41,7 @@ export function createResourceWorkload(core, { host, resource, workload, mode, p
       }
     },
     async updateContext(claim, context, operationId) {
-      await core.mutate('claims/context', { ...scope, ...claimCAS(requireCurrent(claim, claim)), context }, operationId)
+      await core.mutate('claims/context', { ...scope, ...claimCAS(requireCurrent(claim, claim)), context: coreContext(context) }, operationId)
       return verify(claim)
     },
     async prepareRelease(expected, operationId = randomUUID()) {

@@ -37,6 +37,21 @@ export function createResourceAdapter(core, { host, resource, sample }) {
     return Object.freeze({ action, operationId, body: Object.freeze(body) })
   }
 
+  async function prepareAdmission({ operationId = randomUUID() } = {}) {
+    const { claim, fence } = await core.inspect(host, resource)
+    if (typeof fence !== 'string' || !fence) throw new Error('Core did not return a bound Adapter fence')
+    if (claim) return Object.freeze({ claim, command: null })
+
+    const evidence = await sample({ purpose: 'idle', resourceKey, claim: null, transition: null })
+    if (!evidence || evidence.safe !== true ||
+        typeof evidence.evidenceId !== 'string' || !evidence.evidenceId ||
+        typeof evidence.observedAt !== 'string' || !Number.isFinite(Date.parse(evidence.observedAt))) {
+      throw new Error('Provider did not return fresh idle evidence for Claim admission')
+    }
+    const body = { host, resource, fence, safe: true, evidenceId: evidence.evidenceId, observedAt: evidence.observedAt }
+    return Object.freeze({ claim: null, command: Object.freeze({ action: 'observe', operationId, body: Object.freeze(body) }) })
+  }
+
   function submit(command) {
     const route = routes.get(command?.action)
     if (!route || command.body?.host !== host || command.body?.resource !== resource || !command.operationId) {
@@ -45,5 +60,5 @@ export function createResourceAdapter(core, { host, resource, sample }) {
     return core.mutate(route, command.body, command.operationId)
   }
 
-  return { prepare, submit }
+  return { prepare, prepareAdmission, submit }
 }

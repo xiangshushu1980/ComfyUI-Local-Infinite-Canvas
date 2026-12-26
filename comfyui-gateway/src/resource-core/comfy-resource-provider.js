@@ -31,7 +31,7 @@ function terminalHistory(history, promptId) {
 }
 
 export function createComfyResourceProvider(core, {
-  host, resource, comfyBase, journalDir, checkExclusiveIngress, probeDevice, workerLifecycle, ingressToken, request = requestJson,
+  host, resource, comfyBase, journalDir, checkExclusiveIngress, probeDevice, probeFault, workerLifecycle, ingressToken, request = requestJson,
 }) {
   const resourceKey = claimResourceKey(host, resource)
   const origin = new URL(comfyBase)
@@ -132,12 +132,29 @@ export function createComfyResourceProvider(core, {
   }
 
   async function sample({ purpose, resourceKey: key, claim }) {
-    if (key !== resourceKey || !['idle', 'drain', 'reconcile'].includes(purpose) ||
+    if (key !== resourceKey || !['idle', 'drain', 'reconcile', 'fault'].includes(purpose) ||
         (claim && (!Number.isSafeInteger(claim.generation) || claim.generation < 1)) ||
         (purpose === 'drain' && claim?.state !== 'draining') ||
         (purpose === 'reconcile' && claim?.state !== 'quarantined') ||
+        (purpose === 'fault' && claim?.state !== 'held') ||
         (purpose === 'idle' && claim !== null)) {
       throw new Error('ComfyUI safety sample does not match the current Claim boundary')
+    }
+    if (purpose === 'fault') {
+      if (typeof probeFault !== 'function') throw new Error('ComfyUI fault observation witness is unavailable')
+      if (sampling || submitting > 0) throw drainPending('A ComfyUI submission or probe is still in flight')
+      sampling = true
+      try {
+        const fault = await probeFault({ resourceKey, purpose, claim })
+        const age = Date.now() - Date.parse(fault?.observedAt)
+        if (fault?.resourceKey !== resourceKey || fault.faulted !== true ||
+            typeof fault.observedAt !== 'string' || !Number.isFinite(age) || age < 0 || age > evidenceMaxAgeMs) {
+          throw new Error('Independent ComfyUI fault evidence is invalid or stale')
+        }
+        return { safe: false, evidenceId: randomUUID(), observedAt: fault.observedAt }
+      } finally {
+        sampling = false
+      }
     }
     if (claim) fencedThrough = Math.max(fencedThrough, claim.generation)
     if (sampling || submitting > 0) throw drainPending('A ComfyUI submission or probe is still in flight')

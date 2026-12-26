@@ -61,6 +61,7 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
   const fixedBase = "http://127.0.0.1:" + workerPort;
   let lifecycle;
   let probePromise;
+  let probeFault;
   const workerLifecycle = {
     begin: async claim => (await getLifecycle()).begin(claim),
     sample: async (...args) => (await getLifecycle()).sample(...args),
@@ -69,6 +70,10 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
   };
   const provider = createComfyResourceProvider(adapterCore, {
     host, resource, comfyBase: fixedBase + "/", journalDir, ingressToken, workerLifecycle,
+    probeFault: input => {
+      if (!probeFault) throw new Error('Independent ComfyUI fault observation witness is unavailable');
+      return probeFault(input);
+    },
     ...(comfyRequest ? { request: comfyRequest } : {}),
   });
   let tail = Promise.resolve();
@@ -82,6 +87,9 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
     if (typeof probe.probeIdle !== "function" || typeof probe.sampleGpuCleanup !== "function") {
       throw new Error("GPU probe module must export probeIdle and sampleGpuCleanup");
     }
+    probeFault = typeof probe.probeFault === "function"
+      ? input => probe.probeFault({ ...input, resourceKey, gpuUuid })
+      : null;
     lifecycle = (lifecycleFactory || createComfyWorkerLifecycle)({
       resourceKey, gpuUuid, start: startWorker,
       createIngressCheck: () => createComfyIngressCheck({
@@ -175,7 +183,8 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
       }
       const workload = createResourceWorkload(ownerCore, { host, resource, workload: "comfyui", mode, principal });
       const adapter = createResourceAdapter(adapterCore, { host, resource, sample: input => provider.sample(input) });
-      await adapter.submit(await adapter.prepare("observe"));
+      const admission = await adapter.prepareAdmission();
+      if (admission.command) await adapter.submit(admission.command);
       abortIfNeeded(signal);
       const ttlMs = acquireIntent?.ttlMs ?? (mode === "reserved" ? Number(env.HIVE_RESOURCE_RESERVED_TTL_MS || 300000) : undefined);
       if (!acquireIntent) {
