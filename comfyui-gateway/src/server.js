@@ -29,6 +29,8 @@ import { createPoseAtlasCatalog } from "./pose-atlas.js";
 import { createFreeWorkflowStore, applyFreeInputs } from "./free-workflows.js";
 import { applyMossLayoutPrompt } from "./layout-prompt.js";
 import { runImage, runVideo, runWorkflow } from "./runner.js";
+import { createClaimRuntime } from "./resource-core/claim-runtime.js";
+import { gatewayResourceMode as normalizeGatewayResourceMode } from "./resource-core/mode.js";
 import { createSkinUnlockStore } from "./skin-unlocks.js";
 import { readSystemStats } from "./system-stats.js";
 import { createTaskStore } from "./tasks.js";
@@ -105,6 +107,10 @@ function requestGatewayToken(req) {
   const authorization = String(req.headers.authorization || "");
   const match = authorization.match(/^Bearer\s+(.+)$/i);
   return match ? match[1].trim() : "";
+}
+
+function gatewayResourceMode(req) {
+  return normalizeGatewayResourceMode(req.body);
 }
 
 function gatewayTokenMatches(candidate, expected) {
@@ -454,7 +460,7 @@ function isLoopbackPeer(address) {
   return raw === "::1" || raw === "localhost" || raw.startsWith("127.");
 }
 
-export async function stopGateway({ tasks, comfy, setup, server, abortActiveRequests, logger } = {}) {
+export async function stopGateway({ tasks, comfy, resourceClaims, setup, server, abortActiveRequests, logger } = {}) {
   try {
     setup?.stop?.();
   } catch {
@@ -470,7 +476,7 @@ export async function stopGateway({ tasks, comfy, setup, server, abortActiveRequ
   } catch {
     /* 同上 */
   }
-  const result = await tasks.cancelInFlight(comfy, { timeoutMs: 2500 });
+  const result = await tasks.cancelInFlight(resourceClaims || comfy, { timeoutMs: 2500 });
   if (result.total) logger?.info?.(`关停取消 ${result.total} 个在途任务${result.timedOut ? "（等待超时）" : ""}`);
   await tasks.persistNow();
   return result;
@@ -478,6 +484,9 @@ export async function stopGateway({ tasks, comfy, setup, server, abortActiveRequ
 
 export async function createGatewayApp(overrides = {}) {
   const config = loadConfig(overrides);
+  const resourceClaims = overrides.resourceClaims ?? (overrides.resourceCoreEnabled
+    ? createClaimRuntime({ dataDir: config.dataDir, env: overrides.resourceCoreEnv || process.env })
+    : null);
   const logger = createLogger(overrides.logPrefix || "gateway");
   try {
     const recovery = await recoverWorkflowBackups(config);
@@ -500,6 +509,14 @@ export async function createGatewayApp(overrides = {}) {
     logger,
     previewHub,
   });
+  async function withResourceClaim(req, signal, caller, operation) {
+    if (!resourceClaims) return operation(comfy);
+    return resourceClaims.run({
+      mode: gatewayResourceMode(req),
+      context: { caller, requestId: req.id || null, purpose: "Canvas Gateway managed GPU workload" },
+      signal,
+    }, ({ comfy: managedComfy }) => operation(managedComfy));
+  }
   const mainModels = createMainModelStore({ dataDir: config.dataDir, logger });
   await mainModels.load();
   const registry = createRegistry({
@@ -1003,7 +1020,7 @@ export async function createGatewayApp(overrides = {}) {
     }
     const before = await readSystemStats({ cacheMs: 0 });
     const started = Date.now();
-    await comfy.freeMemory();
+    await withResourceClaim(_req, undefined, "free-memory", managedComfy => managedComfy.freeMemory());
     const beforeVram = before.gpu?.[0]?.memoryUsedMb || 0;
     let after = before;
     let lastVram = beforeVram;
@@ -1491,6 +1508,8 @@ export async function createGatewayApp(overrides = {}) {
         entry: { name: entry.name, type: "image", workflow, bindings: {}, defaults: {}, presets: {} },
         context: buildContext({ prompt: effectivePrompt, count: 1 }),
         comfy,
+        resourceClaims,
+        resourceMode: gatewayResourceMode(req),
         timeoutMs: config.requestTimeoutMs,
         pollIntervalMs: config.pollIntervalMs,
         signal: abort.signal,
@@ -1563,6 +1582,8 @@ export async function createGatewayApp(overrides = {}) {
         entry: { name: entry.name, type: "video", workflow, bindings: {}, defaults: {}, presets: {} },
         context: buildContext({ prompt: effectivePrompt, count: 1 }),
         comfy,
+        resourceClaims,
+        resourceMode: gatewayResourceMode(req),
         timeoutMs: config.videoTimeoutMs,
         pollIntervalMs: config.pollIntervalMs,
         signal,
@@ -1614,6 +1635,8 @@ export async function createGatewayApp(overrides = {}) {
         entry,
         context,
         comfy,
+        resourceClaims,
+        resourceMode: gatewayResourceMode(req),
         timeoutMs: config.requestTimeoutMs,
         pollIntervalMs: config.pollIntervalMs,
         signal: abort.signal,
@@ -1671,6 +1694,8 @@ export async function createGatewayApp(overrides = {}) {
         entry,
         context,
         comfy,
+        resourceClaims,
+        resourceMode: gatewayResourceMode(req),
         timeoutMs: config.requestTimeoutMs,
         pollIntervalMs: config.pollIntervalMs,
         signal: abort.signal,
@@ -1766,6 +1791,8 @@ export async function createGatewayApp(overrides = {}) {
         entry,
         context,
         comfy,
+        resourceClaims,
+        resourceMode: gatewayResourceMode(req),
         timeoutMs: config.requestTimeoutMs,
         pollIntervalMs: config.pollIntervalMs,
         signal: abort.signal,
@@ -1806,7 +1833,7 @@ export async function createGatewayApp(overrides = {}) {
     const cloudImages = useCloud ? files.map((file) => `data:${file.mimetype || "image/png"};base64,${file.buffer.toString("base64")}`) : [];
     const abort = abortOnDisconnect(req, res, registerActiveRequest);
     try {
-      const result = await promptOptimizer.optimize({
+      const optimize = (managedComfy) => promptOptimizer.optimize({
         prompt: body.prompt,
         mode: body.mode,
         duration: body.duration ?? body.seconds,
@@ -1822,7 +1849,9 @@ export async function createGatewayApp(overrides = {}) {
           apiKey: body.cloudApiKey,
           model: body.cloudModel,
         },
+        comfy: managedComfy,
       });
+      const result = useCloud ? await optimize(undefined) : await withResourceClaim(req, abort.signal, "prompt-optimize", optimize);
       res.json({ ok: true, ...result });
     } catch (error) {
       if (abort.signal.aborted) {
@@ -1844,7 +1873,7 @@ export async function createGatewayApp(overrides = {}) {
     const uploadedImages = files.length ? await uploadImages(comfy, files) : [];
     const abort = abortOnDisconnect(req, res, registerActiveRequest);
     try {
-      const result = await promptOptimizer.optimizeImage({
+      const result = await withResourceClaim(req, abort.signal, "image-prompt-optimize", (managedComfy) => promptOptimizer.optimizeImage({
         prompt: body.prompt,
         mode: body.mode,
         language: body.language,
@@ -1852,7 +1881,8 @@ export async function createGatewayApp(overrides = {}) {
         imageCount: Number(body.imageCount) || 0,
         engine: "local",
         signal: abort.signal,
-      });
+        comfy: managedComfy,
+      }));
       res.json({ ok: true, ...result });
     } catch (error) {
       if (abort.signal.aborted) {
@@ -1874,7 +1904,13 @@ export async function createGatewayApp(overrides = {}) {
     const cloudImages = useCloud ? files.slice(0, 1).map((file) => `data:${file.mimetype || "image/png"};base64,${file.buffer.toString("base64")}`) : [];
     const abort = abortOnDisconnect(req, res, registerActiveRequest);
     try {
-      const result = await promptOptimizer.captionImage({
+      const result = useCloud
+        ? await promptOptimizer.captionImage({
+          uploadedImages, cloudImages, language: body.language, instruction: body.instruction,
+          engine: body.engine, cloud: { baseUrl: body.cloudBaseUrl, apiKey: body.cloudApiKey, model: body.cloudModel },
+          signal: abort.signal,
+        })
+        : await withResourceClaim(req, abort.signal, "image-caption", managedComfy => promptOptimizer.captionImage({
         uploadedImages,
         cloudImages,
         language: body.language,
@@ -1882,7 +1918,8 @@ export async function createGatewayApp(overrides = {}) {
         engine: body.engine,
         cloud: { baseUrl: body.cloudBaseUrl, apiKey: body.cloudApiKey, model: body.cloudModel },
         signal: abort.signal,
-      });
+          comfy: managedComfy,
+        }));
       res.json({ ok: true, ...result });
     } catch (error) {
       if (abort.signal.aborted) {
@@ -1940,6 +1977,8 @@ export async function createGatewayApp(overrides = {}) {
         entry,
         context,
         comfy,
+        resourceClaims,
+        resourceMode: gatewayResourceMode(req),
         timeoutMs: config.videoTimeoutMs,
         pollIntervalMs: config.pollIntervalMs,
         signal,
@@ -1982,8 +2021,8 @@ export async function createGatewayApp(overrides = {}) {
     });
     tasks.enqueue(task, async (_task, progress, signal) => {
       progress?.({ phase: "interpolating", progress: 0.1 });
-      const interpolated = await videoInterpolator.interpolate({
-        comfy,
+      const interpolated = await withResourceClaim(req, signal, "video-interpolation", managedComfy => videoInterpolator.interpolate({
+        comfy: managedComfy,
         buffer: source.buffer,
         filename: source.originalname || "input.mp4",
         multiplier: multiplier === "3x" ? 3 : 2,
@@ -1992,7 +2031,7 @@ export async function createGatewayApp(overrides = {}) {
         signal,
         timeoutMs: config.interpolationTimeoutMs,
         onProgress: progress,
-      });
+      }));
       return {
         buffer: interpolated.buffer,
         ext: extFromMime(interpolated.mimeType, interpolated.filename, "mp4"),
@@ -2126,6 +2165,8 @@ export async function createGatewayApp(overrides = {}) {
         entry,
         context,
         comfy,
+        resourceClaims,
+        resourceMode: gatewayResourceMode(req),
         timeoutMs: config.videoTimeoutMs,
         pollIntervalMs: config.pollIntervalMs,
         signal,
@@ -2139,8 +2180,8 @@ export async function createGatewayApp(overrides = {}) {
       let file = result.files[0];
       if (interpolation !== "off") {
         progress?.({ phase: "interpolating", progress: 0.97 });
-        const interpolated = await videoInterpolator.interpolate({
-          comfy,
+        const interpolated = await withResourceClaim(req, signal, "video-interpolation", managedComfy => videoInterpolator.interpolate({
+          comfy: managedComfy,
           buffer: file.buffer,
           filename: file.filename,
           multiplier: interpolation === "3x" ? 3 : 2,
@@ -2148,7 +2189,7 @@ export async function createGatewayApp(overrides = {}) {
           signal,
           timeoutMs: config.interpolationTimeoutMs,
           onProgress: progress,
-        });
+        }));
         file = { ...file, buffer: interpolated.buffer, filename: interpolated.filename, mimeType: interpolated.mimeType };
       }
       return {
@@ -2222,7 +2263,7 @@ export async function createGatewayApp(overrides = {}) {
   app.post("/v1/videos/:id/cancel", async (req, res) => {
     const task = tasks.get(req.params.id);
     if (!task) throw new HttpError("视频任务不存在", { status: 404, code: "video_not_found" });
-    const result = await tasks.cancel(req.params.id, comfy);
+    const result = await tasks.cancel(req.params.id, resourceClaims || comfy);
     res.json(result);
   });
 
@@ -2266,12 +2307,12 @@ export async function createGatewayApp(overrides = {}) {
     );
   });
 
-  return { app, config, logger, registry, tasks, sessions, setup, comfy, skinUnlocks, abortActiveRequests };
+  return { app, config, logger, registry, tasks, sessions, setup, comfy, resourceClaims, skinUnlocks, abortActiveRequests };
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
-  const { app, config, logger, tasks, setup, comfy, abortActiveRequests } = await createGatewayApp();
+  const { app, config, logger, tasks, setup, comfy, resourceClaims, abortActiveRequests } = await createGatewayApp({ resourceCoreEnabled: true });
   let cleanupTimer = null;
   let stopping = false;
   const cleanup = () =>
@@ -2291,7 +2332,7 @@ if (isMain) {
     stopping = true;
     logger.info("shutting down");
     if (cleanupTimer) clearInterval(cleanupTimer);
-    await stopGateway({ tasks, comfy, setup, server, abortActiveRequests, logger });
+    await stopGateway({ tasks, comfy, resourceClaims, setup, server, abortActiveRequests, logger });
     process.exit(exitCode);
   };
   app.locals.requestShutdown = () => void shutdown();

@@ -341,7 +341,7 @@ async function cloudOptimize({ prompt, mode, duration, referenceNote, language, 
   };
 }
 
-export function createPromptOptimizer({ config, comfy, logger, modelAliasFor = null, loaderSpecs = undefined }) {
+export function createPromptOptimizer({ config, comfy: defaultComfy, logger, modelAliasFor = null, loaderSpecs = undefined }) {
   // 反推/优化提交的是打包模板，模型名写死在模板里；必须和出图路径一样套别名。
   // loaderSpecs 允许传 getter：网关启动扫描可能还没完成，不能拿旧快照。
   function withAliases(workflow) {
@@ -378,7 +378,8 @@ export function createPromptOptimizer({ config, comfy, logger, modelAliasFor = n
     return deepClone(captionTemplate);
   }
 
-  async function optimize({ prompt, mode, duration, referenceNote, language, uploadedImages = [], cloudImages = [], imageCount = 0, signal, engine = "local", cloud = {} }) {
+  async function optimize({ prompt, mode, duration, referenceNote, language, uploadedImages = [], cloudImages = [], imageCount = 0, signal, engine = "local", cloud = {}, comfy: backend }) {
+    const comfy = backend || defaultComfy;
     const text = String(prompt || "").trim();
     if (!text) throw new PromptOptimizeError("缺少提示词", { status: 400, code: "missing_prompt" });
     if (text.length > 8000) throw new PromptOptimizeError("提示词过长", { status: 400, code: "prompt_too_long" });
@@ -487,7 +488,8 @@ export function createPromptOptimizer({ config, comfy, logger, modelAliasFor = n
     }
   }
 
-  async function optimizeImage({ prompt, mode, uploadedImages = [], imageCount = 0, signal }) {
+  async function optimizeImage({ prompt, mode, uploadedImages = [], imageCount = 0, signal, comfy: backend }) {
+    const comfy = backend || defaultComfy;
     const text = String(prompt || "").trim();
     if (!text) throw new PromptOptimizeError("缺少提示词", { status: 400, code: "missing_prompt" });
     if (text.length > 8000) throw new PromptOptimizeError("提示词过长", { status: 400, code: "prompt_too_long" });
@@ -570,7 +572,8 @@ export function createPromptOptimizer({ config, comfy, logger, modelAliasFor = n
     }
   }
 
-  async function captionImage({ uploadedImages = [], cloudImages = [], language = "zh", instruction = "", engine = "qwen35", cloud = {}, signal }) {
+  async function captionImage({ uploadedImages = [], cloudImages = [], language = "zh", instruction = "", engine = "qwen35", cloud = {}, signal, comfy: backend }) {
+    const comfy = backend || defaultComfy;
     if (String(engine || "").toLowerCase() === "cloud") {
       const startedCloud = Date.now();
       if (!cloudImages.length) throw new PromptOptimizeError("云端反推需要 1 张图片", { status: 400, code: "missing_reference_image" });

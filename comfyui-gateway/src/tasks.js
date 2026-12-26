@@ -294,7 +294,11 @@ export function createTaskStore({ dataDir, publicBaseUrl, logger, retentionDays 
     schedulePersist();
     task._controller?.abort();
     try {
-      if (task.promptId && comfy) await (typeof comfy.cancel === "function" ? comfy.cancel(task.promptId) : comfy.interrupt(task.promptId));
+      if (task.promptId && comfy) {
+        if (typeof comfy.cancelPrompt === "function") await comfy.cancelPrompt(task.promptId);
+        else if (typeof comfy.cancel === "function") await comfy.cancel(task.promptId);
+        else await comfy.interrupt(task.promptId);
+      }
     } catch (error) {
       task._cancelFailed = true;
       task.status = "failed";
