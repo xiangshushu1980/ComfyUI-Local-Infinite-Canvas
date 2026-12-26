@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { createCoreClient, claimCAS } from "./resource-core-client.js";
+import { createCoreClient, claimCAS, requestJson } from "./resource-core-client.js";
 import { createResourceWorkload } from "./resource-workload.js";
 import { createResourceAdapter } from "./resource-adapter.js";
 import { createComfyResourceProvider } from "./comfy-resource-provider.js";
@@ -11,6 +11,7 @@ import { createComfyWorkerSupervisor } from "./comfy-worker-supervisor.js";
 import { createComfyWorkerLifecycle } from "./comfy-worker-lifecycle.js";
 import { createComfyIngressCheck } from "./comfy-native-attestation.js";
 import { createComfyOnDemandController } from "./comfy-on-demand-controller.js";
+import { writeJsonAtomic } from "../util.js";
 import { createComfyClient } from "../comfy-client.js";
 
 function required(env, name) {
@@ -248,6 +249,29 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
   return {
     run,
     resourceKey,
+    async readCatalog(refresh = false) {
+      const file = path.join(stateDir, "worker-catalog.json");
+      if (!refresh) {
+        const cache = JSON.parse(await readFile(file, "utf8"));
+        if (cache.resourceKey !== resourceKey || cache.root !== comfyRoot) throw new Error("Worker configuration changed. Refresh the catalog.");
+        return cache;
+      }
+      const catalog = await run({ context: "扫描 ComfyUI 节点与模型目录" }, async () => {
+        if (!await workerLifecycle.checkIngress({ resourceKey })) throw new Error("Worker identity not confirmed");
+        const nodes = await requestJson(fixedBase, "/api/object_info", { token: ingressToken, timeoutMs: 30000 });
+        if (!nodes.SaveImage || !nodes.LoadImage) throw new Error("Incomplete ComfyUI catalog");
+        return { resourceKey, root: comfyRoot, capturedAt: new Date().toISOString(), nodes };
+      });
+      await writeJsonAtomic(file, catalog);
+      return catalog;
+    },
+    async stageInput(buffer, filename) {
+      // Uploads precede Claim acquisition. Write only new media in the local input directory.
+      if (path.basename(filename) !== filename || !/\.(png|webp|jpg|jpeg|gif|bmp|avif|mp4|mov|mkv|webm|wav|mp3|flac|m4a|ogg)$/i.test(filename))
+        throw new Error("Unsupported input filename");
+      await writeFile(path.join(comfyRoot, "input", filename), buffer, { flag: "wx", mode: 0o600 });
+      return { name: filename, subfolder: "", type: "input" };
+    },
     // Both entry points share admission, the submission journal and the
     // retained worker scope. Core arbitrates races between their principals.
     async createController() {

@@ -79,7 +79,8 @@ def install_guard(app, *, token, resource_key, gpu_uuid, admission_open=None):
         read_path = path[4:] if path.startswith("/api/") else path
         if request.method in ("GET", "HEAD") and READ_PATH.fullmatch(read_path):
             return await handler(request)
-        if request.method == "POST" and path in ("/prompt", "/api/prompt"):
+        if ((request.method == "POST" and path in ("/prompt", "/api/prompt"))
+                or (request.method == "GET" and path == "/api/object_info")):
             values = request.headers.getall("Authorization", [])
             if (len(values) == 1 and hmac.compare_digest(values[0].encode("utf-8"), bearer)
                     and (admission_open is None or admission_open())):

@@ -508,6 +508,8 @@ export async function createGatewayApp(overrides = {}) {
     logger,
     previewHub,
   });
+  if (resourceClaims?.stageInput) comfy.uploadImage = resourceClaims.stageInput;
+  if (resourceClaims?.readCatalog) comfy.readCatalog = resourceClaims.readCatalog;
   function checkedClaims(req) {
     checkExclusiveRequest(req.body);
     return resourceClaims;
@@ -1132,7 +1134,12 @@ export async function createGatewayApp(overrides = {}) {
     setTimeout(() => app.locals.requestShutdown(), 30);
   });
 
-  app.post("/api/setup/scan", (_req, res) => {
+  app.post("/api/setup/scan", async (_req, res) => {
+    if (resourceClaims?.readCatalog) {
+      await resourceClaims.readCatalog(true);
+      await setup.scan("managed-refresh");
+      return res.json({ ok: setup.status().phase === "ready", status: setup.status() });
+    }
     void setup.scan().catch((error) => logger.warn(`manual setup scan failed: ${error.message}`));
     res.json({ ok: true, status: setup.status() });
   });
@@ -2309,6 +2316,7 @@ export async function createGatewayApp(overrides = {}) {
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
   const { app, config, logger, tasks, setup, comfy, resourceClaims, abortActiveRequests } = await createGatewayApp({ resourceCoreEnabled: true });
+  await setup.scan("cached-start");
   let controller;
   if (process.env.HIVE_COMFY_CONTROLLER_PORT) {
     const port = Number(process.env.HIVE_COMFY_CONTROLLER_PORT);

@@ -763,9 +763,10 @@ export function createSetupManager({ config, registry, comfy, logger, mainModelF
             await persist();
             const started = Date.now();
             try {
-                await comfy.systemStats();
-                const objectInfo = await comfy.objectInfo();
-                const folderPaths = typeof comfy.folderPaths === "function" ? await comfy.folderPaths() : {};
+                const cached = comfy.readCatalog ? await comfy.readCatalog() : null;
+                if (!cached) await comfy.systemStats();
+                const objectInfo = cached ? cached.nodes : await comfy.objectInfo();
+                const folderPaths = !cached && typeof comfy.folderPaths === "function" ? await comfy.folderPaths() : {};
                 const classes = new Set(Object.keys(objectInfo || {}));
                 const specs = discoverModelLoaderSpecs(objectInfo);
                 const loaders = collectLoaderOptions(objectInfo, specs);
@@ -853,6 +854,10 @@ export function createSetupManager({ config, registry, comfy, logger, mainModelF
                     scannedAt: nowIso(),
                     scanDurationMs,
                 });
+                if (cached) {
+                    state.comfyReachable = false;
+                    state.catalogCapturedAt = cached.capturedAt;
+                }
                 outcome = { ok: true, reason };
                 logger?.info?.(`setup scan ready: ${counts.available}/${counts.total} workflows, ${missing.uiWorkflows} UI workflow(s) skipped, ${scanDurationMs}ms`);
                 if (gatewayScan.added?.length || comfyScan.imported || comfyScan.removed) {
