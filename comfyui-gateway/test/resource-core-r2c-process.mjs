@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { mkdir, mkdtemp, rm } from 'node:fs/promises'
 import { spawn, spawnSync } from 'node:child_process'
+import { once } from 'node:events'
 import { createServer } from 'node:net'
 import { createServer as createHttpServer } from 'node:http'
 import os from 'node:os'
@@ -38,18 +39,24 @@ async function createClaimBarrierProxy(upstream) {
       const body = Buffer.concat(chunks)
       if (barrier && request.method === 'POST' && new URL(request.url, upstream).pathname.endsWith('/claims/request')) {
         const active = barrier
-        active.arrivals += 1
-        if (active.arrivals === 2) {
-          clearTimeout(active.timeout)
-          active.resolvePair()
-          active.release()
-          barrier = null
+        if (!active.cancelled) {
+          active.principals.add(request.headers.authorization)
+          active.arrive(true)
+          if (active.principals.size === 2) {
+            clearTimeout(active.timeout)
+            active.finish(true)
+            barrier = null
+          }
         }
-        await active.gate
+        if (!await active.paired) {
+          response.writeHead(408, { 'content-type': 'application/json' })
+          response.end(JSON.stringify({ error: 'Both Runtime processes did not reach the claims/request barrier' }))
+          return
+        }
       }
       const target = new URL(request.url, upstream)
       const result = await fetch(target, {
-        method: request.method,
+        method: request.method, signal: AbortSignal.timeout(10000),
         headers: { authorization: request.headers.authorization || '', 'content-type': request.headers['content-type'] || 'application/json' },
         ...(['GET', 'HEAD'].includes(request.method) ? {} : { body }),
       })
@@ -64,23 +71,29 @@ async function createClaimBarrierProxy(upstream) {
   const url = `http://127.0.0.1:${server.address().port}`
   return {
     url,
-    arm() {
-      let release
-      let resolvePair
-      let rejectPair
-      const gate = new Promise(resolve => { release = resolve })
-      const bothArrived = new Promise((resolve, reject) => { resolvePair = resolve; rejectPair = reject })
-      const active = { arrivals: 0, gate, release, resolvePair, rejectPair, timeout: null }
-      active.timeout = setTimeout(() => {
-        if (barrier !== active) return
-        barrier = null
-        active.release()
-        active.rejectPair(new Error('Both Runtime processes did not reach the claims/request barrier'))
-      }, 10000)
+    arm(timeoutMs = 8000) {
+      let arrive
+      let finish
+      const firstArrived = new Promise(resolve => { arrive = resolve })
+      const paired = new Promise(resolve => { finish = resolve })
+      const active = { principals: new Set(), arrive, finish, paired, cancelled: false }
+      active.cancel = () => {
+        clearTimeout(active.timeout)
+        active.cancelled = true
+        arrive(false)
+        finish(false)
+      }
+      active.timeout = setTimeout(active.cancel, timeoutMs)
       barrier = active
-      return bothArrived
+      return { firstArrived, paired }
     },
-    close: () => new Promise(resolve => server.close(resolve)),
+    close: () => {
+      barrier?.cancel()
+      return new Promise(resolve => {
+        server.close(resolve)
+        server.closeAllConnections()
+      })
+    },
   }
 }
 
@@ -94,19 +107,44 @@ async function eventually(fn, timeoutMs = 10000) {
 }
 
 function linesFor(child) {
-  const queue = []
-  const waiters = []
   const rl = readline.createInterface({ input: child.stdout, crlfDelay: Infinity })
-  rl.on('line', line => {
-    let value
-    try { value = JSON.parse(line) } catch { return }
-    const waiter = waiters.shift()
-    if (waiter) waiter(value)
-    else queue.push(value)
-  })
+  const lines = rl[Symbol.asyncIterator]()
+  let failure
+  const fail = error => { failure = error; rl.close() }
+  child.on('error', fail)
+  child.stdin.on('error', fail)
+  const describe = () => 'Runtime ' + (child.pid ?? '(not started)') +
+    ' (exit=' + child.exitCode + ', signal=' + child.signalCode + '): ' +
+    (failure?.message || child.stderrText?.() || 'no stderr')
   return {
-    next: () => queue.length ? Promise.resolve(queue.shift()) : new Promise(resolve => waiters.push(resolve)),
+    async next() {
+      let timer
+      const deadline = new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('Timed out waiting for message from ' + describe())), 15000)
+      })
+      try {
+        for (;;) {
+          const { value, done } = await Promise.race([lines.next(), deadline])
+          if (done) throw new Error('Message stream closed for ' + describe())
+          try { return JSON.parse(value) } catch { /* Ignore non-JSON diagnostics. */ }
+        }
+      } finally {
+        clearTimeout(timer)
+      }
+    },
     close: () => rl.close(),
+  }
+}
+
+async function stopChild(child, signal) {
+  if (!child?.pid || child.exitCode !== null || child.signalCode !== null) return
+  const exited = once(child, 'exit', { signal: AbortSignal.timeout(3000) })
+  child.kill(signal)
+  try {
+    await exited
+  } catch (error) {
+    if (error.name !== 'AbortError' || signal === 'SIGKILL') throw error
+    await stopChild(child, 'SIGKILL')
   }
 }
 
@@ -129,7 +167,7 @@ function spawnRuntime(coreUrl, dataDir, ownerToken) {
 
 async function coreRequest(coreUrl, token, route, { method = 'GET', body } = {}) {
   const response = await fetch(new URL('/api/core/' + route, coreUrl), {
-    method, headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' },
+    method, signal: AbortSignal.timeout(10000), headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' },
     ...(body ? { body: JSON.stringify(body) } : {}),
   })
   const payload = await response.json()
@@ -138,16 +176,23 @@ async function coreRequest(coreUrl, token, route, { method = 'GET', body } = {})
 
 test('R2-C independent Runtime processes preserve Core arbitration, drain, fencing and restart recovery', async t => {
   const scratch = await mkdtemp(path.join(os.tmpdir(), 'war218-r2c-core-'))
-  t.after(() => rm(scratch, { recursive: true, force: true }))
   const clients = []
   let claimBarrierProxy
+  let core
   t.after(async () => {
+    const stopped = await Promise.allSettled([
+      ...clients.map(child => stopChild(child, 'SIGTERM')),
+      stopChild(core, 'SIGTERM'),
+    ])
     for (const child of clients) {
-      if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL')
       child.closeInput()
       child.closeReader()
     }
     await claimBarrierProxy?.close()
+    await rm(scratch, { recursive: true, force: true })
+    for (const result of stopped) {
+      if (result.status === 'rejected') throw result.reason
+    }
   })
   const binary = path.join(scratch, 'resource-core')
   const build = spawnSync('go', ['build', '-o', binary, '.'], { cwd: moduleRoot, encoding: 'utf8', timeout: 120000 })
@@ -157,7 +202,6 @@ test('R2-C independent Runtime processes preserve Core arbitration, drain, fenci
   const homePath = path.join(scratch, 'home')
   const port = await freePort()
   const coreUrl = `http://127.0.0.1:${port}`
-  let core
   const startCore = () => {
     core = spawn(binary, [], {
       cwd: scratch,
@@ -174,20 +218,16 @@ test('R2-C independent Runtime processes preserve Core arbitration, drain, fenci
     })
     const diagnostics = []
     core.stderr.on('data', chunk => diagnostics.push(String(chunk)))
+    core.on('error', error => diagnostics.push(error.message))
     core.diagnostics = () => diagnostics.join('')
   }
-  const stopCore = async signal => {
-    if (!core || core.exitCode !== null) return
-    core.kill(signal)
-    await new Promise(resolve => core.once('exit', resolve))
-  }
+  const stopCore = signal => stopChild(core, signal)
   startCore()
   await eventually(async () => {
     const result = await coreRequest(coreUrl, 'r2c-owner-a', 'identity')
     if (result.status !== 200) throw new Error(core.diagnostics())
     return result
   })
-  t.after(() => stopCore('SIGTERM'))
 
   const dirA = path.join(scratch, 'runtime-a')
   const dirB = path.join(scratch, 'runtime-b')
@@ -249,8 +289,7 @@ test('R2-C independent Runtime processes preserve Core arbitration, drain, fenci
   })
   assert.equal(finish.status, 200)
   assert.equal(finish.payload.claim, null)
-  a.kill('SIGKILL')
-  await new Promise(resolve => a.once('exit', resolve))
+  await stopChild(a, 'SIGKILL')
   a.closeReader()
 
   // C5: two separate Node processes race the same empty Core resource; only one can hold it.
@@ -260,24 +299,48 @@ test('R2-C independent Runtime processes preserve Core arbitration, drain, fenci
   const c = spawnRuntime(claimBarrierProxy.url, cData, 'r2c-owner-a')
   const d = spawnRuntime(claimBarrierProxy.url, dData, 'r2c-owner-b')
   clients.push(c, d)
-  await c.next(); await d.next()
-  const bothAtClaimsRequest = claimBarrierProxy.arm()
+  const cReady = await c.next()
+  const dReady = await d.next()
+  assert.equal(cReady.event, 'ready')
+  assert.equal(dReady.event, 'ready')
+  assert.notEqual(cReady.pid, dReady.pid)
+  const { firstArrived, paired } = claimBarrierProxy.arm()
   c.sendCommand({ type: 'run', hold: true, mode: 'on-demand', context: { task: 'race C' } })
+  // C's real idle observation has committed when its Claim request reaches the
+  // proxy. Start D only then, so its idle sample cannot overtake C's.
+  assert.ok(await firstArrived, 'First Runtime did not reach the claims/request barrier')
   d.sendCommand({ type: 'run', hold: true, mode: 'on-demand', context: { task: 'race D' } })
-  await bothAtClaimsRequest
-  const cResult = c.next()
-  const dResult = d.next()
-  const [cOutcome, dOutcome] = await Promise.all([cResult, dResult])
+  assert.ok(await paired, 'Both Runtime processes did not reach the claims/request barrier')
+  const [cOutcome, dOutcome] = await Promise.all([c.next(), d.next()])
   const first = [cOutcome, dOutcome].find(value => value.event === 'acquired')
   const losingResult = [cOutcome, dOutcome].find(value => value.event === 'rejected')
   assert.ok(first, JSON.stringify([cOutcome, dOutcome]))
   assert.ok(losingResult, JSON.stringify([cOutcome, dOutcome]))
-  const winner = first.claim.owner === 'gateway-a' ? c : d
-  const loser = winner === c ? d : c
-  assert.equal(losingResult.event, 'rejected')
+  const winner = first === cOutcome ? c : d
+  assert.equal(first.claim.owner, winner === c ? 'gateway-a' : 'gateway-b')
   assert.equal(losingResult.code, 'CLAIM_WAIT')
+  const holder = await coreRequest(coreUrl, 'r2c-adapter-token', 'claims?host=r2c-test&resource=gpu%3A0')
+  assert.equal(holder.status, 200)
+  assert.equal(holder.payload.claim.state, 'held')
+  assert.deepEqual(holder.payload.claim, first.claim)
   winner.sendCommand({ type: 'release' })
   assert.equal((await winner.next()).event, 'completed')
+
+  // A failed pair must reject both the waiting request and any late arrival.
+  // Empty bodies are sufficient here: neither request may reach the real Core.
+  const incomplete = claimBarrierProxy.arm(1000)
+  const [arrived, pairedAfterTimeout, waiting] = await Promise.all([
+    incomplete.firstArrived,
+    incomplete.paired,
+    coreRequest(claimBarrierProxy.url, 'r2c-owner-a', 'claims/request', { method: 'POST', body: {} }),
+  ])
+  assert.ok(arrived, 'Timeout check did not reach the barrier')
+  assert.equal(pairedAfterTimeout, false)
+  assert.equal(waiting.status, 408)
+  assert.match(waiting.payload.error, /did not reach the claims\/request barrier/)
+  const late = await coreRequest(claimBarrierProxy.url, 'r2c-owner-b', 'claims/request', { method: 'POST', body: {} })
+  assert.equal(late.status, 408)
+  assert.match(late.payload.error, /did not reach the claims\/request barrier/)
 
   // C4: a true unsafe Adapter observation isolates the held Claim in Quarantine.
   const faultRuntime = spawnRuntime(coreUrl, path.join(scratch, 'runtime-fault'), 'r2c-owner-a')
@@ -307,8 +370,7 @@ test('R2-C independent Runtime processes preserve Core arbitration, drain, fenci
   assert.equal(faultCommand.body.safe, false)
   const fault = await faultAdapter.submit(faultCommand)
   assert.equal(fault.claim.state, 'quarantined')
-  faultRuntime.kill('SIGKILL')
-  await new Promise(resolve => faultRuntime.once('exit', resolve))
+  await stopChild(faultRuntime, 'SIGKILL')
   faultRuntime.closeReader()
 
   const faultQuarantine = await coreRequest(coreUrl, 'r2c-adapter-token', 'claims?host=r2c-test&resource=gpu%3A0')
@@ -331,8 +393,7 @@ test('R2-C independent Runtime processes preserve Core arbitration, drain, fenci
   interruptedOwner.sendCommand({ type: 'run', hold: true, mode: 'on-demand', context: { task: 'process interruption' } })
   const interruptionClaim = await interruptedOwner.next()
   assert.equal(interruptionClaim.event, 'acquired', JSON.stringify(interruptionClaim))
-  interruptedOwner.kill('SIGKILL')
-  await new Promise(resolve => interruptedOwner.once('exit', resolve))
+  await stopChild(interruptedOwner, 'SIGKILL')
   interruptedOwner.closeReader()
   await stopCore('SIGTERM')
   startCore()
@@ -363,10 +424,4 @@ test('R2-C independent Runtime processes preserve Core arbitration, drain, fenci
   assert.equal(reconcile.payload.claim, null)
   b.sendCommand({ type: 'run', mode: 'on-demand', context: { task: 'post-reconcile' } })
   assert.equal((await b.next()).event, 'completed')
-
-  for (const child of [b, c, d, interrupted]) {
-    if (child.exitCode === null) child.kill('SIGTERM')
-    child.closeInput()
-    child.closeReader()
-  }
 })

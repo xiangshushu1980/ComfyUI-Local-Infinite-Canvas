@@ -80,6 +80,20 @@ The Hivemind Go module was based on `420b4f0ad57708d9b1b37d2838e293b96a28e4ea` a
 
 Final R2-C counts and exact command output are recorded after the full suite in this document's Git revision and Linear WAR-218 update.
 
+### Final R2-C targeted convergence · 2026-12-26
+
+Baseline: Hivemind R2 at `b18f6010ff75e9ed39cf7dc3d7c840b61d8ef94c` (unchanged), Canvas main at `5bec8adabdbf009f1d30308bea93a75406092fb9`. Only the standalone process acceptance and this document changed.
+
+- C5 serializes admission, not arbitration: Runtime C submits its real idle evidence and reaches the proxy's `claims/request` barrier before Runtime D is commanded to run. D samples after C's observation was accepted, eliminating reverse-order idle evidence submission. The proxy forwards both requests only after two distinct owner credentials arrive. The test verifies different child PIDs, one acquired Claim matching the Core's held Claim, and the competing Runtime's `CLAIM_WAIT`. No sleep, evidence rewrite, Core mock, or production admission modification is required.
+- A barrier deadline cancels rather than releases the pair, retaining rejection for late requests. An inline check against the same proxy and temporary Core proves that an incomplete pair and its late second request both receive HTTP 408 with a barrier-specific error.
+- Runtime message reads use a 15-second deadline and fail on stdout EOF or child/pipe error with diagnostics. HTTP requests have a 10-second deadline; child shutdown waits up to 3 seconds per signal (SIGTERM then SIGKILL if needed). The registered cleanup stops the test-owned processes, closes the proxy and removes the test-owned scratch directory, including when startup or assertions fail.
+
+Verification on Eric (WSL): one preliminary standalone pass, then ten independent, strictly serial final-version runs of `node --test test/resource-core-r2c-process.mjs` (each externally bounded to 180 seconds): 10/10 passed, no failures or timeouts, approximately 2.46–2.53 seconds per run. After every final run, the process and temporary-directory checks found no remaining R2-C test Runtime or temporary Core. `node --test test/resource-core-gateway.test.js` passed 16/16.
+
+The complete Gateway suite is not repeated: the changed standalone `.mjs` is not selected by the package test glob `test/*.test.js`; neither shared fixtures nor production source changed. The earlier 291-test result (284 pass, 6 known baseline failures, 1 skip) therefore remains the recorded full-suite baseline, not a fresh run. Hivemind Go unit/race/vet is likewise not repeated because its worktree is unchanged. No GPU, real ComfyUI service or production Core was used.
+
+This closes only the current R2-C test-strengthening scope. The optional fault witness is not a running monitor, and the Worker monitoring/lifecycle and production acceptance remain separate.
+
 On the unchanged Hivemind R2 worktree at 420b4f0ad57708d9b1b37d2838e293b96a28e4ea, `go test -race -count=1 ./...` and `go vet ./...` passed. The isolated R2 Provider, Supervisor and temporary-Core Node suites passed 11/11 with the documented ComfyUI Python environment. The Guarded Launcher Python suite passed 2/2. No real cgroup parent, Core service, ComfyUI service, model, or GPU was used.
 
 These tests use a synthetic Core and ComfyUI HTTP contract, injected lifecycle/supervisor doubles, and temporary directories. The production WSL probe and real service mounting remain unverified here; this candidate is not a deployment or cutover authorization.
