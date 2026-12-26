@@ -10,6 +10,7 @@ import { createComfyResourceProvider } from "./comfy-resource-provider.js";
 import { createComfyWorkerSupervisor } from "./comfy-worker-supervisor.js";
 import { createComfyWorkerLifecycle } from "./comfy-worker-lifecycle.js";
 import { createComfyIngressCheck } from "./comfy-native-attestation.js";
+import { createComfyOnDemandController } from "./comfy-on-demand-controller.js";
 import { createComfyClient } from "../comfy-client.js";
 
 function required(env, name) {
@@ -53,9 +54,10 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
   const ownerCore = createCoreClient({ ...coreOptions, token: ownerToken });
   const adapterCore = createCoreClient({ ...coreOptions, token: adapterToken });
   const workerEnv = env.HIVE_COMFY_WORKER_ENV_JSON ? JSON.parse(env.HIVE_COMFY_WORKER_ENV_JSON) : {};
+  const workerDir = path.join(stateDir, "workers");
   const startWorker = (supervisorFactory || createComfyWorkerSupervisor)({
-    resourceKey, gpuUuid, ingressToken, stateDir: path.join(stateDir, "workers"), scopeParent, python, comfyRoot,
-    port: workerPort, workerEnv,
+    resourceKey, gpuUuid, ingressToken, stateDir: workerDir, scopeParent, python, comfyRoot,
+    port: workerPort, workerEnv, comfyArgs: JSON.parse(env.HIVE_COMFY_ARGS_JSON || "[]"),
   });
   const fixedBase = "http://127.0.0.1:" + workerPort;
   let lifecycle;
@@ -90,7 +92,7 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
       ? input => probe.probeFault({ ...input, resourceKey, gpuUuid })
       : null;
     lifecycle = (lifecycleFactory || createComfyWorkerLifecycle)({
-      resourceKey, gpuUuid, start: startWorker,
+      resourceKey, gpuUuid, start: startWorker, startupTimeoutMs: 90000,
       createIngressCheck: () => createComfyIngressCheck({
         comfyBase: fixedBase, resourceKey, gpuUuid, token: ingressToken,
       }),
@@ -177,6 +179,7 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
 
   async function run({ context = {}, signal } = {}, operation) {
     if (typeof operation !== "function") throw new TypeError("Claim execution requires a callback");
+    await mkdir(workerDir, { recursive: true, mode: 0o700 });
     await mkdir(journalDir, { recursive: true, mode: 0o700 });
     await mkdir(finishesDir, { recursive: true, mode: 0o700 });
     return withLock(signal, async () => {
@@ -245,6 +248,15 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
   return {
     run,
     resourceKey,
+    // Both entry points share admission, the submission journal and the
+    // retained worker scope. Core arbitrates races between their principals.
+    async createController() {
+      await mkdir(workerDir, { recursive: true, mode: 0o700 });
+      return createComfyOnDemandController({
+        host, resource, coreBase, stateDir, adapterToken, ingressToken,
+        comfyBase: fixedBase, workerLifecycle, sharedProvider: provider,
+      });
+    },
     cancelPrompt(promptId) {
       const active = activePrompts.get(promptId);
       if (!active) throw Object.assign(new Error("Prompt is not bound to an active managed Claim"), { code: "COMFY_CLAIM_MISMATCH" });

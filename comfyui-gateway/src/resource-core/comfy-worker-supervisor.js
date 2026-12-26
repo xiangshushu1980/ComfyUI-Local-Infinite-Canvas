@@ -63,10 +63,14 @@ export function createComfyWorkerSupervisor({
     const { scope, membership, remove } = await allocateScope(join(scopeParent, name))
     let child
     try {
+      // Core credentials belong to the supervisor, never to custom nodes.
+      const environment = { ...process.env, ...workerEnv }
+      for (const name of Object.keys(environment)) {
+        if (/^(HIVE_RESOURCE_|HIVE_COMFY_|RESOURCE_CORE_|GATEWAY_TOKEN|CREDENTIALS_DIRECTORY)/.test(name)) delete environment[name]
+      }
       child = spawn(python, ['-I', '-B', launcher, '--comfy-root', comfyRoot, '--port', String(port), '--', ...comfyArgs], {
         env: {
-          ...process.env,
-          ...workerEnv,
+          ...environment,
           HIVE_COMFY_RESOURCE_KEY: resourceKey,
           HIVE_COMFY_GPU_UUID: gpuUuid,
           HIVE_COMFY_INGRESS_TOKEN: ingressToken,

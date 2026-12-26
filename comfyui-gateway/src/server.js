@@ -1,3 +1,4 @@
+import { createServer as createControllerServer } from "node:http";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
@@ -2308,6 +2309,13 @@ export async function createGatewayApp(overrides = {}) {
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
   const { app, config, logger, tasks, setup, comfy, resourceClaims, abortActiveRequests } = await createGatewayApp({ resourceCoreEnabled: true });
+  let controller;
+  if (process.env.HIVE_COMFY_CONTROLLER_PORT) {
+    const port = Number(process.env.HIVE_COMFY_CONTROLLER_PORT);
+    if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error("Invalid local controller port");
+    controller = createControllerServer(await resourceClaims.createController());
+    controller.listen(port, "127.0.0.1");
+  }
   let cleanupTimer = null;
   let stopping = false;
   const cleanup = () =>
@@ -2326,6 +2334,7 @@ if (isMain) {
     if (stopping) return;
     stopping = true;
     logger.info("shutting down");
+    controller?.close();
     if (cleanupTimer) clearInterval(cleanupTimer);
     await stopGateway({ tasks, comfy, resourceClaims, setup, server, abortActiveRequests, logger });
     process.exit(exitCode);
