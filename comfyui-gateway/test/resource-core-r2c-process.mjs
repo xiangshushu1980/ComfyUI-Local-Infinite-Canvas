@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdir, mkdtemp, rm } from 'node:fs/promises'
 import { spawn, spawnSync } from 'node:child_process'
 import { createServer } from 'node:net'
+import { createServer as createHttpServer } from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -26,6 +27,61 @@ async function freePort() {
   const port = server.address().port
   await new Promise(resolve => server.close(resolve))
   return port
+}
+
+async function createClaimBarrierProxy(upstream) {
+  let barrier = null
+  const server = createHttpServer(async (request, response) => {
+    try {
+      const chunks = []
+      for await (const chunk of request) chunks.push(chunk)
+      const body = Buffer.concat(chunks)
+      if (barrier && request.method === 'POST' && new URL(request.url, upstream).pathname.endsWith('/claims/request')) {
+        const active = barrier
+        active.arrivals += 1
+        if (active.arrivals === 2) {
+          clearTimeout(active.timeout)
+          active.resolvePair()
+          active.release()
+          barrier = null
+        }
+        await active.gate
+      }
+      const target = new URL(request.url, upstream)
+      const result = await fetch(target, {
+        method: request.method,
+        headers: { authorization: request.headers.authorization || '', 'content-type': request.headers['content-type'] || 'application/json' },
+        ...(['GET', 'HEAD'].includes(request.method) ? {} : { body }),
+      })
+      response.writeHead(result.status, { 'content-type': result.headers.get('content-type') || 'application/json' })
+      response.end(Buffer.from(await result.arrayBuffer()))
+    } catch (error) {
+      response.writeHead(502, { 'content-type': 'application/json' })
+      response.end(JSON.stringify({ error: error.message }))
+    }
+  })
+  await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve))
+  const url = `http://127.0.0.1:${server.address().port}`
+  return {
+    url,
+    arm() {
+      let release
+      let resolvePair
+      let rejectPair
+      const gate = new Promise(resolve => { release = resolve })
+      const bothArrived = new Promise((resolve, reject) => { resolvePair = resolve; rejectPair = reject })
+      const active = { arrivals: 0, gate, release, resolvePair, rejectPair, timeout: null }
+      active.timeout = setTimeout(() => {
+        if (barrier !== active) return
+        barrier = null
+        active.release()
+        active.rejectPair(new Error('Both Runtime processes did not reach the claims/request barrier'))
+      }, 10000)
+      barrier = active
+      return bothArrived
+    },
+    close: () => new Promise(resolve => server.close(resolve)),
+  }
 }
 
 async function eventually(fn, timeoutMs = 10000) {
@@ -84,12 +140,14 @@ test('R2-C independent Runtime processes preserve Core arbitration, drain, fenci
   const scratch = await mkdtemp(path.join(os.tmpdir(), 'war218-r2c-core-'))
   t.after(() => rm(scratch, { recursive: true, force: true }))
   const clients = []
+  let claimBarrierProxy
   t.after(async () => {
     for (const child of clients) {
       if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL')
       child.closeInput()
       child.closeReader()
     }
+    await claimBarrierProxy?.close()
   })
   const binary = path.join(scratch, 'resource-core')
   const build = spawnSync('go', ['build', '-o', binary, '.'], { cwd: moduleRoot, encoding: 'utf8', timeout: 120000 })
@@ -196,14 +254,17 @@ test('R2-C independent Runtime processes preserve Core arbitration, drain, fenci
   a.closeReader()
 
   // C5: two separate Node processes race the same empty Core resource; only one can hold it.
+  claimBarrierProxy = await createClaimBarrierProxy(coreUrl)
   const cData = path.join(scratch, 'runtime-c')
   const dData = path.join(scratch, 'runtime-d')
-  const c = spawnRuntime(coreUrl, cData, 'r2c-owner-a')
-  const d = spawnRuntime(coreUrl, dData, 'r2c-owner-b')
+  const c = spawnRuntime(claimBarrierProxy.url, cData, 'r2c-owner-a')
+  const d = spawnRuntime(claimBarrierProxy.url, dData, 'r2c-owner-b')
   clients.push(c, d)
   await c.next(); await d.next()
+  const bothAtClaimsRequest = claimBarrierProxy.arm()
   c.sendCommand({ type: 'run', hold: true, mode: 'on-demand', context: { task: 'race C' } })
   d.sendCommand({ type: 'run', hold: true, mode: 'on-demand', context: { task: 'race D' } })
+  await bothAtClaimsRequest
   const cResult = c.next()
   const dResult = d.next()
   const [cOutcome, dOutcome] = await Promise.all([cResult, dResult])

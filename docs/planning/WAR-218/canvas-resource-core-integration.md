@@ -23,6 +23,8 @@ The Gateway serializes local workloads for the configured GPU. The Core remains 
 
 Before a new request, `ResourceAdapter.prepareAdmission()` inspects the bound Core resource. With no Claim, it samples and submits fresh `idle` evidence. With an existing Claim, it does not invoke the Provider or label occupancy as a fault; it sends `claims/request` so Core applies `CLAIM_WAIT` or `CLAIM_PROTECTED` and returns the Context allowed to that principal. If another process grants a Claim between the read and idle observation, Core returns the current boundary without storing the late idle evidence; the requester then enters normal Claim arbitration. Drain, reconcile and explicit fault observations remain separate Adapter actions. Fault isolation requires a fresh `probeFault` witness; absent or invalid fault evidence fails closed. Drain completion remains bound to the transition, source generation, Core fence and fresh cleanup evidence.
 
+The `probeFault` hook is a witness interface, not an active monitor. The Gateway runtime does not currently schedule or invoke fault observation independently; `ResourceAdapter.prepare("observe")` can execute that path when explicitly called, but Claim admission must not call it. Wiring a verified, ongoing fault monitor belongs to the later Worker monitoring/lifecycle acceptance. R2-C4 validates the Adapter's explicit unsafe-observation contract with synthetic evidence; it does not claim production fault monitoring is active.
+
 Canvas accepts structured workflow Context and serializes it to JSON text at the workload boundary, matching the Core's UTF-8 text contract (maximum 2048 bytes). This keeps the Core contract stable and makes Context returned in a conflict response readable by the requesting caller.
 
 ## Required runtime configuration
@@ -64,7 +66,15 @@ On 2026-12-26, `HOST=127.0.0.1 npm test` completed with 291 tests: 284 passed, 6
 
 Canvas Lab `main` fix commit: `7bb2440a763ae2482ce9d6446b6f3d7de70c4430`.
 
-The independent process acceptance builds the Go Core into a temporary directory and starts separate Runtime child processes against a temporary state file. It covers On-demand WAIT with permitted Context, retry after safe drain, Reserved protection, an unsafe Adapter fault observation and Quarantine, simultaneous requests with one holder, draining transition protection, and process interruption/restart quarantine followed by explicit reconciliation. The process test also catches Core contract mismatches that the in-memory synthetic fixture cannot expose, including Context's text encoding. All fixtures use synthetic GPU/ComfyUI evidence and isolated files; they do not start a real service or access a GPU.
+The independent process acceptance builds the Go Core into a temporary directory and starts separate Runtime child processes against a temporary state file. It covers On-demand WAIT with permitted Context, retry after safe drain, Reserved protection, an unsafe Adapter fault observation and Quarantine, simultaneous requests with one holder, draining transition protection, and process interruption/restart quarantine followed by explicit reconciliation. For C5, a local HTTP proxy holds both separate processes at `claims/request` and forwards the pair only after both arrive, so overlap does not rely on scheduling luck. The process test also catches Core contract mismatches that the in-memory synthetic fixture cannot expose, including Context's text encoding. All fixtures use synthetic GPU/ComfyUI evidence and isolated files; they do not start a real service or access a GPU.
+
+### Independent review follow-up · 2026-12-26
+
+The Go late-idle regression now captures the Adapter fence and idle evidence while the resource is empty, grants a Claim through another principal, and only then submits the old evidence. It verifies the Claim snapshot (including generation and revision) and generation counter remain unchanged, the stale witness is not stored, and the next request receives `CLAIM_WAIT`.
+
+`probeFault` is an optional provider witness interface; it is not an active monitor. The current Gateway runtime does not schedule fault observation and Claim admission must never invoke it for an occupied resource. A verified ongoing fault-monitor caller is deferred to Worker monitoring/lifecycle acceptance. The explicit unsafe Adapter contract remains covered with synthetic evidence, which is not production-monitor acceptance.
+
+Follow-up verification: Go unit, race and vet pass; Gateway Resource Core tests pass 16/16; separate-process acceptance passes 1/1; full Gateway remains 291 tests (284 pass, 6 fail, 1 skip), with no increase over the pre-R2-C six-failure baseline.
 
 The Hivemind Go module was based on `420b4f0ad57708d9b1b37d2838e293b96a28e4ea` and includes R2-C Core commit `08e974d0bb4806bf6c54ea26189af4a86a178fb6`. It passed `go test -count=1 ./...`, `go test -race -count=1 ./...`, and `go vet ./...`. Core returns a read-only current Claim boundary when valid late `safe=true` idle evidence races with a grant; it does not store that idle evidence or alter the Claim.
 
