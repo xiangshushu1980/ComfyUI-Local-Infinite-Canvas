@@ -66,7 +66,7 @@ Canvas Lab `main` fix commit: `7bb2440a763ae2482ce9d6446b6f3d7de70c4430`.
 
 The independent process acceptance builds the Go Core into a temporary directory and starts separate Runtime child processes against a temporary state file. It covers On-demand WAIT with permitted Context, retry after safe drain, Reserved protection, an unsafe Adapter fault observation and Quarantine, simultaneous requests with one holder, draining transition protection, and process interruption/restart quarantine followed by explicit reconciliation. The process test also catches Core contract mismatches that the in-memory synthetic fixture cannot expose, including Context's text encoding. All fixtures use synthetic GPU/ComfyUI evidence and isolated files; they do not start a real service or access a GPU.
 
-The Hivemind Go module at `420b4f0ad57708d9b1b37d2838e293b96a28e4ea` passed `go test -count=1 ./...`, `go test -race -count=1 ./...`, and `go vet ./...`. No Hivemind code changed in this round.
+The Hivemind Go module was based on `420b4f0ad57708d9b1b37d2838e293b96a28e4ea` and includes R2-C Core commit `08e974d0bb4806bf6c54ea26189af4a86a178fb6`. It passed `go test -count=1 ./...`, `go test -race -count=1 ./...`, and `go vet ./...`. Core returns a read-only current Claim boundary when valid late `safe=true` idle evidence races with a grant; it does not store that idle evidence or alter the Claim.
 
 Final R2-C counts and exact command output are recorded after the full suite in this document's Git revision and Linear WAR-218 update.
 
