@@ -83,7 +83,7 @@ export async function createComfyOnDemandController({
   const adapter = createResourceAdapter(adapterCore, { host, resource, sample: provider.sample })
   const finishing = new Map()
 
-  async function finish(body, principal) {
+  async function finish(body, principal, ownerToken) {
     const { transitionId, claimId, generation } = body
     if (typeof transitionId !== 'string' || !uuid.test(transitionId)) throw failure(400, 'BAD_TRANSITION', 'A transition ID is required')
     const ongoing = finishing.get(transitionId)
@@ -133,15 +133,25 @@ export async function createComfyOnDemandController({
               current.generation !== receipt.claim.generation) {
             throw failure(409, 'COMFY_TAKEOVER_STALE', 'The granted ComfyUI Claim is no longer current')
           }
+          const ownerCore = createCoreClient({ ...coreOptions, token: ownerToken })
+          const startupWorkId = randomUUID()
+          const starting = await ownerCore.mutate('claims/begin-work', {
+            host, resource, claimId: current.id, generation: current.generation,
+            expectedRevision: current.revision, sessionSecret: body.sessionSecret, workId: startupWorkId,
+          }, randomUUID())
           await workerLifecycle?.complete({ claimId, generation })
-          await workerLifecycle.begin(current)
+          await workerLifecycle.begin(starting.claim)
           const afterStart = (await adapterCore.inspect(host, resource)).claim
           if (afterStart?.state !== 'held' || afterStart.id !== current.id || afterStart.owner !== principal || afterStart.workload !== 'comfyui' ||
-              afterStart.generation !== current.generation) {
+              afterStart.generation !== current.generation || !afterStart.activeWorks?.[startupWorkId]) {
             await workerLifecycle.complete({ claimId: current.id, generation: current.generation })
             throw failure(409, 'COMFY_TAKEOVER_STALE', 'Claim changed while the new Worker was starting')
           }
-          return { status: 'TAKEN_OVER', claim: receipt.claim, transitionId }
+          const startedIdle = await ownerCore.mutate('claims/end-work', {
+            host, resource, claimId: current.id, generation: current.generation,
+            expectedRevision: afterStart.revision, sessionSecret: body.sessionSecret, workId: startupWorkId,
+          }, randomUUID())
+          return { status: 'TAKEN_OVER', claim: startedIdle.claim, transitionId }
         }
         if (receipt.claim !== null) throw failure(502, 'COMFY_RELEASE_UNCONFIRMED', 'Release completion is unconfirmed')
       } catch (error) {
@@ -230,7 +240,7 @@ export async function createComfyOnDemandController({
         await provider.clearWork(body.workId)
         return send(response, 200, { terminal: true, ...result })
       }
-      const result = await finish(body, principal)
+      const result = await finish(body, principal, auth[1])
       return send(response, ['RELEASED', 'TAKEN_OVER'].includes(result.status) ? 200 : 202, result)
     } catch (error) {
       const status = ['COMFY_SUBMISSION_EXISTS', 'COMFY_CLAIM_MISMATCH', 'COMFY_ADMISSION_CLOSED', 'COMFY_DRAIN_PENDING', 'COMFY_WORK_NOT_ACTIVE'].includes(error.code)
