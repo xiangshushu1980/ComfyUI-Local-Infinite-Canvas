@@ -87,7 +87,7 @@ async function makeFixture(t, { loseAcquireAck = false, loseReleaseAck = false, 
     }
     if (route === "claims/begin-work" || route === "claims/end-work") {
       const works = { ...(claim.activeWorks || {}) };
-      if (route.endsWith("begin-work")) works[options.body.workId] = { startedAt: new Date().toISOString() };
+      if (route.endsWith("begin-work")) works[options.body.workId] = { startedAt: new Date().toISOString(), operationId: options.body.operationId };
       else delete works[options.body.workId];
       claim = { ...claim, activeWorks: works, workState: Object.keys(works).length ? "busy" : "idle", revision: claim.revision + 1 };
       workTransitions.push({ path: route, state: claim.workState, workId: options.body.workId });

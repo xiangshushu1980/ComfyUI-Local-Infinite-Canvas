@@ -1,7 +1,11 @@
 import { randomUUID } from 'node:crypto'
-import { claimCAS, claimResourceKey, ownsHeldClaim, validateClaim } from './resource-core-client.js'
+import { claimCAS, claimResourceKey, ownsHeldClaim, requestJson, validateClaim } from './resource-core-client.js'
 
-export function createResourceWorkload(core, { host, resource, workload, principal }) {
+export function createResourceWorkload(core, {
+  host, resource, workload, principal,
+  controllerUrl = process.env.HIVE_COMFY_CONTROLLER_URL,
+  ownerToken = process.env.HIVE_RESOURCE_CORE_TOKEN,
+}) {
   const key = claimResourceKey(host, resource)
   const scope = { host, resource }
 
@@ -49,7 +53,26 @@ export function createResourceWorkload(core, { host, resource, workload, princip
       return requireCurrent(response.claim, response.claim)
     },
     async endWork(claim, workId, operationId = randomUUID()) {
-      const response = await core.mutate('claims/end-work', { ...scope, ...claimCAS(requireCurrent(claim, claim)), workId }, operationId)
+      const current = requireCurrent(await verify(claim), claim)
+      if (workload === 'comfyui') {
+        if (!controllerUrl || !ownerToken) {
+          throw Object.assign(new Error('ComfyUI work must end through its managed controller for terminal verification'), {
+            code: 'COMFY_TERMINAL_VERIFICATION_REQUIRED',
+          })
+        }
+        if (!Object.hasOwn(current.activeWorks || {}, workId)) throw Object.assign(new Error('ComfyUI work is not active'), { code: 'WORK_NOT_ACTIVE' })
+        const response = await requestJson(controllerUrl, '/api/comfy/on-demand/end-work', {
+          method: 'POST', token: ownerToken, body: {
+            resourceKey: key, claimId: current.id, generation: current.generation,
+            expectedRevision: current.revision, workId, operationId,
+          },
+        })
+        if (response.terminal !== true) {
+          throw Object.assign(new Error('ComfyUI work is not confirmed terminal; Claim remains Busy'), { code: 'COMFY_WORK_UNCONFIRMED' })
+        }
+        return response
+      }
+      const response = await core.mutate('claims/end-work', { ...scope, ...claimCAS(current), workId }, operationId)
       return requireCurrent(response.claim, response.claim)
     },
     async requestTakeover(current, { context, ttlMs, mode = 'dynamic', reason = '', operationId = randomUUID() } = {}) {

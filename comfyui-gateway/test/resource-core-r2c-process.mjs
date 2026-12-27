@@ -269,13 +269,20 @@ test('R2-C independent Runtime processes preserve Core arbitration, drain, fenci
   const drainClaim = (await a.next()).claim
   const activeWorkId = Object.keys(drainClaim.activeWorks || {})[0]
   assert.ok(activeWorkId, 'Gateway registered its active work in the Core')
-  const ended = await coreRequest(coreUrl, 'r2c-owner-a', 'claims/end-work', {
+  const endBody = {
+    host: 'r2c-test', resource: 'gpu:0', claimId: drainClaim.id,
+    generation: drainClaim.generation, expectedRevision: drainClaim.revision, workId: activeWorkId,
+    operationId: 'r2c-end-work-' + Date.now(),
+  }
+  const ownerEnd = await coreRequest(coreUrl, 'r2c-owner-a', 'claims/end-work', {
     method: 'POST', body: {
-      host: 'r2c-test', resource: 'gpu:0', claimId: drainClaim.id,
-      generation: drainClaim.generation, expectedRevision: drainClaim.revision, workId: activeWorkId,
-      operationId: 'r2c-end-work-' + Date.now(),
+      ...endBody,
     },
   })
+  assert.equal(ownerEnd.status, 409, 'ordinary Owner API cannot end ComfyUI work without Adapter terminal evidence')
+  const stillBusy = await coreRequest(coreUrl, 'r2c-adapter-token', 'claims?host=r2c-test&resource=gpu%3A0')
+  assert.equal(stillBusy.payload.claim.workState, 'busy')
+  const ended = await coreRequest(coreUrl, 'r2c-adapter-token', 'claims/end-work', { method: 'POST', body: endBody })
   assert.equal(ended.status, 200)
   const release = await coreRequest(coreUrl, 'r2c-owner-a', 'claims/release', {
     method: 'POST', body: {

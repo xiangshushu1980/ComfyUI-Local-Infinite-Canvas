@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { createHash } from 'node:crypto'
 import { mkdir, open, readFile, rename, unlink } from 'node:fs/promises'
 import { join } from 'node:path'
 import { createComfyResourceProvider } from './comfy-resource-provider.js'
@@ -106,13 +107,36 @@ export async function createComfyOnDemandController({
             claim.workload !== 'comfyui' || transition?.id !== transitionId) {
           throw failure(409, 'COMFY_TRANSITION_MISMATCH', 'No matching ComfyUI release or takeover')
         }
+        if (isTakeover && transition.target.sessionBinding) {
+          const binding = typeof body.sessionSecret === 'string'
+            ? createHash('sha256').update(body.sessionSecret).digest('hex') : ''
+          if (!binding || binding !== transition.target.sessionBinding) {
+            throw failure(403, 'COMFY_TRANSITION_MISMATCH', 'Takeover belongs to another Agent Session')
+          }
+        }
         mayRecordFailure = true
         const command = await adapter.prepare('finish', { transitionId })
-        saved = { principal, claimId, generation, command }
+        saved = { principal, claimId, generation, command,
+          ...(isTakeover && transition.target.sessionBinding ? { sessionBinding: transition.target.sessionBinding } : {}) }
         await saveRecord(finishDir, path, saved)
       }
       if (saved.principal !== principal || saved.claimId !== claimId || saved.generation !== generation) {
         throw failure(403, 'COMFY_RELEASE_MISMATCH', 'This release belongs to another Claim')
+      }
+      if (saved.sessionBinding) {
+        const binding = typeof body.sessionSecret === 'string'
+          ? createHash('sha256').update(body.sessionSecret).digest('hex') : ''
+        if (binding !== saved.sessionBinding) throw failure(403, 'COMFY_TRANSITION_MISMATCH', 'Takeover belongs to another Agent Session')
+      }
+      if (saved.result) {
+        if (saved.result.status === 'TAKEN_OVER') {
+          const current = (await adapterCore.inspect(host, resource)).claim
+          if (current?.state !== 'held' || current.id !== saved.result.claim?.id || current.owner !== principal ||
+              current.generation !== saved.result.claim.generation || current.workload !== 'comfyui') {
+            throw failure(409, 'COMFY_TAKEOVER_STALE', 'The completed takeover Claim is no longer current')
+          }
+        }
+        return saved.result
       }
       mayRecordFailure = true
       try {
@@ -134,24 +158,59 @@ export async function createComfyOnDemandController({
             throw failure(409, 'COMFY_TAKEOVER_STALE', 'The granted ComfyUI Claim is no longer current')
           }
           const ownerCore = createCoreClient({ ...coreOptions, token: ownerToken })
-          const startupWorkId = randomUUID()
-          const starting = await ownerCore.mutate('claims/begin-work', {
-            host, resource, claimId: current.id, generation: current.generation,
-            expectedRevision: current.revision, sessionSecret: body.sessionSecret, workId: startupWorkId,
-          }, randomUUID())
-          await workerLifecycle?.complete({ claimId, generation })
-          await workerLifecycle.begin(starting.claim)
-          const afterStart = (await adapterCore.inspect(host, resource)).claim
+          if (!saved.startup) {
+            saved.startup = { workId: randomUUID(), beginOperationId: randomUUID(), endOperationId: randomUUID() }
+            await saveRecord(finishDir, path, saved)
+          }
+          const startup = saved.startup
+          let afterStart = (await adapterCore.inspect(host, resource)).claim
+          if (!saved.oldWorkerComplete) {
+            await workerLifecycle.complete({ claimId, generation })
+            saved.oldWorkerComplete = true
+            await saveRecord(finishDir, path, saved)
+          }
+          if (!Object.hasOwn(afterStart.activeWorks || {}, startup.workId)) {
+            if (saved.startup.workerStarted) {
+              await workerLifecycle.begin(afterStart)
+            } else {
+              await ownerCore.mutate('claims/begin-work', {
+                host, resource, claimId: current.id, generation: current.generation,
+                expectedRevision: afterStart.revision, sessionSecret: body.sessionSecret, workId: startup.workId,
+              }, startup.beginOperationId)
+              afterStart = (await adapterCore.inspect(host, resource)).claim
+              if (!Object.hasOwn(afterStart.activeWorks || {}, startup.workId)) {
+                throw failure(409, 'COMFY_TAKEOVER_STALE', 'Startup Work fence was not confirmed')
+              }
+              await workerLifecycle.begin(afterStart)
+              saved.startup.workerStarted = true
+              await saveRecord(finishDir, path, saved)
+            }
+          } else {
+            await workerLifecycle.begin(afterStart)
+            if (!saved.startup.workerStarted) {
+              saved.startup.workerStarted = true
+              await saveRecord(finishDir, path, saved)
+            }
+          }
+          afterStart = (await adapterCore.inspect(host, resource)).claim
           if (afterStart?.state !== 'held' || afterStart.id !== current.id || afterStart.owner !== principal || afterStart.workload !== 'comfyui' ||
-              afterStart.generation !== current.generation || !afterStart.activeWorks?.[startupWorkId]) {
-            await workerLifecycle.complete({ claimId: current.id, generation: current.generation })
+              afterStart.generation !== current.generation) {
             throw failure(409, 'COMFY_TAKEOVER_STALE', 'Claim changed while the new Worker was starting')
           }
-          const startedIdle = await ownerCore.mutate('claims/end-work', {
-            host, resource, claimId: current.id, generation: current.generation,
-            expectedRevision: afterStart.revision, sessionSecret: body.sessionSecret, workId: startupWorkId,
-          }, randomUUID())
-          return { status: 'TAKEN_OVER', claim: startedIdle.claim, transitionId }
+          if (Object.hasOwn(afterStart.activeWorks || {}, startup.workId)) {
+            await adapterCore.mutate('claims/end-work', {
+              host, resource, claimId: current.id, generation: current.generation,
+              expectedRevision: afterStart.revision, workId: startup.workId,
+            }, startup.endOperationId)
+          }
+          const finalClaim = (await adapterCore.inspect(host, resource)).claim
+          if (finalClaim?.state !== 'held' || finalClaim.id !== current.id || finalClaim.owner !== principal ||
+              finalClaim.generation !== current.generation || Object.hasOwn(finalClaim.activeWorks || {}, startup.workId)) {
+            throw failure(409, 'COMFY_TAKEOVER_STALE', 'New Worker startup result is not current')
+          }
+          saved.result = { status: 'TAKEN_OVER', claim: finalClaim, transitionId }
+          await saveRecord(finishDir, path, saved)
+          return saved.result
         }
         if (receipt.claim !== null) throw failure(502, 'COMFY_RELEASE_UNCONFIRMED', 'Release completion is unconfirmed')
       } catch (error) {
@@ -161,7 +220,9 @@ export async function createComfyOnDemandController({
         return { status: 'RELEASE_PENDING' }
       }
       await workerLifecycle?.complete({ claimId, generation })
-      return { status: 'RELEASED', claimId, transitionId }
+      saved.result = { status: 'RELEASED', claimId, transitionId }
+      await saveRecord(finishDir, path, saved)
+      return saved.result
     } catch (error) {
       if (error.code === 'COMFY_DRAIN_PENDING') return { status: 'RELEASE_PENDING' }
       if (mayRecordFailure) {
@@ -214,7 +275,7 @@ export async function createComfyOnDemandController({
         }
         const result = await provider.submit(
           { claimId: body.claimId, generation: body.generation, principal, sessionSecret: body.sessionSecret },
-          { prompt: body.prompt }, { workId: body.workId },
+          { prompt: body.prompt }, { workId: body.workId, workOperationId: body.workOperationId },
         )
         return send(response, 202, { status: 'SUBMITTED', promptId: result.prompt_id })
       }
@@ -226,18 +287,19 @@ export async function createComfyOnDemandController({
         if (!sameClaim) {
           throw failure(409, 'COMFY_WORK_NOT_ACTIVE', 'This session work is no longer current')
         }
-        if (claim.activeWorks?.[body.workId] &&
+        if (Object.hasOwn(claim.activeWorks || {}, body.workId) &&
             !ownsHeldClaim(claim, { id: body.claimId, principal, sessionSecret: body.sessionSecret, workload: 'comfyui' })) {
           throw failure(409, 'COMFY_WORK_NOT_ACTIVE', 'This session does not own the active work')
         }
-        if (claim.activeWorks?.[body.workId] && !await provider.workTerminal(body.workId)) {
+        const active = Object.hasOwn(claim.activeWorks || {}, body.workId) ? claim.activeWorks[body.workId] : undefined
+        if (active && !await provider.workTerminal(body.workId, active.operationId)) {
           return send(response, 202, { terminal: false, workState: 'busy' })
         }
-        const result = await ownerCore.mutate('claims/end-work', {
+        const result = await adapterCore.mutate('claims/end-work', {
           host, resource, claimId: body.claimId, generation: body.generation,
-          expectedRevision: body.expectedRevision, sessionSecret: body.sessionSecret, workId: body.workId,
+          expectedRevision: body.expectedRevision, workId: body.workId,
         }, body.operationId)
-        await provider.clearWork(body.workId)
+        if (active) await provider.clearWork(body.workId, active.operationId)
         return send(response, 200, { terminal: true, ...result })
       }
       const result = await finish(body, principal, auth[1])

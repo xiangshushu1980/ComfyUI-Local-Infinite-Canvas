@@ -29,7 +29,14 @@ export function createComfyWorkerLifecycle({
       })()
     }
     if (!matches(claim) || active.retiring) throw new Error('A different or retiring ComfyUI worker holds this device')
-    await active.ready
+    try {
+      await active.ready
+    } catch (error) {
+      if (start.hasLaunchRecord && await start.hasLaunchRecord(claim) === false) {
+        active = undefined
+      }
+      throw error
+    }
   }
 
   async function sample(request, verifyWork, hasJournalEntries) {

@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { closeSync, fsyncSync, openSync, writeFileSync } from 'node:fs'
 import { readFile, readdir, unlink } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -12,15 +12,22 @@ function drainPending(message, cause) {
   return Object.assign(new Error(message, { cause }), { code: 'COMFY_DRAIN_PENDING' })
 }
 
-function recordSubmission(directory, workId, promptId) {
+function recordSubmission(directory, workId, workOperationId, promptId) {
   // Persist the ID before dispatch, including creation of the directory entry.
   const parent = openSync(directory, 'r')
   try {
-    writeFileSync(join(directory, workId), JSON.stringify({ workId, promptId }), { flag: 'wx', mode: 0o600, flush: true })
+    writeFileSync(join(directory, workJournalName(workId, workOperationId)), JSON.stringify({ workId, workOperationId, promptId }), { flag: 'wx', mode: 0o600, flush: true })
     fsyncSync(parent)
   } finally {
     closeSync(parent)
   }
+}
+
+function workJournalName(workId, workOperationId) {
+  if (!workName.test(workId || '') || typeof workOperationId !== 'string' || !workOperationId || Buffer.byteLength(workOperationId, 'utf8') > 256) {
+    throw new Error('ComfyUI work incarnation is invalid')
+  }
+  return workId + '--' + createHash('sha256').update(workOperationId).digest('hex')
 }
 
 function terminalHistory(history, promptId) {
@@ -62,7 +69,7 @@ export function createComfyResourceProvider(core, {
     }
   }
 
-  async function submit({ claimId, generation, principal, sessionSecret }, input, { signal, workId } = {}) {
+  async function submit({ claimId, generation, principal, sessionSecret }, input, { signal, workId, workOperationId } = {}) {
     requireAdmission(generation)
     if (!claimId || !principal || !input?.prompt || typeof input.prompt !== 'object' || Array.isArray(input.prompt)) {
       throw new Error('Submit requires an authenticated Claim binding and a ComfyUI workflow')
@@ -86,17 +93,22 @@ export function createComfyResourceProvider(core, {
         if (!workName.test(activeWorkId || '')) {
           throw Object.assign(new Error('ComfyUI submission requires an active Core work ID'), { code: 'COMFY_WORK_NOT_ACTIVE' })
         }
-        if (claim.workState !== 'busy' || !claim.activeWorks?.[activeWorkId]) {
+        if (claim.workState !== 'busy' || !Object.hasOwn(claim.activeWorks || {}, activeWorkId)) {
           throw Object.assign(new Error('ComfyUI submission requires its active Core work ID'), { code: 'COMFY_WORK_NOT_ACTIVE' })
         }
+        const active = claim.activeWorks[activeWorkId]
+        if (!active.operationId || (workOperationId && workOperationId !== active.operationId)) {
+          throw Object.assign(new Error('ComfyUI work incarnation does not match the active Core work'), { code: 'COMFY_WORK_NOT_ACTIVE' })
+        }
+        workOperationId = active.operationId
         requireAdmission(generation)
         return claim
       }
       const initial = await checkClaim()
-      entry = join(journalDir, activeWorkId)
+      entry = join(journalDir, workJournalName(activeWorkId, workOperationId))
       if (workerLifecycle) await workerLifecycle.begin(initial)
       await requireExclusiveIngress()
-      recordSubmission(journalDir, activeWorkId, promptId)
+      recordSubmission(journalDir, activeWorkId, workOperationId, promptId)
       recorded = true
       await checkClaim()
       requireAdmission(generation)
@@ -133,10 +145,11 @@ export function createComfyResourceProvider(core, {
   async function verifyQueueAndHistory(workIds) {
     // Reap confirmed terminal IDs even if other jobs are still running.
     let pending = false
-    for (const workId of workIds) {
-      const path = join(journalDir, workId)
+    for (const journalName of workIds) {
+      const path = join(journalDir, journalName)
       const record = JSON.parse(await readFile(path, 'utf8'))
-      if (record.workId !== workId || !promptName.test(record.promptId)) throw new Error('Invalid ComfyUI work journal record')
+      const expectedName = record.workOperationId ? workJournalName(record.workId, record.workOperationId) : record.workId
+      if (expectedName !== journalName || !promptName.test(record.promptId)) throw new Error('Invalid ComfyUI work journal record')
       const history = await request(origin, '/history/' + record.promptId, { timeoutMs: 2000 })
       if (terminalHistory(history, record.promptId)) await unlink(path)
       else pending = true
@@ -148,24 +161,24 @@ export function createComfyResourceProvider(core, {
     }
   }
 
-  async function workStatus(workId) {
-    if (!workName.test(workId || '')) throw new Error('ComfyUI work ID is invalid')
-    const path = join(journalDir, workId)
+  async function workStatus(workId, workOperationId) {
+    const path = join(journalDir, workJournalName(workId, workOperationId))
     let record
     try { record = JSON.parse(await readFile(path, 'utf8')) }
     catch (error) { if (error.code === 'ENOENT') return { submitted: false, terminal: false }; throw error }
-    if (record.workId !== workId || !promptName.test(record.promptId)) throw new Error('Invalid ComfyUI work journal record')
+    if (record.workId !== workId || record.workOperationId !== workOperationId || !promptName.test(record.promptId)) throw new Error('Invalid ComfyUI work journal record')
     const history = await request(origin, '/history/' + record.promptId, { timeoutMs: 2000 })
     return { submitted: true, terminal: terminalHistory(history, record.promptId), promptId: record.promptId }
   }
 
-  async function workTerminal(workId) {
-    return (await workStatus(workId)).terminal
+  async function workTerminal(workId, workOperationId) {
+    const status = await workStatus(workId, workOperationId)
+    return status.submitted ? status.terminal : true
   }
 
-  async function clearWork(workId) {
-    if (!workName.test(workId || '')) throw new Error('ComfyUI work ID is invalid')
-    await unlink(join(journalDir, workId)).catch(error => { if (error.code !== 'ENOENT') throw error })
+  async function clearWork(workId, workOperationId) {
+    const path = join(journalDir, workJournalName(workId, workOperationId))
+    await unlink(path).catch(error => { if (error.code !== 'ENOENT') throw error })
   }
 
   async function sample({ purpose, resourceKey: key, claim }) {

@@ -246,12 +246,18 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
         await renewing;
         if (renewalError) throw Object.assign(new Error("Claim heartbeat failed. Check worker and reconcile."), { code: "CLAIM_RENEWAL_FAILED", cause: renewalError });
         if (workBegun) {
-          const workStatus = await provider.workStatus(workId);
+          const current = await workload.verify(expected);
+          const active = Object.hasOwn(current.activeWorks || {}, workId) ? current.activeWorks[workId] : undefined;
+          if (!active?.operationId) throw Object.assign(new Error("Core work incarnation is unavailable"), { code: "COMFY_WORK_NOT_ACTIVE" });
+          const workStatus = await provider.workStatus(workId, active.operationId);
           if (workStatus.submitted && !workStatus.terminal) {
             throw Object.assign(new Error("ComfyUI work is not confirmed terminal; Claim remains Busy."), { code: "COMFY_WORK_UNCONFIRMED" });
           }
-          claim = await workload.endWork(claim, workId);
-          if (workStatus.submitted) await provider.clearWork(workId);
+          const ended = await adapterCore.mutate("claims/end-work", {
+            host, resource, ...claimCAS(current), workId,
+          }, randomUUID());
+          claim = ended.claim;
+          if (workStatus.submitted) await provider.clearWork(workId, active.operationId);
         }
         await releaseClaim({ workload, adapter, claim, expected, principal });
       }
