@@ -1,9 +1,10 @@
 import { randomUUID } from 'node:crypto'
 import { closeSync, fsyncSync, openSync, writeFileSync } from 'node:fs'
-import { readdir, unlink } from 'node:fs/promises'
+import { readFile, readdir, unlink } from 'node:fs/promises'
 import { join } from 'node:path'
 import { claimResourceKey, ownsHeldClaim, requestJson } from './resource-core-client.js'
 
+const workName = /^[a-zA-Z0-9._-]{1,128}$/
 const promptName = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/
 const evidenceMaxAgeMs = 5000
 
@@ -11,11 +12,11 @@ function drainPending(message, cause) {
   return Object.assign(new Error(message, { cause }), { code: 'COMFY_DRAIN_PENDING' })
 }
 
-function recordSubmission(directory, promptId) {
+function recordSubmission(directory, workId, promptId) {
   // Persist the ID before dispatch, including creation of the directory entry.
   const parent = openSync(directory, 'r')
   try {
-    writeFileSync(join(directory, promptId), '', { flag: 'wx', mode: 0o600, flush: true })
+    writeFileSync(join(directory, workId), JSON.stringify({ workId, promptId }), { flag: 'wx', mode: 0o600, flush: true })
     fsyncSync(parent)
   } finally {
     closeSync(parent)
@@ -61,16 +62,15 @@ export function createComfyResourceProvider(core, {
     }
   }
 
-  async function submit({ claimId, generation, principal, sessionSecret }, input, { signal, oneShot = false } = {}) {
+  async function submit({ claimId, generation, principal, sessionSecret }, input, { signal, workId } = {}) {
     requireAdmission(generation)
     if (!claimId || !principal || !input?.prompt || typeof input.prompt !== 'object' || Array.isArray(input.prompt)) {
       throw new Error('Submit requires an authenticated Claim binding and a ComfyUI workflow')
     }
-    // One-shot callers can recover the exact prompt ID even if the controller reply is lost.
-    if (oneShot && !promptName.test(claimId)) throw new Error('One-shot submission requires a canonical Claim ID')
+    let activeWorkId = workId
+    const promptId = randomUUID()
     submitting++
-    const promptId = oneShot ? claimId : randomUUID()
-    const entry = join(journalDir, promptId)
+    let entry
     let recorded = false
     let dispatched = false
     try {
@@ -79,13 +79,24 @@ export function createComfyResourceProvider(core, {
         if (!ownsHeldClaim(claim, { id: claimId, principal, sessionSecret, workload: 'comfyui' }) || claim.generation !== generation) {
           throw Object.assign(new Error('The current ComfyUI Claim does not match the submission'), { code: 'COMFY_CLAIM_MISMATCH' })
         }
+        if (!activeWorkId) {
+          const active = Object.keys(claim.activeWorks || {})
+          if (active.length === 1) activeWorkId = active[0]
+        }
+        if (!workName.test(activeWorkId || '')) {
+          throw Object.assign(new Error('ComfyUI submission requires an active Core work ID'), { code: 'COMFY_WORK_NOT_ACTIVE' })
+        }
+        if (claim.workState !== 'busy' || !claim.activeWorks?.[activeWorkId]) {
+          throw Object.assign(new Error('ComfyUI submission requires its active Core work ID'), { code: 'COMFY_WORK_NOT_ACTIVE' })
+        }
         requireAdmission(generation)
         return claim
       }
       const initial = await checkClaim()
+      entry = join(journalDir, activeWorkId)
       if (workerLifecycle) await workerLifecycle.begin(initial)
       await requireExclusiveIngress()
-      recordSubmission(journalDir, promptId)
+      recordSubmission(journalDir, activeWorkId, promptId)
       recorded = true
       await checkClaim()
       requireAdmission(generation)
@@ -98,8 +109,10 @@ export function createComfyResourceProvider(core, {
       return response
     } catch (error) {
       if (!dispatched && error.code === 'EEXIST') {
+        let recordedPromptId
+        try { recordedPromptId = JSON.parse(await readFile(entry, 'utf8')).promptId } catch {}
         throw Object.assign(new Error('This Claim already has a submitted or unresolved prompt'), {
-          code: 'COMFY_SUBMISSION_EXISTS', promptId,
+          code: 'COMFY_SUBMISSION_EXISTS', promptId: recordedPromptId || promptId,
         })
       }
       // Only a response from ComfyUI's pre-enqueue validation can discard a dispatched ID.
@@ -117,12 +130,15 @@ export function createComfyResourceProvider(core, {
     }
   }
 
-  async function verifyQueueAndHistory(promptIds) {
+  async function verifyQueueAndHistory(workIds) {
     // Reap confirmed terminal IDs even if other jobs are still running.
     let pending = false
-    for (const id of promptIds) {
-      const history = await request(origin, '/history/' + id, { timeoutMs: 2000 })
-      if (terminalHistory(history, id)) await unlink(join(journalDir, id))
+    for (const workId of workIds) {
+      const path = join(journalDir, workId)
+      const record = JSON.parse(await readFile(path, 'utf8'))
+      if (record.workId !== workId || !promptName.test(record.promptId)) throw new Error('Invalid ComfyUI work journal record')
+      const history = await request(origin, '/history/' + record.promptId, { timeoutMs: 2000 })
+      if (terminalHistory(history, record.promptId)) await unlink(path)
       else pending = true
     }
     const queue = await request(origin, '/queue', { timeoutMs: 2000 })
@@ -130,6 +146,26 @@ export function createComfyResourceProvider(core, {
         queue.queue_pending.length || queue.queue_running.length) {
       throw drainPending('ComfyUI work has not reached a verified terminal state')
     }
+  }
+
+  async function workStatus(workId) {
+    if (!workName.test(workId || '')) throw new Error('ComfyUI work ID is invalid')
+    const path = join(journalDir, workId)
+    let record
+    try { record = JSON.parse(await readFile(path, 'utf8')) }
+    catch (error) { if (error.code === 'ENOENT') return { submitted: false, terminal: false }; throw error }
+    if (record.workId !== workId || !promptName.test(record.promptId)) throw new Error('Invalid ComfyUI work journal record')
+    const history = await request(origin, '/history/' + record.promptId, { timeoutMs: 2000 })
+    return { submitted: true, terminal: terminalHistory(history, record.promptId), promptId: record.promptId }
+  }
+
+  async function workTerminal(workId) {
+    return (await workStatus(workId)).terminal
+  }
+
+  async function clearWork(workId) {
+    if (!workName.test(workId || '')) throw new Error('ComfyUI work ID is invalid')
+    await unlink(join(journalDir, workId)).catch(error => { if (error.code !== 'ENOENT') throw error })
   }
 
   async function sample({ purpose, resourceKey: key, claim }) {
@@ -163,10 +199,7 @@ export function createComfyResourceProvider(core, {
     try {
       if (!workerLifecycle && purpose !== 'reconcile') await requireExclusiveIngress()
       const promptIds = await readdir(journalDir)
-      if (promptIds.some(id => !promptName.test(id))) throw new Error('Invalid ComfyUI submission journal entry')
-      if (workerLifecycle && purpose === 'idle' && promptIds.length) {
-        throw drainPending('Unresolved managed ComfyUI work requires reconciliation')
-      }
+      if (promptIds.some(id => !workName.test(id))) throw new Error('Invalid ComfyUI submission journal entry')
       let backendError
       const verifyWork = async () => {
         try {
@@ -208,5 +241,5 @@ export function createComfyResourceProvider(core, {
     }
   }
 
-  return { submit, sample }
+  return { submit, sample, workStatus, workTerminal, clearWork }
 }

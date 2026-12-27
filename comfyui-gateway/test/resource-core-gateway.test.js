@@ -30,6 +30,7 @@ async function makeFixture(t, { loseAcquireAck = false, loseReleaseAck = false, 
   let promptAckLost = false;
   let promptSubmissions = 0;
   let cancellations = 0;
+  const terminalPrompts = new Set();
   const lifecycleEvents = [];
   const mutationIds = { acquire: [], release: [], finish: [] };
   const acquisitionReceipts = new Map();
@@ -126,9 +127,13 @@ async function makeFixture(t, { loseAcquireAck = false, loseReleaseAck = false, 
         promptAckLost = true;
         throw Object.assign(new Error("synthetic lost prompt ACK"), { uncertain: true });
       }
+      terminalPrompts.add(options.body.prompt_id);
       return { prompt_id: options.body.prompt_id, number: 1 };
     }
-    if (endpoint.startsWith("/history/")) return { [endpoint.slice("/history/".length)]: { status: { status_str: "success", completed: true } } };
+    if (endpoint.startsWith("/history/")) {
+      const id = endpoint.slice("/history/".length);
+      return terminalPrompts.has(id) ? { [id]: { status: { status_str: "success", completed: true } } } : {};
+    }
     if (endpoint === "/queue") return { queue_pending: [], queue_running: [] };
     throw new Error("Unexpected synthetic ComfyUI route " + endpoint);
   };
@@ -187,7 +192,7 @@ async function makeFixture(t, { loseAcquireAck = false, loseReleaseAck = false, 
         return {
           history: async () => ({ status: { completed: true }, outputs: {} }),
           view: async () => ({ buffer: Buffer.from("synthetic"), contentType: "image/png" }),
-          cancel: async () => { cancellations += 1; },
+          cancel: async id => { cancellations += 1; terminalPrompts.add(id); },
           freeMemory: async () => {},
         };
       },
@@ -277,14 +282,16 @@ test("lost Core acquire ACK replays the same operation ID before worker startup"
   assert.equal(fixture.getClaim(), null);
 });
 
-test("lost ComfyUI submit ACK is not resent and the saved prompt ID is drained before release", async t => {
+test("lost ComfyUI submit ACK is not resent and leaves Core Busy until terminal is confirmed", async t => {
   const fixture = await makeFixture(t, { losePromptAck: true });
   await assert.rejects(
     fixture.runtime.run({  }, ({ comfy }) => comfy.submit({ "1": { class_type: "SyntheticNode", inputs: {} } })),
-    error => error.code === "COMFY_SUBMISSION_UNCERTAIN" && /^[0-9a-f-]{36}$/.test(error.promptId),
+    error => error.code === "COMFY_WORK_UNCONFIRMED",
   );
   assert.equal(fixture.getPromptSubmissions(), 1);
-  assert.equal(fixture.getClaim(), null);
+  assert.equal(fixture.getClaim().workState, "busy");
+  assert.equal(fixture.getClaim().state, "held");
+  assert.deepEqual(fixture.workTransitions.map(item => item.path), ["claims/begin-work"]);
 });
 
 test("prompt cancellation targets the managed worker associated with its Claim", async t => {

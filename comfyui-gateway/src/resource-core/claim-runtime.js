@@ -233,7 +233,7 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
             if (renewalError) throw renewalError;
             const submitted = await provider.submit(
               { claimId: claim.id, generation: claim.generation, principal },
-              { prompt: workflow }, { signal: options.signal },
+              { prompt: workflow }, { signal: options.signal, workId },
             );
             activePrompts.set(submitted.prompt_id, { client, claimId: claim.id, generation: claim.generation });
             return { promptId: submitted.prompt_id, number: submitted.number, raw: submitted };
@@ -245,7 +245,14 @@ export function createClaimRuntime({ dataDir, env = process.env, request, comfyR
         clearInterval(heartbeat);
         await renewing;
         if (renewalError) throw Object.assign(new Error("Claim heartbeat failed. Check worker and reconcile."), { code: "CLAIM_RENEWAL_FAILED", cause: renewalError });
-        if (workBegun) claim = await workload.endWork(claim, workId);
+        if (workBegun) {
+          const workStatus = await provider.workStatus(workId);
+          if (workStatus.submitted && !workStatus.terminal) {
+            throw Object.assign(new Error("ComfyUI work is not confirmed terminal; Claim remains Busy."), { code: "COMFY_WORK_UNCONFIRMED" });
+          }
+          claim = await workload.endWork(claim, workId);
+          if (workStatus.submitted) await provider.clearWork(workId);
+        }
         await releaseClaim({ workload, adapter, claim, expected, principal });
       }
     });
