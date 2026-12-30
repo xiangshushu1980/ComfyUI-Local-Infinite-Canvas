@@ -30,7 +30,7 @@ function publicTask(task) {
   };
 }
 
-export function createTaskStore({ dataDir, publicBaseUrl, logger, retentionDays = 0, maxTasks = 0 } = {}) {
+export function createTaskStore({ dataDir, publicBaseUrl, logger, retentionDays = 0, maxTasks = 0, accept } = {}) {
   const tasks = new Map();
   const queue = [];
   const file = path.join(dataDir, "tasks.json");
@@ -154,7 +154,7 @@ export function createTaskStore({ dataDir, publicBaseUrl, logger, retentionDays 
     return [...tasks.values()].map(publicTask).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
   }
 
-  function create({ model, request = {} } = {}) {
+  function create({ model, request = {}, finish } = {}) {
     const task = {
       id: randomId("task_"),
       object: "video",
@@ -172,6 +172,7 @@ export function createTaskStore({ dataDir, publicBaseUrl, logger, retentionDays 
       bytes: 0,
       error: null,
     };
+    task._finish = finish ?? accept?.();
     tasks.set(task.id, task);
     void persistNow();
     return task;
@@ -237,6 +238,7 @@ export function createTaskStore({ dataDir, publicBaseUrl, logger, retentionDays 
       task.updatedAt = nowIso();
       running = false;
       await persistNow();
+      task._finish?.();
       void pump();
     }
   }
@@ -284,6 +286,7 @@ export function createTaskStore({ dataDir, publicBaseUrl, logger, retentionDays 
       task.completedAt = nowIso();
       task.updatedAt = nowIso();
       await persistNow();
+      task._finish?.();
       return publicTask(task);
     }
 

@@ -568,6 +568,12 @@ export function createMockComfyServer(options = {}) {
         return;
       }
 
+      if ((options.ingress || options.bearer) && method === 'POST' &&
+          (options.bearer
+            ? req.headers.authorization !== 'Bearer ' + options.bearer
+            : ['/prompt', '/interrupt', '/queue'].includes(pathname) && req.headers['x-m2-ingress'] !== options.ingress)) {
+        json(res,403,{error:'closed ingress'});return;
+      }
       if (method === 'POST' && pathname === '/prompt') {
         await handlePrompt(req, res);
         return;
@@ -663,7 +669,7 @@ export function createMockComfyServer(options = {}) {
     return new Promise((resolve, reject) => {
       const onError = (err) => reject(err);
       server.once('error', onError);
-      server.listen(overridePort ?? port, () => {
+      server.listen(overridePort ?? port, '127.0.0.1', () => {
         server.removeListener('error', onError);
         const addr = server.address();
         listenPort = typeof addr === 'object' && addr ? addr.port : (overridePort ?? port);

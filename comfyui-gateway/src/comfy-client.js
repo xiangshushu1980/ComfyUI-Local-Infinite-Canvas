@@ -25,7 +25,7 @@ function formatNodeErrors(nodeErrors) {
   return messages.slice(0, 8).join("；");
 }
 
-export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAttempts = 3, retryDelayMs = 500, logger, previewHub, strictBase = false } = {}) {
+export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAttempts = 3, retryDelayMs = 500, logger, previewHub, strictBase = false, ingress, bearer } = {}) {
   const base = String(baseUrl || "").replace(/\/+$/, "");
   if (!base) throw new Error("ComfyUI baseUrl 不能为空");
   let activeBase = base;
@@ -106,10 +106,10 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
     try {
       const response = await fetch(`${activeBase}${pathname}`, {
         method,
-        headers,
+        headers: bearer ? {...headers, Authorization: "Bearer " + bearer} : ingress && method==="POST" ? {...headers, "x-m2-ingress":ingress} : headers,
         body,
         signal: controller.signal,
-        redirect: "follow",
+        redirect: ingress || bearer ? "error" : "follow",
       });
       if (raw) {
         if (!response.ok) throw new ComfyUIError(`ComfyUI ${pathname} 返回 ${response.status}`, { status: 502, code: "comfy_http_error", httpStatus: response.status });
@@ -241,6 +241,15 @@ export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAt
 
   // 同时删掉排队项并打断当前采样；运行项删除失败可由 interrupt 兜底，但打断失败不能静默成功。
   async function cancel(promptId, { signal } = {}) {
+    if (bearer) {
+      return request("/__gpu_service/cancel", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ prompt_id: promptId }),
+        timeout: 5000,
+        signal,
+      });
+    }
     const tasks = [
       request("/queue", {
         method: "POST",

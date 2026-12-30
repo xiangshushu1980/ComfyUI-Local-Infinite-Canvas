@@ -506,7 +506,7 @@ export async function createGatewayApp(overrides = {}) {
     retryAttempts: config.comfyRetryAttempts,
     retryDelayMs: config.comfyRetryDelayMs,
     logger,
-    previewHub,
+    previewHub, strictBase: Boolean(overrides.strictBase), bearer: overrides.bearer,
   });
   if (resourceClaims?.stageInput) comfy.uploadImage = resourceClaims.stageInput;
   if (resourceClaims?.readCatalog) comfy.readCatalog = resourceClaims.readCatalog;
@@ -537,6 +537,7 @@ export async function createGatewayApp(overrides = {}) {
     logger,
     retentionDays: config.taskRetentionDays,
     maxTasks: config.maxStoredTasks,
+    accept: overrides.acceptTask,
   });
   await tasks.load();
   const freeWorkflows = createFreeWorkflowStore({
@@ -595,7 +596,7 @@ export async function createGatewayApp(overrides = {}) {
   if (config.allowRemote && !config.gatewayToken) {
     logger.warn("ALLOW_REMOTE=1 但未设置 GATEWAY_TOKEN：接口无令牌保护，仅可在可信内网使用，不要映射到公网。");
   }
-  const resources = createResourceManager({ config, setup, registry, logger, workflowVisibility, mainModels });
+  const resources = createResourceManager({ hardware: overrides.hardware, config, setup, registry, logger, workflowVisibility, mainModels });
   await resources.init();
   setup.setRuntimeProblemProvider?.((workflowId) => resources.runtimeProblemsFor(workflowId));
   // 随包节点由启动器首次启动复制；直接用 start-all/start-gateway 启动时这里补一次（幂等）
@@ -2314,7 +2315,10 @@ export async function createGatewayApp(overrides = {}) {
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
-if (isMain) {
+if (isMain && process.env.GPU_SERVICE_CONFIG) {
+  const { runConfiguredGateway } = await import("./gpu-service.js");
+  await runConfiguredGateway({ createGatewayApp, stopGateway, loadConfig });
+} else if (isMain) {
   const { app, config, logger, tasks, setup, comfy, resourceClaims, abortActiveRequests } = await createGatewayApp({ resourceCoreEnabled: true });
   await setup.scan("cached-start");
   let controller;
