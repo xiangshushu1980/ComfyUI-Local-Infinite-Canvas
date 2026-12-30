@@ -1,0 +1,22 @@
+subject_definitions:
+<Subject 1> is the woman in <Picture 1>, with short dark curly hair and a green cardigan; retain her recognizable facial identity and clothing.
+<Subject 2> is the man in <Picture 2>, with short dark hair and a navy jacket; retain his recognizable facial identity and clothing.
+
+summary:
+[reference generation] An eight-second nighttime café exchange uses <Subject 1> and <Subject 2> as the two seated characters. His hesitant, guilty answer and her quiet reaction allow the tension between them to begin easing.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1], [Shot 3]): fully_preserved - retain her identity, short dark curly hair, and green cardigan from <Picture 1>.
+<Subject 2> (appears in [Shot 1], [Shot 2]): fully_preserved - retain his identity, short dark hair, and navy jacket from <Picture 2>.
+
+detailed_description:
+A naturalistic, intimate nighttime café scene in warm, low light, with cool darkness visible through a window. Keep both characters seated opposite each other at the same table throughout; preserve their identities, clothes, and screen-side positions across cuts.
+[Shot 1] In a steady medium two-shot, <Subject 1>, the woman with short dark curls and a green cardigan, sits on the left side of the table, facing <Subject 2>, the short-haired man in a navy jacket on the right. A small pool of warm light falls across their faces and the tabletop. Her posture is guarded; she looks at him and asks quietly, <Subject 1> (S1): <d>[Chinese] 你昨晚为什么没来？</d> He holds her gaze briefly, then lets his eyes drop. Soft café room tone continues.
+[Shot 2] At 00:02.000, cut to a close-up of <Subject 2> from the woman's side of the table, still seated in the same place and facing her. The camera holds steady on his face. He starts with a restrained voice, <Subject 2> (S2): <d>[Chinese] 我来了。我在外面站了很久，但没敢进去。</d> His eyes dip and flick back toward her; a slight pause and a tightening around his mouth reveal hesitation and guilt. His lips move in sync with the complete line. He finishes, closes his mouth, and waits, without changing seats.
+[Shot 3] At 00:07.000, cut to a close-up of <Subject 1>, still seated opposite him in her green cardigan. After hearing him finish, she lifts her eyes toward him. Her brow gradually loosens and her guarded expression softens slightly, without a smile or another word. Hold her gaze through 00:08.000 as the room tone continues.
+
+overall_soundscape:
+Quiet nighttime café ambience and a faint ventilation hum remain beneath the clearly audible dialogue; no other voices or dialogue.
+
+non_diegetic_music:
+N/A

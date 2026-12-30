@@ -1,0 +1,8 @@
+ comfyui-gateway/src/hive-execution-gate.js         |  3 +-
+ comfyui-gateway/test/hive-execution-gate.test.js   | 33 +++++++++++
+ .../server/src/models/strata-lease-protocol.ts     | 10 ++--
+ packages/server/src/models/strata-real-io.test.ts  | 68 +++++++++++++++++++++-
+ packages/server/src/models/tela-lifecycle.test.ts  | 29 ++++++++-
+ packages/server/src/models/tela-lifecycle.ts       |  2 +-
+ packages/server/src/models/tela-protocol.ts        |  4 +-
+ 7 files changed, 138 insertions(+), 11 deletions(-)

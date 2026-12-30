@@ -1,0 +1,67 @@
+{
+  "schema": "WAR126-SceneMap-R2c-Experimental-v0.1",
+  "sceneId": "OldCourtyard-HY",
+  "stage": "R2c",
+  "dataStatus": "not production",
+  "objects": [],
+  "semanticLandmarkCandidates": [
+    {
+      "id": "courtyard-semantic-landmark-stone-lantern-01",
+      "displayLabel": "stone lantern (tentative, anchor-assisted)",
+      "priorAnnotationSource": "WAR-105 S3 human-selected visible landmark top/bottom",
+      "textGroundingSource": "Florence-2-base-ft local CPU, phrase stone lantern",
+      "maskMethod": "OpenCV GrabCut with prior annotated foreground seeds; not zero-shot segmentation",
+      "sourceCameraShots": [
+        "A_push:1",
+        "A_push:144",
+        "D_truck:1",
+        "D_truck:144"
+      ],
+      "sourceImages": [
+        "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0001.png",
+        "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0144.png",
+        "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0001.png",
+        "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0144.png"
+      ],
+      "maskSources": [
+        "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/A_push_f0001_stone-lantern-seeded.png",
+        "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/A_push_f0144_stone-lantern-seeded.png",
+        "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/D_truck_f0001_stone-lantern-seeded.png",
+        "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/D_truck_f0144_stone-lantern-seeded.png"
+      ],
+      "positionBlenderSourceBU": [
+        -2.2795483990232954,
+        0.838042670970496,
+        -0.3578994703742907
+      ],
+      "positionEvidenceVsPriorProxyDistanceBU": 0.2537,
+      "maxObservedCenterSpreadBU": 0.0437,
+      "minimumPairSplatCoverage": 0.8875,
+      "positionVerifiedAgainstIndependentGroundTruth": false,
+      "identityStatus": "multi-view compatible candidate, not independent truth",
+      "geometryVerified": false,
+      "physicalDimensionsVerified": false,
+      "occlusionVerified": false,
+      "maskPixelIoUValidated": false,
+      "coordinateSystem": "source courtyard Blender Z-up, BU not meters",
+      "candidateOnly": true,
+      "mayUseAsNamedCameraLookAtProposal": true,
+      "cameraLineOfSightCertified": false,
+      "collider": null,
+      "mayUseForNavigation": false
+    }
+  ],
+  "colliders": [],
+  "rooms": [],
+  "floors": [],
+  "portals": [],
+  "previousUnverifiedRegionsArtifact": "r2-courtyard-unverified-region-scenemap.json",
+  "validationNeeded": [
+    "Independent human pixel mask GT",
+    "No-anchor multi-view box selection",
+    "Second camera baseline with independent visibility and occlusion tests",
+    "Physics/collider & coordinate scale validation",
+    "Blender Agent API integration"
+  ],
+  "automaticFullSceneUnderstanding": false
+}

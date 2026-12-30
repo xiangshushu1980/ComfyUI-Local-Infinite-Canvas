@@ -1,0 +1,2 @@
+7891dddebf601bf0482287cc45eff7082e37ef1cb1a15c40a8c097e27857ed4b  /home/sean/.local/share/strata/components/control/0.1.78/serve/server.py
+Source inspected: loaded() 4784; load() 5504-5537 (FIFO, queued decrement before ensure_loaded); unload() 5578 onward (nonblocking FIFO, returns busy); GET health/status 8263-8295; POST load/unload 8386-8427. /metrics and /v1/status derive state from loaded/busy; not a proof of FIFO transition completion.

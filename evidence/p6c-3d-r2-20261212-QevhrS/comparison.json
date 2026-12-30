@@ -1,0 +1,248 @@
+{
+  "groups": {
+    "server-base": {
+      "baseline": {
+        "tests": 51,
+        "pass": 51,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 51,
+        "pass": 51,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 51,
+      "added": [],
+      "skipped": []
+    },
+    "h3-base": {
+      "baseline": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 1,
+      "added": [],
+      "skipped": []
+    },
+    "director-base": {
+      "baseline": {
+        "tests": 142,
+        "pass": 142,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 142,
+        "pass": 142,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 142,
+      "added": [],
+      "skipped": []
+    },
+    "server-resource": {
+      "baseline": {
+        "tests": 166,
+        "pass": 166,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 183,
+        "pass": 183,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 166,
+      "added": [
+        "R1a authorization expires at sample freshness boundary even after admission",
+        "R1a future-skew sample never extends permit beyond ten monotonic seconds",
+        "R1a backward wall adjustment cannot extend authorization; forward wall jump also expires",
+        "R1a resident Strata rejects permit expired during backend checks and unloads",
+        "R1a cold Strata rejects expiration before load; no unload required",
+        "R1a real Strata load adapter rechecks freshness after final runtime attestation, zero POST on expiry",
+        "R1c resident Strata memory wait rechecks instance; no inference or unsafe unload",
+        "R1c resident Strata memory wait rechecks lease; no inference or unsafe unload",
+        "R1c resident Strata memory wait rechecks gpu; no inference or unsafe unload",
+        "R1a Comfy cold start refuses permit expired during final GPU checks",
+        "R1a real Tela launch refuses expiration in the final start callback",
+        "R1a Tela second memory permit can expire during GPU checks; owned stop and release still run",
+        "R1b Comfy cancelled after startup with unconfirmed cleanup does not report cancellation or release",
+        "R1c second Tela memory wait rechecks instance; no render or unsafe release",
+        "R1c second Tela memory wait rechecks lease; no render or unsafe release",
+        "R1c second Tela memory wait rechecks gpu; no render or unsafe release",
+        "R1a Tela permit guards only actual POST after async auth/ownership, not poll or DELETE"
+      ],
+      "skipped": []
+    },
+    "gateway-final": {
+      "baseline": {
+        "tests": 88,
+        "pass": 88,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 93,
+        "pass": 93,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 88,
+      "added": [
+        "R1a expiry after final intent verification proves unsent and releases",
+        "R1a strict preview waits before final GPU and memory checks; zero POST on expiry",
+        "R1a expired second intent preserves original terminal receipt",
+        "R1b cancellation during final persisted intent check settles unsent and never marks dispatch",
+        "R1b pre-dispatch abort after boundary does not abort transport or remove original receipt"
+      ],
+      "skipped": []
+    },
+    "pi": {
+      "baseline": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 3,
+      "added": [],
+      "skipped": []
+    },
+    "native-extra": {
+      "baseline": {
+        "tests": 35,
+        "pass": 18,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 17
+      },
+      "candidate": {
+        "tests": 42,
+        "pass": 25,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 17
+      },
+      "retained": 18,
+      "added": [
+        "R1b native user cancels while preparation waits; no startup or task even after memory recovers",
+        "R1b native user cancels held-lease memory wait; released empty journal and no prompt after recovery",
+        "R1b native cancelled before send retains custody until release confirmation",
+        "R1b native user cancellation with lost release ACK settles empty journal without resending",
+        "R1b native cancellation after dispatch but before ACK never interrupts original custody",
+        "R1c memory refusal with lost release ACK preserves pause after confirmed empty journal",
+        "R1c unresolved lease custody takes precedence over retained memory refusal"
+      ],
+      "skipped": [
+        "optional actual browser: native ComfyUI plugin Qwen parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin Krea2 parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin Qwen-outpaint parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin Qwen-edit parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin Qwen-t2i parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin Qwen-mask-export parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin H3-ref2va parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin H3-frames parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin H3-t2v parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin H3-fast parameters, refs, result and re-open",
+        "actual Krea2 UI source import/sync, native single-output graph execution and restart",
+        "H3 native HTTP t2v with real synthetic video delivery",
+        "H3 native HTTP first with real synthetic video delivery",
+        "H3 native HTTP last with real synthetic video delivery",
+        "H3 native HTTP both with real synthetic video delivery",
+        "H3 native HTTP ref2va with real synthetic video delivery",
+        "fixed H3 SaveVideo native HTTP delivery and restart"
+      ]
+    },
+    "progress-extra": {
+      "baseline": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 2,
+      "added": [],
+      "skipped": []
+    },
+    "preview-extra": {
+      "candidate": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "names": [
+        "progress_state is aggregated across samplers into the planned step count",
+        "SelfLift stage one keeps room for the high-res stage",
+        "preview step metadata is used when the workflow has no sampler plan",
+        "native prompt is bound before POST, ignores misrouted events and rebinds after disconnect",
+        "native single sampler with unknown plan uses only valid reported steps"
+      ]
+    }
+  },
+  "baseline_total": {
+    "tests": 488,
+    "pass": 471,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 17
+  },
+  "candidate_matched_groups": {
+    "tests": 517,
+    "pass": 500,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 17
+  },
+  "added_by_phase": {
+    "R1a": 13,
+    "R1c": 8,
+    "R1b": 8
+  },
+  "candidate_with_preview": {
+    "tests": 522,
+    "pass": 505,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 17
+  }
+}

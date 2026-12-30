@@ -1,0 +1,108 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "QwenImage21Cache",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "device": "auto",
+      "dtype": "default"
+    }
+  },
+  "5": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "prompt": "Single coherent cinematic environment reference photograph, one compact rectangular modest contemporary Chinese office, empty and unoccupied. Three-quarter wide establishing view from a camera inside the SOUTHWEST corner looking diagonally NORTHEAST, camera slightly elevated so table top, surrounding floor, NORTH back wall and EAST right wall are simultaneously clearly visible. Exactly ONE long practical work table positioned horizontally against the NORTH back wall, approximately 2 meters long and 0.8 meters deep; on its tabletop a small loose stack of white documents, exactly one BLUE file folder, exactly one small SILVER metal key partly visible beside the papers, three distinguishable objects, realistic scale. Exactly ONE door opening on the EAST right-hand wall, not behind the north table, with unobstructed walkable floor from the eastern door towards the table. A simple empty black visitor chair near the SOUTH side of the table, one small low storage cabinet against the WEST left wall, modest sparse shelves and a few everyday office details. Overall a believable 5 meter by 4 meter room, sensible wall and furniture proportions, legible relative sizes, unobstructed functional space. Soft diffuse natural side lighting and gentle cinematic neutral tones, realistic but restrained set design, clean structural edges, consistent perspective, visible floor-wall joins, no artificial depth of field. ONE image / ONE viewpoint, not an architectural collage, no secondary room. No human beings, no mannequins, no stand-ins, no silhouettes, no artwork or photographs depicting people, no text, no labels, no floorplan, no cutaway render, no split frames.",
+      "negative_prompt": "person, human, mannequin, dummy, character, second room, second door, duplicate key, duplicate table, duplicate blue folder, crowded furniture, cluttered doorway, floating props, impossible chair scale, extreme fisheye, blueprint diagram, split screen, collage, text, labels, watermark",
+      "resolution": 1024,
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 576,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "positive": [
+        "5",
+        0
+      ],
+      "negative": [
+        "5",
+        1
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 96111802,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "workflow_e6edd57ba7454dd4bbce42a692ccfdfe/preview"
+    }
+  }
+}

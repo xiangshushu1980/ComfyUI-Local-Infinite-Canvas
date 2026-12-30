@@ -1,0 +1,258 @@
+{
+  "stage": "preflight",
+  "status": "PASS",
+  "source": "I:\\BlenderAssets\\Incoming\\WAR105-gaussian-hybrid-yard-20261120\\WAR105_S0_projection_selected_proxy.blend",
+  "fps": 24,
+  "frameRange": [
+    1,
+    144
+  ],
+  "resolution": [
+    960,
+    540
+  ],
+  "focalLengthMm": 28,
+  "shots": {
+    "A_push": {
+      "shot": "A_push",
+      "frameCount": 3,
+      "frames": [
+        {
+          "frame": 1,
+          "path": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-105\\s4-camera-basics-20261121\\A_push_preflight_0001.png",
+          "seconds": 1.135
+        },
+        {
+          "frame": 72,
+          "path": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-105\\s4-camera-basics-20261121\\A_push_preflight_0072.png",
+          "seconds": 0.446
+        },
+        {
+          "frame": 144,
+          "path": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-105\\s4-camera-basics-20261121\\A_push_preflight_0144.png",
+          "seconds": 0.418
+        }
+      ],
+      "elapsed": 2.001
+    },
+    "B_pull": {
+      "shot": "B_pull",
+      "frameCount": 3,
+      "frames": [
+        {
+          "frame": 1,
+          "path": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-105\\s4-camera-basics-20261121\\B_pull_preflight_0001.png",
+          "seconds": 0.423
+        },
+        {
+          "frame": 72,
+          "path": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-105\\s4-camera-basics-20261121\\B_pull_preflight_0072.png",
+          "seconds": 0.446
+        },
+        {
+          "frame": 144,
+          "path": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-105\\s4-camera-basics-20261121\\B_pull_preflight_0144.png",
+          "seconds": 0.43
+        }
+      ],
+      "elapsed": 1.3
+    },
+    "C_pan": {
+      "shot": "C_pan",
+      "frameCount": 3,
+      "frames": [
+        {
+          "frame": 1,
+          "path": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-105\\s4-camera-basics-20261121\\C_pan_preflight_0001.png",
+          "seconds": 0.426
+        },
+        {
+          "frame": 72,
+          "path": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-105\\s4-camera-basics-20261121\\C_pan_preflight_0072.png",
+          "seconds": 0.455
+        },
+        {
+          "frame": 144,
+          "path": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-105\\s4-camera-basics-20261121\\C_pan_preflight_0144.png",
+          "seconds": 0.439
+        }
+      ],
+      "elapsed": 1.321
+    },
+    "D_truck": {
+      "shot": "D_truck",
+      "frameCount": 3,
+      "frames": [
+        {
+          "frame": 1,
+          "path": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-105\\s4-camera-basics-20261121\\D_truck_preflight_0001.png",
+          "seconds": 0.429
+        },
+        {
+          "frame": 72,
+          "path": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-105\\s4-camera-basics-20261121\\D_truck_preflight_0072.png",
+          "seconds": 0.437
+        },
+        {
+          "frame": 144,
+          "path": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-105\\s4-camera-basics-20261121\\D_truck_preflight_0144.png",
+          "seconds": 0.452
+        }
+      ],
+      "elapsed": 1.319
+    }
+  },
+  "specs": {
+    "A_push": {
+      "nameCN": "推",
+      "camera": [
+        [
+          2.05,
+          -2.05,
+          1.72
+        ],
+        [
+          1.65,
+          -1.88,
+          1.68
+        ],
+        [
+          1.25,
+          -1.73,
+          1.62
+        ]
+      ],
+      "aim": [
+        [
+          -3.05,
+          1.45,
+          0.15
+        ],
+        [
+          -2.95,
+          1.45,
+          0.11
+        ],
+        [
+          -2.85,
+          1.45,
+          0.1
+        ]
+      ]
+    },
+    "B_pull": {
+      "nameCN": "拉",
+      "camera": [
+        [
+          1.25,
+          -1.73,
+          1.62
+        ],
+        [
+          1.65,
+          -1.88,
+          1.68
+        ],
+        [
+          2.05,
+          -2.05,
+          1.72
+        ]
+      ],
+      "aim": [
+        [
+          -2.85,
+          1.45,
+          0.1
+        ],
+        [
+          -2.95,
+          1.45,
+          0.11
+        ],
+        [
+          -3.05,
+          1.45,
+          0.15
+        ]
+      ]
+    },
+    "C_pan": {
+      "nameCN": "摇",
+      "camera": [
+        [
+          2.0,
+          -2.0,
+          1.65
+        ],
+        [
+          2.0,
+          -2.0,
+          1.65
+        ],
+        [
+          2.0,
+          -2.0,
+          1.65
+        ]
+      ],
+      "aim": [
+        [
+          -3.55,
+          1.45,
+          0.1
+        ],
+        [
+          -3.0,
+          1.45,
+          0.1
+        ],
+        [
+          -2.45,
+          1.45,
+          0.1
+        ]
+      ]
+    },
+    "D_truck": {
+      "nameCN": "移",
+      "camera": [
+        [
+          1.78,
+          -2.3,
+          1.65
+        ],
+        [
+          2.0,
+          -2.0,
+          1.65
+        ],
+        [
+          2.22,
+          -1.7,
+          1.65
+        ]
+      ],
+      "aim": [
+        [
+          -3.0,
+          1.5,
+          0.1
+        ],
+        [
+          -3.0,
+          1.5,
+          0.1
+        ],
+        [
+          -3.0,
+          1.5,
+          0.1
+        ]
+      ]
+    }
+  },
+  "startUnix": 1795191554.537799,
+  "sourceModified": false,
+  "elapsed": 5.957
+}

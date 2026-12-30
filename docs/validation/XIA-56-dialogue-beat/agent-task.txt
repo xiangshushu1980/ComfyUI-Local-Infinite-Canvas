@@ -1,0 +1,18 @@
+XIA-56 independent H3 Ref2VA prompt-writing experiment. First READ the following and genuinely follow the Skill:
+ /home/sean/projects/comfy-ops/.pi/skills/h3-prompt-writing/SKILL.md
+ /home/sean/projects/comfy-ops/.pi/skills/h3-prompt-writing/references/ref-en.txt
+ /home/sean/projects/comfy-ops/docs/17_h3_prompt_writing_rules.md
+Produce four independent, FULL, six-section English Ref2VA H3 prompts for 8-second dialogue video, 3 refs, one scene, 2 people. Agent autonomously chooses shot count/cut times to best express the beats; NO prescribed shots, no one beat per shot, no DirectorSKILL or Add Guide. Keep other things fixed.
+Picture 1: female A short dark curly hair, green cardigan, mauve top.
+Picture 2: male B cropped dark hair, navy shirt-jacket, white T-shirt.
+Picture 3: cafe wide view, woman seated LEFT and man RIGHT at round table, white mug near female, daylight window background. Identity, geography and wardrobe stable; no park.
+Exactly same dialogue in all four prompts, in original Chinese with official <d> speaker structure:
+Female A: 你昨晚为什么没来？
+Male B: 我来了。我在外面站了很久，但没敢进去。
+Underlying actions same in all four: A asks; B briefly hesitates; B answers; A reacts to answer. No extra dialogue; 8 sec total, coherent sound.
+beat1: 1 broad interaction beat (whole question+hesitation+answer+reaction).
+beat2: 2 beats (A asks and B hesitates; B answers and A reacts).
+beat3_coarse: 3 beats (A asks; B hesitates; B answers then A reacts), without micro-expression focus.
+beat3_focused: SAME 3 beats, with visible focus requirements, NOT camera-shot orders: A maintains focused gaze, restrained voice; B avoids eye contact, parts lips without speech and tightens fingers slightly before inhaling; after B answers A shows subtle gaze/expression shift. Focus details are observational beat descriptions, not camera mandates.
+For all cases keep correct female/man speaker mapping across any cuts, stable left-right eyelines/wardrobe/cup position, no location changes.
+Return ONLY a valid JSON object with keys method,skill_path,reference_mapping,beat1,beat2,beat3_coarse,beat3_focused,agent_notes. Each beat string is a complete usable prompt with exactly these ordered fields subject_definitions,summary,retention_analysis,detailed_description,overall_soundscape,non_diegetic_music. All <Picture N> tags refer only to real 1,2,3 inputs. agent_notes state voluntary shot design.

@@ -1,0 +1,10 @@
+{
+  "acquire": {
+    "code": 0,
+    "stderr": "",
+    "stdout": "租约 e80e24a4-b6da-4504-9154-eb3942afbbca 已授予（canvas-lab-chatgpt-dcr-WAR96-012-DINING-P-96111942）\n  资源: gpu:0 · ttl 900000ms\n  到期: 2026-11-19T14:04:53.394794538Z\n  心跳: hive-resource lease heartbeat e80e24a4-b6da-4504-9154-eb3942afbbca --ttl 900000\n  释放: hive-resource lease release e80e24a4-b6da-4504-9154-eb3942afbbca"
+  },
+  "at": "2026-11-19T13:49:53.470884+00:00",
+  "leaseId": "e80e24a4-b6da-4504-9154-eb3942afbbca",
+  "owner": "canvas-lab-chatgpt-dcr-WAR96-012-DINING-P-96111942"
+}

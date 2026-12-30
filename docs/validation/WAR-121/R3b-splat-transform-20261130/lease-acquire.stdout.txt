@@ -1,0 +1,5 @@
+租约 eea567d0-44ad-40ca-9045-19e7785cfc03 已授予（canvas-lab-chatgpt-dcr-WAR-121-R3b-splat-transform）
+  资源: gpu:0 · ttl 600000ms
+  到期: 2026-11-30T15:37:57.21656377Z
+  心跳: hive-resource lease heartbeat eea567d0-44ad-40ca-9045-19e7785cfc03 --ttl 600000
+  释放: hive-resource lease release eea567d0-44ad-40ca-9045-19e7785cfc03

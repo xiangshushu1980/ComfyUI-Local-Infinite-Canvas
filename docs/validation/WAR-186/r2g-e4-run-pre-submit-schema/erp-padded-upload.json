@@ -1,0 +1,17 @@
+{
+  "name": "erp-padded.png",
+  "subfolder": "WAR-186/r2g",
+  "type": "input",
+  "asset": {
+    "id": "34d82951-ca1f-4c25-8368-21491428be5b",
+    "name": "erp-padded.png",
+    "asset_hash": "blake3:041bc25d7875215fd01bb2a7ff178bfdeab2301f5b7eb6756cf4b59b3a415890",
+    "size": 1987036,
+    "mime_type": "image/png",
+    "tags": [
+      "input",
+      "uploaded"
+    ],
+    "preview_url": "/api/view?type=input&filename=erp-padded.png&subfolder=WAR-186%2Fr2g"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "__VERIFIED_UPLOAD__"
+    }
+  },
+  "2": {
+    "class_type": "KandinskyImageSR2Loader",
+    "inputs": {
+      "model_name": "Kandinsky-ImageSR-2.0-INT8-ConvRot.safetensors",
+      "compute_dtype": "auto",
+      "fast_gelu_fusion": false,
+      "exact_mode": false
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "KandinskyImageSR2Upscale",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "image": [
+        "1",
+        0
+      ],
+      "upscale_factor": "4",
+      "creativity": 3,
+      "overlap": 0.25,
+      "tile_batch_size": 2,
+      "one_step_t_override": "auto",
+      "vae_decode_mode": "fast_pixel_blend"
+    }
+  },
+  "11": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "4",
+        0
+      ],
+      "filename_prefix": "WAR-186/r2g/E4b"
+    }
+  }
+}

@@ -1,0 +1,459 @@
+{
+  "stage": "WAR-126 R2 courtyard actual segment-3gs multiview mask lift",
+  "upstreamSha": "d5b6e67d7610473d532f4a866fe4009806732e43",
+  "scenario": "independent OldCourtyard",
+  "coordinateSystem": "Source Courtyard BU, Blender Z-up, NOT meters",
+  "sourceGaussianCount": 1801850,
+  "sampleGaussianCount": 180185,
+  "sampleStride": 10,
+  "gridCellSizeBU": 0.22,
+  "gridMs": 18.64,
+  "gridCells": 101250,
+  "model": "existing YOLO11m-seg COCO only, CPU",
+  "cameraPaths": "WAR-105 S4 A_push D_truck same source scene, different paths",
+  "observations": [
+    {
+      "observationId": "A_push-f1-i0",
+      "cameraKey": "A_push:1",
+      "frame": 1,
+      "shot": "A_push",
+      "label": "stone lantern",
+      "confidence": 1,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/A_push_f0001_stone-lantern-seeded.png",
+      "sourceMaskSHA256": "817709e3a51745b0f33ee2e53bb8581b72fe55b6c44974537de93d68a7cafa9c",
+      "bbox": [
+        452.6400146484375,
+        332.3699951171875,
+        493.9200134277344,
+        403.1099853515625
+      ],
+      "maskPixels": 1275,
+      "byBand": {
+        "0.20": {
+          "count": 390,
+          "indicesPath": "/tmp/war126-r2c-stone-lantern-lifts/A_push-f1-i0-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.2693840350860204,
+            0.8300768992839715,
+            -0.36198335840151863
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4405951499938965,
+              -0.527188777923584,
+              -0.9667061567306519
+            ],
+            "max": [
+              -2.062826156616211,
+              -0.15949541330337524,
+              -0.6933832168579102
+            ]
+          },
+          "elapsedMs": 14.301
+        },
+        "0.40": {
+          "count": 400,
+          "indicesPath": "/tmp/war126-r2c-stone-lantern-lifts/A_push-f1-i0-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.273890377879143,
+            0.8322215306758881,
+            -0.3633898203074932
+          ],
+          "aabbPC": {
+            "min": [
+              -2.51247501373291,
+              -0.527188777923584,
+              -0.9796960353851318
+            ],
+            "max": [
+              -2.062826156616211,
+              -0.15949541330337524,
+              -0.6933832168579102
+            ]
+          },
+          "elapsedMs": 8.73
+        },
+        "0.80": {
+          "count": 435,
+          "indicesPath": "/tmp/war126-r2c-stone-lantern-lifts/A_push-f1-i0-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.311350002508054,
+            0.8564601130869197,
+            -0.36614162140879136
+          ],
+          "aabbPC": {
+            "min": [
+              -2.8233025074005127,
+              -0.5463550090789795,
+              -1.2202214002609253
+            ],
+            "max": [
+              -2.062826156616211,
+              -0.15949541330337524,
+              -0.6933832168579102
+            ]
+          },
+          "elapsedMs": 6.143
+        },
+        "1.60": {
+          "count": 435,
+          "indicesPath": "/tmp/war126-r2c-stone-lantern-lifts/A_push-f1-i0-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.311350002508054,
+            0.8564601130869197,
+            -0.36614162140879136
+          ],
+          "aabbPC": {
+            "min": [
+              -2.8233025074005127,
+              -0.5463550090789795,
+              -1.2202214002609253
+            ],
+            "max": [
+              -2.062826156616211,
+              -0.15949541330337524,
+              -0.6933832168579102
+            ]
+          },
+          "elapsedMs": 5.846
+        }
+      }
+    },
+    {
+      "observationId": "A_push-f144-i0",
+      "cameraKey": "A_push:144",
+      "frame": 144,
+      "shot": "A_push",
+      "label": "stone lantern",
+      "confidence": 1,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/A_push_f0144_stone-lantern-seeded.png",
+      "sourceMaskSHA256": "29c1d288ad46e32a9985c040e524f6ae5d9952d96e1e85884159c6f77734e68f",
+      "bbox": [
+        437.2799987792969,
+        335.07000732421875,
+        487.20001220703125,
+        417.69000244140625
+      ],
+      "maskPixels": 1352,
+      "byBand": {
+        "0.20": {
+          "count": 271,
+          "indicesPath": "/tmp/war126-r2c-stone-lantern-lifts/A_push-f144-i0-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.260504189452562,
+            0.8300788956814587,
+            -0.3991552982822995
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4405951499938965,
+              -0.5201780200004578,
+              -0.954379677772522
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.19101941585540771,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 6.968
+        },
+        "0.40": {
+          "count": 282,
+          "indicesPath": "/tmp/war126-r2c-stone-lantern-lifts/A_push-f144-i0-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.2677426295923,
+            0.8337445922777162,
+            -0.399803545246733
+          ],
+          "aabbPC": {
+            "min": [
+              -2.51247501373291,
+              -0.5201780200004578,
+              -1.0001609325408936
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.19101941585540771,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 6.297
+        },
+        "0.80": {
+          "count": 293,
+          "indicesPath": "/tmp/war126-r2c-stone-lantern-lifts/A_push-f144-i0-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.283753552941332,
+            0.8438543065009264,
+            -0.40364034082295547
+          ],
+          "aabbPC": {
+            "min": [
+              -2.782302141189575,
+              -0.5558105111122131,
+              -1.165528416633606
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.19101941585540771,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 6.257
+        },
+        "1.60": {
+          "count": 293,
+          "indicesPath": "/tmp/war126-r2c-stone-lantern-lifts/A_push-f144-i0-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.283753552941332,
+            0.8438543065009264,
+            -0.40364034082295547
+          ],
+          "aabbPC": {
+            "min": [
+              -2.782302141189575,
+              -0.5558105111122131,
+              -1.165528416633606
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.19101941585540771,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 6.125
+        }
+      }
+    },
+    {
+      "observationId": "D_truck-f1-i0",
+      "cameraKey": "D_truck:1",
+      "frame": 1,
+      "shot": "D_truck",
+      "label": "stone lantern",
+      "confidence": 1,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/D_truck_f0001_stone-lantern-seeded.png",
+      "sourceMaskSHA256": "cede1ab717de545ee8710cea2258aa52e96dea2da1abb8e7a3009c37e3ddacf4",
+      "bbox": [
+        452.6400146484375,
+        327.510009765625,
+        484.32000732421875,
+        390.1499938964844
+      ],
+      "maskPixels": 1276,
+      "byBand": {
+        "0.20": {
+          "count": 381,
+          "indicesPath": "/tmp/war126-r2c-stone-lantern-lifts/D_truck-f1-i0-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.2800537620003767,
+            0.8431247535340116,
+            -0.35055481793060705
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4405951499938965,
+              -0.5267366766929626,
+              -0.9628481864929199
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.15949541330337524,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 6.954
+        },
+        "0.40": {
+          "count": 394,
+          "indicesPath": "/tmp/war126-r2c-stone-lantern-lifts/D_truck-f1-i0-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.2852064201674485,
+            0.8459872101164106,
+            -0.35240912044108824
+          ],
+          "aabbPC": {
+            "min": [
+              -2.51247501373291,
+              -0.5267366766929626,
+              -1.0001609325408936
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.15949541330337524,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 6.196
+        },
+        "0.80": {
+          "count": 441,
+          "indicesPath": "/tmp/war126-r2c-stone-lantern-lifts/D_truck-f1-i0-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.3304080119749315,
+            0.8794282588288357,
+            -0.35869393070268524
+          ],
+          "aabbPC": {
+            "min": [
+              -2.8233025074005127,
+              -0.5463550090789795,
+              -1.255440592765808
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.15949541330337524,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 6.09
+        },
+        "1.60": {
+          "count": 441,
+          "indicesPath": "/tmp/war126-r2c-stone-lantern-lifts/D_truck-f1-i0-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.3304080119749315,
+            0.8794282588288357,
+            -0.35869393070268524
+          ],
+          "aabbPC": {
+            "min": [
+              -2.8233025074005127,
+              -0.5463550090789795,
+              -1.255440592765808
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.15949541330337524,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 6.174
+        }
+      }
+    },
+    {
+      "observationId": "D_truck-f144-i0",
+      "cameraKey": "D_truck:144",
+      "frame": 144,
+      "shot": "D_truck",
+      "label": "stone lantern",
+      "confidence": 1,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/D_truck_f0144_stone-lantern-seeded.png",
+      "sourceMaskSHA256": "f6710da3228b1701bade493b2893711a0e51bf31d61fb3beb9532d9826f32c55",
+      "bbox": [
+        436.32000732421875,
+        325.3500061035156,
+        474.7200012207031,
+        396.6300048828125
+      ],
+      "maskPixels": 1316,
+      "byBand": {
+        "0.20": {
+          "count": 231,
+          "indicesPath": "/tmp/war126-r2c-stone-lantern-lifts/D_truck-f144-i0-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.2422804904706553,
+            0.8235735273980475,
+            -0.3546868374337366
+          ],
+          "aabbPC": {
+            "min": [
+              -2.3700575828552246,
+              -0.5199558138847351,
+              -0.9131897687911987
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.13170263171195984,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 6.028
+        },
+        "0.40": {
+          "count": 407,
+          "indicesPath": "/tmp/war126-r2c-stone-lantern-lifts/D_truck-f144-i0-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.293838320551692,
+            0.8423407496632757,
+            -0.3356790235060146
+          ],
+          "aabbPC": {
+            "min": [
+              -2.5270516872406006,
+              -0.5460869073867798,
+              -0.9710540771484375
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.13170263171195984,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 5.657
+        },
+        "0.80": {
+          "count": 456,
+          "indicesPath": "/tmp/war126-r2c-stone-lantern-lifts/D_truck-f144-i0-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.340652629471662,
+            0.8663915414036366,
+            -0.3437689758445087
+          ],
+          "aabbPC": {
+            "min": [
+              -2.8233025074005127,
+              -0.5626810193061829,
+              -1.1893874406814575
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.13170263171195984,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 6.215
+        },
+        "1.60": {
+          "count": 456,
+          "indicesPath": "/tmp/war126-r2c-stone-lantern-lifts/D_truck-f144-i0-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.340652629471662,
+            0.8663915414036366,
+            -0.3437689758445087
+          ],
+          "aabbPC": {
+            "min": [
+              -2.8233025074005127,
+              -0.5626810193061829,
+              -1.1893874406814575
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.13170263171195984,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 5.681
+        }
+      }
+    }
+  ],
+  "totalMaskCount": 4,
+  "elapsedMs": 110.757,
+  "semanticObjectGroundTruthAvailable": false,
+  "semanticLabelsTrusted": false,
+  "sourceTextGroundedRoiWithPriorAnchor": true,
+  "sourceSemanticRisks": [
+    "Most masks classified as potted plant; could be trees/shrubs or shadows",
+    "Umbrella detections are weak and may be incorrect",
+    "Same label does not mean same instance",
+    "Image bbox/touch/occlusion does not certify physical extent"
+  ],
+  "colliderCertified": false,
+  "roomFloorPortalCertified": false,
+  "GPUUsed": false,
+  "originalDataModified": false
+}

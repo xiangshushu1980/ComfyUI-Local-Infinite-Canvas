@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "T0": "407be99f75fc18ece5e61defd6da9c31a928465a85b7c2d0c121230fdb8da4b4",
+    "T1": "a989f4b755e4c61b42f03ee038ac694e21ac44d2746a5e129b22913216cc95fb",
+    "T2": "dfc5ca101dcf48c0b9f9bfd2b5cb9bb723455e1868a95b3356dc10de2abaa508",
+    "T4": "142730351eb4a99b013dbfef3e4773bb2064778e52a74c484f6f63de707394a3"
+  },
+  "baseConfigs": {
+    "T0": "5779e661b93c83a982329a9cb8483fe95fc4a1d7c318d3ab95e7d4046bafd7b8",
+    "T1": "6dc2e25e06c54b2b27edd5138bd4107ce751bbc59e8618b94a4e8d1aaa66b7f9",
+    "T2": "2b5f32fa8d9ef3de7674a86c832ebc0a4073f8c05dba6aa64c02a23e1d976f54",
+    "T4": "b84faaada17d5a3cc9c5a7d290d89d22774a94e0329922a461927f35592df539"
+  },
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "sourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+  "sourceLength": 245,
+  "work": "/tmp/war174-i5-real-Chm1zl"
+}

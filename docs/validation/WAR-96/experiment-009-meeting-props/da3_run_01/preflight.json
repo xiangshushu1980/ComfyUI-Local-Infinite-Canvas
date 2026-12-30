@@ -1,0 +1,13 @@
+{
+  "available_vram_bytes": 7218930604,
+  "comfyui_version": "0.44.0",
+  "input_source": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-009-meeting-props/qwen_source.png",
+  "lease_id": "81d9bfc6-ba3a-4049-9ff5-3f28f6d2cd28",
+  "mode": "mono",
+  "model": "depth_anything_3_base.safetensors",
+  "queue_pending": 0,
+  "queue_running": 0,
+  "resolution": 504,
+  "scope": "single_image_not_metric_not_multiview",
+  "source_sha": "65dfc9fa28161cbe38a117ec89675cf357972a5078c0e9e1d49b772f9f0e276e"
+}

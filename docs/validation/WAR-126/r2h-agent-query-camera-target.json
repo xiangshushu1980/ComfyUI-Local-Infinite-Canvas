@@ -1,0 +1,48 @@
+{
+  "status": "CANDIDATE_AIM_ONLY",
+  "sceneId": "WAR105-OldCourtyard-R2g",
+  "query": {
+    "action": "camera-target",
+    "target": "石桥",
+    "relativeTo": "stone bridge"
+  },
+  "unit": "BU (source Blender units, physical metric scale unverified)",
+  "safeForNavigation": false,
+  "visibilityVerified": false,
+  "freePathVerified": false,
+  "candidateCenterIsNotPhysicalGeometry": true,
+  "targetXYZ_BU": [
+    -1.917696,
+    -0.254563,
+    -0.581277
+  ],
+  "selectedCandidate": {
+    "candidateId": "war126-r2h-bridge-01",
+    "semanticCandidate": "small stone bridge",
+    "estimatedCenterXYZ_BU": [
+      -1.917696,
+      -0.254563,
+      -0.581277
+    ],
+    "evidence": {
+      "sourceObservationIds": [
+        "B_pull_f0001_small-stone-bridge_b00",
+        "B_pull_f0072_small-stone-bridge_b00",
+        "B_pull_f0144_small-stone-bridge_b00",
+        "C_pan_f0001_small-stone-bridge_b00",
+        "C_pan_f0072_small-stone-bridge_b00",
+        "C_pan_f0144_small-stone-bridge_b00"
+      ],
+      "observedViews": 6,
+      "uniqueCameraPositions": 4,
+      "maxRayAngleDegreesEstimate": 4.796,
+      "maxCameraBaselineBU": 0.8674
+    },
+    "confidenceTier": "multi_view_tentative",
+    "geometryVerified": false,
+    "identityGroundTruth": false,
+    "safeForNavigation": false,
+    "collider": null
+  },
+  "validatedCameraPath": false
+}

@@ -1,0 +1,29 @@
+subject_definitions:
+<Subject 1> is the woman in <Picture 1>, with short dark curly hair, a green cardigan, and a pale purple top.
+<Subject 2> is the man in <Picture 2>, with short dark hair, a navy overshirt, and a white T-shirt.
+<Subject 3> is the café setting in <Picture 3>, including the round table, the white cup near the woman, and the daylight windows in the background.
+<Picture 3> is the composition reference for [Shot 1], establishing the woman seated on the left and the man seated on the right at the round table.
+
+summary:
+[reference generation] An eight-second café scene uses <Subject 1> and <Subject 2> as the two characters and <Picture 3> as the composition reference. While the man speaks hesitantly, the woman listens and begins sliding the white cup toward him before his line ends. He notices and receives it; she smiles gently.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her identity, short dark curly hair, green cardigan, and pale purple top remain consistent.
+<Subject 2> (appears in [Shot 1]): fully_preserved - his identity, short dark hair, navy overshirt, and white T-shirt remain consistent.
+<Subject 3> (appears in [Shot 1]): fully_preserved - the café, round table, white cup, and daylight windows remain consistent.
+<Picture 3> ([Shot 1] composition reference): fully_preserved - the woman stays seated on the left and the man on the right, with the cup initially near the woman.
+
+detailed_description:
+The target video is a naturalistic, intimate café scene lit by daylight from the windows. The camera holds a steady two-person composition throughout the eight seconds.
+
+[Shot 1] In the café environment of <Subject 3>, <Subject 1>, the woman with short dark curly hair, a green cardigan, and a pale purple top, sits on the left side of the round table. <Subject 2>, the man with short dark hair, a navy overshirt, and a white T-shirt, sits on the right. Their positions and the daylight windows behind them follow <Picture 3>. A white cup rests on the tabletop in front of the woman. Both remain seated and visible.
+
+From the opening, <Subject 2> (S1) speaks quietly and hesitantly, briefly looking away before returning his attention toward the woman: <d>[Chinese] 我来了。我在外面站了很久，但没敢进去。</d> His mouth moves in sync with the words. As he continues speaking, <Subject 1> listens without speaking; the tension in her expression gradually eases. Before his final words are finished, she reaches for the white cup and begins sliding it along the tabletop toward him.
+
+As the line ends, the man notices the approaching cup, reaches out, and receives it, bringing it to a stop on the table in front of him. The woman lets go and gives him a gentle smile. The cup remains in front of the man through the final frame. There is no other dialogue.
+
+overall_soundscape:
+Quiet café room tone continues beneath the man's low voice, with a soft sound as the cup slides across the table and comes to rest.
+
+non_diegetic_music:
+N/A

@@ -1,0 +1,130 @@
+{
+  ".gitattributes": {
+    "sha256": "67aaee68069fe009bce4641f0b2e25bad6fe5f6ac43d9378088c93292b1948da",
+    "bytes": 134
+  },
+  "README.md": {
+    "sha256": "44aa7a51f721a07cf7a99f6628d982019ea9ec7de0cb6842bd9e5e74bdd583c8",
+    "bytes": 9192
+  },
+  "S16_three_chairs_one_table_editable.blend": {
+    "sha256": "9048c1a3177ee5f7b370fdf2f3e2f1e03b7ebd9e635623a64b610a2a40f175a7",
+    "bytes": 967917
+  },
+  "audit_joint_s16.py": {
+    "sha256": "62ba53059bb3fa6290ffc8ac295ab92deac6ba320cc28005db302226e080a815",
+    "bytes": 6230
+  },
+  "blender-build.log": {
+    "sha256": "ed81d55ee324cb6d286b389f1b2179876d36497de17624af84caba73536326c9",
+    "bytes": 1828
+  },
+  "blender_build_manifest.json": {
+    "sha256": "29bdeeed7b44f1625d13d599e6b40507215cfcb73ee2865c3670b502d2efe39e",
+    "bytes": 2647
+  },
+  "blender_isolated_chair_back_left.png": {
+    "sha256": "0bed68acb102510c9c90b769da953bbb61bb3e3332cffc795977dc4b608b784a",
+    "bytes": 177069
+  },
+  "blender_isolated_chair_front_left.png": {
+    "sha256": "80f419b32b357a2fe0637f4fcbe8076dea11a06447970cf62c7e9977fec17180",
+    "bytes": 191500
+  },
+  "blender_isolated_chair_front_right.png": {
+    "sha256": "9f5f8ee4ff37a44b12a8b493d2bcda1d54570113733ce014ec251adb3b303f57",
+    "bytes": 214071
+  },
+  "blender_isolated_dining_table.png": {
+    "sha256": "abb3d18e1446d0bd379aad07ac953389c82be4367586b84618c4b80cc836d4f4",
+    "bytes": 242208
+  },
+  "blender_joint_3chairs_1table.png": {
+    "sha256": "9bbb9e5097e7dba8034008abdce588e56938c30e68b351a45b7157ca7ef09cbe",
+    "bytes": 334481
+  },
+  "blender_joint_side_view.png": {
+    "sha256": "7d093240ed68197fe4ed760d359956c3ecec3a45cf267b5269fd5f8386f5ca12",
+    "bytes": 203359
+  },
+  "build_blender_s16.py": {
+    "sha256": "6438afb2fc8188e63c470bc72d205602301309f3e5bcadcf804eb7ae904f8026",
+    "bytes": 8171
+  },
+  "chapter_s16_six_panel_review.png": {
+    "sha256": "cd69ffa9fd57bfeeac20b6f480a6374b18809dd4437c7435e8deabd38766cda5",
+    "bytes": 701810
+  },
+  "fit_multi.log": {
+    "sha256": "ce05dd740556bec2fa22d7dea9cdd32c6b926432c572fca0d32cd515ac09c7ff",
+    "bytes": 800
+  },
+  "fit_multi_s16.py": {
+    "sha256": "71503a818831af6182e992e449f4be9818a9b064afe4dbafa56040cf363beee0",
+    "bytes": 7560
+  },
+  "four_object_projection_conflicts_magenta.png": {
+    "sha256": "eb4f5f14f2be9ecd49a9ea50f2138247dcbfd5ffa86f100cb7effef5e98bdc3c",
+    "bytes": 635970
+  },
+  "joint-audit.log": {
+    "sha256": "5475ff1fdc9d5198ee0f5a38a7898eab9d3e2bcc4e6bb34e7adc9ff749d6eabb",
+    "bytes": 865
+  },
+  "joint_render_audit.json": {
+    "sha256": "1ade9796c7ba79ce2ba9a7b113b5079e067a819d93a737647372234e518eb629",
+    "bytes": 4003
+  },
+  "multi_object_result.json": {
+    "sha256": "4a854b90796cee274e4adcfea0f0531ffb92631dd977454316455ccf25ead4b1",
+    "bytes": 9781
+  },
+  "new_canvas_chapter.md": {
+    "sha256": "2a3430663e7bb607f1709bd7ab9c91f0279bbce9b6761fe42cb638897e575455",
+    "bytes": 4969
+  },
+  "overlay_chair_back_left.png": {
+    "sha256": "2ab41a3dc5b65a106d140791e4283c34602dd3692669106cd10a2c4d93784681",
+    "bytes": 714389
+  },
+  "overlay_chair_front_left.png": {
+    "sha256": "bd5b418136188f0ed5617c7d878e9589645d3d43a26f20e2e6eeb443439c6de3",
+    "bytes": 705878
+  },
+  "overlay_chair_front_right.png": {
+    "sha256": "2ce2211fc5b2db8dcd26e2534ff52067b327221f58616a586fbcae5e65a986ae",
+    "bytes": 699606
+  },
+  "overlay_dining_table.png": {
+    "sha256": "45e7cb0baf283203c695b25ed82eb9be4033d523d3c0feae48be5d47c9159226",
+    "bytes": 676644
+  },
+  "publish_new_canvas_chapter.py": {
+    "sha256": "ed90594c0877b4c56296862bed64631e792d91cf6549a93b2f195622af492a97",
+    "bytes": 5428
+  },
+  "reopen.log": {
+    "sha256": "fdadd78acfa588fc067f52dc6564192fa3d9010d5e5e4a919cffaef359545fc1",
+    "bytes": 381
+  },
+  "reopen_s16.py": {
+    "sha256": "ed55317cd1911d9c47ffc1363f81194f6266e11c72cb93a8aa1f51d56421cd7b",
+    "bytes": 1983
+  },
+  "reopen_s16_result.json": {
+    "sha256": "c43622c56a85dcb61652369f3cf0e0907b2557a6de10e306b92121e13c46b9b9",
+    "bytes": 3106
+  },
+  "review_individual_blender_masks_overlay.png": {
+    "sha256": "fc23883d9303ad0fe1aee47ddf5e3788c474e7af2c80197b6c39141034c4a5ab",
+    "bytes": 628408
+  },
+  "review_joint_visible_blender_overlay.png": {
+    "sha256": "8569b0da3ba8e6dfa88d6165e56f6c8f067e8c173e917dc96f57e5395b2c6f72",
+    "bytes": 630425
+  },
+  "review_source_frozen_YOLO_3chairs_1table.png": {
+    "sha256": "c27104d6d95489cc1b1aaa37570796d5c5e1d3bbd43208b20375df7d2985a49f",
+    "bytes": 627138
+  }
+}

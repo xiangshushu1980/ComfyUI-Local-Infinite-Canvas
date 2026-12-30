@@ -1,0 +1,360 @@
+{
+  "head": "43ab6048d5cc2bb0ebe1e45cfe9c2e18a43b0d85",
+  "testOnly": true,
+  "cases": {
+    "main-read": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 37635,
+        "outputTokens": 243,
+        "totalTokens": 37878,
+        "cacheReadTokens": 18432,
+        "reasoningTokens": 0,
+        "contextTokens": 8257,
+        "steps": [
+          {
+            "inputTokens": 6797,
+            "outputTokens": 22,
+            "totalTokens": 6819,
+            "cacheReadTokens": 6144,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [
+              "script_source"
+            ],
+            "request": {
+              "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+                "2fa2659b9f6d119989f6a2885ecca7ada9b2b7ab2572fe9e5435495229ac2726",
+                "db7c4059d475bb7527d1896e6da6e33c051fb9aa5eb6013740a79d53570916be"
+              ]
+            }
+          },
+          {
+            "inputTokens": 7412,
+            "outputTokens": 17,
+            "totalTokens": 7429,
+            "cacheReadTokens": 0,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [
+              "knowledge_catalog"
+            ],
+            "request": {
+              "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+                "2fa2659b9f6d119989f6a2885ecca7ada9b2b7ab2572fe9e5435495229ac2726",
+                "db7c4059d475bb7527d1896e6da6e33c051fb9aa5eb6013740a79d53570916be",
+                "e2ffbf71ced937ada4f3557d4991575ec2b4ff2cb906987a1047213f6bac77a1",
+                "b9151f0e3534d2f4f3f1b56e54c315342bb150aa998b15d34ab096f36aee1beb"
+              ]
+            }
+          },
+          {
+            "inputTokens": 7508,
+            "outputTokens": 27,
+            "totalTokens": 7535,
+            "cacheReadTokens": 0,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [
+              "knowledge_read"
+            ],
+            "request": {
+              "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+                "2fa2659b9f6d119989f6a2885ecca7ada9b2b7ab2572fe9e5435495229ac2726",
+                "db7c4059d475bb7527d1896e6da6e33c051fb9aa5eb6013740a79d53570916be",
+                "e2ffbf71ced937ada4f3557d4991575ec2b4ff2cb906987a1047213f6bac77a1",
+                "b9151f0e3534d2f4f3f1b56e54c315342bb150aa998b15d34ab096f36aee1beb",
+                "85a686b11d69bf79dce4603d90b4d7994d73c905f155ba12612ec30ab4685d85",
+                "385a1bafa61d7d64a6d9b9e7843e86a03abaebbb6bdbafc6cd4ebd3b954549b5"
+              ]
+            }
+          },
+          {
+            "inputTokens": 7811,
+            "outputTokens": 27,
+            "totalTokens": 7838,
+            "cacheReadTokens": 6144,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [
+              "knowledge_read"
+            ],
+            "request": {
+              "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+                "2fa2659b9f6d119989f6a2885ecca7ada9b2b7ab2572fe9e5435495229ac2726",
+                "db7c4059d475bb7527d1896e6da6e33c051fb9aa5eb6013740a79d53570916be",
+                "e2ffbf71ced937ada4f3557d4991575ec2b4ff2cb906987a1047213f6bac77a1",
+                "b9151f0e3534d2f4f3f1b56e54c315342bb150aa998b15d34ab096f36aee1beb",
+                "85a686b11d69bf79dce4603d90b4d7994d73c905f155ba12612ec30ab4685d85",
+                "385a1bafa61d7d64a6d9b9e7843e86a03abaebbb6bdbafc6cd4ebd3b954549b5",
+                "28677e710eaf753180a7b9d838d94113b2ac643d4b856853962666eeb9b1dd56",
+                "8d2dff139c4ff117278d4e32421e1cb365c1923a7306e20a0910ba401874d2e5"
+              ]
+            }
+          },
+          {
+            "inputTokens": 8107,
+            "outputTokens": 150,
+            "totalTokens": 8257,
+            "cacheReadTokens": 6144,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [],
+            "request": {
+              "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+                "2fa2659b9f6d119989f6a2885ecca7ada9b2b7ab2572fe9e5435495229ac2726",
+                "db7c4059d475bb7527d1896e6da6e33c051fb9aa5eb6013740a79d53570916be",
+                "e2ffbf71ced937ada4f3557d4991575ec2b4ff2cb906987a1047213f6bac77a1",
+                "b9151f0e3534d2f4f3f1b56e54c315342bb150aa998b15d34ab096f36aee1beb",
+                "85a686b11d69bf79dce4603d90b4d7994d73c905f155ba12612ec30ab4685d85",
+                "385a1bafa61d7d64a6d9b9e7843e86a03abaebbb6bdbafc6cd4ebd3b954549b5",
+                "28677e710eaf753180a7b9d838d94113b2ac643d4b856853962666eeb9b1dd56",
+                "8d2dff139c4ff117278d4e32421e1cb365c1923a7306e20a0910ba401874d2e5",
+                "2e79b6aeddc0be78a3b3cd2de493e3b55e75258737147047616de5895c63f3ed",
+                "6c57668fa431e4507b1885c955ca4fe3ff8f34009f085611b97fb1efd2fd2215"
+              ]
+            }
+          }
+        ]
+      },
+      "elapsedMs": 14039,
+      "latest": "N@6",
+      "entries": [],
+      "decisions": 0
+    },
+    "main-follow": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 8291,
+        "outputTokens": 69,
+        "totalTokens": 8360,
+        "cacheReadTokens": 6144,
+        "reasoningTokens": 0,
+        "contextTokens": 8360,
+        "steps": [
+          {
+            "inputTokens": 8291,
+            "outputTokens": 69,
+            "totalTokens": 8360,
+            "cacheReadTokens": 6144,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [],
+            "request": {
+              "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+                "2fa2659b9f6d119989f6a2885ecca7ada9b2b7ab2572fe9e5435495229ac2726",
+                "db7c4059d475bb7527d1896e6da6e33c051fb9aa5eb6013740a79d53570916be",
+                "e2ffbf71ced937ada4f3557d4991575ec2b4ff2cb906987a1047213f6bac77a1",
+                "b9151f0e3534d2f4f3f1b56e54c315342bb150aa998b15d34ab096f36aee1beb",
+                "85a686b11d69bf79dce4603d90b4d7994d73c905f155ba12612ec30ab4685d85",
+                "385a1bafa61d7d64a6d9b9e7843e86a03abaebbb6bdbafc6cd4ebd3b954549b5",
+                "28677e710eaf753180a7b9d838d94113b2ac643d4b856853962666eeb9b1dd56",
+                "8d2dff139c4ff117278d4e32421e1cb365c1923a7306e20a0910ba401874d2e5",
+                "2e79b6aeddc0be78a3b3cd2de493e3b55e75258737147047616de5895c63f3ed",
+                "6c57668fa431e4507b1885c955ca4fe3ff8f34009f085611b97fb1efd2fd2215",
+                "bd8385ccfcd6dc4ba39055a6bb9b7942bcacc2857234c8d124d4bd4175c90717",
+                "2b5a36c75ef13174b745d0690306e68f627ec2be151c90163918a6573a557dc5"
+              ]
+            }
+          }
+        ]
+      },
+      "elapsedMs": 4421,
+      "latest": "N@6",
+      "entries": [],
+      "decisions": 0
+    },
+    "side-follow": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 8436,
+        "outputTokens": 37,
+        "totalTokens": 8473,
+        "cacheReadTokens": 7936,
+        "reasoningTokens": 0,
+        "contextTokens": 8473,
+        "steps": [
+          {
+            "inputTokens": 8436,
+            "outputTokens": 37,
+            "totalTokens": 8473,
+            "cacheReadTokens": 7936,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [],
+            "request": {
+              "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+                "2fa2659b9f6d119989f6a2885ecca7ada9b2b7ab2572fe9e5435495229ac2726",
+                "db7c4059d475bb7527d1896e6da6e33c051fb9aa5eb6013740a79d53570916be",
+                "e2ffbf71ced937ada4f3557d4991575ec2b4ff2cb906987a1047213f6bac77a1",
+                "b9151f0e3534d2f4f3f1b56e54c315342bb150aa998b15d34ab096f36aee1beb",
+                "85a686b11d69bf79dce4603d90b4d7994d73c905f155ba12612ec30ab4685d85",
+                "385a1bafa61d7d64a6d9b9e7843e86a03abaebbb6bdbafc6cd4ebd3b954549b5",
+                "28677e710eaf753180a7b9d838d94113b2ac643d4b856853962666eeb9b1dd56",
+                "8d2dff139c4ff117278d4e32421e1cb365c1923a7306e20a0910ba401874d2e5",
+                "2e79b6aeddc0be78a3b3cd2de493e3b55e75258737147047616de5895c63f3ed",
+                "6c57668fa431e4507b1885c955ca4fe3ff8f34009f085611b97fb1efd2fd2215",
+                "bd8385ccfcd6dc4ba39055a6bb9b7942bcacc2857234c8d124d4bd4175c90717",
+                "2b5a36c75ef13174b745d0690306e68f627ec2be151c90163918a6573a557dc5",
+                "2d371ee9a2589d1ba35cfa03f083e8e4b0fc1796e16598a098ea9181de69cf59",
+                "030e5a61adccb596b861f1d8f7da1ede9b45e7b945b2ad6ee038d67efa1ea5ce",
+                "986b0eb357286c292d0f6cd6696d01bac2fb360f26a19efadf4f0cc9693c3a92"
+              ]
+            }
+          }
+        ]
+      },
+      "elapsedMs": 3029,
+      "latest": "N@6",
+      "entries": [],
+      "decisions": 0
+    },
+    "side-continue": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 8504,
+        "outputTokens": 42,
+        "totalTokens": 8546,
+        "cacheReadTokens": 0,
+        "reasoningTokens": 0,
+        "contextTokens": 8546,
+        "steps": [
+          {
+            "inputTokens": 8504,
+            "outputTokens": 42,
+            "totalTokens": 8546,
+            "cacheReadTokens": 0,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [],
+            "request": {
+              "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+                "2fa2659b9f6d119989f6a2885ecca7ada9b2b7ab2572fe9e5435495229ac2726",
+                "db7c4059d475bb7527d1896e6da6e33c051fb9aa5eb6013740a79d53570916be",
+                "e2ffbf71ced937ada4f3557d4991575ec2b4ff2cb906987a1047213f6bac77a1",
+                "b9151f0e3534d2f4f3f1b56e54c315342bb150aa998b15d34ab096f36aee1beb",
+                "85a686b11d69bf79dce4603d90b4d7994d73c905f155ba12612ec30ab4685d85",
+                "385a1bafa61d7d64a6d9b9e7843e86a03abaebbb6bdbafc6cd4ebd3b954549b5",
+                "28677e710eaf753180a7b9d838d94113b2ac643d4b856853962666eeb9b1dd56",
+                "8d2dff139c4ff117278d4e32421e1cb365c1923a7306e20a0910ba401874d2e5",
+                "2e79b6aeddc0be78a3b3cd2de493e3b55e75258737147047616de5895c63f3ed",
+                "6c57668fa431e4507b1885c955ca4fe3ff8f34009f085611b97fb1efd2fd2215",
+                "bd8385ccfcd6dc4ba39055a6bb9b7942bcacc2857234c8d124d4bd4175c90717",
+                "2b5a36c75ef13174b745d0690306e68f627ec2be151c90163918a6573a557dc5",
+                "2d371ee9a2589d1ba35cfa03f083e8e4b0fc1796e16598a098ea9181de69cf59",
+                "030e5a61adccb596b861f1d8f7da1ede9b45e7b945b2ad6ee038d67efa1ea5ce",
+                "986b0eb357286c292d0f6cd6696d01bac2fb360f26a19efadf4f0cc9693c3a92",
+                "72db9ce2f23e0f66abaedda2bac109423d01ba886e35b6af3549d0415d50f2d5",
+                "5d891a9992cba66d8eb2902ce8fe219ca0e41b2a0a66e3fafd759c75e8505ac3"
+              ]
+            }
+          }
+        ]
+      },
+      "elapsedMs": 3029,
+      "latest": "N@6",
+      "entries": [],
+      "decisions": 0
+    },
+    "main-again": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 8388,
+        "outputTokens": 63,
+        "totalTokens": 8451,
+        "cacheReadTokens": 6144,
+        "reasoningTokens": 0,
+        "contextTokens": 8451,
+        "steps": [
+          {
+            "inputTokens": 8388,
+            "outputTokens": 63,
+            "totalTokens": 8451,
+            "cacheReadTokens": 6144,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [],
+            "request": {
+              "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+                "2fa2659b9f6d119989f6a2885ecca7ada9b2b7ab2572fe9e5435495229ac2726",
+                "db7c4059d475bb7527d1896e6da6e33c051fb9aa5eb6013740a79d53570916be",
+                "e2ffbf71ced937ada4f3557d4991575ec2b4ff2cb906987a1047213f6bac77a1",
+                "b9151f0e3534d2f4f3f1b56e54c315342bb150aa998b15d34ab096f36aee1beb",
+                "85a686b11d69bf79dce4603d90b4d7994d73c905f155ba12612ec30ab4685d85",
+                "385a1bafa61d7d64a6d9b9e7843e86a03abaebbb6bdbafc6cd4ebd3b954549b5",
+                "28677e710eaf753180a7b9d838d94113b2ac643d4b856853962666eeb9b1dd56",
+                "8d2dff139c4ff117278d4e32421e1cb365c1923a7306e20a0910ba401874d2e5",
+                "2e79b6aeddc0be78a3b3cd2de493e3b55e75258737147047616de5895c63f3ed",
+                "6c57668fa431e4507b1885c955ca4fe3ff8f34009f085611b97fb1efd2fd2215",
+                "bd8385ccfcd6dc4ba39055a6bb9b7942bcacc2857234c8d124d4bd4175c90717",
+                "2b5a36c75ef13174b745d0690306e68f627ec2be151c90163918a6573a557dc5",
+                "2d371ee9a2589d1ba35cfa03f083e8e4b0fc1796e16598a098ea9181de69cf59",
+                "4c10407c3279877fe86006c268b128b6933027b00d3750d7875add6aa0fc7202"
+              ]
+            }
+          }
+        ]
+      },
+      "elapsedMs": 4064,
+      "latest": "N@6",
+      "entries": [],
+      "decisions": 0
+    }
+  },
+  "pageErrors": [],
+  "before": {
+    "sourceSha": "17d3cf19182393a1a827b6120c8264a49f4919912c44ee3cac56f62a9344a465",
+    "knowledge": "N@6",
+    "knowledgeSha": "620b40ea9a5ad9e89a4b3c12056a7897a7b99a266dfe84c408e0347bffef4686"
+  },
+  "model": "gpt-6-luna",
+  "prefix": {
+    "mainToMain": 11,
+    "mainToMainOld": 11,
+    "mainToSide": 13,
+    "mainToSideOld": 13,
+    "toolsSame": true
+  },
+  "ui": {
+    "cache": "74.1%",
+    "cacheTitle": "缓存命中：6,144 / 8,291 Token（74.1%） · 最近完成轮累计",
+    "contextTitle": "最近请求上下文：8,360 Token（未设置上限）\n最后一次完成请求的输入及输出，非整轮累计；尚未计入新输入。"
+  },
+  "sourcePreserved": true
+}

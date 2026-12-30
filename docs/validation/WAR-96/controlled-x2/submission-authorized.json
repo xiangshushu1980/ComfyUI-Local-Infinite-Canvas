@@ -1,0 +1,16 @@
+{
+  "at": "2026-11-18T17:03:47.375215+00:00",
+  "leaseId": "a8a87a35-0631-4d59-8f64-981d168c01f3",
+  "queue": {
+    "running": 0,
+    "pending": 0
+  },
+  "vram": {
+    "freeGiB": 17.519,
+    "totalGiB": 23.988,
+    "deviceName": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync"
+  },
+  "seed": 96111802,
+  "maxSubmissions": 1,
+  "requestSha256": "ddf3c8390a4d475e0001d3d127c1aa2669d8a88e46e66033fb52eaf13b2bb2c4"
+}

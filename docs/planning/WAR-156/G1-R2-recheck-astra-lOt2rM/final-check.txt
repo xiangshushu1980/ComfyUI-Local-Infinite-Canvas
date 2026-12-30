@@ -1,0 +1,17 @@
+war-156/governance
+ae9a7cf18ea5273a3519ca623d083e39e1e9521e
+Final worktree clean (including untracked files)
+Remediation diff --check OK
+G1-R1-recheck-astra-X62MAp/review.md: OK
+G1-R1-recheck-astra-X62MAp/probes.py: OK
+G1-R1-recheck-astra-X62MAp/probes.jsonl: OK
+G1-R2-remediation-and-regression-20261126.md: OK
+G0d-minimum-development-and-acceptance-20261125.md: OK
+74 passed, 0 skipped, 0 failures, 0 errors
+89 records; P2-1.pass, P2-2.pass, P2-3.pass
+5109172ec92db5ec1a037bbf36351040bef354ff275639349429cc4ffe1c7506  freeze.txt
+c0b567635e5db18fbbb83d5bac3714eaf1f493671f1c69965d3bee23d211d16f  remediation.diff
+eb6b6b90d49a7e9be3061b817471248fd3b80a94791275c0154b6e8381578b7e  dependencies.log
+6848af3b875557926076f3ea309cdf19cc769c6df6e4fc73ee46af1e54787e89  regression.log
+77d2dbfffa9ad878dc0407c0ead5b95d5cb86f85e6a56038771e2a738c8243b4  probes.py
+07fede27f1a7aa68aae6855607dc0d00e334e397db58f9278f398ce15af251d4  probes.jsonl

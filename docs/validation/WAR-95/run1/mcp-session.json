@@ -1,0 +1,25 @@
+{
+  "task": "WAR-95",
+  "transport": "isolated mcp stdio -> existing blender pool",
+  "globalConfigChanged": false,
+  "tools": [
+    "disable_telemetry",
+    "execute_blender_code",
+    "generate_3d",
+    "get_addon_status",
+    "get_scene_info",
+    "import_asset",
+    "look",
+    "record_trajectory_feedback",
+    "search_assets"
+  ],
+  "status": "MCP_PATCH_TOOL_RETURNED",
+  "get_scene_info": {
+    "success": true,
+    "sample": "[TextContent(type='text', text=\"Scene 'Scene' | 1 camera, 1 light, 1 mesh | active Cube | selected Cube | mode OBJECT\\n\\nShowing 3 of 3 (name | type | location | size | hidden | children):\\nCube | mesh | at (0.0, 0.0, 0.0) | size 2.0x2.0x2.0\\nLight | light | at (4.08, 1.01, 5.9)\\nCamera | camera | at (7.36, -6.93, 4.96)\", annotations=None, meta=None)]"
+  },
+  "execute_blender_code": {
+    "success": true,
+    "sample": "[TextContent(type='text', text='Code executed successfully: Info: Saved as \"candidate.blend\"\\nWAR95_MCP_PATCH_SAVED war95-shot02-left-001 [-0.1523571, 0.1587052, 0.0] \\\\\\\\wsl.localhost\\\\udev\\\\home\\\\sean\\\\projects\\\\canvas-lab\\\\docs\\\\validation\\\\WAR-95\\\\run1\\\\candidate.blend\\n', annotations=None, meta=None)]"
+  }
+}

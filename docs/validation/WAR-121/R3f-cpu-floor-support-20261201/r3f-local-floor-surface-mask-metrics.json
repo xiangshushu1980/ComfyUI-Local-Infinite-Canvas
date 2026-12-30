@@ -1,0 +1,2813 @@
+{
+  "status": "R3F_LOCAL_FLOOR_SURFACE_MASK_CPU_EXPERIMENT_COMPLETE",
+  "scope": "CPU-only isolated experiment; all distances are Blender world units (BU), not physically calibrated metres; original R3e artifacts untouched",
+  "inputs": {
+    "ply_sha256": "397256399e87946e5d438406f80c94b2b72ad2910e1a6e345380f2a8a5d502ba",
+    "r3e_filtered_sha256": "afd783acb03a209a78232d4f89a4d34369202a8319ee3b07f3e6ba83515115d3",
+    "p3_route_sha256": "9795a6828b2f558b03e38b171cda44ea9c7d2a26dc54aeeba16bbd476e3fd67e"
+  },
+  "classifier": {
+    "ply_count": 500000,
+    "floor_band_count": 80032,
+    "candidate_count": 38540,
+    "normal_z_quantiles": [
+      0.29132454641732297,
+      0.940915015228103,
+      0.996524413083216,
+      0.9998462116055972
+    ],
+    "planar_ratio_quantiles": [
+      0.0006315100887066031,
+      0.0390913011345073,
+      0.32960276764581814
+    ],
+    "threshold_sensitivity": {
+      "nz0.85_ratio0.15": 42999,
+      "nz0.90_ratio0.15": 38540,
+      "nz0.95_ratio0.15": 30363,
+      "nz0.90_ratio0.10": 34985,
+      "nz0.90_ratio0.25": 43166
+    }
+  },
+  "local_surface_map": {
+    "grid_columns": 9408,
+    "supported_columns": 1696,
+    "supported_fraction": 0.18027210884353742,
+    "largest_8_connected_components": [
+      1613,
+      73,
+      9,
+      1
+    ],
+    "supported_route_frames": 169,
+    "route_frames": 169,
+    "support_count_min": 18,
+    "support_count_p10": 37.0,
+    "support_count_median": 135.5,
+    "plane_rmse_p95": 0.010366256423037642,
+    "plane_rmse_max": 0.01868820204743636,
+    "plane_slope_max": 0.14682816584277336,
+    "route_support_per_frame": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "fill": {
+    "external_fill_radius_m": 1.6,
+    "half_extent_voxels": 11,
+    "boundary_reachable_voxels": 354486,
+    "filled_occupied_before_mask": 573132,
+    "baseline_crop_shape_zyx": [
+      56,
+      32,
+      88
+    ]
+  },
+  "variants": [
+    {
+      "band_world_units": 0.15,
+      "kernel": "capsule_center_dilate",
+      "surface_mask_voxels": 3392,
+      "filled_before": 573132,
+      "filled_after": 570015,
+      "removed_fraction": 0.005918357376660176,
+      "crop_bounds_min_pc": [
+        -7.8,
+        -1.2000000000000002,
+        -4.2
+      ],
+      "crop_shape_zyx": [
+        56,
+        32,
+        88
+      ],
+      "grid_route": {
+        "variant": "local_floor_plane_band_0.150",
+        "kernel": "capsule_center_dilate",
+        "blocked_voxels": 152082,
+        "seed_index": [
+          51,
+          13,
+          24
+        ],
+        "seed_snap_index": [
+          51,
+          13,
+          24
+        ],
+        "seed_snap_shell": 0,
+        "reachable_free_voxels": 5377,
+        "route_frame_samples": {
+          "samples": 169,
+          "inside": 169,
+          "free": 169,
+          "reachable": 169,
+          "unique_voxels": 24
+        },
+        "route_interpolated_max_step_0p05bu": {
+          "samples": 169,
+          "inside": 169,
+          "free": 169,
+          "reachable": 169,
+          "unique_voxels": 24
+        },
+        "door_cross_section": {
+          "samples": 110,
+          "inside": 110,
+          "free": 30,
+          "reachable": 30,
+          "unique_voxels": 110
+        }
+      },
+      "direct_route_frames": {
+        "samples": 169,
+        "colliding_samples": 0,
+        "free_samples": 169,
+        "collision_examples": [],
+        "occupied_voxel_tests": 49976
+      },
+      "direct_route_dense_0p01bu": {
+        "samples": 337,
+        "colliding_samples": 0,
+        "free_samples": 337,
+        "collision_examples": [],
+        "occupied_voxel_tests": 99613
+      },
+      "direct_door_grid_0p05bu": {
+        "samples": 957,
+        "colliding_samples": 814,
+        "free_samples": 143,
+        "collision_examples": [
+          {
+            "sample": 0,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.6999552760123104
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              26
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -2.0250000000000004
+            ],
+            "distance_sq": 0.07354736399408009
+          },
+          {
+            "sample": 1,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.6499552760123104
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.04375082821753408
+          },
+          {
+            "sample": 2,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.5999552760123104
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.061255300616303056
+          },
+          {
+            "sample": 3,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.5499552760123103
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.07354736399407998
+          },
+          {
+            "sample": 4,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.4999552760123103
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.04375082821753428
+          },
+          {
+            "sample": 5,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.4499552760123102
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.061255300616303326
+          },
+          {
+            "sample": 6,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.3999552760123102
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.07354736399408031
+          },
+          {
+            "sample": 7,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.3499552760123101
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              29
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.5750000000000002
+            ],
+            "distance_sq": 0.04375082821753422
+          }
+        ],
+        "occupied_voxel_tests": 119115
+      },
+      "obstacle_retention": {
+        "table_top": {
+          "before": 60,
+          "after": 60,
+          "retained_fraction": 1.0
+        },
+        "table_underbody_low_0p13_0p375_candidate_region": {
+          "before": 23,
+          "after": 23,
+          "retained_fraction": 1.0
+        },
+        "table_underbody_high_0p375_0p755_candidate_region": {
+          "before": 114,
+          "after": 114,
+          "retained_fraction": 1.0
+        },
+        "p4_chair1_low_below_0p375_provisional_box": {
+          "before": 14,
+          "after": 2,
+          "retained_fraction": 0.14285714285714285
+        },
+        "p4_chair1_upper_above_0p375_provisional_box": {
+          "before": 35,
+          "after": 35,
+          "retained_fraction": 1.0
+        }
+      }
+    },
+    {
+      "band_world_units": 0.15,
+      "kernel": "capsule_voxel_cube_dilate",
+      "surface_mask_voxels": 3392,
+      "filled_before": 573132,
+      "filled_after": 570015,
+      "removed_fraction": 0.005918357376660176,
+      "crop_bounds_min_pc": [
+        -7.8,
+        -1.2000000000000002,
+        -4.2
+      ],
+      "crop_shape_zyx": [
+        56,
+        32,
+        88
+      ],
+      "grid_route": {
+        "variant": "local_floor_plane_band_0.150",
+        "kernel": "capsule_voxel_cube_dilate",
+        "blocked_voxels": 155376,
+        "seed_index": [
+          51,
+          13,
+          24
+        ],
+        "seed_snap_index": [
+          52,
+          13,
+          24
+        ],
+        "seed_snap_shell": 1,
+        "reachable_free_voxels": 1723,
+        "route_frame_samples": {
+          "samples": 169,
+          "inside": 169,
+          "free": 165,
+          "reachable": 165,
+          "unique_voxels": 24
+        },
+        "route_interpolated_max_step_0p05bu": {
+          "samples": 169,
+          "inside": 169,
+          "free": 165,
+          "reachable": 165,
+          "unique_voxels": 24
+        },
+        "door_cross_section": {
+          "samples": 110,
+          "inside": 110,
+          "free": 12,
+          "reachable": 12,
+          "unique_voxels": 110
+        }
+      },
+      "direct_route_frames": {
+        "samples": 169,
+        "colliding_samples": 0,
+        "free_samples": 169,
+        "collision_examples": [],
+        "occupied_voxel_tests": 49976
+      },
+      "direct_route_dense_0p01bu": {
+        "samples": 337,
+        "colliding_samples": 0,
+        "free_samples": 337,
+        "collision_examples": [],
+        "occupied_voxel_tests": 99613
+      },
+      "direct_door_grid_0p05bu": {
+        "samples": 957,
+        "colliding_samples": 814,
+        "free_samples": 143,
+        "collision_examples": [
+          {
+            "sample": 0,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.6999552760123104
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              26
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -2.0250000000000004
+            ],
+            "distance_sq": 0.07354736399408009
+          },
+          {
+            "sample": 1,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.6499552760123104
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.04375082821753408
+          },
+          {
+            "sample": 2,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.5999552760123104
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.061255300616303056
+          },
+          {
+            "sample": 3,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.5499552760123103
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.07354736399407998
+          },
+          {
+            "sample": 4,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.4999552760123103
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.04375082821753428
+          },
+          {
+            "sample": 5,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.4499552760123102
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.061255300616303326
+          },
+          {
+            "sample": 6,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.3999552760123102
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.07354736399408031
+          },
+          {
+            "sample": 7,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.3499552760123101
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              29
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.5750000000000002
+            ],
+            "distance_sq": 0.04375082821753422
+          }
+        ],
+        "occupied_voxel_tests": 119115
+      },
+      "obstacle_retention": {
+        "table_top": {
+          "before": 60,
+          "after": 60,
+          "retained_fraction": 1.0
+        },
+        "table_underbody_low_0p13_0p375_candidate_region": {
+          "before": 23,
+          "after": 23,
+          "retained_fraction": 1.0
+        },
+        "table_underbody_high_0p375_0p755_candidate_region": {
+          "before": 114,
+          "after": 114,
+          "retained_fraction": 1.0
+        },
+        "p4_chair1_low_below_0p375_provisional_box": {
+          "before": 14,
+          "after": 2,
+          "retained_fraction": 0.14285714285714285
+        },
+        "p4_chair1_upper_above_0p375_provisional_box": {
+          "before": 35,
+          "after": 35,
+          "retained_fraction": 1.0
+        }
+      }
+    },
+    {
+      "band_world_units": 0.225,
+      "kernel": "capsule_center_dilate",
+      "surface_mask_voxels": 5088,
+      "filled_before": 573132,
+      "filled_after": 569292,
+      "removed_fraction": 0.008877536064990263,
+      "crop_bounds_min_pc": [
+        -7.8,
+        -1.2000000000000002,
+        -4.2
+      ],
+      "crop_shape_zyx": [
+        56,
+        32,
+        88
+      ],
+      "grid_route": {
+        "variant": "local_floor_plane_band_0.225",
+        "kernel": "capsule_center_dilate",
+        "blocked_voxels": 152024,
+        "seed_index": [
+          51,
+          13,
+          24
+        ],
+        "seed_snap_index": [
+          51,
+          13,
+          24
+        ],
+        "seed_snap_shell": 0,
+        "reachable_free_voxels": 5435,
+        "route_frame_samples": {
+          "samples": 169,
+          "inside": 169,
+          "free": 169,
+          "reachable": 169,
+          "unique_voxels": 24
+        },
+        "route_interpolated_max_step_0p05bu": {
+          "samples": 169,
+          "inside": 169,
+          "free": 169,
+          "reachable": 169,
+          "unique_voxels": 24
+        },
+        "door_cross_section": {
+          "samples": 110,
+          "inside": 110,
+          "free": 30,
+          "reachable": 30,
+          "unique_voxels": 110
+        }
+      },
+      "direct_route_frames": {
+        "samples": 169,
+        "colliding_samples": 0,
+        "free_samples": 169,
+        "collision_examples": [],
+        "occupied_voxel_tests": 41508
+      },
+      "direct_route_dense_0p01bu": {
+        "samples": 337,
+        "colliding_samples": 0,
+        "free_samples": 337,
+        "collision_examples": [],
+        "occupied_voxel_tests": 82724
+      },
+      "direct_door_grid_0p05bu": {
+        "samples": 957,
+        "colliding_samples": 814,
+        "free_samples": 143,
+        "collision_examples": [
+          {
+            "sample": 0,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.6999552760123104
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              26
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -2.0250000000000004
+            ],
+            "distance_sq": 0.07354736399408009
+          },
+          {
+            "sample": 1,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.6499552760123104
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.04375082821753408
+          },
+          {
+            "sample": 2,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.5999552760123104
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.061255300616303056
+          },
+          {
+            "sample": 3,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.5499552760123103
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.07354736399407998
+          },
+          {
+            "sample": 4,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.4999552760123103
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.04375082821753428
+          },
+          {
+            "sample": 5,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.4499552760123102
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.061255300616303326
+          },
+          {
+            "sample": 6,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.3999552760123102
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.07354736399408031
+          },
+          {
+            "sample": 7,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.3499552760123101
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              29
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.5750000000000002
+            ],
+            "distance_sq": 0.04375082821753422
+          }
+        ],
+        "occupied_voxel_tests": 109389
+      },
+      "obstacle_retention": {
+        "table_top": {
+          "before": 60,
+          "after": 60,
+          "retained_fraction": 1.0
+        },
+        "table_underbody_low_0p13_0p375_candidate_region": {
+          "before": 23,
+          "after": 0,
+          "retained_fraction": 0.0
+        },
+        "table_underbody_high_0p375_0p755_candidate_region": {
+          "before": 114,
+          "after": 114,
+          "retained_fraction": 1.0
+        },
+        "p4_chair1_low_below_0p375_provisional_box": {
+          "before": 14,
+          "after": 0,
+          "retained_fraction": 0.0
+        },
+        "p4_chair1_upper_above_0p375_provisional_box": {
+          "before": 35,
+          "after": 35,
+          "retained_fraction": 1.0
+        }
+      }
+    },
+    {
+      "band_world_units": 0.225,
+      "kernel": "capsule_voxel_cube_dilate",
+      "surface_mask_voxels": 5088,
+      "filled_before": 573132,
+      "filled_after": 569292,
+      "removed_fraction": 0.008877536064990263,
+      "crop_bounds_min_pc": [
+        -7.8,
+        -1.2000000000000002,
+        -4.2
+      ],
+      "crop_shape_zyx": [
+        56,
+        32,
+        88
+      ],
+      "grid_route": {
+        "variant": "local_floor_plane_band_0.225",
+        "kernel": "capsule_voxel_cube_dilate",
+        "blocked_voxels": 155350,
+        "seed_index": [
+          51,
+          13,
+          24
+        ],
+        "seed_snap_index": [
+          52,
+          13,
+          24
+        ],
+        "seed_snap_shell": 1,
+        "reachable_free_voxels": 1747,
+        "route_frame_samples": {
+          "samples": 169,
+          "inside": 169,
+          "free": 165,
+          "reachable": 165,
+          "unique_voxels": 24
+        },
+        "route_interpolated_max_step_0p05bu": {
+          "samples": 169,
+          "inside": 169,
+          "free": 165,
+          "reachable": 165,
+          "unique_voxels": 24
+        },
+        "door_cross_section": {
+          "samples": 110,
+          "inside": 110,
+          "free": 12,
+          "reachable": 12,
+          "unique_voxels": 110
+        }
+      },
+      "direct_route_frames": {
+        "samples": 169,
+        "colliding_samples": 0,
+        "free_samples": 169,
+        "collision_examples": [],
+        "occupied_voxel_tests": 41508
+      },
+      "direct_route_dense_0p01bu": {
+        "samples": 337,
+        "colliding_samples": 0,
+        "free_samples": 337,
+        "collision_examples": [],
+        "occupied_voxel_tests": 82724
+      },
+      "direct_door_grid_0p05bu": {
+        "samples": 957,
+        "colliding_samples": 814,
+        "free_samples": 143,
+        "collision_examples": [
+          {
+            "sample": 0,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.6999552760123104
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              26
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -2.0250000000000004
+            ],
+            "distance_sq": 0.07354736399408009
+          },
+          {
+            "sample": 1,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.6499552760123104
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.04375082821753408
+          },
+          {
+            "sample": 2,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.5999552760123104
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.061255300616303056
+          },
+          {
+            "sample": 3,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.5499552760123103
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.07354736399407998
+          },
+          {
+            "sample": 4,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.4999552760123103
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.04375082821753428
+          },
+          {
+            "sample": 5,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.4499552760123102
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.061255300616303326
+          },
+          {
+            "sample": 6,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.3999552760123102
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.07354736399408031
+          },
+          {
+            "sample": 7,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.3499552760123101
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              29
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.5750000000000002
+            ],
+            "distance_sq": 0.04375082821753422
+          }
+        ],
+        "occupied_voxel_tests": 109389
+      },
+      "obstacle_retention": {
+        "table_top": {
+          "before": 60,
+          "after": 60,
+          "retained_fraction": 1.0
+        },
+        "table_underbody_low_0p13_0p375_candidate_region": {
+          "before": 23,
+          "after": 0,
+          "retained_fraction": 0.0
+        },
+        "table_underbody_high_0p375_0p755_candidate_region": {
+          "before": 114,
+          "after": 114,
+          "retained_fraction": 1.0
+        },
+        "p4_chair1_low_below_0p375_provisional_box": {
+          "before": 14,
+          "after": 0,
+          "retained_fraction": 0.0
+        },
+        "p4_chair1_upper_above_0p375_provisional_box": {
+          "before": 35,
+          "after": 35,
+          "retained_fraction": 1.0
+        }
+      }
+    },
+    {
+      "band_world_units": 0.3,
+      "kernel": "capsule_center_dilate",
+      "surface_mask_voxels": 6784,
+      "filled_before": 573132,
+      "filled_after": 567852,
+      "removed_fraction": 0.011836714753320352,
+      "crop_bounds_min_pc": [
+        -7.8,
+        -1.2000000000000002,
+        -4.2
+      ],
+      "crop_shape_zyx": [
+        56,
+        32,
+        88
+      ],
+      "grid_route": {
+        "variant": "local_floor_plane_band_0.300",
+        "kernel": "capsule_center_dilate",
+        "blocked_voxels": 151433,
+        "seed_index": [
+          51,
+          13,
+          24
+        ],
+        "seed_snap_index": [
+          51,
+          13,
+          24
+        ],
+        "seed_snap_shell": 0,
+        "reachable_free_voxels": 6009,
+        "route_frame_samples": {
+          "samples": 169,
+          "inside": 169,
+          "free": 169,
+          "reachable": 169,
+          "unique_voxels": 24
+        },
+        "route_interpolated_max_step_0p05bu": {
+          "samples": 169,
+          "inside": 169,
+          "free": 169,
+          "reachable": 169,
+          "unique_voxels": 24
+        },
+        "door_cross_section": {
+          "samples": 110,
+          "inside": 110,
+          "free": 36,
+          "reachable": 36,
+          "unique_voxels": 110
+        }
+      },
+      "direct_route_frames": {
+        "samples": 169,
+        "colliding_samples": 0,
+        "free_samples": 169,
+        "collision_examples": [],
+        "occupied_voxel_tests": 34823
+      },
+      "direct_route_dense_0p01bu": {
+        "samples": 337,
+        "colliding_samples": 0,
+        "free_samples": 337,
+        "collision_examples": [],
+        "occupied_voxel_tests": 69400
+      },
+      "direct_door_grid_0p05bu": {
+        "samples": 957,
+        "colliding_samples": 775,
+        "free_samples": 182,
+        "collision_examples": [
+          {
+            "sample": 0,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.6999552760123104
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              26
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -2.0250000000000004
+            ],
+            "distance_sq": 0.07354736399408009
+          },
+          {
+            "sample": 1,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.6499552760123104
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.04375082821753408
+          },
+          {
+            "sample": 2,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.5999552760123104
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.061255300616303056
+          },
+          {
+            "sample": 3,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.5499552760123103
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.07354736399407998
+          },
+          {
+            "sample": 4,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.4999552760123103
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.04375082821753428
+          },
+          {
+            "sample": 5,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.4499552760123102
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.061255300616303326
+          },
+          {
+            "sample": 6,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.3999552760123102
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.07354736399408031
+          },
+          {
+            "sample": 7,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.3499552760123101
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              29
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.5750000000000002
+            ],
+            "distance_sq": 0.04375082821753422
+          }
+        ],
+        "occupied_voxel_tests": 105784
+      },
+      "obstacle_retention": {
+        "table_top": {
+          "before": 60,
+          "after": 60,
+          "retained_fraction": 1.0
+        },
+        "table_underbody_low_0p13_0p375_candidate_region": {
+          "before": 23,
+          "after": 0,
+          "retained_fraction": 0.0
+        },
+        "table_underbody_high_0p375_0p755_candidate_region": {
+          "before": 114,
+          "after": 114,
+          "retained_fraction": 1.0
+        },
+        "p4_chair1_low_below_0p375_provisional_box": {
+          "before": 14,
+          "after": 0,
+          "retained_fraction": 0.0
+        },
+        "p4_chair1_upper_above_0p375_provisional_box": {
+          "before": 35,
+          "after": 35,
+          "retained_fraction": 1.0
+        }
+      }
+    },
+    {
+      "band_world_units": 0.3,
+      "kernel": "capsule_voxel_cube_dilate",
+      "surface_mask_voxels": 6784,
+      "filled_before": 573132,
+      "filled_after": 567852,
+      "removed_fraction": 0.011836714753320352,
+      "crop_bounds_min_pc": [
+        -7.8,
+        -1.2000000000000002,
+        -4.2
+      ],
+      "crop_shape_zyx": [
+        56,
+        32,
+        88
+      ],
+      "grid_route": {
+        "variant": "local_floor_plane_band_0.300",
+        "kernel": "capsule_voxel_cube_dilate",
+        "blocked_voxels": 154988,
+        "seed_index": [
+          51,
+          13,
+          24
+        ],
+        "seed_snap_index": [
+          52,
+          12,
+          24
+        ],
+        "seed_snap_shell": 1,
+        "reachable_free_voxels": 2003,
+        "route_frame_samples": {
+          "samples": 169,
+          "inside": 169,
+          "free": 165,
+          "reachable": 165,
+          "unique_voxels": 24
+        },
+        "route_interpolated_max_step_0p05bu": {
+          "samples": 169,
+          "inside": 169,
+          "free": 165,
+          "reachable": 165,
+          "unique_voxels": 24
+        },
+        "door_cross_section": {
+          "samples": 110,
+          "inside": 110,
+          "free": 16,
+          "reachable": 16,
+          "unique_voxels": 110
+        }
+      },
+      "direct_route_frames": {
+        "samples": 169,
+        "colliding_samples": 0,
+        "free_samples": 169,
+        "collision_examples": [],
+        "occupied_voxel_tests": 34823
+      },
+      "direct_route_dense_0p01bu": {
+        "samples": 337,
+        "colliding_samples": 0,
+        "free_samples": 337,
+        "collision_examples": [],
+        "occupied_voxel_tests": 69400
+      },
+      "direct_door_grid_0p05bu": {
+        "samples": 957,
+        "colliding_samples": 775,
+        "free_samples": 182,
+        "collision_examples": [
+          {
+            "sample": 0,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.6999552760123104
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              26
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -2.0250000000000004
+            ],
+            "distance_sq": 0.07354736399408009
+          },
+          {
+            "sample": 1,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.6499552760123104
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.04375082821753408
+          },
+          {
+            "sample": 2,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.5999552760123104
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.061255300616303056
+          },
+          {
+            "sample": 3,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.5499552760123103
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.07354736399407998
+          },
+          {
+            "sample": 4,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.4999552760123103
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.04375082821753428
+          },
+          {
+            "sample": 5,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.4499552760123102
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.061255300616303326
+          },
+          {
+            "sample": 6,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.3999552760123102
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.07354736399408031
+          },
+          {
+            "sample": 7,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.3499552760123101
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              29
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.5750000000000002
+            ],
+            "distance_sq": 0.04375082821753422
+          }
+        ],
+        "occupied_voxel_tests": 105784
+      },
+      "obstacle_retention": {
+        "table_top": {
+          "before": 60,
+          "after": 60,
+          "retained_fraction": 1.0
+        },
+        "table_underbody_low_0p13_0p375_candidate_region": {
+          "before": 23,
+          "after": 0,
+          "retained_fraction": 0.0
+        },
+        "table_underbody_high_0p375_0p755_candidate_region": {
+          "before": 114,
+          "after": 114,
+          "retained_fraction": 1.0
+        },
+        "p4_chair1_low_below_0p375_provisional_box": {
+          "before": 14,
+          "after": 0,
+          "retained_fraction": 0.0
+        },
+        "p4_chair1_upper_above_0p375_provisional_box": {
+          "before": 35,
+          "after": 35,
+          "retained_fraction": 1.0
+        }
+      }
+    },
+    {
+      "band_world_units": 0.375,
+      "kernel": "capsule_center_dilate",
+      "surface_mask_voxels": 8480,
+      "filled_before": 573132,
+      "filled_after": 567048,
+      "removed_fraction": 0.01479589344165044,
+      "crop_bounds_min_pc": [
+        -7.8,
+        -1.2000000000000002,
+        -4.2
+      ],
+      "crop_shape_zyx": [
+        56,
+        32,
+        88
+      ],
+      "grid_route": {
+        "variant": "local_floor_plane_band_0.375",
+        "kernel": "capsule_center_dilate",
+        "blocked_voxels": 150928,
+        "seed_index": [
+          51,
+          13,
+          24
+        ],
+        "seed_snap_index": [
+          51,
+          13,
+          24
+        ],
+        "seed_snap_shell": 0,
+        "reachable_free_voxels": 6514,
+        "route_frame_samples": {
+          "samples": 169,
+          "inside": 169,
+          "free": 169,
+          "reachable": 169,
+          "unique_voxels": 24
+        },
+        "route_interpolated_max_step_0p05bu": {
+          "samples": 169,
+          "inside": 169,
+          "free": 169,
+          "reachable": 169,
+          "unique_voxels": 24
+        },
+        "door_cross_section": {
+          "samples": 110,
+          "inside": 110,
+          "free": 36,
+          "reachable": 36,
+          "unique_voxels": 110
+        }
+      },
+      "direct_route_frames": {
+        "samples": 169,
+        "colliding_samples": 0,
+        "free_samples": 169,
+        "collision_examples": [],
+        "occupied_voxel_tests": 25552
+      },
+      "direct_route_dense_0p01bu": {
+        "samples": 337,
+        "colliding_samples": 0,
+        "free_samples": 337,
+        "collision_examples": [],
+        "occupied_voxel_tests": 50903
+      },
+      "direct_door_grid_0p05bu": {
+        "samples": 957,
+        "colliding_samples": 775,
+        "free_samples": 182,
+        "collision_examples": [
+          {
+            "sample": 0,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.6999552760123104
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              26
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -2.0250000000000004
+            ],
+            "distance_sq": 0.07354736399408009
+          },
+          {
+            "sample": 1,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.6499552760123104
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.04375082821753408
+          },
+          {
+            "sample": 2,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.5999552760123104
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.061255300616303056
+          },
+          {
+            "sample": 3,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.5499552760123103
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.07354736399407998
+          },
+          {
+            "sample": 4,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.4999552760123103
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.04375082821753428
+          },
+          {
+            "sample": 5,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.4499552760123102
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.061255300616303326
+          },
+          {
+            "sample": 6,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.3999552760123102
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.07354736399408031
+          },
+          {
+            "sample": 7,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.3499552760123101
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              29
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.5750000000000002
+            ],
+            "distance_sq": 0.04375082821753422
+          }
+        ],
+        "occupied_voxel_tests": 95993
+      },
+      "obstacle_retention": {
+        "table_top": {
+          "before": 60,
+          "after": 60,
+          "retained_fraction": 1.0
+        },
+        "table_underbody_low_0p13_0p375_candidate_region": {
+          "before": 23,
+          "after": 0,
+          "retained_fraction": 0.0
+        },
+        "table_underbody_high_0p375_0p755_candidate_region": {
+          "before": 114,
+          "after": 71,
+          "retained_fraction": 0.6228070175438597
+        },
+        "p4_chair1_low_below_0p375_provisional_box": {
+          "before": 14,
+          "after": 0,
+          "retained_fraction": 0.0
+        },
+        "p4_chair1_upper_above_0p375_provisional_box": {
+          "before": 35,
+          "after": 25,
+          "retained_fraction": 0.7142857142857143
+        }
+      }
+    },
+    {
+      "band_world_units": 0.375,
+      "kernel": "capsule_voxel_cube_dilate",
+      "surface_mask_voxels": 8480,
+      "filled_before": 573132,
+      "filled_after": 567048,
+      "removed_fraction": 0.01479589344165044,
+      "crop_bounds_min_pc": [
+        -7.8,
+        -1.2000000000000002,
+        -4.2
+      ],
+      "crop_shape_zyx": [
+        56,
+        32,
+        88
+      ],
+      "grid_route": {
+        "variant": "local_floor_plane_band_0.375",
+        "kernel": "capsule_voxel_cube_dilate",
+        "blocked_voxels": 154638,
+        "seed_index": [
+          51,
+          13,
+          24
+        ],
+        "seed_snap_index": [
+          52,
+          12,
+          24
+        ],
+        "seed_snap_shell": 1,
+        "reachable_free_voxels": 2351,
+        "route_frame_samples": {
+          "samples": 169,
+          "inside": 169,
+          "free": 165,
+          "reachable": 165,
+          "unique_voxels": 24
+        },
+        "route_interpolated_max_step_0p05bu": {
+          "samples": 169,
+          "inside": 169,
+          "free": 165,
+          "reachable": 165,
+          "unique_voxels": 24
+        },
+        "door_cross_section": {
+          "samples": 110,
+          "inside": 110,
+          "free": 16,
+          "reachable": 16,
+          "unique_voxels": 110
+        }
+      },
+      "direct_route_frames": {
+        "samples": 169,
+        "colliding_samples": 0,
+        "free_samples": 169,
+        "collision_examples": [],
+        "occupied_voxel_tests": 25552
+      },
+      "direct_route_dense_0p01bu": {
+        "samples": 337,
+        "colliding_samples": 0,
+        "free_samples": 337,
+        "collision_examples": [],
+        "occupied_voxel_tests": 50903
+      },
+      "direct_door_grid_0p05bu": {
+        "samples": 957,
+        "colliding_samples": 775,
+        "free_samples": 182,
+        "collision_examples": [
+          {
+            "sample": 0,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.6999552760123104
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              26
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -2.0250000000000004
+            ],
+            "distance_sq": 0.07354736399408009
+          },
+          {
+            "sample": 1,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.6499552760123104
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.04375082821753408
+          },
+          {
+            "sample": 2,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.5999552760123104
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.061255300616303056
+          },
+          {
+            "sample": 3,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.5499552760123103
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.07354736399407998
+          },
+          {
+            "sample": 4,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.4999552760123103
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.04375082821753428
+          },
+          {
+            "sample": 5,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.4499552760123102
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.061255300616303326
+          },
+          {
+            "sample": 6,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.3999552760123102
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.07354736399408031
+          },
+          {
+            "sample": 7,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.3499552760123101
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              29
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.5750000000000002
+            ],
+            "distance_sq": 0.04375082821753422
+          }
+        ],
+        "occupied_voxel_tests": 95993
+      },
+      "obstacle_retention": {
+        "table_top": {
+          "before": 60,
+          "after": 60,
+          "retained_fraction": 1.0
+        },
+        "table_underbody_low_0p13_0p375_candidate_region": {
+          "before": 23,
+          "after": 0,
+          "retained_fraction": 0.0
+        },
+        "table_underbody_high_0p375_0p755_candidate_region": {
+          "before": 114,
+          "after": 71,
+          "retained_fraction": 0.6228070175438597
+        },
+        "p4_chair1_low_below_0p375_provisional_box": {
+          "before": 14,
+          "after": 0,
+          "retained_fraction": 0.0
+        },
+        "p4_chair1_upper_above_0p375_provisional_box": {
+          "before": 35,
+          "after": 25,
+          "retained_fraction": 0.7142857142857143
+        }
+      }
+    },
+    {
+      "band_world_units": 0.45,
+      "kernel": "capsule_center_dilate",
+      "surface_mask_voxels": 10176,
+      "filled_before": 573132,
+      "filled_after": 565608,
+      "removed_fraction": 0.017755072129980527,
+      "crop_bounds_min_pc": [
+        -7.8,
+        -1.2000000000000002,
+        -4.2
+      ],
+      "crop_shape_zyx": [
+        56,
+        32,
+        88
+      ],
+      "grid_route": {
+        "variant": "local_floor_plane_band_0.450",
+        "kernel": "capsule_center_dilate",
+        "blocked_voxels": 150252,
+        "seed_index": [
+          51,
+          13,
+          24
+        ],
+        "seed_snap_index": [
+          51,
+          13,
+          24
+        ],
+        "seed_snap_shell": 0,
+        "reachable_free_voxels": 7173,
+        "route_frame_samples": {
+          "samples": 169,
+          "inside": 169,
+          "free": 169,
+          "reachable": 169,
+          "unique_voxels": 24
+        },
+        "route_interpolated_max_step_0p05bu": {
+          "samples": 169,
+          "inside": 169,
+          "free": 169,
+          "reachable": 169,
+          "unique_voxels": 24
+        },
+        "door_cross_section": {
+          "samples": 110,
+          "inside": 110,
+          "free": 42,
+          "reachable": 42,
+          "unique_voxels": 110
+        }
+      },
+      "direct_route_frames": {
+        "samples": 169,
+        "colliding_samples": 0,
+        "free_samples": 169,
+        "collision_examples": [],
+        "occupied_voxel_tests": 18867
+      },
+      "direct_route_dense_0p01bu": {
+        "samples": 337,
+        "colliding_samples": 0,
+        "free_samples": 337,
+        "collision_examples": [],
+        "occupied_voxel_tests": 37579
+      },
+      "direct_door_grid_0p05bu": {
+        "samples": 957,
+        "colliding_samples": 736,
+        "free_samples": 221,
+        "collision_examples": [
+          {
+            "sample": 0,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.6999552760123104
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              26
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -2.0250000000000004
+            ],
+            "distance_sq": 0.07354736399408009
+          },
+          {
+            "sample": 1,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.6499552760123104
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.04375082821753408
+          },
+          {
+            "sample": 2,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.5999552760123104
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.061255300616303056
+          },
+          {
+            "sample": 3,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.5499552760123103
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.07354736399407998
+          },
+          {
+            "sample": 4,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.4999552760123103
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.04375082821753428
+          },
+          {
+            "sample": 5,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.4499552760123102
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.061255300616303326
+          },
+          {
+            "sample": 6,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.3999552760123102
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.07354736399408031
+          },
+          {
+            "sample": 7,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.3499552760123101
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              29
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.5750000000000002
+            ],
+            "distance_sq": 0.04375082821753422
+          }
+        ],
+        "occupied_voxel_tests": 92867
+      },
+      "obstacle_retention": {
+        "table_top": {
+          "before": 60,
+          "after": 60,
+          "retained_fraction": 1.0
+        },
+        "table_underbody_low_0p13_0p375_candidate_region": {
+          "before": 23,
+          "after": 0,
+          "retained_fraction": 0.0
+        },
+        "table_underbody_high_0p375_0p755_candidate_region": {
+          "before": 114,
+          "after": 71,
+          "retained_fraction": 0.6228070175438597
+        },
+        "p4_chair1_low_below_0p375_provisional_box": {
+          "before": 14,
+          "after": 0,
+          "retained_fraction": 0.0
+        },
+        "p4_chair1_upper_above_0p375_provisional_box": {
+          "before": 35,
+          "after": 25,
+          "retained_fraction": 0.7142857142857143
+        }
+      }
+    },
+    {
+      "band_world_units": 0.45,
+      "kernel": "capsule_voxel_cube_dilate",
+      "surface_mask_voxels": 10176,
+      "filled_before": 573132,
+      "filled_after": 565608,
+      "removed_fraction": 0.017755072129980527,
+      "crop_bounds_min_pc": [
+        -7.8,
+        -1.2000000000000002,
+        -4.2
+      ],
+      "crop_shape_zyx": [
+        56,
+        32,
+        88
+      ],
+      "grid_route": {
+        "variant": "local_floor_plane_band_0.450",
+        "kernel": "capsule_voxel_cube_dilate",
+        "blocked_voxels": 154207,
+        "seed_index": [
+          51,
+          13,
+          24
+        ],
+        "seed_snap_index": [
+          52,
+          12,
+          24
+        ],
+        "seed_snap_shell": 1,
+        "reachable_free_voxels": 2678,
+        "route_frame_samples": {
+          "samples": 169,
+          "inside": 169,
+          "free": 165,
+          "reachable": 165,
+          "unique_voxels": 24
+        },
+        "route_interpolated_max_step_0p05bu": {
+          "samples": 169,
+          "inside": 169,
+          "free": 165,
+          "reachable": 165,
+          "unique_voxels": 24
+        },
+        "door_cross_section": {
+          "samples": 110,
+          "inside": 110,
+          "free": 20,
+          "reachable": 20,
+          "unique_voxels": 110
+        }
+      },
+      "direct_route_frames": {
+        "samples": 169,
+        "colliding_samples": 0,
+        "free_samples": 169,
+        "collision_examples": [],
+        "occupied_voxel_tests": 18867
+      },
+      "direct_route_dense_0p01bu": {
+        "samples": 337,
+        "colliding_samples": 0,
+        "free_samples": 337,
+        "collision_examples": [],
+        "occupied_voxel_tests": 37579
+      },
+      "direct_door_grid_0p05bu": {
+        "samples": 957,
+        "colliding_samples": 736,
+        "free_samples": 221,
+        "collision_examples": [
+          {
+            "sample": 0,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.6999552760123104
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              26
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -2.0250000000000004
+            ],
+            "distance_sq": 0.07354736399408009
+          },
+          {
+            "sample": 1,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.6499552760123104
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.04375082821753408
+          },
+          {
+            "sample": 2,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.5999552760123104
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.061255300616303056
+          },
+          {
+            "sample": 3,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.5499552760123103
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              27
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -1.875
+            ],
+            "distance_sq": 0.07354736399407998
+          },
+          {
+            "sample": 4,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.4999552760123103
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.04375082821753428
+          },
+          {
+            "sample": 5,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.4499552760123102
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.061255300616303326
+          },
+          {
+            "sample": 6,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.3999552760123102
+            ],
+            "voxel_xyz": [
+              46,
+              23,
+              28
+            ],
+            "voxel_center_pc": [
+              -2.625,
+              -0.6750000000000003,
+              -1.7250000000000005
+            ],
+            "distance_sq": 0.07354736399408031
+          },
+          {
+            "sample": 7,
+            "point_pc": [
+              -2.598943535481434,
+              0.075,
+              -1.3499552760123101
+            ],
+            "voxel_xyz": [
+              45,
+              23,
+              29
+            ],
+            "voxel_center_pc": [
+              -2.7749999999999995,
+              -0.6750000000000003,
+              -1.5750000000000002
+            ],
+            "distance_sq": 0.04375082821753422
+          }
+        ],
+        "occupied_voxel_tests": 92867
+      },
+      "obstacle_retention": {
+        "table_top": {
+          "before": 60,
+          "after": 60,
+          "retained_fraction": 1.0
+        },
+        "table_underbody_low_0p13_0p375_candidate_region": {
+          "before": 23,
+          "after": 0,
+          "retained_fraction": 0.0
+        },
+        "table_underbody_high_0p375_0p755_candidate_region": {
+          "before": 114,
+          "after": 71,
+          "retained_fraction": 0.6228070175438597
+        },
+        "p4_chair1_low_below_0p375_provisional_box": {
+          "before": 14,
+          "after": 0,
+          "retained_fraction": 0.0
+        },
+        "p4_chair1_upper_above_0p375_provisional_box": {
+          "before": 35,
+          "after": 25,
+          "retained_fraction": 0.7142857142857143
+        }
+      }
+    }
+  ],
+  "interpretation": [
+    "The mask is a locally fitted Gaussian floor-support plane, not a global height-layer deletion.",
+    "The slab band is swept to find the minimum floor-support thickness that removes floor collision while preserving nearby vertical obstacles.",
+    "Direct route checks test the continuous capsule against occupied voxel cubes at world-space sample positions; they do not rely only on mapping route samples to voxel centres.",
+    "P4 chair and table underbody volumes are provisional candidate regions, not independent ground-truth geometry.",
+    "This remains a CPU reference over the R3e voxel baseline, not a proven GPU/SplatTransform intermediate parity result."
+  ],
+  "elapsed_seconds": 5.161
+}

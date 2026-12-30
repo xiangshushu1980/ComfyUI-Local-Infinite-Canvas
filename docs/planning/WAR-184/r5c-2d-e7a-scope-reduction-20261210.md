@@ -1,0 +1,4 @@
+# E7a 范围收缩与剪辑工具候选（2026-12-10）
+用户明确剪辑不宜投入大量研究时间，当前要求低，优先社区接受度较高的成熟方案；用户熟悉 Blender Video，并提出剪映CLI。覆盖基本裁切、排序、声音、粗剪反馈与成片，遇到实际复杂需求再专项研究。
+公开页面快查（非源码全审/本机实测）：pyJianYingDraft https://github.com/GuanYixuan/pyJianYingDraft 5.2k stars/763 forks、Apache-2.0，README称10.8可生成基本视频/音轨/淡变等；新草稿回读有非明文限制，原自动导出依赖旧版可见控件，7及以上不支持，不能作为已证无人值守渲染。jianying-agent-cli https://github.com/risingjerry/jianying-agent-cli 7 stars，声明原生引擎导出，成熟度未证。OpenChatCut https://github.com/0xsline/OpenChatCut 3.6k stars/552 forks，AGPL-3.0，现有多轨编辑器/外部MCP编辑会话，外部会话排除导出等不可回滚工具，不能假定完整无人值守；OpenMontage https://github.com/OpenMontageInc/OpenMontage 86.7k stars/11.9k forks，为全流程工具体系，不能以星数证明剪辑适配。Stars为查询页面近似数字，不是活跃用户或专业质量。
+Chat建议（待用户确认）：Blender VSE官方Python API+background CLI作为首选简单候选，利用用户熟悉的工程编辑方式；现有MCP仅实际支持时复用，不必强制新MCP。FFmpeg作为现有低成本执行/技术核查工具。剪映草稿导出作为人工接管可选；OpenChatCut仅实际缺口时备查。取消原计划四项目深核，后续实施阶段只做最小验收（两个视频区间+音轨+粗剪导出+重新打开/局部修改），失败再换候选。未确认Blender实际安装版本、MCP VSE能力或本机渲染；未安装、运行、生成或改业务。下一讨论E7b专业职能与综合判断，不冻结。

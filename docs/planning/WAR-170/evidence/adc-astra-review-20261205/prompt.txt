@@ -1,0 +1,1 @@
+独立定向审核 WAR-170 ADC 候选，不实施。以当前工作树 HEAD 0c4b62d 为准，读 /home/sean/projects/canvas-lab/docs/planning/WAR-170/adc-candidate-20261205.md、R4/R5、P1-P5 frozen 相关段落与实际源码。重点按候选最后一节。只读源码和既有设计/证据，不访问实际作品数据库或认证信息、不联网、不使用 Hindsight/MCP、不修改文件/Linear/服务、不启动其他模型。输出具体源码路径/行号、Ready/Conditional/Not ready、P1/P2/P3、最小修订、用户 QA 及验证边界。控制报告简明。

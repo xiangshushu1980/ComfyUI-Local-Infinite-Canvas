@@ -1,0 +1,339 @@
+{
+  "schema": "WAR126/SceneMap-Research-Regions-v0.1",
+  "sceneId": "OldCourtyard-HY",
+  "input": "Old 1.8M Gaussian PLY sampled 1/10 + WAR-105 S4 8 PNGs + YOLO CPU labels",
+  "automatic3DRegionFusion": true,
+  "automaticReliableSemanticObjectRecognition": false,
+  "notProductionInput": true,
+  "coordinateSystem": "Blender Z-up; source BU only, not meters",
+  "rooms": [],
+  "floors": [],
+  "portals": [],
+  "objects": [],
+  "unverifiedRegions": [
+    {
+      "id": "courtyard-region-01",
+      "status": "UNVERIFIED_REGION_NOT_SEMANTIC_OBJECT",
+      "rawModelLabel": "potted plant",
+      "rawLabelConfidence": "COCO label low transfer reliability; visual QA sees garden foliage/topiary without visible containers",
+      "confirmedObjectClass": null,
+      "positionBlenderSourceUnitsXYZ": [
+        -0.49173357384589467,
+        1.0236519968356044,
+        -0.47071803045380145
+      ],
+      "positionStatus": "estimated Gaussian visible-region centroid; not physical geometry",
+      "coordinateSystem": "Original Courtyard BU (scale to meters not certified)",
+      "identityStatus": "multi-view candidate",
+      "geometryStatus": "UNVERIFIED",
+      "semanticStatus": "UNVERIFIED",
+      "sourceEvidence": {
+        "cameraViews": [
+          "A_push:1",
+          "A_push:144",
+          "A_push:96",
+          "D_truck:1",
+          "D_truck:144",
+          "D_truck:96"
+        ],
+        "distinctViewCount": 6,
+        "sourceMasks": [
+          "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0001_potted-plant_i00.png",
+          "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0144_potted-plant_i00.png",
+          "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0096_potted-plant_i00.png",
+          "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0001_potted-plant_i01.png",
+          "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0144_potted-plant_i00.png",
+          "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0096_potted-plant_i00.png"
+        ],
+        "maskScores": [
+          0.35595,
+          0.50545,
+          0.40614,
+          0.29279,
+          0.56646,
+          0.41254
+        ],
+        "splatLiftCounts": [
+          1360,
+          1247,
+          1427,
+          1333,
+          1391,
+          1394
+        ],
+        "sourceGaussianSampleSize": 180185,
+        "sampleStride": 10,
+        "depthBandInSourceUnits": 0.4
+      },
+      "occlusionVerified": false,
+      "roomId": null,
+      "collider": null,
+      "safeForNavigation": false,
+      "mayBeShownAsReferenceRegion": true
+    },
+    {
+      "id": "courtyard-region-02",
+      "status": "UNVERIFIED_REGION_NOT_SEMANTIC_OBJECT",
+      "rawModelLabel": "potted plant",
+      "rawLabelConfidence": "COCO label low transfer reliability; visual QA sees garden foliage/topiary without visible containers",
+      "confirmedObjectClass": null,
+      "positionBlenderSourceUnitsXYZ": [
+        -0.08303137737771739,
+        0.8209059264003367,
+        -0.43389358130054195
+      ],
+      "positionStatus": "estimated Gaussian visible-region centroid; not physical geometry",
+      "coordinateSystem": "Original Courtyard BU (scale to meters not certified)",
+      "identityStatus": "multi-view candidate",
+      "geometryStatus": "UNVERIFIED",
+      "semanticStatus": "UNVERIFIED",
+      "sourceEvidence": {
+        "cameraViews": [
+          "A_push:1",
+          "D_truck:1",
+          "D_truck:144",
+          "D_truck:48",
+          "D_truck:96"
+        ],
+        "distinctViewCount": 5,
+        "sourceMasks": [
+          "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0001_potted-plant_i01.png",
+          "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0001_potted-plant_i00.png",
+          "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0144_potted-plant_i01.png",
+          "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0048_potted-plant_i00.png",
+          "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0096_potted-plant_i01.png"
+        ],
+        "maskScores": [
+          0.35581,
+          0.44703,
+          0.50808,
+          0.27947,
+          0.25788
+        ],
+        "splatLiftCounts": [
+          1699,
+          2076,
+          1630,
+          1982,
+          1725
+        ],
+        "sourceGaussianSampleSize": 180185,
+        "sampleStride": 10,
+        "depthBandInSourceUnits": 0.4
+      },
+      "occlusionVerified": false,
+      "roomId": null,
+      "collider": null,
+      "safeForNavigation": false,
+      "mayBeShownAsReferenceRegion": true
+    },
+    {
+      "id": "courtyard-region-03",
+      "status": "UNVERIFIED_REGION_NOT_SEMANTIC_OBJECT",
+      "rawModelLabel": "potted plant",
+      "rawLabelConfidence": "COCO label low transfer reliability; visual QA sees garden foliage/topiary without visible containers",
+      "confirmedObjectClass": null,
+      "positionBlenderSourceUnitsXYZ": [
+        -0.49805551474744625,
+        0.21187325228344311,
+        -0.4813472483374856
+      ],
+      "positionStatus": "estimated Gaussian visible-region centroid; not physical geometry",
+      "coordinateSystem": "Original Courtyard BU (scale to meters not certified)",
+      "identityStatus": "single-view only",
+      "geometryStatus": "UNVERIFIED",
+      "semanticStatus": "UNVERIFIED",
+      "sourceEvidence": {
+        "cameraViews": [
+          "A_push:1"
+        ],
+        "distinctViewCount": 1,
+        "sourceMasks": [
+          "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0001_potted-plant_i02.png"
+        ],
+        "maskScores": [
+          0.25723
+        ],
+        "splatLiftCounts": [
+          550
+        ],
+        "sourceGaussianSampleSize": 180185,
+        "sampleStride": 10,
+        "depthBandInSourceUnits": 0.4
+      },
+      "occlusionVerified": false,
+      "roomId": null,
+      "collider": null,
+      "safeForNavigation": false,
+      "mayBeShownAsReferenceRegion": true
+    },
+    {
+      "id": "courtyard-region-04",
+      "status": "UNVERIFIED_REGION_NOT_SEMANTIC_OBJECT",
+      "rawModelLabel": "potted plant",
+      "rawLabelConfidence": "COCO label low transfer reliability; visual QA sees garden foliage/topiary without visible containers",
+      "confirmedObjectClass": null,
+      "positionBlenderSourceUnitsXYZ": [
+        -1.6125620192997938,
+        0.5281293260884452,
+        -0.5497513892767313
+      ],
+      "positionStatus": "estimated Gaussian visible-region centroid; not physical geometry",
+      "coordinateSystem": "Original Courtyard BU (scale to meters not certified)",
+      "identityStatus": "single-view only",
+      "geometryStatus": "UNVERIFIED",
+      "semanticStatus": "UNVERIFIED",
+      "sourceEvidence": {
+        "cameraViews": [
+          "A_push:144"
+        ],
+        "distinctViewCount": 1,
+        "sourceMasks": [
+          "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0144_potted-plant_i01.png"
+        ],
+        "maskScores": [
+          0.37177
+        ],
+        "splatLiftCounts": [
+          572
+        ],
+        "sourceGaussianSampleSize": 180185,
+        "sampleStride": 10,
+        "depthBandInSourceUnits": 0.4
+      },
+      "occlusionVerified": false,
+      "roomId": null,
+      "collider": null,
+      "safeForNavigation": false,
+      "mayBeShownAsReferenceRegion": true
+    },
+    {
+      "id": "courtyard-region-05",
+      "status": "UNVERIFIED_REGION_NOT_SEMANTIC_OBJECT",
+      "rawModelLabel": "potted plant",
+      "rawLabelConfidence": "COCO label low transfer reliability; visual QA sees garden foliage/topiary without visible containers",
+      "confirmedObjectClass": null,
+      "positionBlenderSourceUnitsXYZ": [
+        -1.4564553977226118,
+        0.9417788391915437,
+        -0.47697619666085544
+      ],
+      "positionStatus": "estimated Gaussian visible-region centroid; not physical geometry",
+      "coordinateSystem": "Original Courtyard BU (scale to meters not certified)",
+      "identityStatus": "single-view only",
+      "geometryStatus": "UNVERIFIED",
+      "semanticStatus": "UNVERIFIED",
+      "sourceEvidence": {
+        "cameraViews": [
+          "A_push:144"
+        ],
+        "distinctViewCount": 1,
+        "sourceMasks": [
+          "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0144_potted-plant_i02.png"
+        ],
+        "maskScores": [
+          0.27969
+        ],
+        "splatLiftCounts": [
+          2247
+        ],
+        "sourceGaussianSampleSize": 180185,
+        "sampleStride": 10,
+        "depthBandInSourceUnits": 0.4
+      },
+      "occlusionVerified": false,
+      "roomId": null,
+      "collider": null,
+      "safeForNavigation": false,
+      "mayBeShownAsReferenceRegion": true
+    },
+    {
+      "id": "courtyard-region-06",
+      "status": "UNVERIFIED_REGION_NOT_SEMANTIC_OBJECT",
+      "rawModelLabel": "potted plant",
+      "rawLabelConfidence": "COCO label low transfer reliability; visual QA sees garden foliage/topiary without visible containers",
+      "confirmedObjectClass": null,
+      "positionBlenderSourceUnitsXYZ": [
+        -2.390294921779972,
+        0.1570243336976211,
+        -0.5023982983042761
+      ],
+      "positionStatus": "estimated Gaussian visible-region centroid; not physical geometry",
+      "coordinateSystem": "Original Courtyard BU (scale to meters not certified)",
+      "identityStatus": "single-view only",
+      "geometryStatus": "UNVERIFIED",
+      "semanticStatus": "UNVERIFIED",
+      "sourceEvidence": {
+        "cameraViews": [
+          "A_push:144"
+        ],
+        "distinctViewCount": 1,
+        "sourceMasks": [
+          "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0144_potted-plant_i03.png"
+        ],
+        "maskScores": [
+          0.27027
+        ],
+        "splatLiftCounts": [
+          562
+        ],
+        "sourceGaussianSampleSize": 180185,
+        "sampleStride": 10,
+        "depthBandInSourceUnits": 0.4
+      },
+      "occlusionVerified": false,
+      "roomId": null,
+      "collider": null,
+      "safeForNavigation": false,
+      "mayBeShownAsReferenceRegion": true
+    },
+    {
+      "id": "courtyard-region-07",
+      "status": "UNVERIFIED_REGION_NOT_SEMANTIC_OBJECT",
+      "rawModelLabel": "potted plant",
+      "rawLabelConfidence": "COCO label low transfer reliability; visual QA sees garden foliage/topiary without visible containers",
+      "confirmedObjectClass": null,
+      "positionBlenderSourceUnitsXYZ": [
+        -0.9575526369029078,
+        0.10251052242585983,
+        -0.6518397764227856
+      ],
+      "positionStatus": "estimated Gaussian visible-region centroid; not physical geometry",
+      "coordinateSystem": "Original Courtyard BU (scale to meters not certified)",
+      "identityStatus": "single-view only",
+      "geometryStatus": "UNVERIFIED",
+      "semanticStatus": "UNVERIFIED",
+      "sourceEvidence": {
+        "cameraViews": [
+          "D_truck:144"
+        ],
+        "distinctViewCount": 1,
+        "sourceMasks": [
+          "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0144_potted-plant_i02.png"
+        ],
+        "maskScores": [
+          0.2969
+        ],
+        "splatLiftCounts": [
+          435
+        ],
+        "sourceGaussianSampleSize": 180185,
+        "sampleStride": 10,
+        "depthBandInSourceUnits": 0.4
+      },
+      "occlusionVerified": false,
+      "roomId": null,
+      "collider": null,
+      "safeForNavigation": false,
+      "mayBeShownAsReferenceRegion": true
+    }
+  ],
+  "colliders": [],
+  "spatialNavigationCertified": false,
+  "warnings": [
+    "No manual GT; class potted plant unreliable on this domain",
+    "Two multi-view regions are not automatically actual physical objects",
+    "Weak umbrella detections correspond to roof in visual QA, not promoted to objects",
+    "No dynamic object or collision volume should be generated from Gaussian center votes"
+  ]
+}

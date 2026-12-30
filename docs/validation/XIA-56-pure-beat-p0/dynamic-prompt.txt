@@ -1,0 +1,27 @@
+subject_definitions:
+<Subject 1> is woman A in <Picture 1>, with short dark curly hair, a green cardigan, and a pale purple top.
+<Subject 2> is man B in <Picture 2>, with short dark hair, a navy overshirt, and a white T-shirt.
+<Picture 3> is the composition and scene reference for [Shot 1]: <Subject 1> sits on the left and <Subject 2> sits on the right at a round café table, with a white cup near <Subject 1> and daylight outside the window.
+
+summary:
+[reference generation] An eight-second café scene uses <Picture 3> to establish the setting and seating arrangement, while <Subject 1> and <Subject 2> retain their appearances from their respective references. <Subject 1> notices that <Subject 2> is downcast and slides her white cup across the table to him. He receives it, leaves it in front of himself, and looks up at her; she gives him a slight, comforting smile.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - retain her identity, short dark curly hair, green cardigan, and pale purple top.
+<Subject 2> (appears in [Shot 1]): fully_preserved - retain his identity, short dark hair, navy overshirt, and white T-shirt.
+<Picture 3> ([Shot 1] composition and scene reference): fully_preserved - retain the café setting, round table, daylight outside the window, <Subject 1> on the left, <Subject 2> on the right, and the white cup initially near <Subject 1>. The cup moves across the table during the action.
+
+detailed_description:
+A quiet, naturalistic café scene unfolds in daylight over eight seconds. The shot follows the composition of <Picture 3>, keeping both people and the tabletop visible in one continuous, steady view.
+
+[Shot 1] At the round table, <Subject 1>, the woman with short dark curly hair, a green cardigan, and a pale purple top, sits on the left. <Subject 2>, the man with short dark hair, a navy overshirt, and a white T-shirt, sits on the right. The white cup rests on the table near <Subject 1>, and daylight is visible through the café window. <Subject 2> looks downcast. <Subject 1> notices his expression and turns her attention toward him.
+
+Over the next few seconds, <Subject 1> reaches for the white cup in front of her and gently slides it across the tabletop toward <Subject 2>. The cup stays upright and moves continuously along the table. <Subject 2> reaches out and receives the cup as it arrives, bringing it to rest on the table in front of himself. A soft sound accompanies the cup sliding and settling.
+
+<Subject 2> leaves the cup in front of him and lifts his eyes toward <Subject 1>. She meets his look and gives him a slight, comforting smile. Their gestures and expressions change naturally and continuously. Both remain seated in their original left and right positions, with their identities and clothing consistent throughout. The camera remains steady, and there is no dialogue.
+
+overall_soundscape:
+Quiet café ambience and soft room tone continue throughout. The white cup makes a gentle sliding sound against the table and a subtle sound as it comes to rest. No dialogue.
+
+non_diegetic_music:
+N/A

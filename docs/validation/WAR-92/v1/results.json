@@ -1,0 +1,5555 @@
+{
+  "task": "WAR-92 Derived Blocking 01, bounded Blender CPU proxy not revised approved B",
+  "blender_version": "5.2.3 LTS",
+  "cpu_only": true,
+  "threads": 2,
+  "samples_render": 3,
+  "resolution": [
+    960,
+    540
+  ],
+  "frozen_source": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-72\\round4\\candidate-b\\WAR72_physical_B.blend",
+  "frozen_source_sha256": "23fc26a252390e73ac50efd16001248ceec362bd0d590f16dbbe8a16385a0373",
+  "derived_name": "D-OBS-REACH-01",
+  "candidate_step_linx_m": -0.4,
+  "world_K_xy_stable_before_pickup": [
+    -0.25,
+    0.45,
+    0.755
+  ],
+  "source_f20_before": {
+    "KEY_FIXED_RING": [
+      -0.265,
+      0.45,
+      0.755
+    ],
+    "PAPER_MOVING": [
+      -0.53,
+      0.45,
+      0.7885
+    ],
+    "BLUE_FOLDER": [
+      -0.8,
+      0.13,
+      0.757
+    ],
+    "LIN_HEAD": [
+      0.1,
+      0.15,
+      1.47
+    ],
+    "ZHOU_HEAD": [
+      1.478551,
+      -0.848077,
+      1.68
+    ]
+  },
+  "source_f20_after": {
+    "KEY_FIXED_RING": [
+      -0.265,
+      0.45,
+      0.755
+    ],
+    "PAPER_MOVING": [
+      -0.53,
+      0.45,
+      0.7885
+    ],
+    "BLUE_FOLDER": [
+      -0.8,
+      0.13,
+      0.757
+    ],
+    "LIN_HEAD": [
+      0.1,
+      0.15,
+      1.47
+    ],
+    "ZHOU_HEAD": [
+      1.478551,
+      -0.848077,
+      1.68
+    ]
+  },
+  "t1_eye_K_first_hit": [
+    "LIN_TORSO",
+    "LIN_TORSO"
+  ],
+  "t1_camera_K_patch_count": {
+    "CLEAR": 9
+  },
+  "proxy_phase_frames": {
+    "source_shot02_covered": 40,
+    "lin_step_end_and_Zhou_question": 52,
+    "left_regrasp": 58,
+    "folder_left_away": 68,
+    "found_answer_done": 72,
+    "first_right_key_contact": 76,
+    "handoff_dual_contact": 82,
+    "unique_ownership_transfer_to_Zhou": 86,
+    "zhou_walk_end": 94
+  },
+  "cameras": [
+    {
+      "name": "WAR92_T1_ACTION40",
+      "xyz": [
+        -1.6,
+        -1.6,
+        1.55
+      ],
+      "lens_mm": 40.0
+    },
+    {
+      "name": "WAR92_SHOT03_32MM",
+      "xyz": [
+        -2.5,
+        -2.4,
+        1.7
+      ],
+      "lens_mm": 32.0
+    },
+    {
+      "name": "WAR92_SHOT04_28MM",
+      "xyz": [
+        -2.8,
+        -2.45,
+        1.78
+      ],
+      "lens_mm": 28.0
+    }
+  ],
+  "source_blend_unchanged": true,
+  "states": [
+    {
+      "frame": 41,
+      "delta_lin_x": -0.00787,
+      "Lin_shoulders": {
+        "left": [
+          -0.13787,
+          0.06,
+          1.29
+        ],
+        "right": [
+          0.33213,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.37787,
+          0.46,
+          0.8425
+        ],
+        "right": [
+          0.41213,
+          0.12,
+          0.79588
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.50414,
+      "left_arm_straight_distance_m": 0.64642,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 42,
+      "delta_lin_x": -0.02963,
+      "Lin_shoulders": {
+        "left": [
+          -0.15963,
+          0.06,
+          1.29
+        ],
+        "right": [
+          0.31037,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.39963,
+          0.46,
+          0.8425
+        ],
+        "right": [
+          0.39037,
+          0.12,
+          0.81184
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.4885,
+      "left_arm_straight_distance_m": 0.64642,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 43,
+      "delta_lin_x": -0.0625,
+      "Lin_shoulders": {
+        "left": [
+          -0.1925,
+          0.06,
+          1.29
+        ],
+        "right": [
+          0.2775,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.4325,
+          0.46,
+          0.8425
+        ],
+        "right": [
+          0.3575,
+          0.12,
+          0.83536
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.46551,
+      "left_arm_straight_distance_m": 0.64642,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 44,
+      "delta_lin_x": -0.1037,
+      "Lin_shoulders": {
+        "left": [
+          -0.233704,
+          0.06,
+          1.29
+        ],
+        "right": [
+          0.236296,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.473704,
+          0.46,
+          0.8425
+        ],
+        "right": [
+          0.316296,
+          0.12,
+          0.86392
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.43766,
+      "left_arm_straight_distance_m": 0.64642,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 45,
+      "delta_lin_x": -0.15046,
+      "Lin_shoulders": {
+        "left": [
+          -0.280463,
+          0.06,
+          1.29
+        ],
+        "right": [
+          0.189537,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.520463,
+          0.46,
+          0.8425
+        ],
+        "right": [
+          0.269537,
+          0.12,
+          0.895
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.40746,
+      "left_arm_straight_distance_m": 0.64642,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 46,
+      "delta_lin_x": -0.2,
+      "Lin_shoulders": {
+        "left": [
+          -0.33,
+          0.06,
+          1.29
+        ],
+        "right": [
+          0.14,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.57,
+          0.46,
+          0.8425
+        ],
+        "right": [
+          0.22,
+          0.12,
+          0.92608
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.37741,
+      "left_arm_straight_distance_m": 0.64642,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 47,
+      "delta_lin_x": -0.24954,
+      "Lin_shoulders": {
+        "left": [
+          -0.379537,
+          0.06,
+          1.29
+        ],
+        "right": [
+          0.090463,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.619537,
+          0.46,
+          0.8425
+        ],
+        "right": [
+          0.170463,
+          0.12,
+          0.95464
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.34995,
+      "left_arm_straight_distance_m": 0.64642,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 48,
+      "delta_lin_x": -0.2963,
+      "Lin_shoulders": {
+        "left": [
+          -0.426296,
+          0.06,
+          1.29
+        ],
+        "right": [
+          0.043704,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.666296,
+          0.46,
+          0.8425
+        ],
+        "right": [
+          0.123704,
+          0.12,
+          0.97816
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.32748,
+      "left_arm_straight_distance_m": 0.64642,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 49,
+      "delta_lin_x": -0.3375,
+      "Lin_shoulders": {
+        "left": [
+          -0.4675,
+          0.06,
+          1.29
+        ],
+        "right": [
+          0.0025,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.7075,
+          0.46,
+          0.8425
+        ],
+        "right": [
+          0.0825,
+          0.12,
+          0.99412
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.31232,
+      "left_arm_straight_distance_m": 0.64642,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 50,
+      "delta_lin_x": -0.37037,
+      "Lin_shoulders": {
+        "left": [
+          -0.50037,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.03037,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.74037,
+          0.46,
+          0.8425
+        ],
+        "right": [
+          0.04963,
+          0.12,
+          1.0
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.30676,
+      "left_arm_straight_distance_m": 0.64642,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 51,
+      "delta_lin_x": -0.39213,
+      "Lin_shoulders": {
+        "left": [
+          -0.52213,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.05213,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.76213,
+          0.46,
+          0.8425
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26358,
+      "left_arm_straight_distance_m": 0.64642,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 52,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.77,
+          0.46,
+          0.8425
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26495,
+      "left_arm_straight_distance_m": 0.64642,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 53,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.745556,
+          0.457778,
+          0.8425
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26495,
+      "left_arm_straight_distance_m": 0.63635,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 54,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.684444,
+          0.452222,
+          0.8425
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26495,
+      "left_arm_straight_distance_m": 0.61477,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 55,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.605,
+          0.445,
+          0.8425
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26495,
+      "left_arm_straight_distance_m": 0.59507,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 56,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.525556,
+          0.437778,
+          0.8425
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26495,
+      "left_arm_straight_distance_m": 0.58566,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 57,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.464444,
+          0.432222,
+          0.8425
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26495,
+      "left_arm_straight_distance_m": 0.58575,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 58,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.44,
+          0.43,
+          0.8425
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26495,
+      "left_arm_straight_distance_m": 0.58759,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 59,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.447,
+          0.4272,
+          0.84866
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.007,
+        -0.0028,
+        0.00616
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26495,
+      "left_arm_straight_distance_m": 0.58009,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 60,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.466,
+          0.4196,
+          0.86538
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.026,
+        -0.0104,
+        0.02288
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26495,
+      "left_arm_straight_distance_m": 0.5601,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 61,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.494,
+          0.4084,
+          0.89002
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.054,
+        -0.0216,
+        0.04752
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26495,
+      "left_arm_straight_distance_m": 0.53166,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 62,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.528,
+          0.3948,
+          0.91994
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.088,
+        -0.0352,
+        0.07744
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26495,
+      "left_arm_straight_distance_m": 0.49904,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 63,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.565,
+          0.38,
+          0.9525
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.125,
+        -0.05,
+        0.11
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26495,
+      "left_arm_straight_distance_m": 0.4664,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 64,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.602,
+          0.3652,
+          0.98506
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.162,
+        -0.0648,
+        0.14256
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26495,
+      "left_arm_straight_distance_m": 0.4374,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 65,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.636,
+          0.3516,
+          1.01498
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.196,
+        -0.0784,
+        0.17248
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26495,
+      "left_arm_straight_distance_m": 0.41461,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 66,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.664,
+          0.3404,
+          1.03962
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.224,
+        -0.0896,
+        0.19712
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26495,
+      "left_arm_straight_distance_m": 0.39909,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 67,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.683,
+          0.3328,
+          1.05634
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.243,
+        -0.0972,
+        0.21384
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26495,
+      "left_arm_straight_distance_m": 0.39042,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 68,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26495,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 69,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26495,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 70,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26495,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 71,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26495,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 72,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          -0.01,
+          0.05,
+          1.03
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.26495,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.34986,
+      "ownership": "table"
+    },
+    {
+      "frame": 73,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          -0.042813,
+          0.1125,
+          0.993281
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.908086,
+        -0.428828,
+        1.171719
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.30182,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.35285,
+      "ownership": "table"
+    },
+    {
+      "frame": 74,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          -0.115,
+          0.25,
+          0.9125
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.850313,
+        -0.399375,
+        1.17625
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.42618,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.36862,
+      "ownership": "table"
+    },
+    {
+      "frame": 75,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          -0.187188,
+          0.3875,
+          0.831719
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.768633,
+        -0.357734,
+        1.182656
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.57746,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.40789,
+      "ownership": "table"
+    },
+    {
+      "frame": 76,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          -0.22,
+          0.45,
+          0.795
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.675,
+        -0.31,
+        1.19
+      ],
+      "key_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.65017,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.4713,
+      "ownership": "table"
+    },
+    {
+      "frame": 77,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          -0.172593,
+          0.39963,
+          0.827222
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.581367,
+        -0.262266,
+        1.197344
+      ],
+      "key_delta": [
+        0.047407,
+        -0.05037,
+        0.032222
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.58497,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.54779,
+      "ownership": "Lin-right-held"
+    },
+    {
+      "frame": 78,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          -0.054074,
+          0.273704,
+          0.907778
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.499687,
+        -0.220625,
+        1.20375
+      ],
+      "key_delta": [
+        0.165926,
+        -0.176296,
+        0.112778
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.43795,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.62145,
+      "ownership": "Lin-right-held"
+    },
+    {
+      "frame": 79,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          0.1,
+          0.11,
+          1.0125
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.441914,
+        -0.191172,
+        1.208281
+      ],
+      "key_delta": [
+        0.32,
+        -0.34,
+        0.2175
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.3242,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.67625,
+      "ownership": "Lin-right-held"
+    },
+    {
+      "frame": 80,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          0.254074,
+          -0.053704,
+          1.117222
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.42,
+        -0.18,
+        1.21
+      ],
+      "key_delta": [
+        0.474074,
+        -0.503704,
+        0.322222
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.37606,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.6975,
+      "ownership": "Lin-right-held"
+    },
+    {
+      "frame": 81,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          0.372593,
+          -0.17963,
+          1.197778
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.42,
+        -0.18,
+        1.21
+      ],
+      "key_delta": [
+        0.592593,
+        -0.62963,
+        0.402778
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.50305,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.6975,
+      "ownership": "Lin-right-held"
+    },
+    {
+      "frame": 82,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          0.42,
+          -0.23,
+          1.23
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.42,
+        -0.18,
+        1.21
+      ],
+      "key_delta": [
+        0.64,
+        -0.68,
+        0.435
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.564,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.6975,
+      "ownership": "shared-contact-during-one-transfer"
+    },
+    {
+      "frame": 83,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          0.42,
+          -0.23,
+          1.23
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.42,
+        -0.18,
+        1.21
+      ],
+      "key_delta": [
+        0.64,
+        -0.68,
+        0.435
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.564,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.6975,
+      "ownership": "shared-contact-during-one-transfer"
+    },
+    {
+      "frame": 84,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          0.42,
+          -0.23,
+          1.23
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.42,
+        -0.18,
+        1.21
+      ],
+      "key_delta": [
+        0.64,
+        -0.68,
+        0.435
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.564,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.6975,
+      "ownership": "shared-contact-during-one-transfer"
+    },
+    {
+      "frame": 85,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          0.42,
+          -0.23,
+          1.23
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.42,
+        -0.18,
+        1.21
+      ],
+      "key_delta": [
+        0.64,
+        -0.68,
+        0.435
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.564,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.6975,
+      "ownership": "shared-contact-during-one-transfer"
+    },
+    {
+      "frame": 86,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          0.42,
+          -0.23,
+          1.23
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.95,
+        -0.52,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.42,
+        -0.18,
+        1.21
+      ],
+      "key_delta": [
+        0.64,
+        -0.68,
+        0.435
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.564,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.6975,
+      "ownership": "Zhou-right-held"
+    },
+    {
+      "frame": 87,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          0.401094,
+          -0.223984,
+          1.225273
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.962031,
+        -0.530742,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.440712,
+        -0.193782,
+        1.209141
+      ],
+      "key_delta": [
+        0.660712,
+        -0.693782,
+        0.434141
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.54538,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.68981,
+      "ownership": "Zhou-right-held"
+    },
+    {
+      "frame": 88,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          0.35125,
+          -0.208125,
+          1.212812
+        ]
+      },
+      "Zhou_right_shoulder": [
+        0.99375,
+        -0.559062,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.500273,
+        -0.234541,
+        1.206875
+      ],
+      "key_delta": [
+        0.720273,
+        -0.734541,
+        0.431875
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.49697,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.66387,
+      "ownership": "Zhou-right-held"
+    },
+    {
+      "frame": 89,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          0.280781,
+          -0.185703,
+          1.195195
+        ]
+      },
+      "Zhou_right_shoulder": [
+        1.038594,
+        -0.599102,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.596743,
+        -0.303114,
+        1.203672
+      ],
+      "key_delta": [
+        0.816743,
+        -0.803114,
+        0.428672
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.43069,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.61374,
+      "ownership": "Zhou-right-held"
+    },
+    {
+      "frame": 90,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          0.2,
+          -0.16,
+          1.175
+        ]
+      },
+      "Zhou_right_shoulder": [
+        1.09,
+        -0.645,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.725,
+        -0.3975,
+        1.2
+      ],
+      "key_delta": [
+        0.945,
+        -0.8975,
+        0.425
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.35948,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.53906,
+      "ownership": "Zhou-right-held"
+    },
+    {
+      "frame": 91,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          0.119219,
+          -0.134297,
+          1.154805
+        ]
+      },
+      "Zhou_right_shoulder": [
+        1.141406,
+        -0.690898,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        0.872133,
+        -0.508739,
+        1.196328
+      ],
+      "key_delta": [
+        1.092133,
+        -1.008739,
+        0.421328
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.2969,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.45175,
+      "ownership": "Zhou-right-held"
+    },
+    {
+      "frame": 92,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          0.04875,
+          -0.111875,
+          1.137187
+        ]
+      },
+      "Zhou_right_shoulder": [
+        1.18625,
+        -0.730937,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        1.015898,
+        -0.619541,
+        1.193125
+      ],
+      "key_delta": [
+        1.235898,
+        -1.119541,
+        0.418125
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.2544,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.37661,
+      "ownership": "Zhou-right-held"
+    },
+    {
+      "frame": 93,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          -0.001094,
+          -0.096016,
+          1.124727
+        ]
+      },
+      "Zhou_right_shoulder": [
+        1.217969,
+        -0.759258,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        1.126259,
+        -0.705657,
+        1.190859
+      ],
+      "key_delta": [
+        1.346259,
+        -1.205657,
+        0.415859
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.23479,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.33635,
+      "ownership": "Zhou-right-held"
+    },
+    {
+      "frame": 94,
+      "delta_lin_x": -0.4,
+      "Lin_shoulders": {
+        "left": [
+          -0.53,
+          0.06,
+          1.29
+        ],
+        "right": [
+          -0.06,
+          0.06,
+          1.29
+        ]
+      },
+      "Lin_wrists": {
+        "left": [
+          -0.69,
+          0.33,
+          1.0625
+        ],
+        "right": [
+          -0.02,
+          -0.09,
+          1.12
+        ]
+      },
+      "Zhou_right_shoulder": [
+        1.23,
+        -0.77,
+        1.51
+      ],
+      "Zhou_right_wrist": [
+        1.17,
+        -0.74,
+        1.19
+      ],
+      "key_delta": [
+        1.39,
+        -1.24,
+        0.415
+      ],
+      "folder_delta": [
+        -0.25,
+        -0.1,
+        0.22
+      ],
+      "left_IK_reachable": true,
+      "right_IK_reachable": true,
+      "zhou_right_IK_reachable": true,
+      "right_arm_straight_distance_m": 0.23022,
+      "left_arm_straight_distance_m": 0.38763,
+      "zhou_arm_straight_distance_m": 0.32696,
+      "ownership": "Zhou-right-held"
+    }
+  ],
+  "sampled_events": [
+    {
+      "frame": 41,
+      "state": {
+        "frame": 41,
+        "delta_lin_x": -0.00787,
+        "Lin_shoulders": {
+          "left": [
+            -0.13787,
+            0.06,
+            1.29
+          ],
+          "right": [
+            0.33213,
+            0.06,
+            1.29
+          ]
+        },
+        "Lin_wrists": {
+          "left": [
+            -0.37787,
+            0.46,
+            0.8425
+          ],
+          "right": [
+            0.41213,
+            0.12,
+            0.79588
+          ]
+        },
+        "Zhou_right_shoulder": [
+          0.95,
+          -0.52,
+          1.51
+        ],
+        "Zhou_right_wrist": [
+          0.93,
+          -0.44,
+          1.17
+        ],
+        "key_delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "folder_delta": [
+          -0.0,
+          -0.0,
+          0.0
+        ],
+        "left_IK_reachable": true,
+        "right_IK_reachable": true,
+        "zhou_right_IK_reachable": true,
+        "right_arm_straight_distance_m": 0.50414,
+        "left_arm_straight_distance_m": 0.64642,
+        "zhou_arm_straight_distance_m": 0.34986,
+        "ownership": "table"
+      },
+      "eyes_on_folder": [],
+      "prop_contact": {
+        "key_base_ring_xyz": [
+          -0.265,
+          0.45,
+          0.755
+        ],
+        "K_moved_from_approved_table_xy_before_pickup": false,
+        "folder_bottom_vs_paper_top_m": -0.0,
+        "folder_overlaps_paper_xy_m2": 0.0473,
+        "folder_key_mesh_intersection_count": 0
+      },
+      "mesh_collisions": {
+        "lin_right_forearm_vs_desk_BVH": 0,
+        "lin_left_forearm_vs_desk_BVH": 0,
+        "lin_right_hand_vs_desk_BVH": 0,
+        "zhou_right_forearm_vs_desk_BVH": 0,
+        "lin_vs_zhou_torso_BVH": 0,
+        "lin_right_hand_to_Zhou_hand_center_m": 0.84956,
+        "lin_right_palm_to_key_ring_center_m": 0.75437,
+        "zhou_palm_to_key_stem_center_m": 1.50794
+      },
+      "camera_projections": {}
+    },
+    {
+      "frame": 45,
+      "state": {
+        "frame": 45,
+        "delta_lin_x": -0.15046,
+        "Lin_shoulders": {
+          "left": [
+            -0.280463,
+            0.06,
+            1.29
+          ],
+          "right": [
+            0.189537,
+            0.06,
+            1.29
+          ]
+        },
+        "Lin_wrists": {
+          "left": [
+            -0.520463,
+            0.46,
+            0.8425
+          ],
+          "right": [
+            0.269537,
+            0.12,
+            0.895
+          ]
+        },
+        "Zhou_right_shoulder": [
+          0.95,
+          -0.52,
+          1.51
+        ],
+        "Zhou_right_wrist": [
+          0.93,
+          -0.44,
+          1.17
+        ],
+        "key_delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "folder_delta": [
+          -0.0,
+          -0.0,
+          0.0
+        ],
+        "left_IK_reachable": true,
+        "right_IK_reachable": true,
+        "zhou_right_IK_reachable": true,
+        "right_arm_straight_distance_m": 0.40746,
+        "left_arm_straight_distance_m": 0.64642,
+        "zhou_arm_straight_distance_m": 0.34986,
+        "ownership": "table"
+      },
+      "eyes_on_folder": [],
+      "prop_contact": {},
+      "mesh_collisions": {
+        "lin_right_forearm_vs_desk_BVH": 0,
+        "lin_left_forearm_vs_desk_BVH": 0,
+        "lin_right_hand_vs_desk_BVH": 0,
+        "zhou_right_forearm_vs_desk_BVH": 0,
+        "lin_vs_zhou_torso_BVH": 0,
+        "lin_right_hand_to_Zhou_hand_center_m": 0.90854,
+        "lin_right_palm_to_key_ring_center_m": 0.64361,
+        "zhou_palm_to_key_stem_center_m": 1.50794
+      },
+      "camera_projections": {}
+    },
+    {
+      "frame": 50,
+      "state": {
+        "frame": 50,
+        "delta_lin_x": -0.37037,
+        "Lin_shoulders": {
+          "left": [
+            -0.50037,
+            0.06,
+            1.29
+          ],
+          "right": [
+            -0.03037,
+            0.06,
+            1.29
+          ]
+        },
+        "Lin_wrists": {
+          "left": [
+            -0.74037,
+            0.46,
+            0.8425
+          ],
+          "right": [
+            0.04963,
+            0.12,
+            1.0
+          ]
+        },
+        "Zhou_right_shoulder": [
+          0.95,
+          -0.52,
+          1.51
+        ],
+        "Zhou_right_wrist": [
+          0.93,
+          -0.44,
+          1.17
+        ],
+        "key_delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "folder_delta": [
+          -0.0,
+          -0.0,
+          0.0
+        ],
+        "left_IK_reachable": true,
+        "right_IK_reachable": true,
+        "zhou_right_IK_reachable": true,
+        "right_arm_straight_distance_m": 0.30676,
+        "left_arm_straight_distance_m": 0.64642,
+        "zhou_arm_straight_distance_m": 0.34986,
+        "ownership": "table"
+      },
+      "eyes_on_folder": [
+        {
+          "eye": "ZHOU_LEFT_EYE",
+          "near_folder_clear_9": 7,
+          "wide_folder_clear_25": 10,
+          "near_blockers": {
+            "LIN_R_FOREARM": 2,
+            "None": 7
+          },
+          "wide_blockers": {
+            "LIN_TORSO": 7,
+            "LIN_R_FOREARM": 6,
+            "None": 10,
+            "LIN_RIGHT_HAND": 2
+          }
+        },
+        {
+          "eye": "ZHOU_RIGHT_EYE",
+          "near_folder_clear_9": 8,
+          "wide_folder_clear_25": 11,
+          "near_blockers": {
+            "LIN_R_FOREARM": 1,
+            "None": 8
+          },
+          "wide_blockers": {
+            "LIN_TORSO": 6,
+            "LIN_R_FOREARM": 7,
+            "None": 11,
+            "LIN_RIGHT_HAND": 1
+          }
+        }
+      ],
+      "prop_contact": {},
+      "mesh_collisions": {
+        "lin_right_forearm_vs_desk_BVH": 0,
+        "lin_left_forearm_vs_desk_BVH": 0,
+        "lin_right_hand_vs_desk_BVH": 0,
+        "zhou_right_forearm_vs_desk_BVH": 0,
+        "lin_vs_zhou_torso_BVH": 0,
+        "lin_right_hand_to_Zhou_hand_center_m": 1.05714,
+        "lin_right_palm_to_key_ring_center_m": 0.51761,
+        "zhou_palm_to_key_stem_center_m": 1.50794
+      },
+      "camera_projections": {}
+    },
+    {
+      "frame": 52,
+      "state": {
+        "frame": 52,
+        "delta_lin_x": -0.4,
+        "Lin_shoulders": {
+          "left": [
+            -0.53,
+            0.06,
+            1.29
+          ],
+          "right": [
+            -0.06,
+            0.06,
+            1.29
+          ]
+        },
+        "Lin_wrists": {
+          "left": [
+            -0.77,
+            0.46,
+            0.8425
+          ],
+          "right": [
+            -0.01,
+            0.05,
+            1.03
+          ]
+        },
+        "Zhou_right_shoulder": [
+          0.95,
+          -0.52,
+          1.51
+        ],
+        "Zhou_right_wrist": [
+          0.93,
+          -0.44,
+          1.17
+        ],
+        "key_delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "folder_delta": [
+          -0.0,
+          -0.0,
+          0.0
+        ],
+        "left_IK_reachable": true,
+        "right_IK_reachable": true,
+        "zhou_right_IK_reachable": true,
+        "right_arm_straight_distance_m": 0.26495,
+        "left_arm_straight_distance_m": 0.64642,
+        "zhou_arm_straight_distance_m": 0.34986,
+        "ownership": "table"
+      },
+      "eyes_on_folder": [
+        {
+          "eye": "ZHOU_LEFT_EYE",
+          "near_folder_clear_9": 9,
+          "wide_folder_clear_25": 11,
+          "near_blockers": {
+            "None": 9
+          },
+          "wide_blockers": {
+            "LIN_TORSO": 6,
+            "LIN_R_FOREARM": 8,
+            "None": 11
+          }
+        },
+        {
+          "eye": "ZHOU_RIGHT_EYE",
+          "near_folder_clear_9": 9,
+          "wide_folder_clear_25": 12,
+          "near_blockers": {
+            "None": 9
+          },
+          "wide_blockers": {
+            "LIN_TORSO": 3,
+            "LIN_R_FOREARM": 10,
+            "None": 12
+          }
+        }
+      ],
+      "prop_contact": {
+        "key_base_ring_xyz": [
+          -0.265,
+          0.45,
+          0.755
+        ],
+        "K_moved_from_approved_table_xy_before_pickup": false,
+        "folder_bottom_vs_paper_top_m": -0.0,
+        "folder_overlaps_paper_xy_m2": 0.0473,
+        "folder_key_mesh_intersection_count": 0
+      },
+      "mesh_collisions": {
+        "lin_right_forearm_vs_desk_BVH": 0,
+        "lin_left_forearm_vs_desk_BVH": 0,
+        "lin_right_hand_vs_desk_BVH": 0,
+        "zhou_right_forearm_vs_desk_BVH": 0,
+        "lin_vs_zhou_torso_BVH": 0,
+        "lin_right_hand_to_Zhou_hand_center_m": 1.06925,
+        "lin_right_palm_to_key_ring_center_m": 0.54832,
+        "zhou_palm_to_key_stem_center_m": 1.50794
+      },
+      "camera_projections": {
+        "WAR92_SHOT03_32MM": {
+          "uv": {
+            "lin_head": [
+              0.37386,
+              0.65363,
+              3.32685
+            ],
+            "zhou_head": [
+              0.70989,
+              0.75617,
+              3.89218
+            ],
+            "lin_right_wrist": [
+              0.44843,
+              0.462,
+              3.5499
+            ],
+            "zhou_right_wrist": [
+              0.67783,
+              0.54704,
+              3.90679
+            ],
+            "key_ring": [
+              0.33633,
+              0.35134,
+              3.66555
+            ],
+            "folder": [
+              0.31375,
+              0.36171,
+              3.58689
+            ]
+          },
+          "in_frame": {
+            "lin_head": true,
+            "zhou_head": true,
+            "lin_right_wrist": true,
+            "zhou_right_wrist": true,
+            "key_ring": true,
+            "folder": true
+          }
+        },
+        "WAR92_SHOT04_28MM": {
+          "uv": {
+            "lin_head": [
+              0.37298,
+              0.60517,
+              3.56288
+            ],
+            "zhou_head": [
+              0.63964,
+              0.69397,
+              4.23074
+            ],
+            "lin_right_wrist": [
+              0.43295,
+              0.45082,
+              3.80404
+            ],
+            "zhou_right_wrist": [
+              0.61533,
+              0.5252,
+              4.23379
+            ],
+            "key_ring": [
+              0.3396,
+              0.35729,
+              3.88389
+            ],
+            "folder": [
+              0.32153,
+              0.36515,
+              3.79984
+            ]
+          },
+          "in_frame": {
+            "lin_head": true,
+            "zhou_head": true,
+            "lin_right_wrist": true,
+            "zhou_right_wrist": true,
+            "key_ring": true,
+            "folder": true
+          }
+        }
+      }
+    },
+    {
+      "frame": 54,
+      "state": {
+        "frame": 54,
+        "delta_lin_x": -0.4,
+        "Lin_shoulders": {
+          "left": [
+            -0.53,
+            0.06,
+            1.29
+          ],
+          "right": [
+            -0.06,
+            0.06,
+            1.29
+          ]
+        },
+        "Lin_wrists": {
+          "left": [
+            -0.684444,
+            0.452222,
+            0.8425
+          ],
+          "right": [
+            -0.01,
+            0.05,
+            1.03
+          ]
+        },
+        "Zhou_right_shoulder": [
+          0.95,
+          -0.52,
+          1.51
+        ],
+        "Zhou_right_wrist": [
+          0.93,
+          -0.44,
+          1.17
+        ],
+        "key_delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "folder_delta": [
+          -0.0,
+          -0.0,
+          0.0
+        ],
+        "left_IK_reachable": true,
+        "right_IK_reachable": true,
+        "zhou_right_IK_reachable": true,
+        "right_arm_straight_distance_m": 0.26495,
+        "left_arm_straight_distance_m": 0.61477,
+        "zhou_arm_straight_distance_m": 0.34986,
+        "ownership": "table"
+      },
+      "eyes_on_folder": [
+        {
+          "eye": "ZHOU_LEFT_EYE",
+          "near_folder_clear_9": 9,
+          "wide_folder_clear_25": 11,
+          "near_blockers": {
+            "None": 9
+          },
+          "wide_blockers": {
+            "LIN_TORSO": 6,
+            "LIN_R_FOREARM": 8,
+            "None": 11
+          }
+        },
+        {
+          "eye": "ZHOU_RIGHT_EYE",
+          "near_folder_clear_9": 9,
+          "wide_folder_clear_25": 12,
+          "near_blockers": {
+            "None": 9
+          },
+          "wide_blockers": {
+            "LIN_TORSO": 3,
+            "LIN_R_FOREARM": 10,
+            "None": 12
+          }
+        }
+      ],
+      "prop_contact": {},
+      "mesh_collisions": {
+        "lin_right_forearm_vs_desk_BVH": 0,
+        "lin_left_forearm_vs_desk_BVH": 0,
+        "lin_right_hand_vs_desk_BVH": 0,
+        "zhou_right_forearm_vs_desk_BVH": 0,
+        "lin_vs_zhou_torso_BVH": 0,
+        "lin_right_hand_to_Zhou_hand_center_m": 1.06925,
+        "lin_right_palm_to_key_ring_center_m": 0.54832,
+        "zhou_palm_to_key_stem_center_m": 1.50794
+      },
+      "camera_projections": {}
+    },
+    {
+      "frame": 58,
+      "state": {
+        "frame": 58,
+        "delta_lin_x": -0.4,
+        "Lin_shoulders": {
+          "left": [
+            -0.53,
+            0.06,
+            1.29
+          ],
+          "right": [
+            -0.06,
+            0.06,
+            1.29
+          ]
+        },
+        "Lin_wrists": {
+          "left": [
+            -0.44,
+            0.43,
+            0.8425
+          ],
+          "right": [
+            -0.01,
+            0.05,
+            1.03
+          ]
+        },
+        "Zhou_right_shoulder": [
+          0.95,
+          -0.52,
+          1.51
+        ],
+        "Zhou_right_wrist": [
+          0.93,
+          -0.44,
+          1.17
+        ],
+        "key_delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "folder_delta": [
+          -0.0,
+          -0.0,
+          0.0
+        ],
+        "left_IK_reachable": true,
+        "right_IK_reachable": true,
+        "zhou_right_IK_reachable": true,
+        "right_arm_straight_distance_m": 0.26495,
+        "left_arm_straight_distance_m": 0.58759,
+        "zhou_arm_straight_distance_m": 0.34986,
+        "ownership": "table"
+      },
+      "eyes_on_folder": [
+        {
+          "eye": "ZHOU_LEFT_EYE",
+          "near_folder_clear_9": 9,
+          "wide_folder_clear_25": 11,
+          "near_blockers": {
+            "None": 9
+          },
+          "wide_blockers": {
+            "LIN_TORSO": 6,
+            "LIN_R_FOREARM": 8,
+            "None": 11
+          }
+        },
+        {
+          "eye": "ZHOU_RIGHT_EYE",
+          "near_folder_clear_9": 9,
+          "wide_folder_clear_25": 12,
+          "near_blockers": {
+            "None": 9
+          },
+          "wide_blockers": {
+            "LIN_TORSO": 3,
+            "LIN_R_FOREARM": 10,
+            "None": 12
+          }
+        }
+      ],
+      "prop_contact": {
+        "key_base_ring_xyz": [
+          -0.265,
+          0.45,
+          0.755
+        ],
+        "K_moved_from_approved_table_xy_before_pickup": false,
+        "folder_bottom_vs_paper_top_m": -0.0,
+        "folder_overlaps_paper_xy_m2": 0.0473,
+        "folder_key_mesh_intersection_count": 0
+      },
+      "mesh_collisions": {
+        "lin_right_forearm_vs_desk_BVH": 0,
+        "lin_left_forearm_vs_desk_BVH": 0,
+        "lin_right_hand_vs_desk_BVH": 0,
+        "zhou_right_forearm_vs_desk_BVH": 0,
+        "lin_vs_zhou_torso_BVH": 0,
+        "lin_right_hand_to_Zhou_hand_center_m": 1.06925,
+        "lin_right_palm_to_key_ring_center_m": 0.54832,
+        "zhou_palm_to_key_stem_center_m": 1.50794
+      },
+      "camera_projections": {}
+    },
+    {
+      "frame": 60,
+      "state": {
+        "frame": 60,
+        "delta_lin_x": -0.4,
+        "Lin_shoulders": {
+          "left": [
+            -0.53,
+            0.06,
+            1.29
+          ],
+          "right": [
+            -0.06,
+            0.06,
+            1.29
+          ]
+        },
+        "Lin_wrists": {
+          "left": [
+            -0.466,
+            0.4196,
+            0.86538
+          ],
+          "right": [
+            -0.01,
+            0.05,
+            1.03
+          ]
+        },
+        "Zhou_right_shoulder": [
+          0.95,
+          -0.52,
+          1.51
+        ],
+        "Zhou_right_wrist": [
+          0.93,
+          -0.44,
+          1.17
+        ],
+        "key_delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "folder_delta": [
+          -0.026,
+          -0.0104,
+          0.02288
+        ],
+        "left_IK_reachable": true,
+        "right_IK_reachable": true,
+        "zhou_right_IK_reachable": true,
+        "right_arm_straight_distance_m": 0.26495,
+        "left_arm_straight_distance_m": 0.5601,
+        "zhou_arm_straight_distance_m": 0.34986,
+        "ownership": "table"
+      },
+      "eyes_on_folder": [
+        {
+          "eye": "ZHOU_LEFT_EYE",
+          "near_folder_clear_9": 8,
+          "wide_folder_clear_25": 8,
+          "near_blockers": {
+            "LIN_R_FOREARM": 1,
+            "None": 8
+          },
+          "wide_blockers": {
+            "LIN_TORSO": 7,
+            "LIN_R_FOREARM": 10,
+            "None": 8
+          }
+        },
+        {
+          "eye": "ZHOU_RIGHT_EYE",
+          "near_folder_clear_9": 9,
+          "wide_folder_clear_25": 9,
+          "near_blockers": {
+            "None": 9
+          },
+          "wide_blockers": {
+            "LIN_TORSO": 6,
+            "LIN_R_FOREARM": 10,
+            "None": 9
+          }
+        }
+      ],
+      "prop_contact": {},
+      "mesh_collisions": {
+        "lin_right_forearm_vs_desk_BVH": 0,
+        "lin_left_forearm_vs_desk_BVH": 0,
+        "lin_right_hand_vs_desk_BVH": 0,
+        "zhou_right_forearm_vs_desk_BVH": 0,
+        "lin_vs_zhou_torso_BVH": 0,
+        "lin_right_hand_to_Zhou_hand_center_m": 1.06925,
+        "lin_right_palm_to_key_ring_center_m": 0.54832,
+        "zhou_palm_to_key_stem_center_m": 1.50794
+      },
+      "camera_projections": {}
+    },
+    {
+      "frame": 64,
+      "state": {
+        "frame": 64,
+        "delta_lin_x": -0.4,
+        "Lin_shoulders": {
+          "left": [
+            -0.53,
+            0.06,
+            1.29
+          ],
+          "right": [
+            -0.06,
+            0.06,
+            1.29
+          ]
+        },
+        "Lin_wrists": {
+          "left": [
+            -0.602,
+            0.3652,
+            0.98506
+          ],
+          "right": [
+            -0.01,
+            0.05,
+            1.03
+          ]
+        },
+        "Zhou_right_shoulder": [
+          0.95,
+          -0.52,
+          1.51
+        ],
+        "Zhou_right_wrist": [
+          0.93,
+          -0.44,
+          1.17
+        ],
+        "key_delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "folder_delta": [
+          -0.162,
+          -0.0648,
+          0.14256
+        ],
+        "left_IK_reachable": true,
+        "right_IK_reachable": true,
+        "zhou_right_IK_reachable": true,
+        "right_arm_straight_distance_m": 0.26495,
+        "left_arm_straight_distance_m": 0.4374,
+        "zhou_arm_straight_distance_m": 0.34986,
+        "ownership": "table"
+      },
+      "eyes_on_folder": [
+        {
+          "eye": "ZHOU_LEFT_EYE",
+          "near_folder_clear_9": 0,
+          "wide_folder_clear_25": 3,
+          "near_blockers": {
+            "LIN_R_FOREARM": 9
+          },
+          "wide_blockers": {
+            "LIN_TORSO": 18,
+            "LIN_R_UPPER": 1,
+            "None": 3,
+            "LIN_R_FOREARM": 3
+          }
+        },
+        {
+          "eye": "ZHOU_RIGHT_EYE",
+          "near_folder_clear_9": 0,
+          "wide_folder_clear_25": 2,
+          "near_blockers": {
+            "LIN_R_FOREARM": 9
+          },
+          "wide_blockers": {
+            "LIN_TORSO": 16,
+            "LIN_R_UPPER": 3,
+            "None": 2,
+            "LIN_R_FOREARM": 4
+          }
+        }
+      ],
+      "prop_contact": {
+        "key_base_ring_xyz": [
+          -0.265,
+          0.45,
+          0.755
+        ],
+        "K_moved_from_approved_table_xy_before_pickup": false,
+        "folder_bottom_vs_paper_top_m": 0.14256,
+        "folder_overlaps_paper_xy_m2": 0.066712,
+        "folder_key_mesh_intersection_count": 0
+      },
+      "mesh_collisions": {
+        "lin_right_forearm_vs_desk_BVH": 0,
+        "lin_left_forearm_vs_desk_BVH": 0,
+        "lin_right_hand_vs_desk_BVH": 0,
+        "zhou_right_forearm_vs_desk_BVH": 0,
+        "lin_vs_zhou_torso_BVH": 0,
+        "lin_right_hand_to_Zhou_hand_center_m": 1.06925,
+        "lin_right_palm_to_key_ring_center_m": 0.54832,
+        "zhou_palm_to_key_stem_center_m": 1.50794
+      },
+      "camera_projections": {}
+    },
+    {
+      "frame": 68,
+      "state": {
+        "frame": 68,
+        "delta_lin_x": -0.4,
+        "Lin_shoulders": {
+          "left": [
+            -0.53,
+            0.06,
+            1.29
+          ],
+          "right": [
+            -0.06,
+            0.06,
+            1.29
+          ]
+        },
+        "Lin_wrists": {
+          "left": [
+            -0.69,
+            0.33,
+            1.0625
+          ],
+          "right": [
+            -0.01,
+            0.05,
+            1.03
+          ]
+        },
+        "Zhou_right_shoulder": [
+          0.95,
+          -0.52,
+          1.51
+        ],
+        "Zhou_right_wrist": [
+          0.93,
+          -0.44,
+          1.17
+        ],
+        "key_delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "folder_delta": [
+          -0.25,
+          -0.1,
+          0.22
+        ],
+        "left_IK_reachable": true,
+        "right_IK_reachable": true,
+        "zhou_right_IK_reachable": true,
+        "right_arm_straight_distance_m": 0.26495,
+        "left_arm_straight_distance_m": 0.38763,
+        "zhou_arm_straight_distance_m": 0.34986,
+        "ownership": "table"
+      },
+      "eyes_on_folder": [],
+      "prop_contact": {
+        "key_base_ring_xyz": [
+          -0.265,
+          0.45,
+          0.755
+        ],
+        "K_moved_from_approved_table_xy_before_pickup": false,
+        "folder_bottom_vs_paper_top_m": 0.22,
+        "folder_overlaps_paper_xy_m2": 0.0513,
+        "folder_key_mesh_intersection_count": 0
+      },
+      "mesh_collisions": {
+        "lin_right_forearm_vs_desk_BVH": 0,
+        "lin_left_forearm_vs_desk_BVH": 0,
+        "lin_right_hand_vs_desk_BVH": 0,
+        "zhou_right_forearm_vs_desk_BVH": 0,
+        "lin_vs_zhou_torso_BVH": 0,
+        "lin_right_hand_to_Zhou_hand_center_m": 1.06925,
+        "lin_right_palm_to_key_ring_center_m": 0.54832,
+        "zhou_palm_to_key_stem_center_m": 1.50794
+      },
+      "camera_projections": {
+        "WAR92_SHOT03_32MM": {
+          "uv": {
+            "lin_head": [
+              0.37386,
+              0.65363,
+              3.32685
+            ],
+            "zhou_head": [
+              0.70989,
+              0.75617,
+              3.89218
+            ],
+            "lin_right_wrist": [
+              0.44843,
+              0.462,
+              3.5499
+            ],
+            "zhou_right_wrist": [
+              0.67783,
+              0.54704,
+              3.90679
+            ],
+            "key_ring": [
+              0.33633,
+              0.35134,
+              3.66555
+            ],
+            "folder": [
+              0.27352,
+              0.43352,
+              3.30003
+            ]
+          },
+          "in_frame": {
+            "lin_head": true,
+            "zhou_head": true,
+            "lin_right_wrist": true,
+            "zhou_right_wrist": true,
+            "key_ring": true,
+            "folder": true
+          }
+        },
+        "WAR92_SHOT04_28MM": {
+          "uv": {
+            "lin_head": [
+              0.37298,
+              0.60517,
+              3.56288
+            ],
+            "zhou_head": [
+              0.63964,
+              0.69397,
+              4.23074
+            ],
+            "lin_right_wrist": [
+              0.43295,
+              0.45082,
+              3.80404
+            ],
+            "zhou_right_wrist": [
+              0.61533,
+              0.5252,
+              4.23379
+            ],
+            "key_ring": [
+              0.3396,
+              0.35729,
+              3.88389
+            ],
+            "folder": [
+              0.29117,
+              0.42288,
+              3.50758
+            ]
+          },
+          "in_frame": {
+            "lin_head": true,
+            "zhou_head": true,
+            "lin_right_wrist": true,
+            "zhou_right_wrist": true,
+            "key_ring": true,
+            "folder": true
+          }
+        }
+      }
+    },
+    {
+      "frame": 72,
+      "state": {
+        "frame": 72,
+        "delta_lin_x": -0.4,
+        "Lin_shoulders": {
+          "left": [
+            -0.53,
+            0.06,
+            1.29
+          ],
+          "right": [
+            -0.06,
+            0.06,
+            1.29
+          ]
+        },
+        "Lin_wrists": {
+          "left": [
+            -0.69,
+            0.33,
+            1.0625
+          ],
+          "right": [
+            -0.01,
+            0.05,
+            1.03
+          ]
+        },
+        "Zhou_right_shoulder": [
+          0.95,
+          -0.52,
+          1.51
+        ],
+        "Zhou_right_wrist": [
+          0.93,
+          -0.44,
+          1.17
+        ],
+        "key_delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "folder_delta": [
+          -0.25,
+          -0.1,
+          0.22
+        ],
+        "left_IK_reachable": true,
+        "right_IK_reachable": true,
+        "zhou_right_IK_reachable": true,
+        "right_arm_straight_distance_m": 0.26495,
+        "left_arm_straight_distance_m": 0.38763,
+        "zhou_arm_straight_distance_m": 0.34986,
+        "ownership": "table"
+      },
+      "eyes_on_folder": [],
+      "prop_contact": {
+        "key_base_ring_xyz": [
+          -0.265,
+          0.45,
+          0.755
+        ],
+        "K_moved_from_approved_table_xy_before_pickup": false,
+        "folder_bottom_vs_paper_top_m": 0.22,
+        "folder_overlaps_paper_xy_m2": 0.0513,
+        "folder_key_mesh_intersection_count": 0
+      },
+      "mesh_collisions": {
+        "lin_right_forearm_vs_desk_BVH": 0,
+        "lin_left_forearm_vs_desk_BVH": 0,
+        "lin_right_hand_vs_desk_BVH": 0,
+        "zhou_right_forearm_vs_desk_BVH": 0,
+        "lin_vs_zhou_torso_BVH": 0,
+        "lin_right_hand_to_Zhou_hand_center_m": 1.06925,
+        "lin_right_palm_to_key_ring_center_m": 0.54832,
+        "zhou_palm_to_key_stem_center_m": 1.50794
+      },
+      "camera_projections": {
+        "WAR92_SHOT03_32MM": {
+          "uv": {
+            "lin_head": [
+              0.37386,
+              0.65363,
+              3.32685
+            ],
+            "zhou_head": [
+              0.70989,
+              0.75617,
+              3.89218
+            ],
+            "lin_right_wrist": [
+              0.44843,
+              0.462,
+              3.5499
+            ],
+            "zhou_right_wrist": [
+              0.67783,
+              0.54704,
+              3.90679
+            ],
+            "key_ring": [
+              0.33633,
+              0.35134,
+              3.66555
+            ],
+            "folder": [
+              0.27352,
+              0.43352,
+              3.30003
+            ]
+          },
+          "in_frame": {
+            "lin_head": true,
+            "zhou_head": true,
+            "lin_right_wrist": true,
+            "zhou_right_wrist": true,
+            "key_ring": true,
+            "folder": true
+          }
+        },
+        "WAR92_SHOT04_28MM": {
+          "uv": {
+            "lin_head": [
+              0.37298,
+              0.60517,
+              3.56288
+            ],
+            "zhou_head": [
+              0.63964,
+              0.69397,
+              4.23074
+            ],
+            "lin_right_wrist": [
+              0.43295,
+              0.45082,
+              3.80404
+            ],
+            "zhou_right_wrist": [
+              0.61533,
+              0.5252,
+              4.23379
+            ],
+            "key_ring": [
+              0.3396,
+              0.35729,
+              3.88389
+            ],
+            "folder": [
+              0.29117,
+              0.42288,
+              3.50758
+            ]
+          },
+          "in_frame": {
+            "lin_head": true,
+            "zhou_head": true,
+            "lin_right_wrist": true,
+            "zhou_right_wrist": true,
+            "key_ring": true,
+            "folder": true
+          }
+        }
+      }
+    },
+    {
+      "frame": 73,
+      "state": {
+        "frame": 73,
+        "delta_lin_x": -0.4,
+        "Lin_shoulders": {
+          "left": [
+            -0.53,
+            0.06,
+            1.29
+          ],
+          "right": [
+            -0.06,
+            0.06,
+            1.29
+          ]
+        },
+        "Lin_wrists": {
+          "left": [
+            -0.69,
+            0.33,
+            1.0625
+          ],
+          "right": [
+            -0.042813,
+            0.1125,
+            0.993281
+          ]
+        },
+        "Zhou_right_shoulder": [
+          0.95,
+          -0.52,
+          1.51
+        ],
+        "Zhou_right_wrist": [
+          0.908086,
+          -0.428828,
+          1.171719
+        ],
+        "key_delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "folder_delta": [
+          -0.25,
+          -0.1,
+          0.22
+        ],
+        "left_IK_reachable": true,
+        "right_IK_reachable": true,
+        "zhou_right_IK_reachable": true,
+        "right_arm_straight_distance_m": 0.30182,
+        "left_arm_straight_distance_m": 0.38763,
+        "zhou_arm_straight_distance_m": 0.35285,
+        "ownership": "table"
+      },
+      "eyes_on_folder": [],
+      "prop_contact": {},
+      "mesh_collisions": {
+        "lin_right_forearm_vs_desk_BVH": 0,
+        "lin_left_forearm_vs_desk_BVH": 0,
+        "lin_right_hand_vs_desk_BVH": 0,
+        "zhou_right_forearm_vs_desk_BVH": 0,
+        "lin_vs_zhou_torso_BVH": 0,
+        "lin_right_hand_to_Zhou_hand_center_m": 1.10864,
+        "lin_right_palm_to_key_ring_center_m": 0.4691,
+        "zhou_palm_to_key_stem_center_m": 1.48523
+      },
+      "camera_projections": {}
+    },
+    {
+      "frame": 76,
+      "state": {
+        "frame": 76,
+        "delta_lin_x": -0.4,
+        "Lin_shoulders": {
+          "left": [
+            -0.53,
+            0.06,
+            1.29
+          ],
+          "right": [
+            -0.06,
+            0.06,
+            1.29
+          ]
+        },
+        "Lin_wrists": {
+          "left": [
+            -0.69,
+            0.33,
+            1.0625
+          ],
+          "right": [
+            -0.22,
+            0.45,
+            0.795
+          ]
+        },
+        "Zhou_right_shoulder": [
+          0.95,
+          -0.52,
+          1.51
+        ],
+        "Zhou_right_wrist": [
+          0.675,
+          -0.31,
+          1.19
+        ],
+        "key_delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "folder_delta": [
+          -0.25,
+          -0.1,
+          0.22
+        ],
+        "left_IK_reachable": true,
+        "right_IK_reachable": true,
+        "zhou_right_IK_reachable": true,
+        "right_arm_straight_distance_m": 0.65017,
+        "left_arm_straight_distance_m": 0.38763,
+        "zhou_arm_straight_distance_m": 0.4713,
+        "ownership": "table"
+      },
+      "eyes_on_folder": [],
+      "prop_contact": {
+        "key_base_ring_xyz": [
+          -0.265,
+          0.45,
+          0.755
+        ],
+        "K_moved_from_approved_table_xy_before_pickup": false,
+        "folder_bottom_vs_paper_top_m": 0.22,
+        "folder_overlaps_paper_xy_m2": 0.0513,
+        "folder_key_mesh_intersection_count": 0
+      },
+      "mesh_collisions": {
+        "lin_right_forearm_vs_desk_BVH": 0,
+        "lin_left_forearm_vs_desk_BVH": 0,
+        "lin_right_hand_vs_desk_BVH": 0,
+        "zhou_right_forearm_vs_desk_BVH": 0,
+        "lin_vs_zhou_torso_BVH": 0,
+        "lin_right_hand_to_Zhou_hand_center_m": 1.23881,
+        "lin_right_palm_to_key_ring_center_m": 0.06021,
+        "zhou_palm_to_key_stem_center_m": 1.24821
+      },
+      "camera_projections": {
+        "WAR92_SHOT03_32MM": {
+          "uv": {
+            "lin_head": [
+              0.37386,
+              0.65363,
+              3.32685
+            ],
+            "zhou_head": [
+              0.70989,
+              0.75617,
+              3.89218
+            ],
+            "lin_right_wrist": [
+              0.34464,
+              0.3717,
+              3.69237
+            ],
+            "zhou_right_wrist": [
+              0.62072,
+              0.54928,
+              3.79851
+            ],
+            "key_ring": [
+              0.33633,
+              0.35134,
+              3.66555
+            ],
+            "folder": [
+              0.27352,
+              0.43352,
+              3.30003
+            ]
+          },
+          "in_frame": {
+            "lin_head": true,
+            "zhou_head": true,
+            "lin_right_wrist": true,
+            "zhou_right_wrist": true,
+            "key_ring": true,
+            "folder": true
+          }
+        },
+        "WAR92_SHOT04_28MM": {
+          "uv": {
+            "lin_head": [
+              0.37298,
+              0.60517,
+              3.56288
+            ],
+            "zhou_head": [
+              0.63964,
+              0.69397,
+              4.23074
+            ],
+            "lin_right_wrist": [
+              0.34616,
+              0.37436,
+              3.91295
+            ],
+            "zhou_right_wrist": [
+              0.57025,
+              0.52575,
+              4.10608
+            ],
+            "key_ring": [
+              0.3396,
+              0.35729,
+              3.88389
+            ],
+            "folder": [
+              0.29117,
+              0.42288,
+              3.50758
+            ]
+          },
+          "in_frame": {
+            "lin_head": true,
+            "zhou_head": true,
+            "lin_right_wrist": true,
+            "zhou_right_wrist": true,
+            "key_ring": true,
+            "folder": true
+          }
+        }
+      }
+    },
+    {
+      "frame": 77,
+      "state": {
+        "frame": 77,
+        "delta_lin_x": -0.4,
+        "Lin_shoulders": {
+          "left": [
+            -0.53,
+            0.06,
+            1.29
+          ],
+          "right": [
+            -0.06,
+            0.06,
+            1.29
+          ]
+        },
+        "Lin_wrists": {
+          "left": [
+            -0.69,
+            0.33,
+            1.0625
+          ],
+          "right": [
+            -0.172593,
+            0.39963,
+            0.827222
+          ]
+        },
+        "Zhou_right_shoulder": [
+          0.95,
+          -0.52,
+          1.51
+        ],
+        "Zhou_right_wrist": [
+          0.581367,
+          -0.262266,
+          1.197344
+        ],
+        "key_delta": [
+          0.047407,
+          -0.05037,
+          0.032222
+        ],
+        "folder_delta": [
+          -0.25,
+          -0.1,
+          0.22
+        ],
+        "left_IK_reachable": true,
+        "right_IK_reachable": true,
+        "zhou_right_IK_reachable": true,
+        "right_arm_straight_distance_m": 0.58497,
+        "left_arm_straight_distance_m": 0.38763,
+        "zhou_arm_straight_distance_m": 0.54779,
+        "ownership": "Lin-right-held"
+      },
+      "eyes_on_folder": [],
+      "prop_contact": {
+        "key_base_ring_xyz": [
+          -0.217593,
+          0.39963,
+          0.787222
+        ],
+        "K_moved_from_approved_table_xy_before_pickup": false,
+        "folder_bottom_vs_paper_top_m": 0.22,
+        "folder_overlaps_paper_xy_m2": 0.0513,
+        "folder_key_mesh_intersection_count": 0
+      },
+      "mesh_collisions": {
+        "lin_right_forearm_vs_desk_BVH": 0,
+        "lin_left_forearm_vs_desk_BVH": 0,
+        "lin_right_hand_vs_desk_BVH": 0,
+        "zhou_right_forearm_vs_desk_BVH": 0,
+        "lin_vs_zhou_torso_BVH": 0,
+        "lin_right_hand_to_Zhou_hand_center_m": 1.06937,
+        "lin_right_palm_to_key_ring_center_m": 0.06021,
+        "zhou_palm_to_key_stem_center_m": 1.08008
+      },
+      "camera_projections": {}
+    },
+    {
+      "frame": 80,
+      "state": {
+        "frame": 80,
+        "delta_lin_x": -0.4,
+        "Lin_shoulders": {
+          "left": [
+            -0.53,
+            0.06,
+            1.29
+          ],
+          "right": [
+            -0.06,
+            0.06,
+            1.29
+          ]
+        },
+        "Lin_wrists": {
+          "left": [
+            -0.69,
+            0.33,
+            1.0625
+          ],
+          "right": [
+            0.254074,
+            -0.053704,
+            1.117222
+          ]
+        },
+        "Zhou_right_shoulder": [
+          0.95,
+          -0.52,
+          1.51
+        ],
+        "Zhou_right_wrist": [
+          0.42,
+          -0.18,
+          1.21
+        ],
+        "key_delta": [
+          0.474074,
+          -0.503704,
+          0.322222
+        ],
+        "folder_delta": [
+          -0.25,
+          -0.1,
+          0.22
+        ],
+        "left_IK_reachable": true,
+        "right_IK_reachable": true,
+        "zhou_right_IK_reachable": true,
+        "right_arm_straight_distance_m": 0.37606,
+        "left_arm_straight_distance_m": 0.38763,
+        "zhou_arm_straight_distance_m": 0.6975,
+        "ownership": "Lin-right-held"
+      },
+      "eyes_on_folder": [],
+      "prop_contact": {},
+      "mesh_collisions": {
+        "lin_right_forearm_vs_desk_BVH": 0,
+        "lin_left_forearm_vs_desk_BVH": 0,
+        "lin_right_hand_vs_desk_BVH": 0,
+        "zhou_right_forearm_vs_desk_BVH": 0,
+        "lin_vs_zhou_torso_BVH": 0,
+        "lin_right_hand_to_Zhou_hand_center_m": 0.22823,
+        "lin_right_palm_to_key_ring_center_m": 0.06021,
+        "zhou_palm_to_key_stem_center_m": 0.24377
+      },
+      "camera_projections": {}
+    },
+    {
+      "frame": 82,
+      "state": {
+        "frame": 82,
+        "delta_lin_x": -0.4,
+        "Lin_shoulders": {
+          "left": [
+            -0.53,
+            0.06,
+            1.29
+          ],
+          "right": [
+            -0.06,
+            0.06,
+            1.29
+          ]
+        },
+        "Lin_wrists": {
+          "left": [
+            -0.69,
+            0.33,
+            1.0625
+          ],
+          "right": [
+            0.42,
+            -0.23,
+            1.23
+          ]
+        },
+        "Zhou_right_shoulder": [
+          0.95,
+          -0.52,
+          1.51
+        ],
+        "Zhou_right_wrist": [
+          0.42,
+          -0.18,
+          1.21
+        ],
+        "key_delta": [
+          0.64,
+          -0.68,
+          0.435
+        ],
+        "folder_delta": [
+          -0.25,
+          -0.1,
+          0.22
+        ],
+        "left_IK_reachable": true,
+        "right_IK_reachable": true,
+        "zhou_right_IK_reachable": true,
+        "right_arm_straight_distance_m": 0.564,
+        "left_arm_straight_distance_m": 0.38763,
+        "zhou_arm_straight_distance_m": 0.6975,
+        "ownership": "shared-contact-during-one-transfer"
+      },
+      "eyes_on_folder": [],
+      "prop_contact": {
+        "key_base_ring_xyz": [
+          0.375,
+          -0.23,
+          1.19
+        ],
+        "K_moved_from_approved_table_xy_before_pickup": false,
+        "folder_bottom_vs_paper_top_m": 0.22,
+        "folder_overlaps_paper_xy_m2": 0.0513,
+        "folder_key_mesh_intersection_count": 0
+      },
+      "mesh_collisions": {
+        "lin_right_forearm_vs_desk_BVH": 0,
+        "lin_left_forearm_vs_desk_BVH": 0,
+        "lin_right_hand_vs_desk_BVH": 0,
+        "zhou_right_forearm_vs_desk_BVH": 0,
+        "lin_vs_zhou_torso_BVH": 0,
+        "lin_right_hand_to_Zhou_hand_center_m": 0.05385,
+        "lin_right_palm_to_key_ring_center_m": 0.06021,
+        "zhou_palm_to_key_stem_center_m": 0.05456
+      },
+      "camera_projections": {
+        "WAR92_SHOT03_32MM": {
+          "uv": {
+            "lin_head": [
+              0.37386,
+              0.65363,
+              3.32685
+            ],
+            "zhou_head": [
+              0.70989,
+              0.75617,
+              3.89218
+            ],
+            "lin_right_wrist": [
+              0.57001,
+              0.55834,
+              3.65447
+            ],
+            "zhou_right_wrist": [
+              0.56027,
+              0.55165,
+              3.69022
+            ],
+            "key_ring": [
+              0.56327,
+              0.53915,
+              3.62765
+            ],
+            "folder": [
+              0.27352,
+              0.43352,
+              3.30003
+            ]
+          },
+          "in_frame": {
+            "lin_head": true,
+            "zhou_head": true,
+            "lin_right_wrist": true,
+            "zhou_right_wrist": true,
+            "key_ring": true,
+            "folder": true
+          }
+        },
+        "WAR92_SHOT04_28MM": {
+          "uv": {
+            "lin_head": [
+              0.37298,
+              0.60517,
+              3.56288
+            ],
+            "zhou_head": [
+              0.63964,
+              0.69397,
+              4.23074
+            ],
+            "lin_right_wrist": [
+              0.53035,
+              0.53176,
+              3.94555
+            ],
+            "zhou_right_wrist": [
+              0.52228,
+              0.52633,
+              3.97838
+            ],
+            "key_ring": [
+              0.52522,
+              0.516,
+              3.9165
+            ],
+            "folder": [
+              0.29117,
+              0.42288,
+              3.50758
+            ]
+          },
+          "in_frame": {
+            "lin_head": true,
+            "zhou_head": true,
+            "lin_right_wrist": true,
+            "zhou_right_wrist": true,
+            "key_ring": true,
+            "folder": true
+          }
+        }
+      }
+    },
+    {
+      "frame": 84,
+      "state": {
+        "frame": 84,
+        "delta_lin_x": -0.4,
+        "Lin_shoulders": {
+          "left": [
+            -0.53,
+            0.06,
+            1.29
+          ],
+          "right": [
+            -0.06,
+            0.06,
+            1.29
+          ]
+        },
+        "Lin_wrists": {
+          "left": [
+            -0.69,
+            0.33,
+            1.0625
+          ],
+          "right": [
+            0.42,
+            -0.23,
+            1.23
+          ]
+        },
+        "Zhou_right_shoulder": [
+          0.95,
+          -0.52,
+          1.51
+        ],
+        "Zhou_right_wrist": [
+          0.42,
+          -0.18,
+          1.21
+        ],
+        "key_delta": [
+          0.64,
+          -0.68,
+          0.435
+        ],
+        "folder_delta": [
+          -0.25,
+          -0.1,
+          0.22
+        ],
+        "left_IK_reachable": true,
+        "right_IK_reachable": true,
+        "zhou_right_IK_reachable": true,
+        "right_arm_straight_distance_m": 0.564,
+        "left_arm_straight_distance_m": 0.38763,
+        "zhou_arm_straight_distance_m": 0.6975,
+        "ownership": "shared-contact-during-one-transfer"
+      },
+      "eyes_on_folder": [],
+      "prop_contact": {
+        "key_base_ring_xyz": [
+          0.375,
+          -0.23,
+          1.19
+        ],
+        "K_moved_from_approved_table_xy_before_pickup": false,
+        "folder_bottom_vs_paper_top_m": 0.22,
+        "folder_overlaps_paper_xy_m2": 0.0513,
+        "folder_key_mesh_intersection_count": 0
+      },
+      "mesh_collisions": {
+        "lin_right_forearm_vs_desk_BVH": 0,
+        "lin_left_forearm_vs_desk_BVH": 0,
+        "lin_right_hand_vs_desk_BVH": 0,
+        "zhou_right_forearm_vs_desk_BVH": 0,
+        "lin_vs_zhou_torso_BVH": 0,
+        "lin_right_hand_to_Zhou_hand_center_m": 0.05385,
+        "lin_right_palm_to_key_ring_center_m": 0.06021,
+        "zhou_palm_to_key_stem_center_m": 0.05456
+      },
+      "camera_projections": {}
+    },
+    {
+      "frame": 86,
+      "state": {
+        "frame": 86,
+        "delta_lin_x": -0.4,
+        "Lin_shoulders": {
+          "left": [
+            -0.53,
+            0.06,
+            1.29
+          ],
+          "right": [
+            -0.06,
+            0.06,
+            1.29
+          ]
+        },
+        "Lin_wrists": {
+          "left": [
+            -0.69,
+            0.33,
+            1.0625
+          ],
+          "right": [
+            0.42,
+            -0.23,
+            1.23
+          ]
+        },
+        "Zhou_right_shoulder": [
+          0.95,
+          -0.52,
+          1.51
+        ],
+        "Zhou_right_wrist": [
+          0.42,
+          -0.18,
+          1.21
+        ],
+        "key_delta": [
+          0.64,
+          -0.68,
+          0.435
+        ],
+        "folder_delta": [
+          -0.25,
+          -0.1,
+          0.22
+        ],
+        "left_IK_reachable": true,
+        "right_IK_reachable": true,
+        "zhou_right_IK_reachable": true,
+        "right_arm_straight_distance_m": 0.564,
+        "left_arm_straight_distance_m": 0.38763,
+        "zhou_arm_straight_distance_m": 0.6975,
+        "ownership": "Zhou-right-held"
+      },
+      "eyes_on_folder": [],
+      "prop_contact": {
+        "key_base_ring_xyz": [
+          0.375,
+          -0.23,
+          1.19
+        ],
+        "K_moved_from_approved_table_xy_before_pickup": false,
+        "folder_bottom_vs_paper_top_m": 0.22,
+        "folder_overlaps_paper_xy_m2": 0.0513,
+        "folder_key_mesh_intersection_count": 0
+      },
+      "mesh_collisions": {
+        "lin_right_forearm_vs_desk_BVH": 0,
+        "lin_left_forearm_vs_desk_BVH": 0,
+        "lin_right_hand_vs_desk_BVH": 0,
+        "zhou_right_forearm_vs_desk_BVH": 0,
+        "lin_vs_zhou_torso_BVH": 0,
+        "lin_right_hand_to_Zhou_hand_center_m": 0.05385,
+        "lin_right_palm_to_key_ring_center_m": 0.06021,
+        "zhou_palm_to_key_stem_center_m": 0.05456
+      },
+      "camera_projections": {
+        "WAR92_SHOT03_32MM": {
+          "uv": {
+            "lin_head": [
+              0.37386,
+              0.65363,
+              3.32685
+            ],
+            "zhou_head": [
+              0.70989,
+              0.75617,
+              3.89218
+            ],
+            "lin_right_wrist": [
+              0.57001,
+              0.55834,
+              3.65447
+            ],
+            "zhou_right_wrist": [
+              0.56027,
+              0.55165,
+              3.69022
+            ],
+            "key_ring": [
+              0.56327,
+              0.53915,
+              3.62765
+            ],
+            "folder": [
+              0.27352,
+              0.43352,
+              3.30003
+            ]
+          },
+          "in_frame": {
+            "lin_head": true,
+            "zhou_head": true,
+            "lin_right_wrist": true,
+            "zhou_right_wrist": true,
+            "key_ring": true,
+            "folder": true
+          }
+        },
+        "WAR92_SHOT04_28MM": {
+          "uv": {
+            "lin_head": [
+              0.37298,
+              0.60517,
+              3.56288
+            ],
+            "zhou_head": [
+              0.63964,
+              0.69397,
+              4.23074
+            ],
+            "lin_right_wrist": [
+              0.53035,
+              0.53176,
+              3.94555
+            ],
+            "zhou_right_wrist": [
+              0.52228,
+              0.52633,
+              3.97838
+            ],
+            "key_ring": [
+              0.52522,
+              0.516,
+              3.9165
+            ],
+            "folder": [
+              0.29117,
+              0.42288,
+              3.50758
+            ]
+          },
+          "in_frame": {
+            "lin_head": true,
+            "zhou_head": true,
+            "lin_right_wrist": true,
+            "zhou_right_wrist": true,
+            "key_ring": true,
+            "folder": true
+          }
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "state": {
+        "frame": 90,
+        "delta_lin_x": -0.4,
+        "Lin_shoulders": {
+          "left": [
+            -0.53,
+            0.06,
+            1.29
+          ],
+          "right": [
+            -0.06,
+            0.06,
+            1.29
+          ]
+        },
+        "Lin_wrists": {
+          "left": [
+            -0.69,
+            0.33,
+            1.0625
+          ],
+          "right": [
+            0.2,
+            -0.16,
+            1.175
+          ]
+        },
+        "Zhou_right_shoulder": [
+          1.09,
+          -0.645,
+          1.51
+        ],
+        "Zhou_right_wrist": [
+          0.725,
+          -0.3975,
+          1.2
+        ],
+        "key_delta": [
+          0.945,
+          -0.8975,
+          0.425
+        ],
+        "folder_delta": [
+          -0.25,
+          -0.1,
+          0.22
+        ],
+        "left_IK_reachable": true,
+        "right_IK_reachable": true,
+        "zhou_right_IK_reachable": true,
+        "right_arm_straight_distance_m": 0.35948,
+        "left_arm_straight_distance_m": 0.38763,
+        "zhou_arm_straight_distance_m": 0.53906,
+        "ownership": "Zhou-right-held"
+      },
+      "eyes_on_folder": [],
+      "prop_contact": {},
+      "mesh_collisions": {
+        "lin_right_forearm_vs_desk_BVH": 0,
+        "lin_left_forearm_vs_desk_BVH": 0,
+        "lin_right_hand_vs_desk_BVH": 0,
+        "zhou_right_forearm_vs_desk_BVH": 0,
+        "lin_vs_zhou_torso_BVH": 0,
+        "lin_right_hand_to_Zhou_hand_center_m": 0.57676,
+        "lin_right_palm_to_key_ring_center_m": 0.55954,
+        "zhou_palm_to_key_stem_center_m": 0.05456
+      },
+      "camera_projections": {}
+    },
+    {
+      "frame": 94,
+      "state": {
+        "frame": 94,
+        "delta_lin_x": -0.4,
+        "Lin_shoulders": {
+          "left": [
+            -0.53,
+            0.06,
+            1.29
+          ],
+          "right": [
+            -0.06,
+            0.06,
+            1.29
+          ]
+        },
+        "Lin_wrists": {
+          "left": [
+            -0.69,
+            0.33,
+            1.0625
+          ],
+          "right": [
+            -0.02,
+            -0.09,
+            1.12
+          ]
+        },
+        "Zhou_right_shoulder": [
+          1.23,
+          -0.77,
+          1.51
+        ],
+        "Zhou_right_wrist": [
+          1.17,
+          -0.74,
+          1.19
+        ],
+        "key_delta": [
+          1.39,
+          -1.24,
+          0.415
+        ],
+        "folder_delta": [
+          -0.25,
+          -0.1,
+          0.22
+        ],
+        "left_IK_reachable": true,
+        "right_IK_reachable": true,
+        "zhou_right_IK_reachable": true,
+        "right_arm_straight_distance_m": 0.23022,
+        "left_arm_straight_distance_m": 0.38763,
+        "zhou_arm_straight_distance_m": 0.32696,
+        "ownership": "Zhou-right-held"
+      },
+      "eyes_on_folder": [],
+      "prop_contact": {
+        "key_base_ring_xyz": [
+          1.125,
+          -0.79,
+          1.17
+        ],
+        "K_moved_from_approved_table_xy_before_pickup": false,
+        "folder_bottom_vs_paper_top_m": 0.22,
+        "folder_overlaps_paper_xy_m2": 0.0513,
+        "folder_key_mesh_intersection_count": 0
+      },
+      "mesh_collisions": {
+        "lin_right_forearm_vs_desk_BVH": 0,
+        "lin_left_forearm_vs_desk_BVH": 0,
+        "lin_right_hand_vs_desk_BVH": 0,
+        "zhou_right_forearm_vs_desk_BVH": 0,
+        "lin_vs_zhou_torso_BVH": 0,
+        "lin_right_hand_to_Zhou_hand_center_m": 1.35776,
+        "lin_right_palm_to_key_ring_center_m": 1.34295,
+        "zhou_palm_to_key_stem_center_m": 0.05456
+      },
+      "camera_projections": {
+        "WAR92_SHOT03_32MM": {
+          "uv": {
+            "lin_head": [
+              0.37386,
+              0.65363,
+              3.32685
+            ],
+            "zhou_head": [
+              0.79154,
+              0.75626,
+              3.93784
+            ],
+            "lin_right_wrist": [
+              0.47229,
+              0.494,
+              3.43675
+            ],
+            "zhou_right_wrist": [
+              0.76651,
+              0.55418,
+              3.88699
+            ],
+            "key_ring": [
+              0.77274,
+              0.54236,
+              3.82441
+            ],
+            "folder": [
+              0.27352,
+              0.43352,
+              3.30003
+            ]
+          },
+          "in_frame": {
+            "lin_head": true,
+            "zhou_head": true,
+            "lin_right_wrist": true,
+            "zhou_right_wrist": true,
+            "key_ring": true,
+            "folder": true
+          }
+        },
+        "WAR92_SHOT04_28MM": {
+          "uv": {
+            "lin_head": [
+              0.37298,
+              0.60517,
+              3.56288
+            ],
+            "zhou_head": [
+              0.70376,
+              0.69453,
+              4.30395
+            ],
+            "lin_right_wrist": [
+              0.45334,
+              0.47705,
+              3.69873
+            ],
+            "zhou_right_wrist": [
+              0.68549,
+              0.53222,
+              4.24259
+            ],
+            "key_ring": [
+              0.69066,
+              0.52264,
+              4.18071
+            ],
+            "folder": [
+              0.29117,
+              0.42288,
+              3.50758
+            ]
+          },
+          "in_frame": {
+            "lin_head": true,
+            "zhou_head": true,
+            "lin_right_wrist": true,
+            "zhou_right_wrist": true,
+            "key_ring": true,
+            "folder": true
+          }
+        }
+      }
+    }
+  ],
+  "post_baked_replay": {
+    "40": {
+      "lin_head": [
+        0.1,
+        0.15,
+        1.47
+      ],
+      "lin_right": [
+        0.42,
+        0.12,
+        0.79
+      ],
+      "zhou_right": [
+        1.0,
+        -0.52,
+        1.2
+      ],
+      "ring": [
+        -0.265,
+        0.45,
+        0.755
+      ],
+      "folder": [
+        -0.37,
+        0.46,
+        0.7985
+      ]
+    },
+    "52": {
+      "lin_head": [
+        -0.3,
+        0.15,
+        1.47
+      ],
+      "lin_right": [
+        -0.01,
+        0.05,
+        1.03
+      ],
+      "zhou_right": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "ring": [
+        -0.265,
+        0.45,
+        0.755
+      ],
+      "folder": [
+        -0.37,
+        0.46,
+        0.7985
+      ]
+    },
+    "68": {
+      "lin_head": [
+        -0.3,
+        0.15,
+        1.47
+      ],
+      "lin_right": [
+        -0.01,
+        0.05,
+        1.03
+      ],
+      "zhou_right": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "ring": [
+        -0.265,
+        0.45,
+        0.755
+      ],
+      "folder": [
+        -0.62,
+        0.36,
+        1.0185
+      ]
+    },
+    "72": {
+      "lin_head": [
+        -0.3,
+        0.15,
+        1.47
+      ],
+      "lin_right": [
+        -0.01,
+        0.05,
+        1.03
+      ],
+      "zhou_right": [
+        0.93,
+        -0.44,
+        1.17
+      ],
+      "ring": [
+        -0.265,
+        0.45,
+        0.755
+      ],
+      "folder": [
+        -0.62,
+        0.36,
+        1.0185
+      ]
+    },
+    "76": {
+      "lin_head": [
+        -0.3,
+        0.15,
+        1.47
+      ],
+      "lin_right": [
+        -0.22,
+        0.45,
+        0.795
+      ],
+      "zhou_right": [
+        0.675,
+        -0.31,
+        1.19
+      ],
+      "ring": [
+        -0.265,
+        0.45,
+        0.755
+      ],
+      "folder": [
+        -0.62,
+        0.36,
+        1.0185
+      ]
+    },
+    "82": {
+      "lin_head": [
+        -0.3,
+        0.15,
+        1.47
+      ],
+      "lin_right": [
+        0.42,
+        -0.23,
+        1.23
+      ],
+      "zhou_right": [
+        0.42,
+        -0.18,
+        1.21
+      ],
+      "ring": [
+        0.375,
+        -0.23,
+        1.19
+      ],
+      "folder": [
+        -0.62,
+        0.36,
+        1.0185
+      ]
+    },
+    "86": {
+      "lin_head": [
+        -0.3,
+        0.15,
+        1.47
+      ],
+      "lin_right": [
+        0.42,
+        -0.23,
+        1.23
+      ],
+      "zhou_right": [
+        0.42,
+        -0.18,
+        1.21
+      ],
+      "ring": [
+        0.375,
+        -0.23,
+        1.19
+      ],
+      "folder": [
+        -0.62,
+        0.36,
+        1.0185
+      ]
+    },
+    "94": {
+      "lin_head": [
+        -0.3,
+        0.15,
+        1.47
+      ],
+      "lin_right": [
+        -0.02,
+        -0.09,
+        1.12
+      ],
+      "zhou_right": [
+        1.17,
+        -0.74,
+        1.19
+      ],
+      "ring": [
+        1.125,
+        -0.79,
+        1.17
+      ],
+      "folder": [
+        -0.62,
+        0.36,
+        1.0185
+      ]
+    }
+  },
+  "limitations": [
+    "This Blender model slides actor mesh during side step, no independent gait/footfall or biomechanics.",
+    "Old body/arm meshes are primitives; a feasible shoulder-wrist IK+BVH tabletop check is not realistic acting.",
+    "New Zhou right hand and arm are placeholder spheres/cylinders because frozen source has no Zhou hands.",
+    "Frames are ordinal geometry proxy events, not actual video timing, shot cuts or a full H3 output.",
+    "A camera pixel projection and eye ray cast do not prove character gaze, attention or human audience comprehension.",
+    "Every sample belongs to the derived proxy, not the new WAR-90 four-shot real production assets."
+  ]
+}

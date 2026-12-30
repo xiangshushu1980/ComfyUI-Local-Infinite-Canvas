@@ -1,0 +1,57 @@
+{
+  "step": "R1a",
+  "sample": "f1 YOLO table mask (frozen WAR-121)",
+  "upstreamRevision": "d5b6e67d7610473d532f4a866fe4009806732e43",
+  "playcanvasVersion": "2.19.0",
+  "face": "Blender Z-up -> PlayCanvas Y-up via entity Euler X=-90°",
+  "cameraFrame": 1,
+  "sourceMask": "/mnt/i/BlenderAssets/Incoming/WAR121-second-round-20261123/yolo_table_0001_inst03.png",
+  "sourceMaskPixels": 14031,
+  "frameMaskSize": [
+    960,
+    540
+  ],
+  "cameraFovXRad": 1.3714590072631836,
+  "derivedFovYDeg": 49.42635311494791,
+  "actualUpstreamFunctions": [
+    "SplatGrid.fromSplatEntity",
+    "capture.projectWorldPoint",
+    "liftMask"
+  ],
+  "worldBounds": {
+    "min": [
+      -4.351125717163086,
+      -0.6844085454940796,
+      -3.1949503421783447
+    ],
+    "max": [
+      6.699885845184326,
+      2.9249727725982666,
+      3.0652003288269043
+    ]
+  },
+  "gaussianCount": 500000,
+  "gridCellSize": 0.25,
+  "gridCells": 19872,
+  "gridBuildMs": 39.9,
+  "frameProjectionCheckedPoints": 1471,
+  "maxProjectionResidualPx": 0.000233,
+  "meanProjectionResidualPx": 0.000167,
+  "selectedGaussianCount": 6194,
+  "liftMs": 16.49,
+  "selectedCentroidPlayCanvasXYZ": [
+    0.6421981977393084,
+    0.6107740792198924,
+    1.9079711453776842
+  ],
+  "selectedCentroidBlenderXYZ": [
+    0.6421981977393084,
+    -1.9079711453776842,
+    0.6107740792198924
+  ],
+  "centroidRelativeToR2TableM": 0.6235956351772302,
+  "status": "single-view upstream CPU lift worked; instance identity, occlusion, 3D shape/Collider and browser rendering unverified",
+  "gpuUsed": false,
+  "segmentationModelExecuted": false,
+  "sourceFilesModified": false
+}

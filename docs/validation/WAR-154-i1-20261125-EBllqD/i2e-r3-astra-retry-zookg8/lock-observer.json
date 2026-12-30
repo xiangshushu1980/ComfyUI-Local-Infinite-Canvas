@@ -1,0 +1,329 @@
+{
+  "q-race-refresh1": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-xqtu8ra1/overlap",
+      "refresh"
+    ],
+    "rc": 0,
+    "bytes": 841,
+    "out": {
+      "status": "COMPLETE",
+      "generation": 1,
+      "created": 1795607526.139246,
+      "last_complete": 1795607526.139246,
+      "attempt": null,
+      "changes": {
+        "added": 1,
+        "removed": 0,
+        "updated": 0
+      },
+      "counts": {
+        "tracked_clean": 0,
+        "tracked_modified": 0,
+        "untracked": 1,
+        "ignored": 0,
+        "UNREADABLE": 0,
+        "symlink": 0
+      },
+      "roots": [
+        {
+          "root": "/tmp/war154-i2e-probes-xqtu8ra1/overlap",
+          "head": "9bb7eba0ce7faa1926744128f80b3651a17c20d2",
+          "branch": "refs/heads/main",
+          "state": "AVAILABLE"
+        }
+      ],
+      "errors": [],
+      "error": null,
+      "unavailable_trees": [],
+      "nested_repositories": [],
+      "symlinks": [],
+      "lexical": {
+        "status": "COMPLETE",
+        "documents": 1,
+        "stale_sources": 0,
+        "collection": "pdocs_f5177df64ec08f3e",
+        "qmd_version": "qmd 2.9.0 (aa247d0)"
+      }
+    },
+    "stdout": "{\n  \"status\": \"COMPLETE\",\n  \"generation\": 1,\n  \"created\": 1795607526.139246,\n  \"last_complete\": 1795607526.139246,\n  \"attempt\": null,\n  \"changes\": {\n    \"added\": 1,\n    \"removed\": 0,\n    \"updated\": 0\n  },\n  \"counts\": {\n    \"tracked_clean\": 0,\n    \"tracked_modified\": 0,\n    \"untracked\": 1,\n    \"ignored\": 0,\n    \"UNREADABLE\": 0,\n    \"symlink\": 0\n  },\n  \"roots\": [\n    {\n      \"root\": \"/tmp/war154-i2e-probes-xqtu8ra1/overlap\",\n      \"head\": \"9bb7eba0ce7faa1926744128f80b3651a17c20d2\",\n      \"branch\": \"refs/heads/main\",\n      \"state\": \"AVAILABLE\"\n    }\n  ],\n  \"errors\": [],\n  \"error\": null,\n  \"unavailable_trees\": [],\n  \"nested_repositories\": [],\n  \"symlinks\": [],\n  \"lexical\": {\n    \"status\": \"COMPLETE\",\n    \"documents\": 1,\n    \"stale_sources\": 0,\n    \"collection\": \"pdocs_f5177df64ec08f3e\",\n    \"qmd_version\": \"qmd 2.9.0 (aa247d0)\"\n  }\n}\n",
+    "stderr": ""
+  },
+  "q-race-before": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-xqtu8ra1/overlap",
+      "search",
+      "--mode",
+      "lexical",
+      "--query",
+      "racebeacon"
+    ],
+    "rc": 0,
+    "bytes": 952,
+    "out": {
+      "status": "FOUND",
+      "generation": 1,
+      "scope": [
+        "docs"
+      ],
+      "limit": 5,
+      "page": 0,
+      "offset": 0,
+      "total": 1,
+      "stale_sources": 0,
+      "candidate_limit": 100,
+      "candidate_results_truncated": false,
+      "has_more": false,
+      "next_offset": null,
+      "source_offset": 0,
+      "results": [
+        {
+          "doc_id": "40bb47cfb1619f43",
+          "sha256": "40bb47cfb1619f43671f4741bee6d108eefe7be9fa8cb0c9c552eab41a781270",
+          "sources": [
+            {
+              "source_id": "b723f836fce7b35c1622583a",
+              "root": "/tmp/war154-i2e-probes-xqtu8ra1/overlap",
+              "path": "docs/before.md",
+              "line": 1,
+              "line_approximate": true
+            }
+          ],
+          "source_count": 1,
+          "line": 1,
+          "line_approximate": true,
+          "snippet": "1: @@ -1,2 @@ (0 before, 0 after)\n2: racebeacon\n3: ",
+          "score": 0,
+          "ambiguous_path_version": false,
+          "sources_omitted": 0,
+          "source_next_offset": null
+        }
+      ]
+    },
+    "stdout": "{\n  \"status\": \"FOUND\",\n  \"generation\": 1,\n  \"scope\": [\n    \"docs\"\n  ],\n  \"limit\": 5,\n  \"page\": 0,\n  \"offset\": 0,\n  \"total\": 1,\n  \"stale_sources\": 0,\n  \"candidate_limit\": 100,\n  \"candidate_results_truncated\": false,\n  \"has_more\": false,\n  \"next_offset\": null,\n  \"source_offset\": 0,\n  \"results\": [\n    {\n      \"doc_id\": \"40bb47cfb1619f43\",\n      \"sha256\": \"40bb47cfb1619f43671f4741bee6d108eefe7be9fa8cb0c9c552eab41a781270\",\n      \"sources\": [\n        {\n          \"source_id\": \"b723f836fce7b35c1622583a\",\n          \"root\": \"/tmp/war154-i2e-probes-xqtu8ra1/overlap\",\n          \"path\": \"docs/before.md\",\n          \"line\": 1,\n          \"line_approximate\": true\n        }\n      ],\n      \"source_count\": 1,\n      \"line\": 1,\n      \"line_approximate\": true,\n      \"snippet\": \"1: @@ -1,2 @@ (0 before, 0 after)\\n2: racebeacon\\n3: \",\n      \"score\": 0,\n      \"ambiguous_path_version\": false,\n      \"sources_omitted\": 0,\n      \"source_next_offset\": null\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  "q-race-scheduling": {
+    "active_reader": true,
+    "active_writer": true,
+    "published_generation": 2,
+    "qmd_lock_held": true
+  },
+  "q-race-exact-during": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-xqtu8ra1/overlap",
+      "search",
+      "--query",
+      "racebeacon"
+    ],
+    "rc": 0,
+    "bytes": 829,
+    "out": {
+      "status": "FOUND",
+      "stale_sources": 0,
+      "generation": 2,
+      "generation_time": 1795607527.2252762,
+      "scope": [
+        "docs"
+      ],
+      "coverage": [
+        "docs"
+      ],
+      "limit": 5,
+      "page": 0,
+      "offset": 0,
+      "total": 1,
+      "has_more": false,
+      "next_offset": null,
+      "source_offset": 0,
+      "results": [
+        {
+          "doc_id": "40bb47cfb1619f43",
+          "sha256": "40bb47cfb1619f43671f4741bee6d108eefe7be9fa8cb0c9c552eab41a781270",
+          "sources": [
+            {
+              "source_id": "4c5d4c1d33818151df919d02",
+              "root": "/tmp/war154-i2e-probes-xqtu8ra1/overlap",
+              "path": "docs/after.md",
+              "line": 1
+            }
+          ],
+          "source_count": 1,
+          "line": 1,
+          "snippet": "racebeacon",
+          "ambiguous_path_version": false,
+          "sources_omitted": 0,
+          "source_next_offset": null
+        }
+      ]
+    },
+    "stdout": "{\n  \"status\": \"FOUND\",\n  \"stale_sources\": 0,\n  \"generation\": 2,\n  \"generation_time\": 1795607527.2252762,\n  \"scope\": [\n    \"docs\"\n  ],\n  \"coverage\": [\n    \"docs\"\n  ],\n  \"limit\": 5,\n  \"page\": 0,\n  \"offset\": 0,\n  \"total\": 1,\n  \"has_more\": false,\n  \"next_offset\": null,\n  \"source_offset\": 0,\n  \"results\": [\n    {\n      \"doc_id\": \"40bb47cfb1619f43\",\n      \"sha256\": \"40bb47cfb1619f43671f4741bee6d108eefe7be9fa8cb0c9c552eab41a781270\",\n      \"sources\": [\n        {\n          \"source_id\": \"4c5d4c1d33818151df919d02\",\n          \"root\": \"/tmp/war154-i2e-probes-xqtu8ra1/overlap\",\n          \"path\": \"docs/after.md\",\n          \"line\": 1\n        }\n      ],\n      \"source_count\": 1,\n      \"line\": 1,\n      \"snippet\": \"racebeacon\",\n      \"ambiguous_path_version\": false,\n      \"sources_omitted\": 0,\n      \"source_next_offset\": null\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  "kernel-before-release": {
+    "qmd_lock_inode": 1728996,
+    "reader_pid": 76,
+    "writer_pid": 86,
+    "locks": [
+      "20: FLOCK  ADVISORY  READ 76 08:30:1728996 0 EOF",
+      "20: -> FLOCK  ADVISORY  WRITE 86 08:30:1728996 0 EOF"
+    ],
+    "writer_wchan": "locks_lock_inode_wait",
+    "writer_status": null,
+    "reader_status": null,
+    "gate_open": false,
+    "writer_fds": [
+      "/tmp/war154-i2e-probes-xqtu8ra1/cache/ba2770d3ed2dc4a1e02d7132/qmd.lock"
+    ]
+  },
+  "q-race-overlap": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-xqtu8ra1/overlap",
+      "search",
+      "--mode",
+      "lexical",
+      "--query",
+      "racebeacon"
+    ],
+    "rc": 0,
+    "bytes": 133,
+    "out": {
+      "status": "STALE",
+      "error": "snapshot advanced during lexical search; retry",
+      "generation": 1,
+      "scope": [
+        "docs"
+      ]
+    },
+    "stdout": "{\n  \"status\": \"STALE\",\n  \"error\": \"snapshot advanced during lexical search; retry\",\n  \"generation\": 1,\n  \"scope\": [\n    \"docs\"\n  ]\n}\n",
+    "stderr": ""
+  },
+  "q-race-refresh2": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-xqtu8ra1/overlap",
+      "refresh"
+    ],
+    "rc": 0,
+    "bytes": 843,
+    "out": {
+      "status": "COMPLETE",
+      "generation": 2,
+      "created": 1795607527.2252762,
+      "last_complete": 1795607527.2252762,
+      "attempt": null,
+      "changes": {
+        "added": 1,
+        "removed": 1,
+        "updated": 0
+      },
+      "counts": {
+        "tracked_clean": 0,
+        "tracked_modified": 0,
+        "untracked": 1,
+        "ignored": 0,
+        "UNREADABLE": 0,
+        "symlink": 0
+      },
+      "roots": [
+        {
+          "root": "/tmp/war154-i2e-probes-xqtu8ra1/overlap",
+          "head": "9bb7eba0ce7faa1926744128f80b3651a17c20d2",
+          "branch": "refs/heads/main",
+          "state": "AVAILABLE"
+        }
+      ],
+      "errors": [],
+      "error": null,
+      "unavailable_trees": [],
+      "nested_repositories": [],
+      "symlinks": [],
+      "lexical": {
+        "status": "COMPLETE",
+        "documents": 1,
+        "stale_sources": 0,
+        "collection": "pdocs_f5177df64ec08f3e",
+        "qmd_version": "qmd 2.9.0 (aa247d0)"
+      }
+    },
+    "stdout": "{\n  \"status\": \"COMPLETE\",\n  \"generation\": 2,\n  \"created\": 1795607527.2252762,\n  \"last_complete\": 1795607527.2252762,\n  \"attempt\": null,\n  \"changes\": {\n    \"added\": 1,\n    \"removed\": 1,\n    \"updated\": 0\n  },\n  \"counts\": {\n    \"tracked_clean\": 0,\n    \"tracked_modified\": 0,\n    \"untracked\": 1,\n    \"ignored\": 0,\n    \"UNREADABLE\": 0,\n    \"symlink\": 0\n  },\n  \"roots\": [\n    {\n      \"root\": \"/tmp/war154-i2e-probes-xqtu8ra1/overlap\",\n      \"head\": \"9bb7eba0ce7faa1926744128f80b3651a17c20d2\",\n      \"branch\": \"refs/heads/main\",\n      \"state\": \"AVAILABLE\"\n    }\n  ],\n  \"errors\": [],\n  \"error\": null,\n  \"unavailable_trees\": [],\n  \"nested_repositories\": [],\n  \"symlinks\": [],\n  \"lexical\": {\n    \"status\": \"COMPLETE\",\n    \"documents\": 1,\n    \"stale_sources\": 0,\n    \"collection\": \"pdocs_f5177df64ec08f3e\",\n    \"qmd_version\": \"qmd 2.9.0 (aa247d0)\"\n  }\n}\n",
+    "stderr": ""
+  },
+  "q-race-after": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-xqtu8ra1/overlap",
+      "search",
+      "--mode",
+      "lexical",
+      "--query",
+      "racebeacon"
+    ],
+    "rc": 0,
+    "bytes": 951,
+    "out": {
+      "status": "FOUND",
+      "generation": 2,
+      "scope": [
+        "docs"
+      ],
+      "limit": 5,
+      "page": 0,
+      "offset": 0,
+      "total": 1,
+      "stale_sources": 0,
+      "candidate_limit": 100,
+      "candidate_results_truncated": false,
+      "has_more": false,
+      "next_offset": null,
+      "source_offset": 0,
+      "results": [
+        {
+          "doc_id": "40bb47cfb1619f43",
+          "sha256": "40bb47cfb1619f43671f4741bee6d108eefe7be9fa8cb0c9c552eab41a781270",
+          "sources": [
+            {
+              "source_id": "4c5d4c1d33818151df919d02",
+              "root": "/tmp/war154-i2e-probes-xqtu8ra1/overlap",
+              "path": "docs/after.md",
+              "line": 1,
+              "line_approximate": true
+            }
+          ],
+          "source_count": 1,
+          "line": 1,
+          "line_approximate": true,
+          "snippet": "1: @@ -1,2 @@ (0 before, 0 after)\n2: racebeacon\n3: ",
+          "score": 0,
+          "ambiguous_path_version": false,
+          "sources_omitted": 0,
+          "source_next_offset": null
+        }
+      ]
+    },
+    "stdout": "{\n  \"status\": \"FOUND\",\n  \"generation\": 2,\n  \"scope\": [\n    \"docs\"\n  ],\n  \"limit\": 5,\n  \"page\": 0,\n  \"offset\": 0,\n  \"total\": 1,\n  \"stale_sources\": 0,\n  \"candidate_limit\": 100,\n  \"candidate_results_truncated\": false,\n  \"has_more\": false,\n  \"next_offset\": null,\n  \"source_offset\": 0,\n  \"results\": [\n    {\n      \"doc_id\": \"40bb47cfb1619f43\",\n      \"sha256\": \"40bb47cfb1619f43671f4741bee6d108eefe7be9fa8cb0c9c552eab41a781270\",\n      \"sources\": [\n        {\n          \"source_id\": \"4c5d4c1d33818151df919d02\",\n          \"root\": \"/tmp/war154-i2e-probes-xqtu8ra1/overlap\",\n          \"path\": \"docs/after.md\",\n          \"line\": 1,\n          \"line_approximate\": true\n        }\n      ],\n      \"source_count\": 1,\n      \"line\": 1,\n      \"line_approximate\": true,\n      \"snippet\": \"1: @@ -1,2 @@ (0 before, 0 after)\\n2: racebeacon\\n3: \",\n      \"score\": 0,\n      \"ambiguous_path_version\": false,\n      \"sources_omitted\": 0,\n      \"source_next_offset\": null\n    }\n  ]\n}\n",
+    "stderr": ""
+  }
+}

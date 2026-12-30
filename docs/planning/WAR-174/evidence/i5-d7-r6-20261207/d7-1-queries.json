@@ -1,0 +1,1644 @@
+{
+  "events": {
+    "snapshotRef": "N@1",
+    "snapshotSha": "668fd74b0d0ac3f6ce99da1c22ab112cf687e0798ec72e9e299134715e3280df",
+    "sourceRef": "S@1",
+    "sourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+    "coverage": {
+      "status": "analyzed",
+      "publishedThrough": 245,
+      "sourceLength": 245,
+      "currentSourceLength": 245,
+      "currentSourceRef": "S@1",
+      "currentSourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+      "sourceMatchesHead": true,
+      "verifiedPrefix": true,
+      "chapters": [
+        {
+          "ref": "CH1",
+          "kind": "author",
+          "range": {
+            "start": 0,
+            "end": 245
+          },
+          "reads": [
+            {
+              "start": 0,
+              "end": 245
+            }
+          ],
+          "dispositions": [
+            {
+              "start": 0,
+              "end": 8,
+              "status": "context"
+            },
+            {
+              "start": 8,
+              "end": 112,
+              "status": "analyzed"
+            },
+            {
+              "start": 112,
+              "end": 161,
+              "status": "analyzed"
+            },
+            {
+              "start": 161,
+              "end": 245,
+              "status": "analyzed"
+            }
+          ]
+        }
+      ]
+    },
+    "query": {
+      "view": "events",
+      "match": "and",
+      "eventStatus": "all",
+      "offset": 0,
+      "limit": 20
+    },
+    "total": 5,
+    "offset": 0,
+    "nextOffset": null,
+    "resultStatus": "matches",
+    "rows": [
+      {
+        "ref": {
+          "object": "EV1",
+          "version": "EV1.v1"
+        },
+        "scene": {
+          "object": "SC3",
+          "version": "SC3.v1"
+        },
+        "text": "广播通知末班车取消。",
+        "kind": "fact",
+        "status": "occurred",
+        "occurred": true,
+        "evidence": [
+          {
+            "quote": "车站广播通知末班车取消。",
+            "start": 164,
+            "end": 176
+          }
+        ],
+        "participants": [
+          {
+            "mention": {
+              "object": "SC3",
+              "version": "SC3.v1",
+              "key": "m2"
+            },
+            "role": "通知者",
+            "surface": "车站广播"
+          }
+        ]
+      },
+      {
+        "ref": {
+          "object": "EV2",
+          "version": "EV2.v1"
+        },
+        "scene": {
+          "object": "SC3",
+          "version": "SC3.v1"
+        },
+        "text": "江澄把怀表收进口袋。",
+        "kind": "fact",
+        "status": "occurred",
+        "occurred": true,
+        "evidence": [
+          {
+            "quote": "江澄把表收进口袋",
+            "start": 176,
+            "end": 184
+          }
+        ],
+        "participants": [
+          {
+            "mention": {
+              "object": "SC3",
+              "version": "SC3.v1",
+              "key": "m1"
+            },
+            "role": "收表者",
+            "surface": "江澄"
+          },
+          {
+            "mention": {
+              "object": "SC3",
+              "version": "SC3.v1",
+              "key": "m6"
+            },
+            "role": "被收起物",
+            "surface": "表"
+          }
+        ]
+      },
+      {
+        "ref": {
+          "object": "EV3",
+          "version": "EV3.v1"
+        },
+        "scene": {
+          "object": "SC3",
+          "version": "SC3.v1"
+        },
+        "text": "电话响起。",
+        "kind": "fact",
+        "status": "occurred",
+        "occurred": true,
+        "evidence": [
+          {
+            "quote": "电话响了。",
+            "start": 192,
+            "end": 197
+          }
+        ],
+        "participants": [
+          {
+            "mention": {
+              "object": "SC3",
+              "version": "SC3.v1",
+              "key": "m7"
+            },
+            "role": "发声设备",
+            "surface": "电话"
+          }
+        ]
+      },
+      {
+        "ref": {
+          "object": "EV4",
+          "version": "EV4.v1"
+        },
+        "scene": {
+          "object": "SC3",
+          "version": "SC3.v1"
+        },
+        "text": "陌生女人来电并提出有条件的警告。",
+        "kind": "fact",
+        "status": "occurred",
+        "occurred": true,
+        "evidence": [
+          {
+            "quote": "陌生女人说：“如果玻璃房亮灯，别把表交给站长。”",
+            "start": 197,
+            "end": 221
+          }
+        ],
+        "participants": [
+          {
+            "mention": {
+              "object": "SC3",
+              "version": "SC3.v1",
+              "key": "m3"
+            },
+            "role": "说话者",
+            "surface": "陌生女人"
+          }
+        ]
+      },
+      {
+        "ref": {
+          "object": "EV5",
+          "version": "EV5.v1"
+        },
+        "scene": {
+          "object": "SC3",
+          "version": "SC3.v1"
+        },
+        "text": "江澄望见站台尽头的玻璃房当时黑着。",
+        "kind": "fact",
+        "status": "occurred",
+        "occurred": true,
+        "evidence": [
+          {
+            "quote": "江澄望向站台尽头，玻璃房里黑着。",
+            "start": 228,
+            "end": 244
+          }
+        ],
+        "participants": [
+          {
+            "mention": {
+              "object": "SC3",
+              "version": "SC3.v1",
+              "key": "m1"
+            },
+            "role": "感知者",
+            "surface": "江澄"
+          },
+          {
+            "mention": {
+              "object": "SC3",
+              "version": "SC3.v1",
+              "key": "m5"
+            },
+            "role": "被观察处",
+            "surface": "玻璃房"
+          }
+        ]
+      }
+    ]
+  },
+  "claims": {
+    "snapshotRef": "N@1",
+    "snapshotSha": "668fd74b0d0ac3f6ce99da1c22ab112cf687e0798ec72e9e299134715e3280df",
+    "sourceRef": "S@1",
+    "sourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+    "coverage": {
+      "status": "analyzed",
+      "publishedThrough": 245,
+      "sourceLength": 245,
+      "currentSourceLength": 245,
+      "currentSourceRef": "S@1",
+      "currentSourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+      "sourceMatchesHead": true,
+      "verifiedPrefix": true,
+      "chapters": [
+        {
+          "ref": "CH1",
+          "kind": "author",
+          "range": {
+            "start": 0,
+            "end": 245
+          },
+          "reads": [
+            {
+              "start": 0,
+              "end": 245
+            }
+          ],
+          "dispositions": [
+            {
+              "start": 0,
+              "end": 8,
+              "status": "context"
+            },
+            {
+              "start": 8,
+              "end": 112,
+              "status": "analyzed"
+            },
+            {
+              "start": 112,
+              "end": 161,
+              "status": "analyzed"
+            },
+            {
+              "start": 161,
+              "end": 245,
+              "status": "analyzed"
+            }
+          ]
+        }
+      ]
+    },
+    "query": {
+      "view": "claims",
+      "match": "and",
+      "eventStatus": "all",
+      "offset": 0,
+      "limit": 20
+    },
+    "total": 3,
+    "offset": 0,
+    "nextOffset": null,
+    "resultStatus": "matches",
+    "rows": [
+      {
+        "key": "c1",
+        "evidence": [
+          {
+            "quote": "车站广播通知末班车取消。",
+            "start": 164,
+            "end": 176
+          }
+        ],
+        "proposition": "末班车取消",
+        "attribution": "车站广播",
+        "mode": "assertion",
+        "polarity": "affirm",
+        "truthStatus": "asserted",
+        "ref": {
+          "object": "EV1",
+          "version": "EV1.v1",
+          "key": "c1"
+        },
+        "event": {
+          "ref": {
+            "object": "EV1",
+            "version": "EV1.v1"
+          },
+          "scene": {
+            "object": "SC3",
+            "version": "SC3.v1"
+          },
+          "text": "广播通知末班车取消。",
+          "kind": "fact",
+          "status": "occurred",
+          "occurred": true,
+          "evidence": [
+            {
+              "quote": "车站广播通知末班车取消。",
+              "start": 164,
+              "end": 176
+            }
+          ],
+          "participants": [
+            {
+              "mention": {
+                "object": "SC3",
+                "version": "SC3.v1",
+                "key": "m2"
+              },
+              "role": "通知者",
+              "surface": "车站广播"
+            }
+          ]
+        },
+        "contentTime": null,
+        "speechTimes": [
+          {
+            "key": "t1",
+            "evidence": [
+              {
+                "quote": "傍晚，车站广播通知末班车取消。",
+                "start": 161,
+                "end": 176
+              }
+            ],
+            "expression": "傍晚",
+            "status": "relative"
+          }
+        ]
+      },
+      {
+        "key": "c1",
+        "evidence": [
+          {
+            "quote": "如果玻璃房亮灯，别把表交给站长。",
+            "start": 204,
+            "end": 220
+          }
+        ],
+        "proposition": "玻璃房亮灯时不要把表交给站长",
+        "attribution": "陌生女人",
+        "mode": "condition",
+        "polarity": "affirm",
+        "truthStatus": "asserted",
+        "ref": {
+          "object": "EV4",
+          "version": "EV4.v1",
+          "key": "c1"
+        },
+        "event": {
+          "ref": {
+            "object": "EV4",
+            "version": "EV4.v1"
+          },
+          "scene": {
+            "object": "SC3",
+            "version": "SC3.v1"
+          },
+          "text": "陌生女人来电并提出有条件的警告。",
+          "kind": "fact",
+          "status": "occurred",
+          "occurred": true,
+          "evidence": [
+            {
+              "quote": "陌生女人说：“如果玻璃房亮灯，别把表交给站长。”",
+              "start": 197,
+              "end": 221
+            }
+          ],
+          "participants": [
+            {
+              "mention": {
+                "object": "SC3",
+                "version": "SC3.v1",
+                "key": "m3"
+              },
+              "role": "说话者",
+              "surface": "陌生女人"
+            }
+          ]
+        },
+        "contentTime": null,
+        "speechTimes": []
+      },
+      {
+        "key": "c1",
+        "evidence": [
+          {
+            "quote": "玻璃房里黑着。",
+            "start": 237,
+            "end": 244
+          }
+        ],
+        "proposition": "玻璃房里没有亮灯",
+        "attribution": "叙述",
+        "mode": "observation",
+        "polarity": "affirm",
+        "truthStatus": "text-supported",
+        "ref": {
+          "object": "EV5",
+          "version": "EV5.v1",
+          "key": "c1"
+        },
+        "event": {
+          "ref": {
+            "object": "EV5",
+            "version": "EV5.v1"
+          },
+          "scene": {
+            "object": "SC3",
+            "version": "SC3.v1"
+          },
+          "text": "江澄望见站台尽头的玻璃房当时黑着。",
+          "kind": "fact",
+          "status": "occurred",
+          "occurred": true,
+          "evidence": [
+            {
+              "quote": "江澄望向站台尽头，玻璃房里黑着。",
+              "start": 228,
+              "end": 244
+            }
+          ],
+          "participants": [
+            {
+              "mention": {
+                "object": "SC3",
+                "version": "SC3.v1",
+                "key": "m1"
+              },
+              "role": "感知者",
+              "surface": "江澄"
+            },
+            {
+              "mention": {
+                "object": "SC3",
+                "version": "SC3.v1",
+                "key": "m5"
+              },
+              "role": "被观察处",
+              "surface": "玻璃房"
+            }
+          ]
+        },
+        "contentTime": null,
+        "speechTimes": []
+      }
+    ]
+  },
+  "mentions": {
+    "snapshotRef": "N@1",
+    "snapshotSha": "668fd74b0d0ac3f6ce99da1c22ab112cf687e0798ec72e9e299134715e3280df",
+    "sourceRef": "S@1",
+    "sourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+    "coverage": {
+      "status": "analyzed",
+      "publishedThrough": 245,
+      "sourceLength": 245,
+      "currentSourceLength": 245,
+      "currentSourceRef": "S@1",
+      "currentSourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+      "sourceMatchesHead": true,
+      "verifiedPrefix": true,
+      "chapters": [
+        {
+          "ref": "CH1",
+          "kind": "author",
+          "range": {
+            "start": 0,
+            "end": 245
+          },
+          "reads": [
+            {
+              "start": 0,
+              "end": 245
+            }
+          ],
+          "dispositions": [
+            {
+              "start": 0,
+              "end": 8,
+              "status": "context"
+            },
+            {
+              "start": 8,
+              "end": 112,
+              "status": "analyzed"
+            },
+            {
+              "start": 112,
+              "end": 161,
+              "status": "analyzed"
+            },
+            {
+              "start": 161,
+              "end": 245,
+              "status": "analyzed"
+            }
+          ]
+        }
+      ]
+    },
+    "query": {
+      "view": "mentions",
+      "match": "and",
+      "eventStatus": "all",
+      "offset": 0,
+      "limit": 20
+    },
+    "total": 19,
+    "offset": 0,
+    "nextOffset": null,
+    "resultStatus": "matches",
+    "rows": [
+      {
+        "key": "m1",
+        "evidence": [
+          {
+            "quote": "修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。",
+            "start": 25,
+            "end": 50
+          }
+        ],
+        "surface": "江宁",
+        "category": "person",
+        "role": "修表匠、江澄的哥哥",
+        "ref": {
+          "object": "SC1",
+          "version": "SC1.v1",
+          "key": "m1"
+        }
+      },
+      {
+        "key": "m2",
+        "evidence": [
+          {
+            "quote": "修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。",
+            "start": 25,
+            "end": 50
+          }
+        ],
+        "surface": "江澄",
+        "category": "person",
+        "role": "江宁的妹妹",
+        "ref": {
+          "object": "SC1",
+          "version": "SC1.v1",
+          "key": "m2"
+        }
+      },
+      {
+        "key": "m3",
+        "evidence": [
+          {
+            "quote": "表盖里面夹着一张没有日期的车票。",
+            "start": 50,
+            "end": 66
+          }
+        ],
+        "surface": "怀表",
+        "category": "object",
+        "ref": {
+          "object": "SC1",
+          "version": "SC1.v1",
+          "key": "m3"
+        }
+      },
+      {
+        "key": "m4",
+        "evidence": [
+          {
+            "quote": "表盖里面夹着一张没有日期的车票。",
+            "start": 50,
+            "end": 66
+          }
+        ],
+        "surface": "车票",
+        "category": "object",
+        "ref": {
+          "object": "SC1",
+          "version": "SC1.v1",
+          "key": "m4"
+        }
+      },
+      {
+        "key": "m5",
+        "evidence": [
+          {
+            "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣。",
+            "start": 70,
+            "end": 89
+          }
+        ],
+        "surface": "有人（身份不明）",
+        "category": "person",
+        "role": "江宁转述的塞票者",
+        "ref": {
+          "object": "SC1",
+          "version": "SC1.v1",
+          "key": "m5"
+        }
+      },
+      {
+        "key": "m6",
+        "evidence": [
+          {
+            "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣。",
+            "start": 70,
+            "end": 89
+          }
+        ],
+        "surface": "门缝",
+        "category": "place",
+        "ref": {
+          "object": "SC1",
+          "version": "SC1.v1",
+          "key": "m6"
+        }
+      },
+      {
+        "key": "m7",
+        "evidence": [
+          {
+            "quote": "江澄没看见那个人，只看见票根上有半枚红印。",
+            "start": 90,
+            "end": 111
+          }
+        ],
+        "surface": "票根上的半枚红印",
+        "category": "object",
+        "ref": {
+          "object": "SC1",
+          "version": "SC1.v1",
+          "key": "m7"
+        }
+      },
+      {
+        "key": "m1",
+        "evidence": [
+          {
+            "quote": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。",
+            "start": 112,
+            "end": 134
+          }
+        ],
+        "surface": "江澄",
+        "category": "person",
+        "ref": {
+          "object": "SC2",
+          "version": "SC2.v1",
+          "key": "m1"
+        }
+      },
+      {
+        "key": "m2",
+        "evidence": [
+          {
+            "quote": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。",
+            "start": 112,
+            "end": 134
+          }
+        ],
+        "surface": "父亲",
+        "category": "person",
+        "role": "江澄的父亲",
+        "ref": {
+          "object": "SC2",
+          "version": "SC2.v1",
+          "key": "m2"
+        }
+      },
+      {
+        "key": "m3",
+        "evidence": [
+          {
+            "quote": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。",
+            "start": 112,
+            "end": 134
+          }
+        ],
+        "surface": "父亲的怀表",
+        "category": "object",
+        "ref": {
+          "object": "SC2",
+          "version": "SC2.v1",
+          "key": "m3"
+        }
+      },
+      {
+        "key": "m4",
+        "evidence": [
+          {
+            "quote": "江澄曾在旧车站见过父亲的怀表。",
+            "start": 119,
+            "end": 134
+          }
+        ],
+        "surface": "旧车站",
+        "category": "place",
+        "ref": {
+          "object": "SC2",
+          "version": "SC2.v1",
+          "key": "m4"
+        }
+      },
+      {
+        "key": "m5",
+        "evidence": [
+          {
+            "quote": "眼前的是同一只。",
+            "start": 152,
+            "end": 160
+          }
+        ],
+        "surface": "眼前的怀表",
+        "category": "object",
+        "ref": {
+          "object": "SC2",
+          "version": "SC2.v1",
+          "key": "m5"
+        }
+      },
+      {
+        "key": "m1",
+        "evidence": [
+          {
+            "quote": "江澄把表收进口袋，正准备离开时，电话响了。",
+            "start": 176,
+            "end": 197
+          }
+        ],
+        "surface": "江澄",
+        "category": "person",
+        "ref": {
+          "object": "SC3",
+          "version": "SC3.v1",
+          "key": "m1"
+        }
+      },
+      {
+        "key": "m2",
+        "evidence": [
+          {
+            "quote": "车站广播通知末班车取消。",
+            "start": 164,
+            "end": 176
+          }
+        ],
+        "surface": "车站广播",
+        "category": "other",
+        "role": "发布末班车取消通知",
+        "ref": {
+          "object": "SC3",
+          "version": "SC3.v1",
+          "key": "m2"
+        }
+      },
+      {
+        "key": "m3",
+        "evidence": [
+          {
+            "quote": "陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。",
+            "start": 197,
+            "end": 228
+          }
+        ],
+        "surface": "陌生女人",
+        "category": "person",
+        "role": "来电者",
+        "ref": {
+          "object": "SC3",
+          "version": "SC3.v1",
+          "key": "m3"
+        }
+      },
+      {
+        "key": "m4",
+        "evidence": [
+          {
+            "quote": "别把表交给站长。",
+            "start": 212,
+            "end": 220
+          }
+        ],
+        "surface": "站长",
+        "category": "person",
+        "ref": {
+          "object": "SC3",
+          "version": "SC3.v1",
+          "key": "m4"
+        }
+      },
+      {
+        "key": "m5",
+        "evidence": [
+          {
+            "quote": "江澄望向站台尽头，玻璃房里黑着。",
+            "start": 228,
+            "end": 244
+          }
+        ],
+        "surface": "玻璃房",
+        "category": "place",
+        "ref": {
+          "object": "SC3",
+          "version": "SC3.v1",
+          "key": "m5"
+        }
+      },
+      {
+        "key": "m6",
+        "evidence": [
+          {
+            "quote": "江澄把表收进口袋",
+            "start": 176,
+            "end": 184
+          }
+        ],
+        "surface": "表",
+        "category": "object",
+        "ref": {
+          "object": "SC3",
+          "version": "SC3.v1",
+          "key": "m6"
+        }
+      },
+      {
+        "key": "m7",
+        "evidence": [
+          {
+            "quote": "电话响了。",
+            "start": 192,
+            "end": 197
+          }
+        ],
+        "surface": "电话",
+        "category": "object",
+        "ref": {
+          "object": "SC3",
+          "version": "SC3.v1",
+          "key": "m7"
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "snapshotRef": "N@1",
+    "snapshotSha": "668fd74b0d0ac3f6ce99da1c22ab112cf687e0798ec72e9e299134715e3280df",
+    "sourceRef": "S@1",
+    "sourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+    "coverage": {
+      "status": "analyzed",
+      "publishedThrough": 245,
+      "sourceLength": 245,
+      "currentSourceLength": 245,
+      "currentSourceRef": "S@1",
+      "currentSourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+      "sourceMatchesHead": true,
+      "verifiedPrefix": true,
+      "chapters": [
+        {
+          "ref": "CH1",
+          "kind": "author",
+          "range": {
+            "start": 0,
+            "end": 245
+          },
+          "reads": [
+            {
+              "start": 0,
+              "end": 245
+            }
+          ],
+          "dispositions": [
+            {
+              "start": 0,
+              "end": 8,
+              "status": "context"
+            },
+            {
+              "start": 8,
+              "end": 112,
+              "status": "analyzed"
+            },
+            {
+              "start": 112,
+              "end": 161,
+              "status": "analyzed"
+            },
+            {
+              "start": 161,
+              "end": 245,
+              "status": "analyzed"
+            }
+          ]
+        }
+      ]
+    },
+    "query": {
+      "view": "timeline",
+      "match": "and",
+      "eventStatus": "all",
+      "offset": 0,
+      "limit": 20
+    },
+    "total": 5,
+    "offset": 0,
+    "nextOffset": null,
+    "resultStatus": "matches",
+    "rows": [
+      {
+        "kind": "event",
+        "row": {
+          "ref": {
+            "object": "EV1",
+            "version": "EV1.v1"
+          },
+          "scene": {
+            "object": "SC3",
+            "version": "SC3.v1"
+          },
+          "text": "广播通知末班车取消。",
+          "kind": "fact",
+          "status": "occurred",
+          "occurred": true,
+          "evidence": [
+            {
+              "quote": "车站广播通知末班车取消。",
+              "start": 164,
+              "end": 176
+            }
+          ],
+          "participants": [
+            {
+              "mention": {
+                "object": "SC3",
+                "version": "SC3.v1",
+                "key": "m2"
+              },
+              "role": "通知者",
+              "surface": "车站广播"
+            }
+          ],
+          "times": [
+            {
+              "key": "t1",
+              "evidence": [
+                {
+                  "quote": "傍晚，车站广播通知末班车取消。",
+                  "start": 161,
+                  "end": 176
+                }
+              ],
+              "expression": "傍晚",
+              "status": "relative",
+              "ref": {
+                "object": "EV1",
+                "version": "EV1.v1",
+                "key": "t1"
+              },
+              "reference": null
+            }
+          ],
+          "ordering": "source_order_not_story_chronology"
+        }
+      },
+      {
+        "kind": "event",
+        "row": {
+          "ref": {
+            "object": "EV2",
+            "version": "EV2.v1"
+          },
+          "scene": {
+            "object": "SC3",
+            "version": "SC3.v1"
+          },
+          "text": "江澄把怀表收进口袋。",
+          "kind": "fact",
+          "status": "occurred",
+          "occurred": true,
+          "evidence": [
+            {
+              "quote": "江澄把表收进口袋",
+              "start": 176,
+              "end": 184
+            }
+          ],
+          "participants": [
+            {
+              "mention": {
+                "object": "SC3",
+                "version": "SC3.v1",
+                "key": "m1"
+              },
+              "role": "收表者",
+              "surface": "江澄"
+            },
+            {
+              "mention": {
+                "object": "SC3",
+                "version": "SC3.v1",
+                "key": "m6"
+              },
+              "role": "被收起物",
+              "surface": "表"
+            }
+          ],
+          "times": [],
+          "ordering": "source_order_not_story_chronology"
+        }
+      },
+      {
+        "kind": "event",
+        "row": {
+          "ref": {
+            "object": "EV3",
+            "version": "EV3.v1"
+          },
+          "scene": {
+            "object": "SC3",
+            "version": "SC3.v1"
+          },
+          "text": "电话响起。",
+          "kind": "fact",
+          "status": "occurred",
+          "occurred": true,
+          "evidence": [
+            {
+              "quote": "电话响了。",
+              "start": 192,
+              "end": 197
+            }
+          ],
+          "participants": [
+            {
+              "mention": {
+                "object": "SC3",
+                "version": "SC3.v1",
+                "key": "m7"
+              },
+              "role": "发声设备",
+              "surface": "电话"
+            }
+          ],
+          "times": [],
+          "ordering": "source_order_not_story_chronology"
+        }
+      },
+      {
+        "kind": "event",
+        "row": {
+          "ref": {
+            "object": "EV4",
+            "version": "EV4.v1"
+          },
+          "scene": {
+            "object": "SC3",
+            "version": "SC3.v1"
+          },
+          "text": "陌生女人来电并提出有条件的警告。",
+          "kind": "fact",
+          "status": "occurred",
+          "occurred": true,
+          "evidence": [
+            {
+              "quote": "陌生女人说：“如果玻璃房亮灯，别把表交给站长。”",
+              "start": 197,
+              "end": 221
+            }
+          ],
+          "participants": [
+            {
+              "mention": {
+                "object": "SC3",
+                "version": "SC3.v1",
+                "key": "m3"
+              },
+              "role": "说话者",
+              "surface": "陌生女人"
+            }
+          ],
+          "times": [],
+          "ordering": "source_order_not_story_chronology"
+        }
+      },
+      {
+        "kind": "event",
+        "row": {
+          "ref": {
+            "object": "EV5",
+            "version": "EV5.v1"
+          },
+          "scene": {
+            "object": "SC3",
+            "version": "SC3.v1"
+          },
+          "text": "江澄望见站台尽头的玻璃房当时黑着。",
+          "kind": "fact",
+          "status": "occurred",
+          "occurred": true,
+          "evidence": [
+            {
+              "quote": "江澄望向站台尽头，玻璃房里黑着。",
+              "start": 228,
+              "end": 244
+            }
+          ],
+          "participants": [
+            {
+              "mention": {
+                "object": "SC3",
+                "version": "SC3.v1",
+                "key": "m1"
+              },
+              "role": "感知者",
+              "surface": "江澄"
+            },
+            {
+              "mention": {
+                "object": "SC3",
+                "version": "SC3.v1",
+                "key": "m5"
+              },
+              "role": "被观察处",
+              "surface": "玻璃房"
+            }
+          ],
+          "times": [],
+          "ordering": "source_order_not_story_chronology"
+        }
+      }
+    ]
+  },
+  "relations": {
+    "snapshotRef": "N@1",
+    "snapshotSha": "668fd74b0d0ac3f6ce99da1c22ab112cf687e0798ec72e9e299134715e3280df",
+    "sourceRef": "S@1",
+    "sourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+    "coverage": {
+      "status": "analyzed",
+      "publishedThrough": 245,
+      "sourceLength": 245,
+      "currentSourceLength": 245,
+      "currentSourceRef": "S@1",
+      "currentSourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+      "sourceMatchesHead": true,
+      "verifiedPrefix": true,
+      "chapters": [
+        {
+          "ref": "CH1",
+          "kind": "author",
+          "range": {
+            "start": 0,
+            "end": 245
+          },
+          "reads": [
+            {
+              "start": 0,
+              "end": 245
+            }
+          ],
+          "dispositions": [
+            {
+              "start": 0,
+              "end": 8,
+              "status": "context"
+            },
+            {
+              "start": 8,
+              "end": 112,
+              "status": "analyzed"
+            },
+            {
+              "start": 112,
+              "end": 161,
+              "status": "analyzed"
+            },
+            {
+              "start": 161,
+              "end": 245,
+              "status": "analyzed"
+            }
+          ]
+        }
+      ]
+    },
+    "query": {
+      "view": "relations",
+      "match": "and",
+      "eventStatus": "all",
+      "offset": 0,
+      "limit": 20
+    },
+    "total": 0,
+    "offset": 0,
+    "nextOffset": null,
+    "resultStatus": "no_matches",
+    "rows": []
+  },
+  "reveal": {
+    "snapshotRef": "N@1",
+    "snapshotSha": "668fd74b0d0ac3f6ce99da1c22ab112cf687e0798ec72e9e299134715e3280df",
+    "sourceRef": "S@1",
+    "sourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+    "coverage": {
+      "status": "analyzed",
+      "publishedThrough": 245,
+      "sourceLength": 245,
+      "currentSourceLength": 245,
+      "currentSourceRef": "S@1",
+      "currentSourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+      "sourceMatchesHead": true,
+      "verifiedPrefix": true,
+      "chapters": [
+        {
+          "ref": "CH1",
+          "kind": "author",
+          "range": {
+            "start": 0,
+            "end": 245
+          },
+          "reads": [
+            {
+              "start": 0,
+              "end": 245
+            }
+          ],
+          "dispositions": [
+            {
+              "start": 0,
+              "end": 8,
+              "status": "context"
+            },
+            {
+              "start": 8,
+              "end": 112,
+              "status": "analyzed"
+            },
+            {
+              "start": 112,
+              "end": 161,
+              "status": "analyzed"
+            },
+            {
+              "start": 161,
+              "end": 245,
+              "status": "analyzed"
+            }
+          ]
+        }
+      ]
+    },
+    "query": {
+      "view": "reveal",
+      "match": "and",
+      "eventStatus": "all",
+      "offset": 0,
+      "limit": 20
+    },
+    "total": 1,
+    "offset": 0,
+    "nextOffset": null,
+    "resultStatus": "matches",
+    "rows": [
+      {
+        "ref": {
+          "object": "RV1",
+          "version": "RV1.v1"
+        },
+        "kind": "fact",
+        "text": "江澄从陌生女人处听到条件性警告：玻璃房亮灯时不要把表交给站长。",
+        "evidence": [
+          {
+            "quote": "陌生女人说：“如果玻璃房亮灯，别把表交给站长。”",
+            "start": 197,
+            "end": 221
+          }
+        ],
+        "scene": {
+          "object": "SC3",
+          "version": "SC3.v1"
+        },
+        "details": {
+          "information": [
+            {
+              "object": "EV4",
+              "version": "EV4.v1",
+              "key": "c1"
+            }
+          ],
+          "recipients": [
+            {
+              "object": "SC3",
+              "version": "SC3.v1",
+              "key": "m1"
+            }
+          ],
+          "mode": "new",
+          "origin": null
+        },
+        "perspectives": [
+          {
+            "key": "p1",
+            "evidence": [
+              {
+                "quote": "江澄望向站台尽头，玻璃房里黑着。",
+                "start": 228,
+                "end": 244
+              }
+            ],
+            "focalizer": {
+              "object": "SC3",
+              "key": "m1"
+            },
+            "access": "江澄望见玻璃房当时黑着。"
+          }
+        ]
+      }
+    ]
+  },
+  "gaps": {
+    "snapshotRef": "N@1",
+    "snapshotSha": "668fd74b0d0ac3f6ce99da1c22ab112cf687e0798ec72e9e299134715e3280df",
+    "sourceRef": "S@1",
+    "sourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+    "coverage": {
+      "status": "analyzed",
+      "publishedThrough": 245,
+      "sourceLength": 245,
+      "currentSourceLength": 245,
+      "currentSourceRef": "S@1",
+      "currentSourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+      "sourceMatchesHead": true,
+      "verifiedPrefix": true,
+      "chapters": [
+        {
+          "ref": "CH1",
+          "kind": "author",
+          "range": {
+            "start": 0,
+            "end": 245
+          },
+          "reads": [
+            {
+              "start": 0,
+              "end": 245
+            }
+          ],
+          "dispositions": [
+            {
+              "start": 0,
+              "end": 8,
+              "status": "context"
+            },
+            {
+              "start": 8,
+              "end": 112,
+              "status": "analyzed"
+            },
+            {
+              "start": 112,
+              "end": 161,
+              "status": "analyzed"
+            },
+            {
+              "start": 161,
+              "end": 245,
+              "status": "analyzed"
+            }
+          ]
+        }
+      ]
+    },
+    "query": {
+      "view": "gaps",
+      "match": "and",
+      "eventStatus": "all",
+      "offset": 0,
+      "limit": 20
+    },
+    "total": 1,
+    "offset": 0,
+    "nextOffset": null,
+    "resultStatus": "matches",
+    "rows": [
+      {
+        "ref": {
+          "object": "GP1",
+          "version": "GP1.v1"
+        },
+        "kind": "unknown",
+        "text": "来电陌生女人的身份及其警告依据未明。",
+        "evidence": [
+          {
+            "quote": "陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。",
+            "start": 197,
+            "end": 228
+          }
+        ],
+        "details": {
+          "type": "unknown",
+          "scope": [
+            {
+              "object": "SC3",
+              "version": "SC3.v1",
+              "key": "m3"
+            }
+          ],
+          "impact": [
+            "N"
+          ],
+          "blocking": false,
+          "status": "open"
+        }
+      }
+    ]
+  },
+  "documents": {
+    "snapshotRef": "N@1",
+    "snapshotSha": "668fd74b0d0ac3f6ce99da1c22ab112cf687e0798ec72e9e299134715e3280df",
+    "sourceRef": "S@1",
+    "sourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+    "coverage": {
+      "status": "analyzed",
+      "publishedThrough": 245,
+      "sourceLength": 245,
+      "currentSourceLength": 245,
+      "currentSourceRef": "S@1",
+      "currentSourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+      "sourceMatchesHead": true,
+      "verifiedPrefix": true,
+      "chapters": [
+        {
+          "ref": "CH1",
+          "kind": "author",
+          "range": {
+            "start": 0,
+            "end": 245
+          },
+          "reads": [
+            {
+              "start": 0,
+              "end": 245
+            }
+          ],
+          "dispositions": [
+            {
+              "start": 0,
+              "end": 8,
+              "status": "context"
+            },
+            {
+              "start": 8,
+              "end": 112,
+              "status": "analyzed"
+            },
+            {
+              "start": 112,
+              "end": 161,
+              "status": "analyzed"
+            },
+            {
+              "start": 161,
+              "end": 245,
+              "status": "analyzed"
+            }
+          ]
+        }
+      ]
+    },
+    "query": {
+      "view": "documents",
+      "match": "and",
+      "eventStatus": "all",
+      "offset": 0,
+      "limit": 20
+    },
+    "total": 4,
+    "offset": 0,
+    "nextOffset": null,
+    "resultStatus": "matches",
+    "rows": [
+      {
+        "ref": {
+          "object": "AN1",
+          "version": "AN1.v1"
+        },
+        "document": {
+          "title": "章节功能",
+          "method": "scene_function",
+          "scope": [
+            {
+              "object": "CH1"
+            }
+          ],
+          "dependencies": [
+            {
+              "object": "SC1"
+            },
+            {
+              "object": "SC2"
+            },
+            {
+              "object": "SC3"
+            }
+          ],
+          "status": "bound",
+          "ref": "MD-1@1",
+          "sha256": "23d589748429abe5012ea0361a24190a0f7bf410daa4f433899ff1f7c6d66524"
+        }
+      },
+      {
+        "ref": {
+          "object": "AN2",
+          "version": "AN2.v1"
+        },
+        "document": {
+          "title": "场功能",
+          "method": "scene_function",
+          "scope": [
+            {
+              "object": "SC1"
+            }
+          ],
+          "dependencies": [
+            {
+              "object": "EV1"
+            },
+            {
+              "object": "EV2"
+            }
+          ],
+          "status": "bound",
+          "ref": "MD-2@1",
+          "sha256": "adb533cdee47c2c8873f82fd56d4a98c8ef57db43d984678c3835888c62215a1"
+        }
+      },
+      {
+        "ref": {
+          "object": "AN3",
+          "version": "AN3.v1"
+        },
+        "document": {
+          "title": "场功能",
+          "method": "scene_function",
+          "scope": [
+            {
+              "object": "SC2"
+            }
+          ],
+          "dependencies": [
+            {
+              "object": "EV3"
+            },
+            {
+              "object": "GP1"
+            }
+          ],
+          "status": "bound",
+          "ref": "MD-3@1",
+          "sha256": "67bb38b85faca2d0a2a4fcf3616411691f11469bad0f975f87c9d4055c81c159"
+        }
+      },
+      {
+        "ref": {
+          "object": "AN4",
+          "version": "AN4.v1"
+        },
+        "document": {
+          "title": "场功能",
+          "method": "scene_function",
+          "scope": [
+            {
+              "object": "SC3"
+            }
+          ],
+          "dependencies": [
+            {
+              "object": "EV4"
+            },
+            {
+              "object": "EV5"
+            },
+            {
+              "object": "RV1"
+            }
+          ],
+          "status": "bound",
+          "ref": "MD-4@1",
+          "sha256": "4119f38f1a2e074c7ea723b1af0698fe216d3e637be0592c32799db36a93b90a"
+        }
+      }
+    ]
+  }
+}

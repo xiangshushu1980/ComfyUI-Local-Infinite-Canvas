@@ -1,0 +1,62 @@
+{
+  "commit": "22e87b149e7b9035e496f66313292dd0f12c2fdf",
+  "sentinel": "git rev-parse HEAD exits 73 before any install step",
+  "cases": [
+    {
+      "case": "clean",
+      "porcelain": "",
+      "git_calls": [
+        "status --porcelain --untracked-files=all",
+        "rev-parse HEAD"
+      ],
+      "status_error_injected": null,
+      "installer_rc": 73,
+      "stderr": "",
+      "fixture_home_empty": true
+    },
+    {
+      "case": "unstaged",
+      "porcelain": " M pdocs.py\n",
+      "git_calls": [
+        "status --porcelain --untracked-files=all"
+      ],
+      "status_error_injected": null,
+      "installer_rc": 2,
+      "stderr": "Git worktree is not clean; refusing installation.\n",
+      "fixture_home_empty": true
+    },
+    {
+      "case": "staged",
+      "porcelain": "M  pdocs.py\n",
+      "git_calls": [
+        "status --porcelain --untracked-files=all"
+      ],
+      "status_error_injected": null,
+      "installer_rc": 2,
+      "stderr": "Git worktree is not clean; refusing installation.\n",
+      "fixture_home_empty": true
+    },
+    {
+      "case": "untracked",
+      "porcelain": "?? extra.txt\n",
+      "git_calls": [
+        "status --porcelain --untracked-files=all"
+      ],
+      "status_error_injected": null,
+      "installer_rc": 2,
+      "stderr": "Git worktree is not clean; refusing installation.\n",
+      "fixture_home_empty": true
+    },
+    {
+      "case": "status-error",
+      "porcelain": "",
+      "git_calls": [
+        "status --porcelain --untracked-files=all"
+      ],
+      "status_error_injected": 42,
+      "installer_rc": 2,
+      "stderr": "Cannot verify Git worktree status; refusing installation.\n",
+      "fixture_home_empty": true
+    }
+  ]
+}

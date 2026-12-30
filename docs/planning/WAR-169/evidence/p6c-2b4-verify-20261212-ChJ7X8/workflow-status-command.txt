@@ -1,0 +1,1 @@
+node --import tsx --test src/models/{local-workflow-progress,local-workflow-status}.test.ts

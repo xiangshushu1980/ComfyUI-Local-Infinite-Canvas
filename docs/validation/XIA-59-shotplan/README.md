@@ -1,5 +1,9 @@
 # XIA-59 · P0 可追溯文本分镜对照（启动记录）
 
+> **2026-11-07 最新阶段更新：** P2 E2-A/E2-B 已各生成 1 次并停止；[首批视频、QC 与用户审片待核](p2/first-batch-20261107/P2-FIRST-BATCH-REPORT.md)。所有后续 H3 Ref2VA 提交须先按 [Entity Reference 预检规范 v0.1](../../planning/h3-ref2va-reference-preflight-v0.1.md) 形成 PASS / CONDITIONAL / BLOCK 记录；旧 P0/P1/P2 未授权文字仅为历史阶段描述，不覆盖 Linear 最新许可。
+
+> **2026-11-07 · E3 验证更新：** [E3-D/E3-M GPU 实测与证据](p2/e3-handoff-20261107/E3-RESULTS.md) 已完成两条一次生成，待用户人工 QC；两组共享旧握杯参考图混杂，不引入 Add Guide，暂不评价 DirectorSKILL 胜率。正式实体 Ref / 动态 Ref 策略另行研究。
+
 ## 2026-11-06 用户更新：模型与阶段门
 
 已完成的 P0 正式批次由 `deepseek/deepseek-flash`、thinking off 生成，原始材料及案例对照原样保留；不因模型选择重做。若发现影响结论的具体证据缺口，先向用户说明原因与拟补测范围。

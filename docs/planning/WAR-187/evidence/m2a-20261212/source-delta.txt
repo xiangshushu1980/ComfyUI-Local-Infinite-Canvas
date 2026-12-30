@@ -1,0 +1,5 @@
+M	packages/server/src/models/tela-lifecycle.ts
+M	packages/server/src/models/tela-protocol.test.ts
+M	packages/server/src/models/tela-protocol.ts
+M	packages/server/src/models/tela-tasks.test.ts
+M	packages/server/src/models/tela-tasks.ts

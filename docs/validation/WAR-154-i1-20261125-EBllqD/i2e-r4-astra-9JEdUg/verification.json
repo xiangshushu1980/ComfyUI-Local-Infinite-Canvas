@@ -1,0 +1,141 @@
+{
+  "index_loss_assertions": "PASS",
+  "statuses": {
+    "known-hit": "FOUND",
+    "known-miss": "NOT_FOUND",
+    "cache-absent": "INCOMPLETE",
+    "reopened-lexical": "INCOMPLETE",
+    "reopened-exact": "FOUND",
+    "recovered": "FOUND"
+  },
+  "expected_indexed": [
+    1,
+    0
+  ],
+  "source_sha256": "b1f79fed0a1b5be81fc9835157a1ddb84a0366617191eba3c9f6f0c30eee5527",
+  "manifest_sha256": "fc60e6b685904971bff1ec5674c8a1d0abfe4d0f814bfb74aa043277cba5f92c",
+  "positive": {
+    "status": "FOUND",
+    "generation": 1,
+    "scope": [
+      "docs"
+    ],
+    "limit": 5,
+    "page": 0,
+    "offset": 0,
+    "total": 1,
+    "stale_sources": 0,
+    "candidate_limit": 100,
+    "candidate_results_truncated": false,
+    "has_more": false,
+    "next_offset": null,
+    "source_offset": 0,
+    "results": [
+      {
+        "doc_id": "192b8a5656d0de37",
+        "sha256": "192b8a5656d0de3711fdccf1d09734eaa042881af55a4379d8d282f7201f199f",
+        "sources": [
+          {
+            "source_id": "af0792d7ef99ca6e8f80a885",
+            "root": "/tmp/war154-r4-scope-bdk7qu4g/pdocs-it-9m4wmazo/repo",
+            "path": "docs/a.md",
+            "line": 2,
+            "line_approximate": true
+          }
+        ],
+        "source_count": 1,
+        "line": 2,
+        "line_approximate": true,
+        "snippet": "1: @@ -1,3 @@ (0 before, 0 after)\n2: # Fixture\n3: needle alpha\n4: ",
+        "score": 0,
+        "ambiguous_path_version": false,
+        "sources_omitted": 0,
+        "source_next_offset": null
+      }
+    ]
+  },
+  "positive_coverage_calls": 0,
+  "kernel_read_lock": [
+    "35: FLOCK  ADVISORY  READ 5 08:30:1728910 0 EOF"
+  ],
+  "coverage_return": null,
+  "advanced_generation": 2,
+  "miss_with_generation_change": {
+    "status": "STALE",
+    "error": "snapshot advanced during lexical search; retry",
+    "generation": 1,
+    "scope": [
+      "docs"
+    ]
+  },
+  "empty_refresh": {
+    "status": "COMPLETE",
+    "generation": 3,
+    "created": 1795608488.430274,
+    "last_complete": 1795608488.430274,
+    "attempt": null,
+    "changes": {
+      "added": 0,
+      "removed": 2,
+      "updated": 0
+    },
+    "counts": {
+      "tracked_clean": 0,
+      "tracked_modified": 0,
+      "untracked": 0,
+      "ignored": 0,
+      "UNREADABLE": 0,
+      "symlink": 0
+    },
+    "roots": [
+      {
+        "root": "/tmp/war154-r4-scope-bdk7qu4g/pdocs-it-9m4wmazo/repo",
+        "head": "382ca262dd1f6efbdbcf9f42bbbca240e5a8613e",
+        "branch": "refs/heads/main",
+        "state": "AVAILABLE"
+      }
+    ],
+    "errors": [],
+    "error": null,
+    "unavailable_trees": [],
+    "nested_repositories": [],
+    "symlinks": [],
+    "lexical": {
+      "status": "COMPLETE",
+      "documents": 0,
+      "stale_sources": 0,
+      "collection": "pdocs_3c1f680d7c399826",
+      "qmd_version": "qmd 2.9.0 (aa247d0)"
+    }
+  },
+  "qmd_collections": {
+    "argv": [
+      "/tmp/war152-r1b-BABeYx/runtime/node_modules/.bin/qmd",
+      "collection",
+      "list",
+      "--index",
+      "index"
+    ],
+    "stdout": "Collections (2):\n\npdocs_f5177df64ec08f3e (qmd://pdocs_f5177df64ec08f3e/)\n  Pattern:  **/*.md\n  Files:    1\n  Updated:  1s ago\n\npdocs_3c1f680d7c399826 (qmd://pdocs_3c1f680d7c399826/)\n  Pattern:  **/*.md\n  Files:    0\n  Updated:  0s ago\n\n",
+    "stderr": "",
+    "rc": 0
+  },
+  "empty_search": {
+    "status": "NOT_FOUND",
+    "generation": 3,
+    "scope": [
+      "docs/empty"
+    ],
+    "limit": 5,
+    "page": 0,
+    "offset": 0,
+    "total": 0,
+    "stale_sources": 0,
+    "candidate_limit": 100,
+    "candidate_results_truncated": false,
+    "has_more": false,
+    "next_offset": null,
+    "source_offset": 0,
+    "results": []
+  }
+}

@@ -1,0 +1,2 @@
+8eca240db56992eb028dbd4c6e1367476799780e
+feat(resources): fence Strata loads before acknowledged FIFO handoff

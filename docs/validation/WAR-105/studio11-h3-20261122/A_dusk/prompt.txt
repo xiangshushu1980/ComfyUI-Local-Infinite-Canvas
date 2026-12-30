@@ -1,0 +1,19 @@
+subject_definitions:
+<Subject 1> is the unoccupied photorealistic contemporary Studio 11 apartment seen in <Video 1>: white sofa and flower branches in the left foreground, large artwork and wall light on the left wall, a central wide opening into a dining nook with a rounded dark brown wooden dining table and upholstered dining chairs, sheer curtains, hanging lamps, and a potted plant.
+<Video 1> is the original Blender 5.3 native Gaussian Splatting render, one uninterrupted 5.875-second slow moving 24fps camera shot, 141 frames; this is the SOURCE VIDEO TO EDIT, not a new scene to invent. It defines all objects, their relative scale, perspective, positions, lighting cues and camera movement.
+
+summary:
+[video editing] The target video is an edited version of <Video 1>. Change the original daytime apartment to soft cinematic blue-hour dusk. Preserve the existing furnishings and architectural geometry, continuous camera movement, and absence of people.
+
+retention_analysis:
+<Subject 1> (throughout [Shot 1]): partially_preserved - Retain the same apartment geometry and all fixed landmarks, furnishings, occlusion relationships and composition, making only the explicit visual edit.
+<Video 1> ([Shot 1]): fully_preserved - Preserve the original continuous slow camera dolly, total duration, viewpoint progression, framing, geometry, object position and absence of actors. Use the source video's changing perspective rather than freezing on one still frame.
+
+detailed_description:
+[Shot 1] The edited scene is the same bright, empty contemporary studio apartment, now in an unmistakable cinematic blue-hour evening. Natural window light becomes subdued cobalt-blue twilight; soft warm interior lamps and recessed lights create cozy accents on the existing furnishings. The shape, size and position of every sofa, chair, round dark wood dining table, artwork, wall, curtain, window, plant, and opening stay the same. Camera motion, perspective and shot duration follow Video 1. This is a lighting and atmosphere edit only.
+
+overall_soundscape:
+Subtle quiet modern apartment ambience; no voices.
+
+non_diegetic_music:
+N/A

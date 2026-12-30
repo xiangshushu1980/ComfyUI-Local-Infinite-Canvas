@@ -1,0 +1,17 @@
+{
+  "status": "FOUND",
+  "path": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124/docs/validation/WAR-126/WAR-151-integration-transfer-20261124.md",
+  "sha256": "863c7edae46118edc7c6dfcf21ef14810f49eaaac3b6c60a2e53d5f04c467fc3",
+  "line_start": 1,
+  "line_end": 6,
+  "text": "# WAR-126 → WAR-151 · 研究收口与工具整合移交\n2026-11-24，用户确认另建任务；独立新目标为可复用工具/Skill及真实使用验收，而非扩大研究样本。\n- 新任务：[WAR-151 · 产品整合](https://linear.app/xiangshushu/issue/WAR-151)，Canvas Lab · AI Video Director，Todo，I0设计讨论先行。关联WAR-126/116/121/35/42/94。\n- 冻结研究基线 fd2e30c5eb811c6649676e401a622cb0c168f355；权威技术交接 [R3c8](R3c8-research-closure-and-integration-handoff-20261124.md)，SHA256 aa0c7c3dfd3b624c026abae2203cd1aff15005c1ef77bb6a933312553bfb782a。保留原报告，不改写历史。\n- 研究按三个场景的限定证据收口，未认证完整地图、自动采集、任意通行、替代框架运行A/B或生产集成。实际需求触发补证，不作为本轮必须继续的研究工作；工具化缺口移交WAR-151。\n- I0定义原生MCP/AutoCam、专用工具、Skill职责及最小入口；用户审阅后实施I1–I4。实际用户画布尚未发布。主工作树存在其他改动，不直接合并或部署；本次只记录移交，无GPU或功能修改。\n",
+  "next_line": null,
+  "total_lines": 6,
+  "generation_bound": true,
+  "snapshot_generation": null,
+  "source_id": "e4f16639b054302437c5ab4e",
+  "scope": "docs",
+  "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+  "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+  "source_status": "tracked_clean"
+}

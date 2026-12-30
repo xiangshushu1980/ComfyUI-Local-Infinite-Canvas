@@ -1,0 +1,107 @@
+{
+  "DA3ImportedMeshCount": 1,
+  "DA3ImportedVertices": 143262,
+  "beforeTransforms": {
+    "mugLocation": [
+      -0.05000000074505806,
+      0.11999999731779099,
+      0.8650000095367432
+    ],
+    "pen": [
+      [
+        -4e-08,
+        -0.1888589,
+        0.98200423,
+        -0.44
+      ],
+      [
+        -1e-08,
+        0.98200423,
+        0.1888589,
+        -0.19
+      ],
+      [
+        -1.0,
+        0.0,
+        -4e-08,
+        0.80500001
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "red_mug": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -0.05
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.12
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.86500001
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "chairHeadingDeg": {
+    "chair_e": 90,
+    "chair_n": 180,
+    "chair_s": 0,
+    "chair_w": -90
+  },
+  "editableProps": [
+    "red_mug",
+    "pen"
+  ],
+  "notes": "Image-visible props independently instantiated; no DA3 object identity; scale and positions NOT autonomously recovered",
+  "sceneMetricAssumptions": {
+    "doorWidth": 0.94,
+    "doorY": 1.13,
+    "room": [
+      5.5,
+      4.35,
+      2.75
+    ],
+    "table": [
+      2.05,
+      1.13,
+      0.76
+    ]
+  },
+  "stage": {
+    "actualDa3Sha256": "dc58a7f496f082200698ac8a71cb0dd80fe7b52a983c493d37609e4d7a0e574e",
+    "basis": "VISIBLE_SEMANTIC_ASSUMPTIONS_WITH_DA3_RELATIVE_GUIDE",
+    "blendSha256": "42bf35a1639cee7d0d7719a0a2d7135cb17f9b5e5a20119b52dece70c527df48",
+    "endedAtUtc": "2026-11-19T13:14:29.975351+00:00",
+    "experimentNo": 9,
+    "imageSha256": "65dfc9fa28161cbe38a117ec89675cf357972a5078c0e9e1d49b772f9f0e276e",
+    "metricCalibrated": false,
+    "renderSha256": {
+      "main": "16616c504aa2b1deeeff6a71dc265b39ce311cac322dfd6659371725486207ad",
+      "reverse": "f2bc1cd1a73f196e727f629876717af218300beca08bce829bff6704b4b7be14",
+      "top": "f9c2d5b849f20219c84462f9cce2b525a65cfe3a1a0496f821707c0c861ca9e5"
+    },
+    "stageId": "03_blender_initial",
+    "startedAtUtc": "2026-11-19T13:14:28.907858+00:00",
+    "status": "SUCCESS",
+    "viewCount": 3,
+    "wallDurationMs": 1067
+  }
+}

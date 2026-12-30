@@ -1,0 +1,14 @@
+commit fc01376354a716b7f40917fe3e7958e3c33935dd
+Author:     shushu <xiangshushu@hotmail.com>
+AuthorDate: Sat Dec 12 21:29:23 2026 +0800
+Commit:     shushu <xiangshushu@hotmail.com>
+CommitDate: Sat Dec 12 21:29:23 2026 +0800
+
+    feat(routing): expose advisory model candidates and fenced Strata release API
+
+ packages/server/src/models/director-text.ts        | 48 +++++++++++++-
+ .../server/src/models/professional-candidates.ts   |  6 +-
+ packages/server/src/models/strata-real-io.test.ts  | 77 ++++++++++++++++++++++
+ packages/server/src/server/director-text.ts        | 16 +++++
+ packages/shared/src/professional-model-route.ts    |  7 ++
+ 5 files changed, 150 insertions(+), 4 deletions(-)

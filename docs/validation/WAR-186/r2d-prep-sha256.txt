@@ -1,0 +1,7 @@
+4e28f059a5743364fb4a1102e8f62d3255f6f0c6341c55c211fc156e5dd712ba  docs/validation/WAR-186/r2d-prep/B0-workflow-template.json
+1a52ed897baa95c50e54c2891a5e1c045f786661093c0429ea51ac0d8e31a247  docs/validation/WAR-186/r2d-prep/B1-workflow-template.json
+8e45ba306d1ca8e2dc46722624d94011615d9bdad3b406bcc760bd77ceb6f2bb  docs/validation/WAR-186/r2d-prep/B2-workflow-template.json
+5a13aaf7631f38d765dd391f1f5abfbd3a16bb816b0ba3455ae2f7a5d70b723b  docs/validation/WAR-186/r2d-prep/README-before-R2d.md
+c5ba2d3f87513d26b01a7506e76d98a5c9584e48279e2aaa38c4987470c40fa2  docs/validation/WAR-186/r2d-prep/README.md
+3f29a0ec61bbb033d4bacda0e092d875112158c838d55e3006231d89c4fcee81  docs/validation/WAR-186/r2d-prep/project_interior_cpu.py
+7981c4ac34ee6f1cd91ac013b2bad293f9dc1194d8394002a9fe7e5d9ab5435a  docs/validation/WAR-186/r2d-prep/shared-scene-brief.txt

@@ -1,0 +1,11 @@
+#1 PASS: sentinel and cache controls, waivers and both roots
+#2 PASS: bad UTF-8, zero links, selected/processed coverage and per-source positive controls
+#3 PASS: wrong shape, count, unknown and mutated source, timeout map and exception
+#4/#5 PASS: attribution, skipped-only and 44 mixed records with a terminal diagnostic; [7977, 7804, 7898]
+Traceback (most recent call last):
+  File "/home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2e-r3-astra-retry-zookg8/verify-records.py", line 90, in <module>
+    assert val(f,'locate-'+n)['sha256']==val(f,'read-'+n)['sha256']==val(f,'hit-'+n)['results'][0]['sha256']
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'sha256'
+Command exited with non-zero status 1
+wall=0.21 exit=1

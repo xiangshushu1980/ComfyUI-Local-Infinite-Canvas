@@ -1,0 +1,13 @@
+{
+  "newMain": true,
+  "oldContextExcluded": true,
+  "archiveHistory": true,
+  "archivedSideTalk": true,
+  "readOnly": true,
+  "historyDelete": true,
+  "forkDelete": true,
+  "noNestedFork": true,
+  "reload": true,
+  "mockRequests": 2,
+  "pageErrors": []
+}

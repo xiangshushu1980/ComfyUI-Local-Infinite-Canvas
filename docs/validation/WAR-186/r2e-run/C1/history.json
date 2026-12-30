@@ -1,0 +1,189 @@
+{
+  "prompt": [
+    7,
+    "e772e98c-582a-44fc-8028-3d079f299e41",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+          "type": "qwen_image",
+          "device": "default"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "QwenImage21Cache",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "device": "auto",
+          "dtype": "default"
+        }
+      },
+      "5": {
+        "class_type": "TextEncodeQwenImage21",
+        "inputs": {
+          "clip": [
+            "2",
+            0
+          ],
+          "prompt": "Edit the supplied photograph of the restaurant dining area, keeping the exact camera, lens, framing, door, window, walls, floor perspective and warm illumination unchanged. Remove the extra chair at the far end of the table entirely, including its legs and shadows. Retain exactly two wooden chairs facing each other across the table. Move the whole dining table and the two chairs modestly away from the window wall toward the open interior floor to create a clearly visible walkable aisle behind the window-side chair, with adequate space to pull it back. Keep the original tabletop, blue saucer, chair design and proportions. Reconstruct the exposed floor and wall naturally. Do not change room geometry or the camera; only change the furniture and its immediate shadows. No people, no new objects.",
+          "negative_prompt": "changed camera, changed room layout, extra chairs, duplicated objects, blocked aisle, furniture against window, people, text, collage, watermark",
+          "resolution": 1024,
+          "vae": [
+            "3",
+            0
+          ],
+          "images.image_1": [
+            "ref_0",
+            0
+          ]
+        }
+      },
+      "6": {
+        "class_type": "EmptyLatentImage",
+        "inputs": {
+          "width": 1200,
+          "height": 960,
+          "batch_size": 1
+        }
+      },
+      "7": {
+        "class_type": "KSampler",
+        "inputs": {
+          "model": [
+            "4",
+            0
+          ],
+          "positive": [
+            "5",
+            0
+          ],
+          "negative": [
+            "5",
+            1
+          ],
+          "latent_image": [
+            "6",
+            0
+          ],
+          "seed": 421125,
+          "steps": 8,
+          "cfg": 1.0,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "denoise": 1.0
+        }
+      },
+      "8": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "7",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "9": {
+        "class_type": "SaveImage",
+        "inputs": {
+          "images": [
+            "8",
+            0
+          ],
+          "filename_prefix": "WAR-186/r2e/C1"
+        }
+      },
+      "ref_0": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "WAR-186/r2b/cutout.png"
+        }
+      }
+    },
+    {
+      "client_id": "72f4548a-9f6c-4d45-b438-89f9d682beaa",
+      "create_time": 1797007941730
+    },
+    [
+      "9"
+    ]
+  ],
+  "outputs": {
+    "9": {
+      "images": [
+        {
+          "filename": "C1_00001_.png",
+          "subfolder": "WAR-186/r2e",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 1200,
+            "height": 960
+          },
+          "id": "c5a2ad82-d735-4e99-aa46-9fb36dead94d"
+        }
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "e772e98c-582a-44fc-8028-3d079f299e41",
+          "timestamp": 1797007941731
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "prompt_id": "e772e98c-582a-44fc-8028-3d079f299e41",
+          "timestamp": 1797007941740
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "e772e98c-582a-44fc-8028-3d079f299e41",
+          "timestamp": 1797007946467
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "9": {
+      "node_id": "9",
+      "display_node": "9",
+      "parent_node": null,
+      "real_node_id": "9"
+    }
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the woman in <Picture 1>, with short curly dark hair and a green cardigan. Her movement and location correspond to the leading grey full-height human proxy in <Video 1>.\n<Subject 2> is the man in <Picture 2>, with short dark hair and a navy jacket. His movement and location correspond to the following grey full-height human proxy in <Video 1>.\n<Video 1> shows one continuous camera shot of a garden courtyard, with a leading human proxy and a following human proxy moving along its stone path. It provides the scene, camera viewpoint and movement, changing composition, positions, relative scale, directions and timing of both proxies.\n\nsummary:\n[reference generation] Generate one continuous naturalistic live-action scene based on <Video 1>: the woman from <Picture 1> walks where the leading proxy walks, and the man from <Picture 2> follows where the trailing proxy walks. The camera observes the same courtyard activity and progression as the reference video.\n\nretention_analysis:\n<Subject 1>: Use facial appearance, hairstyle and green cardigan from <Picture 1>. Use the leading proxy in <Video 1> for the woman's screen position, approximate apparent height, heading, walking route and timing.\n<Subject 2>: Use facial appearance, hairstyle and navy clothing from <Picture 2>. Use the following proxy in <Video 1> for the man's screen position, approximate apparent height, heading, walking route and timing.\n<Video 1> environment: Retain the visible courtyard layout, stone path, bamboo fence, bridge, garden plants and their spatial arrangement as scene references.\n<Video 1> cinematography: Retain the reference shot's opening viewpoint, perspective, camera progression, relative subject positions and ending framing as the intended cinematography.\n<Video 1> movement: The proxy figures provide blocking and scale; generate natural human body movement, alternating steps and arm motion.\n\ndetailed_description:\n[Shot 1] A single uninterrupted approximately 5.9-second shot in the courtyard of <Video 1>. Begin from the elevated garden camera view shown at the start of the reference. Follow the camera's evolving perspective and composition through the reference video, keeping the same garden landmarks and the two walkers in their corresponding image positions. The green-cardigan woman is the front walker identified by the leading grey proxy; the navy-jacket man is the rear walker identified by the following grey proxy. Their feet move along the existing garden path, with the same front-back arrangement, relative scale against the surroundings, direction and pace suggested by the moving proxies. Both walk naturally with relaxed movement. Conclude using the camera viewpoint and garden/character composition near the end of <Video 1>.\n\noverall_soundscape:\nQuiet outdoor garden ambience and natural footsteps.\n\nnon_diegetic_music:\nN/A",
+      "width": 1024,
+      "height": 576,
+      "length": 141,
+      "ref_image_size": "match",
+      "ref_images.ref_image_0": [
+        "16",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "17",
+        0
+      ],
+      "ref_videos.ref_video_0": [
+        "20",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "7": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "conditioning": [
+        "5",
+        0
+      ]
+    }
+  },
+  "8": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 34001
+    }
+  },
+  "9": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    }
+  },
+  "10": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 8,
+      "denoise": 1.0
+    }
+  },
+  "11": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "8",
+        0
+      ],
+      "guider": [
+        "7",
+        0
+      ],
+      "sampler": [
+        "9",
+        0
+      ],
+      "sigmas": [
+        "10",
+        0
+      ],
+      "latent_image": [
+        "5",
+        1
+      ]
+    }
+  },
+  "12": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "13": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    }
+  },
+  "14": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "12",
+        0
+      ],
+      "audio": [
+        "13",
+        0
+      ],
+      "fps": 24
+    }
+  },
+  "15": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "14",
+        0
+      ],
+      "filename_prefix": "WAR-105/S6-C6/C6_video_scene_shot_guidance_seed34001",
+      "format": "auto"
+    }
+  },
+  "16": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "WAR105_S6_C5_clean_person_1.png"
+    }
+  },
+  "17": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "WAR105_S6_C5_clean_person_2.png"
+    }
+  },
+  "19": {
+    "class_type": "LoadVideo",
+    "inputs": {
+      "file": "WAR105_S6_C4_video1_scaled_person_proxy_141f_24fps.mp4"
+    }
+  },
+  "20": {
+    "class_type": "GetVideoComponents",
+    "inputs": {
+      "video": [
+        "19",
+        0
+      ]
+    }
+  }
+}

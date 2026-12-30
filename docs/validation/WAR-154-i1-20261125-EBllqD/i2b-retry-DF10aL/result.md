@@ -1,0 +1,7 @@
+Implemented I2b only in the isolated worktree at frozen commit `6dd1170`. The explicit `audit --links` command runs pinned Lychee 0.24.2 offline against original worktree paths, reports broken links and skipped external URLs, and never fixes documents. QMD remains optional; no ranking optimization was added.
+
+The 28 regression tests pass, including fixtures for broken and valid links and anchors, different targets at the same path across worktrees, exclusions, checker failures, and bounded output. `py_compile` and `git diff --check` also pass.
+
+The read-only Canvas Lab check covered `docs/agent`: 77 files, 16 broken references across eight isolated worktrees, and 117 external URLs skipped. Both known targets currently exist as untracked files in the main tree. The audit reports `INCOMPLETE` because one registered worktree is prunable, so this is not a complete all-worktree or repository-wide result.
+
+Changes are in [pdocs.py](/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py), [tests](/home/sean/projects/project-docs-cli-worktrees/war-154-i2/tests/test_pdocs.py), [README](/home/sean/projects/project-docs-cli-worktrees/war-154-i2/README.md), and [VALIDATION](/home/sean/projects/project-docs-cli-worktrees/war-154-i2/VALIDATION.md). Raw outputs and reproduction details are in the [I2b evidence directory](</home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2b-retry-DF10aL/i2b-evidence/live-summary.json>). No commit was made.

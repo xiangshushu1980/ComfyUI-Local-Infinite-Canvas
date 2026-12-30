@@ -1,0 +1,1438 @@
+{
+  "base_sha": "97bda54508a006fe37e76b271798f94e25e0a959ca2d5fc875220e414f555522",
+  "accept": {
+    "docs/tools/dungeon-architect-rule-navigation.md": "94fcbd56c046a4ad4dad8eae9b354028307b273822ba6cc7010c88664e0c34b3",
+    "docs/tools/dungeon-architect/README.md": "ab6104ce96cd5c29e0f64fc251a1e446b3a7a502c9880f90707f42592c09d2bc",
+    "docs/tools/dungeon-architect/MAINTENANCE.md": "0025aec80b33ad3bd87cb71599857c375134c9a820dfbad40c91a2761fba26df",
+    "docs/tools/dungeon-architect/AUDIT-20261124.md": "c2271cefdd199b95797312cdde1d8a56a557d2d33a9c37d346d4c895439f0409",
+    "docs/tools/dungeon-architect/agent-guide/README.md": "2c332003e71664d52179a9aabd0b411244764678e1cb479f58d548cca6beb110",
+    "docs/tools/dungeon-architect/discussion/README.md": "6cb61582663e06a31f59256d5b6891d5337a1e426f1d3a91273a6b0127a5d0f9",
+    "docs/tools/dungeon-architect/evidence/README.md": "40b92cda354f5aebb4eeababc7568d6000f7d6ed957ff045d6844f093600f542",
+    "docs/tools/dungeon-architect/official/README.md": "7c88583bdf03a1e8a8890dc4c13cd23d5284974fb0de4dda1bf9611437a08e0a",
+    "docs/tools/dungeon-architect/agent-guide/06-edit-rebuild.md": "28b4bae4d59b14b11b637df6b2879c54267f55a4d69602a2018a0c8785bae45e"
+  },
+  "before": [
+    {
+      "status": "COMPLETE",
+      "tree": "/home/sean/projects/unity-agent-knowledge",
+      "scopes": [
+        "docs"
+      ],
+      "baseline": null,
+      "baseline_kind": "maintenance_checkpoint",
+      "comparison": "working_tree_bytes",
+      "counts": {
+        "added": 43,
+        "modified": 0,
+        "deleted": 0,
+        "unknown": 0,
+        "unchanged": 0,
+        "rename_candidates": 0
+      },
+      "repo_id": "/home/sean/projects/unity-agent-knowledge/.git",
+      "head": "0ed0698c3c4c84d683b368608de91978222ea2a0",
+      "checkpoint_revision": "cbf8bb78b9c1c024953395b9729223af06a2cb667026be779d854ada964b1865",
+      "checkpoint_initialization": "empty_unreviewed",
+      "visible_scopes": [
+        "docs"
+      ],
+      "changes": [
+        {
+          "path": "docs/architecture/codex-unity-editor-bridges.md",
+          "source_id": "b19c6e6ffdf8b8bab47ca43c",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "0215d3f2cdb1b1649fb785925048d08179cb3007dd48c5978bb79395f7e5f3d8",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/architecture/unity-specialized-cli-extension.md",
+          "source_id": "7ca711d2635c5287c690b252",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "3500d9366bef245186deda1d10e8265ee8f3203a16a293c151a1a18fca967d05",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/assets/asset-study-template.md",
+          "source_id": "30e7befa09d05f951a77621c",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "43b4444a7b4667c7ff694193a72e4edee758c662d9d0e766c92c6bce987205b3",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/assets/synty/polygon-dungeon-realms/demo-desert-01-usage.md",
+          "source_id": "d24170a5e267481480a776df",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "cf53eff995940edb1270c9c600c46d3e007c0196778004b8fd652f93f7517e29",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/assets/synty/polygon-dungeon-realms/ruin-prefab-catalog.md",
+          "source_id": "12259cb5c9df432877b87441",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "1d67b0d39db91df01538457e58b254258dca91649cdc46691949a2a0fbbb7766",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/environments/eric-unity.md",
+          "source_id": "fd77776c3d24051667051972",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "5775fb5731ccf27f0e28f1148a3db7510b9c73a96578523414504509741374ee",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/gspawn-community-agent-2026-11-21.md",
+          "source_id": "74e15903c25f13fa330ee489",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "9e2af0e841969fffee33cc2e12971ae83d3fd67b5ab7fdd2fca3f2e76d2f45a0",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/synty-dungeon-realms-kit-compatibility.md",
+          "source_id": "b05967254b1aa39957a7c34c",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "261881ba091e716719f80e4dcfbba751a467c02b1e88b66af1164adefce2263f",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/tools/dungeon-architect-rule-navigation.md",
+          "source_id": "45cc6430ccd9de57b3cb58b7",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "94fcbd56c046a4ad4dad8eae9b354028307b273822ba6cc7010c88664e0c34b3",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/AUDIT-20261124.md",
+          "source_id": "5de0e946ab7fabe54773e8a4",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "c2271cefdd199b95797312cdde1d8a56a557d2d33a9c37d346d4c895439f0409",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/MAINTENANCE.md",
+          "source_id": "720c06f957a90928220fbe4d",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "0025aec80b33ad3bd87cb71599857c375134c9a820dfbad40c91a2761fba26df",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/README.md",
+          "source_id": "d945cc0efa63d9a5ff370d39",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "ab6104ce96cd5c29e0f64fc251a1e446b3a7a502c9880f90707f42592c09d2bc",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/agent-guide/01-builder-selection.md",
+          "source_id": "ee665d44159b12dc85509181",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "147a7f67c6dc00ac657ea384d5911b073d3a9171a3b6ceb490b2219471711733",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/agent-guide/02-fixed-architecture.md",
+          "source_id": "f3bca6ae2a9212303839bb09",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "ab85d4e648981a9eca1f3ef207c3483d217b77d1c0ff4d0be64a544dfc174959",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/agent-guide/03-theme-pattern.md",
+          "source_id": "699ec5901a4a5629604e6e25",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "171e5ce9d5cc991e3f592318c2b9a9eb011d2dcb363dbd096b79e78c95b1d218",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/agent-guide/04-flow-gameplay.md",
+          "source_id": "0127c1bcb6422db592a74ec7",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "3912ca99ce6812ff2ec4f7c2bf9fd95267cbe9990726c1db1596efa34f7af7da",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/agent-guide/05-modules-multilevel.md",
+          "source_id": "4cefce60040657ec281f2feb",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "806709238e4cbe63011760b1fc1b0446af22f93b013d44081d329c40dbefcaa9",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/agent-guide/06-edit-rebuild.md",
+          "source_id": "2d591fe8b816228670ea32f8",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "28b4bae4d59b14b11b637df6b2879c54267f55a4d69602a2018a0c8785bae45e",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/agent-guide/07-validation-runtime.md",
+          "source_id": "7e9c3f4004f9f337fa02a257",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "b694c8b4089cf88e097a7f7529b29635c0f6318225bda0350a9ddfbfe714276d",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/agent-guide/README.md",
+          "source_id": "230de91262febb693182fe68",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "2c332003e71664d52179a9aabd0b411244764678e1cb479f58d548cca6beb110",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/discussion/README.md",
+          "source_id": "f005c3a29344e2a8292d8773",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "6cb61582663e06a31f59256d5b6891d5337a1e426f1d3a91273a6b0127a5d0f9",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        }
+      ],
+      "excluded": [],
+      "diagnostics": [],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 43,
+      "returned": 21,
+      "next_offset": 21,
+      "has_more": true,
+      "changes_omitted": 22,
+      "excluded_omitted": 0,
+      "diagnostics_omitted": 0,
+      "output_truncated": true
+    },
+    {
+      "status": "COMPLETE",
+      "tree": "/home/sean/projects/unity-agent-knowledge",
+      "scopes": [
+        "docs"
+      ],
+      "baseline": null,
+      "baseline_kind": "maintenance_checkpoint",
+      "comparison": "working_tree_bytes",
+      "counts": {
+        "added": 43,
+        "modified": 0,
+        "deleted": 0,
+        "unknown": 0,
+        "unchanged": 0,
+        "rename_candidates": 0
+      },
+      "repo_id": "/home/sean/projects/unity-agent-knowledge/.git",
+      "head": "0ed0698c3c4c84d683b368608de91978222ea2a0",
+      "checkpoint_revision": "cbf8bb78b9c1c024953395b9729223af06a2cb667026be779d854ada964b1865",
+      "checkpoint_initialization": "empty_unreviewed",
+      "visible_scopes": [
+        "docs"
+      ],
+      "changes": [
+        {
+          "path": "docs/tools/dungeon-architect/evidence/README.md",
+          "source_id": "c0895ebb17e556ee9e43e858",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "40b92cda354f5aebb4eeababc7568d6000f7d6ed957ff045d6844f093600f542",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/official/README.md",
+          "source_id": "dd4e457865149dca0501e907",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "7c88583bdf03a1e8a8890dc4c13cd23d5284974fb0de4dda1bf9611437a08e0a",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/official/current-index.md",
+          "source_id": "b08b5ae87ede69d9b3a486cc",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "3a721ad0e91808f971b880ceca09fce1cc8bae5862083398f3d9ba3a35b884fc",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/official/legacy.md",
+          "source_id": "6539ac71643df1ae41dc11e7",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "f1925548f947919fd84393cc624d86fb012828a254a8ffd1a824bd1f0dfbec64",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/gspawn-level-design.md",
+          "source_id": "c7972005712734d3ebe2b6c9",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "4c80c41d549168b87a42d7d86b6dd21ab1d681780252e01d7cbe76a4ea94432c",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/game-development-resume-20261125.md",
+          "source_id": "a890ed8b5c2b9878e55215f6",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "013f953c797e4b39f7c628b270a5474fb506d5f688329b91522b31e673779bb9",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-cli-e2e-2026-11-21.md",
+          "source_id": "80a2f97ac293ded331f8f385",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "dc41a0c775b8da2fbd8d2435a97a5b35a4ed8519c6b636f598e52ceb2d75c625",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-cli-stabilization.md",
+          "source_id": "912d44e9e6c9bd2a7559c373",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "21a5373bbee953a7ba3a8638d2638c7f9a5f0218ae8f25317a20fb62a28f995c",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-facade-kit-review.md",
+          "source_id": "7e334a1ace6ca3390c4386b0",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "b4c6e700dea9ecdd1bfc7cef67857d3b52c3184270a4e8be0b2113a4b61529d7",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-modular-wall-basics-and-kit-choice.md",
+          "source_id": "a3a564f3aa3c509c508dfe19",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "7133b8b0ae85eaa43fb0a60005094324f7130766bebb190abacf5891238b231a",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/workflows/gspawn-native-tile-scatter-rule-gallery.md",
+          "source_id": "cad954578645056ca9a20cb8",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "384dccefaa7394d511110982d1c3d8ffee1744668321ddda6e57a9ca3b1faf4f",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-native-walls-segment-example.md",
+          "source_id": "248448ff115e320fb40483be",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "7c69a99ce5ef83d88217bef12553c0f7ed36b744055aed86fffe2f359b9d7d23",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-native-z9-pillars-lessons.md",
+          "source_id": "6671d95f5265560e979ba363",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "f01e11f2ae3c4b14e1c0b239eb0f4ed660587f7fa2c86215affc5caebf224671",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-rc2-new-project.md",
+          "source_id": "b33f752ad81420a212899b14",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "bfd8a48d1d56f9cd0420f78e930fb387b07bae2922b01fa008c4f01fb78477e0",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-rc3-new-project.md",
+          "source_id": "5aee071fb84609c52640e456",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "8107dc38fc2bb0a2465bab8bc16a49ee631fd0a750f529284f49b62676ef65c9",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-rc4-firstboot-candidate.md",
+          "source_id": "1d7909a5ec92338f641987d6",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "877a6e7418780af579967dd54554a5e3edf538cea48e5a8681f9fd3240831335",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-variant-group-design-r0.md",
+          "source_id": "d92bc1c3129460966dc5f825",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "31f522b38a26cd70173930dd9775c003c09508cc9479db282775d3b679b8656d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/knowledge-lifecycle.md",
+          "source_id": "f871f95b191209c1aee9baea",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "2d5e6df49451627dae115ae6d1a4e5825e83b148e3000b9d5466f10a77f622ef",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/synty-unitypackage-prefab-audit-p0.md",
+          "source_id": "d795f69bba585648276f0fd0",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "92e1bb1b8175e31ba8e2305a10cae35ea4b5bd05c49e1eb726f99328f5c1ea26",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/tde-agent-cli-development.md",
+          "source_id": "eccdc75dfee075fc0a11954e",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "9f098c07b2d8a6d58efd1b1bf5158848fe81ce1e960ea61cb7642844388ba5b6",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/tde-agent-playmode-tests.md",
+          "source_id": "3b90e107d7f7fe6524b9cf8e",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "ba489dae329f113da3a985d820b05f45122a52d97cbbd165a242f4406af2a544",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/unity-rule-first-scene-generation.md",
+          "source_id": "a7dfb51be782dda949d37168",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "c22f5018c5f8f9b2a5df7cb3e16a58df25e150069e74dcebf2d08f3a14c9954d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        }
+      ],
+      "excluded": [],
+      "diagnostics": [],
+      "offset": 21,
+      "limit": 50,
+      "total_entries": 43,
+      "returned": 22,
+      "next_offset": null,
+      "has_more": false,
+      "changes_omitted": 0,
+      "excluded_omitted": 0,
+      "diagnostics_omitted": 0
+    }
+  ],
+  "confirm": {
+    "status": "COMPLETE",
+    "tree": "/home/sean/projects/unity-agent-knowledge",
+    "scopes": [
+      "docs"
+    ],
+    "checkpoint_revision": "c90f436ce8c4c7a1ab9418466dd2a1628b809c5b2f7b90f4731c4f5c12d4a3fb",
+    "git_baseline": null,
+    "initialization": "empty_unreviewed",
+    "accepted_files": 9,
+    "advanced": true,
+    "prior_acceptance_unknown": false,
+    "git_baseline_known": false
+  },
+  "after": [
+    {
+      "status": "COMPLETE",
+      "tree": "/home/sean/projects/unity-agent-knowledge",
+      "scopes": [
+        "docs"
+      ],
+      "baseline": null,
+      "baseline_kind": "maintenance_checkpoint",
+      "comparison": "working_tree_bytes",
+      "counts": {
+        "added": 34,
+        "modified": 0,
+        "deleted": 0,
+        "unknown": 0,
+        "unchanged": 9,
+        "rename_candidates": 0
+      },
+      "repo_id": "/home/sean/projects/unity-agent-knowledge/.git",
+      "head": "0ed0698c3c4c84d683b368608de91978222ea2a0",
+      "checkpoint_revision": "c90f436ce8c4c7a1ab9418466dd2a1628b809c5b2f7b90f4731c4f5c12d4a3fb",
+      "checkpoint_initialization": "empty_unreviewed",
+      "visible_scopes": [
+        "docs"
+      ],
+      "changes": [
+        {
+          "path": "docs/architecture/codex-unity-editor-bridges.md",
+          "source_id": "b19c6e6ffdf8b8bab47ca43c",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "0215d3f2cdb1b1649fb785925048d08179cb3007dd48c5978bb79395f7e5f3d8",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/architecture/unity-specialized-cli-extension.md",
+          "source_id": "7ca711d2635c5287c690b252",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "3500d9366bef245186deda1d10e8265ee8f3203a16a293c151a1a18fca967d05",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/assets/asset-study-template.md",
+          "source_id": "30e7befa09d05f951a77621c",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "43b4444a7b4667c7ff694193a72e4edee758c662d9d0e766c92c6bce987205b3",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/assets/synty/polygon-dungeon-realms/demo-desert-01-usage.md",
+          "source_id": "d24170a5e267481480a776df",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "cf53eff995940edb1270c9c600c46d3e007c0196778004b8fd652f93f7517e29",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/assets/synty/polygon-dungeon-realms/ruin-prefab-catalog.md",
+          "source_id": "12259cb5c9df432877b87441",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "1d67b0d39db91df01538457e58b254258dca91649cdc46691949a2a0fbbb7766",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/environments/eric-unity.md",
+          "source_id": "fd77776c3d24051667051972",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "5775fb5731ccf27f0e28f1148a3db7510b9c73a96578523414504509741374ee",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/gspawn-community-agent-2026-11-21.md",
+          "source_id": "74e15903c25f13fa330ee489",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "9e2af0e841969fffee33cc2e12971ae83d3fd67b5ab7fdd2fca3f2e76d2f45a0",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/synty-dungeon-realms-kit-compatibility.md",
+          "source_id": "b05967254b1aa39957a7c34c",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "261881ba091e716719f80e4dcfbba751a467c02b1e88b66af1164adefce2263f",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/agent-guide/01-builder-selection.md",
+          "source_id": "ee665d44159b12dc85509181",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "147a7f67c6dc00ac657ea384d5911b073d3a9171a3b6ceb490b2219471711733",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/agent-guide/02-fixed-architecture.md",
+          "source_id": "f3bca6ae2a9212303839bb09",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "ab85d4e648981a9eca1f3ef207c3483d217b77d1c0ff4d0be64a544dfc174959",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/agent-guide/03-theme-pattern.md",
+          "source_id": "699ec5901a4a5629604e6e25",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "171e5ce9d5cc991e3f592318c2b9a9eb011d2dcb363dbd096b79e78c95b1d218",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/agent-guide/04-flow-gameplay.md",
+          "source_id": "0127c1bcb6422db592a74ec7",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "3912ca99ce6812ff2ec4f7c2bf9fd95267cbe9990726c1db1596efa34f7af7da",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/agent-guide/05-modules-multilevel.md",
+          "source_id": "4cefce60040657ec281f2feb",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "806709238e4cbe63011760b1fc1b0446af22f93b013d44081d329c40dbefcaa9",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/agent-guide/07-validation-runtime.md",
+          "source_id": "7e9c3f4004f9f337fa02a257",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "b694c8b4089cf88e097a7f7529b29635c0f6318225bda0350a9ddfbfe714276d",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/official/current-index.md",
+          "source_id": "b08b5ae87ede69d9b3a486cc",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "3a721ad0e91808f971b880ceca09fce1cc8bae5862083398f3d9ba3a35b884fc",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/official/legacy.md",
+          "source_id": "6539ac71643df1ae41dc11e7",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "f1925548f947919fd84393cc624d86fb012828a254a8ffd1a824bd1f0dfbec64",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/gspawn-level-design.md",
+          "source_id": "c7972005712734d3ebe2b6c9",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "4c80c41d549168b87a42d7d86b6dd21ab1d681780252e01d7cbe76a4ea94432c",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/game-development-resume-20261125.md",
+          "source_id": "a890ed8b5c2b9878e55215f6",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "013f953c797e4b39f7c628b270a5474fb506d5f688329b91522b31e673779bb9",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-cli-e2e-2026-11-21.md",
+          "source_id": "80a2f97ac293ded331f8f385",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "dc41a0c775b8da2fbd8d2435a97a5b35a4ed8519c6b636f598e52ceb2d75c625",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-cli-stabilization.md",
+          "source_id": "912d44e9e6c9bd2a7559c373",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "21a5373bbee953a7ba3a8638d2638c7f9a5f0218ae8f25317a20fb62a28f995c",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-facade-kit-review.md",
+          "source_id": "7e334a1ace6ca3390c4386b0",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "b4c6e700dea9ecdd1bfc7cef67857d3b52c3184270a4e8be0b2113a4b61529d7",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        }
+      ],
+      "excluded": [],
+      "diagnostics": [],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 34,
+      "returned": 21,
+      "next_offset": 21,
+      "has_more": true,
+      "changes_omitted": 13,
+      "excluded_omitted": 0,
+      "diagnostics_omitted": 0,
+      "output_truncated": true
+    },
+    {
+      "status": "COMPLETE",
+      "tree": "/home/sean/projects/unity-agent-knowledge",
+      "scopes": [
+        "docs"
+      ],
+      "baseline": null,
+      "baseline_kind": "maintenance_checkpoint",
+      "comparison": "working_tree_bytes",
+      "counts": {
+        "added": 34,
+        "modified": 0,
+        "deleted": 0,
+        "unknown": 0,
+        "unchanged": 9,
+        "rename_candidates": 0
+      },
+      "repo_id": "/home/sean/projects/unity-agent-knowledge/.git",
+      "head": "0ed0698c3c4c84d683b368608de91978222ea2a0",
+      "checkpoint_revision": "c90f436ce8c4c7a1ab9418466dd2a1628b809c5b2f7b90f4731c4f5c12d4a3fb",
+      "checkpoint_initialization": "empty_unreviewed",
+      "visible_scopes": [
+        "docs"
+      ],
+      "changes": [
+        {
+          "path": "docs/workflows/gspawn-modular-wall-basics-and-kit-choice.md",
+          "source_id": "a3a564f3aa3c509c508dfe19",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "7133b8b0ae85eaa43fb0a60005094324f7130766bebb190abacf5891238b231a",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/workflows/gspawn-native-tile-scatter-rule-gallery.md",
+          "source_id": "cad954578645056ca9a20cb8",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "384dccefaa7394d511110982d1c3d8ffee1744668321ddda6e57a9ca3b1faf4f",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-native-walls-segment-example.md",
+          "source_id": "248448ff115e320fb40483be",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "7c69a99ce5ef83d88217bef12553c0f7ed36b744055aed86fffe2f359b9d7d23",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-native-z9-pillars-lessons.md",
+          "source_id": "6671d95f5265560e979ba363",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "f01e11f2ae3c4b14e1c0b239eb0f4ed660587f7fa2c86215affc5caebf224671",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-rc2-new-project.md",
+          "source_id": "b33f752ad81420a212899b14",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "bfd8a48d1d56f9cd0420f78e930fb387b07bae2922b01fa008c4f01fb78477e0",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-rc3-new-project.md",
+          "source_id": "5aee071fb84609c52640e456",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "8107dc38fc2bb0a2465bab8bc16a49ee631fd0a750f529284f49b62676ef65c9",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-rc4-firstboot-candidate.md",
+          "source_id": "1d7909a5ec92338f641987d6",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "877a6e7418780af579967dd54554a5e3edf538cea48e5a8681f9fd3240831335",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-variant-group-design-r0.md",
+          "source_id": "d92bc1c3129460966dc5f825",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "31f522b38a26cd70173930dd9775c003c09508cc9479db282775d3b679b8656d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/knowledge-lifecycle.md",
+          "source_id": "f871f95b191209c1aee9baea",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "2d5e6df49451627dae115ae6d1a4e5825e83b148e3000b9d5466f10a77f622ef",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/synty-unitypackage-prefab-audit-p0.md",
+          "source_id": "d795f69bba585648276f0fd0",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "92e1bb1b8175e31ba8e2305a10cae35ea4b5bd05c49e1eb726f99328f5c1ea26",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/tde-agent-cli-development.md",
+          "source_id": "eccdc75dfee075fc0a11954e",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "9f098c07b2d8a6d58efd1b1bf5158848fe81ce1e960ea61cb7642844388ba5b6",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/tde-agent-playmode-tests.md",
+          "source_id": "3b90e107d7f7fe6524b9cf8e",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "ba489dae329f113da3a985d820b05f45122a52d97cbbd165a242f4406af2a544",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/unity-rule-first-scene-generation.md",
+          "source_id": "a7dfb51be782dda949d37168",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "c22f5018c5f8f9b2a5df7cb3e16a58df25e150069e74dcebf2d08f3a14c9954d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        }
+      ],
+      "excluded": [],
+      "diagnostics": [],
+      "offset": 21,
+      "limit": 50,
+      "total_entries": 34,
+      "returned": 13,
+      "next_offset": null,
+      "has_more": false,
+      "changes_omitted": 0,
+      "excluded_omitted": 0,
+      "diagnostics_omitted": 0
+    }
+  ],
+  "repeat": [
+    {
+      "status": "COMPLETE",
+      "tree": "/home/sean/projects/unity-agent-knowledge",
+      "scopes": [
+        "docs"
+      ],
+      "baseline": null,
+      "baseline_kind": "maintenance_checkpoint",
+      "comparison": "working_tree_bytes",
+      "counts": {
+        "added": 34,
+        "modified": 0,
+        "deleted": 0,
+        "unknown": 0,
+        "unchanged": 9,
+        "rename_candidates": 0
+      },
+      "repo_id": "/home/sean/projects/unity-agent-knowledge/.git",
+      "head": "0ed0698c3c4c84d683b368608de91978222ea2a0",
+      "checkpoint_revision": "c90f436ce8c4c7a1ab9418466dd2a1628b809c5b2f7b90f4731c4f5c12d4a3fb",
+      "checkpoint_initialization": "empty_unreviewed",
+      "visible_scopes": [
+        "docs"
+      ],
+      "changes": [
+        {
+          "path": "docs/architecture/codex-unity-editor-bridges.md",
+          "source_id": "b19c6e6ffdf8b8bab47ca43c",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "0215d3f2cdb1b1649fb785925048d08179cb3007dd48c5978bb79395f7e5f3d8",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/architecture/unity-specialized-cli-extension.md",
+          "source_id": "7ca711d2635c5287c690b252",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "3500d9366bef245186deda1d10e8265ee8f3203a16a293c151a1a18fca967d05",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/assets/asset-study-template.md",
+          "source_id": "30e7befa09d05f951a77621c",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "43b4444a7b4667c7ff694193a72e4edee758c662d9d0e766c92c6bce987205b3",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/assets/synty/polygon-dungeon-realms/demo-desert-01-usage.md",
+          "source_id": "d24170a5e267481480a776df",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "cf53eff995940edb1270c9c600c46d3e007c0196778004b8fd652f93f7517e29",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/assets/synty/polygon-dungeon-realms/ruin-prefab-catalog.md",
+          "source_id": "12259cb5c9df432877b87441",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "1d67b0d39db91df01538457e58b254258dca91649cdc46691949a2a0fbbb7766",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/environments/eric-unity.md",
+          "source_id": "fd77776c3d24051667051972",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "5775fb5731ccf27f0e28f1148a3db7510b9c73a96578523414504509741374ee",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/gspawn-community-agent-2026-11-21.md",
+          "source_id": "74e15903c25f13fa330ee489",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "9e2af0e841969fffee33cc2e12971ae83d3fd67b5ab7fdd2fca3f2e76d2f45a0",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/synty-dungeon-realms-kit-compatibility.md",
+          "source_id": "b05967254b1aa39957a7c34c",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "261881ba091e716719f80e4dcfbba751a467c02b1e88b66af1164adefce2263f",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/agent-guide/01-builder-selection.md",
+          "source_id": "ee665d44159b12dc85509181",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "147a7f67c6dc00ac657ea384d5911b073d3a9171a3b6ceb490b2219471711733",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/agent-guide/02-fixed-architecture.md",
+          "source_id": "f3bca6ae2a9212303839bb09",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "ab85d4e648981a9eca1f3ef207c3483d217b77d1c0ff4d0be64a544dfc174959",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/agent-guide/03-theme-pattern.md",
+          "source_id": "699ec5901a4a5629604e6e25",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "171e5ce9d5cc991e3f592318c2b9a9eb011d2dcb363dbd096b79e78c95b1d218",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/agent-guide/04-flow-gameplay.md",
+          "source_id": "0127c1bcb6422db592a74ec7",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "3912ca99ce6812ff2ec4f7c2bf9fd95267cbe9990726c1db1596efa34f7af7da",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/agent-guide/05-modules-multilevel.md",
+          "source_id": "4cefce60040657ec281f2feb",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "806709238e4cbe63011760b1fc1b0446af22f93b013d44081d329c40dbefcaa9",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/agent-guide/07-validation-runtime.md",
+          "source_id": "7e9c3f4004f9f337fa02a257",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "b694c8b4089cf88e097a7f7529b29635c0f6318225bda0350a9ddfbfe714276d",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/official/current-index.md",
+          "source_id": "b08b5ae87ede69d9b3a486cc",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "3a721ad0e91808f971b880ceca09fce1cc8bae5862083398f3d9ba3a35b884fc",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/dungeon-architect/official/legacy.md",
+          "source_id": "6539ac71643df1ae41dc11e7",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "f1925548f947919fd84393cc624d86fb012828a254a8ffd1a824bd1f0dfbec64",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/tools/gspawn-level-design.md",
+          "source_id": "c7972005712734d3ebe2b6c9",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "4c80c41d549168b87a42d7d86b6dd21ab1d681780252e01d7cbe76a4ea94432c",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/game-development-resume-20261125.md",
+          "source_id": "a890ed8b5c2b9878e55215f6",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "013f953c797e4b39f7c628b270a5474fb506d5f688329b91522b31e673779bb9",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-cli-e2e-2026-11-21.md",
+          "source_id": "80a2f97ac293ded331f8f385",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "dc41a0c775b8da2fbd8d2435a97a5b35a4ed8519c6b636f598e52ceb2d75c625",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-cli-stabilization.md",
+          "source_id": "912d44e9e6c9bd2a7559c373",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "21a5373bbee953a7ba3a8638d2638c7f9a5f0218ae8f25317a20fb62a28f995c",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-facade-kit-review.md",
+          "source_id": "7e334a1ace6ca3390c4386b0",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "b4c6e700dea9ecdd1bfc7cef67857d3b52c3184270a4e8be0b2113a4b61529d7",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        }
+      ],
+      "excluded": [],
+      "diagnostics": [],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 34,
+      "returned": 21,
+      "next_offset": 21,
+      "has_more": true,
+      "changes_omitted": 13,
+      "excluded_omitted": 0,
+      "diagnostics_omitted": 0,
+      "output_truncated": true
+    },
+    {
+      "status": "COMPLETE",
+      "tree": "/home/sean/projects/unity-agent-knowledge",
+      "scopes": [
+        "docs"
+      ],
+      "baseline": null,
+      "baseline_kind": "maintenance_checkpoint",
+      "comparison": "working_tree_bytes",
+      "counts": {
+        "added": 34,
+        "modified": 0,
+        "deleted": 0,
+        "unknown": 0,
+        "unchanged": 9,
+        "rename_candidates": 0
+      },
+      "repo_id": "/home/sean/projects/unity-agent-knowledge/.git",
+      "head": "0ed0698c3c4c84d683b368608de91978222ea2a0",
+      "checkpoint_revision": "c90f436ce8c4c7a1ab9418466dd2a1628b809c5b2f7b90f4731c4f5c12d4a3fb",
+      "checkpoint_initialization": "empty_unreviewed",
+      "visible_scopes": [
+        "docs"
+      ],
+      "changes": [
+        {
+          "path": "docs/workflows/gspawn-modular-wall-basics-and-kit-choice.md",
+          "source_id": "a3a564f3aa3c509c508dfe19",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "7133b8b0ae85eaa43fb0a60005094324f7130766bebb190abacf5891238b231a",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/workflows/gspawn-native-tile-scatter-rule-gallery.md",
+          "source_id": "cad954578645056ca9a20cb8",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "384dccefaa7394d511110982d1c3d8ffee1744668321ddda6e57a9ca3b1faf4f",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-native-walls-segment-example.md",
+          "source_id": "248448ff115e320fb40483be",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "7c69a99ce5ef83d88217bef12553c0f7ed36b744055aed86fffe2f359b9d7d23",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-native-z9-pillars-lessons.md",
+          "source_id": "6671d95f5265560e979ba363",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "f01e11f2ae3c4b14e1c0b239eb0f4ed660587f7fa2c86215affc5caebf224671",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-rc2-new-project.md",
+          "source_id": "b33f752ad81420a212899b14",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "bfd8a48d1d56f9cd0420f78e930fb387b07bae2922b01fa008c4f01fb78477e0",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-rc3-new-project.md",
+          "source_id": "5aee071fb84609c52640e456",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "8107dc38fc2bb0a2465bab8bc16a49ee631fd0a750f529284f49b62676ef65c9",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-rc4-firstboot-candidate.md",
+          "source_id": "1d7909a5ec92338f641987d6",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "877a6e7418780af579967dd54554a5e3edf538cea48e5a8681f9fd3240831335",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/gspawn-variant-group-design-r0.md",
+          "source_id": "d92bc1c3129460966dc5f825",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "31f522b38a26cd70173930dd9775c003c09508cc9479db282775d3b679b8656d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/knowledge-lifecycle.md",
+          "source_id": "f871f95b191209c1aee9baea",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "2d5e6df49451627dae115ae6d1a4e5825e83b148e3000b9d5466f10a77f622ef",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/synty-unitypackage-prefab-audit-p0.md",
+          "source_id": "d795f69bba585648276f0fd0",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "92e1bb1b8175e31ba8e2305a10cae35ea4b5bd05c49e1eb726f99328f5c1ea26",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/tde-agent-cli-development.md",
+          "source_id": "eccdc75dfee075fc0a11954e",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "9f098c07b2d8a6d58efd1b1bf5158848fe81ce1e960ea61cb7642844388ba5b6",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/tde-agent-playmode-tests.md",
+          "source_id": "3b90e107d7f7fe6524b9cf8e",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "ba489dae329f113da3a985d820b05f45122a52d97cbbd165a242f4406af2a544",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/workflows/unity-rule-first-scene-generation.md",
+          "source_id": "a7dfb51be782dda949d37168",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "c22f5018c5f8f9b2a5df7cb3e16a58df25e150069e74dcebf2d08f3a14c9954d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        }
+      ],
+      "excluded": [],
+      "diagnostics": [],
+      "offset": 21,
+      "limit": 50,
+      "total_entries": 34,
+      "returned": 13,
+      "next_offset": null,
+      "has_more": false,
+      "changes_omitted": 0,
+      "excluded_omitted": 0,
+      "diagnostics_omitted": 0
+    }
+  ],
+  "cost": {
+    "before": [
+      {
+        "bytes": 8082,
+        "seconds": 0.11005097799716168,
+        "exit": 0
+      },
+      {
+        "bytes": 8124,
+        "seconds": 0.11066225600006874,
+        "exit": 0
+      }
+    ],
+    "confirm": {
+      "bytes": 380,
+      "seconds": 0.1497607630008133,
+      "exit": 0
+    },
+    "after": [
+      {
+        "bytes": 7981,
+        "seconds": 0.11040223099917057,
+        "exit": 0
+      },
+      {
+        "bytes": 5153,
+        "seconds": 0.11195831300210557,
+        "exit": 0
+      }
+    ],
+    "repeat": [
+      {
+        "bytes": 7981,
+        "seconds": 0.1225716070002818,
+        "exit": 0
+      },
+      {
+        "bytes": 5153,
+        "seconds": 0.12269729200124857,
+        "exit": 0
+      }
+    ]
+  },
+  "hashes": {
+    "AGENTS.md": "9fb29220b5e03b46ccf4d8aa768b20b2c009d023d08b582fd5efd3987ed7d8f5",
+    "README.md": "b54d44d1f6ea7a172731858ddfbc3cf9c75f73e323607ccd430dec1200dc4ff3",
+    "docs/architecture/codex-unity-editor-bridges.md": "0215d3f2cdb1b1649fb785925048d08179cb3007dd48c5978bb79395f7e5f3d8",
+    "docs/architecture/unity-specialized-cli-extension.md": "3500d9366bef245186deda1d10e8265ee8f3203a16a293c151a1a18fca967d05",
+    "docs/assets/asset-study-template.md": "43b4444a7b4667c7ff694193a72e4edee758c662d9d0e766c92c6bce987205b3",
+    "docs/assets/synty/polygon-dungeon-realms/demo-desert-01-usage.md": "cf53eff995940edb1270c9c600c46d3e007c0196778004b8fd652f93f7517e29",
+    "docs/assets/synty/polygon-dungeon-realms/ruin-prefab-catalog.md": "1d67b0d39db91df01538457e58b254258dca91649cdc46691949a2a0fbbb7766",
+    "docs/environments/eric-unity.md": "5775fb5731ccf27f0e28f1148a3db7510b9c73a96578523414504509741374ee",
+    "docs/research/gspawn-community-agent-2026-11-21.md": "9e2af0e841969fffee33cc2e12971ae83d3fd67b5ab7fdd2fca3f2e76d2f45a0",
+    "docs/research/synty-dungeon-realms-kit-compatibility.md": "261881ba091e716719f80e4dcfbba751a467c02b1e88b66af1164adefce2263f",
+    "docs/tools/dungeon-architect-rule-navigation.md": "94fcbd56c046a4ad4dad8eae9b354028307b273822ba6cc7010c88664e0c34b3",
+    "docs/tools/dungeon-architect/AUDIT-20261124.md": "c2271cefdd199b95797312cdde1d8a56a557d2d33a9c37d346d4c895439f0409",
+    "docs/tools/dungeon-architect/MAINTENANCE.md": "0025aec80b33ad3bd87cb71599857c375134c9a820dfbad40c91a2761fba26df",
+    "docs/tools/dungeon-architect/README.md": "ab6104ce96cd5c29e0f64fc251a1e446b3a7a502c9880f90707f42592c09d2bc",
+    "docs/tools/dungeon-architect/agent-guide/01-builder-selection.md": "147a7f67c6dc00ac657ea384d5911b073d3a9171a3b6ceb490b2219471711733",
+    "docs/tools/dungeon-architect/agent-guide/02-fixed-architecture.md": "ab85d4e648981a9eca1f3ef207c3483d217b77d1c0ff4d0be64a544dfc174959",
+    "docs/tools/dungeon-architect/agent-guide/03-theme-pattern.md": "171e5ce9d5cc991e3f592318c2b9a9eb011d2dcb363dbd096b79e78c95b1d218",
+    "docs/tools/dungeon-architect/agent-guide/04-flow-gameplay.md": "3912ca99ce6812ff2ec4f7c2bf9fd95267cbe9990726c1db1596efa34f7af7da",
+    "docs/tools/dungeon-architect/agent-guide/05-modules-multilevel.md": "806709238e4cbe63011760b1fc1b0446af22f93b013d44081d329c40dbefcaa9",
+    "docs/tools/dungeon-architect/agent-guide/06-edit-rebuild.md": "28b4bae4d59b14b11b637df6b2879c54267f55a4d69602a2018a0c8785bae45e",
+    "docs/tools/dungeon-architect/agent-guide/07-validation-runtime.md": "b694c8b4089cf88e097a7f7529b29635c0f6318225bda0350a9ddfbfe714276d",
+    "docs/tools/dungeon-architect/agent-guide/README.md": "2c332003e71664d52179a9aabd0b411244764678e1cb479f58d548cca6beb110",
+    "docs/tools/dungeon-architect/discussion/README.md": "6cb61582663e06a31f59256d5b6891d5337a1e426f1d3a91273a6b0127a5d0f9",
+    "docs/tools/dungeon-architect/evidence/README.md": "40b92cda354f5aebb4eeababc7568d6000f7d6ed957ff045d6844f093600f542",
+    "docs/tools/dungeon-architect/official/README.md": "7c88583bdf03a1e8a8890dc4c13cd23d5284974fb0de4dda1bf9611437a08e0a",
+    "docs/tools/dungeon-architect/official/current-index.md": "3a721ad0e91808f971b880ceca09fce1cc8bae5862083398f3d9ba3a35b884fc",
+    "docs/tools/dungeon-architect/official/legacy.md": "f1925548f947919fd84393cc624d86fb012828a254a8ffd1a824bd1f0dfbec64",
+    "docs/tools/gspawn-level-design.md": "4c80c41d549168b87a42d7d86b6dd21ab1d681780252e01d7cbe76a4ea94432c",
+    "docs/workflows/game-development-resume-20261125.md": "013f953c797e4b39f7c628b270a5474fb506d5f688329b91522b31e673779bb9",
+    "docs/workflows/gspawn-cli-e2e-2026-11-21.md": "dc41a0c775b8da2fbd8d2435a97a5b35a4ed8519c6b636f598e52ceb2d75c625",
+    "docs/workflows/gspawn-cli-stabilization.md": "21a5373bbee953a7ba3a8638d2638c7f9a5f0218ae8f25317a20fb62a28f995c",
+    "docs/workflows/gspawn-facade-kit-review.md": "b4c6e700dea9ecdd1bfc7cef67857d3b52c3184270a4e8be0b2113a4b61529d7",
+    "docs/workflows/gspawn-modular-wall-basics-and-kit-choice.md": "7133b8b0ae85eaa43fb0a60005094324f7130766bebb190abacf5891238b231a",
+    "docs/workflows/gspawn-native-tile-scatter-rule-gallery.md": "384dccefaa7394d511110982d1c3d8ffee1744668321ddda6e57a9ca3b1faf4f",
+    "docs/workflows/gspawn-native-walls-segment-example.md": "7c69a99ce5ef83d88217bef12553c0f7ed36b744055aed86fffe2f359b9d7d23",
+    "docs/workflows/gspawn-native-z9-pillars-lessons.md": "f01e11f2ae3c4b14e1c0b239eb0f4ed660587f7fa2c86215affc5caebf224671",
+    "docs/workflows/gspawn-rc2-new-project.md": "bfd8a48d1d56f9cd0420f78e930fb387b07bae2922b01fa008c4f01fb78477e0",
+    "docs/workflows/gspawn-rc3-new-project.md": "8107dc38fc2bb0a2465bab8bc16a49ee631fd0a750f529284f49b62676ef65c9",
+    "docs/workflows/gspawn-rc4-firstboot-candidate.md": "877a6e7418780af579967dd54554a5e3edf538cea48e5a8681f9fd3240831335",
+    "docs/workflows/gspawn-variant-group-design-r0.md": "31f522b38a26cd70173930dd9775c003c09508cc9479db282775d3b679b8656d",
+    "docs/workflows/knowledge-lifecycle.md": "2d5e6df49451627dae115ae6d1a4e5825e83b148e3000b9d5466f10a77f622ef",
+    "docs/workflows/synty-unitypackage-prefab-audit-p0.md": "92e1bb1b8175e31ba8e2305a10cae35ea4b5bd05c49e1eb726f99328f5c1ea26",
+    "docs/workflows/tde-agent-cli-development.md": "9f098c07b2d8a6d58efd1b1bf5158848fe81ce1e960ea61cb7642844388ba5b6",
+    "docs/workflows/tde-agent-playmode-tests.md": "ba489dae329f113da3a985d820b05f45122a52d97cbbd165a242f4406af2a544",
+    "docs/workflows/unity-rule-first-scene-generation.md": "c22f5018c5f8f9b2a5df7cb3e16a58df25e150069e74dcebf2d08f3a14c9954d",
+    "skills/gspawn-cli/SKILL.md": "a1934bb15977db3ff9e1410cf272d98649d89e411c66f61c60d51abd19df0a6b",
+    "templates/AGENTS.unity.fragment.md": "bbeb991787951409faca0f2b828bd2fc8054fb835a130df5010390354a648ae8"
+  },
+  "git_status": [
+    " M README.md",
+    "?? docs/tools/dungeon-architect-rule-navigation.md",
+    "?? docs/tools/dungeon-architect/",
+    "?? docs/workflows/gspawn-modular-wall-basics-and-kit-choice.md",
+    ""
+  ],
+  "business_writes": 0,
+  "refresh": 0,
+  "repeat_confirm": 0
+}

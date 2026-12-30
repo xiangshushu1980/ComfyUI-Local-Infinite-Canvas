@@ -1,0 +1,4 @@
+import {createRequire} from 'node:module';
+const {chromium}=createRequire(import.meta.url)('/home/sean/.npm/_npx/e41f203b7505f1fb/node_modules/playwright');
+const b=await chromium.launch({headless:true,executablePath:'/home/sean/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome',args:['--host-resolver-rules=MAP canvas.localhost 127.0.0.1','--no-proxy-server','--disable-gpu']});
+try {const p=await b.newPage({viewport:{width:1800,height:1100}}); p.on('pageerror',e=>console.log('ERR',e.message)); await p.goto('http://canvas.localhost/canvas/war174-i5-d7'); await p.waitForTimeout(3500); console.log((await p.locator('body').innerText()).slice(0,2500)); console.log(await p.locator('button').evaluateAll(bs=>bs.map(b=>({text:b.innerText,aria:b.getAttribute('aria-label'),title:b.title})).filter(x=>x.text||x.aria||x.title).slice(0,40))); await p.screenshot({path:new URL('./browser-initial.png',import.meta.url).pathname});}finally{await b.close()}

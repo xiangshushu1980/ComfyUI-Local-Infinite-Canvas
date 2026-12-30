@@ -1,0 +1,30 @@
+{
+  "A": {
+    "input_tokens": 31495,
+    "cached_input_tokens": 9472,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 824,
+    "reasoning_output_tokens": 141
+  },
+  "B": {
+    "input_tokens": 37103,
+    "cached_input_tokens": 9472,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 873,
+    "reasoning_output_tokens": 65
+  },
+  "C": {
+    "input_tokens": 26832,
+    "cached_input_tokens": 9472,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 744,
+    "reasoning_output_tokens": 26
+  },
+  "S": {
+    "input_tokens": 39957,
+    "cached_input_tokens": 9472,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 858,
+    "reasoning_output_tokens": 19
+  }
+}

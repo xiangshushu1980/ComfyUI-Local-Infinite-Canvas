@@ -1,0 +1,20 @@
+{
+  "2K source": {
+    "width": 2048,
+    "height": 1024,
+    "edge_mae_rgb": 5.83203125
+  },
+  "Kandinsky 4K": {
+    "width": 4096,
+    "height": 2048,
+    "edge_mae_rgb": 5.73583984375
+  },
+  "Kandinsky 8K": {
+    "width": 8192,
+    "height": 4096,
+    "edge_mae_rgb": 4.870686848958333
+  },
+  "output_sha256": "61b496913ed4618e73721534400751f7283d09ecf331ba5501a12c809c1a7ab6",
+  "source_padding": 128,
+  "output_crop_each_side": 512
+}

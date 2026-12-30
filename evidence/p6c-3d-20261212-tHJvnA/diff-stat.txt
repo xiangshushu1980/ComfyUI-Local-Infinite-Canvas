@@ -1,0 +1,19 @@
+ comfyui-gateway/src/comfy-client.js                |   2 +-
+ comfyui-gateway/src/hive-execution-gate.js         |  12 +-
+ comfyui-gateway/src/local-workflow-runtime.d.ts    |   2 +-
+ comfyui-gateway/test/hive-execution-gate.test.js   |  59 ++++++++-
+ .../src/models/fixtures/local-workflow-host.mts    |   6 +
+ .../src/models/hive-memory-admission.test.ts       | 135 +++++++++++++++++++++
+ .../server/src/models/hive-memory-admission.ts     |  70 +++++++++++
+ packages/server/src/models/local-workflows.test.ts |  25 ++++
+ packages/server/src/models/local-workflows.ts      |  18 ++-
+ packages/server/src/models/real-local-workflows.ts |  14 ++-
+ .../server/src/models/strata-lifecycle.test.ts     |  20 +++
+ packages/server/src/models/strata-lifecycle.ts     |   5 +
+ packages/server/src/models/strata-real-io.test.ts  |  22 +++-
+ packages/server/src/models/strata-real-io.ts       |   2 +
+ packages/server/src/models/tasks.ts                |   4 +-
+ packages/server/src/models/tela-lifecycle.test.ts  |  85 +++++++++++++
+ packages/server/src/models/tela-lifecycle.ts       |  90 ++++++++++----
+ scripts/strata-caller/build-gate.sh                |   2 +-
+ 18 files changed, 532 insertions(+), 41 deletions(-)

@@ -1,0 +1,65 @@
+{
+  "canvas": "war174-i5-d7",
+  "nodes": [
+    {
+      "id": "war174-source",
+      "title": "玻璃房 · 小说原文",
+      "version": "S@1",
+      "contentLength": 245
+    },
+    {
+      "id": "war170-script-overall",
+      "title": "剧本分析",
+      "version": "N@1",
+      "contentLength": 186
+    },
+    {
+      "id": "war170-script-CH1",
+      "title": "玻璃房",
+      "version": "N@1",
+      "contentLength": 72
+    },
+    {
+      "id": "war170-script-SC1",
+      "title": "怀表交付与来历转述",
+      "version": "N@1",
+      "contentLength": 145
+    },
+    {
+      "id": "war170-script-SC2",
+      "title": "江澄的旧站记忆",
+      "version": "N@1",
+      "contentLength": 107
+    },
+    {
+      "id": "war170-script-SC3",
+      "title": "末班车取消与陌生来电警告",
+      "version": "N@1",
+      "contentLength": 278
+    },
+    {
+      "id": "war170-document-MD-1",
+      "title": "章节功能 · MD-1@1 · 最新",
+      "version": "MD-1@1",
+      "contentLength": 219
+    },
+    {
+      "id": "war170-document-MD-2",
+      "title": "场功能 · MD-2@1 · 最新",
+      "version": "MD-2@1",
+      "contentLength": 118
+    },
+    {
+      "id": "war170-document-MD-3",
+      "title": "场功能 · MD-3@1 · 最新",
+      "version": "MD-3@1",
+      "contentLength": 110
+    },
+    {
+      "id": "war170-document-MD-4",
+      "title": "场功能 · MD-4@1 · 最新",
+      "version": "MD-4@1",
+      "contentLength": 137
+    }
+  ]
+}

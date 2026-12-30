@@ -1,0 +1,32 @@
+{
+  "candidate": "N@1",
+  "candidateSha": "de0f7ef91feccafb8adcb6763b19a78f0f0ddae3f43d0f3a5b2b622c542911a3",
+  "approved": false,
+  "model": "gpt-6-luna",
+  "nativeRunMs": 76576,
+  "usage": {
+    "inputTokens": 31075,
+    "outputTokens": 3880,
+    "totalTokens": 34955,
+    "cacheReadTokens": 0
+  },
+  "chapters": 2,
+  "scenes": 4,
+  "seconds": 80,
+  "events": 4,
+  "reveal": 4,
+  "gaps": 4,
+  "analysis": 2,
+  "strictValidationPassed": true,
+  "archiveMatchesN": true,
+  "browser": {
+    "url": "http://canvas.localhost/canvas/war170-e1-last-letter",
+    "realModel": "gpt-6-luna",
+    "noToken": true,
+    "candidate": "N@1",
+    "projectionCount": 7,
+    "groupCount": 2,
+    "reopenPreserved": true,
+    "elapsedMs": 81214
+  }
+}

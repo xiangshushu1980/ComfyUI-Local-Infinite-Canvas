@@ -1,0 +1,17 @@
+{
+  "name": "A1-projection-candidate.png",
+  "subfolder": "WAR-186/r2b",
+  "type": "input",
+  "asset": {
+    "id": "bdffdb23-fb68-4482-9bb9-b138898a5f23",
+    "name": "A1-projection-candidate.png",
+    "asset_hash": "blake3:bc40603e72e6e7a80307697b34e690fc17b4be51123521fc477989649cc7a1de",
+    "size": 194618,
+    "mime_type": "image/png",
+    "tags": [
+      "input",
+      "uploaded"
+    ],
+    "preview_url": "/api/view?type=input&filename=A1-projection-candidate.png&subfolder=WAR-186%2Fr2b"
+  }
+}

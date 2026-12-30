@@ -1,0 +1,18 @@
+{
+  "h3_frame_ref_1.png": {
+    "sha256": "d6bcff697b0a1c3fc17692c3644daf150edfe0be5966dcbbc8df817f82c2e48c",
+    "bytes": 1216527
+  },
+  "h3_frame_ref_2.png": {
+    "sha256": "259f46eb04e977036a34bfa784c9cfacf4d91a255af1508899f72c62b81c6230",
+    "bytes": 1193954
+  },
+  "h3_frame_ref_3.png": {
+    "sha256": "14314a54df5beb54b15f56a1d1c2c592b347087c0df3ac9e4f163ee2374b9dcb",
+    "bytes": 1147087
+  },
+  "h3_frame_ref_4.png": {
+    "sha256": "4a853f271b8ff83d4f6f2da5693f23342b90c982860a9e16047f45d49ab933a5",
+    "bytes": 1153604
+  }
+}

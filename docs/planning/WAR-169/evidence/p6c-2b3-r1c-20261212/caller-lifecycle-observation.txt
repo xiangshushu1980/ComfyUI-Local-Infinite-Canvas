@@ -1,0 +1,12 @@
+Type=simple
+Restart=no
+MainPID=33466
+TriggeredBy=strata-caller.socket
+ActiveState=active
+Triggers=strata-caller.service
+ActiveState=active
+/home/sean/.pi/worker/caller/server.mjs:114:        console.log("request finished",request.op,result.status,caller.localState().state,caller.localState().leaseId||"none");
+/home/sean/.pi/worker/caller/server.mjs:132:    if(await caller.reconcile())console.log("external unload reconciled: lease released");
+/home/sean/.pi/worker/caller/server.mjs:134:    if(!connections&&!pending.size&&!caller.busy()&&!caller.localState().leaseId)await shutdown("no resident backend");
+/home/sean/.pi/worker/caller/server.mjs:145:  if(caller.localState().leaseId){
+/home/sean/.pi/worker/caller/controller.mjs:22:      await io.load(admitted);

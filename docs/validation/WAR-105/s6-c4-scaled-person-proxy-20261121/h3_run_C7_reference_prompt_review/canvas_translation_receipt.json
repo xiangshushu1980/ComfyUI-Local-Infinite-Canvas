@@ -1,0 +1,10 @@
+{
+  "result": "PASS_READBACK",
+  "projectId": "0IUCMQLGZknVwSKr2durI",
+  "nodeId": "war105-s6-c7-20261121-translation-zh",
+  "before": 21,
+  "after": 22,
+  "englishSHA256": "e68057843539371a185ee841bb1ea72897cdf8d496f3cad7787eba12ec40dd6d",
+  "translationSHA256": "dca22779040b8b62e7d8ae0d60db096f24dcdafd21254ac723b1d41b3ac49c32",
+  "GPU": "NOT_SUBMITTED"
+}

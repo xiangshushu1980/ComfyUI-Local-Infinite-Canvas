@@ -1,0 +1,4822 @@
+{
+  "id": "WAR-126",
+  "stage": "R1b",
+  "mode": "CPU reusing prior labeled masks, no inference",
+  "upstreamSha": "d5b6e67d7610473d532f4a866fe4009806732e43",
+  "playcanvas": "2.19.0",
+  "environment": {
+    "node": "v24.18.0",
+    "gridPoints": 500000,
+    "gridCellSize": 0.25,
+    "gridCells": 19872,
+    "gridBuildMs": 40.44
+  },
+  "inputs": {
+    "ply": "/mnt/i/BlenderAssets/Incoming/WAR116-camera-p0-20261122/p10-gaussian-collision-20261123/Studio11_500k_sample_world_gaussian.ply",
+    "sha256": "397256399e87946e5d438406f80c94b2b72ad2910e1a6e345380f2a8a5d502ba",
+    "cameraViews": [
+      1,
+      24,
+      48,
+      71,
+      94,
+      118,
+      141
+    ],
+    "observationCount": 28,
+    "precomputedIdentity": "WAR-121 P4 provided; not automatically discovered by upstream",
+    "tableReference": {
+      "centerXYZ": [
+        1.123944,
+        -1.574955,
+        0.825
+      ],
+      "source": "WAR-121 R2 inferred tabletop; not independent ground truth"
+    }
+  },
+  "reports": [
+    {
+      "minScore": 0,
+      "depthBand": 0.35,
+      "observationsCount": 28,
+      "nonEmptyCount": 28,
+      "countAllLifted": 22304,
+      "totalLiftMs": 245.042,
+      "tableDistanceFromR2ProxyM": 0.27027,
+      "independentGroupResults": [
+        {
+          "group": "table",
+          "observations": 7,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94,
+            118,
+            141
+          ],
+          "objects": [
+            {
+              "label": "dining table",
+              "splatCount": 2115,
+              "candidates": 2529,
+              "sourceViews": 7,
+              "centerBlenderXYZ": [
+                1.377612484205981,
+                -1.5581743062810696,
+                0.7332490354701524
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  0.8264288306236267,
+                  0.006614895537495613,
+                  1.1694777011871338
+                ],
+                "max": [
+                  1.7419308423995972,
+                  0.8669444918632507,
+                  2.0794739723205566
+                ]
+              },
+              "voteAtLeast2": 2115
+            }
+          ],
+          "liftRuntimeMs": 0.37
+        },
+        {
+          "group": "P4_Chair_Cluster_01",
+          "observations": 7,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94,
+            118,
+            141
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 651,
+              "candidates": 682,
+              "sourceViews": 7,
+              "centerBlenderXYZ": [
+                1.5720177445726644,
+                -2.1859302919947425,
+                0.5380466209630819
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  1.1798425912857056,
+                  -0.01110333576798439,
+                  1.8327614068984985
+                ],
+                "max": [
+                  1.8218783140182495,
+                  0.8319466710090637,
+                  2.549391508102417
+                ]
+              },
+              "voteAtLeast2": 651
+            }
+          ],
+          "liftRuntimeMs": 0.142
+        },
+        {
+          "group": "P4_Chair_Cluster_02",
+          "observations": 6,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94,
+            141
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 1002,
+              "candidates": 1241,
+              "sourceViews": 6,
+              "centerBlenderXYZ": [
+                1.488396803656976,
+                -1.0068388885247732,
+                0.5436745708975141
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  1.0714995861053467,
+                  0.003615156514570117,
+                  0.7843937873840332
+                ],
+                "max": [
+                  1.7058948278427124,
+                  0.8330031037330627,
+                  1.4007339477539062
+                ]
+              },
+              "voteAtLeast2": 1002
+            }
+          ],
+          "liftRuntimeMs": 0.2
+        },
+        {
+          "group": "P4_Couch_Cluster_03",
+          "observations": 4,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71
+          ],
+          "objects": [
+            {
+              "label": "couch",
+              "splatCount": 1971,
+              "candidates": 2469,
+              "sourceViews": 4,
+              "centerBlenderXYZ": [
+                3.29182456617486,
+                -2.1667729034936714,
+                0.552202098143397
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  2.6613566875457764,
+                  0.3175431191921234,
+                  1.6364378929138184
+                ],
+                "max": [
+                  3.927429676055908,
+                  0.7312513589859009,
+                  2.7686986923217773
+                ]
+              },
+              "voteAtLeast2": 1971
+            }
+          ],
+          "liftRuntimeMs": 0.187
+        },
+        {
+          "group": "P4_Chair_Cluster_04",
+          "observations": 4,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 102,
+              "candidates": 509,
+              "sourceViews": 4,
+              "centerBlenderXYZ": [
+                0.9990886093354693,
+                -2.286878069241842,
+                0.782672680183953
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  0.6824436187744141,
+                  0.45149385929107666,
+                  2.050086498260498
+                ],
+                "max": [
+                  1.4290136098861694,
+                  0.8326302170753479,
+                  2.5714333057403564
+                ]
+              },
+              "voteAtLeast2": 102
+            }
+          ],
+          "liftRuntimeMs": 0.033
+        }
+      ],
+      "groupPairOverlaps": [
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Chair_Cluster_02",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Couch_Cluster_03",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_02",
+          "b": "P4_Couch_Cluster_03",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_02",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Couch_Cluster_03",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        }
+      ],
+      "originalRegistry": {
+        "objectCount": 3,
+        "objects": [
+          {
+            "label": "dining table",
+            "sourceViews": 7,
+            "membership": 2115,
+            "centerBlenderXYZ": [
+              1.377612484205981,
+              -1.5581743062810696,
+              0.7332490354701524
+            ]
+          },
+          {
+            "label": "chair",
+            "sourceViews": 17,
+            "membership": 1756,
+            "centerBlenderXYZ": [
+              1.4908512211266847,
+              -1.5189364930288123,
+              0.5554384128797307
+            ]
+          },
+          {
+            "label": "couch",
+            "sourceViews": 4,
+            "membership": 1971,
+            "centerBlenderXYZ": [
+              3.29182456617486,
+              -2.1667729034936714,
+              0.552202098143397
+            ]
+          }
+        ],
+        "labelEvidence": {
+          "dining table": {
+            "groups": [
+              "table"
+            ],
+            "distinctFrames": 7,
+            "observations": 7
+          },
+          "chair": {
+            "groups": [
+              "P4_Chair_Cluster_01",
+              "P4_Chair_Cluster_02",
+              "P4_Chair_Cluster_04"
+            ],
+            "distinctFrames": 7,
+            "observations": 17
+          },
+          "couch": {
+            "groups": [
+              "P4_Couch_Cluster_03"
+            ],
+            "distinctFrames": 4,
+            "observations": 4
+          }
+        },
+        "assignments": [
+          {
+            "frame": 1,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88cyz-0",
+            "assignedLabel": "dining table",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88cyz-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88cyz-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88cyz-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88cyz-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 118,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88cyz-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 141,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88cyz-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88cz1-1",
+            "assignedLabel": "chair",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88cz1-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88cz1-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88cz1-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88cz1-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 118,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88cz1-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 141,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88cz1-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88cz1-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88cz1-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88cz1-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88cz1-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88cz1-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 141,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88cz1-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88cz2-2",
+            "assignedLabel": "couch",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88cz2-2",
+            "assignedLabel": "couch",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88cz2-2",
+            "assignedLabel": "couch",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88cz2-2",
+            "assignedLabel": "couch",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Chair_Cluster_04",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88cz1-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Chair_Cluster_04",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88cz1-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Chair_Cluster_04",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88cz1-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_04",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88cz1-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          }
+        ]
+      },
+      "elapsedMs": 251.231
+    },
+    {
+      "minScore": 0,
+      "depthBand": 0.75,
+      "observationsCount": 28,
+      "nonEmptyCount": 28,
+      "countAllLifted": 36422,
+      "totalLiftMs": 238.12,
+      "tableDistanceFromR2ProxyM": 0.11394,
+      "independentGroupResults": [
+        {
+          "group": "table",
+          "observations": 7,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94,
+            118,
+            141
+          ],
+          "objects": [
+            {
+              "label": "dining table",
+              "splatCount": 3256,
+              "candidates": 3874,
+              "sourceViews": 7,
+              "centerBlenderXYZ": [
+                1.2052291422459944,
+                -1.586455920111635,
+                0.7459897547412528
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  0.4026159644126892,
+                  -0.00822705402970314,
+                  1.1670554876327515
+                ],
+                "max": [
+                  1.7419308423995972,
+                  0.9046769738197327,
+                  2.124086856842041
+                ]
+              },
+              "voteAtLeast2": 3256
+            }
+          ],
+          "liftRuntimeMs": 0.544
+        },
+        {
+          "group": "P4_Chair_Cluster_01",
+          "observations": 7,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94,
+            118,
+            141
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 1086,
+              "candidates": 1270,
+              "sourceViews": 7,
+              "centerBlenderXYZ": [
+                1.4092564353956043,
+                -2.336803403568092,
+                0.510833954176358
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  0.8376070857048035,
+                  -0.03824210539460182,
+                  1.8327614068984985
+                ],
+                "max": [
+                  1.8218783140182495,
+                  0.8319466710090637,
+                  2.765892744064331
+                ]
+              },
+              "voteAtLeast2": 1086
+            }
+          ],
+          "liftRuntimeMs": 0.178
+        },
+        {
+          "group": "P4_Chair_Cluster_02",
+          "observations": 6,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94,
+            141
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 1679,
+              "candidates": 2232,
+              "sourceViews": 6,
+              "centerBlenderXYZ": [
+                1.3066666064481072,
+                -1.0239081353286392,
+                0.5054277278985739
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  0.6729722619056702,
+                  0.003615156514570117,
+                  0.7843937873840332
+                ],
+                "max": [
+                  1.7058948278427124,
+                  0.8332517743110657,
+                  1.638770580291748
+                ]
+              },
+              "voteAtLeast2": 1679
+            }
+          ],
+          "liftRuntimeMs": 0.298
+        },
+        {
+          "group": "P4_Couch_Cluster_03",
+          "observations": 4,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71
+          ],
+          "objects": [
+            {
+              "label": "couch",
+              "splatCount": 2678,
+              "candidates": 3060,
+              "sourceViews": 4,
+              "centerBlenderXYZ": [
+                3.2172609018335776,
+                -2.219308075751717,
+                0.5552681526523904
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  2.428955078125,
+                  0.14173588156700134,
+                  1.6364378929138184
+                ],
+                "max": [
+                  3.927429676055908,
+                  0.7343071699142456,
+                  2.773437976837158
+                ]
+              },
+              "voteAtLeast2": 2678
+            }
+          ],
+          "liftRuntimeMs": 0.247
+        },
+        {
+          "group": "P4_Chair_Cluster_04",
+          "observations": 4,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 399,
+              "candidates": 714,
+              "sourceViews": 4,
+              "centerBlenderXYZ": [
+                0.8891868736212116,
+                -2.4013353601135408,
+                0.6844713927659773
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  0.42657336592674255,
+                  0.20156437158584595,
+                  2.050086498260498
+                ],
+                "max": [
+                  1.466701626777649,
+                  0.8326302170753479,
+                  2.765892744064331
+                ]
+              },
+              "voteAtLeast2": 399
+            }
+          ],
+          "liftRuntimeMs": 0.057
+        }
+      ],
+      "groupPairOverlaps": [
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Chair_Cluster_02",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Couch_Cluster_03",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 54,
+          "jaccard": 0.03774,
+          "minCoverage": 0.13534
+        },
+        {
+          "a": "P4_Chair_Cluster_02",
+          "b": "P4_Couch_Cluster_03",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_02",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Couch_Cluster_03",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        }
+      ],
+      "originalRegistry": {
+        "objectCount": 3,
+        "objects": [
+          {
+            "label": "dining table",
+            "sourceViews": 7,
+            "membership": 3256,
+            "centerBlenderXYZ": [
+              1.2052291422459944,
+              -1.586455920111635,
+              0.7459897547412528
+            ]
+          },
+          {
+            "label": "chair",
+            "sourceViews": 17,
+            "membership": 3116,
+            "centerBlenderXYZ": [
+              1.2931206220419018,
+              -1.6376026906120915,
+              0.5263881801045626
+            ]
+          },
+          {
+            "label": "couch",
+            "sourceViews": 4,
+            "membership": 2678,
+            "centerBlenderXYZ": [
+              3.2172609018335776,
+              -2.219308075751717,
+              0.5552681526523904
+            ]
+          }
+        ],
+        "labelEvidence": {
+          "dining table": {
+            "groups": [
+              "table"
+            ],
+            "distinctFrames": 7,
+            "observations": 7
+          },
+          "chair": {
+            "groups": [
+              "P4_Chair_Cluster_01",
+              "P4_Chair_Cluster_02",
+              "P4_Chair_Cluster_04"
+            ],
+            "distinctFrames": 7,
+            "observations": 17
+          },
+          "couch": {
+            "groups": [
+              "P4_Couch_Cluster_03"
+            ],
+            "distinctFrames": 4,
+            "observations": 4
+          }
+        },
+        "assignments": [
+          {
+            "frame": 1,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88d5r-0",
+            "assignedLabel": "dining table",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88d5r-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88d5r-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88d5r-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88d5r-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 118,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88d5r-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 141,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88d5r-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88d5s-1",
+            "assignedLabel": "chair",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88d5s-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88d5s-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88d5s-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88d5s-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 118,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88d5s-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 141,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88d5s-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88d5s-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88d5s-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88d5s-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88d5s-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88d5s-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 141,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88d5s-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88d5t-2",
+            "assignedLabel": "couch",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88d5t-2",
+            "assignedLabel": "couch",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88d5t-2",
+            "assignedLabel": "couch",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88d5t-2",
+            "assignedLabel": "couch",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Chair_Cluster_04",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88d5s-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Chair_Cluster_04",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88d5s-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Chair_Cluster_04",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88d5s-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_04",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88d5s-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          }
+        ]
+      },
+      "elapsedMs": 243.039
+    },
+    {
+      "minScore": 0,
+      "depthBand": 1.25,
+      "observationsCount": 28,
+      "nonEmptyCount": 28,
+      "countAllLifted": 48979,
+      "totalLiftMs": 233.525,
+      "tableDistanceFromR2ProxyM": 0.21918,
+      "independentGroupResults": [
+        {
+          "group": "table",
+          "observations": 7,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94,
+            118,
+            141
+          ],
+          "objects": [
+            {
+              "label": "dining table",
+              "splatCount": 4973,
+              "candidates": 5907,
+              "sourceViews": 7,
+              "centerBlenderXYZ": [
+                0.9723309379766915,
+                -1.676115775980893,
+                0.7032645624423429
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  0.14465537667274475,
+                  -0.011583543382585049,
+                  1.1670554876327515
+                ],
+                "max": [
+                  1.7419308423995972,
+                  0.9046769738197327,
+                  2.3925375938415527
+                ]
+              },
+              "voteAtLeast2": 4973
+            }
+          ],
+          "liftRuntimeMs": 0.691
+        },
+        {
+          "group": "P4_Chair_Cluster_01",
+          "observations": 7,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94,
+            118,
+            141
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 1326,
+              "candidates": 1678,
+              "sourceViews": 7,
+              "centerBlenderXYZ": [
+                1.285818894839035,
+                -2.3732695849233085,
+                0.48762793100076335
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  0.42608535289764404,
+                  -0.03824210539460182,
+                  1.7265477180480957
+                ],
+                "max": [
+                  2.4266092777252197,
+                  0.8319466710090637,
+                  2.780118465423584
+                ]
+              },
+              "voteAtLeast2": 1326
+            }
+          ],
+          "liftRuntimeMs": 0.202
+        },
+        {
+          "group": "P4_Chair_Cluster_02",
+          "observations": 6,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94,
+            141
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 2372,
+              "candidates": 3445,
+              "sourceViews": 6,
+              "centerBlenderXYZ": [
+                1.0849966511984699,
+                -1.0700989100724005,
+                0.44141553574742354
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  0.22852471470832825,
+                  -0.015398813411593437,
+                  0.7843937873840332
+                ],
+                "max": [
+                  1.7058948278427124,
+                  0.8332517743110657,
+                  1.9020295143127441
+                ]
+              },
+              "voteAtLeast2": 2372
+            }
+          ],
+          "liftRuntimeMs": 0.279
+        },
+        {
+          "group": "P4_Couch_Cluster_03",
+          "observations": 4,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71
+          ],
+          "objects": [
+            {
+              "label": "couch",
+              "splatCount": 2934,
+              "candidates": 3341,
+              "sourceViews": 4,
+              "centerBlenderXYZ": [
+                3.2167445891717703,
+                -2.18015164671175,
+                0.5651288340410809
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  2.1208581924438477,
+                  -0.011617830954492092,
+                  0.9638771414756775
+                ],
+                "max": [
+                  4.0615668296813965,
+                  1.177855372428894,
+                  2.773437976837158
+                ]
+              },
+              "voteAtLeast2": 2934
+            }
+          ],
+          "liftRuntimeMs": 0.235
+        },
+        {
+          "group": "P4_Chair_Cluster_04",
+          "observations": 4,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 572,
+              "candidates": 843,
+              "sourceViews": 4,
+              "centerBlenderXYZ": [
+                0.8019276330755516,
+                -2.4735208866479512,
+                0.6618614947566619
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  0.07096058875322342,
+                  0.15901875495910645,
+                  1.8284133672714233
+                ],
+                "max": [
+                  1.5207366943359375,
+                  0.8326302170753479,
+                  2.780118465423584
+                ]
+              },
+              "voteAtLeast2": 572
+            }
+          ],
+          "liftRuntimeMs": 0.064
+        }
+      ],
+      "groupPairOverlaps": [
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Chair_Cluster_02",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Couch_Cluster_03",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 159,
+          "jaccard": 0.09143,
+          "minCoverage": 0.27797
+        },
+        {
+          "a": "P4_Chair_Cluster_02",
+          "b": "P4_Couch_Cluster_03",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_02",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Couch_Cluster_03",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        }
+      ],
+      "originalRegistry": {
+        "objectCount": 3,
+        "objects": [
+          {
+            "label": "dining table",
+            "sourceViews": 7,
+            "membership": 4973,
+            "centerBlenderXYZ": [
+              0.9723309379766915,
+              -1.676115775980893,
+              0.7032645624423429
+            ]
+          },
+          {
+            "label": "chair",
+            "sourceViews": 17,
+            "membership": 4116,
+            "centerBlenderXYZ": [
+              1.1201528611134075,
+              -1.630571750440681,
+              0.47691420047352234
+            ]
+          },
+          {
+            "label": "couch",
+            "sourceViews": 4,
+            "membership": 2934,
+            "centerBlenderXYZ": [
+              3.2167445891717703,
+              -2.18015164671175,
+              0.5651288340410809
+            ]
+          }
+        ],
+        "labelEvidence": {
+          "dining table": {
+            "groups": [
+              "table"
+            ],
+            "distinctFrames": 7,
+            "observations": 7
+          },
+          "chair": {
+            "groups": [
+              "P4_Chair_Cluster_01",
+              "P4_Chair_Cluster_02",
+              "P4_Chair_Cluster_04"
+            ],
+            "distinctFrames": 7,
+            "observations": 17
+          },
+          "couch": {
+            "groups": [
+              "P4_Couch_Cluster_03"
+            ],
+            "distinctFrames": 4,
+            "observations": 4
+          }
+        },
+        "assignments": [
+          {
+            "frame": 1,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dce-0",
+            "assignedLabel": "dining table",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dce-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dce-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dce-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dce-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 118,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dce-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 141,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dce-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dce-1",
+            "assignedLabel": "chair",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dce-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dce-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dce-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dce-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 118,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dce-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 141,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dce-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dce-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dce-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dce-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dce-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dce-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 141,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dce-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88dcf-2",
+            "assignedLabel": "couch",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88dcf-2",
+            "assignedLabel": "couch",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88dcf-2",
+            "assignedLabel": "couch",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88dcf-2",
+            "assignedLabel": "couch",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Chair_Cluster_04",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dce-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Chair_Cluster_04",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dce-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Chair_Cluster_04",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dce-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_04",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dce-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          }
+        ]
+      },
+      "elapsedMs": 237.871
+    },
+    {
+      "minScore": 0,
+      "depthBand": 2.5,
+      "observationsCount": 28,
+      "nonEmptyCount": 28,
+      "countAllLifted": 72863,
+      "totalLiftMs": 235.612,
+      "tableDistanceFromR2ProxyM": 0.85852,
+      "independentGroupResults": [
+        {
+          "group": "table",
+          "observations": 7,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94,
+            118,
+            141
+          ],
+          "objects": [
+            {
+              "label": "dining table",
+              "splatCount": 9190,
+              "candidates": 11127,
+              "sourceViews": 7,
+              "centerBlenderXYZ": [
+                0.4109745839798731,
+                -1.9399722452391996,
+                0.5159766261270742
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  -1.1499137878417969,
+                  -0.04413902759552002,
+                  1.1670554876327515
+                ],
+                "max": [
+                  1.7419308423995972,
+                  0.9046769738197327,
+                  2.841492176055908
+                ]
+              },
+              "voteAtLeast2": 9190
+            }
+          ],
+          "liftRuntimeMs": 1.289
+        },
+        {
+          "group": "P4_Chair_Cluster_01",
+          "observations": 7,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94,
+            118,
+            141
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 1762,
+              "candidates": 2327,
+              "sourceViews": 7,
+              "centerBlenderXYZ": [
+                1.0041047446221114,
+                -2.4041242552128335,
+                0.37252106126676304
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  -0.3557128310203552,
+                  -0.04413902759552002,
+                  1.7265477180480957
+                ],
+                "max": [
+                  2.4266092777252197,
+                  0.8319466710090637,
+                  2.780118465423584
+                ]
+              },
+              "voteAtLeast2": 1762
+            }
+          ],
+          "liftRuntimeMs": 0.25
+        },
+        {
+          "group": "P4_Chair_Cluster_02",
+          "observations": 6,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94,
+            141
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 3760,
+              "candidates": 6436,
+              "sourceViews": 6,
+              "centerBlenderXYZ": [
+                0.6687878301493486,
+                -1.237373301212458,
+                0.2907125280399076
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  -0.8683082461357117,
+                  -0.2687457203865051,
+                  0.7843937873840332
+                ],
+                "max": [
+                  1.7058948278427124,
+                  0.8332517743110657,
+                  2.1085658073425293
+                ]
+              },
+              "voteAtLeast2": 3760
+            }
+          ],
+          "liftRuntimeMs": 0.512
+        },
+        {
+          "group": "P4_Couch_Cluster_03",
+          "observations": 4,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71
+          ],
+          "objects": [
+            {
+              "label": "couch",
+              "splatCount": 3031,
+              "candidates": 3497,
+              "sourceViews": 4,
+              "centerBlenderXYZ": [
+                3.1847221805332753,
+                -2.1886269300143657,
+                0.5502401877749812
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  1.991733193397522,
+                  -0.024113880470395088,
+                  0.9638771414756775
+                ],
+                "max": [
+                  4.07804536819458,
+                  1.1835500001907349,
+                  2.7947511672973633
+                ]
+              },
+              "voteAtLeast2": 3031
+            }
+          ],
+          "liftRuntimeMs": 0.324
+        },
+        {
+          "group": "P4_Chair_Cluster_04",
+          "observations": 4,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 584,
+              "candidates": 882,
+              "sourceViews": 4,
+              "centerBlenderXYZ": [
+                0.7963212258118677,
+                -2.4789596069349003,
+                0.6624464293150869
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  0.07096058875322342,
+                  0.15901875495910645,
+                  1.8284133672714233
+                ],
+                "max": [
+                  1.5207366943359375,
+                  0.8326302170753479,
+                  2.780118465423584
+                ]
+              },
+              "voteAtLeast2": 584
+            }
+          ],
+          "liftRuntimeMs": 0.078
+        }
+      ],
+      "groupPairOverlaps": [
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Chair_Cluster_02",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Couch_Cluster_03",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 166,
+          "jaccard": 0.07615,
+          "minCoverage": 0.28425
+        },
+        {
+          "a": "P4_Chair_Cluster_02",
+          "b": "P4_Couch_Cluster_03",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_02",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Couch_Cluster_03",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        }
+      ],
+      "originalRegistry": {
+        "objectCount": 3,
+        "objects": [
+          {
+            "label": "dining table",
+            "sourceViews": 12,
+            "membership": 9570,
+            "centerBlenderXYZ": [
+              0.43813732774065467,
+              -1.948946894759793,
+              0.509105165191206
+            ]
+          },
+          {
+            "label": "chair",
+            "sourceViews": 12,
+            "membership": 5355,
+            "centerBlenderXYZ": [
+              0.8263211413430107,
+              -1.5858150325346838,
+              0.367740683164819
+            ]
+          },
+          {
+            "label": "couch",
+            "sourceViews": 4,
+            "membership": 3031,
+            "centerBlenderXYZ": [
+              3.1847221805332753,
+              -2.1886269300143657,
+              0.5502401877749812
+            ]
+          }
+        ],
+        "labelEvidence": {
+          "dining table": {
+            "groups": [
+              "table"
+            ],
+            "distinctFrames": 7,
+            "observations": 7
+          },
+          "chair": {
+            "groups": [
+              "P4_Chair_Cluster_01",
+              "P4_Chair_Cluster_02",
+              "P4_Chair_Cluster_04"
+            ],
+            "distinctFrames": 7,
+            "observations": 17
+          },
+          "couch": {
+            "groups": [
+              "P4_Couch_Cluster_03"
+            ],
+            "distinctFrames": 4,
+            "observations": 4
+          }
+        },
+        "assignments": [
+          {
+            "frame": 1,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dj2-0",
+            "assignedLabel": "dining table",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dj2-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dj2-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dj2-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dj2-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 118,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dj2-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 141,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dj2-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dj3-1",
+            "assignedLabel": "chair",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dj3-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dj3-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dj2-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": true
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dj2-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": true
+          },
+          {
+            "frame": 118,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dj2-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": true
+          },
+          {
+            "frame": 141,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dj2-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": true
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dj3-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dj3-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dj3-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dj3-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dj3-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 141,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dj3-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88dj4-2",
+            "assignedLabel": "couch",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88dj4-2",
+            "assignedLabel": "couch",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88dj4-2",
+            "assignedLabel": "couch",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88dj4-2",
+            "assignedLabel": "couch",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Chair_Cluster_04",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dj3-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Chair_Cluster_04",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dj3-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Chair_Cluster_04",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dj3-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_04",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dj2-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": true
+          }
+        ]
+      },
+      "elapsedMs": 243.043
+    },
+    {
+      "minScore": 0.5,
+      "depthBand": 0.35,
+      "observationsCount": 20,
+      "nonEmptyCount": 20,
+      "countAllLifted": 21520,
+      "totalLiftMs": 168.3,
+      "tableDistanceFromR2ProxyM": 0.27027,
+      "independentGroupResults": [
+        {
+          "group": "table",
+          "observations": 6,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94,
+            141
+          ],
+          "objects": [
+            {
+              "label": "dining table",
+              "splatCount": 2115,
+              "candidates": 2489,
+              "sourceViews": 6,
+              "centerBlenderXYZ": [
+                1.377612484205981,
+                -1.5581743062810696,
+                0.7332490354701524
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  0.8264288306236267,
+                  0.006614895537495613,
+                  1.1694777011871338
+                ],
+                "max": [
+                  1.7419308423995972,
+                  0.8669444918632507,
+                  2.0794739723205566
+                ]
+              },
+              "voteAtLeast2": 2115
+            }
+          ],
+          "liftRuntimeMs": 0.225
+        },
+        {
+          "group": "P4_Chair_Cluster_01",
+          "observations": 5,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 642,
+              "candidates": 673,
+              "sourceViews": 5,
+              "centerBlenderXYZ": [
+                1.573693997020662,
+                -2.190199620812853,
+                0.5453441719275752
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  1.1798425912857056,
+                  -0.01110333576798439,
+                  1.8327614068984985
+                ],
+                "max": [
+                  1.8218783140182495,
+                  0.8319466710090637,
+                  2.549391508102417
+                ]
+              },
+              "voteAtLeast2": 642
+            }
+          ],
+          "liftRuntimeMs": 0.085
+        },
+        {
+          "group": "P4_Chair_Cluster_02",
+          "observations": 5,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 1002,
+              "candidates": 1200,
+              "sourceViews": 5,
+              "centerBlenderXYZ": [
+                1.488396803656976,
+                -1.0068388885247732,
+                0.5436745708975141
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  1.0714995861053467,
+                  0.003615156514570117,
+                  0.7843937873840332
+                ],
+                "max": [
+                  1.7058948278427124,
+                  0.8330031037330627,
+                  1.4007339477539062
+                ]
+              },
+              "voteAtLeast2": 1002
+            }
+          ],
+          "liftRuntimeMs": 0.126
+        },
+        {
+          "group": "P4_Couch_Cluster_03",
+          "observations": 3,
+          "uniqueFrames": [
+            1,
+            24,
+            48
+          ],
+          "objects": [
+            {
+              "label": "couch",
+              "splatCount": 1971,
+              "candidates": 2402,
+              "sourceViews": 3,
+              "centerBlenderXYZ": [
+                3.29182456617486,
+                -2.1667729034936714,
+                0.552202098143397
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  2.6613566875457764,
+                  0.3175431191921234,
+                  1.6364378929138184
+                ],
+                "max": [
+                  3.927429676055908,
+                  0.7312513589859009,
+                  2.7686986923217773
+                ]
+              },
+              "voteAtLeast2": 1971
+            }
+          ],
+          "liftRuntimeMs": 0.127
+        },
+        {
+          "group": "P4_Chair_Cluster_04",
+          "observations": 1,
+          "uniqueFrames": [
+            71
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 230,
+              "candidates": 230,
+              "sourceViews": 1,
+              "centerBlenderXYZ": [
+                0.9885290640851726,
+                -2.324460672813913,
+                0.7277322269004324
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  0.6682090759277344,
+                  0.4008585214614868,
+                  1.9881137609481812
+                ],
+                "max": [
+                  1.331170678138733,
+                  0.8326302170753479,
+                  2.5714333057403564
+                ]
+              },
+              "voteAtLeast2": 0
+            }
+          ],
+          "liftRuntimeMs": 0.007
+        }
+      ],
+      "groupPairOverlaps": [
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Chair_Cluster_02",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Couch_Cluster_03",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_02",
+          "b": "P4_Couch_Cluster_03",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_02",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Couch_Cluster_03",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        }
+      ],
+      "originalRegistry": {
+        "objectCount": 3,
+        "objects": [
+          {
+            "label": "dining table",
+            "sourceViews": 6,
+            "membership": 2115,
+            "centerBlenderXYZ": [
+              1.377612484205981,
+              -1.5581743062810696,
+              0.7332490354701524
+            ]
+          },
+          {
+            "label": "chair",
+            "sourceViews": 11,
+            "membership": 1646,
+            "centerBlenderXYZ": [
+              1.521384052054126,
+              -1.4697345519485914,
+              0.5446617120142478
+            ]
+          },
+          {
+            "label": "couch",
+            "sourceViews": 3,
+            "membership": 1971,
+            "centerBlenderXYZ": [
+              3.29182456617486,
+              -2.1667729034936714,
+              0.552202098143397
+            ]
+          }
+        ],
+        "labelEvidence": {
+          "dining table": {
+            "groups": [
+              "table"
+            ],
+            "distinctFrames": 6,
+            "observations": 6
+          },
+          "chair": {
+            "groups": [
+              "P4_Chair_Cluster_01",
+              "P4_Chair_Cluster_02",
+              "P4_Chair_Cluster_04"
+            ],
+            "distinctFrames": 5,
+            "observations": 11
+          },
+          "couch": {
+            "groups": [
+              "P4_Couch_Cluster_03"
+            ],
+            "distinctFrames": 3,
+            "observations": 3
+          }
+        },
+        "assignments": [
+          {
+            "frame": 1,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dnx-0",
+            "assignedLabel": "dining table",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dnx-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dnx-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dnx-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dnx-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 141,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dnx-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dny-1",
+            "assignedLabel": "chair",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dny-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dny-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dny-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dny-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dny-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dny-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dny-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dny-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dny-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88dny-2",
+            "assignedLabel": "couch",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88dny-2",
+            "assignedLabel": "couch",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88dny-2",
+            "assignedLabel": "couch",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_04",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dny-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          }
+        ]
+      },
+      "elapsedMs": 170.001
+    },
+    {
+      "minScore": 0.5,
+      "depthBand": 0.75,
+      "observationsCount": 20,
+      "nonEmptyCount": 20,
+      "countAllLifted": 35017,
+      "totalLiftMs": 182.621,
+      "tableDistanceFromR2ProxyM": 0.11394,
+      "independentGroupResults": [
+        {
+          "group": "table",
+          "observations": 6,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94,
+            141
+          ],
+          "objects": [
+            {
+              "label": "dining table",
+              "splatCount": 3256,
+              "candidates": 3834,
+              "sourceViews": 6,
+              "centerBlenderXYZ": [
+                1.2052291422459944,
+                -1.586455920111635,
+                0.7459897547412528
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  0.4026159644126892,
+                  -0.00822705402970314,
+                  1.1670554876327515
+                ],
+                "max": [
+                  1.7419308423995972,
+                  0.9046769738197327,
+                  2.124086856842041
+                ]
+              },
+              "voteAtLeast2": 3256
+            }
+          ],
+          "liftRuntimeMs": 0.406
+        },
+        {
+          "group": "P4_Chair_Cluster_01",
+          "observations": 5,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 1063,
+              "candidates": 1250,
+              "sourceViews": 5,
+              "centerBlenderXYZ": [
+                1.4126376421633242,
+                -2.3448342189178755,
+                0.5202547274419255
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  0.8376070857048035,
+                  -0.03824210539460182,
+                  1.8327614068984985
+                ],
+                "max": [
+                  1.8218783140182495,
+                  0.8319466710090637,
+                  2.765892744064331
+                ]
+              },
+              "voteAtLeast2": 1063
+            }
+          ],
+          "liftRuntimeMs": 0.125
+        },
+        {
+          "group": "P4_Chair_Cluster_02",
+          "observations": 5,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 1679,
+              "candidates": 2191,
+              "sourceViews": 5,
+              "centerBlenderXYZ": [
+                1.3066666064481072,
+                -1.0239081353286392,
+                0.5054277278985739
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  0.6729722619056702,
+                  0.003615156514570117,
+                  0.7843937873840332
+                ],
+                "max": [
+                  1.7058948278427124,
+                  0.8332517743110657,
+                  1.638770580291748
+                ]
+              },
+              "voteAtLeast2": 1679
+            }
+          ],
+          "liftRuntimeMs": 0.176
+        },
+        {
+          "group": "P4_Couch_Cluster_03",
+          "observations": 3,
+          "uniqueFrames": [
+            1,
+            24,
+            48
+          ],
+          "objects": [
+            {
+              "label": "couch",
+              "splatCount": 2678,
+              "candidates": 2993,
+              "sourceViews": 3,
+              "centerBlenderXYZ": [
+                3.2172609018335776,
+                -2.219308075751717,
+                0.5552681526523904
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  2.428955078125,
+                  0.14173588156700134,
+                  1.6364378929138184
+                ],
+                "max": [
+                  3.927429676055908,
+                  0.7343071699142456,
+                  2.773437976837158
+                ]
+              },
+              "voteAtLeast2": 2678
+            }
+          ],
+          "liftRuntimeMs": 0.189
+        },
+        {
+          "group": "P4_Chair_Cluster_04",
+          "observations": 1,
+          "uniqueFrames": [
+            71
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 434,
+              "candidates": 434,
+              "sourceViews": 1,
+              "centerBlenderXYZ": [
+                0.8558241240165201,
+                -2.4296877216633566,
+                0.6880745825954296
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  0.42657336592674255,
+                  0.20156437158584595,
+                  1.9881137609481812
+                ],
+                "max": [
+                  1.5787478685379028,
+                  0.8326302170753479,
+                  2.765892744064331
+                ]
+              },
+              "voteAtLeast2": 0
+            }
+          ],
+          "liftRuntimeMs": 0.015
+        }
+      ],
+      "groupPairOverlaps": [
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Chair_Cluster_02",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Couch_Cluster_03",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 55,
+          "jaccard": 0.03814,
+          "minCoverage": 0.12673
+        },
+        {
+          "a": "P4_Chair_Cluster_02",
+          "b": "P4_Couch_Cluster_03",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_02",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Couch_Cluster_03",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        }
+      ],
+      "originalRegistry": {
+        "objectCount": 3,
+        "objects": [
+          {
+            "label": "dining table",
+            "sourceViews": 6,
+            "membership": 3256,
+            "centerBlenderXYZ": [
+              1.2052291422459944,
+              -1.586455920111635,
+              0.7459897547412528
+            ]
+          },
+          {
+            "label": "chair",
+            "sourceViews": 11,
+            "membership": 2767,
+            "centerBlenderXYZ": [
+              1.3456386520322325,
+              -1.5428868503530921,
+              0.5129884990906306
+            ]
+          },
+          {
+            "label": "couch",
+            "sourceViews": 3,
+            "membership": 2678,
+            "centerBlenderXYZ": [
+              3.2172609018335776,
+              -2.219308075751717,
+              0.5552681526523904
+            ]
+          }
+        ],
+        "labelEvidence": {
+          "dining table": {
+            "groups": [
+              "table"
+            ],
+            "distinctFrames": 6,
+            "observations": 6
+          },
+          "chair": {
+            "groups": [
+              "P4_Chair_Cluster_01",
+              "P4_Chair_Cluster_02",
+              "P4_Chair_Cluster_04"
+            ],
+            "distinctFrames": 5,
+            "observations": 11
+          },
+          "couch": {
+            "groups": [
+              "P4_Couch_Cluster_03"
+            ],
+            "distinctFrames": 3,
+            "observations": 3
+          }
+        },
+        "assignments": [
+          {
+            "frame": 1,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dt2-0",
+            "assignedLabel": "dining table",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dt2-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dt2-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dt2-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dt2-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 141,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dt2-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dt2-1",
+            "assignedLabel": "chair",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dt2-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dt2-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dt2-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dt2-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dt2-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dt2-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dt2-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dt2-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dt2-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88dt2-2",
+            "assignedLabel": "couch",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88dt2-2",
+            "assignedLabel": "couch",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88dt2-2",
+            "assignedLabel": "couch",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_04",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dt2-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          }
+        ]
+      },
+      "elapsedMs": 185.231
+    },
+    {
+      "minScore": 0.5,
+      "depthBand": 1.25,
+      "observationsCount": 20,
+      "nonEmptyCount": 20,
+      "countAllLifted": 46682,
+      "totalLiftMs": 164.774,
+      "tableDistanceFromR2ProxyM": 0.21918,
+      "independentGroupResults": [
+        {
+          "group": "table",
+          "observations": 6,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94,
+            141
+          ],
+          "objects": [
+            {
+              "label": "dining table",
+              "splatCount": 4973,
+              "candidates": 5867,
+              "sourceViews": 6,
+              "centerBlenderXYZ": [
+                0.9723309379766915,
+                -1.676115775980893,
+                0.7032645624423429
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  0.14465537667274475,
+                  -0.011583543382585049,
+                  1.1670554876327515
+                ],
+                "max": [
+                  1.7419308423995972,
+                  0.9046769738197327,
+                  2.3925375938415527
+                ]
+              },
+              "voteAtLeast2": 4973
+            }
+          ],
+          "liftRuntimeMs": 0.636
+        },
+        {
+          "group": "P4_Chair_Cluster_01",
+          "observations": 5,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 1265,
+              "candidates": 1616,
+              "sourceViews": 5,
+              "centerBlenderXYZ": [
+                1.3034421002676364,
+                -2.3872863833612135,
+                0.507687740989234
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  0.42608535289764404,
+                  -0.03824210539460182,
+                  1.7265477180480957
+                ],
+                "max": [
+                  2.4266092777252197,
+                  0.8319466710090637,
+                  2.780118465423584
+                ]
+              },
+              "voteAtLeast2": 1265
+            }
+          ],
+          "liftRuntimeMs": 0.151
+        },
+        {
+          "group": "P4_Chair_Cluster_02",
+          "observations": 5,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 2372,
+              "candidates": 3404,
+              "sourceViews": 5,
+              "centerBlenderXYZ": [
+                1.0849966511984699,
+                -1.0700989100724005,
+                0.44141553574742354
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  0.22852471470832825,
+                  -0.015398813411593437,
+                  0.7843937873840332
+                ],
+                "max": [
+                  1.7058948278427124,
+                  0.8332517743110657,
+                  1.9020295143127441
+                ]
+              },
+              "voteAtLeast2": 2372
+            }
+          ],
+          "liftRuntimeMs": 0.242
+        },
+        {
+          "group": "P4_Couch_Cluster_03",
+          "observations": 3,
+          "uniqueFrames": [
+            1,
+            24,
+            48
+          ],
+          "objects": [
+            {
+              "label": "couch",
+              "splatCount": 2928,
+              "candidates": 3317,
+              "sourceViews": 3,
+              "centerBlenderXYZ": [
+                3.2151922130031014,
+                -2.1825178054064676,
+                0.5639159638600509
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  2.1208581924438477,
+                  -0.011617830954492092,
+                  0.9638771414756775
+                ],
+                "max": [
+                  4.002170562744141,
+                  1.1411641836166382,
+                  2.773437976837158
+                ]
+              },
+              "voteAtLeast2": 2928
+            }
+          ],
+          "liftRuntimeMs": 0.2
+        },
+        {
+          "group": "P4_Chair_Cluster_04",
+          "observations": 1,
+          "uniqueFrames": [
+            71
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 584,
+              "candidates": 584,
+              "sourceViews": 1,
+              "centerBlenderXYZ": [
+                0.6835202271551729,
+                -2.5077299600186413,
+                0.6447296200881469
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  -0.13597843050956726,
+                  0.065199114382267,
+                  1.9881137609481812
+                ],
+                "max": [
+                  1.5787478685379028,
+                  0.8326302170753479,
+                  2.7686986923217773
+                ]
+              },
+              "voteAtLeast2": 0
+            }
+          ],
+          "liftRuntimeMs": 0.017
+        }
+      ],
+      "groupPairOverlaps": [
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Chair_Cluster_02",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Couch_Cluster_03",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 112,
+          "jaccard": 0.06448,
+          "minCoverage": 0.19178
+        },
+        {
+          "a": "P4_Chair_Cluster_02",
+          "b": "P4_Couch_Cluster_03",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_02",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Couch_Cluster_03",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        }
+      ],
+      "originalRegistry": {
+        "objectCount": 3,
+        "objects": [
+          {
+            "label": "dining table",
+            "sourceViews": 6,
+            "membership": 4973,
+            "centerBlenderXYZ": [
+              0.9723309379766915,
+              -1.676115775980893,
+              0.7032645624423429
+            ]
+          },
+          {
+            "label": "chair",
+            "sourceViews": 11,
+            "membership": 3677,
+            "centerBlenderXYZ": [
+              1.1582125122614584,
+              -1.5379555716539226,
+              0.46701824072204096
+            ]
+          },
+          {
+            "label": "couch",
+            "sourceViews": 3,
+            "membership": 2928,
+            "centerBlenderXYZ": [
+              3.2151922130031014,
+              -2.1825178054064676,
+              0.5639159638600509
+            ]
+          }
+        ],
+        "labelEvidence": {
+          "dining table": {
+            "groups": [
+              "table"
+            ],
+            "distinctFrames": 6,
+            "observations": 6
+          },
+          "chair": {
+            "groups": [
+              "P4_Chair_Cluster_01",
+              "P4_Chair_Cluster_02",
+              "P4_Chair_Cluster_04"
+            ],
+            "distinctFrames": 5,
+            "observations": 11
+          },
+          "couch": {
+            "groups": [
+              "P4_Couch_Cluster_03"
+            ],
+            "distinctFrames": 3,
+            "observations": 3
+          }
+        },
+        "assignments": [
+          {
+            "frame": 1,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dxp-0",
+            "assignedLabel": "dining table",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dxp-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dxp-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dxp-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dxp-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 141,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88dxp-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dxq-1",
+            "assignedLabel": "chair",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dxq-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dxq-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dxq-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dxq-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dxq-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dxq-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dxq-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dxq-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dxq-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88dxq-2",
+            "assignedLabel": "couch",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88dxq-2",
+            "assignedLabel": "couch",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88dxq-2",
+            "assignedLabel": "couch",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_04",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88dxq-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          }
+        ]
+      },
+      "elapsedMs": 168.364
+    },
+    {
+      "minScore": 0.5,
+      "depthBand": 2.5,
+      "observationsCount": 20,
+      "nonEmptyCount": 20,
+      "countAllLifted": 68329,
+      "totalLiftMs": 164.431,
+      "tableDistanceFromR2ProxyM": 0.85852,
+      "independentGroupResults": [
+        {
+          "group": "table",
+          "observations": 6,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94,
+            141
+          ],
+          "objects": [
+            {
+              "label": "dining table",
+              "splatCount": 9190,
+              "candidates": 11086,
+              "sourceViews": 6,
+              "centerBlenderXYZ": [
+                0.4109745839798731,
+                -1.9399722452391996,
+                0.5159766261270742
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  -1.1499137878417969,
+                  -0.04413902759552002,
+                  1.1670554876327515
+                ],
+                "max": [
+                  1.7419308423995972,
+                  0.9046769738197327,
+                  2.841492176055908
+                ]
+              },
+              "voteAtLeast2": 9190
+            }
+          ],
+          "liftRuntimeMs": 1.017
+        },
+        {
+          "group": "P4_Chair_Cluster_01",
+          "observations": 5,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 1489,
+              "candidates": 2004,
+              "sourceViews": 5,
+              "centerBlenderXYZ": [
+                1.1421320545654614,
+                -2.4234397649925135,
+                0.43725265329102286
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  -0.2109665423631668,
+                  -0.04413902759552002,
+                  1.7265477180480957
+                ],
+                "max": [
+                  2.4266092777252197,
+                  0.8319466710090637,
+                  2.780118465423584
+                ]
+              },
+              "voteAtLeast2": 1489
+            }
+          ],
+          "liftRuntimeMs": 0.167
+        },
+        {
+          "group": "P4_Chair_Cluster_02",
+          "observations": 5,
+          "uniqueFrames": [
+            1,
+            24,
+            48,
+            71,
+            94
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 3736,
+              "candidates": 6377,
+              "sourceViews": 5,
+              "centerBlenderXYZ": [
+                0.6625193296211255,
+                -1.2393765587367644,
+                0.2880445681957957
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  -0.8683082461357117,
+                  -0.2687457203865051,
+                  0.7843937873840332
+                ],
+                "max": [
+                  1.7058948278427124,
+                  0.8332517743110657,
+                  2.1085658073425293
+                ]
+              },
+              "voteAtLeast2": 3736
+            }
+          ],
+          "liftRuntimeMs": 0.415
+        },
+        {
+          "group": "P4_Couch_Cluster_03",
+          "observations": 3,
+          "uniqueFrames": [
+            1,
+            24,
+            48
+          ],
+          "objects": [
+            {
+              "label": "couch",
+              "splatCount": 2973,
+              "candidates": 3400,
+              "sourceViews": 3,
+              "centerBlenderXYZ": [
+                3.19876525492689,
+                -2.1897125773625548,
+                0.5555468408888761
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  2.031057357788086,
+                  -0.024113880470395088,
+                  0.9638771414756775
+                ],
+                "max": [
+                  4.002170562744141,
+                  1.1411641836166382,
+                  2.7947511672973633
+                ]
+              },
+              "voteAtLeast2": 2973
+            }
+          ],
+          "liftRuntimeMs": 0.187
+        },
+        {
+          "group": "P4_Chair_Cluster_04",
+          "observations": 1,
+          "uniqueFrames": [
+            71
+          ],
+          "objects": [
+            {
+              "label": "chair",
+              "splatCount": 623,
+              "candidates": 623,
+              "sourceViews": 1,
+              "centerBlenderXYZ": [
+                0.6278769915955617,
+                -2.5242108619423584,
+                0.6238232537589065
+              ],
+              "aabbPlayCanvas": {
+                "min": [
+                  -0.32793816924095154,
+                  0.0033429868053644896,
+                  1.9881137609481812
+                ],
+                "max": [
+                  1.5787478685379028,
+                  0.8326302170753479,
+                  2.822584629058838
+                ]
+              },
+              "voteAtLeast2": 0
+            }
+          ],
+          "liftRuntimeMs": 0.014
+        }
+      ],
+      "groupPairOverlaps": [
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Chair_Cluster_02",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Couch_Cluster_03",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_01",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 118,
+          "jaccard": 0.05918,
+          "minCoverage": 0.18941
+        },
+        {
+          "a": "P4_Chair_Cluster_02",
+          "b": "P4_Couch_Cluster_03",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Chair_Cluster_02",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        },
+        {
+          "a": "P4_Couch_Cluster_03",
+          "b": "P4_Chair_Cluster_04",
+          "intersection": 0,
+          "jaccard": 0,
+          "minCoverage": 0
+        }
+      ],
+      "originalRegistry": {
+        "objectCount": 3,
+        "objects": [
+          {
+            "label": "dining table",
+            "sourceViews": 9,
+            "membership": 9504,
+            "centerBlenderXYZ": [
+              0.4385560205768701,
+              -1.9467110612150595,
+              0.51210524066559
+            ]
+          },
+          {
+            "label": "chair",
+            "sourceViews": 8,
+            "membership": 4977,
+            "centerBlenderXYZ": [
+              0.8223365707553494,
+              -1.5276824743699329,
+              0.3451212094721775
+            ]
+          },
+          {
+            "label": "couch",
+            "sourceViews": 3,
+            "membership": 2973,
+            "centerBlenderXYZ": [
+              3.19876525492689,
+              -2.1897125773625548,
+              0.5555468408888761
+            ]
+          }
+        ],
+        "labelEvidence": {
+          "dining table": {
+            "groups": [
+              "table"
+            ],
+            "distinctFrames": 6,
+            "observations": 6
+          },
+          "chair": {
+            "groups": [
+              "P4_Chair_Cluster_01",
+              "P4_Chair_Cluster_02",
+              "P4_Chair_Cluster_04"
+            ],
+            "distinctFrames": 5,
+            "observations": 11
+          },
+          "couch": {
+            "groups": [
+              "P4_Couch_Cluster_03"
+            ],
+            "distinctFrames": 3,
+            "observations": 3
+          }
+        },
+        "assignments": [
+          {
+            "frame": 1,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88e2d-0",
+            "assignedLabel": "dining table",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88e2d-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88e2d-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88e2d-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88e2d-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 141,
+            "sourceGroup": "table",
+            "sourceLabel": "dining table",
+            "assignedObjectId": "seg-mwt88e2d-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88e2e-1",
+            "assignedLabel": "chair",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88e2e-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88e2e-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88e2d-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": true
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "P4_Chair_Cluster_01",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88e2d-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": true
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88e2e-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88e2e-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88e2e-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88e2e-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 94,
+            "sourceGroup": "P4_Chair_Cluster_02",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88e2e-1",
+            "assignedLabel": "chair",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 1,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88e2f-2",
+            "assignedLabel": "couch",
+            "merged": false,
+            "crossClass": false
+          },
+          {
+            "frame": 24,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88e2f-2",
+            "assignedLabel": "couch",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 48,
+            "sourceGroup": "P4_Couch_Cluster_03",
+            "sourceLabel": "couch",
+            "assignedObjectId": "seg-mwt88e2f-2",
+            "assignedLabel": "couch",
+            "merged": true,
+            "crossClass": false
+          },
+          {
+            "frame": 71,
+            "sourceGroup": "P4_Chair_Cluster_04",
+            "sourceLabel": "chair",
+            "assignedObjectId": "seg-mwt88e2d-0",
+            "assignedLabel": "dining table",
+            "merged": true,
+            "crossClass": true
+          }
+        ]
+      },
+      "elapsedMs": 169.807
+    }
+  ],
+  "leaveOneOut": [
+    {
+      "group": "table",
+      "depthBand": 0.75,
+      "heldFrame": 1,
+      "sourceFrames": [
+        24,
+        48,
+        71,
+        94,
+        141
+      ],
+      "kept": 3240,
+      "centroidBlenderXYZ": [
+        1.2046287788101184,
+        -1.5850732799297498,
+        0.7461297445331218
+      ],
+      "distanceFromR2TableReferenceM": 0.11328252432650471
+    },
+    {
+      "group": "table",
+      "depthBand": 0.75,
+      "heldFrame": 24,
+      "sourceFrames": [
+        1,
+        48,
+        71,
+        94,
+        141
+      ],
+      "kept": 3237,
+      "centroidBlenderXYZ": [
+        1.204769153229646,
+        -1.5850600026660693,
+        0.7461251879479491
+      ],
+      "distanceFromR2TableReferenceM": 0.11338453355605148
+    },
+    {
+      "group": "table",
+      "depthBand": 0.75,
+      "heldFrame": 48,
+      "sourceFrames": [
+        1,
+        24,
+        71,
+        94,
+        141
+      ],
+      "kept": 3102,
+      "centroidBlenderXYZ": [
+        1.2266719918686062,
+        -1.5850014371844279,
+        0.7475445860166549
+      ],
+      "distanceFromR2TableReferenceM": 0.12904771353568584
+    },
+    {
+      "group": "table",
+      "depthBand": 0.75,
+      "heldFrame": 71,
+      "sourceFrames": [
+        1,
+        24,
+        48,
+        94,
+        141
+      ],
+      "kept": 3011,
+      "centroidBlenderXYZ": [
+        1.2392354534536214,
+        -1.5753298938096223,
+        0.7480284997528992
+      ],
+      "distanceFromR2TableReferenceM": 0.13862493150622823
+    },
+    {
+      "group": "table",
+      "depthBand": 0.75,
+      "heldFrame": 94,
+      "sourceFrames": [
+        1,
+        24,
+        48,
+        71,
+        141
+      ],
+      "kept": 3226,
+      "centroidBlenderXYZ": [
+        1.205011848496563,
+        -1.5846545242849375,
+        0.7485050760530443
+      ],
+      "distanceFromR2TableReferenceM": 0.1118818583187923
+    },
+    {
+      "group": "table",
+      "depthBand": 0.75,
+      "heldFrame": 141,
+      "sourceFrames": [
+        1,
+        24,
+        48,
+        71,
+        94
+      ],
+      "kept": 3128,
+      "centroidBlenderXYZ": [
+        1.218192280844197,
+        -1.5752620067056793,
+        0.7495846506992719
+      ],
+      "distanceFromR2TableReferenceM": 0.12070752919911318
+    },
+    {
+      "group": "table",
+      "depthBand": 2.5,
+      "heldFrame": 1,
+      "sourceFrames": [
+        24,
+        48,
+        71,
+        94,
+        141
+      ],
+      "kept": 8730,
+      "centroidBlenderXYZ": [
+        0.4147718806894608,
+        -1.9207953015143928,
+        0.5209175432915802
+      ],
+      "distanceFromR2TableReferenceM": 0.845574804163887
+    },
+    {
+      "group": "table",
+      "depthBand": 2.5,
+      "heldFrame": 24,
+      "sourceFrames": [
+        1,
+        48,
+        71,
+        94,
+        141
+      ],
+      "kept": 8678,
+      "centroidBlenderXYZ": [
+        0.41571672111054114,
+        -1.9149770372390307,
+        0.5267171591520421
+      ],
+      "distanceFromR2TableReferenceM": 0.8403413101327795
+    },
+    {
+      "group": "table",
+      "depthBand": 2.5,
+      "heldFrame": 48,
+      "sourceFrames": [
+        1,
+        24,
+        71,
+        94,
+        141
+      ],
+      "kept": 8768,
+      "centroidBlenderXYZ": [
+        0.43645426531752257,
+        -1.9191700102095186,
+        0.5300422211656173
+      ],
+      "distanceFromR2TableReferenceM": 0.8234841831160055
+    },
+    {
+      "group": "table",
+      "depthBand": 2.5,
+      "heldFrame": 71,
+      "sourceFrames": [
+        1,
+        24,
+        48,
+        94,
+        141
+      ],
+      "kept": 8473,
+      "centroidBlenderXYZ": [
+        0.4606962779988212,
+        -1.9242406857980263,
+        0.5382314095197945
+      ],
+      "distanceFromR2TableReferenceM": 0.8025797502610904
+    },
+    {
+      "group": "table",
+      "depthBand": 2.5,
+      "heldFrame": 94,
+      "sourceFrames": [
+        1,
+        24,
+        48,
+        71,
+        141
+      ],
+      "kept": 8365,
+      "centroidBlenderXYZ": [
+        0.4622106366689655,
+        -1.9392315682578216,
+        0.5449674459636312
+      ],
+      "distanceFromR2TableReferenceM": 0.8056095168549277
+    },
+    {
+      "group": "table",
+      "depthBand": 2.5,
+      "heldFrame": 141,
+      "sourceFrames": [
+        1,
+        24,
+        48,
+        71,
+        94
+      ],
+      "kept": 8310,
+      "centroidBlenderXYZ": [
+        0.47252190951793616,
+        -1.9431202752782406,
+        0.5508875031866497
+      ],
+      "distanceFromR2TableReferenceM": 0.7968902501586864
+    },
+    {
+      "group": "P4_Chair_Cluster_01",
+      "depthBand": 0.75,
+      "heldFrame": 1,
+      "sourceFrames": [
+        24,
+        48,
+        71,
+        94
+      ],
+      "kept": 975,
+      "centroidBlenderXYZ": [
+        1.4116675567626953,
+        -2.3259697311352463,
+        0.542414296595917
+      ],
+      "distanceFromR2TableReferenceM": null
+    },
+    {
+      "group": "P4_Chair_Cluster_01",
+      "depthBand": 0.75,
+      "heldFrame": 24,
+      "sourceFrames": [
+        1,
+        48,
+        71,
+        94
+      ],
+      "kept": 839,
+      "centroidBlenderXYZ": [
+        1.4651929797944352,
+        -2.297064555131778,
+        0.5259267231003388
+      ],
+      "distanceFromR2TableReferenceM": null
+    },
+    {
+      "group": "P4_Chair_Cluster_01",
+      "depthBand": 0.75,
+      "heldFrame": 48,
+      "sourceFrames": [
+        1,
+        24,
+        71,
+        94
+      ],
+      "kept": 915,
+      "centroidBlenderXYZ": [
+        1.4607067145936476,
+        -2.320460269359943,
+        0.5071561913890176
+      ],
+      "distanceFromR2TableReferenceM": null
+    },
+    {
+      "group": "P4_Chair_Cluster_01",
+      "depthBand": 0.75,
+      "heldFrame": 71,
+      "sourceFrames": [
+        1,
+        24,
+        48,
+        94
+      ],
+      "kept": 1054,
+      "centroidBlenderXYZ": [
+        1.413502403748782,
+        -2.347766427658993,
+        0.5239426283437674
+      ],
+      "distanceFromR2TableReferenceM": null
+    },
+    {
+      "group": "P4_Chair_Cluster_01",
+      "depthBand": 0.75,
+      "heldFrame": 94,
+      "sourceFrames": [
+        1,
+        24,
+        48,
+        71
+      ],
+      "kept": 1056,
+      "centroidBlenderXYZ": [
+        1.413660569172917,
+        -2.346829652447592,
+        0.5226357360206128
+      ],
+      "distanceFromR2TableReferenceM": null
+    },
+    {
+      "group": "P4_Chair_Cluster_01",
+      "depthBand": 2.5,
+      "heldFrame": 1,
+      "sourceFrames": [
+        24,
+        48,
+        71,
+        94
+      ],
+      "kept": 1398,
+      "centroidBlenderXYZ": [
+        1.1250523157800705,
+        -2.4148669930998348,
+        0.4485185370448886
+      ],
+      "distanceFromR2TableReferenceM": null
+    },
+    {
+      "group": "P4_Chair_Cluster_01",
+      "depthBand": 2.5,
+      "heldFrame": 24,
+      "sourceFrames": [
+        1,
+        48,
+        71,
+        94
+      ],
+      "kept": 1184,
+      "centroidBlenderXYZ": [
+        1.1719562577925997,
+        -2.39217282922284,
+        0.40439989348346683
+      ],
+      "distanceFromR2TableReferenceM": null
+    },
+    {
+      "group": "P4_Chair_Cluster_01",
+      "depthBand": 2.5,
+      "heldFrame": 48,
+      "sourceFrames": [
+        1,
+        24,
+        71,
+        94
+      ],
+      "kept": 1227,
+      "centroidBlenderXYZ": [
+        1.202947876757162,
+        -2.400100043952805,
+        0.4080834982512589
+      ],
+      "distanceFromR2TableReferenceM": null
+    },
+    {
+      "group": "P4_Chair_Cluster_01",
+      "depthBand": 2.5,
+      "heldFrame": 71,
+      "sourceFrames": [
+        1,
+        24,
+        48,
+        94
+      ],
+      "kept": 1294,
+      "centroidBlenderXYZ": [
+        1.269248567878555,
+        -2.4025373280140494,
+        0.49935960362002896
+      ],
+      "distanceFromR2TableReferenceM": null
+    },
+    {
+      "group": "P4_Chair_Cluster_01",
+      "depthBand": 2.5,
+      "heldFrame": 94,
+      "sourceFrames": [
+        1,
+        24,
+        48,
+        71
+      ],
+      "kept": 1332,
+      "centroidBlenderXYZ": [
+        1.2513394283729273,
+        -2.4052274235197015,
+        0.4854271770942055
+      ],
+      "distanceFromR2TableReferenceM": null
+    },
+    {
+      "group": "P4_Chair_Cluster_02",
+      "depthBand": 0.75,
+      "heldFrame": 1,
+      "sourceFrames": [
+        24,
+        48,
+        71,
+        94
+      ],
+      "kept": 1467,
+      "centroidBlenderXYZ": [
+        1.316651441568246,
+        -1.0105629253728745,
+        0.5092556070809042
+      ],
+      "distanceFromR2TableReferenceM": null
+    },
+    {
+      "group": "P4_Chair_Cluster_02",
+      "depthBand": 0.75,
+      "heldFrame": 24,
+      "sourceFrames": [
+        1,
+        48,
+        71,
+        94
+      ],
+      "kept": 1529,
+      "centroidBlenderXYZ": [
+        1.3290560646256722,
+        -1.007726378461128,
+        0.5200442715124346
+      ],
+      "distanceFromR2TableReferenceM": null
+    },
+    {
+      "group": "P4_Chair_Cluster_02",
+      "depthBand": 0.75,
+      "heldFrame": 48,
+      "sourceFrames": [
+        1,
+        24,
+        71,
+        94
+      ],
+      "kept": 1632,
+      "centroidBlenderXYZ": [
+        1.3173177313132614,
+        -1.0241589918732643,
+        0.5137595749043862
+      ],
+      "distanceFromR2TableReferenceM": null
+    },
+    {
+      "group": "P4_Chair_Cluster_02",
+      "depthBand": 0.75,
+      "heldFrame": 71,
+      "sourceFrames": [
+        1,
+        24,
+        48,
+        94
+      ],
+      "kept": 1323,
+      "centroidBlenderXYZ": [
+        1.3836293599412735,
+        -1.0597972628841414,
+        0.5042445739165923
+      ],
+      "distanceFromR2TableReferenceM": null
+    },
+    {
+      "group": "P4_Chair_Cluster_02",
+      "depthBand": 0.75,
+      "heldFrame": 94,
+      "sourceFrames": [
+        1,
+        24,
+        48,
+        71
+      ],
+      "kept": 1270,
+      "centroidBlenderXYZ": [
+        1.3705696857351017,
+        -1.0650838141366252,
+        0.4850187009966778
+      ],
+      "distanceFromR2TableReferenceM": null
+    },
+    {
+      "group": "P4_Chair_Cluster_02",
+      "depthBand": 2.5,
+      "heldFrame": 1,
+      "sourceFrames": [
+        24,
+        48,
+        71,
+        94
+      ],
+      "kept": 2981,
+      "centroidBlenderXYZ": [
+        0.7618856713002498,
+        -1.1574497558014059,
+        0.3091834080339599
+      ],
+      "distanceFromR2TableReferenceM": null
+    },
+    {
+      "group": "P4_Chair_Cluster_02",
+      "depthBand": 2.5,
+      "heldFrame": 24,
+      "sourceFrames": [
+        1,
+        48,
+        71,
+        94
+      ],
+      "kept": 3069,
+      "centroidBlenderXYZ": [
+        0.7714979546098896,
+        -1.161283544470177,
+        0.3152793721442015
+      ],
+      "distanceFromR2TableReferenceM": null
+    },
+    {
+      "group": "P4_Chair_Cluster_02",
+      "depthBand": 2.5,
+      "heldFrame": 48,
+      "sourceFrames": [
+        1,
+        24,
+        71,
+        94
+      ],
+      "kept": 3599,
+      "centroidBlenderXYZ": [
+        0.6749705329576725,
+        -1.2361892826625394,
+        0.2947441071617883
+      ],
+      "distanceFromR2TableReferenceM": null
+    },
+    {
+      "group": "P4_Chair_Cluster_02",
+      "depthBand": 2.5,
+      "heldFrame": 71,
+      "sourceFrames": [
+        1,
+        24,
+        48,
+        94
+      ],
+      "kept": 2720,
+      "centroidBlenderXYZ": [
+        0.7329899595526085,
+        -1.3367588291054262,
+        0.27411174648543896
+      ],
+      "distanceFromR2TableReferenceM": null
+    },
+    {
+      "group": "P4_Chair_Cluster_02",
+      "depthBand": 2.5,
+      "heldFrame": 94,
+      "sourceFrames": [
+        1,
+        24,
+        48,
+        71
+      ],
+      "kept": 2633,
+      "centroidBlenderXYZ": [
+        0.726578256012343,
+        -1.3474152310013183,
+        0.26230892703567454
+      ],
+      "distanceFromR2TableReferenceM": null
+    }
+  ],
+  "totalRuntimeMs": 2852.28,
+  "caveats": [
+    "Class-label registry merges different chair instances regardless of spatial disjointness",
+    "Identity-separated test uses WAR-121 P4 existing candidate associations, not an automatic identity method",
+    "R2 tabletop and P4 furniture centers are inferred proxies, not independent 3D ground truth",
+    "Subsampled 500k splat positions are not complete object meshes; selection AABB is not a valid collider",
+    "Mask occlusion and crop vary by view; source all 28 observations include weak detections unless minScore=.5",
+    "No browser rendering, SAM/YOLO inference, GPU, production changes, or Blender modifications"
+  ]
+}

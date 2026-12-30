@@ -1,0 +1,29 @@
+{
+  "status": "READY",
+  "workflowSha256": "c73de30b968be431b5eee7061a538c354e9c5167101746528f23acb4c07f56fd",
+  "promptSha256": "9035748a27c04b614ed5efc354a49c5e2a65020588ba456ea41a634b662e169a",
+  "refPaths": [
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture1_woman_lead.png",
+      "sha256": "0db06fb77dee17283b43addd4b1a22da179560be096d1711e2970995d3ad5957"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture2_man_follow.png",
+      "sha256": "d9ea2cfa7691f3c0352555e5635c8963e49031271a7bfa6787a4efb0d151d6e8"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_C11_video1_white_floor_two_landmarks_141f_24fps.mp4",
+      "sha256": "19a182bbb8d033e9c93b785cd7d1cb1b93494d48c8e9f783f6820aea1fcd4e16"
+    }
+  ],
+  "seed": 34001,
+  "steps": 8,
+  "frames": 141,
+  "fps": 24,
+  "resolution": [
+    1024,
+    576
+  ],
+  "picture3": "REMOVED",
+  "change": "C2 grey human proxy and camera trajectories, simplified white floor with two fixed marker columns"
+}

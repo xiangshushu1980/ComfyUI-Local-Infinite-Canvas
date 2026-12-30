@@ -1,0 +1,90 @@
+[
+  {
+    "id": "text-1796201402333-val4d",
+    "title": "文本",
+    "position": {
+      "x": -255.72885164724522,
+      "y": -359.9066903904684
+    },
+    "width": 340,
+    "height": 240,
+    "projection": null
+  },
+  {
+    "id": "text-1796201435512-bof3e",
+    "title": "文本",
+    "position": {
+      "x": 440.74969463492323,
+      "y": -309.73238906196707
+    },
+    "width": 340,
+    "height": 240,
+    "projection": null
+  },
+  {
+    "id": "director-desk:studio-1796201566107-hy1is",
+    "title": "3D 导演台",
+    "position": {
+      "x": 1069.6313889636237,
+      "y": -204.44022001967915
+    },
+    "width": 350,
+    "height": 350,
+    "projection": null
+  },
+  {
+    "id": "image-1796224827198-dh9if",
+    "title": "Snipaste_2026-03-19_23-57-35.png",
+    "position": {
+      "x": 3.541358556785468,
+      "y": 240.7825567187195
+    },
+    "width": 640,
+    "height": 640,
+    "projection": null
+  },
+  {
+    "id": "NDFN7mtQ9tyTEXWHXzy2C",
+    "title": "导演台录制.webm",
+    "position": {
+      "x": 1621.137954724213,
+      "y": -110.62791695060795
+    },
+    "width": 420,
+    "height": 269.2677896184256,
+    "projection": null
+  },
+  {
+    "id": "image-FSiGQXPrdq-vOsy0O4zJj",
+    "title": "黑猫电影感肖像",
+    "position": {
+      "x": 850,
+      "y": 320
+    },
+    "width": 340,
+    "height": 240,
+    "projection": null
+  },
+  {
+    "id": "text-1796231472080-obzts",
+    "title": "文本",
+    "position": {
+      "x": 1324.2838255810584,
+      "y": 291.3808473922418
+    },
+    "width": 340,
+    "height": 240,
+    "projection": null
+  },
+  {
+    "id": "canvas-lab-gateway:workflow-1796286517464-t7o6t",
+    "title": "ComfyUI 工作流",
+    "position": {
+      "x": 2028.692081399146,
+      "y": 484.457268028398
+    },
+    "width": 260,
+    "height": 120,
+    "projection": null
+  }
+]

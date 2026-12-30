@@ -1,0 +1,16 @@
+domain-final.log: OK
+domain-initial.log: OK
+host-r4-final.log: OK
+host-r4-initial.log: OK
+host-r4-second.log: OK
+legacy-wire-compare.log: OK
+plugin-tsc-final.log: OK
+plugin-tsc-initial.log: OK
+real-t0.log: OK
+server-final.log: OK
+server-tsc-final.log: OK
+server-tsc-initial.log: OK
+workbench-final.log: OK
+legacy-wire-compare.mjs: OK
+real-t0.mjs: OK
+validation-summary.txt: OK

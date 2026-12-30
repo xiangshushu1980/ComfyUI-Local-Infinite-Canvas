@@ -1,0 +1,15 @@
+你是只看图片像素的独立场景理解审阅者。只依据本条消息携带的一张图片观察，不看任何文件、项目、历史对话、原始生成 prompt 或参考剧本。不要调用 shell/read 工具。不要推断图片是由哪个项目产生的。
+
+请严格输出一个合法 JSON object，不要 Markdown 包裹，字段：
+{
+"method":"single_image_visual_only",
+"objects":[{"id":"stable_snake_case","category":"door/table/chair/cabinet/shelf/folder/documents/key/other","observed":"yes|uncertain","confidence":"high|medium|low","screen_region":"upper-left/center/right etc","visible_evidence":"画面中实际可见的形状、颜色、接触","likely_support":"object_id|floor|wall|unknown","estimated_size_m": [width,depth,height] or null,"size_basis":"door_anchor_assumption|observed_ratio|none"}],
+"spatial_relations":[{"a":"object_id","relation":"on|in_front_of|left_of|right_of|against_wall|near|unknown","b":"object_id","evidence":"只能来自画面"}],
+"visible_wall_openings":{"door_count_visible":integer,"door_wall_relative_to_desk":"same_visible_wall|perpendicular_adjacent_wall|uncertain","evidence":"实际墙面透视线索","absolute_cardinal_orientation":"unknown_from_single_image"},
+"scale_anchor":{"assumed_door_clear_height_m":2.05,"certainty":"inferred_not_observed","metric_confidence":"low"},
+"candidate_room_size_m": [width,depth,height] or null,
+"uncertainties":["具体无法从单图确定的项目，例如隐藏面、精确尺度、钥匙、方向"],
+"warning":"Any room dimensions and object metric positions are proposals, not measured facts.",
+"overall_notes":"仅根据画面可见情况陈述。"
+}
+不要为了凑物件数量而编造小物件。对于钥匙、笔、黑色小物等如果无法从图片辨认，使用 uncertain 或不要输出 key，不要强说它存在。任何北/东/南/西方向都应标成 image_unknown。不要把‘门在右边’直接等同于‘东墙门’。

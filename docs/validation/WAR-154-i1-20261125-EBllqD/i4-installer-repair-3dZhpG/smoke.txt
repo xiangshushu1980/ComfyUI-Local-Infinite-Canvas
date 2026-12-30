@@ -1,0 +1,11 @@
+canvas-locate 0 FOUND 102.9 528
+canvas-read 0 FOUND 77.87 1664
+unity-refresh-exact 0 COMPLETE 79.05 711
+unity-exact 0 FOUND 72.96 1162
+unity-locate 0 FOUND 67.38 478
+unity-read 0 FOUND 68.77 1206
+unity-qmd-refresh 0 COMPLETE 506.91 843
+unity-qmd-search 0 FOUND 309.51 2251
+unity-qmd-miss 0 NOT_FOUND 423.56 316
+unity-audit 0 COMPLETE 153.91 5299
+SMOKE PASS

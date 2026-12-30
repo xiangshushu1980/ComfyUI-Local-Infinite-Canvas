@@ -1,0 +1,194 @@
+[
+  {
+    "label": "A_fresh",
+    "started": "2026-12-06T04:29:33.857Z",
+    "elapsedMs": 3575,
+    "usage": {
+      "inputTokens": 6760,
+      "outputTokens": 6,
+      "totalTokens": 6766,
+      "cacheReadTokens": 0,
+      "reasoningTokens": 0,
+      "contextTokens": 6766,
+      "steps": [
+        {
+          "inputTokens": 6760,
+          "outputTokens": 6,
+          "totalTokens": 6766,
+          "cacheReadTokens": 0,
+          "cacheReported": true,
+          "reasoningTokens": 0,
+          "toolsCalled": [],
+          "request": {
+            "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+              "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+              "fe5826b0b1cc508fd1a6134b65f7d7dfe4f388b5482e4380a61a1e3844ad5b26"
+            ]
+          }
+        }
+      ]
+    },
+    "groupId": "canvas-lab-siwc-preview-group",
+    "runId": "02d5d184-90de-49fc-b0ed-adad014ddc7b",
+    "skillSha": "3480df795b27220d30bc469bf30fcf214d22bfb2654e61ad7ed6f52325280a6a",
+    "contextMessages": 3
+  },
+  {
+    "label": "A_follow",
+    "started": "2026-12-06T04:29:37.433Z",
+    "elapsedMs": 1533,
+    "usage": {
+      "inputTokens": 6795,
+      "outputTokens": 7,
+      "totalTokens": 6802,
+      "cacheReadTokens": 6656,
+      "reasoningTokens": 0,
+      "contextTokens": 6802,
+      "steps": [
+        {
+          "inputTokens": 6795,
+          "outputTokens": 7,
+          "totalTokens": 6802,
+          "cacheReadTokens": 6656,
+          "cacheReported": true,
+          "reasoningTokens": 0,
+          "toolsCalled": [],
+          "request": {
+            "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+              "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+              "fe5826b0b1cc508fd1a6134b65f7d7dfe4f388b5482e4380a61a1e3844ad5b26",
+              "5c09b5ed3f631e9fb145610c3caed4af061f6b0b7cadc36d2997e2f305399932",
+              "aa381fe4e9655d365f25a156ea15883bf70e8eb6cf6cb61399d987b7d6ea4eed"
+            ]
+          }
+        }
+      ]
+    },
+    "groupId": "canvas-lab-siwc-preview-group",
+    "runId": "fe2cdb78-6988-4ed4-99df-632ec37d07d6",
+    "skillSha": "3480df795b27220d30bc469bf30fcf214d22bfb2654e61ad7ed6f52325280a6a",
+    "contextMessages": 5
+  },
+  {
+    "label": "B_fresh",
+    "started": "2026-12-06T04:29:38.987Z",
+    "elapsedMs": 1531,
+    "usage": {
+      "inputTokens": 6760,
+      "outputTokens": 6,
+      "totalTokens": 6766,
+      "cacheReadTokens": 0,
+      "reasoningTokens": 0,
+      "contextTokens": 6766,
+      "steps": [
+        {
+          "inputTokens": 6760,
+          "outputTokens": 6,
+          "totalTokens": 6766,
+          "cacheReadTokens": 0,
+          "cacheReported": true,
+          "reasoningTokens": 0,
+          "toolsCalled": [],
+          "request": {
+            "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+              "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+              "a4ec22e5e148483e2e26bb148966a68e178c210776dde64fd2e4692177203207"
+            ]
+          }
+        }
+      ]
+    },
+    "groupId": "canvas-lab-siwc-preview-group",
+    "runId": "1b23add2-187b-4c46-b50e-9e0a091f01d1",
+    "skillSha": "3480df795b27220d30bc469bf30fcf214d22bfb2654e61ad7ed6f52325280a6a",
+    "contextMessages": 3
+  },
+  {
+    "label": "C_fresh_same_prompt",
+    "started": "2026-12-06T04:29:40.537Z",
+    "elapsedMs": 2546,
+    "usage": {
+      "inputTokens": 6760,
+      "outputTokens": 6,
+      "totalTokens": 6766,
+      "cacheReadTokens": 0,
+      "reasoningTokens": 0,
+      "contextTokens": 6766,
+      "steps": [
+        {
+          "inputTokens": 6760,
+          "outputTokens": 6,
+          "totalTokens": 6766,
+          "cacheReadTokens": 0,
+          "cacheReported": true,
+          "reasoningTokens": 0,
+          "toolsCalled": [],
+          "request": {
+            "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+              "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+              "fe5826b0b1cc508fd1a6134b65f7d7dfe4f388b5482e4380a61a1e3844ad5b26"
+            ]
+          }
+        }
+      ]
+    },
+    "groupId": "canvas-lab-siwc-preview-group",
+    "runId": "f34898ed-ced9-4ec9-8ec2-5f90343f16e4",
+    "skillSha": "3480df795b27220d30bc469bf30fcf214d22bfb2654e61ad7ed6f52325280a6a",
+    "contextMessages": 3
+  },
+  {
+    "label": "D_fresh",
+    "started": "2026-12-06T04:29:43.101Z",
+    "elapsedMs": 2029,
+    "usage": {
+      "inputTokens": 6760,
+      "outputTokens": 6,
+      "totalTokens": 6766,
+      "cacheReadTokens": 6656,
+      "reasoningTokens": 0,
+      "contextTokens": 6766,
+      "steps": [
+        {
+          "inputTokens": 6760,
+          "outputTokens": 6,
+          "totalTokens": 6766,
+          "cacheReadTokens": 6656,
+          "cacheReported": true,
+          "reasoningTokens": 0,
+          "toolsCalled": [],
+          "request": {
+            "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+              "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+              "497b0eb35e9ead6010c88d639dad1120298fbd674c131bd9625360a57676c69e"
+            ]
+          }
+        }
+      ]
+    },
+    "groupId": "canvas-lab-siwc-preview-group",
+    "runId": "14eaf340-09ba-46bb-8fdb-55ce93057fc2",
+    "skillSha": "3480df795b27220d30bc469bf30fcf214d22bfb2654e61ad7ed6f52325280a6a",
+    "contextMessages": 3
+  }
+]

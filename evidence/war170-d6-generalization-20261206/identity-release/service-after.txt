@@ -1,0 +1,4 @@
+MainPID=134344
+NRestarts=0
+WorkingDirectory=/home/sean/.local/share/canvas-lab/releases/unified-bb294dc-d6-identity
+ActiveState=active

@@ -1,0 +1,9 @@
+# WAR-164 · R4b 原服务整数画布创建接线（限定 PASS）
+2026-11-29。实施副本 /home/sean/projects/canvas-lab-worktrees/war-164-r4b-original-20261129。沿用 R4 取消替代编辑器决策。此次仅打通空画布创建的真实原服务/浏览器持久化链路；未完成原产品整体整数接入，WAR-164仍In Progress，I4d仍阻塞。
+## 实施
+原server/http.ts支持显式注入同一IntegerDirectorRuntime的创建host，沿用原鉴权、原SSE tool_call/result和CanvasSession连接代际检查；新服务路由仅在显式注入时注册，不启动独立产品服务，不允许与原Director环境权威并置。原AgentPanel新增内部storage RPC分支，不改变界面。原canvas-persistence-v2.ts扩展CAS和读取可选key，原默认key与v1迁移行为保持不变；整数测试使用同一DB和store中的workspace namespace key，隔离历史数据，原整数state保存真实number及同事务creation receipt，不持久化UUID映射。共享original-canvas-create.ts保存原空项目字段，非空对象/删除尚未接入，拒绝不支持的state，不丢字段。原workspace/runtime新增creation reservation库存读取；创建host从原SSE读取持久状态并验证完整registry库存，实际reserve/prepare/CAS/readback/ack，丢ack后显式同CMD确认，不盲目重发。缺失registry对应的浏览器库存时拒绝创建。
+## 验证
+真实Chromium持久profile、原Agent HTTP实际子进程、原SSE/result通道、真实IDB V2 CAS：17/17 PASS（original-identity-live.log，运行约7.4秒）。C1–C4/CMD1–4真实整数；鉴权、连接代际、双窗口stale、提交后故意丢ack、后续写入门、错scope、同CMD确认重放、原V2 sentinel不变、服务和浏览器重开、空profile库存丢失均PASS。测试通过临时空白页面调用与原AgentPanel共用的storage handler，非真实产品DOM；未切换正常启动配置。Agent build及Web typecheck最终PASS。原I4c源4280路径不变；实施副本累计45个新增路径，5个原有文件修改（含前次compiler），没有integer-project/main/product入口。原target active、替代service inactive/disabled；未部署、未调用真实GPU/H3、未清理Chrome数据。准备后但没有实际IDB提交的失联仍fail-closed，完整人工恢复流程尚未接入。
+## 接续（仍属R4b）
+直接扩展当前原state与CAS/receipt契约，完成原store/UI的实际项目创建调用及普通node/connection/group/复制/导入等整数业务ID接线。不得把本轮仅空项目的schema当完整产品schema，不建立独立UI，须完整承载原开放插件、metadata、媒体、chat及原三类关系；保留原编辑器布局与交互。随后完成原Director HTTP/MCP/Agent上下文语义接线，旧业务写路径退役，真实原产品页面验收。正常启动配置切换仅在整体接线和回归通过后执行。没有通过整体产品验收前不关闭WAR-164、不启动WAR-159 I4d。
+证据：~/.local/share/canvas-lab-validation/WAR-164/R4b/original-identity-live.log、original-identity-http-server.log、original-creation-source-verification.json、original-identity-agent-build.log、original-identity-web-typecheck.log。测试源码：infinite-canvas/web/tests/original-canvas-identity-live.mjs。

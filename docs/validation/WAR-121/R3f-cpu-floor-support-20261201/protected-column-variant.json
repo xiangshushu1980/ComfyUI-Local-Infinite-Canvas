@@ -1,0 +1,31 @@
+{
+  "status": "R3F_PROTECTED_VERTICAL_COLUMN_VARIANT",
+  "floor_support_columns": 1696,
+  "protected_columns": 1208,
+  "floor_mask_voxels_before_protection": 3392,
+  "floor_mask_voxels_after_protection": 2096,
+  "route_direct_collision": {
+    "samples": 337,
+    "colliding_samples": 0,
+    "free_samples": 337,
+    "collision_examples": [],
+    "occupied_voxel_tests": 108954
+  },
+  "chair_low": {
+    "before": 14,
+    "after": 13
+  },
+  "chair_high": {
+    "before": 35,
+    "after": 35
+  },
+  "table_underbody_low": {
+    "before": 23,
+    "after": 23
+  },
+  "table_underbody_high": {
+    "before": 114,
+    "after": 114
+  },
+  "rule": "Only remove local floor-plane voxels in supported columns that have no non-floor occupancy in source z=[0.30,1.05]m."
+}

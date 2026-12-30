@@ -1,0 +1,91 @@
+{
+  "formal": "0d7064ab85b449fd67469b034720afe71e950379",
+  "original": "9076cfe384164191899919ce48c9be548c08f177",
+  "integrated": "4179264629b841a1c65bcfea6d534a24318c2789",
+  "patch_id": "58a83446ed233e08cfbfbcea72141134b424a1fa",
+  "integrated_is_ancestor": true,
+  "original_unique_commits": [
+    "9076cfe384164191899919ce48c9be548c08f177"
+  ],
+  "ancestor_checks": {
+    "4179264": true,
+    "f3ea890": true,
+    "a43d483": true,
+    "90ae2b8": true
+  },
+  "files": [
+    {
+      "path": "packages/server/src/models/director-text.test.ts",
+      "integrated_blob": "5f63834681a7922a594e7798a7f00afb79d6fd7c",
+      "formal_blob": "6d28ce3da9da609e0b7ead1a95986e00aafeb788"
+    },
+    {
+      "path": "packages/server/src/models/director-text.ts",
+      "integrated_blob": "3962f642ba6b13e418ddf89192ef03b845cb1fae",
+      "formal_blob": "095b9b1ccb9104e44a3511820743c29bced488b0"
+    },
+    {
+      "path": "packages/server/src/models/professional-chat-fork.test.ts",
+      "integrated_blob": "efed3f247a0f458c8340b0f8cab6a90de7107874",
+      "formal_blob": "a43fc3488f9fc0ffdd462c46d463a3da6b180487"
+    },
+    {
+      "path": "packages/server/src/models/professional-chat-fork.ts",
+      "integrated_blob": "bc97bb2420ce8d5bab533b8f508eb844791c664e",
+      "formal_blob": "3d9352776fd7e6ba43b7b14e45cf37904513fe65"
+    },
+    {
+      "path": "packages/server/src/server/director-text.ts",
+      "integrated_blob": "c717a61d803d3089c5f42335ee77a3dbe0f73ee7",
+      "formal_blob": "abd3681e8f2e78070ac21046b4ce58e89acee438"
+    },
+    {
+      "path": "packages/shared/src/chat.ts",
+      "integrated_blob": "9cf8a5ab28abd90f204fc3854eba21ece33b036b",
+      "formal_blob": "6cdc000afab12b54d69d3942b597eefaab60aebf"
+    },
+    {
+      "path": "packages/workbench/src/components/agent/agent-chat.tsx",
+      "integrated_blob": "99f250fb240296e271b2a1591102dbbf055a4b4b",
+      "formal_blob": "19ef36942ac8504dc1631e35b9b9892abf8121bd"
+    },
+    {
+      "path": "packages/workbench/src/stores/use-agent-chat-store.ts",
+      "integrated_blob": "de81fcf44df7eb617ec3c1f74a9f116c776021aa",
+      "formal_blob": "7276528d524030b936e0dfb77bc21cba0fcf42d7"
+    },
+    {
+      "path": "packages/workbench/src/stores/use-professional-agent-store.ts",
+      "integrated_blob": "5ac4ca6c57cac8ddd64cac877dc7ff7d5076a43f",
+      "formal_blob": "74d8e05ce392621e4e72b2b95d24047e00e1d41f"
+    }
+  ],
+  "siwc_tree_integrated": "d7ec631dec86056304c27f74ab872bd7f6d1777f",
+  "siwc_tree_formal": "d7ec631dec86056304c27f74ab872bd7f6d1777f",
+  "historical_docs": {
+    "message-edit-unified-fork-scope-20261206.md": "e6d088db61854cee124d2c0de3ce9a144bd443cddc6f7513e22a7cb8de0668ac",
+    "war-172-message-edit-implementation-20261206.md": "d232c0bf26ff4081974c34195fadbd8ea32668c2086a33afc517d7ff63c56620",
+    "war-172-message-edit-integration-20261206.md": "06eb3ba5009743f78871cfd7992274792fe88669d650e2ae87eaae6a81499193",
+    "war-172-formal-deployment-and-d4-human-entry-20261206.md": "d03cf003dce8a7df2f1151c0b85eae743fc4e8132955932d0160d632de18ab8b"
+  },
+  "old_doc_refs": {
+    "714fa4f": {
+      "sha": "714fa4f7ac035c2a7bc9122a6562924130a88dca",
+      "refs_containing": [
+        "refs/heads/war-35-schema-freeze-review-20261114"
+      ]
+    },
+    "472fb81": {
+      "sha": "472fb812f73bd67ed4444c2cbe9c9a5fc3bc8186",
+      "refs_containing": [
+        "refs/heads/war-35-schema-freeze-review-20261114"
+      ]
+    },
+    "2862432a": {
+      "sha": "2862432acd67e66b8fb334ea8cd4ea5e7246c80e",
+      "refs_containing": [
+        "refs/heads/war-35-schema-freeze-review-20261114"
+      ]
+    }
+  }
+}

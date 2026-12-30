@@ -1,0 +1,4 @@
+c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf  /home/sean/projects/canvas-lab/docs/planning/WAR-174/evidence/i5-real-20261207/source-ch1.txt
+819dc3769dbd17b72a7bac29d4a9d0e3bed4ab2413bc91d6f65e75c49c275b0d  /home/sean/projects/canvas-lab/docs/planning/WAR-174/evidence/i5-real-20261207/source-ch2.txt
+49244f7fedde50b299f1adf3df6a08d2d98eca9ee91f2f1ef12cd56a531af27f  /home/sean/projects/canvas-lab/docs/planning/WAR-174/evidence/i5-real-20261207/source-ch3.txt
+ae0c3d5c53dbf353d26747d5678afb6b4c3655c795b5709d85d53301544a8375  /home/sean/projects/canvas-lab/docs/planning/WAR-174/evidence/i5-real-20261207/review-criteria.md

@@ -1,0 +1,203 @@
+{
+  "stage": "R2j Astra-driven strict frozen SceneMap query smoke",
+  "pass": 39,
+  "fail": 0,
+  "sourceQAsha256": "39eb96fa96bf52d16f89513b8006f97b21ba68277b81c7b26d1ddd3fa94de54e",
+  "cases": [
+    {
+      "name": "three_lanterns_find",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "immutable_source_trace",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "source_coordinate_safety",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "certified_zero_does_not_mean_empty",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "door_known_absent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "unknown_category_rejected",
+      "pass": true,
+      "detail": "UNKNOWN_LABEL"
+    },
+    {
+      "name": "nearest_real_result",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "raw_distance_not_premature_round",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "distance_uncertainty_explicit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no_execution",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "self_excluded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "aim_not_executable",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stale_scene_revision",
+      "pass": true,
+      "detail": "STALE_OR_UNKNOWN_SCENE_REVISION"
+    },
+    {
+      "name": "wrong_scene",
+      "pass": true,
+      "detail": "SCENE_MISMATCH"
+    },
+    {
+      "name": "arbitrary_python_code_field",
+      "pass": true,
+      "detail": "PARAMETERS_NOT_ALLOWED_OR_MISSING"
+    },
+    {
+      "name": "file_path_field",
+      "pass": true,
+      "detail": "PARAMETERS_NOT_ALLOWED_OR_MISSING"
+    },
+    {
+      "name": "action_navigation",
+      "pass": true,
+      "detail": "ACTION_NOT_ALLOWED"
+    },
+    {
+      "name": "missing_label",
+      "pass": true,
+      "detail": "PARAMETERS_NOT_ALLOWED_OR_MISSING"
+    },
+    {
+      "name": "missing_anchor",
+      "pass": true,
+      "detail": "PARAMETERS_NOT_ALLOWED_OR_MISSING"
+    },
+    {
+      "name": "ambiguous_label_as_id",
+      "pass": true,
+      "detail": "INVALID_CANDIDATE_ID"
+    },
+    {
+      "name": "unknown_id",
+      "pass": true,
+      "detail": "STALE_OR_UNKNOWN_CANDIDATE"
+    },
+    {
+      "name": "invalid_distance_metric",
+      "pass": true,
+      "detail": "INVALID_DISTANCE_METRIC"
+    },
+    {
+      "name": "label_injection_type",
+      "pass": true,
+      "detail": "INVALID_LABEL"
+    },
+    {
+      "name": "unknown_output_paths",
+      "pass": true,
+      "detail": "PARAMETERS_NOT_ALLOWED_OR_MISSING"
+    },
+    {
+      "name": "structure_parent_not_certified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "structure_patches_are_versioned",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "group_order_does_not_change_candidate_id",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "patch_source_change_requires_structural_reconcile",
+      "pass": true,
+      "detail": "PATCH_NOT_MAPPED_TO_CANDIDATE"
+    },
+    {
+      "name": "member_change_changes_id",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "duplicate_observation",
+      "pass": true,
+      "detail": "DUPLICATE_OBSERVATION"
+    },
+    {
+      "name": "same_observation_in_two_groups",
+      "pass": true,
+      "detail": "OBSERVATION_IN_MULTIPLE_CANDIDATES"
+    },
+    {
+      "name": "unexpected_certified_collider_fail_closed",
+      "pass": true,
+      "detail": "UNEXPECTED_CERTIFIED_FIELD_COLLIDERS"
+    },
+    {
+      "name": "nan_coordinate",
+      "pass": true,
+      "detail": "INVALID_COORDINATES"
+    },
+    {
+      "name": "independent_camera_overclaim",
+      "pass": true,
+      "detail": "CAMERA_COUNT_MISMATCH"
+    },
+    {
+      "name": "no_false_independent_translation_count",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "source_digest_revision",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "metric_switch_changes_rank",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact_distances_unrounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "pure_query_no_snapshot_mutation",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

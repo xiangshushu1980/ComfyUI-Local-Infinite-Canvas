@@ -1,0 +1,255 @@
+{
+  "schema": "WAR126-R1c-candidate-SpaceMap/v0.1",
+  "mode": "diagnostic",
+  "notProductionInput": true,
+  "sceneId": "Studio11",
+  "coordinateSystem": "Blender Z-up meters",
+  "rooms": [],
+  "portals": [],
+  "floors": [],
+  "objects": [
+    {
+      "id": "candidate-chair-01",
+      "idStability": "snapshot-local; persistent ID reconciliation not yet tested",
+      "label": "chair",
+      "observations": [
+        "f0071-chair-01"
+      ],
+      "sourceFrames": [
+        71
+      ],
+      "independentViewCount": 1,
+      "distinctFrameVotesVerified": true,
+      "meanMaskConfidence": 0.50846,
+      "allMaskCropped": false,
+      "croppedMaskCount": 0,
+      "semanticEvidenceLevel": "single-view-unconfirmed",
+      "spatialConfidenceLevel": "insufficient",
+      "selectedSplatCount": 434,
+      "twoViewVotedCount": 0,
+      "positionEstimateXYZ": [
+        0.8558242321014404,
+        -2.429687976837158,
+        0.6880744099617004
+      ],
+      "visibleSplatBounds": {
+        "minXYZ": [
+          0.42657336592674255,
+          -2.765892744064331,
+          0.20156437158584595
+        ],
+        "maxXYZ": [
+          1.5787478685379028,
+          -1.9881137609481812,
+          0.8326302170753479
+        ]
+      },
+      "geometryCertified": false,
+      "boundsAreVisibleSplatEvidenceOnly": true,
+      "orientationVerified": false,
+      "collider": null,
+      "safeForNavigation": false
+    },
+    {
+      "id": "candidate-chair-02",
+      "idStability": "snapshot-local; persistent ID reconciliation not yet tested",
+      "label": "chair",
+      "observations": [
+        "f0001-chair-02",
+        "f0024-chair-02",
+        "f0048-chair-02",
+        "f0071-chair-02",
+        "f0094-chair-01"
+      ],
+      "sourceFrames": [
+        1,
+        24,
+        48,
+        71,
+        94
+      ],
+      "independentViewCount": 5,
+      "distinctFrameVotesVerified": true,
+      "meanMaskConfidence": 0.78589,
+      "allMaskCropped": false,
+      "croppedMaskCount": 4,
+      "semanticEvidenceLevel": "multi-view",
+      "spatialConfidenceLevel": "tentative-multi-view",
+      "selectedSplatCount": 2191,
+      "twoViewVotedCount": 1679,
+      "positionEstimateXYZ": [
+        1.3066670894622803,
+        -1.0239077806472778,
+        0.5054275989532471
+      ],
+      "visibleSplatBounds": {
+        "minXYZ": [
+          0.6729722619056702,
+          -1.638770580291748,
+          0.003615156514570117
+        ],
+        "maxXYZ": [
+          1.7058948278427124,
+          -0.7843937873840332,
+          0.8332517743110657
+        ]
+      },
+      "geometryCertified": false,
+      "boundsAreVisibleSplatEvidenceOnly": true,
+      "orientationVerified": false,
+      "collider": null,
+      "safeForNavigation": false
+    },
+    {
+      "id": "candidate-chair-03",
+      "idStability": "snapshot-local; persistent ID reconciliation not yet tested",
+      "label": "chair",
+      "observations": [
+        "f0001-chair-00",
+        "f0024-chair-00",
+        "f0048-chair-00",
+        "f0071-chair-00",
+        "f0094-chair-00"
+      ],
+      "sourceFrames": [
+        1,
+        24,
+        48,
+        71,
+        94
+      ],
+      "independentViewCount": 5,
+      "distinctFrameVotesVerified": true,
+      "meanMaskConfidence": 0.75407,
+      "allMaskCropped": false,
+      "croppedMaskCount": 0,
+      "semanticEvidenceLevel": "multi-view",
+      "spatialConfidenceLevel": "tentative-multi-view",
+      "selectedSplatCount": 1250,
+      "twoViewVotedCount": 1063,
+      "positionEstimateXYZ": [
+        1.4126386642456055,
+        -2.344835042953491,
+        0.5202546119689941
+      ],
+      "visibleSplatBounds": {
+        "minXYZ": [
+          0.8376070857048035,
+          -2.765892744064331,
+          -0.03824210539460182
+        ],
+        "maxXYZ": [
+          1.8218783140182495,
+          -1.8327614068984985,
+          0.8319466710090637
+        ]
+      },
+      "geometryCertified": false,
+      "boundsAreVisibleSplatEvidenceOnly": true,
+      "orientationVerified": false,
+      "collider": null,
+      "safeForNavigation": false
+    },
+    {
+      "id": "candidate-couch-01",
+      "idStability": "snapshot-local; persistent ID reconciliation not yet tested",
+      "label": "couch",
+      "observations": [
+        "f0001-couch-00",
+        "f0024-couch-00",
+        "f0048-couch-00"
+      ],
+      "sourceFrames": [
+        1,
+        24,
+        48
+      ],
+      "independentViewCount": 3,
+      "distinctFrameVotesVerified": true,
+      "meanMaskConfidence": 0.80028,
+      "allMaskCropped": true,
+      "croppedMaskCount": 3,
+      "semanticEvidenceLevel": "multi-view",
+      "spatialConfidenceLevel": "tentative-multi-view",
+      "selectedSplatCount": 2993,
+      "twoViewVotedCount": 2678,
+      "positionEstimateXYZ": [
+        3.217258930206299,
+        -2.2193081378936768,
+        0.5552688837051392
+      ],
+      "visibleSplatBounds": {
+        "minXYZ": [
+          2.428955078125,
+          -2.773437976837158,
+          0.14173588156700134
+        ],
+        "maxXYZ": [
+          3.927429676055908,
+          -1.6364378929138184,
+          0.7343071699142456
+        ]
+      },
+      "geometryCertified": false,
+      "boundsAreVisibleSplatEvidenceOnly": true,
+      "orientationVerified": false,
+      "collider": null,
+      "safeForNavigation": false
+    },
+    {
+      "id": "candidate-dining-table-01",
+      "idStability": "snapshot-local; persistent ID reconciliation not yet tested",
+      "label": "dining table",
+      "observations": [
+        "f0001-dining-table-00",
+        "f0024-dining-table-00",
+        "f0048-dining-table-00",
+        "f0071-dining-table-00",
+        "f0094-dining-table-00",
+        "f0141-dining-table-00"
+      ],
+      "sourceFrames": [
+        1,
+        24,
+        48,
+        71,
+        94,
+        141
+      ],
+      "independentViewCount": 6,
+      "distinctFrameVotesVerified": true,
+      "meanMaskConfidence": 0.76095,
+      "allMaskCropped": false,
+      "croppedMaskCount": 0,
+      "semanticEvidenceLevel": "multi-view",
+      "spatialConfidenceLevel": "tentative-multi-view",
+      "selectedSplatCount": 3834,
+      "twoViewVotedCount": 3256,
+      "positionEstimateXYZ": [
+        1.2052280902862549,
+        -1.58645761013031,
+        0.7459916472434998
+      ],
+      "visibleSplatBounds": {
+        "minXYZ": [
+          0.4026159644126892,
+          -2.124086856842041,
+          -0.00822705402970314
+        ],
+        "maxXYZ": [
+          1.7419308423995972,
+          -1.1670554876327515,
+          0.9046769738197327
+        ]
+      },
+      "geometryCertified": false,
+      "boundsAreVisibleSplatEvidenceOnly": true,
+      "orientationVerified": false,
+      "collider": null,
+      "safeForNavigation": false
+    }
+  ],
+  "geometryDerivedFrom": "500k Gaussian visible subset",
+  "fullSemanticMapVerified": false,
+  "agentNavigable": false
+}

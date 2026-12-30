@@ -1,0 +1,340 @@
+{
+  "head": "b8379da592766207eb793daf601f4116f7e0ad4f",
+  "formal": "0d7064ab85b449fd67469b034720afe71e950379",
+  "base": "90ae2b8fad36e7e7937e957c0cf2e340c85b31d4",
+  "implementation_commits": [
+    {
+      "sha": "31bf6a63c9902bd2399ae8a4025b85384e23eb31",
+      "subject": "feat(war-179): gate Strata model runs with Hive GPU lease",
+      "paths": [
+        "docs/planning/WAR-179/model-routing-design-20261207.md",
+        "docs/planning/WAR-179/r1-r2-technical-compatibility-checkpoint-20261208.md",
+        "packages/server/src/index.ts",
+        "packages/server/src/models/director-text.ts",
+        "packages/server/src/models/strata-lifecycle.test.ts",
+        "packages/server/src/models/strata-lifecycle.ts",
+        "scripts/strata-before-load.mjs"
+      ]
+    },
+    {
+      "sha": "87959e4b63165e22d0d6f1e7b5d831e96bc12378",
+      "subject": "fix(war-179): hold GPU lease through full attempt",
+      "paths": [
+        "comfyui-gateway/src/hive-service-provider.js",
+        "comfyui-gateway/test/hive-service-provider.test.js",
+        "docs/planning/WAR-179/r1-r2-technical-compatibility-checkpoint-20261208.md",
+        "packages/server/src/index.ts",
+        "packages/server/src/models/director-text.test.ts",
+        "packages/server/src/models/director-text.ts",
+        "packages/server/src/models/strata-lifecycle.test.ts",
+        "packages/server/src/models/strata-lifecycle.ts"
+      ]
+    },
+    {
+      "sha": "3f3934b9b64913b3fb1b607f09196a88616d6f51",
+      "subject": "fix(war-179): wire Tela into shared GPU admission",
+      "paths": [
+        "apps/cli/src/cli.ts",
+        "docs/planning/WAR-179/r1-r2-technical-compatibility-checkpoint-20261208.md",
+        "packages/server/src/models/tela-lifecycle.test.ts",
+        "packages/server/src/models/tela-lifecycle.ts",
+        "packages/server/src/models/tela-tasks.test.ts",
+        "packages/server/src/models/tela-tasks.ts"
+      ]
+    },
+    {
+      "sha": "b1f90ebbcc9a92ee6a586956ee7ffb9d1eee4fef",
+      "subject": "feat(war-179): establish deterministic professional model registry and provider adapter",
+      "paths": [
+        "packages/server/src/models/director-text.ts",
+        "packages/server/src/models/professional-provider.test.ts",
+        "packages/server/src/models/professional-provider.ts",
+        "packages/server/src/models/strata-lifecycle.ts",
+        "packages/shared/src/professional-model-route.ts"
+      ]
+    },
+    {
+      "sha": "39577c541179cadd9ff363d9923ea43c09006f74",
+      "subject": "feat(war-179): bind professional model sessions and centralize candidates",
+      "paths": [
+        "packages/server/src/models/director-text.ts",
+        "packages/server/src/models/professional-candidates.test.ts",
+        "packages/server/src/models/professional-candidates.ts",
+        "packages/server/src/models/professional-session-model.test.ts",
+        "packages/server/src/models/strata-lifecycle.ts",
+        "packages/server/src/server/director-text.ts",
+        "packages/workbench/src/components/agent/agent-panel.tsx",
+        "packages/workbench/src/components/agent/professional-agent-layer.tsx",
+        "packages/workbench/src/components/agent/professional-model-select.tsx",
+        "packages/workbench/src/stores/use-professional-agent-store.ts",
+        "plugins/canvas-lab-director/src/operator.tsx",
+        "plugins/canvas-lab-director/src/script-node.tsx"
+      ]
+    },
+    {
+      "sha": "fd3daf573e8707ffe7f0c90e6c274ebefcd9e386",
+      "subject": "fix(war-179): normalize Strata reasoning stream and guard lease cleanup",
+      "paths": [
+        "packages/server/src/models/director-text.ts",
+        "packages/server/src/models/professional-provider.ts",
+        "packages/server/src/models/strata-failure.test.ts",
+        "packages/server/src/models/strata-failure.ts",
+        "packages/server/src/models/strata-lifecycle.test.ts",
+        "packages/server/src/models/strata-lifecycle.ts",
+        "packages/server/src/models/strata-responses.test.ts",
+        "packages/server/src/models/strata-responses.ts"
+      ]
+    },
+    {
+      "sha": "f2cb56bb138f7729f9e88da2f8003e0d6d3d8b71",
+      "subject": "fix(war-179): guard Strata stream and terminal cleanup",
+      "paths": [
+        "packages/server/src/models/director-text.ts",
+        "packages/server/src/models/professional-session-model.test.ts",
+        "packages/server/src/models/strata-failure.ts",
+        "packages/server/src/models/strata-responses.test.ts",
+        "packages/server/src/models/strata-responses.ts",
+        "packages/workbench/src/components/agent/agent-chat.tsx",
+        "packages/workbench/src/components/agent/node-talk-panel.tsx",
+        "packages/workbench/src/lib/agent/professional-error.ts"
+      ]
+    },
+    {
+      "sha": "e91d114a4aeaf475788ad68eaa8182e3e39c0e64",
+      "subject": "feat(war-179): add opt-in resident Strata execution lifecycle",
+      "paths": [
+        "docs/planning/WAR-179/evidence/r3-r1-20261208/lifecycle-core-test.txt",
+        "packages/server/src/models/strata-lifecycle.test.ts",
+        "packages/server/src/models/strata-lifecycle.ts"
+      ]
+    },
+    {
+      "sha": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+      "subject": "WAR-179 R3-R1 integrate resident resource control and graphics admission",
+      "paths": [
+        "comfyui-gateway/src/hive-execution-gate.js",
+        "comfyui-gateway/src/hive-service-provider.js",
+        "comfyui-gateway/src/local-workflow-runtime.d.ts",
+        "comfyui-gateway/test/hive-execution-gate.test.js",
+        "comfyui-gateway/test/hive-service-provider.test.js",
+        "packages/server/src/index.ts",
+        "packages/server/src/models/director-text.ts",
+        "packages/server/src/models/professional-candidates.test.ts",
+        "packages/server/src/models/professional-candidates.ts",
+        "packages/server/src/models/strata-lifecycle.test.ts",
+        "packages/server/src/models/strata-lifecycle.ts",
+        "packages/server/src/server/http.ts",
+        "packages/server/src/server/models.ts",
+        "packages/shared/src/local-workflow.ts",
+        "packages/workbench/src/components/canvas/canvas-local-workflow-status.tsx",
+        "packages/workbench/src/services/api/models/http.ts",
+        "packages/workbench/src/services/api/models/types.ts"
+      ]
+    },
+    {
+      "sha": "e8c3fb76eb73d3d250e8e6fa04e555873b0e35ca",
+      "subject": "feat(war-179): freeze formal Simple task provider execution binding",
+      "paths": [
+        "packages/ai-director/src/director-domain/script-stage.ts",
+        "packages/ai-director/src/director-service/operator-http.ts",
+        "packages/ai-director/src/director-service/personal-canvas-pool.ts",
+        "packages/ai-director/src/director-service/professional-text.ts",
+        "packages/ai-director/src/director-service/read-http.ts",
+        "packages/ai-director/src/director-service/runtime.ts",
+        "packages/server/src/models/director-text.ts",
+        "packages/server/src/models/professional-candidates.test.ts",
+        "packages/server/src/models/professional-candidates.ts",
+        "packages/server/src/models/script-stage-host.test.ts",
+        "plugins/canvas-lab-director/src/operator.tsx",
+        "plugins/canvas-lab-director/src/script-node.tsx"
+      ]
+    },
+    {
+      "sha": "f89620f24b89ab03e20e6661cf01cb25f943ac9b",
+      "subject": "fix(war-179): expose model binding refusals and verify wrong provider/model",
+      "paths": [
+        "packages/server/src/models/script-stage-host.test.ts",
+        "plugins/canvas-lab-director/src/operator.tsx"
+      ]
+    }
+  ],
+  "own_paths": [
+    "apps/cli/src/cli.ts",
+    "comfyui-gateway/src/hive-execution-gate.js",
+    "comfyui-gateway/src/hive-service-provider.js",
+    "comfyui-gateway/src/local-workflow-runtime.d.ts",
+    "comfyui-gateway/test/hive-execution-gate.test.js",
+    "comfyui-gateway/test/hive-service-provider.test.js",
+    "docs/planning/WAR-179/evidence/r3-r1-20261208/lifecycle-core-test.txt",
+    "docs/planning/WAR-179/model-routing-design-20261207.md",
+    "docs/planning/WAR-179/r1-r2-technical-compatibility-checkpoint-20261208.md",
+    "packages/ai-director/src/director-domain/script-stage.ts",
+    "packages/ai-director/src/director-service/operator-http.ts",
+    "packages/ai-director/src/director-service/personal-canvas-pool.ts",
+    "packages/ai-director/src/director-service/professional-text.ts",
+    "packages/ai-director/src/director-service/read-http.ts",
+    "packages/ai-director/src/director-service/runtime.ts",
+    "packages/server/src/index.ts",
+    "packages/server/src/models/director-text.test.ts",
+    "packages/server/src/models/director-text.ts",
+    "packages/server/src/models/professional-candidates.test.ts",
+    "packages/server/src/models/professional-candidates.ts",
+    "packages/server/src/models/professional-provider.test.ts",
+    "packages/server/src/models/professional-provider.ts",
+    "packages/server/src/models/professional-session-model.test.ts",
+    "packages/server/src/models/script-stage-host.test.ts",
+    "packages/server/src/models/strata-failure.test.ts",
+    "packages/server/src/models/strata-failure.ts",
+    "packages/server/src/models/strata-lifecycle.test.ts",
+    "packages/server/src/models/strata-lifecycle.ts",
+    "packages/server/src/models/strata-responses.test.ts",
+    "packages/server/src/models/strata-responses.ts",
+    "packages/server/src/models/tela-lifecycle.test.ts",
+    "packages/server/src/models/tela-lifecycle.ts",
+    "packages/server/src/models/tela-tasks.test.ts",
+    "packages/server/src/models/tela-tasks.ts",
+    "packages/server/src/server/director-text.ts",
+    "packages/server/src/server/http.ts",
+    "packages/server/src/server/models.ts",
+    "packages/shared/src/local-workflow.ts",
+    "packages/shared/src/professional-model-route.ts",
+    "packages/workbench/src/components/agent/agent-chat.tsx",
+    "packages/workbench/src/components/agent/agent-panel.tsx",
+    "packages/workbench/src/components/agent/node-talk-panel.tsx",
+    "packages/workbench/src/components/agent/professional-agent-layer.tsx",
+    "packages/workbench/src/components/agent/professional-model-select.tsx",
+    "packages/workbench/src/components/canvas/canvas-local-workflow-status.tsx",
+    "packages/workbench/src/lib/agent/professional-error.ts",
+    "packages/workbench/src/services/api/models/http.ts",
+    "packages/workbench/src/services/api/models/types.ts",
+    "packages/workbench/src/stores/use-professional-agent-store.ts",
+    "plugins/canvas-lab-director/src/operator.tsx",
+    "plugins/canvas-lab-director/src/script-node.tsx",
+    "scripts/strata-before-load.mjs"
+  ],
+  "formal_overlap": [
+    "apps/cli/src/cli.ts",
+    "packages/server/src/models/director-text.test.ts",
+    "packages/server/src/models/director-text.ts",
+    "packages/server/src/models/script-stage-host.test.ts",
+    "packages/server/src/models/tela-lifecycle.ts",
+    "packages/server/src/models/tela-tasks.test.ts",
+    "packages/server/src/models/tela-tasks.ts",
+    "packages/server/src/server/http.ts"
+  ],
+  "war174_overlap": [
+    "packages/ai-director/src/director-domain/script-stage.ts",
+    "packages/ai-director/src/director-service/operator-http.ts",
+    "packages/ai-director/src/director-service/professional-text.ts",
+    "packages/ai-director/src/director-service/runtime.ts",
+    "packages/server/src/models/director-text.test.ts",
+    "packages/server/src/models/director-text.ts",
+    "packages/server/src/models/script-stage-host.test.ts",
+    "packages/server/src/server/director-text.ts",
+    "plugins/canvas-lab-director/src/operator.tsx",
+    "plugins/canvas-lab-director/src/script-node.tsx"
+  ],
+  "dirty_protected": [
+    {
+      "path": "packages/server/src/models/local-workflows.ts",
+      "sha256": "4c6a7e915f21caaa2559eac73a683b97c7d37f321480a3a04a61ff5a06128b20",
+      "protected_copy": "files/war-179-r1-r2-20261208/packages/server/src/models/local-workflows.ts"
+    },
+    {
+      "path": "packages/server/src/models/real-local-workflows.ts",
+      "sha256": "2cadd6a7431eee5bcde45d5dafeb1e0e8079a1d4077e1f1cdcb2774b02122715",
+      "protected_copy": "files/war-179-r1-r2-20261208/packages/server/src/models/real-local-workflows.ts"
+    },
+    {
+      "path": "packages/server/src/models/strata-lifecycle.ts",
+      "sha256": "0a4a9e551bca0900843472e509aeae25772cdf9b0be7e3ac1534013c2df028c3",
+      "protected_copy": "files/war-179-r1-r2-20261208/packages/server/src/models/strata-lifecycle.ts"
+    },
+    {
+      "path": "packages/server/src/models/tela-lifecycle.ts",
+      "sha256": "c9f9e288a821cc2592104db6055ed8ec190c2dca431e48a4662ae1dcfd34316b",
+      "protected_copy": "files/war-179-r1-r2-20261208/packages/server/src/models/tela-lifecycle.ts"
+    },
+    {
+      "path": "packages/server/src/models/hive-memory-admission.ts",
+      "sha256": "2875dda1262e763d12b90218e604c354ddcb0385e7ef1c7d2b0916413c7f3c28",
+      "protected_copy": "files/war-179-r1-r2-20261208/packages/server/src/models/hive-memory-admission.ts"
+    }
+  ],
+  "first_parent_history": [
+    "b8379da592766207eb793daf601f4116f7e0ad4f Merge commit 'a9a6df1' into war-179-r1-r2-20261208",
+    "9ea96a7b6d3b9483c3718e297248b5c68d7fbab7 merge: integrate WAR-174 R3b v3 with WAR-179 model binding",
+    "967fefd6b1776ff422f4de704e1f8a06db3a00a6 Merge commit '7fa50e2' into war-179-r1-r2-20261208",
+    "fcad60509652810581fa3ba388693f5b9f797895 docs(war-179): record R4 acceptance and Final entry",
+    "f89620f24b89ab03e20e6661cf01cb25f943ac9b fix(war-179): expose model binding refusals and verify wrong provider/model",
+    "65b15c0bbc103b5e538699896d4f029767299768 merge(war-179): integrate WAR-174 R3a without opening review v3",
+    "e8c3fb76eb73d3d250e8e6fa04e555873b0e35ca feat(war-179): freeze formal Simple task provider execution binding",
+    "53e8d7bc56cf97f899cb3bf5f919d44c553e64e5 merge(war-179): integrate committed WAR-174 Simple review v2 baseline",
+    "0163ce502dbd796b150e1bdb311cb108553f6b8a docs(war-179): accept resident lifecycle on real GPU and open R4",
+    "62ecfecf286e7fcc6e8aa9c2c6dfbd45987cc5a8 docs(war-179): checkpoint resident host and graphics admission",
+    "4040b3f3c4de612ce8e47739cd89d6bb82dabb35 WAR-179 R3-R1 integrate resident resource control and graphics admission",
+    "db63b99098c81cd1e76c7c5aedd7358b322383d9 docs(war-179): checkpoint resident core partial acceptance",
+    "e91d114a4aeaf475788ad68eaa8182e3e39c0e64 feat(war-179): add opt-in resident Strata execution lifecycle",
+    "73789f3037f34ecf12bda9d47e9292a6507463d8 docs(war-179): resume routing delivery and transfer quality scope",
+    "78ab63c31152e897cf1f25d7fe7c384b7883b5f3 docs(war-179): align resume gate with confirmed serial short-film scope",
+    "fe7e7bd11c194f631bb642331987e92f57d43e82 docs(war-179): consolidate architecture status and historical evidence",
+    "5a1ddf01d23add9bb6074487144134c3d9264263 docs(war-179): record blocked R4 entry gate",
+    "a9f46b1a350ed681dd5cee16148abe7cc3295bb2 docs(war-179): close R3 bounded acceptance and record R4 gates",
+    "f2cb56bb138f7729f9e88da2f8003e0d6d3d8b71 fix(war-179): guard Strata stream and terminal cleanup",
+    "b73056964163d5393ba48fa0e4332395fa470e02 docs(war-179): checkpoint real Strata protocol and host acceptance",
+    "fd3daf573e8707ffe7f0c90e6c274ebefcd9e386 fix(war-179): normalize Strata reasoning stream and guard lease cleanup",
+    "04e47487d69af340aa4c8cd609eb6dbe9ce2b4de docs(war-179): checkpoint R3a R3b controlled acceptance",
+    "39577c541179cadd9ff363d9923ea43c09006f74 feat(war-179): bind professional model sessions and centralize candidates",
+    "256eb8daff83b3f0579ae18f56dbcfc5ed5b45d3 docs(war-179): record R3a partial implementation and evidence",
+    "b1f90ebbcc9a92ee6a586956ee7ffb9d1eee4fef feat(war-179): establish deterministic professional model registry and provider adapter",
+    "3f3934b9b64913b3fb1b607f09196a88616d6f51 fix(war-179): wire Tela into shared GPU admission",
+    "87959e4b63165e22d0d6f1e7b5d831e96bc12378 fix(war-179): hold GPU lease through full attempt",
+    "31bf6a63c9902bd2399ae8a4025b85384e23eb31 feat(war-179): gate Strata model runs with Hive GPU lease",
+    "2abd067166e6367724779add559dda72f43be6b7 docs(war-179): scope Strata to analysis and exclusive GPU windows",
+    "a4d82680385b34e219f5443e0dccf63633549a40 docs(war-179): correct WSL memory availability evidence",
+    "4ac28c6c2ac3fed8a7f022ee8dd5151dcbf41cda docs(war-179): record R1-R2 routing and Strata compatibility checkpoint",
+    "3142cc0bd9d1850fb4d66dc87154d042a187da5e docs(war-174): record I8d-2b completion checkpoint",
+    "f89caf18b59021b2d3abb4d1d98ff9a9bf11340f feat(ai-director): complete I8d-2b proposal adjudication",
+    "a807ab81e04b5528d7639b5ed457e4442d82b2b9 WAR-174 I8d-2 partial deterministic proposal comparison checkpoint",
+    "3c1f3beeaba70584bffea3470292d2fa737853b2 WAR-174 I8d-1 freeze shared knowledge bases and typed local proposals",
+    "92b33ccaec5bc5b7e3b1da79fa9bb7d4b76ff23f WAR-174 record I8d incomplete proposal prototype and safe checkpoint",
+    "11826fad83cb53570a3e418d296d816ab896360c WAR-174 I8c bind frozen task packs and isolated execution context",
+    "924b012b0ca5f6e2917979b2030017f3b93b1d83 WAR-174 I8b freeze finite task plans and stage dependency closure",
+    "3eb108fb8b1dea36f4233cdb835551e0064b1b8d WAR-174 record I7e-R1 real acceptance and formal deployment"
+  ],
+  "final_evidence_fingerprints": {
+    "ai-director.log": "6283e56e2ffc5ecb4fb5f7b2d0df64e2a77e69eb7f41dac138f19182c39f7975",
+    "browser-source.txt": "440b507ce9a6a635db15b51fd1040980bf41b6d0c7cd30e41de51ae118ac8d3a",
+    "browser.log": "4e1e9f1a483bc038f1392d0d1d67c6ec711b7b777e3b7bc6cf32788857926561",
+    "cli-build.log": "a9f2e1d252fdeb08ff26f59e53ba77986fcec0724f4111164bc13cd3e5cfcdfa",
+    "director-plugin-typecheck.log": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92",
+    "formal-blocked.json": "0a8af2e3ca5da916e42cd855086ede130ea29fcba938125097d7ea944fb4cb87",
+    "formal-real-run-summary.json": "a210f0fa5021e5e69b952dadd136c84d7dbf19fe7fd250dcbda368c51ac7060a",
+    "formal-recovery-blocked.json": "c6ce6f1ef4d50c4432ec3a927bd82c8c4e7b9893abf8b07b587ed1fa9fb1f0bf",
+    "formal-v3-blocked.json": "037f89b26e9538a55f1f58729d9bbb71fcfc985e7289b24a241f360e731d7eb4",
+    "formal-v3-run-summary.json": "78ba0bb6481ce17d570521a844f3ca0d2724bcc446904f79d620ae5c71a6f0c2",
+    "graphics-live-admission.log": "d0e004c35a63e32e8b7b9100ada427589d2659486f80e6143c5056f8482531bc",
+    "graphics-live.log": "b608559c554ff58068590fab5fa813d2d0fdc4b3cf1deeadc1f3b04bd17e3703",
+    "graphics-live.mjs": "dfdc9130dae48877535be71e86c28a914f7443a89ae1bc2af2aab2b3ce7abec5",
+    "graphics-result.json": "5f697df0470d68c01406d6bfa1399beab979db149807933450f4111f41d5b444",
+    "integration-head.txt": "bf3fb6c937e5a76425e502728e044df7a4382e81d34b80f2d8a21301c5d8b2bd",
+    "plugin-canvas-lab-director-build.log": "44bc9ea299e8fc10eda9e06ec37ad094198e73c35dbda1f01d196f41bcec323a",
+    "plugin-multi-format-renderer-build.log": "44bc9ea299e8fc10eda9e06ec37ad094198e73c35dbda1f01d196f41bcec323a",
+    "real-formal-recovery.log": "04e4da4425180c89fb08feea164f9fb4cbf7e70a010be14825fa3b549f39671b",
+    "real-formal-recovery.mjs": "44c117336341aae351eb54be18bb15400b04ecc96783bdbb9278d7f5d3e059b1",
+    "real-formal-v3.log": "3ca412e99f4e22343f4d3596b9aab5b076ff41febb9c9914cc3f43f287cadfc3",
+    "real-formal-v3.mjs": "bbe9cba08665526590cd977a0b4d70a13396e5821bfe70c9dfdd654efdbc7e72",
+    "real-formal.log": "a3aca0d7ed9dfce9956b94aa8a942098573c95c27752df1353c03e40cdc932be",
+    "real-formal.mjs": "39beda4e1a50625839b0650f2403646fd9cd4c231820f85b14577480b7cc3883",
+    "server.log": "0225c78972299cac1a511a426d1869c2c17c43bbb825ebe87b7187c9ba9cd1dc",
+    "v3-ai-director.log": "5e6bc5c29177de7d5588d348faa8759985971a7e91c33ded56f4522a1b716e2c",
+    "v3-binding-joint.log": "a08071034dfb0d6d636786342c85492750a44e879467d8e8ceb4e2da06e9820d",
+    "v3-cli-build.log": "968756d729ad7a55376671cb6373d5fefa9d21465e3fef52952bc8e04de430d6",
+    "v3-integration-head.txt": "a10406de012411f172c6dd20c750a4c3dbdf134b116a3aa8e6f670cb1911e3f0",
+    "v3-regression-exits.txt": "1662d4cc98e2ad648fd5ced424557291b8ec0d872023d0487873e7043d7f77b5",
+    "v3-server.log": "875a74d8b28d561aac6d77a9bf3b69f6d7d04b68659385a39121604541c50f8c",
+    "v3-targeted-correct-cwd.log": "9c18f7c3ba5814003ac4c39b454bb25a33c02714dbf8812a25c3507fdc83b717",
+    "v3-workbench.log": "1aa41b423e8566eeabe443b28603cac470dae8465664fe3c099a75495566b1fe",
+    "workbench.log": "bc957e02c3b37d6836d6c754dc163d76f8310ed7a214171526e99df2b72d2979"
+  }
+}

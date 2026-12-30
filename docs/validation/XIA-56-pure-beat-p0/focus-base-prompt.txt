@@ -1,0 +1,22 @@
+subject_definitions:
+<Subject 1> is the woman in <Picture 1>, with short dark curly hair and a green cardigan. Preserve her recognizable identity and clothing throughout.
+<Subject 2> is the man in <Picture 2>, with short dark hair and a navy jacket. Preserve his recognizable identity and clothing throughout.
+
+summary:
+[reference generation] In an eight-second, dialogue-free scene set in a hotel room late at night, <Subject 1> hears a light knock, opens the door to an empty hallway, then turns and sees <Subject 2> already standing in a corner of the room. His smile slowly disappears. The two pictures guide the characters' identities and clothing.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - retain her identity, short dark curls, and green cardigan from <Picture 1> across the entire sequence.
+<Subject 2> (appears in [Shot 3]): fully_preserved - retain his identity, short dark hair, and navy jacket from <Picture 2>; only his facial expression changes.
+
+detailed_description:
+A grounded, realistic late-night scene unfolds in a dim hotel room. Warm room light falls across the doorway while the hallway beyond is darker; the camera keeps the sequence of actions clear.
+[Shot 1] A medium-wide view shows <Subject 1>, the woman with short dark curly hair and a green cardigan, inside the hotel room with the closed door visible. A light knock sounds from the other side of the door. She pauses, turns her head toward the sound, and looks at the door. She walks directly toward it as the camera follows her movement smoothly, keeping her and the door in view. Her footsteps are soft against the floor; there is no speech.
+[Shot 2] At 00:02.500, cut closer to the doorway as <Subject 1> reaches it. She takes the handle, opens the door, and looks out. The camera looks past her into the hallway, showing that no one is outside. She holds the open door for a brief beat, searching the empty space with her eyes. The knock has stopped; a faint door movement and quiet room ambience are audible.
+[Shot 3] At 00:04.500, cut back inside the room. <Subject 1> turns away from the open doorway and looks toward a corner. The camera follows her turn to reveal <Subject 2> already standing there, recognizable from <Picture 2> by his short dark hair and navy jacket. He is motionless and looking toward her, with a smile on his face when she first sees him. Hold on his face as the smile slowly fades: the corners of his mouth gradually lower until his expression is still by the end at 00:08.000. <Subject 1> remains the same woman in the green cardigan. Neither person speaks.
+
+overall_soundscape:
+Quiet late-night indoor room tone, a light knock outside the door, soft footsteps, and the sound of the door opening. No dialogue or vocalization.
+
+non_diegetic_music:
+N/A

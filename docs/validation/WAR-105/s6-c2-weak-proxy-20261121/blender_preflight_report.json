@@ -1,0 +1,51 @@
+{
+  "stage": "WAR105-S6-C2",
+  "mode": "preflight",
+  "status": "PASS",
+  "input_blend": "I:\\BlenderAssets\\Incoming\\WAR105-s6-formal-h3-handoff-20261121\\WAR105_S6_dual_walk_B_6s_FORMAL.blend",
+  "userApprovedHeightsMeters": {
+    "lead_woman": 1.62,
+    "follow_man": 1.76
+  },
+  "visualScaleBUperMeter": 0.45,
+  "scaleGroundTruth": "VISUAL_WORKING_CALIBRATION_NOT_METRIC_CONFIRMED",
+  "route": "P0-P5 (frozen from S5)",
+  "speed": "B 0.20 BU/s (unchanged)",
+  "instruction": "Proxy size, facing, spacing and path/speed ONLY; no limb keyframes",
+  "camera": "existing S5_CAMERA 36mm, untouched",
+  "audit": {
+    "lead_woman": {
+      "heightM": 1.62,
+      "actualHeightBU": 0.72900009,
+      "minLocalZ": 0.0,
+      "maxLocalZ": 0.72900009,
+      "oldHeightBU": 0.76949996,
+      "scaleFactor": 0.94736847,
+      "meshCount": 6,
+      "limbAnimationCount": 0,
+      "sameNeutralMaterial": true
+    },
+    "follow_man": {
+      "heightM": 1.76,
+      "actualHeightBU": 0.792,
+      "minLocalZ": 0.0,
+      "maxLocalZ": 0.792,
+      "oldHeightBU": 0.76950002,
+      "scaleFactor": 1.02923974,
+      "meshCount": 6,
+      "limbAnimationCount": 0,
+      "sameNeutralMaterial": true
+    }
+  },
+  "startTime": 1795253052.5343902,
+  "trajectoryAudit": "PASS, all 12 camera/actor world positions equal frozen S6 within .00015BU",
+  "heightDiffMeters": 0.14,
+  "heightRatio": 1.08642,
+  "trajectoryAuditAfter": "PASS, all 12 camera/actor world positions equal frozen S6 within .00015BU",
+  "stills": [
+    "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-105\\s6-c2-weak-proxy-20261121\\preflight\\C2_0001.png",
+    "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-105\\s6-c2-weak-proxy-20261121\\preflight\\C2_0072.png",
+    "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-105\\s6-c2-weak-proxy-20261121\\preflight\\C2_0141.png"
+  ],
+  "elapsedS": 2.51
+}

@@ -1,0 +1,14 @@
+{
+  "status": "FOUND",
+  "root": "/tmp/pdocs-war154-dual-zjTH3e/repo",
+  "path": "docs/stable.md",
+  "sha256": "898e90d867545a3a0b494f76c4489f762370fde5bd4380c11d0338e1b9b6c855",
+  "bytes": 52,
+  "source_id": "7683027f4917c48282cf92fc",
+  "scope": "docs",
+  "branch": "refs/heads/main",
+  "head": "77294685a079328bde79a617e7a2eba0f7e623bd",
+  "source_status": "tracked_clean",
+  "generation": null,
+  "snapshot_state": "DIRECT"
+}

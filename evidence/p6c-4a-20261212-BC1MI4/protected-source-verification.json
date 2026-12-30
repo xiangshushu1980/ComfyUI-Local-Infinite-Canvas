@@ -1,0 +1,44 @@
+[
+  {
+    "path": "packages/server/src/models/local-workflows.ts",
+    "sha256": "4c6a7e915f21caaa2559eac73a683b97c7d37f321480a3a04a61ff5a06128b20",
+    "size": 22399,
+    "snapshot_match": true,
+    "source_match": true
+  },
+  {
+    "path": "packages/server/src/models/real-local-workflows.ts",
+    "sha256": "2cadd6a7431eee5bcde45d5dafeb1e0e8079a1d4077e1f1cdcb2774b02122715",
+    "size": 12049,
+    "snapshot_match": true,
+    "source_match": true
+  },
+  {
+    "path": "packages/server/src/models/strata-lifecycle.ts",
+    "sha256": "0a4a9e551bca0900843472e509aeae25772cdf9b0be7e3ac1534013c2df028c3",
+    "size": 18655,
+    "snapshot_match": true,
+    "source_match": true
+  },
+  {
+    "path": "packages/server/src/models/tela-lifecycle.ts",
+    "sha256": "c9f9e288a821cc2592104db6055ed8ec190c2dca431e48a4662ae1dcfd34316b",
+    "size": 15308,
+    "snapshot_match": true,
+    "source_match": true
+  },
+  {
+    "path": "docs/planning/WAR-179/final-checkpoint-20261208.md",
+    "sha256": "5e158bb6979a1408323474b94a841173863e171c5fe6def203db09a776453b7d",
+    "size": 3704,
+    "snapshot_match": true,
+    "source_match": true
+  },
+  {
+    "path": "packages/server/src/models/hive-memory-admission.ts",
+    "sha256": "2875dda1262e763d12b90218e604c354ddcb0385e7ef1c7d2b0916413c7f3c28",
+    "size": 2941,
+    "snapshot_match": true,
+    "source_match": true
+  }
+]

@@ -1,0 +1,195 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the woman in <Picture 1>, with short dark curly hair and a green cardigan; preserve her identity and clothing.\n<Subject 2> is the man in <Picture 2>, with short dark hair and a navy coat; preserve his identity and clothing.\n\nsummary:\n[reference generation] An eight-second, dialogue-free scene moves from <Subject 1>'s apprehension at a hotel-room door to her discovery of <Subject 2> already standing inside, his smile fading.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - retain her identity, short dark curly hair, and green cardigan throughout.\n<Subject 2> (appears in [Shot 3]): fully_preserved - retain his identity, short dark hair, and navy coat.\n\ndetailed_description:\nRealistic suspense in a late-night hotel room, lit by a dim warm bedside lamp with cooler light beyond the door. The pacing directs attention first toward the unseen corridor, then back into the room.\n[Shot 1] A medium view follows <Subject 1>, the woman with short dark curly hair and a green cardigan, as she crosses the room toward the closed door. A soft knock sounds from the other side. She stops mid-step, her shoulders rising slightly as she holds her breath; her eyes fix on the door. After a brief pause she takes slow, careful steps toward it. The camera moves gently with her, keeping the door ahead of her and the room behind her out of emphasis.\n[Shot 2] At 00:02.500, cut close to her hand and the door handle, with part of her tense face visible. Her fingertips tremble as they close around the handle. She presses it down and slowly pulls the door open, keeping her body close to its edge. A faint latch click and the soft movement of the door break the stillness. The opening reveals an empty corridor: no one stands outside. She searches the space for a beat, still holding her breath.\n[Shot 3] At 00:05.000, cut back inside as <Subject 1> turns from the open doorway. The camera follows her turn to reveal <Subject 2>, the short-dark-haired man in a navy coat, already standing in a corner of the room. He initially wears a smile; as she sees him, it slowly disappears from his face. She freezes and looks directly at him. Hold on her rigid posture and his now unsmiling expression through 00:08.000. No dialogue.\n\noverall_soundscape:\nQuiet hotel room tone, a faint distant corridor hum, soft footsteps, a light knock, a latch click, and the restrained movement of the door. No speech.\n\nnon_diegetic_music:\nA very quiet sustained low tone builds subtly toward the reveal, then remains unresolved; no vocals.",
+      "width": 1024,
+      "height": 576,
+      "length": 192,
+      "ref_image_size": "match",
+      "ref_images.ref_image_0": [
+        "16",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "17",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "7": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "conditioning": [
+        "5",
+        0
+      ]
+    }
+  },
+  "8": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 34001
+    }
+  },
+  "9": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    }
+  },
+  "10": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 8,
+      "denoise": 1.0
+    }
+  },
+  "11": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "8",
+        0
+      ],
+      "guider": [
+        "7",
+        0
+      ],
+      "sampler": [
+        "9",
+        0
+      ],
+      "sigmas": [
+        "10",
+        0
+      ],
+      "latent_image": [
+        "5",
+        1
+      ]
+    }
+  },
+  "12": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "13": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    }
+  },
+  "14": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "12",
+        0
+      ],
+      "audio": [
+        "13",
+        0
+      ],
+      "fps": 24
+    }
+  },
+  "15": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "14",
+        0
+      ],
+      "filename_prefix": "XIA-56/pair-h-intent-s34001-8step",
+      "format": "auto"
+    }
+  },
+  "16": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "XIA56_ref1_woman.png"
+    }
+  },
+  "17": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "XIA56_ref2_man.png"
+    }
+  }
+}

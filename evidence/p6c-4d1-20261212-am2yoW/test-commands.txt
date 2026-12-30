@@ -1,0 +1,5 @@
+All tests in isolated C4 candidate, env -i private HOME/TMPDIR/XDG, NODE_ENV=test LANG=C.UTF-8, timeout150. Actual local HTTP fixture random port with injected simulated Hive/Strata/SDK; no production calls (remote fixture origin port1 deliberately unprobed).
+First: node --import tsx --test --test-name-pattern='C4c2 native host HTTP' packages/server/src/models/strata-real-io.test.ts
+Extended: node --import tsx --test --test-name-pattern='C4d1' packages/server/src/models/strata-real-io.test.ts
+Final: node --import tsx --test --test-concurrency=2 packages/server/src/models/{professional-provider,professional-candidates,strata-responses,strata-failure,professional-sdk,director-text,professional-chat-fork,professional-usage,professional-work-context,professional-activity,hive-memory-admission,strata-lifecycle,strata-lease-protocol,strata-drain-barrier,strata-real-io,director-e1c,project-deletion}.test.ts packages/server/src/server/http-local-origin.test.ts
+Typecheck: node_modules/.bin/tsc -p packages/server/tsconfig.json --pretty false; cmp C4c2 tsc-final.log.

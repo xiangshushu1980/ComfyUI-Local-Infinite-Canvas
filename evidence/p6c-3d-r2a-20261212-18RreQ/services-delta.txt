@@ -1,0 +1,10 @@
+--- /home/sean/projects/canvas-lab/evidence/p6c-3d-r2a-20261212-18RreQ/services-before.txt	2026-12-12 20:04:27.420641851 +0800
++++ /home/sean/projects/canvas-lab/evidence/p6c-3d-r2a-20261212-18RreQ/services-after.txt	2026-12-12 20:13:48.536591645 +0800
+@@ -14,6 +14,6 @@
+ NRestarts=0
+ Id=strata-caller.service
+ 
+-MainPID=0
++MainPID=218734
+ NRestarts=0
+ Id=comfyui.service

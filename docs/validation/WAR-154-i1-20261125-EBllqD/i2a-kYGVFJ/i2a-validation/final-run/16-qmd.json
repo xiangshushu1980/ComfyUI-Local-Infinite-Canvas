@@ -1,0 +1,188 @@
+{
+  "status": "FOUND",
+  "generation": 1,
+  "scope": [
+    "docs"
+  ],
+  "limit": 5,
+  "page": 0,
+  "offset": 0,
+  "total": 7,
+  "candidate_limit": 100,
+  "candidate_results_truncated": false,
+  "has_more": true,
+  "next_offset": 5,
+  "source_offset": 0,
+  "results": [
+    {
+      "doc_id": "68b807a30b0c8819",
+      "sha256": "68b807a30b0c881927cdb9d6f152fea3d2b94608337c8a087846b74bf7d708aa",
+      "sources": [
+        {
+          "source_id": "0cf0aae38a03e841a828be10",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/r1a-20261125-9JPFF9/picture-mdq.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 1,
+      "line": 1,
+      "line_approximate": true,
+      "snippet": "1: @@ -1,3 @@ (0 before, 30 after)\n2: ## 2026-11-22｜B 去背景 Picture 单变量消融（第二轮，用户继续授权）\n3: \n4: ### 目的与前轮已有问题",
+      "score": 0.93,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "f12ecc819044948d",
+      "sha256": "f12ecc819044948dfb90f7747cc5a621752bff00a6bc939702fe08ff8c90a884",
+      "sources": [
+        {
+          "source_id": "3ebef2ec4ff1aedcb72ea439",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/r1a-20261125-9JPFF9/picture-raw.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 1,
+      "line": 1,
+      "line_approximate": true,
+      "snippet": "1: @@ -1,3 @@ (0 before, 31 after)\n2: ## 2026-11-22｜B 去背景 Picture 单变量消融（第二轮，用户继续授权）\n3: \n4: ### 目的与前轮已有问题",
+      "score": 0.93,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "fc8a8eb36d86e0b9",
+      "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac",
+      "sources": [
+        {
+          "source_id": "8a23e5afa00af16ef50497d5",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 52,
+          "line_approximate": true
+        },
+        {
+          "source_id": "7fda34047beeb0f0e455723c",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 52,
+          "line_approximate": true
+        },
+        {
+          "source_id": "08f23a0dc5b248df23581460",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 52,
+          "line_approximate": true
+        },
+        {
+          "source_id": "cdb58a50a9841813fda151ba",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 52,
+          "line_approximate": true
+        },
+        {
+          "source_id": "514be04cbd4749341605f9ba",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 52,
+          "line_approximate": true
+        },
+        {
+          "source_id": "f6d1db02ec010fbca537451b",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 52,
+          "line_approximate": true
+        },
+        {
+          "source_id": "67c45b16ae26d94a16441e49",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 52,
+          "line_approximate": true
+        },
+        {
+          "source_id": "1be9568985debad45fcc609c",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 52,
+          "line_approximate": true
+        },
+        {
+          "source_id": "7b95c6bad5820318fe081ce2",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 52,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 9,
+      "line": 52,
+      "line_approximate": true,
+      "snippet": "1: @@ -51,4 @@ (50 before, 59 after)\n2: - **重要副作用**：新 B 原先偏白的后侧墙面明显变得更暖、偏橙棕色，菜单招牌更突出，与输入照片的橙色墙面/文字元素相呼应，属于**物件图片背景视觉泄漏**；Prompt 虽明确“只引用设备、不复制橙墙/菜单/品牌”，实际局部编辑仍非硬遮罩。没有逐像素复现参考咖啡机的型号/结构/尺寸，也未证真实按钮、品牌或双研磨机的功能准确性。\n3: - **限定结论**：Picture 可以让设备表达向图片特征靠近，但物件身份/外形控制**弱于准确的产品参考替换**；图像背景污染在此样本中可见，需在后续研究对照“干净透明物件",
+      "score": 0.92,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "9c7ec5ef89899166",
+      "sha256": "9c7ec5ef898991664b85207d01ccd87b6a56ac6a9697080262443fde44556e73",
+      "sources": [
+        {
+          "source_id": "e88a37e394f7f88c1c564a7d",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/R1b-qmd-lexical-20261125.md",
+          "line": 8,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 1,
+      "line": 8,
+      "line_approximate": true,
+      "snippet": "1: @@ -7,4 @@ (6 before, 6 after)\n2: ## 3. 检索验收\n3: 预选目标路径Top5: 光斑5/Picture5/去背景 Picture1/研究阶段收口1/文档系统现状1/Agent 工具整合2/WAR-151 2。7/7 命中，非盲测，不与R0不同语料/章节级结果直接等价比较。短中文可命中；Picture前两名为sample，仍需过滤研究阶段、来源和领域。未跟踪治理底稿可检索；WAR126 R3c-8两个相同来源折叠为一个结果。四个完整自然语言查询全部空：如何让高斯场景中摄影机避开障碍物/输入视频的白色瑕疵如何修复/移除图片背景后是否更容易控制设备外观/",
+      "score": 0.92,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "227dda72dda2a452",
+      "sha256": "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960",
+      "sources": [
+        {
+          "source_id": "3ebd42b0c93e2fb5377b1649",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+          "line": 81,
+          "line_approximate": true
+        },
+        {
+          "source_id": "475903b102f9770e337305ec",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+          "line": 81,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 9,
+      "line": 81,
+      "line_approximate": true,
+      "snippet": "1: @@ -80,4 @@ (79 before, 15 after)\n2: - **仍待收口**：Canvas Agent 当前目标客户端不是 Studio11，而是正在使用的 Unity 项目 `U9Eo7EWito0VsM0xKkhBR`，所以实验输出**已保存但尚未发布至 Studio11 画布**； `docs/validation/WAR-117/publish_canvas.py` 严格校验 Studio11 projectId `rfhwTAgLAH4xwzA71ryEU`，待该项目浏览器客户端实际连入后发布并回读。任务保持 In Progress，未因生成成功而标记 Don",
+      "score": 0.9,
+      "ambiguous_path_version": false,
+      "sources_omitted": 7,
+      "source_next_offset": 2
+    }
+  ],
+  "output_truncated": true,
+  "returned": 5
+}

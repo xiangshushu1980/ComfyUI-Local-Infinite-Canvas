@@ -1,0 +1,292 @@
+{
+  "base_sha": "d2e9d72d46241ca3fdaa6de2f5ead6dd70ccdf95838dea75e731a52dbf8bc777",
+  "repeat": [
+    {
+      "status": "COMPLETE",
+      "tree": "/home/sean/projects/canvas-lab",
+      "scopes": [
+        "docs/agent"
+      ],
+      "baseline": null,
+      "baseline_kind": "maintenance_checkpoint",
+      "comparison": "working_tree_bytes",
+      "counts": {
+        "added": 10,
+        "modified": 0,
+        "deleted": 0,
+        "unknown": 0,
+        "unchanged": 0,
+        "rename_candidates": 0
+      },
+      "repo_id": "/home/sean/projects/canvas-lab/.git",
+      "head": "d6b6731e44b21260885160bd9e6825a7ed274143",
+      "checkpoint_revision": "58b0385b0fa0e617387e79e758b89badca1cfde4ee761db2d4e6e9781d223e8d",
+      "checkpoint_initialization": "empty_unreviewed",
+      "visible_scopes": [
+        "docs/agent"
+      ],
+      "changes": [
+        {
+          "path": "docs/agent/README.md",
+          "source_id": "0ff85eaf3ed2d03d1abd53b1",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "92f4e8d0086ba3f116f5c506464ba2a61d93e15f6da86e100aba60e372b7e1ef",
+          "git_status": [
+            " M"
+          ],
+          "source_status": "tracked_modified"
+        },
+        {
+          "path": "docs/agent/canvas-agent-remote-control-20261112.md",
+          "source_id": "7a392ee64d4914f00ac18651",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "11ed83cc156cdf45c46ff9d30dab6de2423089263aad98a3a2b8a38267bb8216",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/agent/canvas-agent-remote-control.md",
+          "source_id": "a7f99313e987cd6a1580e537",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "7b7b3f49a22594ce4597eb9632dbab66216849fb9dc51f51140da266f3a54e0d",
+          "git_status": [
+            " M"
+          ],
+          "source_status": "tracked_modified"
+        },
+        {
+          "path": "docs/agent/canvas-caddy-entry-20261116.md",
+          "source_id": "efc9f1b3a3cb9f1e4de46408",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "6cd3d31b2997ac8b61a985271362f272b418eb5162e2602cdc009a8c0df2fbe7",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/agent/canvas-experiment-presentation.md",
+          "source_id": "9db43672d0928bc7a5d27ce0",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "fab2f44a0a5e6714f49bee7f4c9c0bf1db13b690584b925acc154fd3a2a398e4",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/agent/chatgpt-project-instructions-proposal.md",
+          "source_id": "efac51bee36e7651161b0afe",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "e1a394308a3fdf660b17d068495c8f8364db84d32a58f2c870caa474005a0971",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/agent/hive-comfyui-dcr.md",
+          "source_id": "c0f9d370dde07fc0780a8d43",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "fc6be55dc3954232d045ccb9f37e1001cf98a111847efa9d85e53c2a5ff22e6c",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/agent/machine-roles.md",
+          "source_id": "9575d5b88b3558d645de5f28",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "c7b55755233ccf664b01719259a91826e31c759749c1a9e2d603f7cf720ec143",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/agent/review-agent-collaboration.md",
+          "source_id": "05957f2adbebacb2fce9f9b5",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "9deffba104fe4343110239ec030bce37a9ec62fde86c844aceeafb0c63843d31",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/agent/scene-layout-layered-recovery-playbook.md",
+          "source_id": "9de22e6f2bcbfbb2ae5311ea",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "6c31abbaa7244180c2ec851e8bc9c306fc70263f8dc277e3ff8472df46f2054d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        }
+      ],
+      "excluded": [],
+      "diagnostics": [],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 10,
+      "returned": 10,
+      "next_offset": null,
+      "has_more": false,
+      "changes_omitted": 0,
+      "excluded_omitted": 0,
+      "diagnostics_omitted": 0
+    },
+    {
+      "status": "COMPLETE",
+      "tree": "/home/sean/projects/canvas-lab",
+      "scopes": [
+        "docs/agent"
+      ],
+      "baseline": null,
+      "baseline_kind": "maintenance_checkpoint",
+      "comparison": "working_tree_bytes",
+      "counts": {
+        "added": 10,
+        "modified": 0,
+        "deleted": 0,
+        "unknown": 0,
+        "unchanged": 0,
+        "rename_candidates": 0
+      },
+      "repo_id": "/home/sean/projects/canvas-lab/.git",
+      "head": "d6b6731e44b21260885160bd9e6825a7ed274143",
+      "checkpoint_revision": "58b0385b0fa0e617387e79e758b89badca1cfde4ee761db2d4e6e9781d223e8d",
+      "checkpoint_initialization": "empty_unreviewed",
+      "visible_scopes": [
+        "docs/agent"
+      ],
+      "changes": [
+        {
+          "path": "docs/agent/README.md",
+          "source_id": "0ff85eaf3ed2d03d1abd53b1",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "92f4e8d0086ba3f116f5c506464ba2a61d93e15f6da86e100aba60e372b7e1ef",
+          "git_status": [
+            " M"
+          ],
+          "source_status": "tracked_modified"
+        },
+        {
+          "path": "docs/agent/canvas-agent-remote-control-20261112.md",
+          "source_id": "7a392ee64d4914f00ac18651",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "11ed83cc156cdf45c46ff9d30dab6de2423089263aad98a3a2b8a38267bb8216",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/agent/canvas-agent-remote-control.md",
+          "source_id": "a7f99313e987cd6a1580e537",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "7b7b3f49a22594ce4597eb9632dbab66216849fb9dc51f51140da266f3a54e0d",
+          "git_status": [
+            " M"
+          ],
+          "source_status": "tracked_modified"
+        },
+        {
+          "path": "docs/agent/canvas-caddy-entry-20261116.md",
+          "source_id": "efc9f1b3a3cb9f1e4de46408",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "6cd3d31b2997ac8b61a985271362f272b418eb5162e2602cdc009a8c0df2fbe7",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/agent/canvas-experiment-presentation.md",
+          "source_id": "9db43672d0928bc7a5d27ce0",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "fab2f44a0a5e6714f49bee7f4c9c0bf1db13b690584b925acc154fd3a2a398e4",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/agent/chatgpt-project-instructions-proposal.md",
+          "source_id": "efac51bee36e7651161b0afe",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "e1a394308a3fdf660b17d068495c8f8364db84d32a58f2c870caa474005a0971",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/agent/hive-comfyui-dcr.md",
+          "source_id": "c0f9d370dde07fc0780a8d43",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "fc6be55dc3954232d045ccb9f37e1001cf98a111847efa9d85e53c2a5ff22e6c",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/agent/machine-roles.md",
+          "source_id": "9575d5b88b3558d645de5f28",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "c7b55755233ccf664b01719259a91826e31c759749c1a9e2d603f7cf720ec143",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/agent/review-agent-collaboration.md",
+          "source_id": "05957f2adbebacb2fce9f9b5",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "9deffba104fe4343110239ec030bce37a9ec62fde86c844aceeafb0c63843d31",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/agent/scene-layout-layered-recovery-playbook.md",
+          "source_id": "9de22e6f2bcbfbb2ae5311ea",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "6c31abbaa7244180c2ec851e8bc9c306fc70263f8dc277e3ff8472df46f2054d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        }
+      ],
+      "excluded": [],
+      "diagnostics": [],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 10,
+      "returned": 10,
+      "next_offset": null,
+      "has_more": false,
+      "changes_omitted": 0,
+      "excluded_omitted": 0,
+      "diagnostics_omitted": 0
+    }
+  ],
+  "cost": [
+    {
+      "bytes": 4146,
+      "seconds": 0.12124145199777558,
+      "exit": 0
+    },
+    {
+      "bytes": 4146,
+      "seconds": 0.11841201299830573,
+      "exit": 0
+    }
+  ],
+  "hashes_equal": true,
+  "confirm": 0,
+  "refresh": 0
+}

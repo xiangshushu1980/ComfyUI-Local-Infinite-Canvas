@@ -1,0 +1,62 @@
+{
+  "s32": {
+    "71": {
+      "MAE": 0.5542,
+      "p99Abs": 5.0,
+      "nonzeroPixelFraction": 0.57245,
+      "max": 39
+    },
+    "75": {
+      "MAE": 0.5469,
+      "p99Abs": 5.0,
+      "nonzeroPixelFraction": 0.56972,
+      "max": 35
+    },
+    "80": {
+      "MAE": 0.5541,
+      "p99Abs": 6.0,
+      "nonzeroPixelFraction": 0.55977,
+      "max": 33
+    }
+  },
+  "s16": {
+    "71": {
+      "MAE": 0.9532,
+      "p99Abs": 9.0,
+      "nonzeroPixelFraction": 0.69914,
+      "max": 50
+    },
+    "75": {
+      "MAE": 0.9408,
+      "p99Abs": 9.0,
+      "nonzeroPixelFraction": 0.6978,
+      "max": 59
+    },
+    "80": {
+      "MAE": 0.9507,
+      "p99Abs": 10.0,
+      "nonzeroPixelFraction": 0.68773,
+      "max": 53
+    }
+  },
+  "s64_repeat": {
+    "71": {
+      "MAE": 0.0,
+      "p99Abs": 0.0,
+      "nonzeroPixelFraction": 0.0,
+      "max": 0
+    },
+    "75": {
+      "MAE": 0.0,
+      "p99Abs": 0.0,
+      "nonzeroPixelFraction": 0.0,
+      "max": 0
+    },
+    "80": {
+      "MAE": 0.0,
+      "p99Abs": 0.0,
+      "nonzeroPixelFraction": 0.0,
+      "max": 0
+    }
+  }
+}

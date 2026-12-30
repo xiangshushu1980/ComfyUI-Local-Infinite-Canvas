@@ -1,0 +1,15 @@
+{
+  "status": "PUBLISHED_AND_READ_BACK",
+  "project": "coD6mFizSohl4Bl0sx_mm",
+  "nodes": 20,
+  "connections": 16,
+  "ids": [
+    "war101-20261120-yolo-n",
+    "war101-20261120-yolo-m",
+    "war101-20261120-yolo-exact",
+    "war101-20261120-yolo-side",
+    "war101-20261120-yolo-note"
+  ],
+  "seconds": 0.37,
+  "utc": "2026-11-20T11:57:48.175322+00:00"
+}

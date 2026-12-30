@@ -1,0 +1,18 @@
+commit c47df8321c129dccfbd53182d22cb69eeb1b978b
+Author:     shushu <xiangshushu@hotmail.com>
+AuthorDate: Sat Dec 12 22:26:40 2026 +0800
+Commit:     shushu <xiangshushu@hotmail.com>
+CommitDate: Sat Dec 12 22:26:40 2026 +0800
+
+    fix(routing): fence visible conversation and selected model identities
+
+ packages/server/src/models/director-e1c.test.ts    |  8 +++-
+ packages/server/src/models/director-text.test.ts   | 22 ++++++++++
+ packages/server/src/models/director-text.ts        | 20 +++++----
+ packages/server/src/models/strata-real-io.test.ts  | 51 +++++++++++++++++++++-
+ .../workbench/src/components/agent/agent-chat.tsx  |  4 +-
+ .../src/components/agent/node-talk-panel.tsx       |  4 +-
+ .../components/agent/professional-model-select.tsx |  6 +--
+ .../src/lib/agent/professional-routing.ts          |  3 +-
+ .../src/stores/use-professional-agent-store.ts     |  9 ++--
+ 9 files changed, 104 insertions(+), 23 deletions(-)

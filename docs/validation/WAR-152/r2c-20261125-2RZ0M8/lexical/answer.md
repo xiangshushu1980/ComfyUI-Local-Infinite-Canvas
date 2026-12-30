@@ -1,0 +1,5 @@
+1. **旧页覆盖保护：**两个页面共享 v2 存储键；保存整个项目集合时，在同一 IndexedDB 事务中比较 `storageRevision`，过期写入会被拒绝。失败时页面显示错误、Agent 返回工具错误；未保存的内存改动不要直接刷新，应先人工处理冲突再刷新。明确未做实时多窗口同步、自动合并、协作锁或多人协作；冲突草稿也不会跨刷新保存。`docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md` 第7、19–24、30–32行，来源ID **50**。
+
+2. **研究收口后进入工具整合，不继续扩样本。**承接是 WAR-151 产品整合（I0 设计讨论先行），R3c8 建议统一场景注册、查询、计划、执行与回执入口，再用真实画布走通闭环。已冻结并复核的证据包括27项 Web 检查、5份 MCP 收据、9项 planner 测试，以及镜头文件、画布包和导入回执核对。尚未认证：完整地图/自动导演/生产部署；第三场景没有真实 Canvas Agent 绑定，平移与碰撞、遮挡等仍有边界。`docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md` 第3、15–16、27–33行，来源ID **30**；承接任务见 `docs/validation/WAR-151/I4-tool-skill-handoff-20261125.md` 第4、12–13行，来源ID **14**。
+
+3. **存在不同版本，不能只凭文件名认定现行规则。**同路径 `docs/knowledge-governance.md` 的第三行：来源ID **27**（11个工作树来源，均 tracked_clean）写“按需使用用户级 `project-docs` 维护本地文档与证据”；来源ID **6**（主仓来源，tracked_modified）则写遵循 `project-docs` 的 Read/Maintain/Audit 及 `linear-task-collab` 规则，并由 DCR 按需读 Skill。两者来源分别由 `sources 27`、`sources 6` 列出；仅凭文件名无法判定哪条是现行规则。

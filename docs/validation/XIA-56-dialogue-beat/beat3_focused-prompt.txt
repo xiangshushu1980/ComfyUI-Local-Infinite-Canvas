@@ -1,0 +1,24 @@
+subject_definitions:
+<Subject 1> is Female A, whose identity and appearance are defined by <Picture 1>: short dark curly hair, a green cardigan, and a mauve top.
+<Subject 2> is Male B, whose identity and appearance are defined by <Picture 2>: cropped dark hair, a navy shirt-jacket, and a white T-shirt.
+<Subject 3> is the café setting defined by <Picture 3>, including the round table, daylight window background, and the seated left-right arrangement with Female A on the left and Male B on the right. The white mug is near Female A.
+
+summary:
+[reference generation] An 8-second, single-scene café conversation in <Subject 3> between <Subject 1> (S1) and <Subject 2> (S2), organized into three beats: A asks with focused composure, B hesitates, then B answers while A reacts. Preserve the reference identities, wardrobe, mug placement, and left-right geography.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - Female A’s identity, short dark curly hair, green cardigan, and mauve top are retained.
+<Subject 2> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - Male B’s identity, cropped dark hair, navy shirt-jacket, and white T-shirt are retained.
+<Subject 3> (appears throughout): fully_preserved - the café setting, round table, daylight window, left-right seating arrangement, and mug near Female A are retained.
+
+detailed_description:
+The target video is a naturalistic, restrained café conversation in soft daylight. Keep the café continuous for eight seconds. Preserve both identities and outfits, A seated LEFT and B RIGHT, their across-table eyelines, the white mug near A, and the daylight window background. The actions below describe visible performance beats, not required camera coverage.
+[Shot 1] A steady medium two-shot establishes <Subject 3> and the round table. Female A, <Subject 1> (S1), is on the LEFT in her green cardigan and mauve top; Male B, <Subject 2> (S2), is on the RIGHT in his navy shirt-jacket and white T-shirt. The mug remains near A. A keeps a focused gaze on B and asks in a restrained voice, <d>[Chinese] 你昨晚为什么没来？</d> Her delivery is controlled and clear, without raising her voice. B listens across the table, maintaining his established position and eyeline geography.
+[Shot 2] At 00:02.700, shift to a closer shared view that retains the left-right relationship. B briefly avoids eye contact. He parts his lips but does not speak yet, slightly tightens his fingers, then inhales before answering; these small, observable actions form the hesitation without becoming exaggerated. A remains attentive across from him, gaze still directed toward B.
+[Shot 3] At 00:03.800, return to a balanced two-shot, with the café and daylight window still visible. B speaks from the RIGHT, <d>[Chinese] 我来了。我在外面站了很久，但没敢进去。</d> His voice stays attached to his visible speaking face. A listens until he finishes, then shows a subtle gaze and expression shift in response. Keep the mug beside A and avoid any spatial reversal, wardrobe change, or location change. Let the answer and reaction resolve naturally before the eight-second video ends; include no other dialogue.
+
+overall_soundscape:
+Soft, steady café ambience and faint distant activity under the conversation. The slight inhale before B’s answer is audible but natural; no extra voices or prominent unrequested sounds.
+
+non_diegetic_music:
+N/A

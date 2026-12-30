@@ -1,0 +1,1425 @@
+{
+  "tool_commit": "2c16bab388d0d0468a973176c0e3f372be273c6e",
+  "scope": [
+    "docs"
+  ],
+  "case_count": 21,
+  "refresh": {
+    "exit": 0,
+    "ms": 6435.705,
+    "stdout_bytes": 4249,
+    "stderr_bytes": 0
+  },
+  "qmd_cases_with_expected_path": 6,
+  "expected_path_cases": 11,
+  "cases": [
+    {
+      "query": "光斑",
+      "kind": "short",
+      "expected_target": "docs/validation/WAR-108/README.md",
+      "top_sources": [
+        {
+          "source_id": "0f87de6aa94f69ad9d449163",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "8fed386933b9a708104be9af",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "d503a066ea1a584c7f7903ee",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "c9bbaeb730684841fd5a272a",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "05fafdd4bbd9f519e39fc83a",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/study/3dgs-native-artifact-repair-courtyard-20261122.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "qmd_first_after_refresh": {
+        "exit": 0,
+        "ms": 348.395,
+        "stdout_bytes": 7608,
+        "stderr_bytes": 0
+      },
+      "qmd_repeat": {
+        "exit": 0,
+        "ms": 353.293,
+        "stdout_bytes": 7608,
+        "stderr_bytes": 0
+      },
+      "rg": {
+        "exit": 0,
+        "ms": 17.111,
+        "stdout_bytes": 2481,
+        "stderr_bytes": 0
+      },
+      "correct_path_count": 0,
+      "correct_path_hashes": [],
+      "lexical_status": "FOUND",
+      "result_count": 15,
+      "raw_read": {
+        "exit": 0,
+        "ms": 83.391,
+        "bytes": 795,
+        "result": {
+          "status": "FOUND",
+          "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+          "sha256": "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29",
+          "line_start": 1,
+          "line_end": 5,
+          "text": "# WAR-108｜高斯近物/边缘“光斑”候选证据（R0-close；2026-11-22）\n\n**性质：离线只读定位/CPU 抽帧，不是一次新的 H3 视频生成，也不是最终缺陷标注。**\n\n## 用户新定义\n",
+          "next_line": 6,
+          "total_lines": 21,
+          "generation_bound": true,
+          "snapshot_generation": null,
+          "source_id": "0f87de6aa94f69ad9d449163",
+          "scope": "docs",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "head": "78f16a627c9f4d63c6bfad59e8b10b1da915a823",
+          "source_status": "tracked_clean"
+        }
+      }
+    },
+    {
+      "query": "Picture",
+      "kind": "english",
+      "expected_target": "docs/validation/WAR-117/README.md",
+      "top_sources": [
+        {
+          "source_id": "9b39311385a8d038de4acf35",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/XIA-56-pure-beat-p0/sample-2.md",
+          "line": 5,
+          "line_approximate": true
+        },
+        {
+          "source_id": "d265f1ecab2c238d6f63bfa2",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/XIA-56-pure-beat-p0/sample-3.md",
+          "line": 7,
+          "line_approximate": true
+        },
+        {
+          "source_id": "dcd1baf849d71bd496b43829",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/XIA-56-pure-beat-p0/prompt-output.md",
+          "line": 5,
+          "line_approximate": true
+        },
+        {
+          "source_id": "e4ad2a65aa09228437f008a8",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/XIA-56-pure-beat-p0/sample-4.md",
+          "line": 5,
+          "line_approximate": true
+        },
+        {
+          "source_id": "8a23e5afa00af16ef50497d5",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "7fda34047beeb0f0e455723c",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "qmd_first_after_refresh": {
+        "exit": 0,
+        "ms": 583.08,
+        "stdout_bytes": 6951,
+        "stderr_bytes": 0
+      },
+      "qmd_repeat": {
+        "exit": 0,
+        "ms": 593.067,
+        "stdout_bytes": 6951,
+        "stderr_bytes": 0
+      },
+      "rg": {
+        "exit": 0,
+        "ms": 25.208,
+        "stdout_bytes": 44294,
+        "stderr_bytes": 0
+      },
+      "correct_path_count": 9,
+      "correct_path_hashes": [
+        "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+      ],
+      "lexical_status": "FOUND",
+      "result_count": 97
+    },
+    {
+      "query": "去背景 Picture",
+      "kind": "mixed",
+      "expected_target": "docs/validation/WAR-117/README.md",
+      "top_sources": [
+        {
+          "source_id": "0cf0aae38a03e841a828be10",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/r1a-20261125-9JPFF9/picture-mdq.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "3ebef2ec4ff1aedcb72ea439",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/r1a-20261125-9JPFF9/picture-raw.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "8a23e5afa00af16ef50497d5",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 52,
+          "line_approximate": true
+        },
+        {
+          "source_id": "7fda34047beeb0f0e455723c",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 52,
+          "line_approximate": true
+        },
+        {
+          "source_id": "e88a37e394f7f88c1c564a7d",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/R1b-qmd-lexical-20261125.md",
+          "line": 8,
+          "line_approximate": true
+        },
+        {
+          "source_id": "3ebd42b0c93e2fb5377b1649",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+          "line": 81,
+          "line_approximate": true
+        },
+        {
+          "source_id": "475903b102f9770e337305ec",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+          "line": 81,
+          "line_approximate": true
+        }
+      ],
+      "qmd_first_after_refresh": {
+        "exit": 0,
+        "ms": 327.645,
+        "stdout_bytes": 8150,
+        "stderr_bytes": 0
+      },
+      "qmd_repeat": {
+        "exit": 0,
+        "ms": 336.811,
+        "stdout_bytes": 8150,
+        "stderr_bytes": 0
+      },
+      "rg": {
+        "exit": 0,
+        "ms": 17.047,
+        "stdout_bytes": 1406,
+        "stderr_bytes": 0
+      },
+      "correct_path_count": 9,
+      "correct_path_hashes": [
+        "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+      ],
+      "lexical_status": "FOUND",
+      "result_count": 7
+    },
+    {
+      "query": "研究阶段收口",
+      "kind": "cn",
+      "expected_target": "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+      "top_sources": [
+        {
+          "source_id": "6323e1a8d896692363143d56",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "bca0cbb27207d0205b7f1d34",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "6807edb82024244a5e62df02",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/R0-open-source-screening-20261125.md",
+          "line": 23,
+          "line_approximate": true
+        },
+        {
+          "source_id": "e88a37e394f7f88c1c564a7d",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/R1b-qmd-lexical-20261125.md",
+          "line": 8,
+          "line_approximate": true
+        }
+      ],
+      "qmd_first_after_refresh": {
+        "exit": 0,
+        "ms": 323.059,
+        "stdout_bytes": 4161,
+        "stderr_bytes": 0
+      },
+      "qmd_repeat": {
+        "exit": 0,
+        "ms": 320.137,
+        "stdout_bytes": 4161,
+        "stderr_bytes": 0
+      },
+      "rg": {
+        "exit": 0,
+        "ms": 16.94,
+        "stdout_bytes": 1055,
+        "stderr_bytes": 0
+      },
+      "correct_path_count": 2,
+      "correct_path_hashes": [
+        "aa0c7c3dfd3b624c026abae2203cd1aff15005c1ef77bb6a933312553bfb782a"
+      ],
+      "lexical_status": "FOUND",
+      "result_count": 3
+    },
+    {
+      "query": "文档系统现状",
+      "kind": "cn",
+      "expected_target": "docs/planning/document-system-governance-discussion-20261125.md",
+      "top_sources": [
+        {
+          "source_id": "8e3a0614f266c953771960c0",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/planning/document-system-governance-discussion-20261125.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "e88a37e394f7f88c1c564a7d",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/R1b-qmd-lexical-20261125.md",
+          "line": 8,
+          "line_approximate": true
+        },
+        {
+          "source_id": "6807edb82024244a5e62df02",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/R0-open-source-screening-20261125.md",
+          "line": 23,
+          "line_approximate": true
+        }
+      ],
+      "qmd_first_after_refresh": {
+        "exit": 0,
+        "ms": 314.871,
+        "stdout_bytes": 3699,
+        "stderr_bytes": 0
+      },
+      "qmd_repeat": {
+        "exit": 0,
+        "ms": 314.255,
+        "stdout_bytes": 3699,
+        "stderr_bytes": 0
+      },
+      "rg": {
+        "exit": 0,
+        "ms": 16.786,
+        "stdout_bytes": 856,
+        "stderr_bytes": 0
+      },
+      "correct_path_count": 1,
+      "correct_path_hashes": [
+        "6677d3b9d4df1e8af638325c55ed23f535cdd26f4e98d46c226ec4ce20c9f585"
+      ],
+      "lexical_status": "FOUND",
+      "result_count": 3
+    },
+    {
+      "query": "Agent 工具整合",
+      "kind": "mixed",
+      "expected_target": "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+      "top_sources": [
+        {
+          "source_id": "d047a28279f241691520fc9a",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/planning/WAR-151/I0-tool-integration-design-20261124.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "f05f92876e0af4c5279b36f8",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/planning/WAR-151/I0-tool-integration-design-20261124.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "6323e1a8d896692363143d56",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "bca0cbb27207d0205b7f1d34",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "cec77b6c14bea4fa3eef8954",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/r2c-20261125-2RZ0M8/hybrid/answer.md",
+          "line": 3,
+          "line_approximate": true
+        },
+        {
+          "source_id": "f17d7edcfd7e66318e9e0128",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/r2c-20261125-2RZ0M8/lexical/answer.md",
+          "line": 3,
+          "line_approximate": true
+        },
+        {
+          "source_id": "486a250b00a9e0011bddd601",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/R2b-cpu-semantic-retrieval-20261125.md",
+          "line": 9,
+          "line_approximate": true
+        }
+      ],
+      "qmd_first_after_refresh": {
+        "exit": 0,
+        "ms": 318.724,
+        "stdout_bytes": 6458,
+        "stderr_bytes": 0
+      },
+      "qmd_repeat": {
+        "exit": 0,
+        "ms": 322.624,
+        "stdout_bytes": 6458,
+        "stderr_bytes": 0
+      },
+      "rg": {
+        "exit": 0,
+        "ms": 16.636,
+        "stdout_bytes": 1230,
+        "stderr_bytes": 0
+      },
+      "correct_path_count": 2,
+      "correct_path_hashes": [
+        "aa0c7c3dfd3b624c026abae2203cd1aff15005c1ef77bb6a933312553bfb782a"
+      ],
+      "lexical_status": "FOUND",
+      "result_count": 7
+    },
+    {
+      "query": "WAR-151",
+      "kind": "id",
+      "expected_target": "docs/validation/WAR-126/WAR-151-integration-transfer-20261124.md",
+      "top_sources": [
+        {
+          "source_id": "a47a82072cff2f56499db446",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-151/I4/astra-review-a251c48.md",
+          "line": 5,
+          "line_approximate": true
+        },
+        {
+          "source_id": "e4f16639b054302437c5ab4e",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/WAR-151-integration-transfer-20261124.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "5aa1ad2c7ab925c455793c4e",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/WAR-151-integration-transfer-20261124.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "363c8b00b616d2687cf956a8",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-151/I3-acceptance.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "343688980385466b26996494",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/planning/WAR-151/I2a-camera-review-plan-20261124.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "9a28d459e5227dcd6409ea26",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/planning/WAR-151/I1-scenemap-integration-20261124.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "qmd_first_after_refresh": {
+        "exit": 0,
+        "ms": 345.09,
+        "stdout_bytes": 5721,
+        "stderr_bytes": 0
+      },
+      "qmd_repeat": {
+        "exit": 0,
+        "ms": 344.475,
+        "stdout_bytes": 5721,
+        "stderr_bytes": 0
+      },
+      "rg": {
+        "exit": 0,
+        "ms": 15.58,
+        "stdout_bytes": 2446,
+        "stderr_bytes": 0
+      },
+      "correct_path_count": 2,
+      "correct_path_hashes": [
+        "863c7edae46118edc7c6dfcf21ef14810f49eaaac3b6c60a2e53d5f04c467fc3"
+      ],
+      "lexical_status": "FOUND",
+      "result_count": 19
+    },
+    {
+      "query": "如何让高斯场景中摄影机避开障碍物",
+      "kind": "natural",
+      "expected_target": "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+      "top_sources": [
+        {
+          "source_id": "e88a37e394f7f88c1c564a7d",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/R1b-qmd-lexical-20261125.md",
+          "line": 8,
+          "line_approximate": true
+        }
+      ],
+      "qmd_first_after_refresh": {
+        "exit": 0,
+        "ms": 318.263,
+        "stdout_bytes": 1550,
+        "stderr_bytes": 0
+      },
+      "qmd_repeat": {
+        "exit": 0,
+        "ms": 321.715,
+        "stdout_bytes": 1550,
+        "stderr_bytes": 0
+      },
+      "rg": {
+        "exit": 0,
+        "ms": 16.708,
+        "stdout_bytes": 296,
+        "stderr_bytes": 0
+      },
+      "correct_path_count": 0,
+      "correct_path_hashes": [],
+      "lexical_status": "FOUND",
+      "result_count": 1
+    },
+    {
+      "query": "输入视频的白色瑕疵如何修复",
+      "kind": "natural",
+      "expected_target": "docs/validation/WAR-108/README.md",
+      "top_sources": [
+        {
+          "source_id": "e88a37e394f7f88c1c564a7d",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/R1b-qmd-lexical-20261125.md",
+          "line": 8,
+          "line_approximate": true
+        }
+      ],
+      "qmd_first_after_refresh": {
+        "exit": 0,
+        "ms": 324.611,
+        "stdout_bytes": 1550,
+        "stderr_bytes": 0
+      },
+      "qmd_repeat": {
+        "exit": 0,
+        "ms": 326.419,
+        "stdout_bytes": 1550,
+        "stderr_bytes": 0
+      },
+      "rg": {
+        "exit": 0,
+        "ms": 14.871,
+        "stdout_bytes": 532,
+        "stderr_bytes": 0
+      },
+      "correct_path_count": 0,
+      "correct_path_hashes": [],
+      "lexical_status": "FOUND",
+      "result_count": 1
+    },
+    {
+      "query": "移除图片背景后是否更容易控制设备外观",
+      "kind": "natural",
+      "expected_target": "docs/validation/WAR-117/README.md",
+      "top_sources": [
+        {
+          "source_id": "e88a37e394f7f88c1c564a7d",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/R1b-qmd-lexical-20261125.md",
+          "line": 8,
+          "line_approximate": true
+        }
+      ],
+      "qmd_first_after_refresh": {
+        "exit": 0,
+        "ms": 321.757,
+        "stdout_bytes": 1550,
+        "stderr_bytes": 0
+      },
+      "qmd_repeat": {
+        "exit": 0,
+        "ms": 317.369,
+        "stdout_bytes": 1550,
+        "stderr_bytes": 0
+      },
+      "rg": {
+        "exit": 0,
+        "ms": 16.38,
+        "stdout_bytes": 532,
+        "stderr_bytes": 0
+      },
+      "correct_path_count": 0,
+      "correct_path_hashes": [],
+      "lexical_status": "FOUND",
+      "result_count": 1
+    },
+    {
+      "query": "多个浏览器窗口修改同一个画布如何防止覆盖",
+      "kind": "natural",
+      "expected_target": "docs/README.md",
+      "top_sources": [
+        {
+          "source_id": "e88a37e394f7f88c1c564a7d",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/R1b-qmd-lexical-20261125.md",
+          "line": 8,
+          "line_approximate": true
+        }
+      ],
+      "qmd_first_after_refresh": {
+        "exit": 0,
+        "ms": 322.087,
+        "stdout_bytes": 1550,
+        "stderr_bytes": 0
+      },
+      "qmd_repeat": {
+        "exit": 0,
+        "ms": 334.553,
+        "stdout_bytes": 1550,
+        "stderr_bytes": 0
+      },
+      "rg": {
+        "exit": 0,
+        "ms": 16.376,
+        "stdout_bytes": 296,
+        "stderr_bytes": 0
+      },
+      "correct_path_count": 0,
+      "correct_path_hashes": [],
+      "lexical_status": "FOUND",
+      "result_count": 1
+    },
+    {
+      "query": "SceneMap 摄影机",
+      "kind": "rewrite",
+      "expected_target": null,
+      "top_sources": [
+        {
+          "source_id": "d288a13c461a70ca2d0aa5cb",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/R2k-4b-Lite-dual-web-acceptance-20261124.md",
+          "line": 8,
+          "line_approximate": true
+        },
+        {
+          "source_id": "a20ed2794c22be34b92e1113",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/R2k-4b-Lite-dual-web-acceptance-20261124.md",
+          "line": 8,
+          "line_approximate": true
+        },
+        {
+          "source_id": "66b245bdddfff3bcfca1d44e",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/R2k-4a-Lite-scope-20261124.md",
+          "line": 21,
+          "line_approximate": true
+        },
+        {
+          "source_id": "3e7a67365bad3d228054efb1",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/R2k-4a-Lite-scope-20261124.md",
+          "line": 21,
+          "line_approximate": true
+        },
+        {
+          "source_id": "d9900c485e8900ffac03e3a9",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/R2k-2-isolated-canvas-agent-integration-20261124.md",
+          "line": 7,
+          "line_approximate": true
+        },
+        {
+          "source_id": "29aae93734f1d0e9040fa53c",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/R2k-2-isolated-canvas-agent-integration-20261124.md",
+          "line": 7,
+          "line_approximate": true
+        },
+        {
+          "source_id": "698a95e76566f58c30cc027b",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-126/R2j-astra-review-and-strict-query-20261124.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "2c701b008ab9f867c68ea059",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/R2k-3-real-http-mcp-chromium-20261124.md",
+          "line": 5,
+          "line_approximate": true
+        },
+        {
+          "source_id": "1eac2907904d483a5d4c7787",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/R2k-3-real-http-mcp-chromium-20261124.md",
+          "line": 5,
+          "line_approximate": true
+        }
+      ],
+      "qmd_first_after_refresh": {
+        "exit": 0,
+        "ms": 360.713,
+        "stdout_bytes": 6849,
+        "stderr_bytes": 0
+      },
+      "qmd_repeat": {
+        "exit": 0,
+        "ms": 353.515,
+        "stdout_bytes": 6849,
+        "stderr_bytes": 0
+      },
+      "rg": {
+        "exit": 0,
+        "ms": 17.747,
+        "stdout_bytes": 297,
+        "stderr_bytes": 0
+      },
+      "correct_path_count": 9,
+      "correct_path_hashes": [
+        "265a40fb33d074bf4900fb20cdf92c1b1ea33b405f29b2eb000c679b33469a8b",
+        "28f95617b647a8b8235fd395a413226e00780254ae8d243968a5fb32a285a4ec",
+        "2b17821c881e5b4f8872131962129f6262786c18e77e12d4aa49c06d6d708880",
+        "bc3d11ca8423cff16fc19a78bd11347a3bae2bfe2e3927c3a5342f42d8497705",
+        "d1e84c5a9028c390de6ce3347762c4a5442f62b96b5226cd946a7a8468dcb4e9"
+      ],
+      "lexical_status": "FOUND",
+      "result_count": 24
+    },
+    {
+      "query": "高斯 摄影机",
+      "kind": "rewrite",
+      "expected_target": null,
+      "top_sources": [
+        {
+          "source_id": "3260b9eef9a3a8b99f9dfc6d",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/study/gaussian-splat-scale-calibration-lighting-proposal-20261120.md",
+          "line": 11,
+          "line_approximate": true
+        },
+        {
+          "source_id": "79059460da2f8db424ffb4c8",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-105/s5-dual-walk-follow-20261121/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "d7494342126e7ce036e7cba9",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-105/s3-scale-calibration-20261120/README.md",
+          "line": 33,
+          "line_approximate": true
+        },
+        {
+          "source_id": "1c04b512ec4b9f6d700ccc2e",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/study/gaussian-splat-render-acceleration-20261122.md",
+          "line": 114,
+          "line_approximate": true
+        },
+        {
+          "source_id": "05758a04a82bc2e0347b10d1",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/study/scene-asset-first-director-strategy-20261121.md",
+          "line": 9,
+          "line_approximate": true
+        }
+      ],
+      "qmd_first_after_refresh": {
+        "exit": 0,
+        "ms": 369.134,
+        "stdout_bytes": 6043,
+        "stderr_bytes": 0
+      },
+      "qmd_repeat": {
+        "exit": 0,
+        "ms": 383.427,
+        "stdout_bytes": 6043,
+        "stderr_bytes": 0
+      },
+      "rg": {
+        "exit": 0,
+        "ms": 16.586,
+        "stdout_bytes": 125,
+        "stderr_bytes": 0
+      },
+      "correct_path_count": 5,
+      "correct_path_hashes": [
+        "168793a372dd97584eeb11d4bb75f3acf25a58a4fdf852fc7fadc780dff7dde6",
+        "702bb9fe6e037957963fd6ca25a6fccc945c62928c6fc00265574972e0ecca4c",
+        "9e4d1d11309fe3424e030c5f8e7626781f6cca410adc3162022662677e4fae1a",
+        "c9bbd3f54ffe3be86c45f48e92f4a1ebfe5625b1ef2c33991b98df40a313026a",
+        "ec60273ee063831a4e81a425767920ceb13a28306cf6b03d56beffcf1104d5b5"
+      ],
+      "lexical_status": "FOUND",
+      "result_count": 36
+    },
+    {
+      "query": "碰撞 摄影机",
+      "kind": "rewrite",
+      "expected_target": null,
+      "top_sources": [
+        {
+          "source_id": "aaefbc8f6af7a7dff6f53102",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/canvas-main-source-v1.md",
+          "line": 12,
+          "line_approximate": true
+        },
+        {
+          "source_id": "89de4e36fc4c048bae3618c9",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/canvas-main-source-v1.md",
+          "line": 12,
+          "line_approximate": true
+        },
+        {
+          "source_id": "60e3829e030f6cb64efcc7a3",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-121/P3-studio11-navigation-follow-20261123.md",
+          "line": 25,
+          "line_approximate": true
+        },
+        {
+          "source_id": "57a907ca69900a0efbdb6a15",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/README.md",
+          "line": 25,
+          "line_approximate": true
+        },
+        {
+          "source_id": "31c98b5a66813f339a2b2d79",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/README.md",
+          "line": 25,
+          "line_approximate": true
+        }
+      ],
+      "qmd_first_after_refresh": {
+        "exit": 0,
+        "ms": 483.416,
+        "stdout_bytes": 8112,
+        "stderr_bytes": 0
+      },
+      "qmd_repeat": {
+        "exit": 0,
+        "ms": 484.736,
+        "stdout_bytes": 8112,
+        "stderr_bytes": 0
+      },
+      "rg": {
+        "exit": 0,
+        "ms": 16.163,
+        "stdout_bytes": 412,
+        "stderr_bytes": 0
+      },
+      "correct_path_count": 17,
+      "correct_path_hashes": [
+        "21b1d7690a9951e0388882066c445e13b716087f6fa3ad24ed4f963c14a14539",
+        "e3628612f7ac9c370208f04a4f362733250e2300bf8b146bb76cd443a92a35e7",
+        "f0aa1eb7142686eb8a6b7f8ab9bbb49f43e36d7623308c0bee63f42d8734714f"
+      ],
+      "lexical_status": "FOUND",
+      "result_count": 63
+    },
+    {
+      "query": "光斑 修复",
+      "kind": "rewrite",
+      "expected_target": null,
+      "top_sources": [
+        {
+          "source_id": "d503a066ea1a584c7f7903ee",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "c9bbaeb730684841fd5a272a",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "0f87de6aa94f69ad9d449163",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+          "line": 7,
+          "line_approximate": true
+        },
+        {
+          "source_id": "8fed386933b9a708104be9af",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+          "line": 7,
+          "line_approximate": true
+        },
+        {
+          "source_id": "05fafdd4bbd9f519e39fc83a",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/study/3dgs-native-artifact-repair-courtyard-20261122.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "qmd_first_after_refresh": {
+        "exit": 0,
+        "ms": 344.027,
+        "stdout_bytes": 7740,
+        "stderr_bytes": 0
+      },
+      "qmd_repeat": {
+        "exit": 0,
+        "ms": 339.624,
+        "stdout_bytes": 7740,
+        "stderr_bytes": 0
+      },
+      "rg": {
+        "exit": 0,
+        "ms": 16.617,
+        "stdout_bytes": 412,
+        "stderr_bytes": 0
+      },
+      "correct_path_count": 19,
+      "correct_path_hashes": [
+        "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29",
+        "75685d1e8319ec4557c4ef48310647be19982ced1f5de71d777e0584fa8f73fd",
+        "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+      ],
+      "lexical_status": "FOUND",
+      "result_count": 9
+    },
+    {
+      "query": "H3 光斑",
+      "kind": "rewrite",
+      "expected_target": null,
+      "top_sources": [
+        {
+          "source_id": "0f87de6aa94f69ad9d449163",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+          "line": 7,
+          "line_approximate": true
+        },
+        {
+          "source_id": "8fed386933b9a708104be9af",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+          "line": 7,
+          "line_approximate": true
+        },
+        {
+          "source_id": "d503a066ea1a584c7f7903ee",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "line": 5,
+          "line_approximate": true
+        },
+        {
+          "source_id": "c9bbaeb730684841fd5a272a",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "line": 5,
+          "line_approximate": true
+        }
+      ],
+      "qmd_first_after_refresh": {
+        "exit": 0,
+        "ms": 349.644,
+        "stdout_bytes": 7394,
+        "stderr_bytes": 0
+      },
+      "qmd_repeat": {
+        "exit": 0,
+        "ms": 363.065,
+        "stdout_bytes": 7394,
+        "stderr_bytes": 0
+      },
+      "rg": {
+        "exit": 0,
+        "ms": 16.305,
+        "stdout_bytes": 125,
+        "stderr_bytes": 0
+      },
+      "correct_path_count": 18,
+      "correct_path_hashes": [
+        "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29",
+        "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+      ],
+      "lexical_status": "FOUND",
+      "result_count": 13
+    },
+    {
+      "query": "去背景 Picture",
+      "kind": "rewrite",
+      "expected_target": null,
+      "top_sources": [
+        {
+          "source_id": "0cf0aae38a03e841a828be10",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/r1a-20261125-9JPFF9/picture-mdq.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "3ebef2ec4ff1aedcb72ea439",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/r1a-20261125-9JPFF9/picture-raw.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "8a23e5afa00af16ef50497d5",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 52,
+          "line_approximate": true
+        },
+        {
+          "source_id": "7fda34047beeb0f0e455723c",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 52,
+          "line_approximate": true
+        },
+        {
+          "source_id": "e88a37e394f7f88c1c564a7d",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/R1b-qmd-lexical-20261125.md",
+          "line": 8,
+          "line_approximate": true
+        },
+        {
+          "source_id": "3ebd42b0c93e2fb5377b1649",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+          "line": 81,
+          "line_approximate": true
+        },
+        {
+          "source_id": "475903b102f9770e337305ec",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+          "line": 81,
+          "line_approximate": true
+        }
+      ],
+      "qmd_first_after_refresh": {
+        "exit": 0,
+        "ms": 332.624,
+        "stdout_bytes": 8150,
+        "stderr_bytes": 0
+      },
+      "qmd_repeat": {
+        "exit": 0,
+        "ms": 328.942,
+        "stdout_bytes": 8150,
+        "stderr_bytes": 0
+      },
+      "rg": {
+        "exit": 0,
+        "ms": 17.017,
+        "stdout_bytes": 1406,
+        "stderr_bytes": 0
+      },
+      "correct_path_count": 14,
+      "correct_path_hashes": [
+        "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960",
+        "68b807a30b0c881927cdb9d6f152fea3d2b94608337c8a087846b74bf7d708aa",
+        "9c7ec5ef898991664b85207d01ccd87b6a56ac6a9697080262443fde44556e73",
+        "f12ecc819044948dfb90f7747cc5a621752bff00a6bc939702fe08ff8c90a884",
+        "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+      ],
+      "lexical_status": "FOUND",
+      "result_count": 7
+    },
+    {
+      "query": "设备 Picture",
+      "kind": "rewrite",
+      "expected_target": null,
+      "top_sources": [
+        {
+          "source_id": "8a23e5afa00af16ef50497d5",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 7,
+          "line_approximate": true
+        },
+        {
+          "source_id": "7fda34047beeb0f0e455723c",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 7,
+          "line_approximate": true
+        },
+        {
+          "source_id": "3ebd42b0c93e2fb5377b1649",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+          "line": 65,
+          "line_approximate": true
+        },
+        {
+          "source_id": "475903b102f9770e337305ec",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+          "line": 65,
+          "line_approximate": true
+        }
+      ],
+      "qmd_first_after_refresh": {
+        "exit": 0,
+        "ms": 363.723,
+        "stdout_bytes": 7255,
+        "stderr_bytes": 0
+      },
+      "qmd_repeat": {
+        "exit": 0,
+        "ms": 358.665,
+        "stdout_bytes": 7255,
+        "stderr_bytes": 0
+      },
+      "rg": {
+        "exit": 0,
+        "ms": 16.378,
+        "stdout_bytes": 125,
+        "stderr_bytes": 0
+      },
+      "correct_path_count": 18,
+      "correct_path_hashes": [
+        "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960",
+        "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+      ],
+      "lexical_status": "FOUND",
+      "result_count": 12
+    },
+    {
+      "query": "多窗口 覆盖",
+      "kind": "rewrite",
+      "expected_target": null,
+      "top_sources": [
+        {
+          "source_id": "a689c6a25c5e4462ee548545",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 124,
+          "line_approximate": true
+        },
+        {
+          "source_id": "93a5454b935feb50dbdb7417",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 124,
+          "line_approximate": true
+        },
+        {
+          "source_id": "cec77b6c14bea4fa3eef8954",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/r2c-20261125-2RZ0M8/hybrid/answer.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "4f0c47b5dfaee490301b9671",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/r2c-20261125-2RZ0M8/rg/answer.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "f17d7edcfd7e66318e9e0128",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/r2c-20261125-2RZ0M8/lexical/answer.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "qmd_first_after_refresh": {
+        "exit": 0,
+        "ms": 390.425,
+        "stdout_bytes": 7451,
+        "stderr_bytes": 0
+      },
+      "qmd_repeat": {
+        "exit": 0,
+        "ms": 371.648,
+        "stdout_bytes": 7451,
+        "stderr_bytes": 0
+      },
+      "rg": {
+        "exit": 0,
+        "ms": 15.806,
+        "stdout_bytes": 412,
+        "stderr_bytes": 0
+      },
+      "correct_path_count": 12,
+      "correct_path_hashes": [
+        "1b32af026df5bb7f561ee5f5fe8159bd1248f639ef0b6220382adf357cb55a75",
+        "9bf5c0485470f67cb442153f02fb64f3b6bb8b11900ee31e2f125b823c814bdf",
+        "c3883f9aebc5c9c0b40a9e7bf7bd76c6730f9bb9bda1d27eb358709afddf8e20",
+        "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87"
+      ],
+      "lexical_status": "FOUND",
+      "result_count": 15
+    },
+    {
+      "query": "revision CAS",
+      "kind": "rewrite",
+      "expected_target": null,
+      "top_sources": [
+        {
+          "source_id": "ecb39b24900b06aaea873681",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 44,
+          "line_approximate": true
+        },
+        {
+          "source_id": "93a1037bbbd0819609bbd577",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 44,
+          "line_approximate": true
+        },
+        {
+          "source_id": "efcc7cb3ddb7118d860393ae",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/planning/WAR-89/codex-f1-f2-revision-brief-20261114.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "49c4d212bef735e73180b4ab",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/planning/WAR-89/codex-f1-f2-revision-brief-20261114.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "qmd_first_after_refresh": {
+        "exit": 0,
+        "ms": 665.223,
+        "stdout_bytes": 7246,
+        "stderr_bytes": 0
+      },
+      "qmd_repeat": {
+        "exit": 0,
+        "ms": 661.659,
+        "stdout_bytes": 7246,
+        "stderr_bytes": 0
+      },
+      "rg": {
+        "exit": 0,
+        "ms": 16.335,
+        "stdout_bytes": 301,
+        "stderr_bytes": 0
+      },
+      "correct_path_count": 18,
+      "correct_path_hashes": [
+        "cdf3d827c568b1f451fa6e2713fd1b98b85ba292212f66d893dd0b7f3a414b88",
+        "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+      ],
+      "lexical_status": "TRUNCATED",
+      "result_count": 100
+    },
+    {
+      "query": "多窗口 一致性",
+      "kind": "rewrite",
+      "expected_target": null,
+      "top_sources": [
+        {
+          "source_id": "a689c6a25c5e4462ee548545",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "93a5454b935feb50dbdb7417",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "25386bddf862dbe842774375",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+          "line": 42,
+          "line_approximate": true
+        },
+        {
+          "source_id": "731d11179774540e3aba3d1d",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+          "line": 42,
+          "line_approximate": true
+        },
+        {
+          "source_id": "76228275e72951a291f72d0c",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-96/experiment-014-dining-props/README.md",
+          "line": 36,
+          "line_approximate": true
+        }
+      ],
+      "qmd_first_after_refresh": {
+        "exit": 0,
+        "ms": 360.757,
+        "stdout_bytes": 7986,
+        "stderr_bytes": 0
+      },
+      "qmd_repeat": {
+        "exit": 0,
+        "ms": 367.591,
+        "stdout_bytes": 7986,
+        "stderr_bytes": 0
+      },
+      "rg": {
+        "exit": 0,
+        "ms": 15.603,
+        "stdout_bytes": 125,
+        "stderr_bytes": 0
+      },
+      "correct_path_count": 19,
+      "correct_path_hashes": [
+        "1bb74c13507467b214aefa45ce098e9c57eb7ebe2d3354e4edb463850fab1c44",
+        "748cc8d18d90d6cae293503bd1ab615806ed0b332818fb3761d4d4e8e283fa12",
+        "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87"
+      ],
+      "lexical_status": "FOUND",
+      "result_count": 9
+    }
+  ],
+  "working_tree_sha256": {
+    "pdocs.py": "14b889a5a07adc646765c4d308f7bdc157bc27041a3b57c47f1703c570dbf6e0",
+    "tests/test_pdocs.py": "efd00c0ae89307f6a0ab16f3214b05fbf12ce1d99b509a5926a7711d2e8f68c2"
+  },
+  "runtime": {
+    "qmd": "2.9.0 (aa247d0)",
+    "qmd_binary": "/tmp/war152-r1b-BABeYx/runtime/node_modules/.bin/qmd",
+    "lockfile": "/home/sean/projects/canvas-lab/docs/validation/WAR-152/r1b-20261125-PYdLtW/package-lock.json",
+    "cpu_only": true,
+    "env": {
+      "QMD_FORCE_CPU": "1",
+      "QMD_LLAMA_GPU": "off",
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "cache": "fresh isolated PDOCS_CACHE=/tmp/war154-i2a-final-finalized-cache"
+  },
+  "index": {
+    "documents": 738,
+    "vectors": 0,
+    "sqlite_bytes": 25518080,
+    "scope": [
+      "docs"
+    ],
+    "snapshot_generation": 1
+  },
+  "timing_summary_ms": {
+    "first_after_fresh_index": {
+      "min": 314.871,
+      "median": 345.09,
+      "max": 665.223,
+      "over_500ms": 2
+    },
+    "repeat_same_query": {
+      "min": 314.255,
+      "median": 344.475,
+      "max": 661.659,
+      "over_500ms": 2
+    },
+    "exact_rg_files_with_matches": {
+      "min": 14.871,
+      "median": 16.586,
+      "max": 25.208
+    }
+  },
+  "known_target_summary": {
+    "fixed_r1b_known_targets_top5": "6/7",
+    "natural_language_target_top5": "0/4",
+    "target_paths_are_nonblind": true
+  },
+  "notes": [
+    "First-query timings are after a fresh collection build; the OS page cache was not flushed. Repeat timings use separate CLI launches for the same query.",
+    "rg uses literal case-insensitive --files-with-matches output to bound evidence; it scans docs and excludes only this experiment subtree to avoid self-search.",
+    "QMD stdout contains snippets and source maps; rg stdout contains JSON path records, so byte counts have different result granularity.",
+    "QMD returned source paths are SHA-verified; line numbers are approximate. Natural-language results surfaced the R1b report containing their query wording, not the expected target sources.",
+    "Refresh timing includes the pdocs scan and QMD collection construction/update."
+  ]
+}

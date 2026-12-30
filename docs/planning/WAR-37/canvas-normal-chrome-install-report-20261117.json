@@ -1,0 +1,27 @@
+{
+  "task": "WAR-37",
+  "status": "PASS",
+  "url": "http://canvas.localhost/canvas/BjDW-xgNb_3E5WpH1QZj3",
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "clientId": "iRBDgHMUWSJh_9rcpIOdZ",
+  "nodes": 6,
+  "nodeIds": {
+    "BeatOverview": "war37-normal-BjDW-xgN-beat",
+    "Shot01": "war37-normal-BjDW-xgN-shot01",
+    "Shot02": "war37-normal-BjDW-xgN-shot02",
+    "Shot03": "war37-normal-BjDW-xgN-shot03",
+    "Shot04": "war37-normal-BjDW-xgN-shot04",
+    "StoryBasis": "war37-normal-BjDW-xgN-story"
+  },
+  "edges": 0,
+  "sourceSha": "58c5895d5d041703fca10f56ffcb96792796953803d32c66edcb7f94b7c7318f",
+  "pilotRevision": "6cbcaf51a55e4bb0a097147eb34dd3cb",
+  "environment": "user's existing everyday Chrome browser profile, not isolated",
+  "constraints": [
+    "only fresh empty project",
+    "Canvas Agent API writes, no model turn",
+    "no edits to old canonical pilot",
+    "no media",
+    "no formal WAR-35 gate"
+  ]
+}

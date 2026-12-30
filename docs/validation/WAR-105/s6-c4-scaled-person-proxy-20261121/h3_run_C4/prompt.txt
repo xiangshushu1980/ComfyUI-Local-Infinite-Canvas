@@ -1,0 +1,20 @@
+subject_definitions:
+<Subject 1> the woman in <Picture 1>, 1.62 meters tall, wearing green, leads in front farther from the following camera.
+<Subject 2> the man in <Picture 2>, 1.76 meters tall, wearing navy blue, follows behind Subject 1 closer to the camera.
+<Picture 3> is the EXISTING Japanese courtyard, the authoritative garden reference. Its physical visual composition must not change.
+<Video 1> shows two full-height abstract grey standing human pawns moving through the ACTUAL courtyard, not actors' final appearances. Each pawn's exact floor-to-head-top visible height, scale against nearby garden features, foot anchor, location, orientation, movement route, separation and camera trajectory are the intended spatial reference. The small round face cue indicates forward orientation, not a costume, head accessory, or third character.
+
+summary:
+ONE continuous 5.875-second photorealistic rear tracking shot: the shorter woman in green remains in front and the taller man in navy follows, walking continuously along the original stone path in the garden. Respect the moving pawn positions and their visual heights relative to fixed garden features throughout the entire shot; do not swap leading/following roles.
+
+reference_guidance:
+Use Pictures 1 and 2 for REALISTIC complete human appearance only. Replace each grey pawn in Video 1 by exactly one correctly sized realistic human aligned with that pawn's ground contact and full standing-height envelope. Preserve projected relative person height and garden proportions as much as possible; do not copy the grey silhouette, cone shapes, spherical facial cue or any marker. Use Video 1 as weak movement, heading, camera and scale guidance rather than as a literal animation pose. Generate natural, loose alternating footsteps and arm swing from H3; their movement continues through the FINAL frame, not a freeze or idle motion. Subjects follow the pawn tracks, maintain woman-leading man-following distance and never cross or teleport. Match the real existing scene geometry from the source courtyard reference and video: do NOT create a door, gate frame, doorway, new building, new passage or added architectural structure. Do not alter existing garden path, bridge, bamboo fence, pink flowers or vegetation arrangement. Do not invent a new shot or camera move. No cut or additional people.
+
+detailed_description:
+[Shot 1] An uninterrupted rear follow shot in the familiar Japanese garden, the woman in green walking first and the man in navy walking second. Both progress naturally and continuously following the prescribed proxies' actual spatial positions, scale and orientation. Existing stepping-stone path, curved bridge, bamboo fencing and garden plants are stable throughout. The rear camera gently follows the subjects. No additional architecture, no text, no dialogue.
+
+overall_soundscape:
+Soft ambient garden sounds and light footsteps.
+
+non_diegetic_music:
+N/A

@@ -1,0 +1,15 @@
+{
+  "status": "PASS_OFFICIAL_API_READBACK",
+  "stage": "da3",
+  "before": 84,
+  "after": 86,
+  "addIds": [
+    "war96-009-da3-depth",
+    "war96-009-da3-confidence"
+  ],
+  "oldNodesUnchanged": true,
+  "oldConnectionsUnchanged": true,
+  "browserPixelVerified": false,
+  "finishedUtc": "2026-11-19T13:10:24.054621+00:00",
+  "wallDurationMs": 77
+}

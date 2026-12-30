@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-22T12:33:26+0800",
+  "lease": "39ed820f-a46c-4b72-af65-c6824a5dee0f",
+  "clientId": "WAR105-Studio11-B_marble_table-03a93d1653274dc8891efd01b084d13d",
+  "sourceSHA": "b179daea80b6a677567ba97703a3e998dba98a35493a513dd04253157db66c5d",
+  "workflowSHA": "143153b5e2b8926b628313a0dd2040712caf97f8aa15a9b1a5599c33c9998129",
+  "promptSHA": "1ec4380228ce3c86a7544c94c398b748ff32d24a63b3ce557363303ac0eb4c6f",
+  "intent": "ONE_POST"
+}

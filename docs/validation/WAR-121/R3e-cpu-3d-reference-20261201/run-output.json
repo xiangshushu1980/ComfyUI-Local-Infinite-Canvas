@@ -1,0 +1,770 @@
+cleanup {'mixed_blocks': 843, 'solid_blocks': 0, 'empty_blocks': 8565, 'removed_voxels': 6, 'filled_voxels': 23, 'occupied_voxels_after': 16344} raw_occupied 16327 filtered_sha256 afd783acb03a209a78232d4f89a4d34369202a8319ee3b07f3e6ba83515115d3
+run R3b_actual_seed_actual_radius fill True interior_seed_fill_exterior newFill 556788 doorFill {'sample_cells': 110, 'free_after_fill': 90} doorAfterCarve {'sample_cells': 110, 'free_after_clearance': 4, 'reachable_from_seed': 0} route {'sample_points': 169, 'free_after_fill': 169, 'free_after_clearance': 0, 'reachable_points': 0, 'reachable_fraction': 0.0, 'z_handling': 'actorPath_z_plus_0.85m_capsule_center'} snap [-0.9749999999999996, 1.1249999999999996, -0.37500000000000044] final_bounds {'min': [-3.0, -0.6000000000000002, -1.8000000000000003], 'max': [1.2000000000000002, 3.5999999999999996, 1.1999999999999993]}
+run R3b_radius_corrected_P3_seed fill True interior_seed_fill_exterior newFill 556788 doorFill {'sample_cells': 110, 'free_after_fill': 90} doorAfterCarve {'sample_cells': 110, 'free_after_clearance': 4, 'reachable_from_seed': 0} route {'sample_points': 169, 'free_after_fill': 169, 'free_after_clearance': 0, 'reachable_points': 0, 'reachable_fraction': 0.0, 'z_handling': 'actorPath_z_plus_0.85m_capsule_center'} snap [-0.375, 1.1249999999999996, -0.37500000000000044] final_bounds {'min': [-3.0, -0.6000000000000002, -1.8000000000000003], 'max': [1.2000000000000002, 3.5999999999999996, 1.1999999999999993]}
+run candidate_0.15m_corrected_seed fill True interior_seed_fill_exterior newFill 560268 doorFill {'sample_cells': 110, 'free_after_fill': 90} doorAfterCarve {'sample_cells': 110, 'free_after_clearance': 4, 'reachable_from_seed': 0} route {'sample_points': 169, 'free_after_fill': 169, 'free_after_clearance': 0, 'reachable_points': 0, 'reachable_fraction': 0.0, 'z_handling': 'actorPath_z_plus_0.85m_capsule_center'} snap [-0.375, 1.1249999999999996, -0.37500000000000044] final_bounds {'min': [-3.0, -0.6000000000000002, -1.8000000000000003], 'max': [1.2000000000000002, 3.5999999999999996, 1.1999999999999993]}
+run candidate_0.30m_corrected_seed fill True interior_seed_fill_exterior newFill 559591 doorFill {'sample_cells': 110, 'free_after_fill': 90} doorAfterCarve {'sample_cells': 110, 'free_after_clearance': 4, 'reachable_from_seed': 0} route {'sample_points': 169, 'free_after_fill': 169, 'free_after_clearance': 0, 'reachable_points': 0, 'reachable_fraction': 0.0, 'z_handling': 'actorPath_z_plus_0.85m_capsule_center'} snap [-0.375, 1.1249999999999996, -0.37500000000000044] final_bounds {'min': [-3.0, -0.6000000000000002, -1.8000000000000003], 'max': [1.2000000000000002, 3.5999999999999996, 1.1999999999999993]}
+run candidate_0.45m_corrected_seed fill True interior_seed_fill_exterior newFill 558909 doorFill {'sample_cells': 110, 'free_after_fill': 90} doorAfterCarve {'sample_cells': 110, 'free_after_clearance': 4, 'reachable_from_seed': 0} route {'sample_points': 169, 'free_after_fill': 169, 'free_after_clearance': 0, 'reachable_points': 0, 'reachable_fraction': 0.0, 'z_handling': 'actorPath_z_plus_0.85m_capsule_center'} snap [-0.375, 1.1249999999999996, -0.37500000000000044] final_bounds {'min': [-3.0, -0.6000000000000002, -1.8000000000000003], 'max': [1.2000000000000002, 3.5999999999999996, 1.1999999999999993]}
+run candidate_0.60m_corrected_seed fill True interior_seed_fill_exterior newFill 558502 doorFill {'sample_cells': 110, 'free_after_fill': 90} doorAfterCarve {'sample_cells': 110, 'free_after_clearance': 4, 'reachable_from_seed': 0} route {'sample_points': 169, 'free_after_fill': 169, 'free_after_clearance': 0, 'reachable_points': 0, 'reachable_fraction': 0.0, 'z_handling': 'actorPath_z_plus_0.85m_capsule_center'} snap [-0.375, 1.1249999999999996, -0.37500000000000044] final_bounds {'min': [-3.0, -0.6000000000000002, -1.8000000000000003], 'max': [1.2000000000000002, 3.5999999999999996, 1.1999999999999993]}
+FINAL_METRICS {
+  "status": "R3E_CPU_3D_REFERENCE_AND_NAV_ANALYSIS_COMPLETE",
+  "model_scope": "CPU implementation of v3.12.0 Gaussian-to-voxel WGSL formula and 3D fill/carve connectivity; not bit-identical to GPU because candidate ordering and floating-point accumulation differ.",
+  "splat_transform_version": "3.12.0 / 5d5be2b1733b807a2a30a213cc677ce82a4c41ce",
+  "source_ply_sha256": "397256399e87946e5d438406f80c94b2b72ad2910e1a6e345380f2a8a5d502ba",
+  "cpu_raw_occupancy_sha256": "11acddef9ba0d4c760eccba8b01f6f93aa963f439170cea74610edb580a875d0",
+  "cpu_filtered_occupancy_sha256": "afd783acb03a209a78232d4f89a4d34369202a8319ee3b07f3e6ba83515115d3",
+  "voxelization": {
+    "gaussians": 500000,
+    "resolution_m": 0.15,
+    "grid_bounds_pc": {
+      "min": [
+        -9.6,
+        -4.2,
+        -6.0
+      ],
+      "max": [
+        7.2,
+        5.4,
+        6.6
+      ]
+    },
+    "dimensions_xyz": [
+      112,
+      64,
+      84
+    ],
+    "blocks_xyz": [
+      28,
+      16,
+      21
+    ],
+    "total_voxels": 602112,
+    "candidate_block_gaussian_pairs": 704210,
+    "raw_occupied_voxels": 16327,
+    "filtered_occupied_voxels": 16344,
+    "block_cleanup": {
+      "mixed_blocks": 843,
+      "solid_blocks": 0,
+      "empty_blocks": 8565,
+      "removed_voxels": 6,
+      "filled_voxels": 23,
+      "occupied_voxels_after": 16344
+    },
+    "scene_bounds_max_delta_from_R3b_metadata_m": 4.76837158e-07
+  },
+  "projection_comparison": {
+    "cpu_projected_occupied": 2330,
+    "r3a_occupied": 1321,
+    "true_positive": 1290,
+    "false_positive": 1040,
+    "false_negative": 31,
+    "precision": 0.5536480686695279,
+    "recall": 0.9765329295987888,
+    "iou": 0.5463786531130876,
+    "note": "Not expected to match exactly: R3a is a ray/footprint occupancy map; CPU reference is 3D Gaussian-to-voxel extinction occupancy projected over height."
+  },
+  "coordinate_mapping": {
+    "source_to_PC": "(-x_source,z_source,y_source)",
+    "PC_to_source": "(-x_PC,z_PC,y_PC)",
+    "actual_R3b_seed_pc": [
+      0.1,
+      0.85,
+      0.6
+    ],
+    "actual_R3b_seed_source": [
+      -0.1,
+      0.6,
+      0.85
+    ],
+    "correct_P3_seed_pc": [
+      -0.1,
+      0.85,
+      -0.6
+    ],
+    "correct_P3_seed_source": [
+      0.1,
+      -0.6,
+      0.85
+    ]
+  },
+  "runs": [
+    {
+      "label": "R3b_actual_seed_actual_radius",
+      "external_fill_radius_m": 1.6,
+      "half_extent_voxels": 11,
+      "seed_pc_xyz": [
+        0.1,
+        0.85,
+        0.6
+      ],
+      "seed_index_full_grid_xyz": [
+        64,
+        33,
+        44
+      ],
+      "seed_inside_full_grid": true,
+      "seed_reachable_from_outside_after_initial_dilation": false,
+      "external_boundary_reachable_voxels": 354486,
+      "fill_applied": true,
+      "fill_decision": "interior_seed_fill_exterior",
+      "newly_filled_voxels_before_crop": 556788,
+      "combined_occupied_voxels_before_crop": 573132,
+      "filled_grid_voxels": 128716,
+      "fill_grid_bounds_pc": {
+        "min": [
+          -7.8,
+          -1.2000000000000002,
+          -4.2
+        ],
+        "max": [
+          5.4,
+          3.5999999999999996,
+          4.199999999999999
+        ]
+      },
+      "fill_crop_blocks": [
+        [
+          3,
+          5,
+          3
+        ],
+        [
+          17,
+          13,
+          25
+        ]
+      ],
+      "carve_kernel": {
+        "horizontal_radius_m": 0.28,
+        "horizontal_half_extent_voxels": 2,
+        "vertical_height_m": 1.7,
+        "vertical_half_extent_voxels": 6
+      },
+      "carve_status": "seed_snapped_then_carved",
+      "seed_blocked_after_clearance_before_snap": true,
+      "seed_snap_local_xyz": [
+        45,
+        15,
+        25
+      ],
+      "seed_snap_pc_xyz": [
+        -0.9749999999999996,
+        1.1249999999999996,
+        -0.37500000000000044
+      ],
+      "seed_snap_shell_voxels": 7,
+      "reachable_free_voxels": 90,
+      "door_cross_section_after_fill": {
+        "sample_cells": 110,
+        "free_after_fill": 90
+      },
+      "door_cross_section_after_clearance": {
+        "sample_cells": 110,
+        "free_after_clearance": 4,
+        "reachable_from_seed": 0
+      },
+      "p3_route": {
+        "sample_points": 169,
+        "free_after_fill": 169,
+        "free_after_clearance": 0,
+        "reachable_points": 0,
+        "reachable_fraction": 0.0,
+        "z_handling": "actorPath_z_plus_0.85m_capsule_center"
+      },
+      "final_output_grid_bounds_pc": {
+        "min": [
+          -3.0,
+          -0.6000000000000002,
+          -1.8000000000000003
+        ],
+        "max": [
+          1.2000000000000002,
+          3.5999999999999996,
+          1.1999999999999993
+        ]
+      },
+      "final_crop_blocks": [
+        [
+          4,
+          1,
+          8
+        ],
+        [
+          9,
+          8,
+          15
+        ]
+      ],
+      "final_output_occupied_voxels": 13894,
+      "elapsed_seconds": 0.465
+    },
+    {
+      "label": "R3b_radius_corrected_P3_seed",
+      "external_fill_radius_m": 1.6,
+      "half_extent_voxels": 11,
+      "seed_pc_xyz": [
+        -0.1,
+        0.85,
+        -0.6
+      ],
+      "seed_index_full_grid_xyz": [
+        63,
+        33,
+        36
+      ],
+      "seed_inside_full_grid": true,
+      "seed_reachable_from_outside_after_initial_dilation": false,
+      "external_boundary_reachable_voxels": 354486,
+      "fill_applied": true,
+      "fill_decision": "interior_seed_fill_exterior",
+      "newly_filled_voxels_before_crop": 556788,
+      "combined_occupied_voxels_before_crop": 573132,
+      "filled_grid_voxels": 128716,
+      "fill_grid_bounds_pc": {
+        "min": [
+          -7.8,
+          -1.2000000000000002,
+          -4.2
+        ],
+        "max": [
+          5.4,
+          3.5999999999999996,
+          4.199999999999999
+        ]
+      },
+      "fill_crop_blocks": [
+        [
+          3,
+          5,
+          3
+        ],
+        [
+          17,
+          13,
+          25
+        ]
+      ],
+      "carve_kernel": {
+        "horizontal_radius_m": 0.28,
+        "horizontal_half_extent_voxels": 2,
+        "vertical_height_m": 1.7,
+        "vertical_half_extent_voxels": 6
+      },
+      "carve_status": "seed_snapped_then_carved",
+      "seed_blocked_after_clearance_before_snap": true,
+      "seed_snap_local_xyz": [
+        49,
+        15,
+        25
+      ],
+      "seed_snap_pc_xyz": [
+        -0.375,
+        1.1249999999999996,
+        -0.37500000000000044
+      ],
+      "seed_snap_shell_voxels": 2,
+      "reachable_free_voxels": 90,
+      "door_cross_section_after_fill": {
+        "sample_cells": 110,
+        "free_after_fill": 90
+      },
+      "door_cross_section_after_clearance": {
+        "sample_cells": 110,
+        "free_after_clearance": 4,
+        "reachable_from_seed": 0
+      },
+      "p3_route": {
+        "sample_points": 169,
+        "free_after_fill": 169,
+        "free_after_clearance": 0,
+        "reachable_points": 0,
+        "reachable_fraction": 0.0,
+        "z_handling": "actorPath_z_plus_0.85m_capsule_center"
+      },
+      "final_output_grid_bounds_pc": {
+        "min": [
+          -3.0,
+          -0.6000000000000002,
+          -1.8000000000000003
+        ],
+        "max": [
+          1.2000000000000002,
+          3.5999999999999996,
+          1.1999999999999993
+        ]
+      },
+      "final_crop_blocks": [
+        [
+          4,
+          1,
+          8
+        ],
+        [
+          9,
+          8,
+          15
+        ]
+      ],
+      "final_output_occupied_voxels": 13894,
+      "elapsed_seconds": 0.436
+    },
+    {
+      "label": "candidate_0.15m_corrected_seed",
+      "external_fill_radius_m": 0.15,
+      "half_extent_voxels": 1,
+      "seed_pc_xyz": [
+        -0.1,
+        0.85,
+        -0.6
+      ],
+      "seed_index_full_grid_xyz": [
+        63,
+        33,
+        36
+      ],
+      "seed_inside_full_grid": true,
+      "seed_reachable_from_outside_after_initial_dilation": false,
+      "external_boundary_reachable_voxels": 548477,
+      "fill_applied": true,
+      "fill_decision": "interior_seed_fill_exterior",
+      "newly_filled_voxels_before_crop": 560268,
+      "combined_occupied_voxels_before_crop": 576612,
+      "filled_grid_voxels": 132196,
+      "fill_grid_bounds_pc": {
+        "min": [
+          -7.8,
+          -1.2000000000000002,
+          -4.2
+        ],
+        "max": [
+          5.4,
+          3.5999999999999996,
+          4.199999999999999
+        ]
+      },
+      "fill_crop_blocks": [
+        [
+          3,
+          5,
+          3
+        ],
+        [
+          17,
+          13,
+          25
+        ]
+      ],
+      "carve_kernel": {
+        "horizontal_radius_m": 0.28,
+        "horizontal_half_extent_voxels": 2,
+        "vertical_height_m": 1.7,
+        "vertical_half_extent_voxels": 6
+      },
+      "carve_status": "seed_snapped_then_carved",
+      "seed_blocked_after_clearance_before_snap": true,
+      "seed_snap_local_xyz": [
+        49,
+        15,
+        25
+      ],
+      "seed_snap_pc_xyz": [
+        -0.375,
+        1.1249999999999996,
+        -0.37500000000000044
+      ],
+      "seed_snap_shell_voxels": 2,
+      "reachable_free_voxels": 90,
+      "door_cross_section_after_fill": {
+        "sample_cells": 110,
+        "free_after_fill": 90
+      },
+      "door_cross_section_after_clearance": {
+        "sample_cells": 110,
+        "free_after_clearance": 4,
+        "reachable_from_seed": 0
+      },
+      "p3_route": {
+        "sample_points": 169,
+        "free_after_fill": 169,
+        "free_after_clearance": 0,
+        "reachable_points": 0,
+        "reachable_fraction": 0.0,
+        "z_handling": "actorPath_z_plus_0.85m_capsule_center"
+      },
+      "final_output_grid_bounds_pc": {
+        "min": [
+          -3.0,
+          -0.6000000000000002,
+          -1.8000000000000003
+        ],
+        "max": [
+          1.2000000000000002,
+          3.5999999999999996,
+          1.1999999999999993
+        ]
+      },
+      "final_crop_blocks": [
+        [
+          4,
+          1,
+          8
+        ],
+        [
+          9,
+          8,
+          15
+        ]
+      ],
+      "final_output_occupied_voxels": 13894,
+      "elapsed_seconds": 0.64
+    },
+    {
+      "label": "candidate_0.30m_corrected_seed",
+      "external_fill_radius_m": 0.3,
+      "half_extent_voxels": 2,
+      "seed_pc_xyz": [
+        -0.1,
+        0.85,
+        -0.6
+      ],
+      "seed_index_full_grid_xyz": [
+        63,
+        33,
+        36
+      ],
+      "seed_inside_full_grid": true,
+      "seed_reachable_from_outside_after_initial_dilation": false,
+      "external_boundary_reachable_voxels": 535258,
+      "fill_applied": true,
+      "fill_decision": "interior_seed_fill_exterior",
+      "newly_filled_voxels_before_crop": 559591,
+      "combined_occupied_voxels_before_crop": 575935,
+      "filled_grid_voxels": 131519,
+      "fill_grid_bounds_pc": {
+        "min": [
+          -7.8,
+          -1.2000000000000002,
+          -4.2
+        ],
+        "max": [
+          5.4,
+          3.5999999999999996,
+          4.199999999999999
+        ]
+      },
+      "fill_crop_blocks": [
+        [
+          3,
+          5,
+          3
+        ],
+        [
+          17,
+          13,
+          25
+        ]
+      ],
+      "carve_kernel": {
+        "horizontal_radius_m": 0.28,
+        "horizontal_half_extent_voxels": 2,
+        "vertical_height_m": 1.7,
+        "vertical_half_extent_voxels": 6
+      },
+      "carve_status": "seed_snapped_then_carved",
+      "seed_blocked_after_clearance_before_snap": true,
+      "seed_snap_local_xyz": [
+        49,
+        15,
+        25
+      ],
+      "seed_snap_pc_xyz": [
+        -0.375,
+        1.1249999999999996,
+        -0.37500000000000044
+      ],
+      "seed_snap_shell_voxels": 2,
+      "reachable_free_voxels": 90,
+      "door_cross_section_after_fill": {
+        "sample_cells": 110,
+        "free_after_fill": 90
+      },
+      "door_cross_section_after_clearance": {
+        "sample_cells": 110,
+        "free_after_clearance": 4,
+        "reachable_from_seed": 0
+      },
+      "p3_route": {
+        "sample_points": 169,
+        "free_after_fill": 169,
+        "free_after_clearance": 0,
+        "reachable_points": 0,
+        "reachable_fraction": 0.0,
+        "z_handling": "actorPath_z_plus_0.85m_capsule_center"
+      },
+      "final_output_grid_bounds_pc": {
+        "min": [
+          -3.0,
+          -0.6000000000000002,
+          -1.8000000000000003
+        ],
+        "max": [
+          1.2000000000000002,
+          3.5999999999999996,
+          1.1999999999999993
+        ]
+      },
+      "final_crop_blocks": [
+        [
+          4,
+          1,
+          8
+        ],
+        [
+          9,
+          8,
+          15
+        ]
+      ],
+      "final_output_occupied_voxels": 13894,
+      "elapsed_seconds": 0.648
+    },
+    {
+      "label": "candidate_0.45m_corrected_seed",
+      "external_fill_radius_m": 0.45,
+      "half_extent_voxels": 3,
+      "seed_pc_xyz": [
+        -0.1,
+        0.85,
+        -0.6
+      ],
+      "seed_index_full_grid_xyz": [
+        63,
+        33,
+        36
+      ],
+      "seed_inside_full_grid": true,
+      "seed_reachable_from_outside_after_initial_dilation": false,
+      "external_boundary_reachable_voxels": 520962,
+      "fill_applied": true,
+      "fill_decision": "interior_seed_fill_exterior",
+      "newly_filled_voxels_before_crop": 558909,
+      "combined_occupied_voxels_before_crop": 575253,
+      "filled_grid_voxels": 130837,
+      "fill_grid_bounds_pc": {
+        "min": [
+          -7.8,
+          -1.2000000000000002,
+          -4.2
+        ],
+        "max": [
+          5.4,
+          3.5999999999999996,
+          4.199999999999999
+        ]
+      },
+      "fill_crop_blocks": [
+        [
+          3,
+          5,
+          3
+        ],
+        [
+          17,
+          13,
+          25
+        ]
+      ],
+      "carve_kernel": {
+        "horizontal_radius_m": 0.28,
+        "horizontal_half_extent_voxels": 2,
+        "vertical_height_m": 1.7,
+        "vertical_half_extent_voxels": 6
+      },
+      "carve_status": "seed_snapped_then_carved",
+      "seed_blocked_after_clearance_before_snap": true,
+      "seed_snap_local_xyz": [
+        49,
+        15,
+        25
+      ],
+      "seed_snap_pc_xyz": [
+        -0.375,
+        1.1249999999999996,
+        -0.37500000000000044
+      ],
+      "seed_snap_shell_voxels": 2,
+      "reachable_free_voxels": 90,
+      "door_cross_section_after_fill": {
+        "sample_cells": 110,
+        "free_after_fill": 90
+      },
+      "door_cross_section_after_clearance": {
+        "sample_cells": 110,
+        "free_after_clearance": 4,
+        "reachable_from_seed": 0
+      },
+      "p3_route": {
+        "sample_points": 169,
+        "free_after_fill": 169,
+        "free_after_clearance": 0,
+        "reachable_points": 0,
+        "reachable_fraction": 0.0,
+        "z_handling": "actorPath_z_plus_0.85m_capsule_center"
+      },
+      "final_output_grid_bounds_pc": {
+        "min": [
+          -3.0,
+          -0.6000000000000002,
+          -1.8000000000000003
+        ],
+        "max": [
+          1.2000000000000002,
+          3.5999999999999996,
+          1.1999999999999993
+        ]
+      },
+      "final_crop_blocks": [
+        [
+          4,
+          1,
+          8
+        ],
+        [
+          9,
+          8,
+          15
+        ]
+      ],
+      "final_output_occupied_voxels": 13894,
+      "elapsed_seconds": 0.607
+    },
+    {
+      "label": "candidate_0.60m_corrected_seed",
+      "external_fill_radius_m": 0.6,
+      "half_extent_voxels": 4,
+      "seed_pc_xyz": [
+        -0.1,
+        0.85,
+        -0.6
+      ],
+      "seed_index_full_grid_xyz": [
+        63,
+        33,
+        36
+      ],
+      "seed_inside_full_grid": true,
+      "seed_reachable_from_outside_after_initial_dilation": false,
+      "external_boundary_reachable_voxels": 505474,
+      "fill_applied": true,
+      "fill_decision": "interior_seed_fill_exterior",
+      "newly_filled_voxels_before_crop": 558502,
+      "combined_occupied_voxels_before_crop": 574846,
+      "filled_grid_voxels": 130430,
+      "fill_grid_bounds_pc": {
+        "min": [
+          -7.8,
+          -1.2000000000000002,
+          -4.2
+        ],
+        "max": [
+          5.4,
+          3.5999999999999996,
+          4.199999999999999
+        ]
+      },
+      "fill_crop_blocks": [
+        [
+          3,
+          5,
+          3
+        ],
+        [
+          17,
+          13,
+          25
+        ]
+      ],
+      "carve_kernel": {
+        "horizontal_radius_m": 0.28,
+        "horizontal_half_extent_voxels": 2,
+        "vertical_height_m": 1.7,
+        "vertical_half_extent_voxels": 6
+      },
+      "carve_status": "seed_snapped_then_carved",
+      "seed_blocked_after_clearance_before_snap": true,
+      "seed_snap_local_xyz": [
+        49,
+        15,
+        25
+      ],
+      "seed_snap_pc_xyz": [
+        -0.375,
+        1.1249999999999996,
+        -0.37500000000000044
+      ],
+      "seed_snap_shell_voxels": 2,
+      "reachable_free_voxels": 90,
+      "door_cross_section_after_fill": {
+        "sample_cells": 110,
+        "free_after_fill": 90
+      },
+      "door_cross_section_after_clearance": {
+        "sample_cells": 110,
+        "free_after_clearance": 4,
+        "reachable_from_seed": 0
+      },
+      "p3_route": {
+        "sample_points": 169,
+        "free_after_fill": 169,
+        "free_after_clearance": 0,
+        "reachable_points": 0,
+        "reachable_fraction": 0.0,
+        "z_handling": "actorPath_z_plus_0.85m_capsule_center"
+      },
+      "final_output_grid_bounds_pc": {
+        "min": [
+          -3.0,
+          -0.6000000000000002,
+          -1.8000000000000003
+        ],
+        "max": [
+          1.2000000000000002,
+          3.5999999999999996,
+          1.1999999999999993
+        ]
+      },
+      "final_crop_blocks": [
+        [
+          4,
+          1,
+          8
+        ],
+        [
+          9,
+          8,
+          15
+        ]
+      ],
+      "final_output_occupied_voxels": 13894,
+      "elapsed_seconds": 0.648
+    }
+  ],
+  "reference_r3b_output_grid_bounds_pc": {
+    "min": [
+      -3.0,
+      -0.6,
+      -1.8
+    ],
+    "max": [
+      1.2,
+      3.6,
+      1.2
+    ]
+  },
+  "elapsed_seconds_total": 3.612,
+  "limitations": [
+    "CPU voxelizer uses the exact Gaussian extinction formula and 3-sigma AABB, but its candidate Gaussian order differs from the GPU BVH order; voxels near opacity cutoff may differ.",
+    "The 3D grid is rebuilt from the original 500k PLY because the original transient GPU occupancy grid was not persisted.",
+    "The R3a 2D footprint map is an independent projection algorithm; projection overlap is a sanity check, not a GPU parity test.",
+    "Door sampling uses the P3 automatic door plane and a 1.70m vertical human-clearance band; semantic truth for other openings is still unknown."
+  ]
+}

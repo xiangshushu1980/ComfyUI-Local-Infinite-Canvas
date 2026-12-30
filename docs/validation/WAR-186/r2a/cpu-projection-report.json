@@ -1,0 +1,19 @@
+{
+  "width": 2048,
+  "height": 1024,
+  "source_width": 1536,
+  "source_height": 1024,
+  "assumed_horizontal_fov_deg": 75.0,
+  "assumed_pitch_deg": 0,
+  "yaw_zero": "ERP center, positive toward right",
+  "mask_white": "unknown",
+  "green_rgb": [
+    0,
+    255,
+    0
+  ],
+  "known_fraction": 0.05873680114746094,
+  "interior_roundtrip_mae_rgb_0_255": 2.8549009233499008,
+  "left_right_edge_unknown": true,
+  "note": "CPU geometry/resampling check only; unknown FOV, not upstream workflow equivalence or GPU validation"
+}

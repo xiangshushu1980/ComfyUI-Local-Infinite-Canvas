@@ -1,0 +1,92 @@
+{
+  "status": "SAME_CAMERA_COMPARISON_PASS",
+  "sourceBlend": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-101\\da3-yolo-modelscope-segmentation-20261120\\yolo11m-seg\\da3-mapping\\WAR101_YOLO11m_DA3_instances_visible_only.blend",
+  "sourceBlendSHA256": "0f5975b2aa15864981a306d6651f2358722baaef2efd8c7fb51a9b2e3c00cc24",
+  "camera": "CAM_SIDE_GEOMETRY_AUDIT",
+  "projection": "ORTHO",
+  "cameraLocation": [
+    1.4389727115631104,
+    -0.5000596642494202,
+    0.8423364162445068
+  ],
+  "cameraEuler": [
+    1.1412434577941895,
+    2.7916140510342302e-08,
+    0.7994817495346069
+  ],
+  "orthoScale": 1.8313713073730469,
+  "sameCameraForAllThree": true,
+  "renderings": {
+    "01_all_DA3_original": {
+      "filename": "01_all_DA3_original_v2.png",
+      "bytes": 884110,
+      "triangles": 257148,
+      "sha256": "dd173688c030d4eeab43f7c25197e8aa364c04743019f044885b7c9d00a75769"
+    },
+    "02_YOLO_exact_unreduced": {
+      "filename": "02_YOLO_exact_unreduced_v2.png",
+      "bytes": 750465,
+      "triangles": 96862,
+      "sha256": "115fff4fbb2728ec7595e335c174029866cfe29630f779e20d6fddc9cee39043"
+    },
+    "03_YOLO_decimated_75pct": {
+      "filename": "03_YOLO_decimated_75pct_v2.png",
+      "bytes": 747880,
+      "triangles": 24213,
+      "sha256": "5f795f1c2958fbc244848e2c1212b52fe6f30b0b1fd81237e73505f4c9b06c17"
+    }
+  },
+  "geometry": {
+    "sourceTriangles": 257148,
+    "yoloExactTriangles": 96862,
+    "yoloDecimatedTriangles": 24213,
+    "exactSourceGeometryIsUnmodifiedSubset": true,
+    "note": "Original DA3 shows ALL visible surface including unassigned walls/floor. EXACT is 96,862 selected source triangles, not changed geometrically. Decimated is 75% reduced copy; visual comparison same camera.",
+    "perObject": [
+      {
+        "part": "INSTANCE_01_CHAIR_YOLO_MASK",
+        "exactTriangles": 25358,
+        "decimatedTriangles": 6338,
+        "faceCentroidSampleCount": 3623,
+        "exactToDecimatedNearestMeanRelativeUnits": 6.390496663791804e-05,
+        "exactToDecimatedNearestP95RelativeUnits": 0.00017793491133488715,
+        "exactToDecimatedNearestMaxRelativeUnits": 0.0004374224226921797
+      },
+      {
+        "part": "INSTANCE_02_CHAIR_YOLO_MASK",
+        "exactTriangles": 18596,
+        "decimatedTriangles": 4649,
+        "faceCentroidSampleCount": 3720,
+        "exactToDecimatedNearestMeanRelativeUnits": 6.653534103304284e-05,
+        "exactToDecimatedNearestP95RelativeUnits": 0.00018269936845172197,
+        "exactToDecimatedNearestMaxRelativeUnits": 0.0005429154261946678
+      },
+      {
+        "part": "INSTANCE_03_TABLE_YOLO_MASK",
+        "exactTriangles": 49453,
+        "decimatedTriangles": 12363,
+        "faceCentroidSampleCount": 3533,
+        "exactToDecimatedNearestMeanRelativeUnits": 2.6856401338564296e-05,
+        "exactToDecimatedNearestP95RelativeUnits": 7.484015077352524e-05,
+        "exactToDecimatedNearestMaxRelativeUnits": 0.00016293051885440946
+      },
+      {
+        "part": "INSTANCE_04_CHAIR_YOLO_MASK",
+        "exactTriangles": 3455,
+        "decimatedTriangles": 863,
+        "faceCentroidSampleCount": 3455,
+        "exactToDecimatedNearestMeanRelativeUnits": 0.00018433764280651924,
+        "exactToDecimatedNearestP95RelativeUnits": 0.0005038399249315262,
+        "exactToDecimatedNearestMaxRelativeUnits": 0.0017265859059989452
+      }
+    ]
+  },
+  "limitations": [
+    "No image-derived ground truth 3D geometry; cannot measure metric real-world accuracy",
+    "Single-view DA3 geometry has no evidence for occluded backsides; source 3D flaws cannot be fixed by disabling decimation",
+    "Original frame contains unassigned surface while EXACT/DECIMATED show selected three chairs and table only"
+  ],
+  "auditBlend": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-101\\da3-yolo-mesh-samecamera-audit-20261120\\WAR101_S8_synchronized_view_audit.blend",
+  "auditBlendSHA256": "2766d1f47c5af6d3ac6ab34d077daa536c9559b2935591db999c635e620da3c9",
+  "elapsedSeconds": 1.6
+}

@@ -1,0 +1,76 @@
+{
+  "kind": "S15a real Blender CPU render vs independent perspective-correct NumPy triangle depth buffer",
+  "pixel_size": [
+    320,
+    240
+  ],
+  "anti_alias": "threshold Blender RGB mask resized BOX; depth per pixel center",
+  "results": [
+    {
+      "case": "ref_occluded_blender_cycles_cpu.png",
+      "shape": "slats",
+      "yaw": 25,
+      "triangle_depth_correct": true,
+      "red_iou": 0.957345971563981,
+      "blue_iou": 0.9957706766917294,
+      "ref_red_pixels": 2108,
+      "pred_red_pixels": 2022,
+      "ref_blue_pixels": 2125,
+      "pred_blue_pixels": 2122
+    },
+    {
+      "case": "ref_clear_blender_cycles_cpu.png",
+      "shape": "slats",
+      "yaw": 25,
+      "triangle_depth_correct": true,
+      "red_iou": 0.9588594704684318,
+      "blue_iou": null,
+      "ref_red_pixels": 2451,
+      "pred_red_pixels": 2358,
+      "ref_blue_pixels": 0,
+      "pred_blue_pixels": 0
+    },
+    {
+      "case": "ref_side_blender_cycles_cpu.png",
+      "shape": "slats",
+      "yaw": 25,
+      "triangle_depth_correct": true,
+      "red_iou": 0.9220125786163522,
+      "blue_iou": 0.9824399260628466,
+      "ref_red_pixels": 786,
+      "pred_red_pixels": 742,
+      "ref_blue_pixels": 1076,
+      "pred_blue_pixels": 1069
+    },
+    {
+      "case": "ref_negative_yaw_blender_cycles_cpu.png",
+      "shape": "slats",
+      "yaw": -35,
+      "triangle_depth_correct": true,
+      "red_iou": 0.966765873015873,
+      "blue_iou": 0.9957706766917294,
+      "ref_red_pixels": 2011,
+      "pred_red_pixels": 1954,
+      "ref_blue_pixels": 2125,
+      "pred_blue_pixels": 2122
+    },
+    {
+      "case": "ref_panel_gt_blender_cycles_cpu.png",
+      "shape": "panel",
+      "yaw": 25,
+      "triangle_depth_correct": true,
+      "red_iou": 0.971604938271605,
+      "blue_iou": 0.9957706766917294,
+      "ref_red_pixels": 2430,
+      "pred_red_pixels": 2361,
+      "ref_blue_pixels": 2125,
+      "pred_blue_pixels": 2122
+    }
+  ],
+  "elapsed_cpu_s": 0.247,
+  "caveats": [
+    "Masks are low-resolution and sRGB color-thresholded (not true Blender Object IDs)",
+    "CPU z-buffer covers chair and table but not floor or arbitrary scene props",
+    "No inference of real image geometry; all metrics on synthesized Blender mesh GT"
+  ]
+}

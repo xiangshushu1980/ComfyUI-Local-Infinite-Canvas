@@ -1,0 +1,31 @@
+{
+  "case": "B1-011",
+  "condition": "image1+RGB circle/no separate mask",
+  "source": "/home/sean/projects/canvas-lab/docs/validation/WAR-102/experiment-b1-011-text-edit/marked-target.png",
+  "source_sha256": "75e71efb1b0e32fe825336e5aac9ad893b75becec314c36568baacaa342c501d",
+  "baseline_workflow": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-011-living-props/run_P_96111941/workflow.json",
+  "model": {
+    "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+    "weight_dtype": "default"
+  },
+  "seed": 10201101,
+  "prompt": "Edit the region inside the red ellipse in <image1> only. Do not keep the red ellipse in the output. In this existing photorealistic living-room scene, place the same television remote control so that it is partly UNDER the magazine on the coffee table. The magazine visibly overlaps and occludes the middle portion of the remote, with just one end of the remote protruding from beneath the magazine. Keep exactly one remote and one magazine. Preserve the exact furniture layout, architecture, camera viewpoint, photorealistic style, lighting, other tabletop items and all non-target regions. Do not add text, arrows, overlays or new objects.",
+  "started_utc": "2026-11-20T08:29:38Z",
+  "uploaded_input": {
+    "name": "war102_b1_011_marked.png",
+    "subfolder": "",
+    "type": "input",
+    "asset": {
+      "id": "d7872c4b-b8d1-491e-b800-2118d7b5a902",
+      "name": "war102_b1_011_marked.png",
+      "asset_hash": "blake3:3d03d8c268cdec84dcb8fecd6b67ef0303b98600d7855855cfccbc30a0137aec",
+      "size": 721970,
+      "mime_type": "image/png",
+      "tags": [
+        "input",
+        "uploaded"
+      ],
+      "preview_url": "/api/view?type=input&filename=war102_b1_011_marked.png"
+    }
+  }
+}

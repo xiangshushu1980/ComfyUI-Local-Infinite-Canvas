@@ -1,0 +1,5 @@
+Server cwd packages/server:
+node --import tsx --test --test-concurrency=2 src/models/{archive-maintenance,director-e1c,director-text,professional-activity,professional-chat-fork,professional-usage,professional-work-context,project-deletion,script-stage-host}.test.ts src/server/{http-local-origin,mcp-routing}.test.ts
+Director cwd packages/ai-director:
+node --import tsx --test --test-concurrency=2 src/director-domain/{business-recovery,director-loop-lock,revision-store,task-store}.test.ts src/director-service/{operator-http,personal-canvas-pool,professional-text,runtime}.test.ts
+Both use private temporary HOME/TMPDIR/XDG dirs, controlled HTTP fixtures, no production launcher, GPU or model endpoint.

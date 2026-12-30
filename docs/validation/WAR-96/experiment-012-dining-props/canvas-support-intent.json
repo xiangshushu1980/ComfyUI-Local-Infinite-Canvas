@@ -1,0 +1,11 @@
+{
+  "experimentNo": 12,
+  "stage": "support",
+  "startedAtUtc": "2026-11-19T14:15:31.867841+00:00",
+  "nodeIds": [
+    "war96-012-support-correction"
+  ],
+  "oldNodeCount": 145,
+  "oldEdgeCount": 68,
+  "opsCount": 3
+}

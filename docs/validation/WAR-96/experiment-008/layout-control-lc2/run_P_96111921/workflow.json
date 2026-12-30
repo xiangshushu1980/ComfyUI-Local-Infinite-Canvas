@@ -1,0 +1,108 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "device": "default",
+      "type": "qwen_image"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "QwenImage21Cache",
+    "inputs": {
+      "device": "auto",
+      "dtype": "default",
+      "model": [
+        "1",
+        0
+      ]
+    }
+  },
+  "5": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "negative_prompt": "duplicate doors, back-wall door, doorway behind desk, same-wall table and door, second table, extra keys, no visible key, missing key, people, mannequin, character, prop crowding, cluttered entry, impossible scale, stylized 3D blocks, CAD, grey boxes, white model, flat-shaded surfaces, blueprints, labels, arrows, annotations, text, floor plan, bird's eye, split screen, collage, floating objects, fisheye, watermark",
+      "prompt": "A single photorealistic cinematic wide interior photograph of a compact, well-proportioned small meeting room, empty of people. Eye-level camera from a room corner, showing the back and right-hand walls so the room volume and one open doorway on the right-hand wall are clearly understandable. One meeting table is placed centrally. Exactly four separate chairs are arranged functionally around it, oriented toward the table. Keep enough open floor near the doorway and around the table for a person to enter, walk through, pull out a chair, stand, and for camera shot/reverse-shot positions without obstacles. Furniture must fit the room naturally with believable relative proportions, neither cramped nor oversized. Put exactly one red coffee mug and one pen on the tabletop. Coherent perspective and realistic architecture, quiet visually appealing office atmosphere. Allow free artistic choices of furniture design, shapes, materials, colors, lighting and understated decor. Prioritize spatial clarity, a walkable circulation path and plausible human/camera blocking over ornamental detail. No people, no other table, no second door, no additional mug or pen, no text or annotations, no floorplan inset, no diagrams, no white model, no dollhouse cutaway, no CGI mockup.",
+      "resolution": 1024,
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "batch_size": 1,
+      "height": 576,
+      "width": 1024
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "cfg": 1.0,
+      "denoise": 1.0,
+      "latent_image": [
+        "6",
+        0
+      ],
+      "model": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        1
+      ],
+      "positive": [
+        "5",
+        0
+      ],
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "seed": 96111921,
+      "steps": 8
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "WAR96_008_LC2_P_96111921_20261119/5c2c7306de8e",
+      "images": [
+        "8",
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "status": "H3_HISTORY_SUCCESS",
+  "at": "2026-11-22T15:04:08+0800",
+  "variant": "C_cyberpunk",
+  "promptId": "caf668d0-d99c-4bbb-8fc3-f5c8a2712f1a",
+  "elapsedSeconds": 286.6,
+  "video": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/studio11-strong-edit-20261122/C_cyberpunk/C_cyberpunk_H3.mp4",
+  "videoSHA256": "c855ee6c568455d8e0b7d37a76b4ec88177857f0f5fc9ab5e99d3e77f8f90d25",
+  "comfyOriginal": "/home/sean/projects/ComfyUI/output/WAR-105/Studio11-STRONG-C_cyberpunk/Studio11_STRONG_C_cyberpunk_seed34001_00001_.mp4",
+  "sourceSHA256": "b440f6d74a4c19251bb2c24fa09feb7af89037bff44a15a26ee05599d081e6f2"
+}

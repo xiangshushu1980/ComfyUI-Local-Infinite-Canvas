@@ -1,0 +1,51 @@
+{
+  "startedUtc": "2026-11-22T10:52:46.314973+00:00",
+  "blender": "5.3.0",
+  "source": "I:\\BlenderAssets\\Incoming\\WAR116-camera-p0-20261122\\WAR116_Studio11_AutoCamOrbit75_141f.blend",
+  "frame": 71,
+  "status": "RENDER_PASS",
+  "output": "I:\\BlenderAssets\\Incoming\\WAR116-camera-p0-20261122\\cycles32-benchmark-20261122\\cycles_f0071_32s_optix.png",
+  "original": {
+    "renderEngine": "BLENDER_EEVEE",
+    "cyclesSamples": 4096,
+    "cyclesDevice": "CPU",
+    "resolution": [
+      960,
+      540,
+      100
+    ]
+  },
+  "originalPrefsCyclesDevice": "OPTIX",
+  "cyclesDevices": [
+    {
+      "name": "NVIDIA GeForce RTX 4090",
+      "type": "CUDA",
+      "use": true
+    },
+    {
+      "name": "AMD Ryzen 9 5950X 16-Core Processor",
+      "type": "CPU",
+      "use": false
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4090",
+      "type": "OPTIX",
+      "use": true
+    }
+  ],
+  "engine": "CYCLES",
+  "cyclesDevice": "GPU",
+  "samples": 32,
+  "denoising": true,
+  "resolution": [
+    960,
+    540
+  ],
+  "fps": 24,
+  "setupSeconds": 2.204,
+  "renderSeconds": 3.423,
+  "totalSeconds": 5.627,
+  "pngBytes": 680085,
+  "outputSha256": "45d002c8797e3e056ff8b5407dd6749c6ae4a73c7ddb553a9ee173438f6ebf63",
+  "finishedUtc": "2026-11-22T10:52:51.953806+00:00"
+}

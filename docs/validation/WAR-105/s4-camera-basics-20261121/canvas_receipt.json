@@ -1,0 +1,29 @@
+{
+  "status": "PUBLISHED_AND_READ_BACK",
+  "projectId": "coD6mFizSohl4Bl0sx_mm",
+  "beforeNodes": 58,
+  "afterNodes": 68,
+  "beforeEdges": 51,
+  "afterEdges": 60,
+  "videoNodes": 4,
+  "filmstripNodes": 4,
+  "markdownNodes": 2,
+  "elapsedSeconds": 1.24,
+  "viewport": {
+    "x": -21180,
+    "y": 100,
+    "k": 0.36
+  },
+  "ids": {
+    "header": "war105-s4-20261121-header",
+    "summary": "war105-s4-20261121-summary",
+    "A_push_video": "war105-s4-20261121-A_push-video",
+    "A_push_film": "war105-s4-20261121-A_push-filmstrip",
+    "B_pull_video": "war105-s4-20261121-B_pull-video",
+    "B_pull_film": "war105-s4-20261121-B_pull-filmstrip",
+    "C_pan_video": "war105-s4-20261121-C_pan-video",
+    "C_pan_film": "war105-s4-20261121-C_pan-filmstrip",
+    "D_truck_video": "war105-s4-20261121-D_truck-video",
+    "D_truck_film": "war105-s4-20261121-D_truck-filmstrip"
+  }
+}

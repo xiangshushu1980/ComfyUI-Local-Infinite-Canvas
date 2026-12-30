@@ -1,0 +1,117 @@
+{
+  "url": "http://127.0.0.1:3000/canvas",
+  "title": "无界工作台",
+  "body": "无界工作台\n我的画布\n生图工作台\n视频创作台\n提示词库\n我的资产\n配置\n中\n切换到浅色主题\nv0.24.3\n\n画布库\n\n无限画布\n导入画布\n新建画布\n还没有画布\n\n新建一个画布后，就可以独立保存节点、连线和画布外观。\n\n新建画布\n连接本地 Agent\n按使用场景选择一种连接方式。\n方式一：在 Codex 中使用插件\n在 Codex app 安装 Infinite Canvas 插件后，通过插件启动画布，插件会自动启动本地 Agent 并带上连接信息。\nCodex 插件提醒\n只有安装 Codex 插件或手动添加 MCP 后，工具列表才会进入 Codex 上下文并增加 token 消耗；仅运行 npx -y @basketikun/canvas-agent@latest 启动本地 Agent 不会安装 MCP。\n移除插件\ncodex plugin remove infinite-canvas\n移除手动 MCP\ncodex mcp remove infinite-canvas\n方式二：直接运行 Agent\n不使用 Codex 插件时，在终端运行下面命令，再回到网页里连接或手动填入 Local URL 和 Connect token。\nnpx -y @basketikun/canvas-agent@latest\n网页连接\n未连接\n默认自动读取 Local URL 和 Connect token，失败时再手动填写。\n连接\n本地地址\nLocal URL\n连接 Token\nConnect token",
+  "buttons": [
+    {
+      "text": "",
+      "title": "导航菜单",
+      "aria": "打开导航菜单"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "打开 Agent"
+    },
+    {
+      "text": "",
+      "title": "配置",
+      "aria": "配置"
+    },
+    {
+      "text": "中",
+      "title": "",
+      "aria": "切换到 English"
+    },
+    {
+      "text": "切换到浅色主题",
+      "title": "切换到浅色主题",
+      "aria": "切换到浅色主题"
+    },
+    {
+      "text": "v0.24.3",
+      "title": "查看版本更新",
+      "aria": null
+    },
+    {
+      "text": "导入画布",
+      "title": "",
+      "aria": null
+    },
+    {
+      "text": "新建画布",
+      "title": "",
+      "aria": null
+    },
+    {
+      "text": "新建画布",
+      "title": "",
+      "aria": null
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "调整右侧面板宽度"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "连接设置，当前未连接"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "对话"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "历史"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "技能"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "MCP"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "日志"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "新对话"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "收起 Agent 面板"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": null
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": null
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": null
+    },
+    {
+      "text": "连接",
+      "title": "",
+      "aria": null
+    }
+  ]
+}

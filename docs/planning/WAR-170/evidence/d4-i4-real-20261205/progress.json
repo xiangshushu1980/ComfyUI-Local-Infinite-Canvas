@@ -1,0 +1,263 @@
+{
+  "head": "a1cb02f54f03c47622aae3e0492c57bab5b6fefe",
+  "testOnly": true,
+  "cases": {
+    "T3": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 53248,
+        "outputTokens": 2408,
+        "totalTokens": 55656,
+        "cacheReadTokens": 5504
+      },
+      "elapsedMs": 54711,
+      "latest": "N@6",
+      "entries": [
+        {
+          "ref": "CP-1@1",
+          "title": "SC4情感方案A｜以动作承接旧约",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-2@1",
+          "title": "SC4情感方案B｜用日常习惯留下缺席",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-3@1",
+          "title": "SC4情感方案C｜让微笑带一点迟疑",
+          "kind": "document"
+        },
+        {
+          "ref": "WK-1@1",
+          "title": "SC4情感方案比较",
+          "kind": "document"
+        }
+      ],
+      "decisions": 0
+    },
+    "T4a": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 50714,
+        "outputTokens": 749,
+        "totalTokens": 51463,
+        "cacheReadTokens": 9344
+      },
+      "elapsedMs": 22174,
+      "latest": "N@6",
+      "entries": [
+        {
+          "ref": "CP-1@1",
+          "title": "SC4情感方案A｜以动作承接旧约",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-2@1",
+          "title": "SC4情感方案B｜用日常习惯留下缺席",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-3@1",
+          "title": "SC4情感方案C｜让微笑带一点迟疑",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-4@1",
+          "title": "SC4情感方案D｜日常留位与迟疑微笑",
+          "kind": "document"
+        },
+        {
+          "ref": "WK-1@1",
+          "title": "SC4情感方案比较",
+          "kind": "document"
+        }
+      ],
+      "decisions": 0
+    },
+    "T4b": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 61400,
+        "outputTokens": 1854,
+        "totalTokens": 63254,
+        "cacheReadTokens": 35456
+      },
+      "elapsedMs": 47591,
+      "latest": "N@6",
+      "entries": [
+        {
+          "ref": "CP-1@1",
+          "title": "SC4情感方案A｜以动作承接旧约",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-2@1",
+          "title": "SC4情感方案B｜用日常习惯留下缺席",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-3@1",
+          "title": "SC4情感方案C｜让微笑带一点迟疑",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-4@1",
+          "title": "SC4情感方案D｜日常留位与迟疑微笑",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-4@2",
+          "title": "SC4情感方案D｜日常留位与迟疑微笑（细化）",
+          "kind": "document"
+        },
+        {
+          "ref": "WK-1@1",
+          "title": "SC4情感方案比较",
+          "kind": "document"
+        }
+      ],
+      "decisions": 0
+    },
+    "T4-side": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 31887,
+        "outputTokens": 401,
+        "totalTokens": 32288,
+        "cacheReadTokens": 0
+      },
+      "elapsedMs": 12082,
+      "latest": "N@6",
+      "entries": [
+        {
+          "ref": "CP-1@1",
+          "title": "SC4情感方案A｜以动作承接旧约",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-2@1",
+          "title": "SC4情感方案B｜用日常习惯留下缺席",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-3@1",
+          "title": "SC4情感方案C｜让微笑带一点迟疑",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-4@1",
+          "title": "SC4情感方案D｜日常留位与迟疑微笑",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-4@2",
+          "title": "SC4情感方案D｜日常留位与迟疑微笑（细化）",
+          "kind": "document"
+        },
+        {
+          "ref": "WK-1@1",
+          "title": "SC4情感方案比较",
+          "kind": "document"
+        }
+      ],
+      "decisions": 0
+    },
+    "T5-preference": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 17265,
+        "outputTokens": 127,
+        "totalTokens": 17392,
+        "cacheReadTokens": 16000
+      },
+      "elapsedMs": 5074,
+      "latest": "N@6",
+      "entries": [
+        {
+          "ref": "CP-1@1",
+          "title": "SC4情感方案A｜以动作承接旧约",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-2@1",
+          "title": "SC4情感方案B｜用日常习惯留下缺席",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-3@1",
+          "title": "SC4情感方案C｜让微笑带一点迟疑",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-4@1",
+          "title": "SC4情感方案D｜日常留位与迟疑微笑",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-4@2",
+          "title": "SC4情感方案D｜日常留位与迟疑微笑（细化）",
+          "kind": "document"
+        },
+        {
+          "ref": "WK-1@1",
+          "title": "SC4情感方案比较",
+          "kind": "document"
+        }
+      ],
+      "decisions": 0
+    },
+    "T5-adopt": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 58675,
+        "outputTokens": 667,
+        "totalTokens": 59342,
+        "cacheReadTokens": 34176
+      },
+      "elapsedMs": 19151,
+      "latest": "N@7",
+      "entries": [
+        {
+          "ref": "CP-1@1",
+          "title": "SC4情感方案A｜以动作承接旧约",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-2@1",
+          "title": "SC4情感方案B｜用日常习惯留下缺席",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-3@1",
+          "title": "SC4情感方案C｜让微笑带一点迟疑",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-4@1",
+          "title": "SC4情感方案D｜日常留位与迟疑微笑",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-4@2",
+          "title": "SC4情感方案D｜日常留位与迟疑微笑（细化）",
+          "kind": "document"
+        },
+        {
+          "ref": "WK-1@1",
+          "title": "SC4情感方案比较",
+          "kind": "document"
+        }
+      ],
+      "decisions": 1
+    }
+  },
+  "pageErrors": [],
+  "before": {
+    "sourceSha": "17d3cf19182393a1a827b6120c8264a49f4919912c44ee3cac56f62a9344a465",
+    "knowledge": "N@6",
+    "knowledgeSha": "620b40ea9a5ad9e89a4b3c12056a7897a7b99a266dfe84c408e0347bffef4686"
+  },
+  "model": "gpt-6-luna",
+  "sourcePreserved": true
+}

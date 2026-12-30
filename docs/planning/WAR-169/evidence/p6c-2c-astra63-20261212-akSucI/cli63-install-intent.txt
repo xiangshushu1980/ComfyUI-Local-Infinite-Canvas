@@ -1,0 +1,1 @@
+Official Help Center minimum CLI 0.177.1; side-by-side install only, no global changes

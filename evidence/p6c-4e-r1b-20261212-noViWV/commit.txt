@@ -1,0 +1,16 @@
+commit 5cf5d1f11865db454d86a163baa55b587bae478a
+Author:     shushu <xiangshushu@hotmail.com>
+AuthorDate: Sat Dec 12 22:41:15 2026 +0800
+Commit:     shushu <xiangshushu@hotmail.com>
+CommitDate: Sat Dec 12 22:41:15 2026 +0800
+
+    fix(storage): recover professional conversation replacements atomically
+
+ packages/server/src/models/director-e1c.test.ts    |  55 +++++-
+ packages/server/src/models/director-text.ts        |  74 ++++++--
+ .../src/models/professional-replacement.test.ts    | 211 +++++++++++++++++++++
+ packages/server/src/storage/fs-storage.ts          | 135 ++++++++++++-
+ .../server/src/storage/professional-replacement.ts |  57 ++++++
+ packages/server/src/storage/records.ts             |  19 +-
+ .../src/lib/agent/professional-routing.ts          |   1 +
+ 7 files changed, 523 insertions(+), 29 deletions(-)

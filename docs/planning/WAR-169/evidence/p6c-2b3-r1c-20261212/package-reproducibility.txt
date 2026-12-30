@@ -1,0 +1,1 @@
+Two isolated fixed-commit builds: byte-identical bundle and package checksums

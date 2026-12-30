@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-21T16:52:02.378089+00:00",
+  "leaseAbsentAfterRelease": true,
+  "lease_id": "fafe81ba-e64e-4823-9ccc-f4caf2ac50d2",
+  "owner": "canvas-lab-chatgpt-dcr-WAR-108-V3-IMAGE-GUIDED-FLOWER",
+  "queue": {
+    "pending": 0,
+    "running": 0
+  },
+  "releaseOutput": "租约 fafe81ba-e64e-4823-9ccc-f4caf2ac50d2 已释放（2026-11-21T16:52:02.303558887Z）\n"
+}

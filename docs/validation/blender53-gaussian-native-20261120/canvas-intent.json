@@ -1,0 +1,16 @@
+{
+  "status": "before_publish",
+  "expectedProject": "coD6mFizSohl4Bl0sx_mm",
+  "beforeNodes": 42,
+  "beforeConnections": 38,
+  "newIds": {
+    "header": "war104-20261120-blender53-gs-header",
+    "camera1": "war104-20261120-blender53-gs-yard-original",
+    "camera2": "war104-20261120-blender53-gs-yard-side",
+    "summary": "war104-20261120-blender53-gs-summary"
+  },
+  "sourceSHA": [
+    "9930e1c2dc139bc4bdd7b6a498e4ba89cebe93638c4fe5e23188d31b81dd4a3c",
+    "dbb52fc73da164a90a18c24a08987f366f24dd00e77fe9f8cde71dd66bc877c4"
+  ]
+}

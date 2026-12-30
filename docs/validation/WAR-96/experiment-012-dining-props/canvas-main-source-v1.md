@@ -1,0 +1,9 @@
+# 012 · WAR-96 / 餐厅 / 多个相似小道具与方向
+
+## S0–S1 · 冻结 Prompt 与真实 Qwen 图
+- 模型: Qwen Image 2.1 Turbo INT8，seed 96111942，1024×576 / 8 steps，纯文本无参考图。
+- 原图 SHA256: 88ebcc6388fd08253058fb8f31d772df36a14914857b39addc4fe55b11f6fb28。
+- Qwen UTC: 2026-11-19T13:49:52.664450+00:00 → 2026-11-19T13:49:56.063936+00:00，总墙钟 3400 ms（非 GPU-only）。
+- **图像合规：部分通过，但存在冲突**；图像关键身份可辨，失败不抹去。
+- exactly four chairs not independently supported by pixels: three visible; one possibly off-frame/occluded
+- 初步白模尺寸为 Agent 假设，既非 Qwen 像素真值也非 DA3 米制重建；导演视觉批准待审。

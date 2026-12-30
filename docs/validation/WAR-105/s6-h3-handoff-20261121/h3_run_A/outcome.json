@@ -1,0 +1,17 @@
+{
+  "status": "SUCCESS_HISTORY",
+  "promptId": "aabfc84f-9439-41d7-9391-82c7fbf3bdd1",
+  "outputs": [
+    {
+      "node": "15",
+      "name": "A_20261121_seed34001_00001_.mp4",
+      "path": "/home/sean/projects/ComfyUI/output/WAR-105/S6/A_20261121_seed34001_00001_.mp4",
+      "size": 3835807,
+      "SHA256": "102e001184cc4e1fa1b003d527c51605b0d5503b790217e2ceb098dfa768cb5c"
+    }
+  ],
+  "elapsedSeconds": 88.0,
+  "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+  "seed": 34001,
+  "steps": 8
+}

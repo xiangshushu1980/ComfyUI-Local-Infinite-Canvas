@@ -1,0 +1,5035 @@
+{
+  "discoveredAt": "2026-11-30T15:27:48.037121809Z",
+  "leases": {},
+  "metricsAgeMs": 0,
+  "metricsCapturedAt": "2026-11-30T15:27:48.036504889Z",
+  "observations": [
+    {
+      "capturedAt": "2026-08-27T14:45:17.136Z",
+      "id": "bc6d075f-b1f0-4c2c-af45-cf6a32c0c1c4",
+      "jobId": "demo",
+      "metrics": {
+        "durationMs": 120000,
+        "peakVramMb": 8192
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-08-28T15:49:25.405Z",
+      "id": "5786df30-96c7-4ac9-9973-0b9141077748",
+      "jobId": "T-fund-video-analysis-01-21k",
+      "metrics": {
+        "kvCacheTokens": 22079,
+        "maxModelLen": 21504,
+        "peakVramMb": 23579,
+        "result": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-08-28T16:06:23.301Z",
+      "id": "31f078c8-a804-46cb-8e75-69e9d0b7a18d",
+      "jobId": "T-fund-video-analysis-01-maxctx",
+      "metrics": {
+        "currentUsedMiB": 23581,
+        "freeMiB": 558,
+        "gpuMemoryUtilization": 0.93,
+        "kvCacheTokens": 22080,
+        "maxModelLen": 22080,
+        "result": "real_request_pass"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-08-29T02:59:42.708Z",
+      "id": "a02a9cc0-6ca7-4adc-b309-b02ba4929639",
+      "jobId": "T-fund-video-analysis-01",
+      "metrics": {
+        "contractBreaches": 0,
+        "fp8": true,
+        "maxModelLen": 40000,
+        "status": "complete",
+        "videos": 23
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-01T17:11:11.705Z",
+      "id": "7517a4a3-6b62-44a1-8a6c-ab498b5964f6",
+      "jobId": "T-comfy-ops-28-fl2va-external-audio",
+      "metrics": {
+        "audio": "hk_a_30s.wav",
+        "frames": 244,
+        "mode": "NativeAudioLock",
+        "peakVramGb": 22.2,
+        "resolution": "768x448",
+        "seconds": 306,
+        "systemUsedGb": 47.3
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-01T17:45:30.928Z",
+      "id": "fcd05ebd-703b-4eab-9858-bde91daf2fad",
+      "jobId": "T-comfy-ops-28-fl2va-mc-audio",
+      "metrics": {
+        "audio": "hk_a_30s.wav",
+        "frames": 124,
+        "mode": "NativeAudioLock+MC",
+        "peakVramGb": 22.2,
+        "resolution": "768x448",
+        "seconds": 155,
+        "systemUsedGb": 46.4
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-02T02:55:26.662Z",
+      "id": "9ddb89af-3528-4d37-b90c-eda92d86e011",
+      "jobId": "T-comfy-ops-28-fl2va-pdd-long",
+      "metrics": {
+        "audio_lock": true,
+        "nfe": 8,
+        "peak_vram_gb": 22.2,
+        "resolution": "768x448",
+        "runs": [
+          {
+            "length": "10s",
+            "seconds": 255
+          },
+          {
+            "length": "15s",
+            "seconds": 315
+          }
+        ]
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-03T10:35:58.931Z",
+      "id": "e58d7342-3b72-4df1-a459-8134fc41ce49",
+      "jobId": "T-comfy-ops-28-f22-lang",
+      "metrics": {
+        "successful": 12,
+        "testCases": 12,
+        "vramTotalMb": 24000,
+        "vramUsedMb": 22300
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-03T14:19:23.938Z",
+      "id": "26ef1c3c-e3f7-4a25-a187-c680a72c01d0",
+      "jobId": "T-comfy-ops-28-f22-master",
+      "metrics": {
+        "successful": 6,
+        "testCases": 6,
+        "vramTotalMb": 24000,
+        "vramUsedMb": 22500
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-14T04:47:00.222Z",
+      "id": "3ca7aefa-f894-4977-8dd4-290a212399f2",
+      "jobId": "T-comfy-ops-VDN-01-vdn-realistic-1024x576-10s",
+      "metrics": {
+        "durationSec": 695,
+        "frames": 241,
+        "gpuUtilPct": 100,
+        "peakRamUsedPct": 92.3,
+        "peakVramMb": 18200,
+        "resolution": "1024x576",
+        "status": "success",
+        "steps": 8
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-14T06:14:21.411Z",
+      "id": "24d1849c-8ff3-4fa0-967a-7d91a68dd07c",
+      "jobId": "T-comfy-ops-VDN-01-ref2va-pic1-1024x576-20s",
+      "metrics": {
+        "branchWeights": "stream",
+        "durationSec": 692,
+        "frames": 481,
+        "gpuUtilPct": 100,
+        "peakRamUsedPct": 92.1,
+        "peakVramMb": 23400,
+        "resolution": "1024x576",
+        "status": "success",
+        "steps": 8
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-14T06:45:14.816Z",
+      "id": "960ef544-f02c-417d-b0b1-8fe7230f158d",
+      "jobId": "T-comfy-ops-VDN-01-nativeaudiolock-768x432-20s",
+      "metrics": {
+        "durationSec": 223,
+        "frames": 481,
+        "gpuUtilPct": 99,
+        "nativeAudioLock": true,
+        "peakRamUsedPct": 86.3,
+        "peakVramMb": 18800,
+        "resolution": "768x432",
+        "status": "success",
+        "steps": 8
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-14T06:53:25.310Z",
+      "id": "71ed2fec-3871-4998-a6cf-a5da2708168f",
+      "jobId": "T-comfy-ops-VDN-01-nativeaudiolock-pic1-pic2-768x432-20s",
+      "metrics": {
+        "durationSec": 211,
+        "frames": 481,
+        "nativeAudioLock": true,
+        "peakRamUsedPct": 86.4,
+        "peakVramMb": 18000,
+        "referenceImages": 2,
+        "resolution": "768x432",
+        "status": "success",
+        "steps": 8
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-21T11:11:58.981Z",
+      "id": "1f28f32c-412e-4152-9624-7cd3a24b0c47",
+      "jobId": "T-comfy-ops-47-face-refine-clipvision-20260921",
+      "metrics": {
+        "baseDenoise": 0.4,
+        "canvas": 768,
+        "cropFactor": 3,
+        "elapsedMs": 145200,
+        "oom": false,
+        "peakVramMb": null,
+        "perFrameDenoise": true,
+        "steps": 8
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-21T12:02:13.357Z",
+      "id": "20e87bcb-eb6b-4ff5-a82b-c7835325f194",
+      "jobId": "T-comfy-ops-47-correct-prompt-tracking-20260921",
+      "metrics": {
+        "baseDenoise": 0.4,
+        "canvas": 768,
+        "cropFactor": 3,
+        "elapsedMs": 120000,
+        "oom": false,
+        "peakVramMb": null,
+        "perFrameDenoise": true,
+        "steps": 8,
+        "trackingPreview": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-21T13:07:00.350Z",
+      "id": "bcf33890-c802-4833-983e-912cf76d32fe",
+      "jobId": "T-comfy-ops-47-correct-prompt-v2-20260921",
+      "metrics": {
+        "baseDenoise": 0.4,
+        "canvas": 768,
+        "cropFactor": 3,
+        "elapsedMs": 102100,
+        "oom": false,
+        "peakVramMb": null,
+        "perFrameDenoise": true,
+        "steps": 8,
+        "trackingPreview": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-21T14:03:49.249Z",
+      "id": "69343ba3-3982-4222-9038-c67069dc3b8f",
+      "jobId": "T-comfy-ops-47-correct-prompt-v3-20260921",
+      "metrics": {
+        "baseDenoise": 0.4,
+        "canvas": 768,
+        "cropFactor": 3,
+        "elapsedMs": 100000,
+        "oom": false,
+        "peakVramMb": null,
+        "perFrameDenoise": true,
+        "steps": 8,
+        "trackingPreview": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-21T15:24:14.620Z",
+      "id": "e74d5ad0-4cb7-4f4e-b3f7-d4477fd6ed7f",
+      "jobId": "T-comfy-ops-47-ref2va-1344-far-20260921",
+      "metrics": {
+        "durationSec": 202.1,
+        "frames": 124,
+        "gpuUtilPct": 100,
+        "peakVramMb": 23060,
+        "resolution": "1344x768",
+        "status": "success",
+        "steps": 8,
+        "temperaturePeakC": 78
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-21T16:16:31.114Z",
+      "id": "d7c9c4d1-bdaf-4743-a854-d0c57782e540",
+      "jobId": "T-comfy-ops-47-old1344-local-face-refine-20260921",
+      "metrics": {
+        "baseDenoise": 0.28,
+        "cropCanvas": "768x768",
+        "durationSec": 115,
+        "identityModel": "clip_vision",
+        "perFrameDenoise": true,
+        "resolution": "1344x768",
+        "status": "success",
+        "steps": 8,
+        "trackingPreview": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-21T17:19:53.487Z",
+      "id": "0faa3925-0a16-449b-a6c3-2d8c78f38f85",
+      "jobId": "T-comfy-ops-47-far1344-10s-local-face-refine-20260922",
+      "metrics": {},
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-22T08:35:33.922Z",
+      "id": "20e93d9b-a688-47aa-8ebc-97fafc352dd0",
+      "jobId": "T-comfy-ops-47-person-track-refine-20260922",
+      "metrics": {},
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-22T08:42:03.385Z",
+      "id": "53874555-d142-47c7-a585-5daf20c96d71",
+      "jobId": "T-comfy-ops-47-person-fullcrop-rect-20260922",
+      "metrics": {},
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-22T09:02:16.634Z",
+      "id": "59967e24-1ba7-4345-a9a5-9520b66f7c2c",
+      "jobId": "T-comfy-ops-47-person-fullcrop-10s-20260922",
+      "metrics": {},
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-22T09:55:48.518Z",
+      "id": "e38ecab4-ca30-4edb-9b30-a9219c9b360e",
+      "jobId": "T-comfy-ops-47-face-10s-20260922",
+      "metrics": {
+        "cropCanvas": "768x768",
+        "elapsedSec": 260.1,
+        "frames": 241,
+        "gpuUtilObserved": 100,
+        "identityModel": "clip_vision",
+        "paste": "face_only",
+        "resolution": "1344x768",
+        "status": "success",
+        "tempObservedC": 82,
+        "vramObservedMb": 23038
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-22T09:55:48.576Z",
+      "id": "83cf95ac-1bda-4e97-bbf9-8eb3e739d7b7",
+      "jobId": "T-comfy-ops-47-person-mask-10s-20260922",
+      "metrics": {
+        "cropCanvas": "768x768",
+        "detector": "person_yolov8m-seg",
+        "elapsedSec": 270.1,
+        "frames": 241,
+        "gpuUtilObserved": 100,
+        "paste": "segmentation_mask",
+        "resolution": "1344x768",
+        "status": "success",
+        "tempObservedC": 83,
+        "vramObservedMb": 23052
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-22T11:35:45.773Z",
+      "id": "7c191a9d-3343-4221-8819-7b4448769a43",
+      "jobId": "T-comfy-ops-47-native-res-face-1344x768",
+      "metrics": {
+        "canvas": "1344x768",
+        "elapsedSec": 616,
+        "frames": 241,
+        "gpuUtilObserved": 100,
+        "identityModel": "clip_vision",
+        "paste": "face_only",
+        "resolution": "1344x768",
+        "status": "success",
+        "tempObservedC": 85,
+        "vramObservedMb": 23092
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-22T11:35:45.852Z",
+      "id": "ca459100-00e3-4e96-a793-fa33267bbab9",
+      "jobId": "T-comfy-ops-47-native-res-mask-1344x768",
+      "metrics": {
+        "canvas": "1344x768",
+        "detector": "person_yolov8m-seg",
+        "elapsedSec": 648.9,
+        "frames": 241,
+        "gpuUtilObserved": 100,
+        "paste": "segmentation_mask",
+        "resolution": "1344x768",
+        "status": "success",
+        "tempObservedC": 85,
+        "vramObservedMb": 23092
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-22T11:39:21.673Z",
+      "id": "494a7c41-12e2-4f42-bec0-3dbc3470bcda",
+      "jobId": "T-comfy-ops-47-native-mask-personclass0-1344x768",
+      "metrics": {
+        "canvas": "1344x768",
+        "detector": "person_yolov8m-seg",
+        "elapsedSec": 120.4,
+        "frames": 241,
+        "gpuUtilObserved": 100,
+        "maskClass": "person:0",
+        "resolution": "1344x768",
+        "status": "success",
+        "vramObservedMb": 23092
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-22T11:42:14.830Z",
+      "id": "ddecf5f8-9831-433f-8ca3-7701cf5b62b6",
+      "jobId": "T-comfy-ops-47-native-mask-personclass0-adv-1344x768",
+      "metrics": {
+        "canvas": "1344x768",
+        "detector": "person_yolov8m-seg",
+        "elapsedSec": 106,
+        "frames": 241,
+        "gpuUtilObserved": 100,
+        "maskClass": "person:0",
+        "resolution": "1344x768",
+        "status": "success",
+        "vramObservedMb": 23092
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-22T12:08:57.982Z",
+      "id": "44d81994-5f20-4ee0-a958-54d324c4a71b",
+      "jobId": "T-comfy-ops-47-face-1024-20260922",
+      "metrics": {
+        "canvas": "1024x1024",
+        "elapsedSec": 610.3,
+        "frames": 241,
+        "gpuUtilObserved": 100,
+        "identityModel": "clip_vision",
+        "paste": "face_only",
+        "resolution": "1344x768",
+        "status": "success",
+        "tempObservedC": 84,
+        "vramObservedMb": 23028
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-22T12:25:08.830Z",
+      "id": "f505ba2c-89c3-4123-9e01-6fb9b5872e1b",
+      "jobId": "T-comfy-ops-47-face-tearmarks-768-20260922",
+      "metrics": {
+        "canvas": "768x768",
+        "elapsedSec": 286.3,
+        "frames": 241,
+        "gpuUtilObserved": 100,
+        "identityModel": "clip_vision",
+        "paste": "face_only",
+        "promptVariant": "fixed tear marks",
+        "resolution": "1344x768",
+        "status": "success",
+        "tempObservedC": 80,
+        "vramObservedMb": 22932
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-22T12:51:27.163Z",
+      "id": "d43f707c-4791-4d85-be3c-dc078f2aef28",
+      "jobId": "T-comfy-ops-47-krea2-local-reference-sheet",
+      "metrics": {
+        "model": "krea2_raw_fp8_scaled.safetensors",
+        "outputs": 4,
+        "referenceTypes": [
+          "tear_mark_face",
+          "front_reference",
+          "back_reference",
+          "tear_mark_face_crop_ref"
+        ],
+        "resolution": "1024x1024",
+        "status": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-22T14:30:28.657Z",
+      "id": "21ead8c8-03a6-41b4-ab91-db0b845742c4",
+      "jobId": "T-comfy-ops-47",
+      "metrics": {
+        "durationMs": 635400,
+        "peakVramMb": 22876,
+        "result": "success",
+        "stage": "face_refine_plus_local_vosr2_2x",
+        "temperatureC": 71,
+        "utilizationPct": 100
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-22T14:48:19.147Z",
+      "id": "ab73cedb-11aa-4690-9f38-1b15a096d357",
+      "jobId": "T-comfy-ops-47",
+      "metrics": {
+        "durationMs": 480200,
+        "peakVramMb": 21774,
+        "result": "success",
+        "stage": "far_tail_person_refine_plus_local_vosr2_2x",
+        "temperatureC": 71,
+        "utilizationPct": 100
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-22T15:25:20.420Z",
+      "id": "00cd4558-2d26-4cb0-880e-7c6f70e67ac4",
+      "jobId": "T-comfy-ops-47-gated-refine",
+      "metrics": {
+        "elapsedMs": 204100,
+        "output": "t47_face1344_10s_tracking_gate_skip_no_vosr2_20260922_00001_.mp4",
+        "peakVramMb": 22806,
+        "result": "success",
+        "temperatureC": 79,
+        "utilizationPct": 100
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-23T08:33:24.596Z",
+      "id": "c3262300-d90e-41ab-9afc-ffed1339d80c",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-h3-turnaround-v1",
+      "metrics": {
+        "durationSec": 303,
+        "frames": 124,
+        "peakVramMb": 23012,
+        "resolution": "1216x672",
+        "status": "success",
+        "steps": 20
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-23T08:39:20.822Z",
+      "id": "c7294909-0fe6-46e5-82e0-c528a2ce596e",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-t0-ab",
+      "metrics": {
+        "durationSec": 126,
+        "frames": 124,
+        "peakVramMb": 23040,
+        "resolution": "768x448",
+        "runs": 2,
+        "status": "success",
+        "steps": 8
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-23T09:09:56.634Z",
+      "id": "968632bd-b30c-4548-8415-35abe2a68d42",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-t1-ab",
+      "metrics": {
+        "durationSec": 600,
+        "frames": 124,
+        "peakVramMb": 23040,
+        "resolution": "768x448",
+        "runs": 6,
+        "status": "success",
+        "steps": 20
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-23T09:14:27.877Z",
+      "id": "e6552193-76f9-4b22-9df3-25dfda9d3844",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-t2-assets",
+      "metrics": {
+        "assetRuns": 4,
+        "invalidInitialBatchMoved": "_discarded_t2_invalid",
+        "resolution": "1024x1024",
+        "status": "success",
+        "steps": 8
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-23T09:53:07.503Z",
+      "id": "aa011c0b-77e9-479b-ba00-c4c9bd2ef60e",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-t2-h3",
+      "metrics": {
+        "frames": 124,
+        "peakVramMb": 23040,
+        "qualityRuns": 4,
+        "resolution": "768x448",
+        "schemes": [
+          "A",
+          "C",
+          "D",
+          "E"
+        ],
+        "screeningRuns": 4,
+        "seed": 20260923,
+        "status": "success",
+        "steps": "8+20"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-23T10:39:56.328Z",
+      "id": "9ac2c834-0380-4130-9446-2af15dc92638",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-t2-multiseed",
+      "metrics": {
+        "frames": 124,
+        "qualityRuns": 20,
+        "resolution": "768x448",
+        "schemes": [
+          "A",
+          "C",
+          "D",
+          "E"
+        ],
+        "seeds": [
+          20260923,
+          20260924,
+          20260925,
+          20260926,
+          20260927
+        ],
+        "status": "success",
+        "steps": 20
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-23T12:04:15.325Z",
+      "id": "bf7d85c5-318a-45ad-9850-69e68fb6fd7a",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-t3",
+      "metrics": {
+        "frames": 124,
+        "guide_scheme": "unsupported_by_MiniMaxH3ReferenceToVideo",
+        "qualityRuns": 6,
+        "resolution": "768x448",
+        "schemes": [
+          "A",
+          "D",
+          "E"
+        ],
+        "screeningRuns": 6,
+        "seeds": [
+          20260930,
+          20260931
+        ],
+        "status": "success",
+        "steps": "8+20"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-23T13:10:38.208Z",
+      "id": "fb7a0193-fe46-4b4b-b835-b38c238b2cf2",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-t4",
+      "metrics": {
+        "cells": 7,
+        "frames": 124,
+        "outputSeederObserved": "112s_full_scan",
+        "qualityRuns": 21,
+        "resolution": "768x448",
+        "seeds": [
+          20260940,
+          20260941,
+          20260942
+        ],
+        "status": "success",
+        "steps": 20
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-23T13:48:13.339Z",
+      "id": "375ef09e-85b3-426c-9590-7f284d705df8",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-t4-retry",
+      "metrics": {
+        "cells": 4,
+        "frames": 124,
+        "initialPromptLeakInvalidated": 12,
+        "qualityRuns": 12,
+        "resolution": "768x448",
+        "seeds": [
+          20260940,
+          20260941,
+          20260942
+        ],
+        "status": "success",
+        "steps": 20
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-24T03:22:35.132Z",
+      "id": "c4eb4399-60e0-4391-9be0-61b9f544694d",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-t5-ab",
+      "metrics": {
+        "frames": 124,
+        "note": "resources snapshot during batch; not a measured peak",
+        "peakVramObservedMb": 21258,
+        "resolution": "768x448",
+        "runs": 6,
+        "steps": 20,
+        "successful": 6
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-24T03:35:14.480Z",
+      "id": "e9b2eacf-37fe-4d87-978c-0732dbbe7462",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-t5-de",
+      "metrics": {
+        "frames": 124,
+        "resolution": "768x448",
+        "runs": 6,
+        "steps": 20,
+        "successful": 6,
+        "viewCells": [
+          "D",
+          "E"
+        ]
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-24T03:48:41.389Z",
+      "id": "f74f3b67-917b-4697-addc-e4a265f75297",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-t5-d0e0",
+      "metrics": {
+        "frames": 124,
+        "resolution": "768x448",
+        "runs": 6,
+        "steps": 20,
+        "successful": 6,
+        "viewCells": [
+          "D0",
+          "E0"
+        ]
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-24T04:38:16.073Z",
+      "id": "ccef5419-492d-44ee-85eb-2e3a37edfbe9",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-t5-c",
+      "metrics": {
+        "frames": 124,
+        "note": "Q and no-Q both trended side-facing at endpoint; no clear Q angle-control gain",
+        "resolution": "768x448",
+        "runs": 6,
+        "steps": 20,
+        "successful": 6,
+        "viewCells": [
+          "C",
+          "C0"
+        ]
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-24T04:56:20.652Z",
+      "id": "c268bd8d-e2cc-42e6-8daf-2a547ab9ad44",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-t5-f",
+      "metrics": {
+        "frames": 124,
+        "resolution": "768x448",
+        "runs": 3,
+        "steps": 20,
+        "successful": 3,
+        "viewCells": [
+          "F+W+Q"
+        ]
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-24T05:13:27.057Z",
+      "id": "be71eebe-4471-4d21-81ab-0ecc842c666e",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-t5-closeup",
+      "metrics": {
+        "frames": 124,
+        "resolution": "768x448",
+        "runs": 6,
+        "steps": 20,
+        "successful": 6,
+        "viewCells": [
+          "F+W",
+          "F+WB"
+        ]
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-24T05:39:39.672Z",
+      "id": "b7446257-79b0-4585-b02d-6a2c34f7d62e",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-t6-action",
+      "metrics": {
+        "frames": 124,
+        "note": "bow draw self-occlusion; S showed no stable benefit in sampled frames",
+        "resolution": "768x448",
+        "runs": 6,
+        "steps": 20,
+        "successful": 6,
+        "viewCells": [
+          "F+WB",
+          "F+WB+S"
+        ]
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-24T08:02:31.410Z",
+      "id": "033c46f4-d95e-44c2-a57d-97b05ede4c36",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-t7-seed20260924",
+      "metrics": {
+        "frames": 124,
+        "note": "corrected independent prompts; first seed only; original leaked batch excluded",
+        "resolution": "768x448",
+        "runs": 6,
+        "steps": 20,
+        "successful": 6,
+        "viewCells": [
+          "Q0/Q1",
+          "S0/S1",
+          "B0/B1"
+        ]
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-24T08:56:46.478Z",
+      "id": "cc1b88a8-58c9-4c63-9812-dc0d17523ae4",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-t7-s-complete",
+      "metrics": {
+        "frames": 124,
+        "note": "S reference stabilized strict-side/bow relation but often reduced subject occupancy",
+        "resolution": "768x448",
+        "runs": 6,
+        "steps": 20,
+        "successful": 6,
+        "viewCells": [
+          "S0",
+          "S1"
+        ]
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-24T10:01:15.777Z",
+      "id": "603263f2-c82d-4ef4-811b-3b90ee7d5416",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-t7-b-complete",
+      "metrics": {
+        "frames": 124,
+        "note": "B showed strongest cross-video hidden-detail consistency signal",
+        "resolution": "768x448",
+        "runs": 6,
+        "steps": 20,
+        "successful": 6,
+        "viewCells": [
+          "B0",
+          "B1"
+        ]
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-24T11:09:36.034Z",
+      "id": "dd9c9994-21ce-40c4-9813-f5edc93fe568",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-wb-variants",
+      "metrics": {
+        "frames": 124,
+        "note": "new variants reduced redundant face reference; no quality win established; head_removed had occasional black-edge artifact",
+        "resolution": "768x448",
+        "runs": 9,
+        "steps": 20,
+        "successful": 9,
+        "viewCells": [
+          "old_crop",
+          "face_erased",
+          "head_removed"
+        ]
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-24T12:23:05.522Z",
+      "id": "7dee46a1-83b8-41fc-876b-319b4cf5277b",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-wb-neck",
+      "metrics": {
+        "frames": 124,
+        "note": "both reconnected F face without gross neck/head proportion failure in sampled endpoints",
+        "resolution": "768x448",
+        "runs": 6,
+        "steps": 20,
+        "successful": 6,
+        "viewCells": [
+          "WB_face_erased",
+          "WB_neck_only"
+        ]
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-24T12:42:50.810Z",
+      "id": "f65d5b30-6335-41f7-a86f-73740462d8fd",
+      "jobId": "remote-c1c2bb3a-432b-4586-af9d-f6ffdde54196-wb-neck-score",
+      "metrics": {
+        "frames": 124,
+        "note": "focused head-body/neck-collar/hair continuity review; no hard failures",
+        "resolution": "768x448",
+        "runs": 6,
+        "steps": 20,
+        "successful": 6,
+        "viewCells": [
+          "WB_face_erased",
+          "WB_neck_only"
+        ]
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-25T05:34:07.549Z",
+      "id": "0241717c-e40f-4ceb-9933-8863f19c1dd0",
+      "jobId": "T-comfy-ops-facerefine-upgrade-20260925",
+      "metrics": {
+        "baseDenoise": 0.28,
+        "cropCanvas": "768x768",
+        "elapsedSec": 125.1,
+        "gpuUtilObservedPct": 100,
+        "identityModel": "clip_vision",
+        "identityThreshold": 0.2,
+        "peakVramObservedMb": 23042,
+        "promptId": "7ff13f46-d7d4-46b3-a880-d3d2af8b31f5",
+        "result": "success",
+        "sourceFrames": 124,
+        "sourceResolution": "1344x768",
+        "steps": 8
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-25T09:09:10.911Z",
+      "id": "dffa3bdb-21bc-419e-8b3f-852abc571686",
+      "jobId": "codex-h3-vae-upper-limit",
+      "metrics": {
+        "fp16_max": "1344x768x124",
+        "int8_max": "1344x768x124",
+        "peakVramMb": 23848,
+        "result": "success",
+        "tested": "PDD basic H3 VAE upper-limit matrix"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-25T10:13:26.666Z",
+      "id": "f6f38b9d-65d7-4443-a3ed-6feb730fe330",
+      "jobId": "codex-continuum-pdd-smoke",
+      "metrics": {
+        "chunkSeconds": 4,
+        "chunks": 1,
+        "durationSec": 52.4,
+        "pdd": "Ref2VA-Acc-8Step",
+        "peakVramMb": 23096,
+        "resolution": "832x480",
+        "vae": "int8"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-25T10:15:33.289Z",
+      "id": "eb4448ea-8185-4bcc-8bbd-7ee4aba0b6eb",
+      "jobId": "codex-continuum-pdd-refine-smoke",
+      "metrics": {
+        "chunkSeconds": 4,
+        "chunks": 1,
+        "durationSec": 44.4,
+        "pdd": "Ref2VA-Acc-8Step",
+        "peakVramMb": 23076,
+        "precision": "bf16",
+        "refineState": true,
+        "resolution": "1024x576",
+        "sourceFrames": 96,
+        "vae": "int8"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-25T10:59:14.116Z",
+      "id": "6be9cab8-8352-4007-bd82-038abd39c1b8",
+      "jobId": "codex-pdd-onepass-20s-832",
+      "metrics": {
+        "durationSec": 293.9,
+        "frames": 480,
+        "kjLowMem": {
+          "attentionHeadChunks": 4,
+          "ffnChunks": 4
+        },
+        "onePass": true,
+        "pdd": "Ref2VA-Acc-8Step",
+        "peakVramMb": 23044,
+        "resolution": "832x480",
+        "vae": "int8"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-25T11:11:54.255Z",
+      "id": "25b01f46-164d-425c-88b7-985b42017fa7",
+      "jobId": "codex-pdd-onepass-20s-1024",
+      "metrics": {
+        "durationSec": 585.4,
+        "frames": 481,
+        "kjLowMem": {
+          "attentionHeadChunks": 4,
+          "ffnChunks": 4
+        },
+        "onePass": true,
+        "pdd": "Ref2VA-Acc-8Step",
+        "peakVramMb": 23108,
+        "resolution": "1024x576",
+        "vae": "int8"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-25T11:26:23.027Z",
+      "id": "405fc911-2c74-4d41-8bbf-be41d07d2652",
+      "jobId": "codex-pdd-onepass-20s-1024-sage",
+      "metrics": {
+        "durationSec": 277.4,
+        "frames": 481,
+        "kjLowMem": {
+          "attentionHeadChunks": 4,
+          "ffnChunks": 4
+        },
+        "onePass": true,
+        "pdd": "Ref2VA-Acc-8Step",
+        "peakVramMb": 23116,
+        "resolution": "1024x576",
+        "sage": true,
+        "vae": "int8"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-25T11:39:16.250Z",
+      "id": "3607e898-2c05-472e-a393-f9c4f95a8cc8",
+      "jobId": "codex-continuum-sage-1x5-1024",
+      "metrics": {
+        "chunkSeconds": 5,
+        "chunks": 1,
+        "durationSec": 39.98,
+        "pdd": "Ref2VA-Acc-8Step",
+        "peakVramMb": 23060,
+        "refineState": false,
+        "resolution": "1024x576",
+        "sage": true,
+        "vae": "int8"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-25T11:43:47.634Z",
+      "id": "18379381-d9aa-42d0-8d26-6c330b665d85",
+      "jobId": "codex-continuum-sage-2x5-1024",
+      "metrics": {
+        "assembledSeconds": 9.996,
+        "chunkSeconds": 5,
+        "chunks": 2,
+        "continuation": "Native Masked Strong 39",
+        "durationSec": 94.96,
+        "pdd": "Ref2VA-Acc-8Step",
+        "peakVramMb": 23060,
+        "refineState": false,
+        "resolution": "1024x576",
+        "sage": true,
+        "vae": "int8"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-25T11:52:05.953Z",
+      "id": "6b52771a-141d-4648-8857-ecde4884a149",
+      "jobId": "codex-continuum-sage-2x10-1024",
+      "metrics": {
+        "assembledSeconds": 19.996,
+        "chunkSeconds": 10,
+        "chunks": 2,
+        "continuation": "Native Masked Strong 39",
+        "durationSec": 223.2,
+        "minRamAvailableMb": 7760,
+        "pdd": "Ref2VA-Acc-8Step",
+        "peakRamUsedMb": 51500,
+        "peakVramMb": 23108,
+        "resolution": "1024x576",
+        "sage": true,
+        "swapUsedMb": 0,
+        "vae": "int8"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-25T12:04:27.219Z",
+      "id": "da904d4b-eb99-4b27-a566-67f5035b2195",
+      "jobId": "codex-continuum-sage-3x8-1024",
+      "metrics": {
+        "assembledSeconds": 23.999,
+        "chunkSeconds": 8,
+        "chunks": 3,
+        "durationSec": 261.8,
+        "minRamAvailableMb": 7569,
+        "nativeMaskedStrongFrames": 39,
+        "peakRamUsedMb": 51690,
+        "peakVramMb": 23092,
+        "resolution": "1024x576",
+        "sage": true,
+        "swapUsedMb": 224,
+        "vae": "minimax_h3_video_vae_int8_convrot.safetensors"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-25T12:15:05.307Z",
+      "id": "41e1cfda-20bd-48f6-b688-13abb342357e",
+      "jobId": "codex-ref2va-continuum-3x8-1024",
+      "metrics": {
+        "assembledSeconds": 23.999,
+        "characterReference": "sean_t2_a_character_board.png",
+        "chunkSeconds": 8,
+        "chunks": 3,
+        "durationSec": 293.3,
+        "minRamAvailableMb": 7184,
+        "nativeMaskedStrongFrames": 39,
+        "peakRamUsedMb": 52074,
+        "peakVramMb": 23078,
+        "ref2va": true,
+        "resolution": "1024x576",
+        "sage": true,
+        "sceneReference": "sean_t2_scene_observatory.png",
+        "vae": "minimax_h3_video_vae_int8_convrot.safetensors"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-25T12:22:52.350Z",
+      "id": "b1f79c61-892b-4176-aa3e-73aad5b0ff59",
+      "jobId": "codex-ref2va-continuum-4x8-1024",
+      "metrics": {
+        "assembledSeconds": 31.999,
+        "characterReference": "sean_t2_a_character_board.png",
+        "chunkSeconds": 8,
+        "chunks": 4,
+        "durationSec": 399.6,
+        "minRamAvailableMb": 5001,
+        "nativeMaskedStrongFrames": 39,
+        "peakRamUsedMb": 54257,
+        "peakVramMb": 23110,
+        "ref2va": true,
+        "resolution": "1024x576",
+        "sage": true,
+        "sceneReference": "sean_t2_scene_observatory.png",
+        "vae": "minimax_h3_video_vae_int8_convrot.safetensors"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-25T12:36:01.400Z",
+      "id": "407a6df3-be32-484d-9c8a-cd891a22af27",
+      "jobId": "codex-ref2va-multiref-5x8-1024",
+      "metrics": {
+        "assembledSeconds": 39.999,
+        "chunkSeconds": 8,
+        "chunks": 5,
+        "durationSec": 663,
+        "minRamAvailableMb": 1352,
+        "nativeMaskedStrongFrames": 39,
+        "peakRamUsedMb": 57907,
+        "peakVramMb": 23086,
+        "ref2va": true,
+        "referenceCount": 5,
+        "referenceSize": "Max Identity",
+        "references": [
+          "sean_t2_a_character_board.png",
+          "sean_t2_a_identity_front.png",
+          "sean_t2_a_face_closeup.png",
+          "sean_t2_scene_observatory.png",
+          "object_scene_refs/observatory_side_orbit.png"
+        ],
+        "resolution": "1024x576",
+        "sage": true,
+        "vae": "minimax_h3_video_vae_int8_convrot.safetensors"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-25T12:50:17.825Z",
+      "id": "271f8f5b-15c3-4412-9dc3-87dd74154638",
+      "jobId": "codex-ref2va-multiref-6x8-1024",
+      "metrics": {
+        "assembledSeconds": 47.999,
+        "chunkSeconds": 8,
+        "chunks": 6,
+        "durationSec": 792.2,
+        "minRamAvailableMb": 5684,
+        "nativeMaskedStrongFrames": 39,
+        "peakRamUsedMb": 53575,
+        "peakVramMb": 23102,
+        "ref2va": true,
+        "referenceCount": 5,
+        "referenceSize": "Max Identity",
+        "resolution": "1024x576",
+        "sage": true,
+        "vae": "minimax_h3_video_vae_int8_convrot.safetensors"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-25T13:16:37.931Z",
+      "id": "a4fd94f5-d864-4f37-bf9f-8dc9f650d6f0",
+      "jobId": "codex-ref2va-standard-shot-boundaries-4x8",
+      "metrics": {
+        "assembledSeconds": 31.999,
+        "chunkSeconds": 8,
+        "chunks": 4,
+        "durationSec": 508.2,
+        "minRamAvailableMb": 11419,
+        "nativeMaskedStrongFrames": 39,
+        "peakRamUsedMb": 47839,
+        "peakVramMb": 23062,
+        "promptMode": "Timeline",
+        "ref2va": true,
+        "referenceCount": 5,
+        "references": [
+          "sean_t2_a_identity_front.png",
+          "sean_t2_b_identity.png",
+          "sean_t2_scene_observatory.png",
+          "sean_t2_spell_cyan_ribbon.png",
+          "sean_t2_object_brass_compass.png"
+        ],
+        "resolution": "1024x576",
+        "sage": true,
+        "shotBoundaryAligned": true,
+        "vae": "minimax_h3_video_vae_int8_convrot.safetensors"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-25T14:47:39.581Z",
+      "id": "7696b3b3-790e-46c4-be8b-20cf046d2c2c",
+      "jobId": "codex-continuum-refine-3x8",
+      "metrics": {
+        "chunks": "3x8",
+        "durationMs": 287038,
+        "minAvailableRamMb": 11331,
+        "mode": "continuum_refine_state",
+        "peakVramMb": 23142,
+        "resolution": "768x448",
+        "status": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-25T16:18:28.208Z",
+      "id": "9da53a4b-2e69-4ee2-a61d-8564e56a7cc5",
+      "jobId": "codex-continuum-4x8-dialogue-1344-face",
+      "metrics": {
+        "chunks": "4x8",
+        "durationMs": 676900,
+        "face_refine": "aborted_before_sampling_due_to_host_memory_pressure",
+        "minAvailableRamMb": 326,
+        "peakVramMb": 23574,
+        "resolution": "1376x800",
+        "status": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-25T16:42:23.981Z",
+      "id": "f81aaf82-083f-42e4-99cd-c76c611c697a",
+      "jobId": "codex-continuum-4x8-face-segments",
+      "metrics": {
+        "canvas": "768x768",
+        "denoise": 0.4,
+        "elf": "not_selected_identity",
+        "elf_attempt_elapsed_s": 290.2,
+        "minAvailableRamMb": 8255,
+        "peakVramMb": 22480,
+        "red": "success_c1_c2",
+        "red_c1_elapsed_s": 275.1,
+        "red_c2_elapsed_s": 228.2,
+        "resolution": "1376x800",
+        "segments": "c1+c2",
+        "status": "partial_success",
+        "steps": 8
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-26T05:28:47.109Z",
+      "id": "a11a2151-5c91-4458-aecb-de525304920e",
+      "jobId": "T-comfy-ops-47-facerefine-duration",
+      "metrics": {
+        "eightSecondFrames": 192,
+        "eightSecondMinAvailableRamMiB": 375,
+        "eightSecondPeakVramGiB": 23.1,
+        "eightSecondSec": 222.3,
+        "sixteenSecond": "aborted_system_memory_pressure",
+        "sixteenSecondMinAvailableRamMiB": 300,
+        "sixteenSecondPeakVramGiB": 22.9,
+        "status": "partial",
+        "swapUsedGiB": 2.4
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-26T05:49:18.763Z",
+      "id": "426b0346-3217-4009-95b0-89fcf6e4132f",
+      "jobId": "T-comfy-ops-47-facerefine-source-length",
+      "metrics": {
+        "conclusion": "full source decoded before frame_load_cap; physically trim before FaceRefine",
+        "gpu_mem_peak_gib": 23.1,
+        "resolution": 768,
+        "source_32s_process_5s_s": 140.6,
+        "source_5s_process_5s_s": 125.1,
+        "source_8s_process_8s_s": 180.2,
+        "steps": 8,
+        "swap_baseline_gib": 3.5
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-26T06:10:36.356Z",
+      "id": "51ccb30c-8c35-43cd-9344-0fa322f16484",
+      "jobId": "T-comfy-ops-47-facerefine-8s-overlap",
+      "metrics": {
+        "core_frames": 192,
+        "elapsed_s": 205.4,
+        "frames": 209,
+        "gpu_peak_gib": 23,
+        "overlap_frames": 17,
+        "ram_available_min_gib": 7,
+        "resolution": 768,
+        "steps": 8,
+        "swap_used_after_gib": 4.78,
+        "swap_used_before_gib": 4.78
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-26T06:21:35.894Z",
+      "id": "7674d1f2-e3a0-475b-9ab6-398fd4d3b5fa",
+      "jobId": "T-comfy-ops-47-facerefine-seam-overlap17",
+      "metrics": {
+        "chunk2_elapsed_s": 201.2,
+        "gpu_peak_gib": 23,
+        "mean_overlap_UDIF": 0.288,
+        "mean_overlap_VDIF": 0.2612,
+        "mean_overlap_YDIF": 0.7876,
+        "note": "pixel-level comparison only; seam assembly not yet rendered",
+        "overlap_frames": 17,
+        "ram_available_min_gib": 6.7,
+        "swap_growth_gib": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-26T06:38:32.618Z",
+      "id": "122c4186-d59d-436a-901d-8c76a98938d8",
+      "jobId": "T-comfy-ops-47-facerefine-seam-exact17",
+      "metrics": {
+        "chunk2_elapsed_s": 190.1,
+        "conclusion": "previous seam jump was caused by dropping source frames 192-208; corrected overlap assembly has no abnormal full-frame jump",
+        "core_boundary_frame": 192,
+        "corrected_boundary_YDIF": 2.5678,
+        "corrected_chunk_start_frame": 175,
+        "neighbor_YDIF_range": "1.65-2.09",
+        "overlap_frames": 17
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-27T06:58:20.083Z",
+      "id": "ac690521-86b7-4ccc-925f-6e4111de2ea2",
+      "jobId": "T-comfy-ops-48-krea2-quadview-stability-20260927",
+      "metrics": {
+        "completedImages": 12,
+        "failures": 0,
+        "sampledVramMbAfter": 18082,
+        "sampledVramMbBefore": 18082,
+        "status": "awaiting_qc"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-27T07:06:48.229Z",
+      "id": "7ab1c7fb-3616-410f-be2d-1377b7844bc7",
+      "jobId": "T-comfy-ops-48-krea2-quadview-stability-20260927",
+      "metrics": {
+        "completedImages": 8,
+        "failures": 0,
+        "sampledVramMbAfter": 18082,
+        "sampledVramMbBefore": 18082,
+        "status": "awaiting_qc"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-27T07:12:27.649Z",
+      "id": "4a3d45dc-6346-44f2-9526-f8bab3a38bc4",
+      "jobId": "T-comfy-ops-48-krea2-quadview-stability-20260927",
+      "metrics": {
+        "completedImages": 4,
+        "failures": 0,
+        "sampledVramMbAfter": 18082,
+        "sampledVramMbBefore": 18082,
+        "status": "awaiting_qc"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-27T11:33:48.486Z",
+      "id": "629a4547-6006-4952-87b9-62f85a3fb6b0",
+      "jobId": "T-comfy-ops-48-white-border-ab-6",
+      "metrics": {
+        "completedImages": 6,
+        "failures": 0,
+        "status": "visual_qc_pending"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-27T11:37:35.163Z",
+      "id": "180edc7a-cf34-4c94-8698-3ecec48dd761",
+      "jobId": "T-comfy-ops-48-white-border-plus2",
+      "metrics": {
+        "completedImages": 2,
+        "failures": 0,
+        "status": "visual_qc_complete"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-27T12:50:03.025Z",
+      "id": "c955ad3d-9f2f-43d1-b085-48fdbf665217",
+      "jobId": "T-comfy-ops-48-panel-structure-A",
+      "metrics": {
+        "completedImages": 1,
+        "elapsedSeconds": 29,
+        "failures": 0,
+        "status": "generated"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-27T12:51:22.514Z",
+      "id": "285ea1aa-540b-4b1e-a450-49a7d958146f",
+      "jobId": "T-comfy-ops-48-panel-structure-B",
+      "metrics": {
+        "completedImages": 1,
+        "elapsedSeconds": 26,
+        "failures": 0,
+        "status": "generated"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-27T12:54:46.545Z",
+      "id": "e09b560b-0f4a-49af-99a9-96e42e384322",
+      "jobId": "T-comfy-ops-48-panel-structure-A-eastern",
+      "metrics": {
+        "completedImages": 1,
+        "elapsedSeconds": 29,
+        "failures": 0,
+        "status": "generated"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-27T12:55:30.645Z",
+      "id": "61414ecb-7979-4975-88ea-e332a9a2de40",
+      "jobId": "T-comfy-ops-48-panel-structure-A-dwarf",
+      "metrics": {
+        "completedImages": 1,
+        "elapsedSeconds": 29,
+        "failures": 0,
+        "status": "generated"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-09-27T12:56:14.702Z",
+      "id": "79548957-bc1a-4c4a-ac42-9603b53fb683",
+      "jobId": "T-comfy-ops-48-panel-structure-A-ice-wolf",
+      "metrics": {
+        "completedImages": 1,
+        "elapsedSeconds": 29,
+        "failures": 0,
+        "status": "generated"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-01T14:55:44.702Z",
+      "id": "e12df675-38b2-48de-8fba-4fd1e832ae6e",
+      "jobId": "qwen-image-2.1-multiref-20261001-test01",
+      "metrics": {
+        "completedImages": 1,
+        "elapsedSeconds": 28,
+        "peakVramMeasured": false,
+        "postRunFreeVramBytes": 7248421804,
+        "status": "generated"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-01T15:26:16.827Z",
+      "id": "01a54f9c-a7b0-415b-9bfa-3941836adc1c",
+      "jobId": "qwen21_multiref_weapon_test",
+      "metrics": {
+        "elapsedSeconds": 35,
+        "peakVramMeasured": false,
+        "postRunFreeVramMb": 8012
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-01T15:34:30.148Z",
+      "id": "d8a311e5-8908-4c7d-afaa-5079d249f7ac",
+      "jobId": "krea2_single_character_refs_20261001",
+      "metrics": {
+        "memory_used_mb": 23080,
+        "sampled_during_run": true,
+        "utilization_gpu_pct": 100
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-01T15:38:24.242Z",
+      "id": "7081fb18-5b0c-4308-8d12-ca2c9fd8d813",
+      "jobId": "krea2_single_character_refs_20261001",
+      "metrics": {
+        "memory_used_mb": 22408,
+        "sampled_during_run": true,
+        "utilization_gpu_pct": 100
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-01T15:40:48.600Z",
+      "id": "b49d4b29-7822-477d-8d7f-e945eac2e4be",
+      "jobId": "krea2_single_character_refs_20261001",
+      "metrics": {
+        "memory_used_mb": 22888,
+        "sampled_during_run": true,
+        "utilization_gpu_pct": 100
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-01T15:51:40.989Z",
+      "id": "cd76be62-f677-4ac2-973b-482a62fa4b2d",
+      "jobId": "qwen21_editorial_variations_20261001",
+      "metrics": {
+        "completedCases": 6,
+        "elapsedSeconds": 188,
+        "peakVramMeasured": false,
+        "postRunFreeVramMb": 6874
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-01T16:03:51.159Z",
+      "id": "3ea46582-6a6c-42dd-ad44-aba778bca9ca",
+      "jobId": "qwen21_action_scene_hair_20261001",
+      "metrics": {
+        "completedCases": 4,
+        "elapsedSeconds": 92,
+        "peakVramMeasured": false,
+        "postRunFreeVramMb": 6874
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-01T16:27:52.266Z",
+      "id": "39a957eb-e1d0-436b-8acb-b40ff8e50e17",
+      "jobId": "qwen21_duo_face_action_headwear_20261002",
+      "metrics": {
+        "completedCases": 3,
+        "elapsedSeconds": 173,
+        "peakVramMeasured": false,
+        "postRunFreeVramMb": 6874
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-01T16:37:34.231Z",
+      "id": "524cbbd7-7502-4c45-b2d1-6597ed5ec6a6",
+      "jobId": "krea2_shared_costume_weapon_20261002",
+      "metrics": {
+        "memory_used_mb": 23208,
+        "sampled_during_run": true,
+        "utilization_gpu_pct": 100
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T08:24:09.822Z",
+      "id": "cca9497b-c1b0-47f3-9b48-0fecc0d08d53",
+      "jobId": "qwen_image_2_1_shared_costume_weapon_20261002",
+      "metrics": {
+        "memory_used_mb": 19012,
+        "sampled_during_run": true,
+        "utilization_gpu_pct": 100
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T08:27:46.666Z",
+      "id": "2b831a08-03e0-42b1-bc8d-24682ae35b52",
+      "jobId": "qwen_image_2_1_shared_costume_weapon_20261002",
+      "metrics": {
+        "memory_used_mb": 19012,
+        "sampled_during_run": true,
+        "utilization_gpu_pct": 100
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T08:40:29.432Z",
+      "id": "1ba1a40e-2317-4b0a-a1eb-64869d882332",
+      "jobId": "qwen_image_2_1_shared_costume_weapon_20261002",
+      "metrics": {
+        "memory_used_mb": 19012,
+        "sampled_during_run": true,
+        "utilization_gpu_pct": 100
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T09:01:16.706Z",
+      "id": "81f4132a-22f7-40e6-8e0a-9f12cf9a51d7",
+      "jobId": "qwen_image_2_1_bare_face_uniform_20261002",
+      "metrics": {
+        "memory_used_mb": 17636,
+        "sampled_during_run": true,
+        "utilization_gpu_pct": 100
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T09:03:31.548Z",
+      "id": "a321d65f-1f54-4945-bcee-4c69ebbf2675",
+      "jobId": "qwen_image_2_1_bare_face_uniform_20261002",
+      "metrics": {
+        "memory_used_mb": 18468,
+        "sampled_during_run": true,
+        "utilization_gpu_pct": 100
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T09:28:46.969Z",
+      "id": "abb53f81-effa-41d6-b6ca-be89afd6e6e7",
+      "jobId": "qwen_image_2_1_duo_proportion_20261002",
+      "metrics": {
+        "memory_used_mb": 17190,
+        "sampled_during_run": true,
+        "utilization_gpu_pct": 99
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T09:31:03.656Z",
+      "id": "db163277-82b7-4f42-a0a4-907d9f9ad665",
+      "jobId": "qwen_image_2_1_duo_proportion_20261002",
+      "metrics": {
+        "memory_used_mb": 18886,
+        "sampled_during_run": true,
+        "utilization_gpu_pct": 100
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T10:05:25.318Z",
+      "id": "48827efe-b12a-4f2c-87c4-2fdbdc86d459",
+      "jobId": "qwen_image_2_1_text_proportion_height_20261002",
+      "metrics": {
+        "memory_used_mb": 18470,
+        "sampled_during_run": true,
+        "utilization_gpu_pct": 100
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T10:48:06.608Z",
+      "id": "c74e84c7-cea8-4664-99c1-432e66600d50",
+      "jobId": "qwen_image_2_1_single_body_type_20261002",
+      "metrics": {
+        "memory_used_mb": 18982,
+        "sampled_during_run": true,
+        "utilization_gpu_pct": 100
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T11:59:08.749Z",
+      "id": "6f02e0b8-90c3-4a93-89a2-90b07a59a9d4",
+      "jobId": "qwen_image_2_1_civitai_character_sheet_20261002",
+      "metrics": {
+        "memory_used_mb": 17798,
+        "sampled_during_run": true,
+        "utilization_gpu_pct": 100
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T12:23:52.258Z",
+      "id": "93889d76-8880-4a7f-bac3-c88d78819b24",
+      "jobId": "qwen_image_2_1_face_turnaround_layout_20261002",
+      "metrics": {
+        "elapsedSeconds": 18.02,
+        "peakVramMeasured": false,
+        "result": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T12:30:31.074Z",
+      "id": "c30e1a38-4653-4645-af42-a76d4a89077c",
+      "jobId": "qwen_image_2_1_face_front_back_layout_20261002",
+      "metrics": {
+        "elapsedSeconds": 16.38,
+        "peakVramMeasured": false,
+        "result": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T13:32:12.135Z",
+      "id": "db40de1a-90b0-4186-9b6a-6a6a10c925b9",
+      "jobId": "qwen_image_2_1_staged_character_reference_20261002",
+      "metrics": {
+        "completedImages": 13,
+        "elapsedGenerationSeconds": 234.32,
+        "peakVramMeasured": false,
+        "result": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T14:17:56.195Z",
+      "id": "c2f92942-f6e2-4508-a55e-f3ee5f0ddede",
+      "jobId": "qwen_image_2_1_style_sheet_variants_20261002",
+      "metrics": {
+        "completedImages": 5,
+        "elapsedGenerationSeconds": 80.45,
+        "peakVramMeasured": false,
+        "result": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T15:16:41.309Z",
+      "id": "7be9c751-093c-4596-85b9-8067c59baf8c",
+      "jobId": "qwen_image_2_1_civitai_v3_static_20261002",
+      "metrics": {
+        "elapsedSeconds": 18.02,
+        "peakVramMeasured": false,
+        "result": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T15:35:34.654Z",
+      "id": "7b7bf747-88ac-4620-9931-7ee0841f0c3b",
+      "jobId": "reference:f92b92be-d9ec-49c3-9b7b-2e04118f910d",
+      "metrics": {
+        "elapsedMs": 18356,
+        "outputCount": 1,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T15:37:13.679Z",
+      "id": "8093d443-82d0-4e2e-a13d-cf744e7178ae",
+      "jobId": "reference:2afd0f21-457c-4caf-8fa8-9b9cc8f81a6f",
+      "metrics": {
+        "elapsedMs": 17135,
+        "outputCount": 1,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T15:47:51.989Z",
+      "id": "f685a75b-2d52-4227-83fd-254fadf1bced",
+      "jobId": "sean_h3_motion_booster_ref2va_20261002_baseline",
+      "metrics": {
+        "comfySeconds": 94.296,
+        "peakVramMb": 23038
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T16:02:24.138Z",
+      "id": "11ee6c60-b2ab-431f-b3f5-3a7a53d15763",
+      "jobId": "sean_h3_motion_booster_ref2va_20261002",
+      "metrics": {
+        "peakVramMb": 23530
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T16:11:57.463Z",
+      "id": "b159f1a4-3b71-4dfc-8438-4e05b7b08ab9",
+      "jobId": "sean_h3_motion_booster_ref2va_20261002",
+      "metrics": {
+        "peakVramMb": 23066
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T16:14:49.435Z",
+      "id": "1e7bffd5-442c-47b3-b1cf-3c96ab48fa96",
+      "jobId": "sean_h3_motion_booster_ref2va_20261002",
+      "metrics": {
+        "peakVramMb": 23090
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T16:18:05.567Z",
+      "id": "8ba82be1-7621-4bee-8b46-e1592380c2e6",
+      "jobId": "sean_h3_motion_booster_ref2va_20261002",
+      "metrics": {
+        "peakVramMb": 23114
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T16:31:41.519Z",
+      "id": "94e688f2-237c-47f0-ac0e-becb62a9a502",
+      "jobId": "reference:a612ad40-abd0-420f-a1dc-50c183847411",
+      "metrics": {
+        "elapsedMs": 44885,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 21682,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T16:33:55.357Z",
+      "id": "d3d1d933-9f98-4015-86f1-43356ab68536",
+      "jobId": "reference:5f5abbf2-2018-407e-83dc-9adfc303ca4b",
+      "metrics": {
+        "elapsedMs": 36625,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 18868,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T16:43:58.503Z",
+      "id": "267bb93b-6bb1-4a83-82db-20cb37c28b14",
+      "jobId": "sean_h3_motion_booster_secondary_20261003",
+      "metrics": {
+        "peakVramMb": 23804
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T16:49:45.610Z",
+      "id": "10974f49-27bb-44d4-9294-f4bfd58d5959",
+      "jobId": "sean_h3_motion_booster_secondary_20261003",
+      "metrics": {
+        "peakVramMb": 23804
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T16:57:20.276Z",
+      "id": "a0dea6dc-160e-4976-b928-969bc35f4979",
+      "jobId": "reference:d2fde352-9a1b-4c8b-83ef-766e73972e6b",
+      "metrics": {
+        "elapsedMs": 26919,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 22932,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-02T16:58:57.480Z",
+      "id": "9ac00450-89c9-496e-96c5-b0710d695f05",
+      "jobId": "reference:3547aa4f-9e72-4c7c-9694-3b74e2a733d5",
+      "metrics": {
+        "elapsedMs": 18430,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 17844,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T02:17:36.179Z",
+      "id": "fb23b4c9-53ee-4779-976e-9bd1aa83aed3",
+      "jobId": "reference:65df1d3b-81a0-400e-b919-8e7b307c2d3a",
+      "metrics": {
+        "elapsedMs": 44592,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 18464,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T02:39:18.878Z",
+      "id": "7597be6e-038c-4f15-aeb6-97af2299aa6d",
+      "jobId": "reference:8a662599-f8f9-4d2a-9ebf-e79123cc4e86",
+      "metrics": {
+        "elapsedMs": 28528,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 18402,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T02:42:14.768Z",
+      "id": "84f6c899-5348-41c6-89ba-63a13ae56b92",
+      "jobId": "reference:a0978aa8-2bbf-482a-b341-e9831933bbcc",
+      "metrics": {
+        "elapsedMs": 28396,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 18916,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T02:43:20.163Z",
+      "id": "a9524cb3-00e4-4436-adf0-770983e595a4",
+      "jobId": "reference:e9e07bc6-0f07-4e23-a368-75bec554ec9a",
+      "metrics": {
+        "elapsedMs": 36882,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 18948,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T02:45:39.660Z",
+      "id": "e55e0584-4b74-41de-bb8a-e7a14ebc4d18",
+      "jobId": "reference:2c215eae-7258-423b-a5b6-ccc4145f19e8",
+      "metrics": {
+        "elapsedMs": 38576,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 18948,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T02:47:41.826Z",
+      "id": "a9f2f8c2-7b47-4f8a-b66f-b2cffcde4cd8",
+      "jobId": "reference:7e9d3082-a9fc-4dc3-9e08-695b3218d49f",
+      "metrics": {
+        "elapsedMs": 37800,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 18948,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T02:52:04.524Z",
+      "id": "8e7e3a9f-8f4b-4214-b1bd-ac1a8654c225",
+      "jobId": "reference:472f935a-97e0-4d9d-90c0-c705b4479594",
+      "metrics": {
+        "elapsedMs": 28493,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 18436,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T03:14:14.296Z",
+      "id": "ff03f8f0-81c6-430c-b3cb-8b5f373f8ea3",
+      "jobId": "reference:fee93494-e40b-4180-b524-b624477b5db6",
+      "metrics": {
+        "elapsedMs": 18493,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 17828,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T03:15:48.224Z",
+      "id": "8a00f128-4c10-4d26-8594-238f63b2d2c3",
+      "jobId": "reference:1913176b-0bb6-411c-9fc4-fba39571c88e",
+      "metrics": {
+        "elapsedMs": 16572,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 17830,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T03:22:47.249Z",
+      "id": "ce6b9033-1cf0-4590-a15f-ef595b8d415b",
+      "jobId": "reference:bc5306a8-cf77-4e39-b8a5-a88cb71821fc",
+      "metrics": {
+        "elapsedMs": 38671,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 18918,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T03:29:34.757Z",
+      "id": "0173d570-1c75-4f99-8bfb-c824ce62d39a",
+      "jobId": "reference:698812b4-38b6-4c12-b91a-0877b23955f4",
+      "metrics": {
+        "elapsedMs": 31300,
+        "outputCount": 3,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 15878,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T03:49:17.371Z",
+      "id": "d7b10c95-3e27-4880-8f2b-f4df95b0b050",
+      "jobId": "reference:70be6a87-b4c2-4aeb-9d12-900f7603fc79",
+      "metrics": {
+        "elapsedMs": 18442,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 22522,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T03:51:15.864Z",
+      "id": "818f6e60-3ee7-4d28-9ba1-8872d4ebf96a",
+      "jobId": "reference:19103886-82cf-45b7-b36a-a92ad08ae11a",
+      "metrics": {
+        "elapsedMs": 14405,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 21178,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T03:51:40.915Z",
+      "id": "3b7234da-c0a0-4b13-b89b-28d1b2342f1f",
+      "jobId": "reference:09231614-bb85-43a4-9091-dbbe04a03d80",
+      "metrics": {
+        "elapsedMs": 10375,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 21114,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T03:52:31.370Z",
+      "id": "1845ae66-f853-4d4a-af04-1ae35f020d06",
+      "jobId": "reference:ee2809d4-a88f-48fb-9cd5-17751ef9ebae",
+      "metrics": {
+        "elapsedMs": 10357,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 21114,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T03:53:27.135Z",
+      "id": "05d694d9-4cf0-44d7-b29f-1879eb12d812",
+      "jobId": "reference:9d762ad7-240a-41b0-81e7-36397a03bf4f",
+      "metrics": {
+        "elapsedMs": 10357,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 21114,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T03:54:40.768Z",
+      "id": "6f7562fe-57df-4ef9-9777-1b7edfb32cf1",
+      "jobId": "reference:0e13939f-0027-4e9d-9837-dac7d71c285e",
+      "metrics": {
+        "elapsedMs": 10398,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 21082,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T03:55:37.959Z",
+      "id": "08248b89-f858-4604-923d-bdb67acb8aec",
+      "jobId": "reference:290f05b5-801e-4f24-a8a4-02649165a510",
+      "metrics": {
+        "elapsedMs": 10408,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 21082,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T03:56:03.767Z",
+      "id": "0b2a4b06-9a04-4912-a759-112fc8f839a3",
+      "jobId": "reference:b9026922-b9ee-44d0-83be-8a90203b21e3",
+      "metrics": {
+        "elapsedMs": 10360,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 21082,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T03:56:51.745Z",
+      "id": "0322c6aa-0794-49ee-953d-1dcdcc4e36b2",
+      "jobId": "reference:c3c3671a-901c-4d6a-ba6b-c15aabc76797",
+      "metrics": {
+        "elapsedMs": 20450,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 21882,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T03:58:51.155Z",
+      "id": "cd275879-508b-4f14-923d-9dbfb3413d5b",
+      "jobId": "reference:8180b8c3-046b-47ee-bf59-9ef04873ef74",
+      "metrics": {
+        "elapsedMs": 90770,
+        "outputCount": 0,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 19450,
+        "succeeded": false
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T04:45:32.896Z",
+      "id": "0bfd7d37-4a90-45de-91c9-940c4ae20478",
+      "jobId": "reference:7342e417-3953-47fa-9d9e-7137e510e112",
+      "metrics": {
+        "elapsedMs": 23153,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 8434,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T04:46:24.985Z",
+      "id": "7f56b184-a32d-434c-a8ce-212cff2def56",
+      "jobId": "reference:d47b6fe1-075c-4f1f-8e7d-d9ca8045cd56",
+      "metrics": {
+        "elapsedMs": 8529,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 8434,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T04:47:02.111Z",
+      "id": "24d8a56d-5d33-4b45-b0a3-9bbb987da1df",
+      "jobId": "reference:4c0619b2-04b1-41a7-a7a4-1fba6bb36235",
+      "metrics": {
+        "elapsedMs": 10594,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 8434,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T04:54:56.939Z",
+      "id": "60ccf23f-cd47-42b7-abdc-a0011b798abe",
+      "jobId": "qwen_image_2_1_charactersheet_v3_domain_validation_20261003",
+      "metrics": {
+        "peakVramMeasured": false,
+        "runs": 15,
+        "status": "generated_qc_pending"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T05:02:38.816Z",
+      "id": "017ad694-fd57-4aef-bdd6-25edc2060cc7",
+      "jobId": "qwen_image_2_1_charactersheet_v3_domain_validation_20261003-retries",
+      "metrics": {
+        "peakVramMeasured": false,
+        "runs": 6,
+        "status": "generated_qc_pending"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T05:03:14.087Z",
+      "id": "602ef0d3-2d18-4a9f-affc-ad65c15068ef",
+      "jobId": "reference:81360c8f-66ac-46fb-841d-02ad228a6e21",
+      "metrics": {
+        "elapsedMs": 24728,
+        "outputCount": 3,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 17816,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T05:07:38.509Z",
+      "id": "4f9c13a5-011a-4e5e-83ad-9cd590507a23",
+      "jobId": "qwen_image_2_1_charactersheet_v3_domain_validation_20261003-retries",
+      "metrics": {
+        "peakVramMeasured": false,
+        "runs": 15,
+        "status": "generated_qc_pending"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T05:57:47.102Z",
+      "id": "e60bbbfb-97b6-4c57-8c49-8696a2f25963",
+      "jobId": null,
+      "metrics": {},
+      "resourceId": null
+    },
+    {
+      "capturedAt": "2026-10-03T06:09:34.044Z",
+      "id": "2eff3af1-4d9a-46e7-9187-d338ffbb9668",
+      "jobId": "remote-750a1fff-c5dc-426c-81d1-4e33811caab4",
+      "metrics": {
+        "peakVramMb": 23100
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T06:51:51.458Z",
+      "id": "60f96f06-a894-473a-bc08-b28b72127efe",
+      "jobId": "qwen_image_2_1_object_prompt_ab_20261003-agent-prompts",
+      "metrics": {
+        "peakVramMb": 21720,
+        "promptCount": 0,
+        "status": "agent_prompt_partial_error"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T06:52:18.503Z",
+      "id": "77cf2e34-f8aa-4eef-a4e2-e2a176c32625",
+      "jobId": "qwen_image_2_1_object_prompt_ab_20261003-agent-prompts",
+      "metrics": {
+        "peakVramMb": 2104,
+        "promptCount": 0,
+        "status": "agent_prompt_partial_error"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T06:53:40.261Z",
+      "id": "1152068c-57a2-42d7-9f0c-13ad6534ee89",
+      "jobId": "qwen_image_2_1_object_prompt_ab_20261003-agent-prompts",
+      "metrics": {
+        "peakVramMb": 11948,
+        "promptCount": 3,
+        "status": "agent_prompts_ready_pe_pending"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T07:12:05.092Z",
+      "id": "1056b441-5153-4661-881b-bae52b7dca46",
+      "jobId": "qwen_image_2_1_object_prompt_ab_20261003",
+      "metrics": {
+        "generatedRuns": 18,
+        "peakVramMb": 20110,
+        "status": "generated_qc_pending"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T07:13:12.273Z",
+      "id": "ebf56e9c-cbbb-4d9a-8027-7c5a74fd6382",
+      "jobId": "reference:817239e7-2077-43bd-ba0d-19087c019d49",
+      "metrics": {
+        "elapsedMs": 10377,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 17358,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T07:13:58.619Z",
+      "id": "df02162d-f30f-4663-9be6-6a7cc61ef57d",
+      "jobId": "reference:368a0f38-e163-4979-81ef-41b962d3f600",
+      "metrics": {
+        "elapsedMs": 18424,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 17806,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T07:14:38.880Z",
+      "id": "fcd36256-0bec-42aa-9e3c-e175a4da9497",
+      "jobId": "reference:ab7c5108-f51e-41fa-ab85-5ee5162aff67",
+      "metrics": {
+        "elapsedMs": 16790,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 17806,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T07:15:22.345Z",
+      "id": "69bfc0d8-582e-4ab0-892b-f32eeb070892",
+      "jobId": "reference:0a72aa0d-07b4-4fe2-b796-8611953a64e3",
+      "metrics": {
+        "elapsedMs": 18424,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 17808,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T07:15:59.052Z",
+      "id": "1b1655d6-f9b9-4663-99e4-5ec30b1f6489",
+      "jobId": "reference:04b83eb8-2135-428b-9a33-1e5f3eeeb4ef",
+      "metrics": {
+        "elapsedMs": 18468,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 17808,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T07:27:33.901Z",
+      "id": "f5a528b8-49df-4e5a-abde-5f923c08efbc",
+      "jobId": "reference:51199404-4450-4ce9-ae3b-87ef83a9a91b",
+      "metrics": {
+        "elapsedMs": 30834,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 18768,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T07:30:50.676Z",
+      "id": "0756a394-1515-47df-8311-e51140545628",
+      "jobId": "reference:0c913c78-b4a5-42c4-8099-28a6d1e6d3e9",
+      "metrics": {
+        "elapsedMs": 30657,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 18800,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T07:32:53.051Z",
+      "id": "9e6956aa-57ba-4586-82cc-025b409a8991",
+      "jobId": "reference:270edce8-7dbc-4917-b2f3-abb12a09ec73",
+      "metrics": {
+        "elapsedMs": 30616,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 18768,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T07:35:10.334Z",
+      "id": "32c6794d-d286-44e6-972d-5fd6bc78f6ba",
+      "jobId": "reference:e8bd0ef2-3741-474d-a514-39a348e9ba90",
+      "metrics": {
+        "elapsedMs": 24522,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 18480,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T07:36:49.123Z",
+      "id": "54296fcd-fef5-4cd1-b38b-6ec06782bd79",
+      "jobId": "reference:8250092e-e43e-4640-936d-71bf14a5581b",
+      "metrics": {
+        "elapsedMs": 28537,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 18448,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T07:38:15.593Z",
+      "id": "8bc0273e-7f6a-4a3f-b567-139fb2c4e6da",
+      "jobId": "reference:453618b6-15f7-40fc-a42b-1492a625518f",
+      "metrics": {
+        "elapsedMs": 28526,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 18448,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T07:38:59.535Z",
+      "id": "153b92cc-5423-429a-b583-7d17ee8f463e",
+      "jobId": "reference:83b2bf9f-abdf-43e5-903b-d4092625e786",
+      "metrics": {
+        "elapsedMs": 16590,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 17808,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T07:42:37.700Z",
+      "id": "bc827008-dc38-40fc-a433-4b15f514993a",
+      "jobId": "reference:812e1be0-312e-4ab2-b6f0-677e2a5b4a73",
+      "metrics": {
+        "elapsedMs": 16673,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 17808,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T07:43:25.489Z",
+      "id": "8d13f152-d660-496f-9e02-583054501b19",
+      "jobId": "reference:1a2deeda-da01-47dc-89d3-a7f85448bc0a",
+      "metrics": {
+        "elapsedMs": 20743,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 15952,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T07:50:01.671Z",
+      "id": "6acb9740-4058-4a5e-a143-cac1f41e4e32",
+      "jobId": "reference:99a9f26e-9797-45fa-b723-3a2ebd4579a6",
+      "metrics": {
+        "elapsedMs": 30564,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 22200,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T07:52:15.517Z",
+      "id": "7252379f-03a4-44ad-a4f6-b70cba495c8b",
+      "jobId": "reference:ba17bf8b-74f4-4b38-a199-acd65a1584ee",
+      "metrics": {
+        "elapsedMs": 30561,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 21400,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T07:54:25.598Z",
+      "id": "4a12b9c7-6d4a-4209-91e9-6bd92ed98db9",
+      "jobId": "reference:c6c6c329-cf09-44b8-9467-ef4b41adfb6b",
+      "metrics": {
+        "elapsedMs": 16536,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 21208,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T07:56:36.701Z",
+      "id": "8e9b5885-64e7-493b-b690-086aeac57b8b",
+      "jobId": "reference:f69e1827-9d31-4219-82d5-f06e1e02aeb4",
+      "metrics": {
+        "elapsedMs": 10415,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 20472,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T07:57:29.104Z",
+      "id": "41d6ca8c-31a1-40a5-b5f8-9630a30acdf9",
+      "jobId": "reference:cd09c87e-4de7-4fa4-bad1-1195ce0f1cec",
+      "metrics": {
+        "elapsedMs": 10376,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 20472,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T10:43:54.478Z",
+      "id": "61fa0d74-896d-4261-b0b2-0b9f40a152a2",
+      "jobId": "d4f0ad05-85e2-41ee-b35f-fecde286db6b",
+      "metrics": {
+        "elapsedSec": 126.181,
+        "peakVramMb": 23469.798574447632
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T10:55:42.459Z",
+      "id": "8cb862cf-3d4d-41b7-b255-91efade99747",
+      "jobId": "95d9c2fa-067b-4187-9ced-491821570549",
+      "metrics": {
+        "elapsedSec": 85.999,
+        "peakVramMb": 23152.340658187866
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T11:13:35.175Z",
+      "id": "8d511cab-7632-4508-8aec-ed342f471845",
+      "jobId": "3266800a-6109-4975-b76e-8ed6639f3ba5",
+      "metrics": {
+        "elapsedSec": 95.938,
+        "peakVramMb": 23178.348348617554
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T11:15:29.090Z",
+      "id": "2beabf0c-1715-4e5d-bb21-86269d1647d4",
+      "jobId": "70b598e0-8256-4918-b1e3-435cc9f1c6b6",
+      "metrics": {
+        "elapsedSec": 91.9,
+        "peakVramMb": 23171.803548812866
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T11:20:09.296Z",
+      "id": "bd07afa3-561d-42ea-ba8a-a2c927763a43",
+      "jobId": "f5a46496-ed0e-4a53-8df3-909cfbb7fc2c",
+      "metrics": {
+        "elapsedSec": 85.459,
+        "peakVramMb": 23182.576009750366
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T11:23:08.223Z",
+      "id": "4ad4c06e-4fa5-4906-9750-ec5944ee8e40",
+      "jobId": "a7279910-f993-42fc-9545-4202af25b1cc",
+      "metrics": {
+        "elapsedSec": 75.392,
+        "peakVramMb": 23196.551595687866
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T13:04:54.413Z",
+      "id": "09c03bc4-f8b2-42f4-930d-e72764ff3b6e",
+      "jobId": "reference:05917be9-3aa5-4848-b959-59ecb6c55ac5",
+      "metrics": {
+        "elapsedMs": 39475,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 22737,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T13:05:28.377Z",
+      "id": "008cfbec-26e6-44f1-a346-e185b411e680",
+      "jobId": "reference:b00c5be2-5bb5-44ec-b589-7cb561e13128",
+      "metrics": {
+        "elapsedMs": 20508,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 18545,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T13:06:29.065Z",
+      "id": "291114d6-f491-47ba-84a4-eca16245ea04",
+      "jobId": "reference:1af2f4d2-639b-410c-9bf0-53221f0ca54d",
+      "metrics": {
+        "elapsedMs": 10428,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 18161,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T18:04:44.618Z",
+      "id": "b94a25ee-8360-445f-9b37-e0fe8dd3303e",
+      "jobId": "16d49ccd-512b-43d2-9741-9c9fd15707a6",
+      "metrics": {
+        "elapsedSec": 111.326,
+        "peakVramMb": 23357.739004135132
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T18:06:32.334Z",
+      "id": "803bd86c-f086-4bfe-947a-b2119aeeab87",
+      "jobId": "28090f85-3c38-45dd-ba35-c56fc5dfc1c5",
+      "metrics": {
+        "elapsedSec": 100.862,
+        "peakVramMb": 23189.568075180054
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T18:10:34.124Z",
+      "id": "a95826bd-b52f-493f-8b47-6797661eed0a",
+      "jobId": "aab1ccb6-1ca6-446b-b7e9-eeaba41d3704",
+      "metrics": {
+        "elapsedSec": 76.29,
+        "peakVramMb": 23176.88570213318
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T18:12:20.152Z",
+      "id": "5e8c1cd1-0522-4489-a387-3d2ce981c546",
+      "jobId": "59a03a10-095f-4b33-8187-211e2f2700aa",
+      "metrics": {
+        "elapsedSec": 96.853,
+        "peakVramMb": 23326.240072250366
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T18:23:14.431Z",
+      "id": "77af8d15-77d3-4d45-9e0e-a34acbca2e20",
+      "jobId": "d54576af-b6b6-443a-88f5-76bb4e8575e5",
+      "metrics": {
+        "elapsedSec": 185.993,
+        "peakVramMb": 23414.82906150818
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T18:38:15.139Z",
+      "id": "52d5bf45-c9ad-4433-8992-f47fe8ffcb04",
+      "jobId": "414f8436-1205-4a97-95a6-71ec8d9b00b7",
+      "metrics": {
+        "elapsedSec": 97.685,
+        "peakVramMb": 22997.98988342285
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T23:01:41.374Z",
+      "id": "bb7f4ec1-9841-43b9-9bda-91a4e79e0945",
+      "jobId": "2ec41dd5-1f33-4f2f-b3cf-10601343667e",
+      "metrics": {
+        "elapsedSec": 200.997,
+        "peakVramMb": 23230.818140029907
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T23:15:25.909Z",
+      "id": "8bb0482d-a71d-4937-a4b1-c0a8735f4df6",
+      "jobId": "a22002a9-cde2-42a0-9d45-9d7932e8505f",
+      "metrics": {
+        "elapsedSec": 105.6,
+        "peakVramMb": 23678.64360809326
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T23:20:10.454Z",
+      "id": "d62c9236-d706-44c1-bf6e-a6b981587eb3",
+      "jobId": "7bdf5cc4-eaa1-4a1d-8fd3-f89598c018d5",
+      "metrics": {
+        "elapsedSec": 80.81,
+        "peakVramMb": 23216.84166908264
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T23:25:38.236Z",
+      "id": "55feb7ad-3956-46e1-866b-415bab91f7c7",
+      "jobId": "1c64d684-531f-468e-beac-4e055fd959d6",
+      "metrics": {
+        "elapsedSec": 100.549,
+        "peakVramMb": 23311.05736732483
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-03T23:37:08.443Z",
+      "id": "90372072-ed04-45a0-9946-be78ff9e5d32",
+      "jobId": "c8f3caec-ba74-437a-a8a5-fa767e66f587",
+      "metrics": {
+        "elapsedSec": 186.158,
+        "peakVramMb": 23224.581411361694
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T04:24:42.719Z",
+      "id": "0b5f9669-e501-4243-a5a5-0a1760158ae0",
+      "jobId": "679c3767-1dba-499d-9ea8-be644cec979d",
+      "metrics": {
+        "elapsedSec": 90.58,
+        "peakVramMb": 23430.11986732483
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T04:32:15.097Z",
+      "id": "86b7bd3d-79ff-445e-af38-fa2cf7811a91",
+      "jobId": "b64c8eca-711e-4d01-986c-b2a19b8ac9ef",
+      "metrics": {
+        "elapsedSec": 100.613,
+        "peakVramMb": 23480.01860809326
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T04:35:42.759Z",
+      "id": "2c87f9a0-03a6-4a24-aa8e-f15a776a8ee2",
+      "jobId": "a0333ad1-db36-4cc7-9316-ba9e5cd127e6",
+      "metrics": {
+        "elapsedSec": 75.563,
+        "peakVramMb": 23118.95495033264
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T04:39:14.579Z",
+      "id": "50d57857-92e8-4b79-9276-041d857a982b",
+      "jobId": "1ec2d7df-17c2-403d-ace4-e4278eabf8a7",
+      "metrics": {
+        "elapsedSec": 100.516,
+        "peakVramMb": 23222.96392059326
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T04:58:13.405Z",
+      "id": "c88dcb49-e08e-4ff6-8d27-4f797334330c",
+      "jobId": "2b99d604-2cd0-49ec-a732-1bde489ec78e",
+      "metrics": {
+        "elapsedSec": 100.667,
+        "peakVramMb": 23301.86791419983
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T05:03:07.195Z",
+      "id": "c311e865-2adf-4793-87ae-184989b7f81e",
+      "jobId": "2c6af2d8-43b9-4dbc-b0dd-c79ac52fbd0b",
+      "metrics": {
+        "elapsedSec": 80.593,
+        "peakVramMb": 23225.57995033264
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T05:07:18.119Z",
+      "id": "c2bfa058-c5fa-4987-af21-6cc80ad841f4",
+      "jobId": "78c487b6-e122-4ae9-9715-6df5d488d860",
+      "metrics": {
+        "elapsedSec": 100.55,
+        "peakVramMb": 23164.647022247314
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T05:22:56.542Z",
+      "id": "56feb5cc-9964-4cb6-baf8-dc3d54861abc",
+      "jobId": "bbb60a4e-2704-468c-92f5-b462139b28e6",
+      "metrics": {
+        "elapsedSec": 95.705,
+        "peakVramMb": 23442.94994544983
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T05:32:18.890Z",
+      "id": "10718cc9-2cba-422b-a610-2347853dcdff",
+      "jobId": "6ff853a9-2d3a-4ad9-b971-62def9e124f8",
+      "metrics": {
+        "elapsedSec": 105.582,
+        "peakVramMb": 23274.087518692017
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T05:39:25.055Z",
+      "id": "d8550a61-193e-4c77-ad68-5009da655dce",
+      "jobId": "1592bc04-eb1e-40bb-a114-1b0a0fc29661",
+      "metrics": {
+        "elapsedSec": 80.593,
+        "peakVramMb": 23227.68248939514
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T05:43:15.814Z",
+      "id": "47ab5b3d-af37-4566-95c4-da62ee02d05c",
+      "jobId": "5bab406b-744c-4674-84a9-36d0be20ad0b",
+      "metrics": {
+        "elapsedSec": 105.635,
+        "peakVramMb": 23303.47631263733
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T05:47:34.007Z",
+      "id": "d2d7b5b3-0e89-4a93-9391-d289ae98d79a",
+      "jobId": "4ed9180a-faf3-4014-a55a-a78535e48819",
+      "metrics": {
+        "elapsedSec": 105.618,
+        "peakVramMb": 23152.93236732483
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T06:01:34.038Z",
+      "id": "04dd52f3-cabb-4842-8322-40f2b8fa2f84",
+      "jobId": "92dbf8fa-fc51-49fb-8f45-a914f9297c8c",
+      "metrics": {
+        "elapsedSec": 95.998,
+        "peakVramMb": 23443.36010169983
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T06:07:30.140Z",
+      "id": "2e267509-7d25-4b7d-a433-464024ab4d88",
+      "jobId": "b6cf15f3-480e-473c-b560-aae73c90a2f5",
+      "metrics": {
+        "elapsedSec": 105.609,
+        "peakVramMb": 23339.420526504517
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T09:02:19.419Z",
+      "id": "4231af6f-0c9e-4fa0-a2a0-710523c67cd2",
+      "jobId": "1a61fb81-1274-4824-a072-88ab52034634",
+      "metrics": {
+        "elapsedSec": 80.71,
+        "peakVramMb": 23227.84655189514
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T09:10:10.977Z",
+      "id": "e05fa12a-b287-41cb-a6fa-93d35474e244",
+      "jobId": "f37fe841-3d96-4a24-86a1-19628564de99",
+      "metrics": {
+        "elapsedSec": 125.761,
+        "peakVramMb": 23238.551874160767
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T09:16:23.858Z",
+      "id": "6bfc7c38-39db-43df-b0ba-e14280a6b8dd",
+      "jobId": "b3362266-52f2-43a8-858f-71a943cfba7e",
+      "metrics": {
+        "elapsedSec": 125.687,
+        "peakVramMb": 23170.899530410767
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T09:23:23.159Z",
+      "id": "f03a9b2e-d082-4f29-ba78-f493e80dc6e1",
+      "jobId": "e5fc191e-0e4d-4105-a040-a9fecb807890",
+      "metrics": {
+        "elapsedSec": 190.716,
+        "peakVramMb": 23378.65123939514
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T09:31:45.045Z",
+      "id": "c32d670c-20df-4800-b672-39cf1aad16a8",
+      "jobId": "dd44eebb-3401-46ff-9e23-dfe5e5a253c0",
+      "metrics": {
+        "elapsedSec": 190.857,
+        "peakVramMb": 23380.00475502014
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T09:41:33.301Z",
+      "id": "6608f820-443c-4cda-af52-20b426058876",
+      "jobId": "29448db9-ddbc-403c-b117-0473c8ca9708",
+      "metrics": {
+        "elapsedSec": 190.831,
+        "peakVramMb": 23356.92760658264
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T10:08:38.041Z",
+      "id": "a9396690-0ed6-42d6-993c-3c00a47748e5",
+      "jobId": "c10a430e-060d-4992-ac57-4cbbfda11b40",
+      "metrics": {
+        "elapsedSec": 95.939,
+        "peakVramMb": 23444.57006263733
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T10:14:00.327Z",
+      "id": "d7936ecb-744d-4a50-bfbb-492cface7b59",
+      "jobId": "30665aec-18d1-45ec-939d-a523bc35d46f",
+      "metrics": {
+        "elapsedSec": 105.729,
+        "peakVramMb": 23356.527948379517
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T10:19:19.690Z",
+      "id": "42d6ad81-314e-42fc-bf96-aa2e6751c318",
+      "jobId": "1f7d77ba-905f-42ce-9d2e-4ee75fb32fec",
+      "metrics": {
+        "elapsedSec": 80.613,
+        "peakVramMb": 23218.67760658264
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T10:25:05.821Z",
+      "id": "fdc7578f-72c7-4f44-a6ac-1ffd9084dcfa",
+      "jobId": "70373d17-4687-42b5-9be1-312e42245550",
+      "metrics": {
+        "elapsedSec": 125.66,
+        "peakVramMb": 23170.981561660767
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T10:32:54.675Z",
+      "id": "15db3f3a-ac06-4a05-b7f0-f4caa81b465f",
+      "jobId": "1debc2ef-c6f4-4cbb-9007-0801d94466d4",
+      "metrics": {
+        "elapsedSec": 190.835,
+        "peakVramMb": 23357.68639564514
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T10:45:43.150Z",
+      "id": "1c30e769-3925-432a-a185-65f2fff1568e",
+      "jobId": "c75e5638-4ddd-4f7a-aa31-997e5637ff0c",
+      "metrics": {
+        "elapsedSec": 190.833,
+        "peakVramMb": 23262.34264564514
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T11:02:14.609Z",
+      "id": "f5713c06-f553-4156-b424-395daaad7653",
+      "jobId": "6aa306aa-9474-421a-bd2a-f94c6eae2394",
+      "metrics": {
+        "elapsedSec": 191.167,
+        "peakVramMb": 23262.34264564514
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T11:40:23.233Z",
+      "id": "972f9634-5529-49a8-8ae4-9a6093cc59da",
+      "jobId": "reference:e34c1f58-9041-4bdb-9518-e935526fa8a5",
+      "metrics": {
+        "elapsedMs": 24964,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 22606,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T11:40:36.691Z",
+      "id": "4f326731-953b-4dd8-ab32-41269c6babbd",
+      "jobId": "reference:784f866a-48f2-4a14-b998-a2338877c47b",
+      "metrics": {
+        "elapsedMs": 10367,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 16240,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T12:08:06.116Z",
+      "id": "946e921b-17a4-47ff-a274-77f7b039b063",
+      "jobId": "1d223e8a-77b5-44d0-83d1-f97d48b3a544",
+      "metrics": {
+        "elapsedSec": 136.955,
+        "peakVramMb": 23323.21392059326
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T12:13:46.385Z",
+      "id": "e842b6b1-9eee-4949-ac96-1633e85c71cc",
+      "jobId": "reference:ebd71c8b-1a96-40e5-9320-b4c12f6f1808",
+      "metrics": {
+        "elapsedMs": 42810,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 22608,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T12:14:16.372Z",
+      "id": "722b5896-2cf0-4958-b095-4d00e84b037d",
+      "jobId": "reference:c279872e-e614-4995-907d-71c7662e38f3",
+      "metrics": {
+        "elapsedMs": 26616,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 17840,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T12:14:37.037Z",
+      "id": "4bd73263-1bff-4e7d-a881-fc44cb6f9bb8",
+      "jobId": "reference:a7d6dfc1-03d1-4c6e-97b8-2ad77262ce9b",
+      "metrics": {
+        "elapsedMs": 16700,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 17840,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T12:15:00.974Z",
+      "id": "d3ea92b5-a80e-4dec-87c2-12bdd8965f92",
+      "jobId": "reference:504def34-0a00-4c12-9eca-a4acb8991382",
+      "metrics": {
+        "elapsedMs": 20482,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 18128,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T12:15:25.105Z",
+      "id": "c0832cdf-5915-44be-a5ca-9cc0fec61f36",
+      "jobId": "reference:e71369a8-36a6-43e1-983f-84cc6208cff7",
+      "metrics": {
+        "elapsedMs": 20459,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 18002,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T12:20:06.996Z",
+      "id": "9461193d-3aaa-41ac-962f-47071cc92e6c",
+      "jobId": "6fb58b1f-e122-47e4-a018-1c2b2b1953ba",
+      "metrics": {
+        "elapsedSec": 109.12,
+        "peakVramMb": 23077.18248939514
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T12:28:10.855Z",
+      "id": "36f244b8-8777-476d-86cd-40e51a4f83f0",
+      "jobId": "ca97476a-d13f-4b42-90ee-bfdf50aebedb",
+      "metrics": {
+        "elapsedSec": 81.609,
+        "peakVramMb": 23177.65514564514
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T12:37:14.334Z",
+      "id": "a7a07fbc-c03a-4bc4-8cbb-8a6e47e6be54",
+      "jobId": "4258a080-6a40-4771-a5d5-5e04ebeff68d",
+      "metrics": {
+        "elapsedSec": 83.35,
+        "peakVramMb": 23177.79870033264
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T12:41:16.549Z",
+      "id": "d8553c08-b0f4-4bde-abb8-c2d711899a6d",
+      "jobId": "reference:3d7014af-9d9f-450a-8403-75290d7e6f6c",
+      "metrics": {
+        "elapsedMs": 30811,
+        "outputCount": 1,
+        "sampleIntervalMs": 5000,
+        "sampledPeakVramMb": 22930,
+        "succeeded": true
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T12:43:18.098Z",
+      "id": "d84d1303-a8bc-40fd-979e-e542aae448f6",
+      "jobId": "9e98b833-5ecd-4c6a-8e1f-73ab703c62b3",
+      "metrics": {
+        "elapsedSec": 92.213,
+        "peakVramMb": 23081.256616592407
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T17:08:55.806Z",
+      "id": "5096920a-6491-4f50-a1f2-848e272f1a1a",
+      "jobId": "9f7023c5-86d4-4b6c-a740-3dbaa8588fb1",
+      "metrics": {
+        "elapsedSec": 136.876,
+        "peakVramMb": 23277.98021888733
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T17:18:07.953Z",
+      "id": "65aa3af1-cac4-49e6-a7c4-1e58617c2766",
+      "jobId": "0141e773-2b56-4ec1-9dd1-54a01e36bdfe",
+      "metrics": {
+        "elapsedSec": 91.154,
+        "peakVramMb": 23023.41491127014
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T17:28:13.326Z",
+      "id": "3c28b997-6960-4799-ac1d-5d946c84888b",
+      "jobId": "8cad3852-e49c-4c93-9619-5cf19ef82e6f",
+      "metrics": {
+        "elapsedSec": 91.008,
+        "peakVramMb": 22979.98815345764
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T17:59:08.499Z",
+      "id": "3fd66ef0-92d7-418f-872a-0955f74a61cb",
+      "jobId": "83614d0c-8b50-4c13-8ed5-a10f371bb176",
+      "metrics": {
+        "elapsedSec": 91.417,
+        "peakVramMb": 22999.38268470764
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T18:13:56.183Z",
+      "id": "b7b81cf0-2e7a-42d1-96a1-aa8d16c2664c",
+      "jobId": "16bd65a4-f982-4db1-bd37-99f86d0f2a22",
+      "metrics": {
+        "elapsedSec": 86.101,
+        "peakVramMb": 22999.32116127014
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T18:21:37.679Z",
+      "id": "6c6a9da2-6562-470d-ad9f-62da4a182595",
+      "jobId": "bbb6fb9d-86a0-4cd5-b549-3b44e211527c",
+      "metrics": {
+        "elapsedSec": 113.161,
+        "peakVramMb": 23026.799306869507
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T18:44:04.156Z",
+      "id": "49f9bb85-154c-4a37-b200-502db9f6c58e",
+      "jobId": "78d5634d-5931-4ae0-ac92-d9c8878eeb56",
+      "metrics": {
+        "elapsedSec": 84.837,
+        "peakVramMb": 23006.94909095764
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T19:05:08.362Z",
+      "id": "5109ea91-710e-4a82-bef6-02147773e9e3",
+      "jobId": "ca55bc4b-e801-4197-9b65-6d0a620f4c4b",
+      "metrics": {
+        "elapsedSec": 85.941,
+        "peakVramMb": 22977.45104408264
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-04T19:27:33.315Z",
+      "id": "5baf5902-b0e2-4b77-9cd1-f1a201bd514a",
+      "jobId": "f5168a7d-a02b-481e-90fa-a5c90254ed1a",
+      "metrics": {
+        "elapsedSec": 88.476,
+        "peakVramMb": 23001.28600502014
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-05T04:06:24.997Z",
+      "id": "5088b77b-9ca2-4094-87ce-66aff76898e3",
+      "jobId": "afb05853-64ac-4ce2-80d7-df31a6b46c14",
+      "metrics": {
+        "elapsedSec": 92.886,
+        "peakVramMb": 23021.08190345764
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-05T04:27:05.384Z",
+      "id": "ad0d597e-d50b-474c-8fd2-90c34d42cb09",
+      "jobId": "1532bf29-f888-4ad6-9974-34fd41ac0b16",
+      "metrics": {
+        "elapsedSec": 97.932,
+        "peakVramMb": 22992.68737220764
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-05T04:37:39.558Z",
+      "id": "95bc9628-5315-41ce-9141-416692b504c7",
+      "jobId": "sean_split_v82_s03b_1532_standard20",
+      "metrics": {
+        "elapsedSec": 150.51055765151978,
+        "result": "succeeded"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-07T11:51:22.027Z",
+      "id": "5311635e-e877-4502-a32f-15faad872f5d",
+      "jobId": "entity-studio:5c8a4cb6-24d8-4cd7-9316-7c80dc5ad752",
+      "metrics": {
+        "peakVramMb": 9110,
+        "status": "failed"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-07T12:31:03.814Z",
+      "id": "41eb9ddc-0c1a-4ffa-9859-98321ad7c4b4",
+      "jobId": "entity-studio:1585d572-7d04-47e1-9be2-cda788432c0d",
+      "metrics": {
+        "peakVramMb": 17476,
+        "status": "succeeded"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-07T12:31:16.065Z",
+      "id": "2e073eda-d951-4db8-a55b-b7b2fcb4aab4",
+      "jobId": "entity-studio:e5b73e08-f520-4e48-bb78-e06e693e872e",
+      "metrics": {
+        "peakVramMb": 18118,
+        "status": "succeeded"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-07T12:32:49.556Z",
+      "id": "a3d13f80-0e7f-48e7-a466-c20f3172e56e",
+      "jobId": "entity-studio:e100e96b-9606-4a9b-b1b5-e1f38e47d05c",
+      "metrics": {
+        "peakVramMb": 19725,
+        "status": "succeeded"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-08T16:58:08.700Z",
+      "id": "eed869db-75b9-4180-8517-23f950185098",
+      "jobId": "entity-studio:61da7aff-72ff-4cca-8950-e70a2783d8c2",
+      "metrics": {
+        "peakVramMb": 17858,
+        "status": "observing"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-08T16:58:32.681Z",
+      "id": "63f3dc61-73df-4e8d-a379-2ad9f5fbd57f",
+      "jobId": "entity-studio:95c8a691-f44b-41e6-8bcb-0b6738ee2910",
+      "metrics": {
+        "peakVramMb": 18308,
+        "status": "observing"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-09T12:03:34.955Z",
+      "id": "5c48ee00-9dde-4b07-82db-b14360f2e25d",
+      "jobId": "entity-studio:74f90c27-e070-4f1d-9604-a6000234f617",
+      "metrics": {
+        "peakVramMb": 17858,
+        "status": "succeeded"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-09T12:03:57.798Z",
+      "id": "3ea7e82d-cf91-49ef-92d9-8a08475ed8a3",
+      "jobId": "entity-studio:8f9f6cec-86fc-4d2a-9f81-a0beebef74f4",
+      "metrics": {
+        "peakVramMb": 18276,
+        "status": "succeeded"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-09T12:29:11.918Z",
+      "id": "ebbc1840-ff55-4668-b739-0543b9ddd179",
+      "jobId": "entity-studio:1728f026-4e06-4a15-8cbb-3311600d3907",
+      "metrics": {
+        "peakVramMb": 18308,
+        "status": "succeeded"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-09T12:35:47.424Z",
+      "id": "25d4b57d-1afe-4720-9b4c-6702e147833d",
+      "jobId": "entity-studio:26760708-2f1f-427f-b892-6d9a3bfa4f87",
+      "metrics": {
+        "peakVramMb": 18276,
+        "status": "succeeded"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-09T12:36:08.563Z",
+      "id": "c2a0b037-0a2c-4211-a369-0d616bb60948",
+      "jobId": "entity-studio:87ec8991-2f0f-46d5-8438-03c5ad19733b",
+      "metrics": {
+        "peakVramMb": 18308,
+        "status": "succeeded"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-09T13:37:00.106Z",
+      "id": "c8512ea2-81b9-4579-9476-25010c4cf679",
+      "jobId": "entity-studio:262637e3-04ee-4f3f-bf76-25e1008e3556",
+      "metrics": {
+        "peakVramMb": 18276,
+        "status": "succeeded"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-09T13:37:47.526Z",
+      "id": "e48e0468-6067-4d7f-a3fc-e0d829d63877",
+      "jobId": "entity-studio:7c6bce4c-bbd3-46b2-ab81-3dc9fe3310f6",
+      "metrics": {
+        "peakVramMb": 18244,
+        "status": "succeeded"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-09T13:38:38.071Z",
+      "id": "60f38212-be97-4a7e-bf68-9c8425dfcaf7",
+      "jobId": "entity-studio:41338c0e-6044-4176-8699-426c680122d1",
+      "metrics": {
+        "peakVramMb": 18244,
+        "status": "succeeded"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-10T15:35:42.049Z",
+      "id": "597cc669-ce6b-432a-b812-de2f15fd1c53",
+      "jobId": "lavila-boats-caption",
+      "metrics": {
+        "peakVramMb": 15200,
+        "secondsPerWindow": 2,
+        "windows": 6
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-10T15:37:25.573Z",
+      "id": "f1162b79-132f-43b9-a882-3e954dcee00c",
+      "jobId": null,
+      "metrics": {},
+      "resourceId": null
+    },
+    {
+      "capturedAt": "2026-10-10T15:37:35.728Z",
+      "id": "3f59823a-0488-4921-baf4-60743a9cf368",
+      "jobId": "lavila-boats-caption-correction",
+      "metrics": {
+        "note": "Correction: prior 15200 MB entry was an estimate, not measured. Actual peak VRAM was not captured.",
+        "peakVramMb": null
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-10T15:47:47.318Z",
+      "id": "9b0d3f1f-c6e1-4d60-9a14-8d085eab19ff",
+      "jobId": "qwen3vl-boats-six-segments",
+      "metrics": {
+        "runtimeSec": 45.32,
+        "segments": 6,
+        "torchPeakAllocatedMb": 5388,
+        "torchPeakReservedMb": 5502
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-10T17:05:56.876Z",
+      "id": "59da26be-91ae-4840-82eb-ed4e9f9b42de",
+      "jobId": "roughcut-qwenvl-context-20261011",
+      "metrics": {
+        "model": "Qwen3-VL-4B FP8",
+        "peakVramMb": 5502,
+        "runtimeSec": 200.99,
+        "torchPeakAllocatedMb": 5388,
+        "windows": 23
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-10T17:46:34.855Z",
+      "id": "6c5be916-4d9d-49a7-b3e5-f810515a6a19",
+      "jobId": "roughcut-qwen3vl-8b-bf16-six-segments",
+      "metrics": {
+        "model": "Qwen3-VL-8B-Instruct BF16",
+        "peakVramMb": 17216,
+        "runtimeSec": 39.51,
+        "segments": 6,
+        "status": "succeeded",
+        "torchPeakAllocatedMb": 17098,
+        "torchPeakReservedMb": 17216
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-10T18:09:43.287Z",
+      "id": "4d75325c-74c9-45af-972e-c7a2e620ca0d",
+      "jobId": "roughcut-qwenvl-complex-comparison",
+      "metrics": {
+        "modelsTested": 2,
+        "peakVramMb": 18004,
+        "qwen3vl4bPeakReservedMb": 6100,
+        "qwen3vl8bPeakReservedMb": 18004,
+        "runtimeSumSec": 571.2,
+        "segmentsPerModel": 35,
+        "status": "succeeded"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-10T18:29:10.814Z",
+      "id": "4e933771-a38e-4ee4-b303-5911fe492104",
+      "jobId": "qwen-targeted-4b8b",
+      "metrics": {
+        "models": "Qwen3-VL 4B/8B BF16 paired targeted task",
+        "peakVramMb": 17710
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-11T09:47:33.578Z",
+      "id": "041f6475-1986-4570-b264-dd3998868ef8",
+      "jobId": "roughcut-qwen3-omni-fp8-42k-20261011",
+      "metrics": {
+        "durationSec": 1612.87,
+        "kvCache": "fp8",
+        "maxModelLen": 42000,
+        "peakGpuUtilizationPct": 100,
+        "peakVramMb": 23972
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-11T10:08:13.137Z",
+      "id": "82e36747-8a01-45b6-a799-937f5f66d203",
+      "jobId": "qwen3-omni-offload-resolution-test",
+      "metrics": {
+        "gpuMemoryTotalMb": 24564,
+        "kvCacheDtype": "fp8",
+        "maxModelLen": 42000,
+        "offloadBackend": "prefetch",
+        "offloadGroupSize": 8,
+        "offloadNumInGroup": 1,
+        "peakVramMb": 23972,
+        "visionResolutionRunSeconds": {
+          "1080x1440": 74.05,
+          "480x640": 57.76,
+          "720x960": 68.29
+        }
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-11T10:21:53.947Z",
+      "id": "9daee3fe-d501-47be-ad2a-e1616c86a8da",
+      "jobId": "qwen3-omni-offload-expert-resolution-test",
+      "metrics": {
+        "gpuMemorySavedGb": 1.8119,
+        "gpuMemoryTotalMb": 24564,
+        "kvCacheCapacityTokens": 74016,
+        "kvCacheDtype": "fp8",
+        "maxModelLen": 42000,
+        "offloadBackend": "prefetch",
+        "offloadGroupSize": 8,
+        "offloadNumInGroup": 1,
+        "peakVramMb": 24036,
+        "resolutionRunSeconds": {
+          "1080x1440": 149.71,
+          "480x640": 109.42,
+          "720x960": 156.62
+        }
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-11T10:28:15.458Z",
+      "id": "4565561b-5de8-4413-a25e-c4398167647e",
+      "jobId": "qwen3-omni-70k-context-validation",
+      "metrics": {
+        "elapsedSeconds": 230.7,
+        "gpuMemorySavedGb": 1.8119,
+        "gpuMemoryTotalMb": 24564,
+        "kvCacheCapacityTokens": 71936,
+        "kvCacheDtype": "fp8",
+        "maxModelLen": 65536,
+        "peakVramMb": 23874,
+        "promptTokens": 52757
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-11T10:52:34.095Z",
+      "id": "cf855214-e40d-4470-a5e0-13b98d56b5df",
+      "jobId": "qwen3-omni-offload-ladder-1of16",
+      "metrics": {
+        "gpuMemoryAfterShutdownMb": 0,
+        "gpuMemorySavedGb": 0.906,
+        "kvCacheCapacityTokens": 53927,
+        "maxModelLen": 53000,
+        "note": "服务退出后 nvidia-smi 确认 0 MiB；未记录推理峰值，不将退出后读数当作峰值",
+        "offloadGroupSize": 16,
+        "offloadNumInGroup": 1
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-11T12:09:19.506Z",
+      "id": "1fcd8cd5-7242-43d8-b189-4d0dfff77585",
+      "jobId": "qwen-omni-av-duration-bench",
+      "metrics": {
+        "gpu_memory_used_mb": 0,
+        "gpu_utilization_percent": 0,
+        "measured_at": "2026-10-11T20:08:20+08:00",
+        "status": "completed"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-11T12:23:08.480Z",
+      "id": "08f2b8a8-9f78-4af4-bed4-1a1851d25b25",
+      "jobId": "strata-swift-iq3_xxs-v0.1.42",
+      "metrics": {
+        "contextTokensMax": 63271,
+        "decodeTokensPerSec256": 88.1,
+        "engineMinFreeVramMb": 204,
+        "prefillTokensPerSec63271": 2212.7
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-11T13:20:02.625Z",
+      "id": "9bac1441-1933-47bf-8eaa-c7517d01b239",
+      "jobId": "strata-swift-iq3_xxs-v0.1.42-calibrated",
+      "metrics": {
+        "contextTokensMax": 65536,
+        "decodeMedianTokensPerSec512": 115.6,
+        "decodeTokensPerSec512": [
+          91.6,
+          115.6,
+          124.9
+        ],
+        "expertCacheHitPct": [
+          95.2,
+          95.8,
+          95.9
+        ],
+        "poolWorkers": 8
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-11T13:52:05.536Z",
+      "id": "3d86007f-6847-4273-b2f5-03a0a53fb0fa",
+      "jobId": "strata-swift-iq3_xxs-v0.1.42-262k",
+      "metrics": {
+        "contextTokensMax": 262144,
+        "decodeTokensPerSec": 52.7,
+        "expertCacheHitPct": 87,
+        "fullDecodePromptTokens": 254870,
+        "fullDecodeTokens": 256,
+        "needleFound": true,
+        "needlePromptTokens": 252913,
+        "poolWorkers": 8,
+        "prefillTokensPerSec": 2098.2,
+        "vramReserveMiB": 1500
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-11T14:33:54.016Z",
+      "id": "f71488ea-7d0d-41b6-a346-9cce1de433e1",
+      "jobId": "pi-strata-worker-test",
+      "metrics": {
+        "chainSteps": 6,
+        "maxContextTokens": 262144,
+        "model": "Swift 1.5 IQ3_XXS",
+        "peakVramMb": 22652,
+        "piChainsPassed": 2
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-11T14:42:52.523Z",
+      "id": "8f995237-b22d-4e89-b177-6db992b55e15",
+      "jobId": "pi-strata-skill-tests",
+      "metrics": {
+        "model": "Swift 1.5 IQ3_XXS",
+        "peakVramMb": 22652,
+        "tests": {
+          "incdoc": "passed tool procedure; caution historical conclusions may need scope checks",
+          "sources": "completed official-source retrieval"
+        }
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-13T05:06:33.892Z",
+      "id": "ca339c92-ee83-463b-b019-fb62d2363ef6",
+      "jobId": "strata-swift-iq3_xxs-v0.1.43.1-default",
+      "metrics": {
+        "decodeMedianTokensPerSec": 76.6,
+        "decodeTokensPerSec": [
+          45.5,
+          76.6,
+          83.7
+        ],
+        "maxGeneratedTokens": 256,
+        "samples": 3
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-13T05:09:04.423Z",
+      "id": "e9072e38-071c-45d4-b613-b31c8564f35b",
+      "jobId": "strata-swift-iq3_xxs-v0.1.43.1-adapt-overlap",
+      "metrics": {
+        "baselineSteadyStateMedianTokensPerSec": 80.15,
+        "contextTokensMax": 262144,
+        "decodeTokensPerSec": [
+          70.3,
+          103.9,
+          99.1
+        ],
+        "maxGeneratedTokens": 256,
+        "peakVramMbObserved": 22672,
+        "relativeGainPct": 26.6,
+        "steadyStateMedianTokensPerSec": 101.5
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-13T05:26:27.000Z",
+      "id": "77b9727c-03aa-4865-add5-604c78ae7246",
+      "jobId": "pi-strata-reasoning-high-stability",
+      "metrics": {
+        "passed": 3,
+        "peakVramMb": 22622,
+        "reasoningEffort": "high",
+        "serviceMemoryPeakGiB": 55.1,
+        "startupSeconds": 55,
+        "tests": 3
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-13T05:32:47.423Z",
+      "id": "5808fb7b-086b-4b48-923f-41b4d29d608f",
+      "jobId": "pi-strata-low-high-toggle-verify",
+      "metrics": {
+        "highCompleted": true,
+        "highLoggedThinkingTokens": 5,
+        "lowCompleted": true,
+        "lowLoggedThinkingTokens": 0,
+        "peakVramMb": 22636,
+        "requests": 2,
+        "samePrompt": true,
+        "serviceMemoryPeakGiB": 56
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-13T05:50:11.575Z",
+      "id": "5902f7f1-81a1-4696-840d-c74cb5beb6af",
+      "jobId": "pi-strata-thinking-level-map-off-low-medium-high",
+      "metrics": {
+        "answersCorrect": 4,
+        "levels": [
+          "off",
+          "low",
+          "medium",
+          "high"
+        ],
+        "passed": 4,
+        "peakVramMb": 22636,
+        "requests": 4,
+        "serviceMemoryPeakGiB": 55.5,
+        "strataThinkingTokensObserved": {
+          "highMax": 183,
+          "lowMax": 157,
+          "mediumMax": 264,
+          "off": 0
+        }
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-13T06:44:36.225Z",
+      "id": "17e49a6c-dffc-43a8-8f3b-5b357be353e3",
+      "jobId": "pi-strata-level-budgets-64-128-256",
+      "metrics": {
+        "allAnswersCorrect": true,
+        "allBudgetsReached": true,
+        "levels": {
+          "high": 256,
+          "low": 64,
+          "medium": 128
+        },
+        "peakVramMb": 22652,
+        "serviceMemoryPeakGiB": 54.5
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-13T11:11:12.542Z",
+      "id": "51783e35-ed57-46d4-b3b9-26f61a6a9925",
+      "jobId": "strata-iq3s-256k-20261013",
+      "metrics": {
+        "contextTokens": 262144,
+        "decodeTpsMedian": 52.3,
+        "minAvailableRamGiBObserved": 14,
+        "model": "ISTA Qwen3.8-Flash-Next-GSQ-RCO IQ3_S",
+        "nearCapacityPassed": true,
+        "nearFullPromptTokens": 260431,
+        "nearFullPromptTps": 1589.2,
+        "peakVramMbObserved": 23082,
+        "processRssHighWaterGiB": 41.2,
+        "promptTpsMedian": 1585.7,
+        "promptTpsRange": [
+          1519.9,
+          1769.8
+        ],
+        "runs": 3
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-13T11:32:12.157Z",
+      "id": "38c36356-ede9-4349-8752-ef4c5ab326e5",
+      "jobId": "strata-swift-iq3xxs-256k-compare",
+      "metrics": {
+        "allSucceeded": true,
+        "contextTokens": 262144,
+        "decodeTpsMedianShort24": 83.6,
+        "lowRamMode": "mmap",
+        "minAvailableRamGiBObserved": 52,
+        "model": "Swift 1.5 IQ3_XXS",
+        "peakVramMbObserved": 23060,
+        "processRssHighWaterGiB": 43.3,
+        "promptTokens": 249707,
+        "promptTpsMedian": 1793.3,
+        "promptTpsRange": [
+          1787.9,
+          1808.2
+        ],
+        "runs": 3
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-13T15:58:25.031Z",
+      "id": "65bb5617-907d-4a11-97ef-17572a5074c5",
+      "jobId": null,
+      "metrics": {},
+      "resourceId": null
+    },
+    {
+      "capturedAt": "2026-10-13T16:00:24.750Z",
+      "id": "bc984984-318c-405a-bb48-57030dba4a5d",
+      "jobId": "strata-swift-iq3-xxs-post-gen4x16",
+      "metrics": {
+        "agentMedianTokS": 107.9,
+        "observedVramMb": 22640,
+        "pcieGen": 4,
+        "pcieProbeGbps": 26.3,
+        "pcieWidth": 16,
+        "shortChatMedianTokS": 74.2
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-14T06:44:54.827Z",
+      "id": "61a835d6-cbac-4a14-a634-d3cfcbe96196",
+      "jobId": "remote-97ccaaac-e730-4c57-875c-c86954ca0518",
+      "metrics": {
+        "cases": 5,
+        "durationMs": 316500,
+        "peakTemperatureC": 81,
+        "peakVramMb": 23102,
+        "status": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-14T07:06:24.264Z",
+      "id": "9d56962d-1811-4eae-acfb-cea23431f957",
+      "jobId": "remote-97ccaaac-e730-4c57-875c-c86954ca0518",
+      "metrics": {
+        "cases": 5,
+        "durationMs": 313600,
+        "leaseBatch": "6d4cbea5-3594-4934-be1e-a2d72b66e140",
+        "peakTemperatureC": 81,
+        "peakVramMb": 23108,
+        "status": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-14T07:15:58.963Z",
+      "id": "cf2c0958-48f1-4127-854b-8de60aa1a02c",
+      "jobId": "remote-97ccaaac-e730-4c57-875c-c86954ca0518",
+      "metrics": {
+        "cases": 5,
+        "durationMs": 313660,
+        "leaseBatch": "6d4cbea5-3594-4934-be1e-a2d72b66e140",
+        "peakComfyRssMb": 32943,
+        "peakTemperatureC": 82,
+        "peakVramMb": 23108,
+        "status": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-14T12:20:53.365Z",
+      "id": "59c454d5-d94b-4c20-b82a-5b6dad68bb0d",
+      "jobId": "infograph-data-matrix-v1",
+      "metrics": {
+        "cases": 8,
+        "flux2PeakVramMb": 22822,
+        "images": 24,
+        "krea2PeakVramMb": 23206,
+        "models": 3,
+        "qwen21PeakVramMb": 23121,
+        "status": "generated"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-14T12:32:05.459Z",
+      "id": "9b10a59d-c3df-4935-b4b8-09c6c27f2da4",
+      "jobId": "infograph-data-matrix-qwen-pe",
+      "metrics": {
+        "images": 8,
+        "peakVramMb": 23175,
+        "status": "generated"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-14T12:56:48.248Z",
+      "id": "51f9910c-2afc-4669-89b7-fbab8f06d196",
+      "jobId": "infograph-data-matrix-krea2-prompt-correction",
+      "metrics": {
+        "images": 8,
+        "peakVramMb": 23242,
+        "status": "generated"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-14T14:09:00.400Z",
+      "id": "373cfb66-13c8-49df-bdf3-080a82a4bd3a",
+      "jobId": null,
+      "metrics": {},
+      "resourceId": null
+    },
+    {
+      "capturedAt": "2026-10-14T15:12:04.216Z",
+      "id": "211fe19b-0dd8-4e1c-804a-25dd049278cc",
+      "jobId": "skill-prompt-ab-v1",
+      "metrics": {
+        "images": 16,
+        "model": "Qwen-Image-2.1 BF16 + official PE",
+        "resolution": "1536x1024",
+        "status": "generated"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-16T03:26:40.855Z",
+      "id": "f715b30e-ed89-464a-8855-10a1fe5260c0",
+      "jobId": "qwen21-cache-textencode-tinyvae-smoke",
+      "metrics": {
+        "images": 3,
+        "peakVramMb": 18361,
+        "resolution": "1024x1024",
+        "status": "success",
+        "steps": 8
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-16T03:27:08.403Z",
+      "id": "338740e3-f635-4ace-ac88-8b4b691162be",
+      "jobId": "qwen21-cache-textencode-tinyvae-smoke-correction",
+      "metrics": {
+        "correctsObservation": "f715b30e-ed89-464a-8855-10a1fe5260c0",
+        "sampledVramMb": 18361,
+        "sampling": "single instantaneous sample; not peak VRAM",
+        "status": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-19T13:41:53.866Z",
+      "id": "80f66faf-81cb-41d5-8550-a059fba5f064",
+      "jobId": null,
+      "metrics": {},
+      "resourceId": null
+    },
+    {
+      "capturedAt": "2026-10-19T13:42:36.915Z",
+      "id": "7494e215-ca88-461e-b0b7-311814526a93",
+      "jobId": "sean_h3_preview_lane_20261019_run001",
+      "metrics": {
+        "durationMs": 37800,
+        "frames": 124,
+        "gpuMemoryTotalMb": 24564,
+        "resolution": "928x544",
+        "sampledGpuMemoryUsedMbAfterRun": 20840,
+        "sampling": "single post-run instant; not peak and not attributed to this job",
+        "status": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-19T13:51:40.005Z",
+      "id": "8edb43dd-04f4-48f5-8a85-74b79a34cb19",
+      "jobId": "sean_h3_preview_lane_20261019_run002",
+      "metrics": {
+        "durationMs": 27600,
+        "frames": 124,
+        "gpuMemoryTotalMb": 24564,
+        "resolution": "928x544",
+        "sampledGpuMemoryUsedMbAfterRun": 21352,
+        "sampling": "single post-run instantaneous system sample; not peak and not attributed to this job",
+        "status": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-19T13:55:40.422Z",
+      "id": "3eeb404c-17d3-4832-a74d-4e8e9c747c7a",
+      "jobId": "sean_h3_preview_lane_20261019_run003_resolution_ladder",
+      "metrics": {
+        "evaluationsPerRun": 4,
+        "gpuMemoryTotalMb": 24564,
+        "runs": 5,
+        "sampledGpuMemoryUsedMbAfterSweep": 20680,
+        "sampling": "single post-sweep instantaneous system sample; not peak and not attributed to the sweep",
+        "status": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-19T14:00:15.742Z",
+      "id": "263e938d-1b02-4007-ac55-32f25eb41f3b",
+      "jobId": "sean_h3_preview_lane_20261019_run004_768_step_ladder",
+      "metrics": {
+        "gpuMemoryTotalMb": 24564,
+        "resolution": "768x448",
+        "runs": 3,
+        "sampledGpuMemoryUsedMbAfterRuns": 21384,
+        "sampling": "single post-run instantaneous system sample; not peak and not attributed to this job",
+        "status": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-19T14:02:55.570Z",
+      "id": "a3bcb7d4-1e70-49cb-87b4-3fa219e76615",
+      "jobId": "sean_h3_preview_lane_20261019_run005_768_pdd8",
+      "metrics": {
+        "durationMs": 17896,
+        "evaluations": 8,
+        "gpuMemoryTotalMb": 24564,
+        "resolution": "768x448",
+        "sampledGpuMemoryUsedMbAfterRun": 21384,
+        "sampling": "single post-run instantaneous system sample; not peak and not attributed to this job",
+        "status": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-19T14:19:23.388Z",
+      "id": "04f50468-d339-4b5e-9419-ee5854a2dc43",
+      "jobId": "sean_h3_preview_lane_20261019_run006_sage_sol_pdd6_768",
+      "metrics": {
+        "durationMs": 14293,
+        "evaluations": 6,
+        "frames": 124,
+        "gpuMemoryTotalMb": 24564,
+        "resolution": "768x448",
+        "sampledGpuMemoryUsedMbAfterRun": 21384,
+        "sampling": "single system snapshot after run; not attributed to job and not peak",
+        "solKernel": "activation unconfirmed",
+        "status": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-19T14:28:21.023Z",
+      "id": "9160c5fd-34c2-4d50-ba48-df432cc69a6d",
+      "jobId": "sean_h3_preview_lane_20261019_run007_sage_sol_pdd6_15s",
+      "metrics": {
+        "durationMs": {
+          "sageCold": 100121,
+          "sageSol": 44602,
+          "sageWarmRepeat": 55392
+        },
+        "evaluations": 6,
+        "frames": 362,
+        "gpuMemoryTotalMb": 24564,
+        "resolution": "768x448",
+        "runs": 3,
+        "sampledGpuMemoryUsedMbAfterRuns": 21416,
+        "sampling": "single post-run system snapshot, not attributed to runs and not peak",
+        "solKernel": "eligible by token length and kernel availability; runtime activation not directly logged",
+        "status": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-19T14:36:53.502Z",
+      "id": "3fb4ece4-0503-491d-a6b8-dd179d8180bc",
+      "jobId": "sean_h3_preview_lane_20261019_run008_two_prompt_sol_comparison",
+      "metrics": {
+        "evaluations": 6,
+        "frames": 362,
+        "gpuMemoryTotalMb": 24564,
+        "meanSageOnlySeconds": 57.087,
+        "meanSageSolSeconds": 46.449,
+        "meanSpeedupPercent": 18.6,
+        "resolution": "768x448",
+        "runs": 4,
+        "sampledGpuMemoryUsedMbAfterRuns": 19304,
+        "sampling": "single post-run system sample, not attributed to jobs and not peak",
+        "solKernel": "eligible by sequence length and kernel available; exact dispatch not logged",
+        "status": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-19T14:44:38.514Z",
+      "id": "d7935132-9460-4c58-984e-0a54d02d132b",
+      "jobId": "sean_h3_preview_lane_20261019_run009_multishot_pdd8_sol",
+      "metrics": {
+        "comfySeconds": {
+          "kitchen": 58.312,
+          "rooftop": 58.049
+        },
+        "durationSeconds": 15.0833,
+        "evaluations": 8,
+        "frames": 362,
+        "gpuMemoryTotalMb": 24564,
+        "requestedRuns": 2,
+        "resolution": "768x448",
+        "sampledGpuMemoryUsedMbAfterRuns": 19304,
+        "sampling": "single system sample after runs; not attributable and not peak",
+        "solKernel": "eligible; exact dispatch not directly logged",
+        "status": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-19T14:51:01.949Z",
+      "id": "00b88bb8-baa5-4b45-bca8-56ed1f2df6f4",
+      "jobId": "sean_h3_preview_lane_20261019_run009_matched_sage_only",
+      "metrics": {
+        "comfySeconds": {
+          "kitchen": 74.355,
+          "rooftop": 74.228
+        },
+        "durationSeconds": 15.0833,
+        "frames": 362,
+        "gpuMemoryTotalMb": 24564,
+        "pddEvaluations": 8,
+        "resolution": "768x448",
+        "runs": 2,
+        "sampledGpuMemoryUsedMbAfterRuns": 18536,
+        "sampling": "single post-run system sample, not attributable to runs and not peak",
+        "status": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-19T15:00:18.280Z",
+      "id": "7baf12bd-2b5d-47ba-82bc-7a17b99da1f5",
+      "jobId": "run010-scene-character-pdd8-sage-sol",
+      "metrics": {
+        "attention": "Sage->Sol",
+        "postRunSample": {
+          "note": "ComfyUI total GPU snapshot after both jobs; not task-attributed and not a peak",
+          "sampledAt": "2026-10-19T15:00:02.222Z",
+          "temperatureC": 45,
+          "utilizationPct": 0,
+          "vramUsedMb": 18476
+        },
+        "resolution": "768x448",
+        "runtimeSec": {
+          "kitchen": 64.133,
+          "rooftop": 82.23
+        },
+        "sampler": "Euler",
+        "status": "success",
+        "steps": 8,
+        "videos": 2
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-19T15:06:52.416Z",
+      "id": "7fb144b0-15f9-4931-87af-64a021146aca",
+      "jobId": "run011-pdd6-preview-confirmation",
+      "metrics": {
+        "decoder": "LightVAE INT8",
+        "durationSec": 5.166667,
+        "elapsedSec": 28.168,
+        "evaluations": 6,
+        "frames": 124,
+        "lowVramNodes": false,
+        "pddNfe": 8,
+        "postRunSample": {
+          "capturedAt": "2026-10-19T15:06:49.365Z",
+          "memoryTotalMb": 24564,
+          "memoryUsedMb": 21036,
+          "note": "system-wide instantaneous sample after job, not peak and not task-attributed",
+          "temperatureC": 42,
+          "utilizationPct": 0
+        },
+        "resolution": "928x544",
+        "sage": "auto",
+        "solAttn": false,
+        "status": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-21T16:09:47.905900775Z",
+      "id": "7b7c3c3f-ddd2-469d-8c96-b92e667baa4b",
+      "jobId": "remote-1c3ca8e4-ae0b-45bf-8cb0-5e1f869e13c5",
+      "metrics": {
+        "capturedAt": "2026-10-21T16:09:47.840060831Z",
+        "gpu": {
+          "discovered": true,
+          "host": "Eric",
+          "id": "gpu:0",
+          "kind": "gpu",
+          "metrics": {
+            "memoryTotalMb": 24564,
+            "memoryUsedMb": 20840,
+            "temperatureC": 34,
+            "utilizationPct": 0
+          },
+          "name": "NVIDIA GeForce RTX 4090",
+          "updatedAt": "2026-10-21T16:09:47.840057264Z"
+        },
+        "note": "single system-wide sample after both runs; not peak and not attributable to an individual task"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-21T16:38:33.10551944Z",
+      "id": "f06df302-bf3e-48e3-a300-d6a697675d2b",
+      "jobId": "remote-1c3ca8e4-ae0b-45bf-8cb0-5e1f869e13c5-qwen-mv",
+      "metrics": {
+        "capturedAt": "2026-10-21T16:38:33.042219459Z",
+        "gpu": {
+          "discovered": true,
+          "host": "Eric",
+          "id": "gpu:0",
+          "kind": "gpu",
+          "metrics": {
+            "memoryTotalMb": 24564,
+            "memoryUsedMb": 5292,
+            "temperatureC": 33,
+            "utilizationPct": 0
+          },
+          "name": "NVIDIA GeForce RTX 4090",
+          "updatedAt": "2026-10-21T16:38:33.042202227Z"
+        },
+        "note": "one system-wide post-run sample; not peak and not attributable to individual jobs"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-21T17:02:39.996812086Z",
+      "id": "faa0bcc9-7a93-491f-99ff-f3a0fbb479c6",
+      "jobId": "remote-1c3ca8e4-ae0b-45bf-8cb0-5e1f869e13c5-luna-forward",
+      "metrics": {
+        "capturedAt": "2026-10-21T17:02:39.931797837Z",
+        "gpu": {
+          "discovered": true,
+          "host": "Eric",
+          "id": "gpu:0",
+          "kind": "gpu",
+          "metrics": {
+            "memoryTotalMb": 24564,
+            "memoryUsedMb": 21422,
+            "temperatureC": 35,
+            "utilizationPct": 0
+          },
+          "name": "NVIDIA GeForce RTX 4090",
+          "updatedAt": "2026-10-21T17:02:39.9317939Z"
+        },
+        "note": "single system-wide post-batch snapshot; not peak and not attributable to an individual generation"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-22T11:53:24.864030983Z",
+      "id": "fdf0e131-bf7c-435e-814f-9956072dc40d",
+      "jobId": "krea2-viewv1-threeview-ab-20261022",
+      "metrics": {
+        "freeMemoryBytes": 5596831818,
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 18056,
+        "note": "single post-batch system-wide sample; not peak or attributable",
+        "temperatureC": 37,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-22T14:32:14.004989677Z",
+      "id": "afb4724b-1239-4a21-9d02-07f8d34b67c2",
+      "jobId": "qwen21-turbo-lora-fourview-20261022",
+      "metrics": {
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 16522,
+        "note": "single post-batch system-wide sample; not attributable to either generation",
+        "temperatureC": 35,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-22T14:54:11.427919808Z",
+      "id": "56488dbb-93de-4f4e-b622-e680b1e7576c",
+      "jobId": "qwen21-bf16-two-view-krea2-20261022",
+      "metrics": {
+        "capturedAt": "2026-10-22T14:54:11.364289945Z",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 19312,
+        "note": "single system-wide post-batch sample; not peak and not attributable to this batch",
+        "temperatureC": 35,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-22T15:15:58.573378483Z",
+      "id": "ffa97a58-f65e-4ff9-8ab8-96182f8b6edb",
+      "jobId": "qwen21-bf16-textonly-fantasy-two-views-20261022",
+      "metrics": {
+        "capturedAt": "2026-10-22T15:15:58.507891478Z",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 21706,
+        "note": "single system-wide post-batch sample; not peak and not attributed to this batch",
+        "temperatureC": 39,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-23T16:35:19.365700573Z",
+      "id": "0bce1e69-dd13-43fc-82c2-092d40838926",
+      "jobId": "qwen-fun-control-bf16-side-view-20261024",
+      "metrics": {
+        "gpuMemoryUsedMb": 21348,
+        "gpuUtilizationPct": 0,
+        "isPeak": false,
+        "phase": "after_completion",
+        "resolution": "768x1024",
+        "sampledAt": "2026-10-23T16:35:16.124637696Z",
+        "temperatureC": 37
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-24T06:20:41.058046317Z",
+      "id": "3ed6dc26-a1b3-4c81-85b4-205527a4fef3",
+      "jobId": "remote-ff12d609-blender-depth-ab-20261024",
+      "metrics": {
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 2846,
+        "note": "single post-render system-wide sample; not peak or attributable to Blender alone",
+        "temperatureC": 34,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-24T14:03:07.123023688Z",
+      "id": "b30b53c1-edab-40a0-9aa0-a93f74c58721",
+      "jobId": "remote-ff12d609-9b58-4c0a-8760-0a8017eabfa3",
+      "metrics": {
+        "metrics": {
+          "memoryTotalMb": 24564,
+          "memoryUsedMb": 3495,
+          "temperatureC": 32,
+          "utilizationPct": 0
+        },
+        "metricsCapturedAt": "2026-10-24T14:03:07.028898729Z",
+        "phase": "blender_front_depth_render"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-24T18:14:31.418606588Z",
+      "id": "dfcb71b7-21a7-4abf-9896-4401606ce477",
+      "jobId": "road-courier-palette-anchor-back-ab-seed-423494",
+      "metrics": {
+        "classification": "post-run current sample, not peak",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 18943,
+        "sampledAt": "2026-10-24T18:14:31.311327432Z",
+        "temperatureC": 37,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-24T18:17:27.258658726Z",
+      "id": "97b7779c-0fc4-4c82-ab8c-1051131e3a41",
+      "jobId": "road-courier-palette-anchor-back-ab-seed-423495",
+      "metrics": {
+        "classification": "post-run current sample, not peak",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 20261,
+        "sampledAt": "2026-10-24T18:17:27.152800389Z",
+        "temperatureC": 41,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-24T18:19:54.824787745Z",
+      "id": "8299d5c0-4c88-465b-af65-840c2c6076fa",
+      "jobId": "road-courier-palette-anchor-back-ab-seed-423493",
+      "metrics": {
+        "classification": "post-run current sample, not peak",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 19621,
+        "sampledAt": "2026-10-24T18:19:54.71646793Z",
+        "temperatureC": 41,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-24T18:23:53.350180154Z",
+      "id": "752fd2d5-e184-404b-93ab-7e1cbc050f91",
+      "jobId": "frost-scout-palette-anchor-side-ab-seeds-423496-423497",
+      "metrics": {
+        "classification": "post-run current sample, not peak",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 19168,
+        "sampledAt": "2026-10-24T18:23:53.240689987Z",
+        "temperatureC": 41,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-24T18:28:48.494277133Z",
+      "id": "1688e9af-7864-42ad-9741-6a8f743e9f54",
+      "jobId": "frost-scout-palette-anchor-front-ab-seeds-423492-423493",
+      "metrics": {
+        "classification": "post-run current sample, not peak",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 20673,
+        "sampledAt": "2026-10-24T18:28:48.386592681Z",
+        "temperatureC": 38,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-24T18:33:42.549438754Z",
+      "id": "8a7d3f44-f63c-4cbe-86d1-95e7f59174e6",
+      "jobId": "frost-scout-control-strength-front-025-seeds-423492-423493",
+      "metrics": {
+        "classification": "post-run current sample, not peak",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 21191,
+        "promptStatuses": [
+          "success",
+          "success"
+        ],
+        "queuePending": 0,
+        "queueRunning": 0,
+        "sampledAt": "2026-10-24T18:33:40.336747885Z",
+        "temperatureC": 33,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-24T18:40:37.805998158Z",
+      "id": "282a4511-3caf-416e-a8ca-b774d3364174",
+      "jobId": "frost-scout-strength-dose-repeat-seeds-423498-423499",
+      "metrics": {
+        "classification": "post-run current sample, not peak",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 18971,
+        "queuePending": 0,
+        "queueRunning": 0,
+        "sampledAt": "2026-10-24T18:40:34.986367172Z",
+        "temperatureC": 40,
+        "terminalOutputs": 6,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-24T18:41:06.872944359Z",
+      "id": "30d19ec0-41eb-4d64-88d9-9b4fbf992ef3",
+      "jobId": "frost-scout-strength-dose-repeat-seeds-423498-423499",
+      "metrics": {
+        "classification": "post-run current sample, not peak",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 18971,
+        "queuePending": 0,
+        "queueRunning": 0,
+        "sampledAt": "2026-10-24T18:41:04.223092942Z",
+        "temperatureC": 37,
+        "terminalOutputs": 6,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-24T18:45:12.83298802Z",
+      "id": "0d3be3ce-d7c7-43ba-96bc-8f6ab7e59a4d",
+      "jobId": "road-courier-back-strength-025-seeds-423493-423494",
+      "metrics": {
+        "classification": "post-run current sample, not peak",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 19890,
+        "queuePending": 0,
+        "queueRunning": 0,
+        "sampledAt": "2026-10-24T18:45:13.625Z",
+        "terminalOutputs": 2,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-24T18:45:19.756645483Z",
+      "id": "081bce86-7244-46b1-8281-c901c63f878a",
+      "jobId": "road-courier-back-strength-025-seeds-423493-423494",
+      "metrics": {
+        "classification": "corrected post-run current sample, not peak; supersedes immediately prior mistyped observation for this job",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 21214,
+        "queuePending": 0,
+        "queueRunning": 0,
+        "sampledAt": "2026-10-24T18:45:12.725785213Z",
+        "temperatureC": 43,
+        "terminalOutputs": 2,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-25T04:05:45.939633785Z",
+      "id": "88f42198-f0c1-4ea5-918b-5a25e01a9c8f",
+      "jobId": "frost-scout-front-depth-color-control-seed-423490",
+      "metrics": {
+        "activeLeases": 0,
+        "capturedAt": "2026-10-25T04:05:42.835656408Z",
+        "classification": "post-run current sample, not peak or task-attributed usage",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 21415,
+        "queuePending": 0,
+        "queueRunning": 0,
+        "temperatureC": 38,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-25T04:08:57.250139392Z",
+      "id": "e3f1df51-b98b-4759-99ce-9f815fdf25f1",
+      "jobId": "frost-scout-front-depth-color-repeat-seed-423491",
+      "metrics": {
+        "activeLeases": 0,
+        "capturedAt": "2026-10-25T04:08:52.308278902Z",
+        "classification": "post-run current sample, not peak or task-attributed usage",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 21415,
+        "queuePending": 0,
+        "queueRunning": 0,
+        "temperatureC": 43,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-25T04:15:48.800216874Z",
+      "id": "b162a48b-1813-4cc3-b00f-b655d3859113",
+      "jobId": "qwen-bf16-lora-standalone-face-423201",
+      "metrics": {
+        "activeLeases": 0,
+        "capturedAt": "2026-10-25T04:15:11.619718187Z",
+        "classification": "post-run current sample, not peak or task-attributed usage",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 20711,
+        "queuePending": 0,
+        "queueRunning": 0,
+        "temperatureC": 35,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-25T04:22:35.492642127Z",
+      "id": "da58d714-b643-4ff9-a72f-6f194e080bb0",
+      "jobId": "qwen-bf16-lora-astronomer-face-seed423202",
+      "metrics": {
+        "activeLeases": 0,
+        "capturedAt": "2026-10-25T04:22:31.281868164Z",
+        "classification": "post-run current sample, not peak or task-attributed usage",
+        "memoryTotalMiB": 24564,
+        "memoryUsedMiB": 19553,
+        "queuePending": 0,
+        "queueRunning": 0,
+        "temperatureC": 34,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-25T04:34:22.935151992Z",
+      "id": "4fa9382a-15ea-4e6e-8f74-a61033f0be55",
+      "jobId": "remote-ff12d609-9b58-4c0a-8760-0a8017eabfa3-frost-palette-exception-seed423490",
+      "metrics": {
+        "classification": "post-run current sample, not peak",
+        "memory_total_mb": 24564,
+        "memory_used_mb": 18848,
+        "sampled_at": "2026-10-25T04:34:17.066142238Z",
+        "temperature_c": 40,
+        "terminal_queue_pending": 0,
+        "terminal_queue_running": 0,
+        "utilization_pct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-25T04:40:51.33036154Z",
+      "id": "d8a0d071-a931-4a4b-9049-9592bfb13a53",
+      "jobId": "remote-ff12d609-9b58-4c0a-8760-0a8017eabfa3-frost-text-reference",
+      "metrics": {
+        "classification": "post-run current sample, not peak",
+        "memory_total_mb": 24564,
+        "memory_used_mb": 15244,
+        "queue_pending": 0,
+        "queue_running": 0,
+        "sampled_at": "2026-10-25T04:40:51.256468476Z",
+        "temperature_c": 34,
+        "utilization_pct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-25T04:42:24.93924877Z",
+      "id": "c90e47d2-5ffa-46ec-82e0-a1e26b6e4ddb",
+      "jobId": "remote-ff12d609-9b58-4c0a-8760-0a8017eabfa3-frost-reference-correction",
+      "metrics": {
+        "classification": "post-run current sample, not peak",
+        "memory_total_mb": 24564,
+        "memory_used_mb": 16231,
+        "queue_pending": 0,
+        "queue_running": 0,
+        "sampled_at": "2026-10-25T04:42:24.874776382Z",
+        "temperature_c": 33,
+        "utilization_pct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-25T04:44:12.304067038Z",
+      "id": "bb7ced2c-ec94-41cb-a84e-fbde140366dc",
+      "jobId": "remote-ff12d609-9b58-4c0a-8760-0a8017eabfa3-frost-sheet-from-text-reference",
+      "metrics": {
+        "classification": "post-run current sample, not peak",
+        "memory_total_mb": 24564,
+        "memory_used_mb": 19991,
+        "queue_pending": 0,
+        "queue_running": 0,
+        "sampled_at": "2026-10-25T04:44:12.237689721Z",
+        "temperature_c": 38,
+        "utilization_pct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-25T04:49:45.206766954Z",
+      "id": "4b66ca1c-c8f9-48aa-b68b-335e590074ad",
+      "jobId": "remote-ff12d609-9b58-4c0a-8760-0a8017eabfa3-frost-palette-anchor-seed-423511",
+      "metrics": {
+        "classification": "post-run current sample, not peak or task-attributed",
+        "free_vram_bytes": 2529002412,
+        "queue_pending": 0,
+        "queue_running": 0,
+        "sampled_at": "2026-10-25T04:50:xxZ",
+        "total_vram_bytes": 25756696576
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-25T04:49:53.233150613Z",
+      "id": "5e1ca227-a121-4dae-86de-54545e6f9f7c",
+      "jobId": "remote-ff12d609-9b58-4c0a-8760-0a8017eabfa3-frost-palette-anchor-seed-423511-correction",
+      "metrics": {
+        "classification": "corrective post-run current sample, not peak or task-attributed; supersedes immediately prior observation with placeholder timestamp",
+        "free_vram_bytes": 2529002412,
+        "queue_pending": 0,
+        "queue_running": 0,
+        "sampled_at": "2026-10-25T04:49:53.179227+00:00",
+        "total_vram_bytes": 25756696576
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-25T04:59:18.378384447Z",
+      "id": "7225c7cf-8259-428e-80c0-b0bb3f391fb5",
+      "jobId": "remote-ff12d609-9b58-4c0a-8760-0a8017eabfa3-frost-palette-anchor-seed-423512-incomplete-pair",
+      "metrics": {
+        "classification": "post-run current sample, not peak or task-attributed",
+        "free_vram_bytes": 2260558764,
+        "queue_pending": 0,
+        "queue_running": 0,
+        "sampled_at": "2026-10-25T04:59:18.326263+00:00",
+        "total_vram_bytes": 25756696576
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-25T05:09:32.943390214Z",
+      "id": "0a4a5898-f387-40be-87ee-f1e50622f42d",
+      "jobId": "remote-ff12d609-9b58-4c0a-8760-0a8017eabfa3-frost-anchor-seed-423512-reference-only",
+      "metrics": {
+        "classification": "post-run current sample, not peak or task-attributed",
+        "free_vram_bytes": 3602744236,
+        "queue_pending": 0,
+        "queue_running": 0,
+        "sampled_at": "2026-10-25T05:09:32.892393+00:00",
+        "total_vram_bytes": 25756696576
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-25T05:13:35.895206047Z",
+      "id": "e763a395-92d1-447d-869c-1df632b1424a",
+      "jobId": null,
+      "metrics": {},
+      "resourceId": null
+    },
+    {
+      "capturedAt": "2026-10-25T05:13:47.343320004Z",
+      "id": "667e1658-ba4f-4888-9f90-84de8900d34e",
+      "jobId": "remote-ff12d609-frost-palette-anchor-seed423513-postrun-correction",
+      "metrics": {
+        "classification": "corrected post-run current system-wide sample; not peak or attributable to this task; supersedes empty observation e763a395-92d1-447d-869c-1df632b1424a",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 18703,
+        "queuePending": 0,
+        "queueRunning": 0,
+        "sampledAt": "2026-10-25T05:13:30.730801508Z",
+        "temperatureC": 39,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-25T05:17:50.700434218Z",
+      "id": "401a449c-cbe5-498e-b3e8-a032994d3343",
+      "jobId": "remote-ff12d609-frost-single-color-clause-seed423490-postrun",
+      "metrics": {
+        "classification": "post-run current system-wide sample; not peak or attributable to this task",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 19025,
+        "queuePending": 0,
+        "queueRunning": 0,
+        "sampledAt": "2026-10-25T05:17:38.877306536Z",
+        "temperatureC": 40,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-25T05:19:27.526019107Z",
+      "id": "dd9cde38-72d3-46ae-8750-3024e7a4368d",
+      "jobId": "remote-ff12d609-frost-positive-palette-clause-seed423490-postrun",
+      "metrics": {
+        "classification": "post-run current system-wide sample; not peak or attributable to this task",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 18893,
+        "queuePending": 0,
+        "queueRunning": 0,
+        "sampledAt": "2026-10-25T05:19:19.681566374Z",
+        "temperatureC": 42,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-25T05:23:29.269529173Z",
+      "id": "79a6940d-5a60-4824-8aff-11ad109a9554",
+      "jobId": "remote-ff12d609-frost-prompt-factor-seed423515-postrun",
+      "metrics": {
+        "classification": "post-run current system-wide sample; not peak or attributable to this task",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 18995,
+        "queuePending": 0,
+        "queueRunning": 0,
+        "sampledAt": "2026-10-25T05:23:18.087794414Z",
+        "temperatureC": 41,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-25T06:01:44.501698393Z",
+      "id": "5a2983a7-80bc-4453-9c12-5d7aac137c1b",
+      "jobId": "remote-dc7a1512-frost-front-ab-postrun",
+      "metrics": {
+        "classification": "post-run current system-wide sample, not peak or attributable to this task",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 21231,
+        "queuePending": 0,
+        "queueRunning": 0,
+        "sampledAt": "2026-10-25T06:01:40.319169854Z",
+        "temperatureC": 41,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-25T06:04:54.671489757Z",
+      "id": "0e457756-37a8-41cf-a332-07323107f8e0",
+      "jobId": "remote-dc7a1512-frost-side-ab-postrun",
+      "metrics": {
+        "classification": "post-run current system-wide sample, not peak or attributable to this task",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 20382,
+        "queuePending": 0,
+        "queueRunning": 0,
+        "sampledAt": "2026-10-25T06:04:52.288344094Z",
+        "temperatureC": 47,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-25T11:47:33.098155109Z",
+      "id": "26a59487-baa6-4fb3-a456-7f8a6d769786",
+      "jobId": "qwen_turnaround_hy3d_preflight_20261025",
+      "metrics": {
+        "comfyuiVersion": "0.42.1",
+        "note": "Shared GPU total, not attributed task peak; both target prompts completed.",
+        "samples": [
+          {
+            "capturedAt": "2026-10-25T11:45:27.808Z",
+            "temperatureC": 34,
+            "usedMiB": 384,
+            "utilizationPct": 0
+          },
+          {
+            "capturedAt": "2026-10-25T11:46:29.344Z",
+            "temperatureC": 34,
+            "usedMiB": 504,
+            "utilizationPct": 0
+          }
+        ],
+        "status": "success"
+      },
+      "resourceId": "gpu:0"
+    },
+    {
+      "capturedAt": "2026-10-25T14:53:00.115268303Z",
+      "id": "fbb42f53-6c44-44b8-b51a-5846b341e2c3",
+      "jobId": "qwen_turnaround_stage3_hy3d_20261025_postrun_idle_sample",
+      "metrics": {
+        "attribution": "shared GPU aggregate after both terminal prompts; not a task peak",
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 21218,
+        "queuePending": 0,
+        "queueRunning": 0,
+        "sampledAt": "2026-10-25T14:50:11.75829537Z",
+        "temperatureC": 36,
+        "utilizationPct": 0
+      },
+      "resourceId": "gpu:0"
+    }
+  ],
+  "resources": {
+    "cpu:Eric": {
+      "discovered": true,
+      "host": "Eric",
+      "id": "cpu:Eric",
+      "kind": "cpu",
+      "metrics": {
+        "cores": 32,
+        "load1": 0,
+        "loadPct": 0
+      },
+      "name": "wsl CPU",
+      "updatedAt": "2026-11-30T15:27:47.974107581Z"
+    },
+    "gpu:0": {
+      "discovered": true,
+      "host": "Eric",
+      "id": "gpu:0",
+      "kind": "gpu",
+      "metrics": {
+        "memoryTotalMb": 24564,
+        "memoryUsedMb": 4042,
+        "temperatureC": 37.2,
+        "utilizationPct": 2
+      },
+      "name": "NVIDIA GeForce RTX 4090",
+      "updatedAt": "2026-11-30T15:27:48.036495061Z"
+    },
+    "memory:Eric": {
+      "discovered": true,
+      "host": "Eric",
+      "id": "memory:Eric",
+      "kind": "memory",
+      "metrics": {
+        "freeMb": 52529,
+        "totalMb": 54220,
+        "usagePct": 3.1,
+        "usedMb": 1691
+      },
+      "name": "wsl 内存",
+      "updatedAt": "2026-11-30T15:27:47.974111248Z"
+    },
+    "service:comfyui": {
+      "host": "Eric",
+      "id": "service:comfyui",
+      "kind": "service",
+      "metrics": {},
+      "name": "ComfyUI shared instance",
+      "updatedAt": "2026-10-19T13:40:23.387Z"
+    },
+    "service:film-piweb": {
+      "host": "Eric",
+      "id": "service:film-piweb",
+      "kind": "service",
+      "metrics": {},
+      "name": "Sean Film PiWeb",
+      "updatedAt": "2026-10-05T08:38:34.162Z"
+    },
+    "service:sean-film-editor": {
+      "host": "Eric",
+      "id": "service:sean-film-editor",
+      "kind": "service",
+      "metrics": {},
+      "name": "[Sean] 短片编辑器",
+      "updatedAt": "2026-10-03T23:01:07.531Z"
+    },
+    "service:sean-reference-workspace": {
+      "host": "Eric",
+      "id": "service:sean-reference-workspace",
+      "kind": "service",
+      "metadata": {
+        "entry": "reference-workspace/server/index.mjs",
+        "owner": "Sean",
+        "port": 4188,
+        "project": "comfy-ops",
+        "url": "http://127.0.0.1:4188"
+      },
+      "metrics": {},
+      "name": "[Sean] Reference 工作台",
+      "updatedAt": "2026-10-02T15:48:13.583Z"
+    },
+    "service:strata-swift-iq3-xxs": {
+      "host": "Eric",
+      "id": "service:strata-swift-iq3-xxs",
+      "kind": "service",
+      "metadata": {
+        "gpu": "gpu:0",
+        "owner": "Sean",
+        "port": 8080,
+        "project": "lmstudio",
+        "unit": "strata-swift-iq3-xxs.service",
+        "url": "http://127.0.0.1:8080/v1/models"
+      },
+      "metrics": {},
+      "name": "Strata Swift 1.5 IQ3_XXS",
+      "updatedAt": "2026-10-11T14:55:18.700Z"
+    }
+  },
+  "schemaVersion": 1
+}

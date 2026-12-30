@@ -1,0 +1,66 @@
+{
+  "candidate": "727b0a2c31f06108bc066165bbbe5602d400670b",
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "exit": 0,
+  "elapsed_seconds": 160,
+  "usage": {
+    "input_tokens": 161021,
+    "cached_input_tokens": 9472,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5732,
+    "reasoning_output_tokens": 36
+  },
+  "item_types": {
+    "error": 1,
+    "agent_message": 1
+  },
+  "headings": [
+    [
+      "P1-1",
+      "普通聊天没有绑定用户实际看到的会话代次，切换模型后可能把消息发送给错误模型"
+    ],
+    [
+      "P1-2",
+      "模型替换在主归档 CAS 成功前已经归档关联会话，失败时留下部分提交"
+    ],
+    [
+      "P1-3",
+      "最终 profile 检查接受与当前操作相反的 loaded 状态"
+    ],
+    [
+      "P1-4",
+      "成功 HTTP 响应可以绕过本地 SSE 终态检查"
+    ],
+    [
+      "P1-5",
+      "正式 Process 忽略已绑定远程模型的 executionIdentity 漂移"
+    ],
+    [
+      "P1-6",
+      "模型选择器包含执行身份，实际替换请求却将它丢弃"
+    ],
+    [
+      "P2-1",
+      "SIWC 路由解析、健康检查与实际执行接受的地址集合不一致"
+    ],
+    [
+      "P2-2",
+      "独立 Node Talk 在后来建立不同模型的主会话后无法正常重置"
+    ],
+    [
+      "P2-3",
+      "资源状态首次查询失败或已有 idle 缓存后失败时，UI 隐藏未知状态"
+    ],
+    [
+      "P2-4",
+      "本地健康探测故障可能阻塞远程候选及模型切回操作"
+    ]
+  ],
+  "count_by_heading": {
+    "P1": 6,
+    "P2": 4
+  },
+  "raw_report_summary_discrepancy": "raw summary incorrectly says P1=5,total=9; body contains P1=6,P2=4",
+  "verdict": "TARGETED REVISION"
+}

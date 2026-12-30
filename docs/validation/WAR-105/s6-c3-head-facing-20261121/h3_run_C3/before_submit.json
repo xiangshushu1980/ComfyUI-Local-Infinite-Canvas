@@ -1,0 +1,39 @@
+{
+  "event": "BEFORE_SUBMIT",
+  "at": 1795255491.8337584,
+  "variant": "C3",
+  "workflowSHA256": "781796ac4b5897a55b245a6be873dc01d1eb9c4cd391e0ba695b2c09e04666b4",
+  "inputs": [
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture1_woman_lead.png",
+      "sha256": "0db06fb77dee17283b43addd4b1a22da179560be096d1711e2970995d3ad5957",
+      "role": "identity-and-clothes-only"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture2_man_follow.png",
+      "sha256": "d9ea2cfa7691f3c0352555e5635c8963e49031271a7bfa6787a4efb0d151d6e8",
+      "role": "identity-and-clothes-only"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture3_courtyard_cleanplate.png",
+      "sha256": "71c80efaf9737115dfea9af6572d2b1b78c0d5ac7ce717b8867ddbe6fca195c6",
+      "role": "environment-and-style"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_C3_video1_head_facing_141f_24fps.mp4",
+      "sha256": "87e9316c8cd81ee179fdeb39f36f7bffc2b575d5ed004fbf14d0340cb4a5f1ae",
+      "role": "head-track-and-facing-continuous-natural-walk-weak-camera"
+    }
+  ],
+  "seed": 34001,
+  "steps": 8,
+  "frames": 141,
+  "resolution": [
+    1024,
+    576
+  ],
+  "leaseId": "42361cb1-84b2-43d3-ba3f-412c19988caa",
+  "owner": "canvas-lab-chatgpt-dcr-WAR-105-S6-C3",
+  "requestDigest": "5b510202e6204b20d6ed82304d742b2fdea415c9fc03916496d10a6df74dd299",
+  "retryPolicy": "EXACTLY_ONE_POST; uncertain outcome must query queue/history before any retry"
+}

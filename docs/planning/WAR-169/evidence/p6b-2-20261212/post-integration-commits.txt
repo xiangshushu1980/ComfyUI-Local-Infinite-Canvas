@@ -1,0 +1,29 @@
+0d7064a fix(release): load bundled CLI and close legacy local deletion bypass
+74b8981 fix(agent): protect lifecycle recovery and run-scoped stop
+04acbeb fix(canvas): native V4 archives and detached review snapshots
+9138603 fix(canvas): guard whole-project deletion and delayed writes
+14450d6 WAR-174 recover strict stage input and initialize D7 main session
+ea60cd7 WAR-174 implement I7 task-bound context and isolated stage sessions
+d307882 WAR-174: recover versioned work context and independent Node Talk
+a8e80cf WAR-174 I5: preserve bounded retry on stage tool-choice violation
+9538a33 WAR-174 I5: bind scoped function documents without rewriting narrative objects
+35337aa WAR-174 I5: require stage tool use until explicit checkpoint confirmation
+2168ee3 WAR-174 I5: tighten staged delivery guidance after real Luna rejection
+9f58159 WAR-174 I4: add snapshot-pinned narrative queries and D7 canvas entry
+d334708 WAR-174 I3d: persist scoped stage continuation and reconcile receipts
+d73ac73 WAR-174 I3c: wire native staged script host and scoped receipts
+ebc1e56 WAR-174: keep D6 model-facing schemas isolated until stage activation
+ed9494c WAR-174 I2: modular script analysis methods and stage skill loader
+bb294dc WAR-170: allocate initial identities from local aliases and recover rejected deliveries
+99d35ae WAR-170: bound novel batch size and retain terminal diagnostic category
+88126db WAR-170: analyze novels with incremental evidence-bound script delivery
+eb3c1fd WAR-170: preserve ordinary chat body draft across reference actions
+2964b16 WAR-170: unify chat reference chips and canvas shortcuts
+6db93be WAR-170: remove duplicate Side Talk chat entry
+667230d WAR-170: align script skill with independent object iteration
+0237623 WAR-170: add persistent node-local talks and middle-click references
+8257f99 WAR-170: support atomic structural knowledge edits and lineage
+096c96a WAR-170: unify public business refs and normalize exact sources
+5a19b89 WAR-170: wire exact object revisions into script cards and reads
+4624f5c WAR-170: expose independent branch inheritance status
+a0e3f1a WAR-170: hide manual Side Talk handoff entry

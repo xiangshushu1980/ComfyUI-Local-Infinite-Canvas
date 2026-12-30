@@ -1,0 +1,12 @@
+{
+  "rightClickSpawn": true,
+  "roles": 3,
+  "sideTalks": 1,
+  "nativeChat": true,
+  "toolCall": true,
+  "actualCanvasDraft": true,
+  "mainUnchanged": true,
+  "reload": true,
+  "model": "deterministic local mock",
+  "mockRequests": 4
+}

@@ -1,0 +1,13 @@
+# WAR-171 T3c 直出阶梯与H3工作流替换边界
+2026-12-05 17:32 CST 用户明确研究重点是Tela替换ComfyUI H3视频工作流的必要性；确认流程控制、社区LoRA兼容性并测试8/10/15秒直出。保持原生H3生成的画质和控制能力优先，不扩大到通用ComfyUI替换。
+
+## 工作流核查
+Eric实际v0.4.4 README.md、cli.md、install/include/h3/engine.h（ABI2）。CLI/HTTP支持Ref2VA多图/视频/音频、FL2VA首尾帧（与ref图片视频互斥）、seed、CFG、shift、knots、Euler/LCM/PiFlow、LoRA重复参数与权重、INT8/W4A8、Spark、缓存、窗口/预算、音画输出；Diffusers/Kohya/Civitai格式LoRA，fold/branch/ref（ref为特定参考行适配，并非通用LoRA）。既有真实LightX2V、Pika Flex折叠成功，不能推断所有社区LoRA兼容。h3_open/set/render/close、h3_set_progress、h3_free_vram、h3_quantize_checkpoint；输入含raw RGB/PCM、多sheet、prompt、seed、captured DiT request，输出RGB/PCM/final video latent、计时、step_ms/peak_bytes；progress事件含encode/sample/block/step X0/decode，denoised与CUDA stream可观察。C ABI不是任意Comfy节点图或通用自定义采样器/注入协议，未验证动态LoRA时序/ControlNet/自定义latent修改等能力。上游ComfyUI-Tela是量化加载器路线，不等同整套standalone引擎。当前不改生产；若标准H3能力覆盖可采用可选后端，特殊工作流仍留ComfyUI。新LoRA按真实模型键、架构和输出验证。
+ 
+## 直出测试
+RTX4090 1024x576/24fps、INT8 DiT+INT8 TE、LightX2V Ref2VA v1.0 8步、Euler CFG1 shift12/3、T2相同显式sigma、dense FP8、Spark/step-cache/cuda-graph off，Auto预算、window-frames=0（允许引擎必要时自动窗口，但不计直出通过）。192/243/362帧（8.000/10.125/15.083s，最接近15秒的H3文档帧网格）；同seed31021、同参考图，prompt只替换原时长。一个常驻serve串行；第一条首次请求、后续尺寸/时长变化的热服务请求，不宣称严格相同cache状态；每次HTTP response及日志segment检查context_window/window_step/auto-window，出现窗口即停止更长任务；失败停止，不重复非幂等请求。保持Hive GPU租约并续租，完成后结束自有serve。记录DiT/sample/encode/decode/wall、GPU每秒峰值、RAM最低、resident/streamed、qkv chunk、frame/audio，输出完整解码及质量待验。
+
+实际预检GPU总24564MiB，used446/free23693MiB，RAM可用49GiB、磁盘余97GiB，Comfy queue0/0、无租约；CUDA上下文PID461为ComfyUI空闲服务（cwd核实），未重启/卸载服务。runner shell PID8997，owner WAR-171-T3-direct；证据 ~/projects/tela-lab/WAR-171/v0.4.4/evidence/T3-direct-8-10-15-20261205/，run_direct.py SHA256 6f68342c46132cd373c9b3efde373f6fd424af84c711a7e4b8510eda98748e4d。17:32实际ready12.06s，已提交8s，prefix/sheet miss，GPU样本22760MiB/100% util。尚无终态结果；不启动更长于名义15秒的测试。
+
+## 17:40 CST 直出阶梯全部完成
+3条均成功，无context_window/window_step/auto-window日志，无OOM，QKV chunk=ON（非时间窗口），原生完整时间序列。8/10.125/15.083秒对应192/243/362f；HTTP wall88.769/88.650/164.755s，client88.792/88.678/164.797s，DiT54.407/78.741/151.819s，sample54.764/78.886/152.035s，encode6.467/3.962/4.018s，decode3.706/4.250/6.232s；8秒首次请求wall包含约23s未分配至这些阶段的开销，不能将其准确归因于单一模型加载；ready12.06s单列。GPU总采样峰值23330/23330/23076MiB（22.78/22.78/22.54GiB），RAM最低可用25.018/24.961/24.524GiB，DiT常驻50/47/45层、流式0/3/5；后两组prefix/sheet hit但prompt miss。10秒DiT相比凌晨95.400s降低17.46%，本轮空闲显存/热服务及缓存等环境变化，非单因素归因。15秒已证明该条件下完整序列可执行，不是架构最大时长，不外推更高分辨率。全部ffprobe确认1024×576、AAC32k stereo，ffmpeg完整解码rc0；8/10秒音画时长一致，15秒视频15.083333s/audio15.075000s（差8.33ms）。尚无人工内容质量/同步评价。serve正常shutdown renders=3，17:37:28租约释放，17:40队列空、无Tela进程、GPU446MiB使用/23693MiB空闲。原始results.json SHA256 ecf5975d8f455f875f987015b31b7d48f11a63d5344c645f8dbf65d76999815d，证据目录不变。直出能力限定PASS；不再扩展超过约15秒；替换决策仍需质量与现有工作流关键功能验证，未切换生产。

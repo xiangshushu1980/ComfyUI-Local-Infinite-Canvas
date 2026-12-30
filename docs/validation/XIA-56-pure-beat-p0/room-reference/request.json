@@ -1,0 +1,12 @@
+{
+  "workflow": "qwen-image-v1",
+  "parameters": {
+    "prompt": "Photorealistic empty modest house interior at night, one clearly visible closed wooden entrance door and adjoining wall, softly lit by a warm lamp, believable room layout, no people, no animals, no text, wide horizontal composition.",
+    "negative_prompt": "",
+    "seed": 34002,
+    "width": 1024,
+    "height": 576
+  },
+  "references": [],
+  "preset": "general"
+}

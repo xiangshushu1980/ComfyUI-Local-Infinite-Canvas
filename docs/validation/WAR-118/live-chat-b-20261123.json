@@ -1,0 +1,357 @@
+{
+  "test": "WAR-118 real Chat B explicit target",
+  "canvasTitle": "WAR-118-Test-B",
+  "target": {
+    "projectId": "j-bEPllNPHeXtVQ3afqKk",
+    "clientId": "fmJQdj6aEyTrHDG4WdP5b"
+  },
+  "actions": [
+    {
+      "timeUtc": "2026-11-22T16:49:22.379957+00:00",
+      "durationMs": 26,
+      "http": 200,
+      "request": {
+        "name": "canvas_get_state",
+        "input": {},
+        "target": {
+          "projectId": "j-bEPllNPHeXtVQ3afqKk",
+          "clientId": "fmJQdj6aEyTrHDG4WdP5b"
+        }
+      },
+      "response": {
+        "ok": true,
+        "result": {
+          "projectId": "j-bEPllNPHeXtVQ3afqKk",
+          "title": "WAR-118-Test-B",
+          "nodes": [],
+          "connections": [],
+          "selectedNodeIds": [],
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "k": 1
+          },
+          "clientId": "fmJQdj6aEyTrHDG4WdP5b"
+        }
+      }
+    },
+    {
+      "timeUtc": "2026-11-22T16:49:22.406740+00:00",
+      "durationMs": 811,
+      "http": 200,
+      "request": {
+        "name": "canvas_create_text_node",
+        "input": {
+          "title": "WAR-118 · Chat B · 显式路由验收",
+          "text": "WAR118-ChatB-20261123-004922\nChat B · B01 CREATE\n显式 projectId/clientId，禁止活动画布回退。\n验收：创建 → 修改 → 回读 → 落盘。",
+          "x": 150,
+          "y": 130,
+          "width": 560
+        },
+        "target": {
+          "projectId": "j-bEPllNPHeXtVQ3afqKk",
+          "clientId": "fmJQdj6aEyTrHDG4WdP5b"
+        }
+      },
+      "response": {
+        "ok": true,
+        "result": {
+          "projectId": "j-bEPllNPHeXtVQ3afqKk",
+          "title": "WAR-118-Test-B",
+          "nodes": [
+            {
+              "id": "text-1795366162537-0",
+              "type": "text",
+              "title": "WAR-118 · Chat B · 显式路由验收",
+              "position": {
+                "x": 150,
+                "y": 130
+              },
+              "width": 560,
+              "height": 240,
+              "metadata": {
+                "content": "WAR118-ChatB-20261123-004922\nChat B · B01 CREATE\n显式 projectId/clientId，禁止活动画布回退。\n验收：创建 → 修改 → 回读 → 落盘。",
+                "status": "success",
+                "fontSize": 14
+              }
+            }
+          ],
+          "connections": [],
+          "selectedNodeIds": [
+            "text-1795366162537-0"
+          ],
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "k": 1
+          },
+          "persistedRevision": 789
+        }
+      }
+    },
+    {
+      "timeUtc": "2026-11-22T16:49:23.218155+00:00",
+      "durationMs": 18,
+      "http": 200,
+      "request": {
+        "name": "canvas_get_state",
+        "input": {},
+        "target": {
+          "projectId": "j-bEPllNPHeXtVQ3afqKk",
+          "clientId": "fmJQdj6aEyTrHDG4WdP5b"
+        }
+      },
+      "response": {
+        "ok": true,
+        "result": {
+          "projectId": "j-bEPllNPHeXtVQ3afqKk",
+          "title": "WAR-118-Test-B",
+          "nodes": [
+            {
+              "id": "text-1795366162537-0",
+              "type": "text",
+              "title": "WAR-118 · Chat B · 显式路由验收",
+              "position": {
+                "x": 150,
+                "y": 130
+              },
+              "width": 560,
+              "height": 240,
+              "metadata": {
+                "content": "WAR118-ChatB-20261123-004922\nChat B · B01 CREATE\n显式 projectId/clientId，禁止活动画布回退。\n验收：创建 → 修改 → 回读 → 落盘。",
+                "status": "success",
+                "fontSize": 14
+              }
+            }
+          ],
+          "connections": [],
+          "selectedNodeIds": [
+            "text-1795366162537-0"
+          ],
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "k": 1
+          },
+          "clientId": "fmJQdj6aEyTrHDG4WdP5b"
+        }
+      }
+    },
+    {
+      "timeUtc": "2026-11-22T16:49:56.517412+00:00",
+      "durationMs": 501,
+      "http": 200,
+      "request": {
+        "name": "canvas_update_node_text",
+        "input": {
+          "id": "text-1795366162537-0",
+          "text": "WAR118-ChatB-20261123-004922\nChat B · B02 UPDATE ✓\n节点 ID: text-1795366162537-0\n已执行创建、修改、回读。所有操作显式指定 B projectId/clientId。\n真实跨 Chat 验收 · 2026-11-23",
+          "title": "WAR-118 · Chat B · UPDATE verified"
+        },
+        "target": {
+          "projectId": "j-bEPllNPHeXtVQ3afqKk",
+          "clientId": "fmJQdj6aEyTrHDG4WdP5b"
+        }
+      },
+      "response": {
+        "ok": true,
+        "result": {
+          "projectId": "j-bEPllNPHeXtVQ3afqKk",
+          "title": "WAR-118-Test-B",
+          "nodes": [
+            {
+              "id": "text-1795366162537-0",
+              "type": "text",
+              "title": "WAR-118 · Chat B · UPDATE verified",
+              "position": {
+                "x": 150,
+                "y": 130
+              },
+              "width": 560,
+              "height": 240,
+              "metadata": {
+                "content": "WAR118-ChatB-20261123-004922\nChat B · B02 UPDATE ✓\n节点 ID: text-1795366162537-0\n已执行创建、修改、回读。所有操作显式指定 B projectId/clientId。\n真实跨 Chat 验收 · 2026-11-23",
+                "status": "success",
+                "fontSize": 14
+              }
+            }
+          ],
+          "connections": [],
+          "selectedNodeIds": [
+            "text-1795366162537-0"
+          ],
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "k": 1
+          },
+          "persistedRevision": 790
+        }
+      }
+    },
+    {
+      "timeUtc": "2026-11-22T16:49:57.018941+00:00",
+      "durationMs": 14,
+      "http": 200,
+      "request": {
+        "name": "canvas_get_state",
+        "input": {},
+        "target": {
+          "projectId": "j-bEPllNPHeXtVQ3afqKk",
+          "clientId": "fmJQdj6aEyTrHDG4WdP5b"
+        }
+      },
+      "response": {
+        "ok": true,
+        "result": {
+          "projectId": "j-bEPllNPHeXtVQ3afqKk",
+          "title": "WAR-118-Test-B",
+          "nodes": [
+            {
+              "id": "text-1795366162537-0",
+              "type": "text",
+              "title": "WAR-118 · Chat B · UPDATE verified",
+              "position": {
+                "x": 150,
+                "y": 130
+              },
+              "width": 560,
+              "height": 240,
+              "metadata": {
+                "content": "WAR118-ChatB-20261123-004922\nChat B · B02 UPDATE ✓\n节点 ID: text-1795366162537-0\n已执行创建、修改、回读。所有操作显式指定 B projectId/clientId。\n真实跨 Chat 验收 · 2026-11-23",
+                "status": "success",
+                "fontSize": 14
+              }
+            }
+          ],
+          "connections": [],
+          "selectedNodeIds": [
+            "text-1795366162537-0"
+          ],
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "k": 1
+          },
+          "clientId": "fmJQdj6aEyTrHDG4WdP5b"
+        }
+      }
+    },
+    {
+      "timeUtc": "2026-11-22T16:49:57.034281+00:00",
+      "durationMs": 5,
+      "http": 409,
+      "request": {
+        "name": "canvas_create_text_node",
+        "input": {
+          "text": "NEGATIVE-MUST-NOT-PERSIST WAR118-ChatB-20261123-004922"
+        },
+        "target": {
+          "projectId": "j-bEPllNPHeXtVQ3afqKk",
+          "clientId": "invalid-WAR118-B-client-20261123"
+        }
+      },
+      "response": "{\"ok\":false,\"error\":\"目标未连接或项目不匹配，请重新发现目标\"}"
+    },
+    {
+      "timeUtc": "2026-11-22T16:49:57.039670+00:00",
+      "durationMs": 7,
+      "http": 200,
+      "request": {
+        "name": "canvas_get_state",
+        "input": {},
+        "target": {
+          "projectId": "j-bEPllNPHeXtVQ3afqKk",
+          "clientId": "fmJQdj6aEyTrHDG4WdP5b"
+        }
+      },
+      "response": {
+        "ok": true,
+        "result": {
+          "projectId": "j-bEPllNPHeXtVQ3afqKk",
+          "title": "WAR-118-Test-B",
+          "nodes": [
+            {
+              "id": "text-1795366162537-0",
+              "type": "text",
+              "title": "WAR-118 · Chat B · UPDATE verified",
+              "position": {
+                "x": 150,
+                "y": 130
+              },
+              "width": 560,
+              "height": 240,
+              "metadata": {
+                "content": "WAR118-ChatB-20261123-004922\nChat B · B02 UPDATE ✓\n节点 ID: text-1795366162537-0\n已执行创建、修改、回读。所有操作显式指定 B projectId/clientId。\n真实跨 Chat 验收 · 2026-11-23",
+                "status": "success",
+                "fontSize": 14
+              }
+            }
+          ],
+          "connections": [],
+          "selectedNodeIds": [
+            "text-1795366162537-0"
+          ],
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "k": 1
+          },
+          "clientId": "fmJQdj6aEyTrHDG4WdP5b"
+        }
+      }
+    }
+  ],
+  "marker": "WAR118-ChatB-20261123-004922",
+  "createVerification": {
+    "projectId": "j-bEPllNPHeXtVQ3afqKk",
+    "clientId": "fmJQdj6aEyTrHDG4WdP5b",
+    "title": "WAR-118-Test-B",
+    "nodeCount": 1,
+    "matchedNodes": [
+      {
+        "id": "text-1795366162537-0",
+        "type": "text",
+        "title": "WAR-118 · Chat B · 显式路由验收",
+        "position": {
+          "x": 150,
+          "y": 130
+        },
+        "width": 560,
+        "height": 240,
+        "metadata": {
+          "content": "WAR118-ChatB-20261123-004922\nChat B · B01 CREATE\n显式 projectId/clientId，禁止活动画布回退。\n验收：创建 → 修改 → 回读 → 落盘。",
+          "status": "success",
+          "fontSize": 14
+        }
+      }
+    ]
+  },
+  "updateVerification": {
+    "nodeId": "text-1795366162537-0",
+    "canvasTitle": "WAR-118-Test-B",
+    "nodeCount": 1,
+    "matchedNode": {
+      "id": "text-1795366162537-0",
+      "type": "text",
+      "title": "WAR-118 · Chat B · UPDATE verified",
+      "position": {
+        "x": 150,
+        "y": 130
+      },
+      "width": 560,
+      "height": 240,
+      "metadata": {
+        "content": "WAR118-ChatB-20261123-004922\nChat B · B02 UPDATE ✓\n节点 ID: text-1795366162537-0\n已执行创建、修改、回读。所有操作显式指定 B projectId/clientId。\n真实跨 Chat 验收 · 2026-11-23",
+        "status": "success",
+        "fontSize": 14
+      }
+    },
+    "verified": true
+  },
+  "negativeVerification": {
+    "invalidClientWriteHttp": 409,
+    "nodeCountUnchanged": true,
+    "noUnexpectedNode": true
+  }
+}

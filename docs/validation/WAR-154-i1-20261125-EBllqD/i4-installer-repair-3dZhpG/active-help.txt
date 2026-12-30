@@ -1,0 +1,10 @@
+usage: pdocs [-h] --root ROOT [--scope SCOPE]
+             {refresh,locate,search,read,audit} ...
+
+positional arguments:
+  {refresh,locate,search,read,audit}
+
+options:
+  -h, --help            show this help message and exit
+  --root ROOT           any worktree in the registered Git repository
+  --scope SCOPE         relative scope to index; default docs

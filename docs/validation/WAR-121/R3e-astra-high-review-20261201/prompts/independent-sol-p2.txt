@@ -1,0 +1,36 @@
+You are an ISOLATED INDEPENDENT REVIEWER for Canvas Lab WAR-121 R3e, focused on P2 (CPU voxelization and final parity).
+Model: gpt-6.2-sol, reasoning effort MEDIUM. This is a fresh independent session. You must not read, search for, or infer the conclusions of the Astra primary review. In particular DO NOT open:
+- /home/sean/projects/canvas-lab/docs/validation/WAR-121/R3e-astra-high-review-20261201/01-math-coordinate.md
+- /home/sean/projects/canvas-lab/docs/validation/WAR-121/R3e-astra-high-review-20261201/02-voxelization-parity.md
+- /home/sean/projects/canvas-lab/docs/validation/WAR-121/R3e-astra-high-review-20261201/STATUS.md
+- /home/sean/projects/canvas-lab/docs/validation/WAR-121/R3e-astra-high-review-20261201/logs/
+- /home/sean/projects/canvas-lab/docs/validation/WAR-121/R3e-astra-high-review-20261201/prompts/phase1-p1.txt or phase2-p2.txt
+You may read only /home/sean/projects/canvas-lab/docs/validation/WAR-121/R3e-astra-high-review-20261201/00-baseline.md from that review directory for fixed input paths/hashes and original claims. Do not use Hindsight or prior conversation memory; this invocation disables the Hindsight MCP.
+
+Your task is to independently challenge the original R3e claims, not to agree with another reviewer:
+1. Does the CPU C++ implementation actually match the pinned SplatTransform 3.12.0 GPU/WGSL voxel sampling model? Compare candidate block enumeration, f32 arithmetic, AABB, quaternion/scale/opacity handling, voxel centers/cubes, Gaussian distance, accumulation/threshold, and cleanup.
+2. Does the saved 15,680-cell CPU final truly equal the original R3b sparse-octree final? Independently decode the original voxel.bin or validate the historical decoder from the binary format; compare both occupied and empty cells, dimensions, ordering, bounds and hashes. Do not trust only the saved parity JSON.
+3. Is the CPU final producer independent from the original R3b binary decoder, or is there circular/common-mode validation?
+4. What does final parity prove, and what can it not prove without GPU raw/post-cleanup occupancy?
+5. Look for a concrete counterexample or edge case in the candidate broad phase, especially exact block-face touches under float32 rounding. Distinguish a mathematically possible counterexample from evidence that it occurred in the Studio11 500K sample.
+
+Fixed materials:
+- Original R3e report: docs/validation/WAR-121/R3e-cpu-3d-reference-20261201/R3e-cpu-3d-reference-20261201.md
+- C++: docs/validation/WAR-121/R3e-cpu-3d-reference-20261201/voxelize_cpu.cpp
+- Python: docs/validation/WAR-121/R3e-cpu-3d-reference-20261201/analyze_3d_cpu_reference.py
+- Decoder: docs/validation/WAR-121/R3e-cpu-3d-reference-20261201/decode_r3b_sparse_octree.py
+- JSON and manifests in that E directory.
+- R3b run record: docs/validation/WAR-121/R3b-splat-transform-20261130/
+- Original PLY and saved arrays/binary: /mnt/i/BlenderAssets/Incoming/WAR116-camera-p0-20261122/p10-gaussian-collision-20261123/Studio11_500k_sample_world_gaussian.ply and /mnt/i/BlenderAssets/Incoming/WAR121-R3b-splat-transform-20261130/ and /mnt/i/BlenderAssets/Incoming/WAR121-R3e-cpu-3d-reference-20261201/.
+- Source map: /home/sean/.cache/war116-splat-transform/node_modules/@playcanvas/splat-transform/dist/index.mjs.map. It is SplatTransform 3.12.0 and the original report pins commit 5d5be2b1733b807a2a30a213cc677ce82a4c41ce.
+- Baseline file: /home/sean/projects/canvas-lab/docs/validation/WAR-121/R3e-astra-high-review-20261201/00-baseline.md.
+Do not read Astra's P1/P2 review reports.
+
+Rules:
+- Read-only sandbox. No source edits, no output generation, no full PLY scan, no full voxelization, no GPU, Hive lease, Blender, H3, ComfyUI, service changes or large experiments.
+- You may read/hash existing files and run tiny scripts that compare existing arrays or decode the already-saved sparse octree. No file writes by the model.
+- Cite exact paths, line numbers, and arithmetic. Distinguish observed Studio11 evidence from hypothetical counterexamples.
+- Return a concise but rigorous report with accept / targeted-revision / block / unknown for P2, findings P1/P2/P3, evidence, recommended correction/qualification, and whether CPU-only R3f is blocked.
+- Do not consult Hindsight, do not spawn subagents, do not read Astra reports, and do not continue into P3 fill/carve root-cause analysis.
+
+The primary reviewer will read your final output after your independent review is complete.

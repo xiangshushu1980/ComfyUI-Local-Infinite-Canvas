@@ -1,0 +1,10 @@
+All tests use isolated candidate and private HOME/TMPDIR/XDG, NODE_ENV=test LANG=C.UTF-8 timeout150/180; simulated endpoints only, no real inference or GPU.
+First and extended: node --import tsx --test --test-concurrency=2 packages/server/src/models/{strata-lifecycle,strata-real-io,strata-lease-protocol,strata-responses,professional-sdk,professional-candidates,strata-failure}.test.ts
+First 141pass/1fail: direct load preflight error message wrapped; preserve reason, extended 157/157.
+Final: node --import tsx --test --test-concurrency=2 packages/server/src/models/{professional-provider,professional-candidates,strata-responses,strata-failure,professional-sdk,director-text,professional-chat-fork,professional-usage,professional-work-context,professional-activity,hive-memory-admission,strata-lifecycle,strata-lease-protocol,strata-drain-barrier,strata-real-io,director-e1c,project-deletion,professional-replacement}.test.ts packages/server/src/server/http-local-origin.test.ts
+Workbench (cwd packages/workbench): node --import tsx --test tests/*.test.ts
+Plugin (cwd plugins/canvas-lab-director): node --import tsx --test *.test.ts
+Formal (cwd packages/server): node --import tsx --test --test-concurrency=2 src/models/script-stage-host.test.ts
+Typecheck: node_modules/.bin/tsc -p packages/server/tsconfig.json --pretty false; corresponding Workbench and plugin with --incremental false --pretty false.
+PI controller: node --test scripts/strata-caller/controller.test.mjs
+Candidate package twice: scripts/strata-caller/build-gate.sh <candidate> d1eefdd5ffc090748ef77c1d7fd2130bf7ab8070 <package-a/b>; diff -r package-a package-b. No installation.

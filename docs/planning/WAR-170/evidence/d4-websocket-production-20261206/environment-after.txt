@@ -1,0 +1,15 @@
+2026-12-06T11:18:38+08:00
+ba6848603915601d3008013ab6050a922a264e4f
+MainPID=55927
+ActiveState=active
+SubState=running
+DropInPaths=
+
+MainPID=56042
+ActiveState=active
+SubState=running
+DropInPaths=/home/sean/.config/systemd/user/canvas-lab-siwc.service.d/90-websocket.conf /home/sean/.config/systemd/user/canvas-lab-siwc.service.d/persistent-session.conf
+{"ok":true,"protocolVersion":12,"clients":0,"hasCanvas":false}
+[Service]
+Environment=SIWC_DEPENDENCY_ROOT=%h/.local/share/canvas-lab/siwc-ws-v1
+Environment=SIWC_WS_MODE=ws

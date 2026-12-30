@@ -1,0 +1,15 @@
+{
+  "group": "D3",
+  "success": true,
+  "seconds_submit_to_history": 6.024162810004782,
+  "sampled_peak_gpu_mib": 19644,
+  "sampled_peak_wsl_ram_mib": 21170,
+  "sampled_peak_swap_mib": 115,
+  "samples": 6,
+  "output": [
+    {
+      "file": "output-9-0.png",
+      "sha256": "c6b87a38ec3c4a8c1a0ee61beabfd9b1a1931ce7aae1c6a996e90c9c83966c9a"
+    }
+  ]
+}

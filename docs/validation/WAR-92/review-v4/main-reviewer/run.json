@@ -1,0 +1,10 @@
+{
+  "label": "main-reviewer",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "exit": 0,
+  "images": false,
+  "elapsed_sec": 18.8,
+  "prompt_sha256": "81e0cc5f98033fb5d95d40128688d16f9fc331a5443507a289627580e19414ee",
+  "result_sha256": "14b8afbc5fa77d710d8a90a2efc554e3dac6bd60bf70edadd97be4c3d1e6bc18"
+}

@@ -1,0 +1,74 @@
+{
+  "mode": "previews",
+  "status": "PASS",
+  "pathPoints": [
+    [
+      -0.824,
+      0.677,
+      -0.72
+    ],
+    [
+      -0.972,
+      0.782,
+      -0.663
+    ],
+    [
+      -1.009,
+      1.071,
+      -0.678
+    ],
+    [
+      -1.298,
+      1.374,
+      -0.61
+    ],
+    [
+      -1.79,
+      1.862,
+      -0.564
+    ],
+    [
+      -1.789,
+      2.113,
+      -0.396
+    ]
+  ],
+  "lengthBU": 1.9026916353828183,
+  "speedsBUperSec": {
+    "slow": 0.16,
+    "normal": 0.2,
+    "brisk": 0.24
+  },
+  "followerGapBU": 0.45,
+  "assumedHeightBU": 0.7785,
+  "scaleStatus": "UNAPPROVED",
+  "shots": {
+    "slow": {
+      "speedBUperS": 0.16,
+      "speedMetersPerS_conditional_045": 0.356,
+      "frames": [],
+      "leadOffsetBU": 0.45,
+      "blend": "I:\\BlenderAssets\\Incoming\\WAR105-s5-walk-follow-20261121\\slow\\S5_slow_DRAFT.blend",
+      "renderSeconds": 30.597,
+      "frameCount": 144
+    },
+    "normal": {
+      "speedBUperS": 0.2,
+      "speedMetersPerS_conditional_045": 0.444,
+      "frames": [],
+      "leadOffsetBU": 0.45,
+      "blend": "I:\\BlenderAssets\\Incoming\\WAR105-s5-walk-follow-20261121\\normal\\S5_normal_DRAFT.blend",
+      "renderSeconds": 32.368,
+      "frameCount": 144
+    },
+    "brisk": {
+      "speedBUperS": 0.24,
+      "speedMetersPerS_conditional_045": 0.533,
+      "frames": [],
+      "leadOffsetBU": 0.45,
+      "blend": "I:\\BlenderAssets\\Incoming\\WAR105-s5-walk-follow-20261121\\brisk\\S5_brisk_DRAFT.blend",
+      "renderSeconds": 32.204,
+      "frameCount": 144
+    }
+  }
+}

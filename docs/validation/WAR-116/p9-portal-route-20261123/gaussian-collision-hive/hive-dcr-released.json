@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-22T16:40:28.534616+00:00",
+  "leaseAbsentAfterRelease": true,
+  "lease_id": "9391bd7f-497e-460b-9b11-4799a9720ce5",
+  "owner": "canvas-lab-chatgpt-dcr-WAR-116-GAUSSIAN-COLLISION-CPU-GPU-PROBE",
+  "queue": {
+    "pending": 0,
+    "running": 0
+  },
+  "releaseOutput": "租约 9391bd7f-497e-460b-9b11-4799a9720ce5 已释放（2026-11-22T16:40:28.45864701Z）\n"
+}

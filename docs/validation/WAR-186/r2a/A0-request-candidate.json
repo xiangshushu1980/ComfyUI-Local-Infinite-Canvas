@@ -1,0 +1,17 @@
+{
+  "workflow": "qwen-image-v1",
+  "preset": "general",
+  "parameters": {
+    "prompt": "Generate a single photorealistic full 360-degree by 180-degree equirectangular panorama (ERP, 2:1 aspect ratio) from the optical center of the supplied restaurant reference. Preserve the observed room layout and art direction: kitchen pass and dark wood counter on the left, central green back door, small cabinet to its left, window-side dining table and two opposing wooden chairs on the right, cream-gray walls, dark green trim and subdued naturalistic lighting. Extend the unseen directions into one coherent compact restaurant interior, preserving scale and plausible circulation. Include floor and ceiling, horizontally seamless wraparound, no people. The supplied view corresponds to yaw zero, looking level; unknown areas are plausible completion, not surveyed geometry.",
+    "negative_prompt": "collage, split panels, fisheye disk, tiny planet, ordinary perspective image, repeated room, duplicate furniture, broken walls, discontinuous seam, text, watermark, people",
+    "seed": 421121,
+    "width": 2048,
+    "height": 1024
+  },
+  "references": [
+    {
+      "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2a/restaurant-v2.png",
+      "role": "approved restaurant visible content and art direction"
+    }
+  ]
+}

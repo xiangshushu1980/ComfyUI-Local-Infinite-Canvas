@@ -1,0 +1,165 @@
+{
+  "status": "FOUND",
+  "stale_sources": 0,
+  "generation": 1,
+  "generation_time": 1795601935.701824,
+  "scope": [
+    "docs/validation/WAR-98"
+  ],
+  "coverage": [
+    "docs"
+  ],
+  "limit": 5,
+  "page": 0,
+  "offset": 0,
+  "total": 2,
+  "has_more": false,
+  "next_offset": null,
+  "source_offset": 0,
+  "results": [
+    {
+      "doc_id": "cc94e6afb4394b90",
+      "sha256": "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87",
+      "sources": [
+        {
+          "source_id": "a689c6a25c5e4462ee548545",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 87
+        },
+        {
+          "source_id": "a689c6a25c5e4462ee548545",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 94
+        },
+        {
+          "source_id": "a689c6a25c5e4462ee548545",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 96
+        },
+        {
+          "source_id": "a689c6a25c5e4462ee548545",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 100
+        },
+        {
+          "source_id": "a689c6a25c5e4462ee548545",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 103
+        },
+        {
+          "source_id": "93a5454b935feb50dbdb7417",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 87
+        },
+        {
+          "source_id": "93a5454b935feb50dbdb7417",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 94
+        },
+        {
+          "source_id": "93a5454b935feb50dbdb7417",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 96
+        },
+        {
+          "source_id": "93a5454b935feb50dbdb7417",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 100
+        },
+        {
+          "source_id": "93a5454b935feb50dbdb7417",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 103
+        }
+      ],
+      "source_count": 45,
+      "line": 87,
+      "snippet": "- `web/src/components/agent/local-agent-panel.tsx`：`canvas_apply_ops` 在当前 `canvasContextRef.current` 应用操作后发送状态和工具结果，未等待权威 IndexedDB CAS 落盘完成；需要防止 Agent 操作“表面成功、稍后写入冲突”。",
+      "ambiguous_path_version": false,
+      "sources_omitted": 35,
+      "source_next_offset": 10
+    },
+    {
+      "doc_id": "fdc3406a85eeb74b",
+      "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db",
+      "sources": [
+        {
+          "source_id": "ecb39b24900b06aaea873681",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 44
+        },
+        {
+          "source_id": "ecb39b24900b06aaea873681",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 76
+        },
+        {
+          "source_id": "ecb39b24900b06aaea873681",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 85
+        },
+        {
+          "source_id": "ecb39b24900b06aaea873681",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 100
+        },
+        {
+          "source_id": "93a1037bbbd0819609bbd577",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 44
+        },
+        {
+          "source_id": "93a1037bbbd0819609bbd577",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 76
+        },
+        {
+          "source_id": "93a1037bbbd0819609bbd577",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 85
+        },
+        {
+          "source_id": "93a1037bbbd0819609bbd577",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 100
+        },
+        {
+          "source_id": "df1dff63733cab276844f49d",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 44
+        },
+        {
+          "source_id": "df1dff63733cab276844f49d",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 76
+        }
+      ],
+      "source_count": 36,
+      "line": 44,
+      "snippet": "| 两窗口相近并发 CAS | A revision 1 → 2 成功；B expected=1 返回 `CanvasRevisionConflict` | PASS |",
+      "ambiguous_path_version": false,
+      "sources_omitted": 26,
+      "source_next_offset": 10
+    }
+  ]
+}

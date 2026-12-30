@@ -1,0 +1,36 @@
+{
+  "complete": true,
+  "independent": [
+    {
+      "label": "director-visual-reviewer",
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "exit": 0,
+      "images": true,
+      "elapsed_sec": 123.1,
+      "prompt_sha256": "03f996aa50dcaa9e7c0fe42a43228c4971dfb269c781c619448e70d6b872a9d3",
+      "result_sha256": "7eaabf3eeb9035066b6d6ca384846174aecf0ccf0f8e0b777e84570ab263de56"
+    },
+    {
+      "label": "geometry-reviewer",
+      "model": "gpt-6-astra",
+      "effort": "medium",
+      "exit": 0,
+      "images": false,
+      "elapsed_sec": 157.7,
+      "prompt_sha256": "8849d9c5f6a390261a8fd48d97120095b0fd3ab6320fa3253e1b1ecfb9fcd775",
+      "result_sha256": "99474592b5efeed4d26dc6a485d8555f92c1b261dd651af00706a9eb922405f6"
+    }
+  ],
+  "lead": {
+    "label": "main-reviewer",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "exit": 0,
+    "images": false,
+    "elapsed_sec": 18.8,
+    "prompt_sha256": "81e0cc5f98033fb5d95d40128688d16f9fc331a5443507a289627580e19414ee",
+    "result_sha256": "14b8afbc5fa77d710d8a90a2efc554e3dac6bd60bf70edadd97be4c3d1e6bc18"
+  },
+  "real_B_approval_unchanged": true
+}

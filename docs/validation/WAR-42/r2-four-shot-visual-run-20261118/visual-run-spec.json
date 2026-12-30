@@ -1,0 +1,269 @@
+{
+  "schemaVersion": "war42-r2-visual-storyboard-v0.1",
+  "case": "D《错过的钥匙》",
+  "mode": "standalone-technical-previsualization-not-director-approved",
+  "phase": "Beat intention → Four-Shot visual sequence → shared proxy Blocking → evidence comparison",
+  "source": {
+    "path": "docs/planning/WAR-37/prototype-data.js",
+    "sha256": "4033672345cb0c63f92adc496d50f1d069a3f27183c7622b9c76100ba7f8498c",
+    "sourceSha": "58c5895d5d041703fca10f56ffcb96792796953803d32c66edcb7f94b7c7318f",
+    "pilotRevision": "6cbcaf51a55e4bb0a097147eb34dd3cb",
+    "shotTextSha256": {
+      "Shot01": "8fff2f3e880dad4b4a0938c09b315d9049549b57556b9c9ec83f3593e535826d",
+      "Shot02": "547f71e9cdb20bf0671890c7f0ab4c02c4c7f288fddabf4de87631d78d0553b6",
+      "Shot03": "306a151a3dfc07e6cbfccd99acd998bcebe654e463a10fae48a479e9253b3163",
+      "Shot04": "3bc4fa212b3f57a38b66a48799989ab73c722e7eefbc89691a3207b64157d212"
+    },
+    "formalApproval": false,
+    "identityVerified": false
+  },
+  "oldSceneSpecSha256": "c0aed2f645a6817074099f13cedcead9a56391ede93824d8f4b9c63c69395ca4",
+  "oldBlend": "docs/validation/WAR-42/r2-four-shot-3d-v0/war42-r2-shot02-03-provisional.blend",
+  "policy": {
+    "keepOriginalV0Unmodified": true,
+    "noH3OrComfyUI": true,
+    "cpuOnlyWorkbench": true,
+    "noFormalWAR35Approval": true,
+    "doNotWriteExistingCanvasNodes": true,
+    "noTimedShotLengthFromSource": true
+  },
+  "sceneGeometryCandidate": {
+    "immutableKeyKAt": [
+      -0.265,
+      0.45,
+      0.755
+    ],
+    "shiftedPaperStack": {
+      "center": [
+        0.07,
+        0.45,
+        0.79
+      ],
+      "paperLandingCenter": [
+        0.07,
+        0.45,
+        0.828
+      ],
+      "why": "move paper to camera-far/east side so it does not occlude key from external left camera"
+    },
+    "folder": {
+      "restingCenter": [
+        -0.055,
+        0.45,
+        0.824
+      ],
+      "supportArea": "overlaps stack at x -0.11 to +0.175",
+      "coverArea": "west extension x -0.285 to -0.11 crosses K"
+    },
+    "cameraCandidates": {
+      "Shot01": {
+        "location": [
+          -3.7,
+          -3.4,
+          2.3
+        ],
+        "lookAt": [
+          0.38,
+          -0.3,
+          1.26
+        ],
+        "lensMm": 34
+      },
+      "Shot02": {
+        "location": [
+          -1.75,
+          -1.6,
+          1.55
+        ],
+        "lookAt": [
+          -0.17,
+          0.42,
+          0.8
+        ],
+        "lensMm": 40
+      },
+      "Shot03": {
+        "location": [
+          -2.95,
+          -2.8,
+          2.06
+        ],
+        "lookAt": [
+          0.14,
+          -0.13,
+          1.19
+        ],
+        "lensMm": 35
+      },
+      "Shot04": {
+        "location": [
+          -3.25,
+          -3.23,
+          2.16
+        ],
+        "lookAt": [
+          0.2,
+          -0.15,
+          1.12
+        ],
+        "lensMm": 34
+      }
+    },
+    "frames": [
+      {
+        "shot": "Shot01",
+        "frame": 1,
+        "name": "寻找与办公室定位",
+        "audienceKnowledge": "钥匙被文件遮住，不提前展示"
+      },
+      {
+        "shot": "Shot01",
+        "frame": 8,
+        "name": "起提文件切出",
+        "audienceKnowledge": "寻找行动开始，答案仍未知"
+      },
+      {
+        "shot": "Shot02",
+        "frame": 18,
+        "name": "首次露钥匙",
+        "audienceKnowledge": "观众可先于角色知道 K 位置"
+      },
+      {
+        "shot": "Shot02",
+        "frame": 28,
+        "name": "蓝夹落下过程",
+        "audienceKnowledge": "观众理解无意再次遮挡的原因"
+      },
+      {
+        "shot": "Shot02",
+        "frame": 35,
+        "name": "蓝夹已遮钥匙",
+        "audienceKnowledge": "遮挡应由蓝夹而非纸叠造成"
+      },
+      {
+        "shot": "Shot02",
+        "frame": 40,
+        "name": "右手轻理切点",
+        "audienceKnowledge": "动作未完成，留给 Shot03"
+      },
+      {
+        "shot": "Shot03",
+        "frame": 41,
+        "name": "承接同一右手运动",
+        "audienceKnowledge": "周只关注覆盖区域，不知道钥匙先露出"
+      },
+      {
+        "shot": "Shot03",
+        "frame": 54,
+        "name": "周的问句打断",
+        "audienceKnowledge": "正在运动的右手应在发问后才停"
+      },
+      {
+        "shot": "Shot03",
+        "frame": 61,
+        "name": "移夹与首次确认",
+        "audienceKnowledge": "林第一次发现 K，K 还没拿"
+      },
+      {
+        "shot": "Shot03",
+        "frame": 67,
+        "name": "第四句结束，交付尚未启动",
+        "audienceKnowledge": "钥匙仍在桌面，周未伸手"
+      },
+      {
+        "shot": "Shot04",
+        "frame": 73,
+        "name": "周先伸出右掌",
+        "audienceKnowledge": "唯一钥匙仍在桌面"
+      },
+      {
+        "shot": "Shot04",
+        "frame": 85,
+        "name": "林右手起取",
+        "audienceKnowledge": "钥匙从桌面转为林右手"
+      },
+      {
+        "shot": "Shot04",
+        "frame": 94,
+        "name": "共同接触",
+        "audienceKnowledge": "双方短暂共同持有"
+      },
+      {
+        "shot": "Shot04",
+        "frame": 101,
+        "name": "周右手独立持有",
+        "audienceKnowledge": "林右手松开"
+      },
+      {
+        "shot": "Shot04",
+        "frame": 111,
+        "name": "周持钥匙向门走",
+        "audienceKnowledge": "周离开、林留下"
+      }
+    ]
+  },
+  "narrativeBeats": [
+    {
+      "id": "B1",
+      "shots": [
+        "Shot01"
+      ],
+      "label": "建立寻找问题",
+      "screenEvidence": "周在门边，林整理；两句问答；K 仍未见",
+      "confidence": "derived-from-shot-text-not-official-beat-id"
+    },
+    {
+      "id": "B2",
+      "shots": [
+        "Shot01",
+        "Shot02"
+      ],
+      "label": "寻找动作 → 观众先知",
+      "screenEvidence": "同一文件移开，K 逐渐显露",
+      "confidence": "derived-from-shot-text-not-official-beat-id"
+    },
+    {
+      "id": "B3",
+      "shots": [
+        "Shot02"
+      ],
+      "label": "无意再次遮挡",
+      "screenEvidence": "蓝夹落于移开纸叠，伸出遮 K",
+      "confidence": "derived-from-shot-text-not-official-beat-id"
+    },
+    {
+      "id": "B4",
+      "shots": [
+        "Shot02",
+        "Shot03"
+      ],
+      "label": "问句打断整理",
+      "screenEvidence": "右手轻理跨切进行，周提问才停手",
+      "confidence": "derived-from-shot-text-not-official-beat-id"
+    },
+    {
+      "id": "B5",
+      "shots": [
+        "Shot03"
+      ],
+      "label": "林首次发现",
+      "screenEvidence": "左手移夹，林认出、短暂停顿并回答",
+      "confidence": "derived-from-shot-text-not-official-beat-id"
+    },
+    {
+      "id": "B6",
+      "shots": [
+        "Shot04"
+      ],
+      "label": "唯一钥匙交付",
+      "screenEvidence": "周先伸右手→林取→双方共持→周独持向门走",
+      "confidence": "derived-from-shot-text-not-official-beat-id"
+    }
+  ],
+  "unresolved": [
+    "No authoritative Beat typed binding; B1–B6 are reading/navigation labels",
+    "Lightweight actor proxies do not establish hand rig contact or audience comprehension",
+    "Timing frames are arbitrary proxy sampling, not validated 35–40s cinematic timing",
+    "3D foreground composition and geometry must be measured; no auto acceptance"
+  ]
+}

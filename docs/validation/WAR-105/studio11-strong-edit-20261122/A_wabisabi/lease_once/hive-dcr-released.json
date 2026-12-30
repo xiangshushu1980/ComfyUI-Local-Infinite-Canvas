@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-22T06:54:40.989011+00:00",
+  "leaseAbsentAfterRelease": true,
+  "lease_id": "a77ec923-6f18-4fa3-84ed-e58482d58c56",
+  "owner": "canvas-lab-chatgpt-dcr-WAR105-STRONG-A_wabisabi",
+  "queue": {
+    "pending": 0,
+    "running": 0
+  },
+  "releaseOutput": "租约 a77ec923-6f18-4fa3-84ed-e58482d58c56 已释放（2026-11-22T06:54:40.881747706Z）\n"
+}

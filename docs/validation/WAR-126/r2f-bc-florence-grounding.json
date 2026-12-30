@@ -1,0 +1,575 @@
+{
+  "stage": "WAR126 R2c Florence2 multi-view open vocabulary grounding",
+  "source": "WAR105 S4 existing frames, no rendering; GPU with Hive lease",
+  "model": "/home/sean/projects/models/llm/comfyui/Florence-2-base-ft",
+  "modelSha256": "58757d657ff44051314c8030b68e04cb1bb618ca9a4885418f111f6fb708185a",
+  "task": "<CAPTION_TO_PHRASE_GROUNDING>",
+  "GPUUsed": true,
+  "noDownload": true,
+  "results": [
+    {
+      "shot": "B_pull",
+      "frame": 1,
+      "prompt": "stone lantern",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/B_pull_preflight_0001.png",
+      "imageSha256": "e2136026c7eb2d2277f36cc04028eb55e69aa84bd1414b1ecd72dd4972fc9d16",
+      "rawText": "</s><s>stone lantern<loc_455><loc_620><loc_507><loc_773><loc_722><loc_668><loc_783><loc_774><loc_422><loc_739><loc_459><loc_853></s>",
+      "boxes": [
+        [
+          437.2799987792969,
+          335.07000732421875,
+          487.20001220703125,
+          417.69000244140625
+        ],
+        [
+          693.5999755859375,
+          360.989990234375,
+          752.1599731445312,
+          418.2300109863281
+        ],
+        [
+          405.6000061035156,
+          399.3299865722656,
+          441.1199951171875,
+          460.8900146484375
+        ]
+      ],
+      "labels": [
+        "stone lantern",
+        "stone lantern",
+        "stone lantern"
+      ],
+      "seconds": 0.878
+    },
+    {
+      "shot": "B_pull",
+      "frame": 1,
+      "prompt": "bamboo fence",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/B_pull_preflight_0001.png",
+      "imageSha256": "e2136026c7eb2d2277f36cc04028eb55e69aa84bd1414b1ecd72dd4972fc9d16",
+      "rawText": "</s><s>bamboo fence<loc_0><loc_449><loc_828><loc_708></s>",
+      "boxes": [
+        [
+          0.47999998927116394,
+          242.72999572753906,
+          795.3599853515625,
+          382.5899963378906
+        ]
+      ],
+      "labels": [
+        "bamboo fence"
+      ],
+      "seconds": 0.127
+    },
+    {
+      "shot": "B_pull",
+      "frame": 1,
+      "prompt": "traditional tiled roof",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/B_pull_preflight_0001.png",
+      "imageSha256": "e2136026c7eb2d2277f36cc04028eb55e69aa84bd1414b1ecd72dd4972fc9d16",
+      "rawText": "</s><s>traditional tiled roof<loc_0><loc_259><loc_998><loc_998><loc_0><loc_259><loc_826><loc_709></s>",
+      "boxes": [
+        [
+          0.47999998927116394,
+          140.1300048828125,
+          958.5599975585938,
+          539.1900024414062
+        ],
+        [
+          0.47999998927116394,
+          140.1300048828125,
+          793.4400024414062,
+          383.1300048828125
+        ]
+      ],
+      "labels": [
+        "traditional tiled roof",
+        "traditional tiled roof"
+      ],
+      "seconds": 0.147
+    },
+    {
+      "shot": "B_pull",
+      "frame": 1,
+      "prompt": "small stone bridge",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/B_pull_preflight_0001.png",
+      "imageSha256": "e2136026c7eb2d2277f36cc04028eb55e69aa84bd1414b1ecd72dd4972fc9d16",
+      "rawText": "</s><s>small stone bridge<loc_242><loc_806><loc_432><loc_998></s>",
+      "boxes": [
+        [
+          232.8000030517578,
+          435.510009765625,
+          415.20001220703125,
+          539.1900024414062
+        ]
+      ],
+      "labels": [
+        "small stone bridge"
+      ],
+      "seconds": 0.108
+    },
+    {
+      "shot": "B_pull",
+      "frame": 72,
+      "prompt": "stone lantern",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/B_pull_preflight_0072.png",
+      "imageSha256": "41eecc7a874010a266cf9cb79b7b624d3e76db0686d6282e6605d1641a436667",
+      "rawText": "</s><s>stone lantern<loc_464><loc_615><loc_511><loc_755><loc_430><loc_720><loc_465><loc_825></s>",
+      "boxes": [
+        [
+          445.9200134277344,
+          332.3699951171875,
+          491.0400085449219,
+          407.9700012207031
+        ],
+        [
+          413.2799987792969,
+          389.07000732421875,
+          446.8800048828125,
+          445.7699890136719
+        ]
+      ],
+      "labels": [
+        "stone lantern",
+        "stone lantern"
+      ],
+      "seconds": 0.122
+    },
+    {
+      "shot": "B_pull",
+      "frame": 72,
+      "prompt": "bamboo fence",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/B_pull_preflight_0072.png",
+      "imageSha256": "41eecc7a874010a266cf9cb79b7b624d3e76db0686d6282e6605d1641a436667",
+      "rawText": "</s><s>bamboo fence<loc_65><loc_453><loc_808><loc_706></s>",
+      "boxes": [
+        [
+          62.880001068115234,
+          244.88999938964844,
+          776.1599731445312,
+          381.510009765625
+        ]
+      ],
+      "labels": [
+        "bamboo fence"
+      ],
+      "seconds": 0.111
+    },
+    {
+      "shot": "B_pull",
+      "frame": 72,
+      "prompt": "traditional tiled roof",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/B_pull_preflight_0072.png",
+      "imageSha256": "41eecc7a874010a266cf9cb79b7b624d3e76db0686d6282e6605d1641a436667",
+      "rawText": "</s><s>traditional tiled roof<loc_0><loc_206><loc_148><loc_596></s>",
+      "boxes": [
+        [
+          0.47999998927116394,
+          111.51000213623047,
+          142.55999755859375,
+          322.1099853515625
+        ]
+      ],
+      "labels": [
+        "traditional tiled roof"
+      ],
+      "seconds": 0.12
+    },
+    {
+      "shot": "B_pull",
+      "frame": 72,
+      "prompt": "small stone bridge",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/B_pull_preflight_0072.png",
+      "imageSha256": "41eecc7a874010a266cf9cb79b7b624d3e76db0686d6282e6605d1641a436667",
+      "rawText": "</s><s>small stone bridge<loc_267><loc_768><loc_439><loc_998></s>",
+      "boxes": [
+        [
+          256.79998779296875,
+          414.989990234375,
+          421.9200134277344,
+          539.1900024414062
+        ]
+      ],
+      "labels": [
+        "small stone bridge"
+      ],
+      "seconds": 0.107
+    },
+    {
+      "shot": "B_pull",
+      "frame": 144,
+      "prompt": "stone lantern",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/B_pull_preflight_0144.png",
+      "imageSha256": "7c0d3ccfe58653d0ab3c50c1dd235a932be2c86aeed85bc478e3bcc7f91fa033",
+      "rawText": "</s><s>stone lantern<loc_471><loc_615><loc_514><loc_746><loc_439><loc_712><loc_471><loc_808></s>",
+      "boxes": [
+        [
+          452.6400146484375,
+          332.3699951171875,
+          493.9200134277344,
+          403.1099853515625
+        ],
+        [
+          421.9200134277344,
+          384.75,
+          452.6400146484375,
+          436.5899963378906
+        ]
+      ],
+      "labels": [
+        "stone lantern",
+        "stone lantern"
+      ],
+      "seconds": 0.127
+    },
+    {
+      "shot": "B_pull",
+      "frame": 144,
+      "prompt": "bamboo fence",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/B_pull_preflight_0144.png",
+      "imageSha256": "7c0d3ccfe58653d0ab3c50c1dd235a932be2c86aeed85bc478e3bcc7f91fa033",
+      "rawText": "</s><s>bamboo fence<loc_106><loc_449><loc_998><loc_998><loc_107><loc_451><loc_791><loc_707></s>",
+      "boxes": [
+        [
+          102.23999786376953,
+          242.72999572753906,
+          958.5599975585938,
+          539.1900024414062
+        ],
+        [
+          103.19999694824219,
+          243.80999755859375,
+          759.8400268554688,
+          382.04998779296875
+        ]
+      ],
+      "labels": [
+        "bamboo fence",
+        "bamboo fence"
+      ],
+      "seconds": 0.14
+    },
+    {
+      "shot": "B_pull",
+      "frame": 144,
+      "prompt": "traditional tiled roof",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/B_pull_preflight_0144.png",
+      "imageSha256": "7c0d3ccfe58653d0ab3c50c1dd235a932be2c86aeed85bc478e3bcc7f91fa033",
+      "rawText": "</s><s>traditional tiled roof<loc_0><loc_229><loc_183><loc_617></s>",
+      "boxes": [
+        [
+          0.47999998927116394,
+          123.93000030517578,
+          176.16000366210938,
+          333.45001220703125
+        ]
+      ],
+      "labels": [
+        "traditional tiled roof"
+      ],
+      "seconds": 0.112
+    },
+    {
+      "shot": "B_pull",
+      "frame": 144,
+      "prompt": "small stone bridge",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/B_pull_preflight_0144.png",
+      "imageSha256": "7c0d3ccfe58653d0ab3c50c1dd235a932be2c86aeed85bc478e3bcc7f91fa033",
+      "rawText": "</s><s>small stone bridge<loc_290><loc_761><loc_447><loc_952></s>",
+      "boxes": [
+        [
+          278.8800048828125,
+          411.2099914550781,
+          429.6000061035156,
+          514.3499755859375
+        ]
+      ],
+      "labels": [
+        "small stone bridge"
+      ],
+      "seconds": 0.124
+    },
+    {
+      "shot": "C_pan",
+      "frame": 1,
+      "prompt": "stone lantern",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/C_pan_preflight_0001.png",
+      "imageSha256": "84bfbcdfeb64f488a07cc3cd73e338423e3cd30c3fe4825fad44f02f69057f53",
+      "rawText": "</s><s>stone lantern<loc_502><loc_626><loc_544><loc_759><loc_469><loc_722><loc_501><loc_820></s>",
+      "boxes": [
+        [
+          482.3999938964844,
+          338.30999755859375,
+          522.719970703125,
+          410.1300048828125
+        ],
+        [
+          450.7200012207031,
+          390.1499938964844,
+          481.44000244140625,
+          443.07000732421875
+        ]
+      ],
+      "labels": [
+        "stone lantern",
+        "stone lantern"
+      ],
+      "seconds": 0.128
+    },
+    {
+      "shot": "C_pan",
+      "frame": 1,
+      "prompt": "bamboo fence",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/C_pan_preflight_0001.png",
+      "imageSha256": "84bfbcdfeb64f488a07cc3cd73e338423e3cd30c3fe4825fad44f02f69057f53",
+      "rawText": "</s><s>bamboo fence<loc_144><loc_453><loc_998><loc_970><loc_145><loc_455><loc_835><loc_729></s>",
+      "boxes": [
+        [
+          138.72000122070312,
+          244.88999938964844,
+          958.5599975585938,
+          524.0700073242188
+        ],
+        [
+          139.67999267578125,
+          245.97000122070312,
+          802.0800170898438,
+          393.92999267578125
+        ]
+      ],
+      "labels": [
+        "bamboo fence",
+        "bamboo fence"
+      ],
+      "seconds": 0.14
+    },
+    {
+      "shot": "C_pan",
+      "frame": 1,
+      "prompt": "traditional tiled roof",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/C_pan_preflight_0001.png",
+      "imageSha256": "84bfbcdfeb64f488a07cc3cd73e338423e3cd30c3fe4825fad44f02f69057f53",
+      "rawText": "</s><s>traditional tiled roof<loc_0><loc_229><loc_219><loc_594></s>",
+      "boxes": [
+        [
+          0.47999998927116394,
+          123.93000030517578,
+          210.72000122070312,
+          321.0299987792969
+        ]
+      ],
+      "labels": [
+        "traditional tiled roof"
+      ],
+      "seconds": 0.12
+    },
+    {
+      "shot": "C_pan",
+      "frame": 1,
+      "prompt": "small stone bridge",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/C_pan_preflight_0001.png",
+      "imageSha256": "84bfbcdfeb64f488a07cc3cd73e338423e3cd30c3fe4825fad44f02f69057f53",
+      "rawText": "</s><s>small stone bridge<loc_315><loc_770><loc_476><loc_963></s>",
+      "boxes": [
+        [
+          302.8800048828125,
+          416.07000732421875,
+          457.44000244140625,
+          520.2899780273438
+        ]
+      ],
+      "labels": [
+        "small stone bridge"
+      ],
+      "seconds": 0.112
+    },
+    {
+      "shot": "C_pan",
+      "frame": 72,
+      "prompt": "stone lantern",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/C_pan_preflight_0072.png",
+      "imageSha256": "e966770c19a57bb81205fa5b29ad8d6d3abc40deca74fa238a8703f23170ea48",
+      "rawText": "</s><s>stone lantern<loc_467><loc_602><loc_509><loc_735></s>",
+      "boxes": [
+        [
+          448.79998779296875,
+          325.3500061035156,
+          489.1199951171875,
+          397.1700134277344
+        ]
+      ],
+      "labels": [
+        "stone lantern"
+      ],
+      "seconds": 0.117
+    },
+    {
+      "shot": "C_pan",
+      "frame": 72,
+      "prompt": "bamboo fence",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/C_pan_preflight_0072.png",
+      "imageSha256": "e966770c19a57bb81205fa5b29ad8d6d3abc40deca74fa238a8703f23170ea48",
+      "rawText": "</s><s>bamboo fence<loc_99><loc_450><loc_998><loc_998><loc_101><loc_453><loc_792><loc_692></s>",
+      "boxes": [
+        [
+          95.5199966430664,
+          243.27000427246094,
+          958.5599975585938,
+          539.1900024414062
+        ],
+        [
+          97.44000244140625,
+          244.88999938964844,
+          760.7999877929688,
+          373.95001220703125
+        ]
+      ],
+      "labels": [
+        "bamboo fence",
+        "bamboo fence"
+      ],
+      "seconds": 0.143
+    },
+    {
+      "shot": "C_pan",
+      "frame": 72,
+      "prompt": "traditional tiled roof",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/C_pan_preflight_0072.png",
+      "imageSha256": "e966770c19a57bb81205fa5b29ad8d6d3abc40deca74fa238a8703f23170ea48",
+      "rawText": "</s><s>traditional tiled roof<loc_0><loc_207><loc_175><loc_574></s>",
+      "boxes": [
+        [
+          0.47999998927116394,
+          112.05000305175781,
+          168.47999572753906,
+          310.2300109863281
+        ]
+      ],
+      "labels": [
+        "traditional tiled roof"
+      ],
+      "seconds": 0.121
+    },
+    {
+      "shot": "C_pan",
+      "frame": 72,
+      "prompt": "small stone bridge",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/C_pan_preflight_0072.png",
+      "imageSha256": "e966770c19a57bb81205fa5b29ad8d6d3abc40deca74fa238a8703f23170ea48",
+      "rawText": "</s><s>small stone bridge<loc_280><loc_747><loc_442><loc_939></s>",
+      "boxes": [
+        [
+          269.2799987792969,
+          403.6499938964844,
+          424.79998779296875,
+          507.3299865722656
+        ]
+      ],
+      "labels": [
+        "small stone bridge"
+      ],
+      "seconds": 0.109
+    },
+    {
+      "shot": "C_pan",
+      "frame": 144,
+      "prompt": "stone lantern",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/C_pan_preflight_0144.png",
+      "imageSha256": "9c8db2bd4d907b14c1224d55ef540cc3dcfc90c2746c37160b31fb3aec44a7c2",
+      "rawText": "</s><s>stone lantern<loc_426><loc_576><loc_469><loc_710><loc_394><loc_674><loc_426><loc_772></s>",
+      "boxes": [
+        [
+          409.44000244140625,
+          311.30999755859375,
+          450.7200012207031,
+          383.6700134277344
+        ],
+        [
+          378.7200012207031,
+          364.2300109863281,
+          409.44000244140625,
+          417.1499938964844
+        ]
+      ],
+      "labels": [
+        "stone lantern",
+        "stone lantern"
+      ],
+      "seconds": 0.277
+    },
+    {
+      "shot": "C_pan",
+      "frame": 144,
+      "prompt": "bamboo fence",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/C_pan_preflight_0144.png",
+      "imageSha256": "9c8db2bd4d907b14c1224d55ef540cc3dcfc90c2746c37160b31fb3aec44a7c2",
+      "rawText": "</s><s>bamboo fence<loc_43><loc_434><loc_747><loc_662></s>",
+      "boxes": [
+        [
+          41.7599983215332,
+          234.6300048828125,
+          717.5999755859375,
+          357.75
+        ]
+      ],
+      "labels": [
+        "bamboo fence"
+      ],
+      "seconds": 0.25
+    },
+    {
+      "shot": "C_pan",
+      "frame": 144,
+      "prompt": "traditional tiled roof",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/C_pan_preflight_0144.png",
+      "imageSha256": "9c8db2bd4d907b14c1224d55ef540cc3dcfc90c2746c37160b31fb3aec44a7c2",
+      "rawText": "</s><s>traditional tiled roof<loc_0><loc_234><loc_709><loc_533><loc_0><loc_234><loc_126><loc_533></s>",
+      "boxes": [
+        [
+          0.47999998927116394,
+          126.62999725341797,
+          681.1199951171875,
+          288.0899963378906
+        ],
+        [
+          0.47999998927116394,
+          126.62999725341797,
+          121.44000244140625,
+          288.0899963378906
+        ]
+      ],
+      "labels": [
+        "traditional tiled roof",
+        "traditional tiled roof"
+      ],
+      "seconds": 0.334
+    },
+    {
+      "shot": "C_pan",
+      "frame": 144,
+      "prompt": "small stone bridge",
+      "image": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/C_pan_preflight_0144.png",
+      "imageSha256": "9c8db2bd4d907b14c1224d55ef540cc3dcfc90c2746c37160b31fb3aec44a7c2",
+      "rawText": "</s><s>small stone bridge<loc_239><loc_724><loc_402><loc_921></s>",
+      "boxes": [
+        [
+          229.9199981689453,
+          391.2300109863281,
+          386.3999938964844,
+          497.6099853515625
+        ]
+      ],
+      "labels": [
+        "small stone bridge"
+      ],
+      "seconds": 0.235
+    }
+  ],
+  "device": "cuda:0",
+  "torchMaxMemoryAllocatedMiB": 1118.61,
+  "torchMaxMemoryReservedMiB": 1262.0,
+  "totalSeconds": 6.244,
+  "boxesNotMasks": true,
+  "semanticGroundTruthIndependent": false,
+  "identityNotEstablished": true
+}

@@ -1,0 +1,128 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "device": "default",
+      "type": "qwen_image"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "QwenImage21Cache",
+    "inputs": {
+      "device": "auto",
+      "dtype": "default",
+      "model": [
+        "1",
+        0
+      ]
+    }
+  },
+  "5": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "negative_prompt": "three chairs, missing chair, five chairs, duplicate chair, fused chair, incorrect direction, grey 3d render, CAD, wireframe, cartoon, text, labels, second table, blocked door",
+      "prompt": "Create ONE natural, high-quality photorealistic interior photograph. Use <image1> as the STRICT STRUCTURAL REFERENCE: match the camera position and perspective, wall corners, right-side open doorway, the dining table location/size, and EXACTLY FOUR separate chairs in the same positions and facing directions as <image1>: two chairs on the left side of the table and two on the right, all backs away from the tabletop, all clearly recognizable and not merged. Preserve the central walkable space and unobstructed doorway. Use <image2> ONLY as the MATERIAL AND STYLE REFERENCE for a believable real wooden dining table and four traditional wooden chairs, white plaster walls, warm wood flooring, realistic proportions, natural daylight and lived-in photographic surface details. Use realistic white dinner plate, drinking glass, folded red napkin and fork on the table. Do not copy the three-chair layout, different viewpoint or furniture placement from <image2>. Keep the precise four-chair geometry and perspective from <image1>, but replace its crude grey geometry with realistic furnishings. Do not render CAD, low-poly, grey boxes, diagrams, labels or additional furniture.",
+      "resolution": 1024,
+      "vae": [
+        "3",
+        0
+      ],
+      "images.image_1": [
+        "source",
+        0
+      ],
+      "images.image_2": [
+        "style",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "batch_size": 1,
+      "height": 576,
+      "width": 1024
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "cfg": 1.0,
+      "denoise": 1.0,
+      "latent_image": [
+        "6",
+        0
+      ],
+      "model": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        1
+      ],
+      "positive": [
+        "5",
+        0
+      ],
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "seed": 10202001,
+      "steps": 8
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "WAR102_C1_Blender_guided_20261120",
+      "images": [
+        "8",
+        0
+      ]
+    }
+  },
+  "source": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "war102_c1_blender_main.png"
+    }
+  },
+  "style": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "war102_c1_style_photo.png"
+    }
+  }
+}

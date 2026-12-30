@@ -1,0 +1,14 @@
+{
+  "status": "PUBLISHED_AND_READ_BACK",
+  "project": "coD6mFizSohl4Bl0sx_mm",
+  "nodes": 24,
+  "connections": 20,
+  "ids": [
+    "war101-20261120-s8-original",
+    "war101-20261120-s8-exact",
+    "war101-20261120-s8-decimated",
+    "war101-20261120-s8-note"
+  ],
+  "timeSec": 0.23,
+  "utc": "2026-11-20T12:17:45.173072+00:00"
+}

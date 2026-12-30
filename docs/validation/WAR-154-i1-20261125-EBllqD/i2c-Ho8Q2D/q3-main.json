@@ -1,0 +1,17 @@
+{
+  "status": "FOUND",
+  "path": "/home/sean/projects/canvas-lab/docs/knowledge-governance.md",
+  "sha256": "e70a6912ca2faf082cd81a006ef5e54e25a7afe19df6498eaee0aff012fe02a2",
+  "line_start": 3,
+  "line_end": 3,
+  "text": "本项目遵循用户级 `project-docs` 的 Read / Maintain / Audit 规则及 `linear-task-collab` 的任务协作规则。ChatGPT 经 DCR 按需显式读取 Skill；正常利用宿主 Hindsight 自动记忆及综合观点，不可用时降级；记忆操作遵循当前插件说明，不在项目内复制通用操作规则。\n",
+  "next_line": 4,
+  "total_lines": 10,
+  "generation_bound": true,
+  "snapshot_generation": null,
+  "source_id": "0831acd3ac4218ceb776cfc7",
+  "scope": "docs",
+  "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+  "head": "78f16a627c9f4d63c6bfad59e8b10b1da915a823",
+  "source_status": "tracked_clean"
+}

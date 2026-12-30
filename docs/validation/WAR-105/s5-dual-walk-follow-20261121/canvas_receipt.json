@@ -1,0 +1,26 @@
+{
+  "status": "PUBLISHED_AND_READ_BACK",
+  "projectId": "coD6mFizSohl4Bl0sx_mm",
+  "beforeNodes": 68,
+  "afterNodes": 78,
+  "beforeEdges": 60,
+  "afterEdges": 69,
+  "ids": {
+    "header": "war105-s5-20261121-header",
+    "path": "war105-s5-20261121-path",
+    "matrix": "war105-s5-20261121-speed-matrix",
+    "summary": "war105-s5-20261121-summary",
+    "slow_video": "war105-s5-20261121-slow-video",
+    "slow_film": "war105-s5-20261121-slow-filmstrip",
+    "normal_video": "war105-s5-20261121-normal-video",
+    "normal_film": "war105-s5-20261121-normal-filmstrip",
+    "brisk_video": "war105-s5-20261121-brisk-video",
+    "brisk_film": "war105-s5-20261121-brisk-filmstrip"
+  },
+  "elapsedSeconds": 1.469,
+  "viewport": {
+    "x": -28760,
+    "y": 80,
+    "k": 0.42
+  }
+}

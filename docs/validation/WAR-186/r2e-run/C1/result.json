@@ -1,0 +1,15 @@
+{
+  "group": "C1",
+  "success": true,
+  "seconds_submit_to_history": 6.024103894000291,
+  "sampled_peak_gpu_mib": 19516,
+  "sampled_peak_wsl_ram_mib": 21150,
+  "sampled_peak_swap_mib": 149,
+  "samples": 6,
+  "output": [
+    {
+      "file": "output-9-0.png",
+      "sha256": "bc60e760f9989daac7ef74c4cb4ed5857551a03f97146a3e4920a0f3cbf4f90d"
+    }
+  ]
+}

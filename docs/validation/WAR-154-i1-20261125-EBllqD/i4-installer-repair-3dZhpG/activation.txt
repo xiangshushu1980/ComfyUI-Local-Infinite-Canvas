@@ -1,0 +1,2 @@
+ACTIVE=/home/sean/.local/share/project-docs-cli/releases/22e87b149e7b9035e496f66313292dd0f12c2fdf
+ROLLBACK=/home/sean/.local/share/project-docs-cli/releases/c6b025c2b6a25fe994a8f3300131c91ff0040781

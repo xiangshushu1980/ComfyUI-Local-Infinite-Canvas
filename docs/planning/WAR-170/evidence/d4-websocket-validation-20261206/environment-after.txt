@@ -1,0 +1,13 @@
+Verified 2026-12-06T10:52:38+08:00
+production Web/SIWC status:
+active
+active
+production HEAD:
+2ab5908b4f8c1f931f2e44c8e191e1683fb533f1
+production tracked status:
+SIWC DevKit HEAD:
+0a36fefeb913055c8c7a1a29b63d82b96b2e841a
+Node:
+v24.18.0
+SDK:
+7.21.0

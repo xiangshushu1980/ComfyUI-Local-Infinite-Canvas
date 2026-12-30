@@ -1,0 +1,98 @@
+{
+  "status": "S11_LEAVE_ONE_DA3_ANCHOR_OUT_DIAGNOSTIC",
+  "scope": "same front-left chair and frozen 2D mask, same camera+floor+proxy; three local DA3 hand-selected back anchors. Not 3D GT.",
+  "fullAnchorFit": {
+    "A_mask_only": {
+      "IoU": 0.8351985282845317,
+      "anchorRMSE": 0.07310433822826647,
+      "xyRelative": [
+        -0.17366034897390945,
+        0.5465496249473885
+      ],
+      "yawDeg": -45.90431353735315,
+      "scale": 0.44648838372062466
+    },
+    "B_mask_plus_DA3": {
+      "IoU": 0.814251968503937,
+      "anchorRMSE": 0.03971927139803239,
+      "xyRelative": [
+        -0.19915496180236184,
+        0.5765248042978555
+      ],
+      "yawDeg": -44.457907791334726,
+      "scale": 0.4161784062636529
+    }
+  },
+  "holdoutTests": {
+    "near_rail": {
+      "supportAnchorNames": [
+        "near_post_left",
+        "near_post_right"
+      ],
+      "holdoutDistanceRelative": 0.0278134347087465,
+      "supportDistancesRelative": [
+        0.008180569214482028,
+        0.062305850586223406
+      ],
+      "allAnchorDistancesRelative": [
+        0.0278134347087465,
+        0.008180569214482028,
+        0.062305850586223406
+      ],
+      "YOLOMaskIoU": 0.8136499449598994,
+      "xyRelative": [
+        -0.19942652164154157,
+        0.5766288512232399
+      ],
+      "yawDeg": -44.380327370383455,
+      "scaleRelativePerAssumedMeter": 0.4161141194966192
+    },
+    "near_post_left": {
+      "supportAnchorNames": [
+        "near_rail",
+        "near_post_right"
+      ],
+      "holdoutDistanceRelative": 0.07666140368762546,
+      "supportDistancesRelative": [
+        0.012390363300764777,
+        0.06387501559500097
+      ],
+      "allAnchorDistancesRelative": [
+        0.012390363300764777,
+        0.07666140368762546,
+        0.06387501559500097
+      ],
+      "YOLOMaskIoU": 0.8073739077111758,
+      "xyRelative": [
+        -0.1689146002468977,
+        0.5537398351704875
+      ],
+      "yawDeg": -79.31135887173969,
+      "scaleRelativePerAssumedMeter": 0.43053803895722614
+    },
+    "near_post_right": {
+      "supportAnchorNames": [
+        "near_rail",
+        "near_post_left"
+      ],
+      "holdoutDistanceRelative": 0.06640691951170458,
+      "supportDistancesRelative": [
+        0.030670285673489672,
+        0.012174182485107194
+      ],
+      "allAnchorDistancesRelative": [
+        0.030670285673489672,
+        0.012174182485107194,
+        0.06640691951170458
+      ],
+      "YOLOMaskIoU": 0.8215902772261499,
+      "xyRelative": [
+        -0.1957212303700838,
+        0.5725846321399368
+      ],
+      "yawDeg": -44.774733018017244,
+      "scaleRelativePerAssumedMeter": 0.4159390160307578
+    }
+  },
+  "note": "holdout DA3 points were not used in each fit but originate from same noisy GLB and are NOT independent geometry ground truth"
+}

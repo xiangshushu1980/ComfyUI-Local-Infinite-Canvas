@@ -1,0 +1,118 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "QwenImage21Cache",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "device": "auto",
+      "dtype": "default"
+    }
+  },
+  "5": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "prompt": "Generate a single photorealistic full 360-degree by 180-degree equirectangular panorama (ERP, 2:1 aspect ratio) from the optical center of the supplied restaurant reference. Preserve the observed room layout and art direction: kitchen pass and dark wood counter on the left, central green back door, small cabinet to its left, window-side dining table and two opposing wooden chairs on the right, cream-gray walls, dark green trim and subdued naturalistic lighting. Extend the unseen directions into one coherent compact restaurant interior, preserving scale and plausible circulation. Include floor and ceiling, horizontally seamless wraparound, no people. The supplied view corresponds to yaw zero, looking level; unknown areas are plausible completion, not surveyed geometry.",
+      "negative_prompt": "collage, split panels, fisheye disk, tiny planet, ordinary perspective image, repeated room, duplicate furniture, broken walls, discontinuous seam, text, watermark, people",
+      "resolution": 1024,
+      "vae": [
+        "3",
+        0
+      ],
+      "images.image_1": [
+        "ref_0",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 2048,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "positive": [
+        "5",
+        0
+      ],
+      "negative": [
+        "5",
+        1
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 421121,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "WAR-186/A0"
+    }
+  },
+  "ref_0": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "__UPLOAD_RECEIPT_NAME__"
+    }
+  }
+}

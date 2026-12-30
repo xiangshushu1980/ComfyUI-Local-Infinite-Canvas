@@ -1,0 +1,91 @@
+{
+  "prompt": "采用 @CP-2@2",
+  "runId": "d1d34f55-6992-4fc3-bbdf-e132f0fa53ee",
+  "status": "completed",
+  "usage": {
+    "inputTokens": 49843,
+    "outputTokens": 681,
+    "totalTokens": 50524,
+    "cacheReadTokens": 18560
+  },
+  "elapsedMs": 26029,
+  "items": [
+    {
+      "id": "dd263c22-56b7-40b0-b90d-75697d2b8257",
+      "role": "assistant",
+      "text": "已采用 **CP-2@2**，并更新全剧弧线表述：突出林雨从开篇沉默、站台离开，到次日带信回到咖啡馆并微笑的情绪变化；窗边对象身份及是否重逢仍保持未明。\n\n生效版本为 **N@9**，创作决定记录为 **CD-1**。",
+      "managedRunId": "d1d34f55-6992-4fc3-bbdf-e132f0fa53ee",
+      "usage": {
+        "inputTokens": 49843,
+        "outputTokens": 681,
+        "cacheReadTokens": 18560
+      }
+    }
+  ],
+  "snapshot": {
+    "latest": "N@9",
+    "entries": [
+      {
+        "ref": "S@1",
+        "kind": "source"
+      },
+      {
+        "ref": "N@5",
+        "kind": "script"
+      },
+      {
+        "ref": "N@6",
+        "kind": "script"
+      },
+      {
+        "ref": "N@7",
+        "kind": "script"
+      },
+      {
+        "ref": "N@8",
+        "kind": "script"
+      },
+      {
+        "ref": "N@9",
+        "kind": "script"
+      },
+      {
+        "ref": "CP-1@1",
+        "title": "结尾强化信件意象，不明确重逢",
+        "kind": "document"
+      },
+      {
+        "ref": "CP-2@1",
+        "title": "验收幂等候选",
+        "kind": "document"
+      },
+      {
+        "ref": "CP-2@2",
+        "title": "验收幂等候选",
+        "kind": "document"
+      },
+      {
+        "ref": "WK-1@1",
+        "title": "全剧首尾呼应简析",
+        "kind": "document"
+      }
+    ],
+    "decisions": [
+      {
+        "candidateRef": "CP-2@2",
+        "candidateSha": "c3ba96b91635fd98b72c67a9e1da76e3cc999662c2841d56d959bfb7bb04a52a",
+        "expectedKnowledge": "N@8",
+        "sourceSha": "17d3cf19182393a1a827b6120c8264a49f4919912c44ee3cac56f62a9344a465",
+        "target": "overall",
+        "direction": "保留结尾窗边对象身份及是否重逢的未知，不添加原文没有的事实；在全剧弧线表述中突出林雨由沉默、离开到次日带信回返并露出微笑所形成的情绪变化。",
+        "rationale": "用户明确采用 CP-2@2。候选正文要求保留窗边未知并强化回到咖啡馆的情绪；结合当前 N@8 中已有的开篇沉默、站台转身离开与结尾回返微笑，将变化限定在 overall.arc 的叙事表述，不改变原文事实或结局身份判断。",
+        "authorization": "采用 @CP-2@2",
+        "threadId": "fabe8217-b0cc-4bc5-8359-a97cc0ac39f1",
+        "runId": "d1d34f55-6992-4fc3-bbdf-e132f0fa53ee",
+        "ref": "CD-1",
+        "appliedKnowledge": "N@9",
+        "createdAt": 1796485125896
+      }
+    ]
+  }
+}

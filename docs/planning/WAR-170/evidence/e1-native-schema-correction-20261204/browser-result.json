@@ -1,0 +1,10 @@
+{
+  "url": "http://canvas.localhost/canvas/war170-e1-last-letter",
+  "realModel": "gpt-6-luna",
+  "noToken": true,
+  "candidate": "N@1",
+  "projectionCount": 7,
+  "groupCount": 2,
+  "reopenPreserved": true,
+  "elapsedMs": 81214
+}

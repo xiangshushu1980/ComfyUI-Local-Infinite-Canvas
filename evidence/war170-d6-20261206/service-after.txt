@@ -1,0 +1,4 @@
+MainPID=129830
+NRestarts=14
+WorkingDirectory=/home/sean/.local/share/canvas-lab/releases/unified-88126db-d6-novel
+ActiveState=active

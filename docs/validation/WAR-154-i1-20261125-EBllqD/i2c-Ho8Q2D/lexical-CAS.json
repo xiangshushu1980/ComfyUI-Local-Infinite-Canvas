@@ -1,0 +1,195 @@
+{
+  "status": "TRUNCATED",
+  "generation": 1,
+  "scope": [
+    "docs"
+  ],
+  "limit": 5,
+  "page": 0,
+  "offset": 0,
+  "total": 100,
+  "candidate_limit": 100,
+  "candidate_results_truncated": true,
+  "has_more": true,
+  "next_offset": 4,
+  "source_offset": 0,
+  "results": [
+    {
+      "doc_id": "6cd3d31b2997ac8b",
+      "sha256": "6cd3d31b2997ac8b61a985271362f272b418eb5162e2602cdc009a8c0df2fbe7",
+      "sources": [
+        {
+          "source_id": "efc9f1b3a3cb9f1e4de46408",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/agent/canvas-caddy-entry-20261116.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "153df8a0e476df6d89e14b75",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/agent/canvas-caddy-entry-20261116.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "4e1cabfab94c25289b531f09",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/agent/canvas-caddy-entry-20261116.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "b2984e85d71a57a2bba27cc2",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "path": "docs/agent/canvas-caddy-entry-20261116.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "4fd54af0e09575d98a8f6420",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "path": "docs/agent/canvas-caddy-entry-20261116.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "1a5dc9be65fdab142ed12e5e",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "path": "docs/agent/canvas-caddy-entry-20261116.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "d16394497f0165d79d3e1ad9",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "path": "docs/agent/canvas-caddy-entry-20261116.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "190af96a43b1967d2ba053c7",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "path": "docs/agent/canvas-caddy-entry-20261116.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "c92001dc8aeb5108c0ec4e0f",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "path": "docs/agent/canvas-caddy-entry-20261116.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 9,
+      "line": 1,
+      "line_approximate": true,
+      "snippet": "1: @@ -1,3 @@ (0 before, 73 after)\n2: # Canvas Lab｜Caddy 规范入口与浏览器 Origin 数据隔离\n3: \n4: 日期：2026-11-16；机器：Eric；工作方向：Canvas Lab Rebuild。",
+      "score": 0,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "425560151b13e721",
+      "sha256": "425560151b13e72157f280c421e2ca556192b2be1e804131fb64b7cc4b9fa639",
+      "sources": [
+        {
+          "source_id": "be3c7797bfd4e20e69cb5300",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/R2k-4-astra-independent-security-audit-20261124.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "8432d3c80babf166611b0f36",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/R2k-4-astra-independent-security-audit-20261124.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 2,
+      "line": 1,
+      "line_approximate": true,
+      "snippet": "1: @@ -1,3 @@ (0 before, 58 after)\n2: # WAR-126 R2k-4 独立安全及代码审计\n3: \n4: | 放行档位 | 判定 | 依据 |",
+      "score": 0,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "f679e49deaf08910",
+      "sha256": "f679e49deaf08910edb7ea1fa3e164409d167df53ea36a51c4aa022e23f3ec51",
+      "sources": [
+        {
+          "source_id": "26f2a9afab8a3471992e9304",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/R2k-4a-Lite-step5-astra-review-20261124.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "c2117324120dfd1569721f03",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/R2k-4a-Lite-step5-astra-review-20261124.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 2,
+      "line": 1,
+      "line_approximate": true,
+      "snippet": "1: @@ -1,3 @@ (0 before, 14 after)\n2: **NOT READY FOR R2k-4b（仅个人 Lite 范围）。** 有两项必须修复，都在真实 Canvas Web 的状态上报路径。第一项会让普通工具在项目切换时读到另一张画布的节点，写工具也可能把这些节点写入目标项目。第二项会让旧操作的快照带上新连接或新导航的代际，干扰后续正常查询。\n3: \n4: **审阅模型与范围**：`gpt-6.2-astra`，`high`，单一独立审阅者。已核对指定基线 `4e156263` 到 HEAD `72441f66` 的累计变更、Lite 范围、Step 1–4 报告、",
+      "score": 0,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "5e9ca18b3c9b2013",
+      "sha256": "5e9ca18b3c9b2013da3a13708e539ee6469fa82a4824109a846b0ebeb097d639",
+      "sources": [
+        {
+          "source_id": "23c10076079ce415389119ba",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/XIA-59-shotplan/p1/spatial-camera-constraints-later-snapshot.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "278f00239a6581f238c1a643",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/XIA-59-shotplan/p1/spatial-camera-constraints-later-snapshot.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "4272db3aee569de4cbe6e3b9",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/XIA-59-shotplan/p1/spatial-camera-constraints-later-snapshot.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "0879e48a0799231c7bd65721",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-20261117",
+          "path": "docs/validation/XIA-59-shotplan/p1/spatial-camera-constraints-later-snapshot.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 12,
+      "line": 1,
+      "line_approximate": true,
+      "snippet": "1: @@ -1,3 @@ (0 before, 39 after)\n2: # Spatial and camera constraints for H3\n3: \n4: Use this guide when a generated video must preserve scene layout, provide stable multi-view references, or follow a specific camera path. It is a **reusable prompt-writing method**, not a universal prompt to paste v",
+      "score": 0,
+      "ambiguous_path_version": false,
+      "sources_omitted": 8,
+      "source_next_offset": 4
+    }
+  ],
+  "output_truncated": true,
+  "returned": 4
+}

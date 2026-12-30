@@ -1,0 +1,24 @@
+{
+  "experimentSequenceNo": 10,
+  "issueId": "WAR-96",
+  "scene": "private_office_workstation",
+  "createdAtUtc": "2026-11-19T13:20:36.672878+00:00",
+  "model": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+  "prompt": "One photorealistic cinematic wide interior photograph of a compact private office workstation, with NO people. View from a room corner at a mildly elevated three-quarter angle, showing ample visible tabletop, the room floor, both back and right walls, and a usable circulation path. One full-sized office desk sits a comfortable distance from the wall, one ergonomic office chair is correctly oriented to face the computer and pulled back enough to sit, and one low filing cabinet sits beside the right wall with space to walk between the desk and doorway. One open doorway on the right-side wall, with realistic ergonomic clearance for a person and a camera. On the desk are exactly ONE clearly distinguishable dark laptop computer (screen open), ONE clearly distinguishable black smartphone lying flat near the front-right corner, ONE thin dark pen near the front-left, and ONE closed blue paper file folder near the left edge. Keep the phone and folder separate and not under the laptop; they must be visible and individually movable in a later scene. Natural real-world furniture proportions, believable desktop scale, coherent lighting, spacious but compact room, ordinary realistic office materials and understated decor. Prioritize faithful visual separation of the phone, laptop, pen and folder, an unblocked route from the door, and functional chair facing. No duplicate phones, no spare laptops, no books in place of the folder, no second desk, no people, no text, no diagrams, no dollhouse or CGI mockup.",
+  "promptSha256": "4ae132a70960c4eeaa844c2e65b9735768da1b6671066f627ae359fc8b6e7b02",
+  "width": 1024,
+  "height": 576,
+  "steps": 8,
+  "cfg": 1,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "seeds": [
+    96111931
+  ],
+  "groups": {
+    "P": []
+  },
+  "references": [],
+  "scope": "one prompt-only new generated photo; no external layout ref and no H3",
+  "propStatePlan": "move smartphone; keep laptop, pen and folder unchanged; document geometry as hypotheses"
+}

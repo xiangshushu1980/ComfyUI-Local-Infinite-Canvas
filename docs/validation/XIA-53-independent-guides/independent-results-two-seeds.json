@@ -1,0 +1,413 @@
+{
+  "fox-B-34001": {
+    "scene": "fox",
+    "mode": "B",
+    "seed": 34001,
+    "file": "/home/sean/projects/ComfyUI/output/XIA-53/independent-fox-B_00001_.mp4",
+    "bytes": 7281687,
+    "sha256": "60c5eb226d008b0f4a18d9cd1a698f33b7fd30af3ae0576d611e6d3c9c92ca78",
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1024,
+          "height": 576,
+          "r_frame_rate": "24/1",
+          "nb_frames": "192"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "nb_frames": "251"
+        }
+      ],
+      "format": {
+        "duration": "8.000000"
+      }
+    },
+    "guide_mae": {
+      "65": 69.793,
+      "110": 41.705
+    },
+    "cut_candidates": {
+      "0.1": [
+        46,
+        86,
+        129
+      ],
+      "0.2": [
+        46,
+        86,
+        129
+      ],
+      "0.3": [
+        46,
+        86,
+        129
+      ]
+    },
+    "prompt_id": "e5dfa530-ab8d-4b21-9cc8-46f5d22023af",
+    "wall_sec": 87.76
+  },
+  "fox-C-34001": {
+    "scene": "fox",
+    "mode": "C",
+    "seed": 34001,
+    "file": "/home/sean/projects/ComfyUI/output/XIA-53/independent-fox-C_00001_.mp4",
+    "bytes": 6054452,
+    "sha256": "c01be30cea4505e03de7712f3df2bbd5534222da64ba7737425e4591e453acc2",
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1024,
+          "height": 576,
+          "r_frame_rate": "24/1",
+          "nb_frames": "192"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "nb_frames": "251"
+        }
+      ],
+      "format": {
+        "duration": "8.000000"
+      }
+    },
+    "guide_mae": {
+      "65": 5.682,
+      "110": 6.042
+    },
+    "cut_candidates": {
+      "0.1": [
+        46,
+        86,
+        130
+      ],
+      "0.2": [
+        46,
+        86,
+        130
+      ],
+      "0.3": []
+    },
+    "prompt_id": "bf0380e4-c2b6-4609-a9d8-8fa70c733a8e",
+    "wall_sec": 69.27
+  },
+  "dialogue-B-34001": {
+    "scene": "dialogue",
+    "mode": "B",
+    "seed": 34001,
+    "file": "/home/sean/projects/ComfyUI/output/XIA-53/independent-dialogue-B_00001_.mp4",
+    "bytes": 1963635,
+    "sha256": "8715adb90d4d9615c016a95b36dc9b04754bff789d22cd4218b871eed734815d",
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1024,
+          "height": 576,
+          "r_frame_rate": "24/1",
+          "nb_frames": "192"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "nb_frames": "251"
+        }
+      ],
+      "format": {
+        "duration": "8.000000"
+      }
+    },
+    "guide_mae": {
+      "75": 45.29,
+      "140": 47.258
+    },
+    "cut_candidates": {
+      "0.1": [
+        55,
+        121
+      ],
+      "0.2": [
+        55,
+        121
+      ],
+      "0.3": [
+        55,
+        121
+      ]
+    },
+    "prompt_id": "3c03fb05-d649-4a5f-a0f9-251dd7cad8d6",
+    "wall_sec": 69.66
+  },
+  "dialogue-C-34001": {
+    "scene": "dialogue",
+    "mode": "C",
+    "seed": 34001,
+    "file": "/home/sean/projects/ComfyUI/output/XIA-53/independent-dialogue-C_00001_.mp4",
+    "bytes": 1803799,
+    "sha256": "4783af77f32ac4c0dbad87201a23d92e00420206a362250b37f1d7906be2cbd5",
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1024,
+          "height": 576,
+          "r_frame_rate": "24/1",
+          "nb_frames": "192"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "nb_frames": "251"
+        }
+      ],
+      "format": {
+        "duration": "8.000000"
+      }
+    },
+    "guide_mae": {
+      "75": 4.59,
+      "140": 4.031
+    },
+    "cut_candidates": {
+      "0.1": [
+        55,
+        121
+      ],
+      "0.2": [
+        55,
+        121
+      ],
+      "0.3": [
+        55,
+        121
+      ]
+    },
+    "prompt_id": "bff44d47-c2d9-4ff2-ab43-159a4415a1a4",
+    "wall_sec": 69.71
+  },
+  "fox-B-34002": {
+    "scene": "fox",
+    "mode": "B",
+    "seed": 34002,
+    "file": "/home/sean/projects/ComfyUI/output/XIA-53/independent-fox-B-seed34002_00001_.mp4",
+    "bytes": 7171129,
+    "sha256": "055e7f1470ae6eb8851a9b5a186bc8efae931e4204f2ef173a3815784d84489f",
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1024,
+          "height": 576,
+          "r_frame_rate": "24/1",
+          "nb_frames": "192"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "nb_frames": "251"
+        }
+      ],
+      "format": {
+        "duration": "8.000000"
+      }
+    },
+    "guide_mae": {
+      "65": 60.661,
+      "110": 42.374
+    },
+    "cut_candidates": {
+      "0.1": [
+        46,
+        47,
+        87,
+        131
+      ],
+      "0.2": [
+        46,
+        87,
+        131
+      ],
+      "0.3": [
+        46,
+        87
+      ]
+    },
+    "prompt_id": "6a2b8f36-8ba7-4184-ab32-00fde8d04e43",
+    "wall_sec": 70.33
+  },
+  "fox-C-34002": {
+    "scene": "fox",
+    "mode": "C",
+    "seed": 34002,
+    "file": "/home/sean/projects/ComfyUI/output/XIA-53/independent-fox-C-seed34002_00001_.mp4",
+    "bytes": 6407051,
+    "sha256": "b8cf64149daafe365adb748cc4f6f42fb0bd49f56d697506d74c4a4dc1b100fa",
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1024,
+          "height": 576,
+          "r_frame_rate": "24/1",
+          "nb_frames": "192"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "nb_frames": "251"
+        }
+      ],
+      "format": {
+        "duration": "8.000000"
+      }
+    },
+    "guide_mae": {
+      "65": 6.048,
+      "110": 5.747
+    },
+    "cut_candidates": {
+      "0.1": [
+        46,
+        86,
+        130
+      ],
+      "0.2": [
+        46,
+        86
+      ],
+      "0.3": []
+    },
+    "prompt_id": "2bf480ec-586c-4184-8c36-624d62ea892b",
+    "wall_sec": 69.49
+  },
+  "dialogue-B-34002": {
+    "scene": "dialogue",
+    "mode": "B",
+    "seed": 34002,
+    "file": "/home/sean/projects/ComfyUI/output/XIA-53/independent-dialogue-B-seed34002_00001_.mp4",
+    "bytes": 2026298,
+    "sha256": "21fbe2825be6a94c8bfbb9b8397220c422acf6fc47dad1be5b40e83dddbf2fe3",
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1024,
+          "height": 576,
+          "r_frame_rate": "24/1",
+          "nb_frames": "192"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "nb_frames": "251"
+        }
+      ],
+      "format": {
+        "duration": "8.000000"
+      }
+    },
+    "guide_mae": {
+      "75": 48.274,
+      "140": 39.081
+    },
+    "cut_candidates": {
+      "0.1": [
+        55,
+        118
+      ],
+      "0.2": [
+        55,
+        118
+      ],
+      "0.3": [
+        55,
+        118
+      ]
+    },
+    "prompt_id": "11a31777-3b92-476f-a491-b7b592994a2f",
+    "wall_sec": 69.09
+  },
+  "dialogue-C-34002": {
+    "scene": "dialogue",
+    "mode": "C",
+    "seed": 34002,
+    "file": "/home/sean/projects/ComfyUI/output/XIA-53/independent-dialogue-C-seed34002_00001_.mp4",
+    "bytes": 1823436,
+    "sha256": "848b35be878780dff9253543441497b4148af097919cd2f43de9b5237b0c63ae",
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1024,
+          "height": 576,
+          "r_frame_rate": "24/1",
+          "nb_frames": "192"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "nb_frames": "251"
+        }
+      ],
+      "format": {
+        "duration": "8.000000"
+      }
+    },
+    "guide_mae": {
+      "75": 4.093,
+      "140": 3.632
+    },
+    "cut_candidates": {
+      "0.1": [
+        58,
+        118
+      ],
+      "0.2": [
+        58,
+        118
+      ],
+      "0.3": [
+        58,
+        118
+      ]
+    },
+    "prompt_id": "c0eb8197-8094-4893-a58a-470c39aa7a5d",
+    "wall_sec": 68.94
+  }
+}

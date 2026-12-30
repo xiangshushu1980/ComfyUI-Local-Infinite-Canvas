@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-18T17:03:45.027566+00:00",
+  "comfy": {
+    "freeGiB": 7.893,
+    "totalGiB": 23.988,
+    "deviceName": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync"
+  },
+  "queue": {
+    "running": 0,
+    "pending": 0
+  },
+  "hive": {
+    "generatedAt": "2026-11-18T17:03:45.162367972Z",
+    "leases": {},
+    "occupied": []
+  },
+  "gateFreeGiB": 15.0
+}

@@ -1,0 +1,2 @@
+370f2b1615bb134bf7d5f86db4a2073adac4756d
+fix(resources): settle proven unsent acquisition and prompt intents

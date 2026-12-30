@@ -1,0 +1,8 @@
+# WAR-171 E4a 正式部署与真实直出验收
+基线 12ca73a。用户明确正式部署、视频生成独占、不复杂化顶部状态。
+- 统一顶部本地后端/任务/全局显存；Tela 空闲/生成中/GPU占用，无本地排队，Comfy 模式仅保留真实运行/等待队列。Hive occupancy 是 GPU 租约权威，GPU 全局显存由固定4090 UUID nvidia-smi读取；Tela 按需停止视为空闲非断线。详细信息在现有hover/focus tooltip，5s刷新；启动首次查询前不误标Comfy。停服过渡时 service 可能短暂 unavailable（任务仍保持生成/收尾状态）。
+- ModelTasks 在冻结前拒绝另一个 Tela 任务；实际并发提交409 MODEL_BUSY/admitted:false，无第二推理或队列。Hive独占租约仍为权威，先预检外部占用，执行再正式获取租约。在线模型与专业Agent不占本地GPU槽。
+- 实际部署：检查正式工作区无running模型或专业Agent；真实Hive部署租约下确认Comfy队列空并 systemctl --user disable --now comfyui.service，确认端口及GPU计算进程退出后释放。正式host.mts切到createTelaDriver(realTelaLifecycle())+admitTela，旧配置保留为手工切回用；host原配置副本 host.mts.pre-tela-20261205。修复正式FFMPEG_BIN/FFPROBE_BIN及Tela systemd PATH。构建UI并发布到apps/cli/dist/ui，重启正式canvas-lab-web；canvas.localhost 与127.0.0.1:3000项目目录一致（相同SHA），浏览器用loopback直连，用户用canvas.localhost。
+- 真实端到端：正式独立验收画布 WAR171-TELA-ACCEPTANCE，真实Chromium点击原生节点生成，任务6b0dc351-bfa3-4cf9-8d22-b2f1b128cd15；成功回填素材 tela-10b9a4df0050708a6dc74c678ae9e1c4e7b94679f9518397，刷新保持success。1024x576、243帧、24fps、10.125s、H264+AAC、1张参考图、INT8、直出。服务启动10.44s、render110.72s、DiT78.65s、画布完整端到端约128s（观测2秒间隔），驻留50/50、观察峰值22884MiB。实际收尾shutdown complete，Hive释放，Comfy/Tela inactive、Comfy disabled、Canvas/SIWC/Hive active，GPU 0MiB；最终真实浏览器顶部 Tela 空闲 0.0/24G。
+- 证据 /home/sean/projects/tela-lab/WAR-171/v0.4.4/evidence/E4-native-20261205/（native-smoke.log、submission/completed/result.json、tela-10s.mp4、截图）。隔离测试12 PASS/0 FAIL，新增忙拒绝回归6 PASS/0 FAIL，前端Vite两次build成功。headless实际刷新浏览器验收通过，不是用户主观质量通过。未改WAR-170业务源码；部署重启正式Web及其Director宿主，重启前确认无活跃专业运行。 
+- 保留首版单任务启动/结束停止，尚未做跨任务热缓存（当前不长期占用Hive）；固定窗口、多图、INT4实际组合、真实取消及主观质量待验。E4a正式可操作，WAR-171继续 In Progress，用户可直接访问 http://canvas.localhost/canvas/WAR171-TELA-ACCEPTANCE。

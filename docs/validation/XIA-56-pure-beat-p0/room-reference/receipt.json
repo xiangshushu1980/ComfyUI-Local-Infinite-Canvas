@@ -1,0 +1,61 @@
+{
+  "status": "completed",
+  "created_at": "2026-11-06T16:53:44.954731+00:00",
+  "token": "7416f226e2a2464488d1f02c3f99509d",
+  "client_id": "workflow-7416f226e2a2464488d1f02c3f99509d",
+  "prefix": "workflow_7416f226e2a2464488d1f02c3f99509d/preview",
+  "endpoint": "http://127.0.0.1:8188",
+  "request": {
+    "workflow": "qwen-image-v1",
+    "parameters": {
+      "prompt": "Photorealistic empty modest house interior at night, one clearly visible closed wooden entrance door and adjoining wall, softly lit by a warm lamp, believable room layout, no people, no animals, no text, wide horizontal composition.",
+      "negative_prompt": "",
+      "seed": 34002,
+      "width": 1024,
+      "height": 576
+    },
+    "references": [],
+    "preset": "general"
+  },
+  "definition_sha256": "1317d14a42827b5d981000c6c5de26633bca9ec833f35eaef62b39d52a94b633",
+  "template_sha256": "bdb05125e1c3deee300509ea96e5d6793270235cdd3fc489698849b073008853",
+  "outputs": [
+    {
+      "path": "/home/sean/projects/canvas-lab/docs/validation/XIA-56-pure-beat-p0/room-reference/output-00.png",
+      "sha256": "1ac01a5f97331a6c5aa59cf5d0317cfc4ba2220f503d8193adb113bfd871466c",
+      "bytes": 748680,
+      "comfyui": {
+        "filename": "preview_00001_.png",
+        "subfolder": "workflow_7416f226e2a2464488d1f02c3f99509d",
+        "type": "output",
+        "metadata": {
+          "kind": "image",
+          "width": 1024,
+          "height": 576
+        },
+        "id": "194db782-3e0b-403e-8c84-88f76f39dfa7"
+      }
+    }
+  ],
+  "resource_identity": {
+    "conversation_id": "01a1b09e-9db2-7323-941a-923358e9e802",
+    "source": "CODEX_THREAD_ID",
+    "host_ids": {
+      "CODEX_THREAD_ID": "01a1b09e-9db2-7323-941a-923358e9e802"
+    }
+  },
+  "lease_id": "c3e30655-322c-4f8a-a2cf-cbd18a1e2027",
+  "lease_released": false,
+  "lease_reused": true,
+  "uploaded_references": [],
+  "workflow_sha256": "bf9599fac1c403644aa0e22f7f1b541b389e6fab1901c29cce9bbf939a317733",
+  "submission_attempted": true,
+  "submitted_at": "2026-11-06T16:53:45.116985+00:00",
+  "prompt_id": "61b00587-2433-4e5f-b727-18bef336db9c",
+  "last_tracking_started_at": "2026-11-06T16:53:45.222495+00:00",
+  "computation_terminal": true,
+  "finished_at": "2026-11-06T16:54:30.554250+00:00",
+  "tracking_elapsed_seconds": 45.598,
+  "elapsed_seconds": 45.598,
+  "lease_retained": true
+}

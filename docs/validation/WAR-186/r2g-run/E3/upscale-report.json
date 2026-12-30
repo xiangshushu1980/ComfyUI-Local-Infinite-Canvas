@@ -1,0 +1,13 @@
+{
+  "output_dimensions": [
+    4096,
+    2048
+  ],
+  "output_sha256": "dd38f3880c85247007431c3719c769fa119a81466475f9651bb3fdbbcd06c6d9",
+  "edge_rgb_mae_source": 5.83203125,
+  "edge_rgb_mae_lanczos": 5.814453125,
+  "edge_rgb_mae_seedvr2": 4.072428385416667,
+  "source_padding": 128,
+  "final_crop": 256,
+  "visual_review": "pending"
+}

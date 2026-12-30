@@ -1,0 +1,1 @@
+{'backend': 'tela', 'service': 'idle', 'active': False, 'comfy': 'disabled'}

@@ -1,0 +1,22 @@
+subject_definitions:
+<Subject 1> is woman A from <Picture 1>, short dark curly hair, green cardigan and pale purple top.
+<Subject 2> is man B from <Picture 2>, short dark hair, navy overshirt and white T-shirt.
+<Subject 3> is the café environment from <Picture 3>, including daylight and a round table.
+
+summary:
+[reference generation] Eight seconds in a café. A sits left of B at one round table. A passes the single white ceramic cup once to B.
+
+retention_analysis:
+Keep A and B's identities and clothes matching their respective Pictures. Keep the café environment and seating orientation. Exactly one white cup; no extra people, no extra dialogue or repeated transfer.
+
+detailed_description:
+Realistic café in daylight, A seated on the left and B seated on the right throughout.
+[Shot 1] From 00:00.000 to 00:03.500, fixed medium two-shot. One white ceramic cup rests on the tabletop directly in front of A. A leans slightly toward B and asks <Subject 1> (S1): <d>[Chinese] 你还好吗？</d> B looks tired and answers <Subject 2> (S2): <d>[Chinese] 有点累。</d> Both remain seated. The cup stays in front of A until the next shot.
+[Shot 2] At 00:03.500 cut to a fixed medium-close shot showing both people's hands and the tabletop. A uses her RIGHT hand to push the same single cup toward B once. B receives it with his LEFT hand and holds it in front of himself. A releases the cup and withdraws her hand. Ownership changes exactly once A to B, with no return transfer. No dialogue during this shot.
+[Shot 3] At 00:06.500 cut to a fixed close shot of B with A visible at the left edge. B keeps the same cup in his LEFT hand, looks up to A and says <Subject 2> (S2): <d>[Chinese] 谢谢你。</d> A gives a small reassuring smile. The video ends at 00:08.000 with B holding the cup.
+
+overall_soundscape:
+Quiet café room tone, only specified dialogue.
+
+non_diegetic_music:
+N/A

@@ -1,0 +1,18 @@
+[
+  {
+    "index": 0,
+    "name": "WAR96_008_D_0_91293a4b36a6_17857fed.png",
+    "role": "spatial_anchor_topdown_only",
+    "sha256": "91293a4b36a6dc49cef7831a3d63fbc5db6a2fa8e3cb2200113eae5673f0797f",
+    "source": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-008/layout-control-lc1-v2/C-anchor-only-topdown.png",
+    "subfolder": ""
+  },
+  {
+    "index": 1,
+    "name": "WAR96_008_D_1_b9bb4c823d02_ca3efab1.png",
+    "role": "minimal_perspective_scaffold_no_furniture_shapes",
+    "sha256": "b9bb4c823d022873796733e9ab30f94984d67ce6353d6bf9f0b07368ca78d043",
+    "source": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-008/layout-control-lc1-v2/D-minimal-view-scaffold.png",
+    "subfolder": ""
+  }
+]

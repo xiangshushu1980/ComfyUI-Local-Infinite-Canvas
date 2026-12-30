@@ -1,0 +1,83 @@
+{
+  "status": "S10_VISUAL_DIAGNOSTIC_COMPLETE",
+  "method": "project independent saved Blender objects into same source camera; compare to manually sketched mask",
+  "warnings": [
+    "Pseudo IoU uses approximate human polygons, not independent GT or automatic instance segmentation",
+    "2D mask and A share inputs, so cannot infer real 3D accuracy or DA3 model quality from pseudo IoU",
+    "both A and B use DA3 common self camera/table plane; only B adds per-object DA3 surface height p90"
+  ],
+  "objects": {
+    "A_2D_on_table": {
+      "napkin": {
+        "candidateMaskPixels": 6977,
+        "proxyProjectedPixels": 6416,
+        "intersectionPixels": 6059,
+        "unionPixels": 7334,
+        "pseudoIoUAgainstManualMask": 0.8261521679847287,
+        "AorBHeight": 0.002
+      },
+      "plate": {
+        "candidateMaskPixels": 8585,
+        "proxyProjectedPixels": 6842,
+        "intersectionPixels": 6842,
+        "unionPixels": 8585,
+        "pseudoIoUAgainstManualMask": 0.7969714618520676,
+        "AorBHeight": 0.004
+      },
+      "fork": {
+        "candidateMaskPixels": 1547,
+        "proxyProjectedPixels": 698,
+        "intersectionPixels": 572,
+        "unionPixels": 1673,
+        "pseudoIoUAgainstManualMask": 0.34190077704722055,
+        "AorBHeight": 0.001
+      },
+      "cup": {
+        "candidateMaskPixels": 2959,
+        "proxyProjectedPixels": 1128,
+        "intersectionPixels": 1049,
+        "unionPixels": 3038,
+        "pseudoIoUAgainstManualMask": 0.34529295589203424,
+        "AorBHeight": 0.043540139651740056
+      }
+    },
+    "B_plus_DA3": {
+      "napkin": {
+        "candidateMaskPixels": 6977,
+        "proxyProjectedPixels": 7791,
+        "intersectionPixels": 6432,
+        "unionPixels": 8336,
+        "pseudoIoUAgainstManualMask": 0.7715930902111324,
+        "AorBHeight": 0.015081016341761956
+      },
+      "plate": {
+        "candidateMaskPixels": 8585,
+        "proxyProjectedPixels": 6882,
+        "intersectionPixels": 6161,
+        "unionPixels": 9306,
+        "pseudoIoUAgainstManualMask": 0.6620459918332259,
+        "AorBHeight": 0.014510292798025274
+      },
+      "fork": {
+        "candidateMaskPixels": 1547,
+        "proxyProjectedPixels": 698,
+        "intersectionPixels": 572,
+        "unionPixels": 1673,
+        "pseudoIoUAgainstManualMask": 0.34190077704722055,
+        "AorBHeight": 0.0018875702477535435
+      },
+      "cup": {
+        "candidateMaskPixels": 2959,
+        "proxyProjectedPixels": 1530,
+        "intersectionPixels": 1037,
+        "unionPixels": 3452,
+        "pseudoIoUAgainstManualMask": 0.3004055619930475,
+        "AorBHeight": 0.06297706313455931
+      }
+    }
+  },
+  "tablePlaneInlierRatio": 0.8866843649573843,
+  "tablePlaneNormalAlignment": 0.9994569757929885,
+  "cupTopPixelResidualA": 3.3501999068945305,
+  "cupTopPixelResidualB": 15.424904914497775
+}

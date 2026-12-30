@@ -1,0 +1,10 @@
+All tests in isolated C4 candidate, env -i private HOME/TMPDIR/XDG NODE_ENV=test LANG=C.UTF-8 with timeouts, no actual inference, GPU or production state.
+Initial: node --import tsx --test --test-concurrency=2 packages/server/src/models/{director-text,director-e1c,strata-real-io,project-deletion}.test.ts
+Fault first: node --import tsx --test --test-concurrency=2 packages/server/src/models/professional-replacement.test.ts
+Node fault: node --import tsx --test --test-concurrency=2 packages/server/src/models/{director-e1c,professional-replacement}.test.ts
+Final: node --import tsx --test --test-concurrency=2 packages/server/src/models/{professional-provider,professional-candidates,strata-responses,strata-failure,professional-sdk,director-text,professional-chat-fork,professional-usage,professional-work-context,professional-activity,hive-memory-admission,strata-lifecycle,strata-lease-protocol,strata-drain-barrier,strata-real-io,director-e1c,project-deletion,professional-replacement}.test.ts packages/server/src/server/http-local-origin.test.ts
+Workbench (cwd packages/workbench): node --import tsx --test tests/*.test.ts
+Formal (cwd packages/server): node --import tsx --test --test-concurrency=2 src/models/script-stage-host.test.ts
+Adjacent: node --import tsx --test --test-concurrency=2 packages/server/src/models/archive-maintenance.test.ts packages/server/src/plugins/manager.test.ts packages/server/src/server/mcp-routing.test.ts
+Typecheck: node_modules/.bin/tsc -p packages/server/tsconfig.json --pretty false; node_modules/.bin/tsc -p packages/workbench/tsconfig.json --incremental false --pretty false
+Crash children are isolated fixture workspaces, actual SIGKILL at durable points 0/2/4/6 plus unexpected external edit test at point0. Exact command and fixture are in professional-replacement.test.ts.

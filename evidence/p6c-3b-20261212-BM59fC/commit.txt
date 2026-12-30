@@ -1,0 +1,11 @@
+commit 64645238f3d3851e428832a907e1f3ccbd0eae1d
+Author:     shushu <xiangshushu@hotmail.com>
+AuthorDate: Sat Dec 12 18:15:13 2026 +0800
+Commit:     shushu <xiangshushu@hotmail.com>
+CommitDate: Sat Dec 12 18:15:13 2026 +0800
+
+    feat(resource): restore bounded Hive memory admission primitive
+
+ .../src/models/hive-memory-admission.test.ts       | 135 +++++++++++++++++++++
+ .../server/src/models/hive-memory-admission.ts     |  70 +++++++++++
+ 2 files changed, 205 insertions(+)

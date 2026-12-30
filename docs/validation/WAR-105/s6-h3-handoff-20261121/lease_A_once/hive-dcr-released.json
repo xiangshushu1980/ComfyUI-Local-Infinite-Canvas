@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-21T08:16:38.605284+00:00",
+  "leaseAbsentAfterRelease": true,
+  "lease_id": "5d0251fd-0a90-4571-a6b2-a67ded59d604",
+  "owner": "canvas-lab-chatgpt-dcr-WAR-105-S6-A",
+  "queue": {
+    "pending": 0,
+    "running": 0
+  },
+  "releaseOutput": "租约 5d0251fd-0a90-4571-a6b2-a67ded59d604 已释放（2026-11-21T08:16:38.532796451Z）\n"
+}

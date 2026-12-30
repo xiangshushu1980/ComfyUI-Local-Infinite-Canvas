@@ -1,0 +1,119 @@
+{
+  "status": "COMPLETE",
+  "generation": 1,
+  "created": 1795601935.701824,
+  "last_complete": 1795601935.701824,
+  "attempt": null,
+  "changes": {
+    "added": 5261,
+    "removed": 0,
+    "updated": 0
+  },
+  "counts": {
+    "tracked_clean": 4979,
+    "tracked_modified": 7,
+    "untracked": 240,
+    "ignored": 35,
+    "UNREADABLE": 0,
+    "symlink": 0
+  },
+  "roots": [
+    {
+      "root": "/home/sean/projects/canvas-lab",
+      "head": "78f16a627c9f4d63c6bfad59e8b10b1da915a823",
+      "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+      "state": "AVAILABLE"
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+      "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+      "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+      "state": "AVAILABLE"
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+      "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+      "branch": "refs/heads/codex/war-151-i1-20261124",
+      "state": "AVAILABLE"
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-20261117",
+      "head": "d2ec0028a63084b54f3a09b173ac989765926177",
+      "branch": "refs/heads/war-35-stage-b-20261117",
+      "state": "AVAILABLE"
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-rc2-20261117",
+      "head": "baced88c1071ac235f4194331673a44ea60c4164",
+      "branch": "refs/heads/war-35-stage-b-rc2-20261117",
+      "state": "AVAILABLE"
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-35-v0-freeze-preflight-20261117",
+      "head": "f00be854382259a3dc8f7aff4958570807b4a6fc",
+      "branch": "refs/heads/war-35-v0-freeze-preflight-20261117",
+      "state": "AVAILABLE"
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+      "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+      "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+      "state": "AVAILABLE"
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+      "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+      "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+      "state": "AVAILABLE"
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+      "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+      "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+      "state": "AVAILABLE"
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+      "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+      "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+      "state": "AVAILABLE"
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+      "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+      "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+      "state": "AVAILABLE"
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+      "head": "7d016522258600e495283f7338b19e511fc33210",
+      "branch": "refs/heads/codex/war-38-h3-compiler",
+      "state": "AVAILABLE"
+    },
+    {
+      "root": "/tmp/war35-rc4-cleanpush-8Akk3K",
+      "head": "d3246c5de7b563bb5cc9de9607133a57d6c19bb6",
+      "branch": null,
+      "prunable": true,
+      "state": "PRUNABLE"
+    }
+  ],
+  "errors": [],
+  "error": null,
+  "unavailable_trees": [],
+  "nested_repositories": [
+    "/home/sean/projects/canvas-lab/docs/validation/XIA-33-actual-skill-comparison/director-skill-upstream"
+  ],
+  "symlinks": [
+    "docs/planning/WAR-89/text-test-round1-20261114/workspaces/C-candidate/skill",
+    "docs/planning/WAR-89/text-test-round1-20261114/workspaces/D-candidate/skill",
+    "docs/planning/WAR-89/text-test-round1-20261114/workspaces/E-candidate/skill"
+  ],
+  "lexical": {
+    "status": "COMPLETE",
+    "documents": 741,
+    "stale_sources": 0,
+    "collection": "pdocs_f5177df64ec08f3e",
+    "qmd_version": "qmd 2.9.0 (aa247d0)"
+  }
+}

@@ -1,0 +1,1 @@
+`python3 /tmp/pdocs-war154-dual-retry-oyz826/role.py reader` completed successfully: `reader PASS` (exit code 0).

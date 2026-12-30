@@ -1,0 +1,107 @@
+{
+  "stage": "WAR126 R2d independent-after-prediction posthoc comparison",
+  "independentMaskGroundTruth": false,
+  "referenceBaseline": "R2c human-anchor-seeded GrabCut, not GT",
+  "priorHumanLandmarkUsedInPrediction": false,
+  "priorHumanLandmarkUsedInThisEvaluator": true,
+  "priorCenterBU": [
+    -2.1193850000000003,
+    0.66839,
+    -0.25831000000000004
+  ],
+  "r2dLanternClusterCentersComparedToPrior": [
+    {
+      "clusterId": "R2d-0.40-candidate-03",
+      "views": 6,
+      "centerDistanceToPriorS3AnchorBU": 0.2657,
+      "centerXYZ_Bu": [
+        -2.26121463097524,
+        0.8362385431537691,
+        -0.4076028245889374
+      ]
+    },
+    {
+      "clusterId": "R2d-0.40-candidate-11",
+      "views": 2,
+      "centerDistanceToPriorS3AnchorBU": 0.2826,
+      "centerXYZ_Bu": [
+        -2.3303694460810656,
+        0.850490175231954,
+        -0.305100841525845
+      ]
+    },
+    {
+      "clusterId": "R2d-0.40-candidate-04",
+      "views": 8,
+      "centerDistanceToPriorS3AnchorBU": 0.3645,
+      "centerXYZ_Bu": [
+        -1.9752989736016238,
+        0.37008284771591504,
+        -0.41026046299120145
+      ]
+    },
+    {
+      "clusterId": "R2d-0.40-candidate-08",
+      "views": 1,
+      "centerDistanceToPriorS3AnchorBU": 1.6427,
+      "centerXYZ_Bu": [
+        -1.1277176149236332,
+        1.975716919269202,
+        -0.3348347840818969
+      ]
+    }
+  ],
+  "fourSharedImageMaskIoUHeuristicComparison": [
+    {
+      "shot": "A_push",
+      "frame": 1,
+      "humanPriorAnchorOnlyHereForPosthocBBoxChoice": true,
+      "priorAnchoredInputId": "A_push-f1-stone-lantern",
+      "selectedAnchorFreeObservationId": "A_push_f0001_stone-lantern_b00",
+      "maskIoUVsPriorSeededHeuristic": 0.6985,
+      "pixelsPriorSeeded": 1275,
+      "pixelsAnchorFree": 1001,
+      "bboxCenterVsPriorLandmarkProjectionPx": 9.932,
+      "predictedClusterId": "R2d-0.40-candidate-03"
+    },
+    {
+      "shot": "A_push",
+      "frame": 144,
+      "humanPriorAnchorOnlyHereForPosthocBBoxChoice": true,
+      "priorAnchoredInputId": "A_push-f144-stone-lantern",
+      "selectedAnchorFreeObservationId": "A_push_f0144_stone-lantern_b00",
+      "maskIoUVsPriorSeededHeuristic": 0.8237,
+      "pixelsPriorSeeded": 1352,
+      "pixelsAnchorFree": 1152,
+      "bboxCenterVsPriorLandmarkProjectionPx": 10.554,
+      "predictedClusterId": "R2d-0.40-candidate-03"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 1,
+      "humanPriorAnchorOnlyHereForPosthocBBoxChoice": true,
+      "priorAnchoredInputId": "D_truck-f1-stone-lantern",
+      "selectedAnchorFreeObservationId": "D_truck_f0001_stone-lantern_b00",
+      "maskIoUVsPriorSeededHeuristic": 0.1387,
+      "pixelsPriorSeeded": 1276,
+      "pixelsAnchorFree": 177,
+      "bboxCenterVsPriorLandmarkProjectionPx": 4.252,
+      "predictedClusterId": "R2d-0.40-candidate-11"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 144,
+      "humanPriorAnchorOnlyHereForPosthocBBoxChoice": true,
+      "priorAnchoredInputId": "D_truck-f144-stone-lantern",
+      "selectedAnchorFreeObservationId": "D_truck_f0144_stone-lantern_b00",
+      "maskIoUVsPriorSeededHeuristic": 0.6973,
+      "pixelsPriorSeeded": 1316,
+      "pixelsAnchorFree": 955,
+      "bboxCenterVsPriorLandmarkProjectionPx": 10.955,
+      "predictedClusterId": "R2d-0.40-candidate-03"
+    }
+  ],
+  "maskIoUMedianVsOldHeuristic": 0.6979,
+  "numberOfPredictedClustersForPriorSelected4Views": 2,
+  "honesty": "These comparisons measure consistency to an old human-assisted mask, NOT real pixel mask accuracy."
+}

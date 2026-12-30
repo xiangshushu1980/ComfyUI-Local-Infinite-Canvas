@@ -1,0 +1,44 @@
+test_actual_cli_oversized_line_is_terminal_and_bounded (test_pdocs.PdocsLifecycle.test_actual_cli_oversized_line_is_terminal_and_bounded) ... ok
+test_cli_search_pagination_no_hit_and_long_line (test_pdocs.PdocsLifecycle.test_cli_search_pagination_no_hit_and_long_line) ... ok
+test_cli_source_mapping_continuation (test_pdocs.PdocsLifecycle.test_cli_source_mapping_continuation) ... ok
+test_cold_ambiguity_precedes_unavailable_coverage (test_pdocs.PdocsLifecycle.test_cold_ambiguity_precedes_unavailable_coverage) ... ok
+test_cold_direct_contract_and_scope (test_pdocs.PdocsLifecycle.test_cold_direct_contract_and_scope) ... ok
+test_final_stdout_budgets_and_complete_pagination (test_pdocs.PdocsLifecycle.test_final_stdout_budgets_and_complete_pagination) ... ok
+test_first_refresh_failures_have_coherent_empty_generation (test_pdocs.PdocsLifecycle.test_first_refresh_failures_have_coherent_empty_generation) ... ok
+test_lexical_dependency_and_stale_generation_are_explicit (test_pdocs.PdocsLifecycle.test_lexical_dependency_and_stale_generation_are_explicit) ... ok
+test_link_audit_ignores_project_checker_config_and_waivers (test_pdocs.PdocsLifecycle.test_link_audit_ignores_project_checker_config_and_waivers) ... ok
+test_link_audit_invalid_utf8_is_incomplete_but_valid_sources_checked (test_pdocs.PdocsLifecycle.test_link_audit_invalid_utf8_is_incomplete_but_valid_sources_checked) ... ok
+test_link_audit_missing_dependency_and_checker_failure_are_incomplete (test_pdocs.PdocsLifecycle.test_link_audit_missing_dependency_and_checker_failure_are_incomplete) ... ok
+test_link_audit_offline_original_worktree_scope_and_bounds (test_pdocs.PdocsLifecycle.test_link_audit_offline_original_worktree_scope_and_bounds) ... ok
+test_link_audit_pagination_budget_and_skipped_source_provenance (test_pdocs.PdocsLifecycle.test_link_audit_pagination_budget_and_skipped_source_provenance) ... ok
+test_link_audit_report_schema_counts_source_and_timeout (test_pdocs.PdocsLifecycle.test_link_audit_report_schema_counts_source_and_timeout) ... ok
+test_normalized_real_refresh_and_search (test_pdocs.PdocsLifecycle.test_normalized_real_refresh_and_search) ... ok
+test_per_tree_scope_visibility_allows_stable_narrow_refresh (test_pdocs.PdocsLifecycle.test_per_tree_scope_visibility_allows_stable_narrow_refresh) ... ok
+test_previously_scanned_rowless_tree_becoming_unavailable (test_pdocs.PdocsLifecycle.test_previously_scanned_rowless_tree_becoming_unavailable) ... ok
+test_qmd_candidate_cap_and_output_budget_cursors (test_pdocs.PdocsLifecycle.test_qmd_candidate_cap_and_output_budget_cursors) ... ok
+test_qmd_coverage_safe_names_and_collection_replacement (test_pdocs.PdocsLifecycle.test_qmd_coverage_safe_names_and_collection_replacement) ... ok
+test_qmd_lexical_fixture_lifecycle_scope_and_versions (test_pdocs.PdocsLifecycle.test_qmd_lexical_fixture_lifecycle_scope_and_versions) ... ok
+test_qmd_live_eligibility_and_alias_source_pages (test_pdocs.PdocsLifecycle.test_qmd_live_eligibility_and_alias_source_pages) ... ok
+test_qmd_read_overlap_and_superseded_writer (test_pdocs.PdocsLifecycle.test_qmd_read_overlap_and_superseded_writer) ... ok
+test_qmd_registration_and_real_coverage_fail_closed (test_pdocs.PdocsLifecycle.test_qmd_registration_and_real_coverage_fail_closed) ... ok
+test_qmd_same_path_different_worktree_versions (test_pdocs.PdocsLifecycle.test_qmd_same_path_different_worktree_versions) ... ok
+test_qmd_schema_and_manifest_mapping_fail_closed (test_pdocs.PdocsLifecycle.test_qmd_schema_and_manifest_mapping_fail_closed) ... ok
+test_refresh_failure_retains_complete_snapshot_and_concurrent_read (test_pdocs.PdocsLifecycle.test_refresh_failure_retains_complete_snapshot_and_concurrent_read) ... ok
+test_rg_unicode_regex_and_section_fence_boundaries (test_pdocs.PdocsLifecycle.test_rg_unicode_regex_and_section_fence_boundaries) ... ok
+test_same_content_maps_many_sources_and_sha_lookup (test_pdocs.PdocsLifecycle.test_same_content_maps_many_sources_and_sha_lookup) ... ok
+test_scope_coverage_loss_prunable_and_attempt_record (test_pdocs.PdocsLifecycle.test_scope_coverage_loss_prunable_and_attempt_record) ... ok
+test_search_uses_same_captured_bytes_during_edit_revert (test_pdocs.PdocsLifecycle.test_search_uses_same_captured_bytes_during_edit_revert) ... ok
+test_section_ignores_fenced_hash_and_returns_exact_range (test_pdocs.PdocsLifecycle.test_section_ignores_fenced_hash_and_returns_exact_range) ... ok
+test_sources_versions_status_ignored_nested_and_remove (test_pdocs.PdocsLifecycle.test_sources_versions_status_ignored_nested_and_remove) ... ok
+test_symlink_ancestor_nested_scope_and_warm_wrong_sha (test_pdocs.PdocsLifecycle.test_symlink_ancestor_nested_scope_and_warm_wrong_sha) ... ok
+test_two_cli_readers_overlap_refresh_snapshot (test_pdocs.PdocsLifecycle.test_two_cli_readers_overlap_refresh_snapshot) ... ok
+test_uncovered_scope_direct_probe_and_search_incomplete (test_pdocs.PdocsLifecycle.test_uncovered_scope_direct_probe_and_search_incomplete) ... ok
+test_unicode_lines_bounds_and_git_status_fields (test_pdocs.PdocsLifecycle.test_unicode_lines_bounds_and_git_status_fields) ... ok
+test_warm_exact_sha_selects_only_matching_version (test_pdocs.PdocsLifecycle.test_warm_exact_sha_selects_only_matching_version) ... ok
+test_zero_row_invalid_regex_and_normalized_scopes (test_pdocs.PdocsLifecycle.test_zero_row_invalid_regex_and_normalized_scopes) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 26.593s
+
+OK
+wall=26.73 exit=0

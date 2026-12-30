@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "name": "A_push",
+      "exit": 0,
+      "check": [
+        "S4_REOPEN_CHECK 144 24 A_push_ANIMATED_CAMERA True 1 1801850"
+      ]
+    },
+    {
+      "name": "B_pull",
+      "exit": 0,
+      "check": [
+        "S4_REOPEN_CHECK 144 24 B_pull_ANIMATED_CAMERA True 1 1801850"
+      ]
+    },
+    {
+      "name": "C_pan",
+      "exit": 0,
+      "check": [
+        "S4_REOPEN_CHECK 144 24 C_pan_ANIMATED_CAMERA True 1 1801850"
+      ]
+    },
+    {
+      "name": "D_truck",
+      "exit": 0,
+      "check": [
+        "S4_REOPEN_CHECK 144 24 D_truck_ANIMATED_CAMERA True 1 1801850"
+      ]
+    }
+  ]
+}

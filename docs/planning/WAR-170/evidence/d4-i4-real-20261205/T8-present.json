@@ -1,0 +1,71 @@
+{
+  "prompt": "请把已经保存的 @CP-2@1 和 @CP-2@2 对应的工作节点呈现在画布上，显示最新版本。",
+  "runId": "47436f5e-207d-4c30-a44a-1f9e4f631222",
+  "status": "completed",
+  "usage": {
+    "inputTokens": 34093,
+    "outputTokens": 236,
+    "totalTokens": 34329,
+    "cacheReadTokens": 10496
+  },
+  "elapsedMs": 14044,
+  "items": [
+    {
+      "id": "807d1c74-889e-4da3-8f60-00de7ea98416",
+      "role": "assistant",
+      "text": "已将 **CP-2@1** 和 **CP-2@2** 对应的工作节点呈现在画布上；两项呈现均已完成。",
+      "managedRunId": "47436f5e-207d-4c30-a44a-1f9e4f631222",
+      "usage": {
+        "inputTokens": 34093,
+        "outputTokens": 236,
+        "cacheReadTokens": 10496
+      }
+    }
+  ],
+  "snapshot": {
+    "latest": "N@8",
+    "entries": [
+      {
+        "ref": "S@1",
+        "kind": "source"
+      },
+      {
+        "ref": "N@5",
+        "kind": "script"
+      },
+      {
+        "ref": "N@6",
+        "kind": "script"
+      },
+      {
+        "ref": "N@7",
+        "kind": "script"
+      },
+      {
+        "ref": "N@8",
+        "kind": "script"
+      },
+      {
+        "ref": "CP-1@1",
+        "title": "结尾强化信件意象，不明确重逢",
+        "kind": "document"
+      },
+      {
+        "ref": "CP-2@1",
+        "title": "验收幂等候选",
+        "kind": "document"
+      },
+      {
+        "ref": "CP-2@2",
+        "title": "验收幂等候选",
+        "kind": "document"
+      },
+      {
+        "ref": "WK-1@1",
+        "title": "全剧首尾呼应简析",
+        "kind": "document"
+      }
+    ],
+    "decisions": []
+  }
+}

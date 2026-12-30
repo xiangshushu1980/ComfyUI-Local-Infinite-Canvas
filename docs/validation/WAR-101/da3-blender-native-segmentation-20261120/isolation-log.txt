@@ -1,0 +1,7 @@
+00:00.766  blend            | Read blend: "\\wsl.localhost\udev\home\sean\projects\canvas-lab\docs\validation\WAR-101\da3-blender-native-segmentation-20261120\DA3_visible_mesh_manual_parts_simplified_v2.blend"
+00:01.313  blend            | Read blend: "\\wsl.localhost\udev\home\sean\projects\canvas-lab\docs\validation\WAR-101\da3-blender-native-segmentation-20261120\isolation_move_test_only.blend"
+Info: Saved as "isolation_move_test_only.blend"
+WAR101_ISOLATION {"status": "ISOLATION_MOVE_REOPEN_PASS", "movedObject": "SIMPLIFIED_NEAR_VISIBLE", "testDeltaBlender": [0.1, 0, 0], "otherMeshObjectsUnchanged": 6, "originalSourceUnchanged": true, "testVariant": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-101\\da3-blender-native-segmentation-20261120\\isolation_move_test_only.blend", "testVariantSha256": "99046b5050b3d5ec5e0ad169b2603887099a64b0248e2110b2b11694c1feadbc", "baseVersionUnmodified": true}
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

@@ -1,0 +1,1 @@
+local-workflow active=false; keys ['checkedAt', 'backend', 'service', 'hive', 'active', 'comfy', 'queue', 'gpu', 'allocator']

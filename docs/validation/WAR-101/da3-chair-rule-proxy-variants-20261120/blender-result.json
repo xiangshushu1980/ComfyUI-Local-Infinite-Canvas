@@ -1,0 +1,69 @@
+{
+  "status": "BLENDER_FOUR_CLEAN_PROXY_CANDIDATES_PASS",
+  "blenderVersion": "5.2.3 LTS",
+  "chairComponentsPerCandidate": 12,
+  "meshObjects": 48,
+  "candidateParams": {
+    "A_mask_only": [
+      -0.17366034897390945,
+      0.5465496249473885,
+      -0.8011814120946175,
+      0.44648838372062466
+    ],
+    "B_all_DA3": [
+      -0.19915496180236184,
+      0.5765248042978555,
+      -0.7759368695068312,
+      0.4161784062636529
+    ],
+    "C_stable_two": [
+      -0.1957212303700838,
+      0.5725846321399368,
+      -0.7814665128658185,
+      0.4159390160307578
+    ],
+    "D_yaw_ambiguous": [
+      -0.1689146002468977,
+      0.5537398351704875,
+      -1.3842443465426726,
+      0.43053803895722614
+    ]
+  },
+  "sourceCamera": "CAM_DA3_ORIGINAL_PROJECTED",
+  "sideCamera": "CAM_SIDE_CLEAN_PROXY",
+  "result": {
+    "A_mask_only_original": {
+      "file": "A_mask_only_original_blender.png",
+      "sha256": "b2cf34d53b185a97c1d4569a31b080789b92f9bf4dba7a1992298a9a99ff2f62"
+    },
+    "A_mask_only_side": {
+      "file": "A_mask_only_side_blender.png",
+      "sha256": "ba244a5009bc1d600e57e93567fec8f2f8fb5f13bc9a15575cae669e3a95f1a9"
+    },
+    "B_all_DA3_original": {
+      "file": "B_all_DA3_original_blender.png",
+      "sha256": "aae0582a25fad6e8fcfa64966824f1168cfc13b4cf8d1c4dc0b5532c9bc68970"
+    },
+    "B_all_DA3_side": {
+      "file": "B_all_DA3_side_blender.png",
+      "sha256": "ccae1efa0aa9c58085399eef76c89b95656b4c14eba526f97a6bd6d3d0a47270"
+    },
+    "C_stable_two_original": {
+      "file": "C_stable_two_original_blender.png",
+      "sha256": "28dc74669b07df59a432693f20dfdf0149abd5df97e3f3355120cb987ea69c13"
+    },
+    "C_stable_two_side": {
+      "file": "C_stable_two_side_blender.png",
+      "sha256": "e97a943c7728a90e3cc3926da43ca4ddfee1c414e7a989799cfb1245be46c4f6"
+    },
+    "D_yaw_ambiguous_original": {
+      "file": "D_yaw_ambiguous_original_blender.png",
+      "sha256": "751e70b033f5c1cce66099fd9d1c95b4719ab069ab209e5ecf7193a67a2358ab"
+    },
+    "D_yaw_ambiguous_side": {
+      "file": "D_yaw_ambiguous_side_blender.png",
+      "sha256": "99278b433c0095d51377527bada2fbe40867a4423326f28e02c06a3b6e43eb00"
+    }
+  },
+  "blendSHA256": "8084541d60b52a628e6416f1f3ab94663fa3d011aaf4a24a749107f3d2349e41"
+}

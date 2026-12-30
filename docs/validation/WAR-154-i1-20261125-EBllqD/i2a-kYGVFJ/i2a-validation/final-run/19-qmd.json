@@ -1,0 +1,174 @@
+{
+  "status": "TRUNCATED",
+  "generation": 1,
+  "scope": [
+    "docs"
+  ],
+  "limit": 5,
+  "page": 0,
+  "offset": 0,
+  "total": 100,
+  "candidate_limit": 100,
+  "candidate_results_truncated": true,
+  "has_more": true,
+  "next_offset": 2,
+  "source_offset": 0,
+  "results": [
+    {
+      "doc_id": "fdc3406a85eeb74b",
+      "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db",
+      "sources": [
+        {
+          "source_id": "ecb39b24900b06aaea873681",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 44,
+          "line_approximate": true
+        },
+        {
+          "source_id": "93a1037bbbd0819609bbd577",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 44,
+          "line_approximate": true
+        },
+        {
+          "source_id": "df1dff63733cab276844f49d",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 44,
+          "line_approximate": true
+        },
+        {
+          "source_id": "4b1c8d78929ec06a0f4adbc1",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 44,
+          "line_approximate": true
+        },
+        {
+          "source_id": "2e3ec77f35fcef79f5e50c0c",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 44,
+          "line_approximate": true
+        },
+        {
+          "source_id": "3831890827f6b86ec61e09b3",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 44,
+          "line_approximate": true
+        },
+        {
+          "source_id": "061fc69687e54aa18ddc7da9",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 44,
+          "line_approximate": true
+        },
+        {
+          "source_id": "adbaf7b1c26a04fea2dc1e71",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 44,
+          "line_approximate": true
+        },
+        {
+          "source_id": "60afa501d6b3be9df6183f74",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 44,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 9,
+      "line": 44,
+      "line_approximate": true,
+      "snippet": "1: @@ -43,4 @@ (42 before, 56 after)\n2: | 旧 JS 仍写 v1 | 将 v1 改为 162/75，v2 仍为 178/83 | PASS |\n3: | 两窗口相近并发 CAS | A revision 1 → 2 成功；B expected=1 返回 `CanvasRevisionConflict` | PASS |\n4: | 旧窗口仅滚轮缩放 | v2 仍 179/83, revision 2 | PASS |\n5: | 刷新旧窗口 | UI 由旧 178 加载到 179，v2 revision 2 不变 | PASS |",
+      "score": 0.72,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "cdf3d827c568b1f4",
+      "sha256": "cdf3d827c568b1f451fa6e2713fd1b98b85ba292212f66d893dd0b7f3a414b88",
+      "sources": [
+        {
+          "source_id": "efcc7cb3ddb7118d860393ae",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/planning/WAR-89/codex-f1-f2-revision-brief-20261114.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "49c4d212bef735e73180b4ab",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/planning/WAR-89/codex-f1-f2-revision-brief-20261114.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "81a2c7bda09a9e2e3ee9d9e9",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/planning/WAR-89/codex-f1-f2-revision-brief-20261114.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "133772eaa1e8185f769997ce",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "path": "docs/planning/WAR-89/codex-f1-f2-revision-brief-20261114.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "5eaf96b8f56012fdeec1c49a",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "path": "docs/planning/WAR-89/codex-f1-f2-revision-brief-20261114.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "ed30233335e750ecc380fde1",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "path": "docs/planning/WAR-89/codex-f1-f2-revision-brief-20261114.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "2f7633a4d5299c2df40c2673",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "path": "docs/planning/WAR-89/codex-f1-f2-revision-brief-20261114.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "26b586d8855eb6bff64760be",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "path": "docs/planning/WAR-89/codex-f1-f2-revision-brief-20261114.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "e3b9281b95f0c7955fac7706",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "path": "docs/planning/WAR-89/codex-f1-f2-revision-brief-20261114.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 9,
+      "line": 1,
+      "line_approximate": true,
+      "snippet": "1: @@ -1,3 @@ (0 before, 3 after)\n2: WAR-89 独立候选 v0：用户已采纳 ChatGPT 上轮审阅建议 F1/F2。本轮你是 Eric 上的 Codex Luna (Low) **狭义修订作者**，ChatGPT 独立审阅。项目根 /home/sean/projects/canvas-lab。先读取 /home/sean/.pi/agent/skills/linear-task-collab/SKILL.md（本轮此前已被 ChatGPT 读过），按需读 /home/sean/projects/canvas-lab/docs/planning/WAR-",
+      "score": 0.71,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    }
+  ],
+  "output_truncated": true,
+  "returned": 2
+}

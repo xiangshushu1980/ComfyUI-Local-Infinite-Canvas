@@ -1,0 +1,99 @@
+{
+  "sourceImage": "qwen_source.png",
+  "imageSha256": "65dfc9fa28161cbe38a117ec89675cf357972a5078c0e9e1d49b772f9f0e276e",
+  "observationsFromPixels": [
+    {
+      "object": "table",
+      "kind": "image_direct",
+      "description": "one central pale rectangular tabletop"
+    },
+    {
+      "object": "chairs",
+      "kind": "image_direct",
+      "countVisiblySuggested": 4,
+      "notes": "two far-side and two near-side chairs; orientation verified only from seat/back silhouettes"
+    },
+    {
+      "object": "east_wall_door",
+      "kind": "image_direct",
+      "description": "single visible right wall doorway opening"
+    },
+    {
+      "object": "red_mug",
+      "kind": "image_direct",
+      "approxPixelBBox": [
+        460,
+        302,
+        502,
+        340
+      ],
+      "description": "one red mug on tabletop, handle visible"
+    },
+    {
+      "object": "pen",
+      "kind": "image_direct",
+      "approxPixelBBox": [
+        434,
+        333,
+        458,
+        349
+      ],
+      "description": "one dark pen on tabletop left/forward of mug"
+    }
+  ],
+  "da3RelativeDepthRois": {
+    "wall_roi": {
+      "pixelRect": [
+        270,
+        100,
+        620,
+        210
+      ],
+      "grayMean": 101.44,
+      "grayStd": 31.09
+    },
+    "table_roi": {
+      "pixelRect": [
+        340,
+        265,
+        660,
+        355
+      ],
+      "grayMean": 153.75,
+      "grayStd": 51.12
+    },
+    "near_floor_roi": {
+      "pixelRect": [
+        350,
+        440,
+        680,
+        535
+      ],
+      "grayMean": 204.62,
+      "grayStd": 15.01
+    },
+    "right_door_region": {
+      "pixelRect": [
+        760,
+        205,
+        890,
+        450
+      ],
+      "grayMean": 104.03,
+      "grayStd": 62.14
+    }
+  },
+  "depthWarning": "ROI means mix surfaces and may include multiple geometry layers; RGB normalize v2_style; neither metric depth nor semantic object instance tracking",
+  "hypothesis": [
+    "image cannot determine real room size/hidden geometry",
+    "door might be a passage and its exact clear width cannot be recovered",
+    "four chairs functional orientation is a high-level constraint informed by image and prompt"
+  ],
+  "userConstraints": [
+    "walkable corridor",
+    "red mug moves independently",
+    "pen stays fixed",
+    "no H3 or production code modification"
+  ],
+  "recordedAtUtc": "2026-11-19T13:12:43.497572+00:00"
+}

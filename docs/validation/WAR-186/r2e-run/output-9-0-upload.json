@@ -1,0 +1,17 @@
+{
+  "name": "output-9-0.png",
+  "subfolder": "WAR-186/r2b",
+  "type": "input",
+  "asset": {
+    "id": "36fafb1b-a7f6-4880-9ed9-0b09eeba1359",
+    "name": "output-9-0.png",
+    "asset_hash": "blake3:4339a260c724fd95b67d03d0d88bb593d64df7bd51e8b86eb2cb22f6ef5173e4",
+    "size": 2401690,
+    "mime_type": "image/png",
+    "tags": [
+      "input",
+      "uploaded"
+    ],
+    "preview_url": "/api/view?type=input&filename=output-9-0.png&subfolder=WAR-186%2Fr2b"
+  }
+}

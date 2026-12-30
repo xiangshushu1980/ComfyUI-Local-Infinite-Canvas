@@ -1,0 +1,360 @@
+{
+  "status": "S16_MULTI_OBJECT_CPU_EVIDENCE",
+  "selected": {
+    "chair_front_left": {
+      "shape": "slats",
+      "params": [
+        -0.20242700727461999,
+        0.5608569941318267,
+        -0.8028466834470749,
+        0.4319692691663146
+      ],
+      "origin": "S15 frozen pose not refit"
+    },
+    "chair_front_right": {
+      "shape": "slats",
+      "params": [
+        0.10643878686151953,
+        0.5265587796202994,
+        0.8692604516569968,
+        0.4749214917693317
+      ],
+      "origin": "S16 CPU YOLO mask fit"
+    },
+    "chair_back_left": {
+      "shape": "panel",
+      "params": [
+        -0.3947547944721561,
+        1.1740517614576622,
+        0.498818546705737,
+        0.40557614349637705
+      ],
+      "origin": "S16 CPU YOLO mask fit"
+    },
+    "dining_table": {
+      "shape": "tablecloth",
+      "params": [
+        0.002813570060636039,
+        0.9824707619973423,
+        0.865086483302007,
+        0.4479142951036857
+      ],
+      "origin": "S16 CPU YOLO mask fit"
+    }
+  },
+  "scores": {
+    "chair_front_left": {
+      "slats": {
+        "shape": "slats",
+        "params": [
+          -0.20242700727461999,
+          0.5608569941318267,
+          -0.8028466834470749,
+          0.4319692691663146
+        ],
+        "iou256": 0.8777419354838709,
+        "source": "S15"
+      }
+    },
+    "chair_front_right": {
+      "S9_original_proxy": {
+        "shape": "S9_original_proxy",
+        "params": [
+          0.088876359849268,
+          0.5423901611781418,
+          1.639340202033273,
+          0.44899196905907923
+        ],
+        "iou256": 0.8811855670103093,
+        "yaw_deg": 93.92727476263023,
+        "nfev": 1852,
+        "elapsed_s": 0.82
+      },
+      "slats": {
+        "shape": "slats",
+        "params": [
+          0.10643878686151953,
+          0.5265587796202994,
+          0.8692604516569968,
+          0.4749214917693317
+        ],
+        "iou256": 0.9134814049586777,
+        "yaw_deg": 49.80495517758165,
+        "nfev": 1852,
+        "elapsed_s": 0.848
+      },
+      "panel": {
+        "shape": "panel",
+        "params": [
+          0.11379816251658392,
+          0.58245055489731,
+          0.23194866560329472,
+          0.479437546471451
+        ],
+        "iou256": 0.8989948516793331,
+        "yaw_deg": 13.289679602760035,
+        "nfev": 1852,
+        "elapsed_s": 0.617
+      },
+      "low": {
+        "shape": "low",
+        "params": [
+          0.13403377730105848,
+          0.5925890589355315,
+          -0.24672939996759125,
+          0.5209522598493284
+        ],
+        "iou256": 0.8546845124282982,
+        "yaw_deg": -14.136553299938209,
+        "nfev": 1852,
+        "elapsed_s": 0.615
+      }
+    },
+    "chair_back_left": {
+      "S9_original_proxy": {
+        "shape": "S9_original_proxy",
+        "params": [
+          -0.40451386387182947,
+          1.1250025076300145,
+          0.7457922254171893,
+          0.39834387862052
+        ],
+        "iou256": 0.8276374442793462,
+        "yaw_deg": 42.73074691007427,
+        "nfev": 1840,
+        "elapsed_s": 0.768
+      },
+      "slats": {
+        "shape": "slats",
+        "params": [
+          -0.39117481793269426,
+          1.1384724516620701,
+          0.5824141412412499,
+          0.3980744359025649
+        ],
+        "iou256": 0.6822289156626506,
+        "yaw_deg": 33.36987222185984,
+        "nfev": 1840,
+        "elapsed_s": 0.842
+      },
+      "panel": {
+        "shape": "panel",
+        "params": [
+          -0.3947547944721561,
+          1.1740517614576622,
+          0.498818546705737,
+          0.40557614349637705
+        ],
+        "iou256": 0.8951149425287356,
+        "yaw_deg": 28.580197469088063,
+        "nfev": 1831,
+        "elapsed_s": 0.68
+      },
+      "low": {
+        "shape": "low",
+        "params": [
+          -0.4681406953257115,
+          1.4570815116055424,
+          1.817994775594565,
+          0.5057047280394917
+        ],
+        "iou256": 0.6483909415971395,
+        "yaw_deg": 104.16342781840177,
+        "nfev": 1840,
+        "elapsed_s": 0.68
+      }
+    },
+    "dining_table": {
+      "bare_table": {
+        "shape": "bare_table",
+        "params": [
+          0.030787502319623017,
+          0.8928009507613281,
+          0.8265013305621888,
+          0.46233651706139034
+        ],
+        "iou256": 0.774565026912004,
+        "yaw_deg": 47.35503800316034,
+        "nfev": 1844,
+        "elapsed_s": 0.473
+      },
+      "tablecloth": {
+        "shape": "tablecloth",
+        "params": [
+          0.002813570060636039,
+          0.9824707619973423,
+          0.865086483302007,
+          0.4479142951036857
+        ],
+        "iou256": 0.803293336737299,
+        "yaw_deg": 49.56580440701956,
+        "nfev": 1830,
+        "elapsed_s": 0.536
+      }
+    }
+  },
+  "native_mask_fit_metrics": {
+    "chair_front_right": {
+      "shape": "slats",
+      "iou_native_1024": 0.8946824152918935,
+      "gt_mask_pixels": 59823,
+      "pred_mask_pixels": 57437,
+      "rootXY_relative": [
+        0.10643878686151953,
+        0.5265587796202994
+      ],
+      "yaw_deg": 49.80495517758165,
+      "scale_relative": 0.4749214917693317,
+      "camera_is_DA3_estimate_not_true": true
+    },
+    "chair_front_left": {
+      "shape": "slats",
+      "iou_native_1024": 0.867159858475394,
+      "gt_mask_pixels": 47221,
+      "pred_mask_pixels": 45659,
+      "rootXY_relative": [
+        -0.20242700727461999,
+        0.5608569941318267
+      ],
+      "yaw_deg": -45.999726557593,
+      "scale_relative": 0.4319692691663146,
+      "camera_is_DA3_estimate_not_true": true
+    },
+    "chair_back_left": {
+      "shape": "panel",
+      "iou_native_1024": 0.8598341445826573,
+      "gt_mask_pixels": 10293,
+      "pred_mask_pixels": 10340,
+      "rootXY_relative": [
+        -0.3947547944721561,
+        1.1740517614576622
+      ],
+      "yaw_deg": 28.580197469088063,
+      "scale_relative": 0.40557614349637705,
+      "camera_is_DA3_estimate_not_true": true
+    },
+    "dining_table": {
+      "shape": "tablecloth",
+      "iou_native_1024": 0.7971887228173712,
+      "gt_mask_pixels": 107918,
+      "pred_mask_pixels": 116213,
+      "rootXY_relative": [
+        0.002813570060636039,
+        0.9824707619973423
+      ],
+      "yaw_deg": 49.56580440701956,
+      "scale_relative": 0.4479142951036857,
+      "camera_is_DA3_estimate_not_true": true
+    }
+  },
+  "pairwise_diagnostics": [
+    {
+      "a": "chair_front_right",
+      "b": "chair_front_left",
+      "distance_roots_DA3_relative": 0.3107642938080674,
+      "projected_overlap_pixels": 520,
+      "frozen_YOLO_mask_overlap_pixels": 0,
+      "occlusion_order": "UNKNOWN",
+      "physical_collision": "UNKNOWN"
+    },
+    {
+      "a": "chair_front_right",
+      "b": "chair_back_left",
+      "distance_roots_DA3_relative": 0.8188053294274013,
+      "projected_overlap_pixels": 0,
+      "frozen_YOLO_mask_overlap_pixels": 0,
+      "occlusion_order": "UNKNOWN",
+      "physical_collision": "UNKNOWN"
+    },
+    {
+      "a": "chair_front_right",
+      "b": "dining_table",
+      "distance_roots_DA3_relative": 0.4675402883517047,
+      "projected_overlap_pixels": 2535,
+      "frozen_YOLO_mask_overlap_pixels": 0,
+      "occlusion_order": "UNKNOWN",
+      "physical_collision": "UNKNOWN"
+    },
+    {
+      "a": "chair_front_left",
+      "b": "chair_back_left",
+      "distance_roots_DA3_relative": 0.6426490491738756,
+      "projected_overlap_pixels": 0,
+      "frozen_YOLO_mask_overlap_pixels": 0,
+      "occlusion_order": "UNKNOWN",
+      "physical_collision": "UNKNOWN"
+    },
+    {
+      "a": "chair_front_left",
+      "b": "dining_table",
+      "distance_roots_DA3_relative": 0.46891562550065025,
+      "projected_overlap_pixels": 3036,
+      "frozen_YOLO_mask_overlap_pixels": 7,
+      "occlusion_order": "UNKNOWN",
+      "physical_collision": "UNKNOWN"
+    },
+    {
+      "a": "chair_back_left",
+      "b": "dining_table",
+      "distance_roots_DA3_relative": 0.4413206134223669,
+      "projected_overlap_pixels": 9903,
+      "frozen_YOLO_mask_overlap_pixels": 3,
+      "occlusion_order": "UNKNOWN",
+      "physical_collision": "UNKNOWN"
+    }
+  ],
+  "projected_overlap_pixels": 14954,
+  "expected_source_instances": {
+    "chairs": 3,
+    "dining_table": 1
+  },
+  "global_camera_K_DA3_estimate": {
+    "fx": 718.2027166604291,
+    "fy": 719.2975429562201,
+    "cx": 512.5009714787352,
+    "cy": 288.50174150443723
+  },
+  "source_sha256": "88ebcc6388fd08253058fb8f31d772df36a14914857b39addc4fe55b11f6fb28",
+  "relative_floor_frame": {
+    "normal": [
+      -0.0229632143955481,
+      0.8809756745704856,
+      0.4726040114088137
+    ],
+    "offset": 0.7588830619277479,
+    "origin": [
+      0.017426394452196882,
+      -0.6685575174019134,
+      -0.3586511792572568
+    ],
+    "frameBasis": [
+      [
+        0.9997363106262691,
+        0.020235369144241535,
+        0.010855369683810191
+      ],
+      [
+        0.0,
+        0.47272866493441484,
+        -0.8812080397666183
+      ],
+      [
+        -0.0229632143955481,
+        0.8809756745704856,
+        0.4726040114088137
+      ]
+    ]
+  },
+  "elapsed_s": 8.18,
+  "limits": [
+    "All YOLO segmentation masks are same-image prediction targets, not 3D GT",
+    "Four collections are four distinct objects: 3 chairs + 1 table",
+    "Only front-left reuses frozen S15 root; others independently optimize silhouette",
+    "No physical collision, support, or true 3D occlusion constraints used in fitting",
+    "All geometry and hidden surfaces are assumed priors, not CAST ObjectGen",
+    "DA3 shared camera is estimated not calibrated; yaw, depth and scale non-unique",
+    "Color magenta means unresolved independent 3D projected-mask overlap",
+    "Rejected chair_06 confidence .3719 not added as fourth chair",
+    "No GPU, image model inference, cloud or service changes"
+  ]
+}

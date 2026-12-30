@@ -1,0 +1,28 @@
+{
+  "blender": "5.3.0",
+  "loaded_file": "I:\\BlenderAssets\\Incoming\\WAR116-camera-p0-20261122\\WAR116_P0_FreeCameraRigs_Orbit90_6s.blend",
+  "addon_keys": [
+    "bl_ext.blender_org.autocam",
+    "bl_ext.blender_org.add_camera_rigs"
+  ],
+  "baked": {
+    "max_position_error": 5.462858409933258e-07,
+    "max_rotation_error_deg": 0.0,
+    "max_lens_error_mm": 0.0
+  },
+  "autocam_rig": {
+    "max_position_error": 5.462858409933258e-07,
+    "max_rotation_error_deg": 0.0,
+    "max_lens_error_mm": 0.0
+  },
+  "dolly": {
+    "max_position_error": 1.1920928955078125e-07,
+    "max_rotation_error_deg": 0.0,
+    "max_lens_error_mm": 0.0
+  },
+  "crane": {
+    "max_position_error": 1.4466410755327046e-07,
+    "max_rotation_error_deg": 0.0,
+    "max_lens_error_mm": 0.0
+  }
+}

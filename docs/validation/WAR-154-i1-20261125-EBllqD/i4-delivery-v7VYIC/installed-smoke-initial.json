@@ -1,0 +1,22 @@
+{
+  "canvas-locate": {
+    "argv": [
+      "/home/sean/.local/share/project-docs-cli/releases/c6b025c2b6a25fe994a8f3300131c91ff0040781/bin/pdocs",
+      "--root",
+      "/home/sean/projects/canvas-lab",
+      "locate",
+      "--path",
+      "docs/validation/WAR-154-i1-20261125-EBllqD/I2-governance-priority-decision-20261125.md",
+      "--tree",
+      "/home/sean/projects/canvas-lab",
+      "--sha256",
+      "3114801c615811addea49e494132325adf868b3e776b0ba6e8763af414285b21"
+    ],
+    "qmd": false,
+    "rc": 0,
+    "ms": 87.58,
+    "stdout_bytes": 528,
+    "stdout": "{\n  \"status\": \"FOUND\",\n  \"root\": \"/home/sean/projects/canvas-lab\",\n  \"path\": \"docs/validation/WAR-154-i1-20261125-EBllqD/I2-governance-priority-decision-20261125.md\",\n  \"sha256\": \"3114801c615811addea49e494132325adf868b3e776b0ba6e8763af414285b21\",\n  \"bytes\": 4278,\n  \"source_id\": \"94e002e13ad0ed4da05eb363\",\n  \"scope\": \"docs\",\n  \"branch\": \"refs/heads/war-35-schema-freeze-review-20261114\",\n  \"head\": \"78f16a627c9f4d63c6bfad59e8b10b1da915a823\",\n  \"source_status\": \"untracked\",\n  \"generation\": null,\n  \"snapshot_state\": \"DIRECT\"\n}\n",
+    "stderr": ""
+  }
+}

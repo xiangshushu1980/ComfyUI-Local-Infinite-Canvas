@@ -1,0 +1,15 @@
+{
+  "status": "PASS_OFFICIAL_API_READBACK",
+  "experimentNo": 11,
+  "stage": "da3",
+  "completedAtUtc": "2026-11-19T14:05:26.142932+00:00",
+  "wallDurationMs": 132,
+  "newNodeCount": 118,
+  "oldNodesUnchangedExceptOwnMain": true,
+  "oldConnectionsUnchanged": true,
+  "publishedNodeIds": [
+    "war96-011-da3-depth",
+    "war96-011-da3-confidence"
+  ],
+  "browserPixelVerified": false
+}

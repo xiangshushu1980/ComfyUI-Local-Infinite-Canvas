@@ -1,0 +1,36 @@
+{
+  "id": "008-LC1",
+  "purpose": "lossless original outputs laid out on common visual comparison canvas; labels only, images unmodified",
+  "input": [
+    {
+      "variant": "A",
+      "path": "qwen_a_run_01/output-00.png",
+      "sha256": "da0017d3e5346ad71571821f6377027510ab797f38069a19b76449e20620ff37",
+      "modelPromptId": "3a3e6d6e-e9e4-496a-bac4-eb3b1c1851a6"
+    },
+    {
+      "variant": "B",
+      "path": "qwen_b_run_01/output-00.png",
+      "sha256": "7117f519f709c8fa1f4092dc5a7130dd212c9aa607622dabc7d40bc812f2973d",
+      "modelPromptId": "3d622b50-6f13-4176-b08f-85ea185f5f85"
+    },
+    {
+      "variant": "C",
+      "path": "qwen_c_run_01/output-00.png",
+      "sha256": "3b2e2d0528e8f352f287b2ff999b7b889bb485cf75cde4872ff6f3488ddf4b4f",
+      "modelPromptId": "8c8919df-8f08-4787-a135-93b37a57bd15"
+    },
+    {
+      "variant": "D",
+      "path": "qwen_d_run_01/output-00.png",
+      "sha256": "471f58b2cd1a05a3c8b228a98c7833d137d1358d37e6db0de4f78c2559342a3c",
+      "modelPromptId": "bb53fce7-d719-49a7-8359-8b9a4cda9ce6"
+    }
+  ],
+  "output": "layout-control-lc1-v2/A-B-C-D-real-Qwen-outputs-contact-sheet.png",
+  "outputSha256": "c8e5081a86a4d2d2e15485c9f883e442e79f146f4bd26752a8a7abc02786e519",
+  "width": 2102,
+  "height": 1338,
+  "atUtc": "2026-11-19T10:38:46.832920+00:00",
+  "analysis": "Manual, not blinded; one output per mode; no claim of statistical superiority"
+}

@@ -1,0 +1,52 @@
+$ /tmp/war152-r1b-BABeYx/runtime/node_modules/.bin/qmd --version --index index
+qmd 2.9.0 (aa247d0)
+exit=0
+$ /tmp/war152-r1b-BABeYx/runtime/node_modules/.bin/qmd collection add /tmp/war154-r2-qmd-schema-qUwiZQ/corpus --name schema --mask \*\*/\*.md --index index
+Creating collection 'schema'...
+Collection: /tmp/war154-r2-qmd-schema-qUwiZQ/corpus (**/*.md)
+
+Indexed: 1 new, 0 updated, 0 unchanged, 0 removed
+
+Run 'qmd embed' to update embeddings (1 unique hashes need vectors)
+✓ Collection 'schema' created successfully
+exit=0
+$ /tmp/war152-r1b-BABeYx/runtime/node_modules/.bin/qmd collection add /tmp/war154-r2-qmd-schema-qUwiZQ/corpus --name schema --mask \*\*/\*.md --index index
+Collection 'schema' already exists.
+Use a different name with --name <name>
+exit=1
+$ /tmp/war152-r1b-BABeYx/runtime/node_modules/.bin/qmd ls schema --index index
+29 B  Nov 25 19:22  qmd://schema/0000000000000000000000000000000000000000000000000000000000000000.md
+exit=0
+$ /tmp/war152-r1b-BABeYx/runtime/node_modules/.bin/qmd search --format json --full-path --line-numbers --no-rerank -n 100 -c schema --index index -- fixedkeyword
+[
+  {
+    "score": 0,
+    "file": "./corpus/0000000000000000000000000000000000000000000000000000000000000000.md",
+    "line": 2,
+    "title": "A Title",
+    "snippet": "1: @@ -1,3 @@ (0 before, 0 after)\n2: # A Title\n3: fixedkeyword fresh\n4: "
+  }
+]
+exit=0
+$ /tmp/war152-r1b-BABeYx/runtime/node_modules/.bin/qmd search missingmarker --format json --full-path --line-numbers --no-rerank -n 100 -c schema --index index
+[]
+exit=0
+$ /tmp/war152-r1b-BABeYx/runtime/node_modules/.bin/qmd search fixedkeyword --format json --full-path -c nowhere --index index
+Collection not found: nowhere
+exit=1
+$ /tmp/war152-r1b-BABeYx/runtime/node_modules/.bin/qmd collection add /tmp/war154-r2-qmd-schema-qUwiZQ/empty --name empty --mask \*\*/\*.md --index index
+Creating collection 'empty'...
+Collection: /tmp/war154-r2-qmd-schema-qUwiZQ/empty (**/*.md)
+No files found matching pattern.
+
+Indexed: 0 new, 0 updated, 0 unchanged, 0 removed
+
+Run 'qmd embed' to update embeddings (1 unique hashes need vectors)
+✓ Collection 'empty' created successfully
+exit=0
+$ /tmp/war152-r1b-BABeYx/runtime/node_modules/.bin/qmd ls empty --index index
+No files found in collection: empty
+exit=0
+$ /tmp/war152-r1b-BABeYx/runtime/node_modules/.bin/qmd search fixedkeyword -c empty --format json --index index
+[]
+exit=0

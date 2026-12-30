@@ -1,0 +1,12 @@
+{
+  "attempt": {
+    "projectId": "controlled-story",
+    "attemptId": "fa6c7059-cf71-464a-92fa-31e7dfca0fdd",
+    "executor": "codex-compiler",
+    "requestId": "c990b955-73e7-490f-b94f-b32c149883e8",
+    "requestSha": "1477c612aa00bc8d76d32f05861367193db6d0ac9818c709f3ee47c28df383bc"
+  },
+  "threadId": "controlled-thread",
+  "turnId": "controlled-turn-2",
+  "at": 1797073288830
+}

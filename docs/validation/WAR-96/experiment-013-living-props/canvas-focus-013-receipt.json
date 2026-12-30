@@ -1,0 +1,21 @@
+{
+  "experimentNo": 13,
+  "startedAtUtc": "2026-11-19T15:26:26.618422+00:00",
+  "endedAtUtc": "2026-11-19T15:26:27.661271+00:00",
+  "wallMs": 1043,
+  "priorViewport": {
+    "x": -26370.404000977593,
+    "y": -638.6190947005908,
+    "k": 0.460686957942191
+  },
+  "newViewport": {
+    "x": -15633.62,
+    "y": 72,
+    "k": 0.22
+  },
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "nodeCount": 162,
+  "experimentNodeCount": 16,
+  "nodesAndEdgesUnchanged": true,
+  "browserPixelVerified": false
+}

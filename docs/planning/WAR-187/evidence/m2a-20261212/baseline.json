@@ -1,0 +1,76 @@
+{
+  "observedAt": "2026-12-12T01:39:24.036401+08:00",
+  "base": "90ae2b8fad36e7e7937e957c0cf2e340c85b31d4",
+  "candidate": "22867070bb1977a294d153186615048474f77e39",
+  "candidateTree": "152600b517cc49bf78c44ee18b3f2543e8b67250",
+  "candidatePath": "/home/sean/projects/canvas-lab-worktrees/war-187-maintenance-20261212",
+  "candidateStatus": "",
+  "development": "17871cf5b6fe30509eafb42277cef044d53970fe",
+  "release": "/home/sean/.local/share/canvas-lab/releases/unified-90ae2b8-war174-i7r1",
+  "trackedCount": 1304,
+  "trackedMismatch": [],
+  "executableModeDifference": [],
+  "extraFileCount": 759,
+  "extraSymlinks": 0,
+  "extraGroups": {
+    "plugins/canvas-lab-director": 2,
+    "plugins/multi-format-renderer": 5,
+    "packages/workbench": 4,
+    "native/director.mts": 1,
+    "native/launch.sh": 1,
+    "native/host.mts": 1,
+    "apps/cli": 745
+  },
+  "dependencyMetadata": {
+    "pnpm-lock.yaml": "ada33cdc09060dfdbaac6f3d6bf6a9f44e1b83a57c3cf5abb5c5ec561d7098f4",
+    "node_modules/.pnpm/lock.yaml": "b93f361f281833b773d3281ad99a637bd738c4ea73478fa47cff6c93431164dc",
+    "node_modules/.modules.yaml": "ab70b2415a72af6c73a93a4d760fffb1636e0d00d2ab09ccbffefad90da66c1f"
+  },
+  "pnpmEntryCount": 1112,
+  "workspaceLinkCount": 224,
+  "brokenWorkspaceLinks": [],
+  "externalWorkspaceLinks": [],
+  "services": {
+    "canvas-lab-web.service": {
+      "WorkingDirectory": "/home/sean/.local/share/canvas-lab/releases/unified-90ae2b8-war174-i7r1",
+      "FragmentPath": "/home/sean/.config/systemd/user/canvas-lab-web.service",
+      "DropInPaths": "/home/sean/.config/systemd/user/canvas-lab-web.service.d/90-d5-release.conf",
+      "MainPID": "73366",
+      "ActiveState": "active",
+      "NRestarts": "0",
+      "fileSha256": {
+        "/home/sean/.config/systemd/user/canvas-lab-web.service": "03e21cc730cf53c7f85a0e32d5139cdb891ef8d44a232bb99775328ff8da0095",
+        "/home/sean/.config/systemd/user/canvas-lab-web.service.d/90-d5-release.conf": "1a9daa087d1845f9f34051f4a89669f138c130131304dfb249aa653dc8ae1665"
+      }
+    },
+    "canvas-lab-siwc.service": {
+      "WorkingDirectory": "/home/sean/projects/canvas-lab-worktrees/war-159-i4e-v1-20261204/scripts/canvas-siwc",
+      "FragmentPath": "/home/sean/.config/systemd/user/canvas-lab-siwc.service",
+      "DropInPaths": "/home/sean/.config/systemd/user/canvas-lab-siwc.service.d/90-websocket.conf /home/sean/.config/systemd/user/canvas-lab-siwc.service.d/persistent-session.conf",
+      "MainPID": "418",
+      "ActiveState": "active",
+      "NRestarts": "0",
+      "fileSha256": {
+        "/home/sean/.config/systemd/user/canvas-lab-siwc.service": "216ef5e3779377a8809a8b9578f3c21a1d8cd984eb3961cebbdce898529b22ee",
+        "/home/sean/.config/systemd/user/canvas-lab-siwc.service.d/90-websocket.conf": "a601f0c668417d02f2e1d6967e1b5064763f5d3f1a1062d88018e3a89d07df33",
+        "/home/sean/.config/systemd/user/canvas-lab-siwc.service.d/persistent-session.conf": "d52f86684efa0fc6cc0cb99d95af4c1ea6124c44a4606497f438980039d77878"
+      }
+    },
+    "canvas-lab.target": {
+      "WorkingDirectory": "",
+      "FragmentPath": "/home/sean/.config/systemd/user/canvas-lab.target",
+      "DropInPaths": "",
+      "MainPID": "",
+      "ActiveState": "active",
+      "NRestarts": "",
+      "fileSha256": {
+        "/home/sean/.config/systemd/user/canvas-lab.target": "3d7d822e915cc93cbc08258a9c1efbe02b5622685a2d8676c3ac202bbdee53b5"
+      }
+    },
+    "localWorkflows": {
+      "path": "/home/sean/.config/canvas-lab/native/local-workflows.json",
+      "exists": true,
+      "sha256": "f330a505d909a14dc204023c6576679c756aad81ed99e632bf964ed9335fd339"
+    }
+  }
+}

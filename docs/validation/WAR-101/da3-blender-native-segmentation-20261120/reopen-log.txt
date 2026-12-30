@@ -1,0 +1,5 @@
+00:00.860  blend            | Read blend: "\\wsl.localhost\udev\home\sean\projects\canvas-lab\docs\validation\WAR-101\da3-blender-native-segmentation-20261120\DA3_visible_mesh_manual_parts_simplified_v2.blend"
+WAR101_REOPEN {"status": "REOPEN_PASS", "blenderVersion": "5.2.3 LTS", "blend": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-101\\da3-blender-native-segmentation-20261120\\DA3_visible_mesh_manual_parts_simplified_v2.blend", "originalVerts": 132307, "originalFaces": 257148, "camera": "CAM_DA3_GLTF_APPROX", "parts": {"near": {"exactTriangles": 5827, "simplifiedTriangles": 1456, "sameTransform": true, "editableMeshes": true}, "far": {"exactTriangles": 2425, "simplifiedTriangles": 605, "sameTransform": true, "editableMeshes": true}}, "sha256": "91e1b8f773523b6187f8f1ee99e1d684dd559963f726f1e5236d005643bbd1b1"}
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "9": {
+      "display_node": "9",
+      "node_id": "9",
+      "parent_node": null,
+      "real_node_id": "9"
+    }
+  },
+  "outputs": {
+    "9": {
+      "images": [
+        {
+          "filename": "1ee021376412_00001_.png",
+          "id": "adeb3b91-b33c-4816-ab6b-dcace2fc055a",
+          "metadata": {
+            "height": 576,
+            "kind": "image",
+            "width": 1024
+          },
+          "subfolder": "WAR96_010_LC2_P_96111931_20261119",
+          "type": "output"
+        }
+      ]
+    }
+  },
+  "prompt": [
+    15,
+    "ceae4509-cf5c-47f1-9344-f3cb20f36d63",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+          "device": "default",
+          "type": "qwen_image"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "QwenImage21Cache",
+        "inputs": {
+          "device": "auto",
+          "dtype": "default",
+          "model": [
+            "1",
+            0
+          ]
+        }
+      },
+      "5": {
+        "class_type": "TextEncodeQwenImage21",
+        "inputs": {
+          "clip": [
+            "2",
+            0
+          ],
+          "negative_prompt": "duplicate doors, back-wall door, doorway behind desk, same-wall table and door, second table, extra keys, no visible key, missing key, people, mannequin, character, prop crowding, cluttered entry, impossible scale, stylized 3D blocks, CAD, grey boxes, white model, flat-shaded surfaces, blueprints, labels, arrows, annotations, text, floor plan, bird's eye, split screen, collage, floating objects, fisheye, watermark",
+          "prompt": "One photorealistic cinematic wide interior photograph of a compact private office workstation, with NO people. View from a room corner at a mildly elevated three-quarter angle, showing ample visible tabletop, the room floor, both back and right walls, and a usable circulation path. One full-sized office desk sits a comfortable distance from the wall, one ergonomic office chair is correctly oriented to face the computer and pulled back enough to sit, and one low filing cabinet sits beside the right wall with space to walk between the desk and doorway. One open doorway on the right-side wall, with realistic ergonomic clearance for a person and a camera. On the desk are exactly ONE clearly distinguishable dark laptop computer (screen open), ONE clearly distinguishable black smartphone lying flat near the front-right corner, ONE thin dark pen near the front-left, and ONE closed blue paper file folder near the left edge. Keep the phone and folder separate and not under the laptop; they must be visible and individually movable in a later scene. Natural real-world furniture proportions, believable desktop scale, coherent lighting, spacious but compact room, ordinary realistic office materials and understated decor. Prioritize faithful visual separation of the phone, laptop, pen and folder, an unblocked route from the door, and functional chair facing. No duplicate phones, no spare laptops, no books in place of the folder, no second desk, no people, no text, no diagrams, no dollhouse or CGI mockup.",
+          "resolution": 1024,
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "6": {
+        "class_type": "EmptyLatentImage",
+        "inputs": {
+          "batch_size": 1,
+          "height": 576,
+          "width": 1024
+        }
+      },
+      "7": {
+        "class_type": "KSampler",
+        "inputs": {
+          "cfg": 1.0,
+          "denoise": 1.0,
+          "latent_image": [
+            "6",
+            0
+          ],
+          "model": [
+            "4",
+            0
+          ],
+          "negative": [
+            "5",
+            1
+          ],
+          "positive": [
+            "5",
+            0
+          ],
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "seed": 96111931,
+          "steps": 8
+        }
+      },
+      "8": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "7",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "9": {
+        "class_type": "SaveImage",
+        "inputs": {
+          "filename_prefix": "WAR96_010_LC2_P_96111931_20261119/1ee021376412",
+          "images": [
+            "8",
+            0
+          ]
+        }
+      }
+    },
+    {
+      "client_id": "war96-010-office-p-96111931-32e6651bd8944574bc79150048e3bf9f",
+      "create_time": 1795094444804
+    },
+    [
+      "9"
+    ]
+  ],
+  "status": {
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "ceae4509-cf5c-47f1-9344-f3cb20f36d63",
+          "timestamp": 1795094444878
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [],
+          "prompt_id": "ceae4509-cf5c-47f1-9344-f3cb20f36d63",
+          "timestamp": 1795094444906
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "ceae4509-cf5c-47f1-9344-f3cb20f36d63",
+          "timestamp": 1795094458437
+        }
+      ]
+    ],
+    "status_str": "success"
+  }
+}

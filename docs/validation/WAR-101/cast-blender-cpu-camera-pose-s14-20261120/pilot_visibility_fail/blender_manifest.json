@@ -1,0 +1,139 @@
+{
+  "blender": "5.2.3 LTS",
+  "render_engine": "CYCLES_CPU",
+  "camera": {
+    "W": 640,
+    "H": 480,
+    "Kpx": [
+      [
+        577.2952816868556,
+        0,
+        320.0
+      ],
+      [
+        0,
+        577.2952816868556,
+        240.0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "fov_x_deg": 58.0,
+    "lens_mm": 32.47285842895508,
+    "sensor_width_mm": 36.0,
+    "sensor_fit": "HORIZONTAL",
+    "shift_x": 0,
+    "shift_y": 0,
+    "matrix_world": [
+      [
+        0.9998182654380798,
+        -0.005133679136633873,
+        0.01836012303829193,
+        0.0
+      ],
+      [
+        0.01906433328986168,
+        0.2692328691482544,
+        -0.962886393070221,
+        -4.5
+      ],
+      [
+        7.995081818812366e-10,
+        0.9630614519119263,
+        0.269281804561615,
+        2.0799999237060547
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "near": 0.10000000149011612,
+    "coords": "Blender X right,Y depth,Z up; camera local -Z forward,+Y up; image v down",
+    "point_projection": [
+      {
+        "world": [
+          -0.3199999928474426,
+          0.3199999928474426,
+          0.5699999928474426
+        ],
+        "blender_u": 293.9486503601074,
+        "blender_v": 257.69232273101807
+      },
+      {
+        "world": [
+          -0.09000000357627869,
+          0.20000000298023224,
+          1.2999999523162842
+        ],
+        "blender_u": 319.9535369873047,
+        "blender_v": 177.28108406066895
+      },
+      {
+        "world": [
+          0.15000000596046448,
+          0.3499999940395355,
+          0.7799999713897705
+        ],
+        "blender_u": 347.8947067260742,
+        "blender_v": 233.89838218688965
+      },
+      {
+        "world": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "blender_u": 330.12157440185547,
+        "blender_v": 333.396577835083
+      }
+    ]
+  },
+  "chair_pose_gt": {
+    "x": -0.32,
+    "y": 0.32,
+    "z": 0,
+    "yaw_deg": 25.0,
+    "scale": 1.0
+  },
+  "root_names": [
+    "slats",
+    "panel",
+    "low"
+  ],
+  "compositor": "Emission material: red chair, blue table; white background",
+  "target_masks": "red-coded pixels from independent Blender CPU Cycles PNG, threshold by RGB",
+  "limitations": [
+    "synthetic physically modeled Blender meshes not photos",
+    "sRGB output anti-aliasing thresholds needed",
+    "single image absolute scale ambiguous",
+    "ground truth only by scene construction"
+  ],
+  "renders": [
+    {
+      "name": "ref_occluded_blender_cycles_cpu",
+      "occluded": true,
+      "alternate_camera": false,
+      "wall_seconds": 0.489
+    },
+    {
+      "name": "ref_clear_blender_cycles_cpu",
+      "occluded": false,
+      "alternate_camera": false,
+      "wall_seconds": 0.321
+    },
+    {
+      "name": "ref_side_blender_cycles_cpu",
+      "occluded": true,
+      "alternate_camera": true,
+      "wall_seconds": 0.328
+    }
+  ],
+  "blend": "S14_camera_mesh_gt.blend",
+  "wall_total_seconds": 1.296
+}

@@ -1,0 +1,20 @@
+subject_definitions:
+<Subject 1> is the woman in <Picture 1>, with short dark curly hair and a green cardigan.
+<Subject 2> is the man in <Picture 2>, with short dark hair and a navy jacket.
+
+summary:
+[reference generation] In a ten-second daytime forest clearing, <Subject 1> picks up a glowing stone that rises above her left palm and sends light along the ground to open flower buds; <Subject 2> approaches from her right and they look at the flowers together.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her identity, short dark curly hair, and green cardigan remain consistent throughout.
+<Subject 2> (appears in [Shot 1]): fully_preserved - his identity, short dark hair, and navy jacket remain consistent throughout.
+
+detailed_description:
+A realistic magical scene unfolds in a daylight forest clearing, with soft sunlight falling across the ground and closed flower buds. One continuous wide shot keeps both people, the woman's hands, and the nearby flowers visible. Preserve the established left-to-right arrangement as the man approaches from the right.
+[Shot 1] At the start, <Subject 1>, the woman with short dark curly hair and a green cardigan, stands on the left; <Subject 2>, the man with short dark hair and a navy jacket, stands several steps away on the right. A small glowing stone lies on the ground by her feet. She notices its light, bends down, picks it up, and places it on her open left palm, keeping her right hand free. Around 00:03.000, the stone rises from her palm and hovers just above it. Only after it rises, its light spreads outward along the ground, reaching the nearby closed buds. The buds open one after another along the path of light. Around 00:06.000, the man walks in from the right toward the woman, staying on her right. She extends her right hand and points toward the opening flowers. By the end, they stand side by side, woman on the left and man on the right, both looking at the flowers. The same stone remains suspended above her open left palm through 00:10.000. Their faces, hair, clothing, and identities remain stable; the stone does not move to either person's other hand.
+
+overall_soundscape:
+Soft daytime forest ambience, light leaves rustling, and gentle footsteps accompany a faint shimmering sound as the stone rises and the light reaches the flowers. No dialogue or vocalizations.
+
+non_diegetic_music:
+A delicate, slow instrumental texture of soft bell tones and sustained strings rises gently with the spreading light, without vocals.

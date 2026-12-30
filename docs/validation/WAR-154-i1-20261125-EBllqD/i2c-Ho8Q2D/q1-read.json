@@ -1,0 +1,17 @@
+{
+  "status": "FOUND",
+  "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+  "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db",
+  "line_start": 7,
+  "line_end": 32,
+  "text": "只解决同一用户不同页面的旧快照覆盖风险，不做实时多窗口同步、自动合并、协作锁或多人协作。主要工作是：新旧客户端存储隔离、原子版本控制、viewport 与内容隔离、Agent 定向和写入成功回执。\n\n实施前依据：阶段 A 报告 `docs/validation/WAR-98/stage-a-persistence-safety-20261120.md`，冻结 178 节点/83 连线、118 图片 storageKey、v1 JSON SHA-256 `123420e1293d144685adc95b5dff7f1e8689055509f89205761e914b5bd49eeb`；阶段 A Git `c827733288d09ab188365f969640101cd3c42459`。\n\n用户确认测试数据可重建，仍未修改 WAR-96 原始数据、正式 Chrome profile 或旧窗口，不运行 GPU/Qwen/DA3/H3。\n\n## 2. 实现与安全边界\n\n| 修改点 | 行为 |\n| --- | --- |\n| `web/src/lib/canvas-persistence-v2.ts` | 新键 `infinite-canvas:canvas_store_v2`，共享 `infinite-canvas/app_state`；原键 v1 保留 |\n| 首次读取 | v2 缺失时，在同一 IndexedDB readwrite 事务中读取 v1、检查项目集合格式、原子复制为 v2，初始 `storageRevision=1`；之后只读写 v2 |\n| 保存 | 对**整个 projects+deletedProjects 集合**使用存储层 `storageRevision`，单个 IndexedDB readwrite 事务 `get → compare → put`；过期时拒绝提交 |\n| `use-canvas-store.ts` | 400ms 防抖、串行队列、显式 flush；写入失败设置错误状态，停止后续旧快照提交；不允许无保护 localStorage 降级 |\n| `project.tsx` | viewport 独立保存为浏览器 localStorage 中的 `infinite-canvas:viewport_v2:<projectId>`；仅平移/缩放不写回整个项目 |\n| Canvas Agent | 会话 SSE 请求附带由服务端目标快照确认的 `targetClientId + expectedProjectId`；页面执行前再次核验；操作前 flush+确认最新版本；内容操作显式 commit 并等待 IndexedDB 成功后才回执 `persistedRevision` |\n\n这里的 `storageRevision` 是存储集合修订号，**不是**已有 Agent 对话 `conversationState.revision`。不同项目的同时写入也会冲突，这是刻意接受的单用户最小设计。\n\n### 自动迁移的边界\n\n一次性迁移从**当时该 Origin 的 v1 存储**读取，不会独立证明 v1 一定是曾经的 178 节点版本。阶段 A 的 178 快照备份仍在 Eric，可用于必要时恢复；正式上线前应再只读检查当前 v1，不能将隔离测试等同于正式迁移。新 v2 生成后旧版 JS 对 v1 的写入不再影响 v2，但旧版客户端新操作不会自动合入 v2。\n\n### 失败时行为\n\n版本不一致时不合并、不写库，页面显示明确错误提示；Agent 返回工具错误，不返回虚假的保存成功。当前版本**没有跨刷新保存冲突草稿**：未保存的内存更改不应直接刷新丢弃；需要人工处理冲突后再刷新。此限制符合本轮最小保护而非多版本编辑系统。\n",
+  "next_line": 33,
+  "total_lines": 101,
+  "generation_bound": true,
+  "snapshot_generation": null,
+  "source_id": "ecb39b24900b06aaea873681",
+  "scope": "docs",
+  "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+  "head": "78f16a627c9f4d63c6bfad59e8b10b1da915a823",
+  "source_status": "tracked_clean"
+}

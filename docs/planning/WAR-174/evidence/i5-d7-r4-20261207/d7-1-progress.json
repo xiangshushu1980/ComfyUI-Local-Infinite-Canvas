@@ -1,0 +1,111 @@
+{
+  "tasks": [
+    {
+      "key": "T0",
+      "status": "failed",
+      "budget": {
+        "maxAttempts": 2,
+        "usedAttempts": 2,
+        "remainingAttempts": 0,
+        "maxStepsPerAttempt": 24
+      }
+    },
+    {
+      "key": "T1-1",
+      "status": "waiting",
+      "budget": {
+        "maxAttempts": 2,
+        "usedAttempts": 0,
+        "remainingAttempts": 2,
+        "maxStepsPerAttempt": 24
+      }
+    },
+    {
+      "key": "T2",
+      "status": "waiting",
+      "budget": {
+        "maxAttempts": 2,
+        "usedAttempts": 0,
+        "remainingAttempts": 2,
+        "maxStepsPerAttempt": 24
+      }
+    },
+    {
+      "key": "T4",
+      "status": "waiting",
+      "budget": {
+        "maxAttempts": 2,
+        "usedAttempts": 0,
+        "remainingAttempts": 2,
+        "maxStepsPerAttempt": 24
+      }
+    }
+  ],
+  "run": {
+    "status": "failed",
+    "activity": "执行失败，请查看原因",
+    "error": "STAGE_DELIVERY_MISSING",
+    "runId": "57a1a454-68d1-49ba-ba6a-2020972ede1b",
+    "usage": {
+      "inputTokens": 11035,
+      "outputTokens": 105,
+      "totalTokens": 11140,
+      "cacheReadTokens": 5248,
+      "reasoningTokens": 0,
+      "contextTokens": 5662,
+      "steps": [
+        {
+          "inputTokens": 5456,
+          "outputTokens": 22,
+          "totalTokens": 5478,
+          "cacheReadTokens": 0,
+          "cacheReported": true,
+          "reasoningTokens": 0,
+          "toolsCalled": [
+            "stage_directory"
+          ],
+          "request": {
+            "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "13d773c20b41cdb3462926cf911b6c0a39844e3f0a7b4d4c99a97949d2c4c896",
+              "d22e8bfd279ab1f9d3da93e8b52bf7e4ac0856f9c6dbcb3dcd6ecfd6e5add138"
+            ]
+          }
+        },
+        {
+          "inputTokens": 5579,
+          "outputTokens": 83,
+          "totalTokens": 5662,
+          "cacheReadTokens": 5248,
+          "cacheReported": true,
+          "reasoningTokens": 0,
+          "toolsCalled": [],
+          "request": {
+            "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "13d773c20b41cdb3462926cf911b6c0a39844e3f0a7b4d4c99a97949d2c4c896",
+              "d22e8bfd279ab1f9d3da93e8b52bf7e4ac0856f9c6dbcb3dcd6ecfd6e5add138",
+              "5d17e7aa427337f0c80f98ca3120aff8dcc089cb8c5fce927b7a2caaa6ceab0c",
+              "027130cde7866ebcffafdde1aa25a6a041476479c4a5f1c72116997f77a9ac85"
+            ]
+          }
+        }
+      ]
+    },
+    "stageBudget": {
+      "maxSteps": 24,
+      "started": 2,
+      "completed": 2,
+      "batches": 0,
+      "knownInputTokens": 11035,
+      "knownOutputTokens": 105,
+      "unknownUsageSteps": 0
+    }
+  },
+  "fault": null,
+  "elapsedMs": 12037
+}

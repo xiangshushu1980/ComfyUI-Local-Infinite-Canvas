@@ -1,0 +1,190 @@
+{
+  "prompt": [
+    2,
+    "7c5bd39e-2280-4472-ab23-2ec30565f373",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+          "type": "qwen_image",
+          "device": "default"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "QwenImage21Cache",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "device": "auto",
+          "dtype": "default"
+        }
+      },
+      "5": {
+        "class_type": "TextEncodeQwenImage21",
+        "inputs": {
+          "clip": [
+            "2",
+            0
+          ],
+          "prompt": "Keep exactly the same camera and room geometry. Move the entire square dining table with its blue saucer and exactly two facing chairs together toward the open interior floor on the left of this image, away from the window wall, leaving a clearly visible uninterrupted strip of floor behind the window-side chair and enough space to pull it back. Do not add chairs or change their style. Remove all old furniture silhouettes and shadows at the former location, reconstruct floor and wall naturally. Preserve door, window, lighting, wall and floor perspective.",
+          "negative_prompt": "changed camera, changed room geometry, duplicate objects, ghost outlines, warped frame, new door, people, watermark",
+          "resolution": 1024,
+          "vae": [
+            "3",
+            0
+          ],
+          "images.image_1": [
+            "ref_0",
+            0
+          ]
+        }
+      },
+      "6": {
+        "class_type": "EmptyLatentImage",
+        "inputs": {
+          "width": 1200,
+          "height": 960,
+          "batch_size": 1
+        }
+      },
+      "7": {
+        "class_type": "KSampler",
+        "inputs": {
+          "model": [
+            "4",
+            0
+          ],
+          "positive": [
+            "5",
+            0
+          ],
+          "negative": [
+            "5",
+            1
+          ],
+          "latent_image": [
+            "6",
+            0
+          ],
+          "seed": 421126,
+          "steps": 8,
+          "cfg": 1.0,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "denoise": 1.0
+        }
+      },
+      "8": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "7",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "9": {
+        "class_type": "SaveImage",
+        "inputs": {
+          "images": [
+            "8",
+            0
+          ],
+          "filename_prefix": "WAR-186/r2f/D2"
+        }
+      },
+      "ref_0": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "WAR-186/r2f/cutout (1).png"
+        }
+      }
+    },
+    {
+      "client_id": "40f8c978-58b3-4308-b170-c9d6c4e81980",
+      "create_time": 1797081584764
+    },
+    [
+      "9"
+    ]
+  ],
+  "outputs": {
+    "9": {
+      "images": [
+        {
+          "filename": "D2_00001_.png",
+          "subfolder": "WAR-186/r2f",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 1200,
+            "height": 960
+          },
+          "id": "97946268-a07d-4cb8-9cf5-e3ed24b3b8a2"
+        }
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "7c5bd39e-2280-4472-ab23-2ec30565f373",
+          "timestamp": 1797081584765
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6"
+          ],
+          "prompt_id": "7c5bd39e-2280-4472-ab23-2ec30565f373",
+          "timestamp": 1797081584775
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "7c5bd39e-2280-4472-ab23-2ec30565f373",
+          "timestamp": 1797081589672
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "9": {
+      "node_id": "9",
+      "display_node": "9",
+      "parent_node": null,
+      "real_node_id": "9"
+    }
+  }
+}

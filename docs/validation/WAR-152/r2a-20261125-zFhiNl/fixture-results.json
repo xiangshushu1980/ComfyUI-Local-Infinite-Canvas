@@ -1,0 +1,972 @@
+{
+  "temp": "/tmp/war152-r2a-q6ndhiv2",
+  "steps": [
+    {
+      "label": "base",
+      "roots": 1,
+      "rows": 2,
+      "unique": 2,
+      "content_added": 2,
+      "content_removed": 0,
+      "scan_ms": 10.44,
+      "update_ms": 208.01,
+      "update_log": "Creating collection 'fixture'...\nCollection: /tmp/war152-r2a-q6ndhiv2/corpus (**/*.md)\n\nIndexed: 2 new, 0 updated, 0 unchanged, 0 removed\n\nRun 'qmd embed' to update embeddings (2 unique hashes need vectors)\n✓ Collection 'fixture' created successfully\n",
+      "resolution": "FOUND",
+      "queries": {
+        "WAR152R2ABASE": [
+          {
+            "file": "qmd://fixture/5dd3ee6f7cf241135834a7dd45bb5e2d2e9e50757bbb9d698c11c46002d116ad.md",
+            "sources": [
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+                "path": "docs/scene.md",
+                "status": "tracked_clean",
+                "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+                "branch": "refs/heads/main"
+              }
+            ]
+          }
+        ],
+        "WAR152R2ASHARED": [
+          {
+            "file": "qmd://fixture/ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23.md",
+            "sources": [
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+                "path": "docs/shared.md",
+                "status": "tracked_clean",
+                "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+                "branch": "refs/heads/main"
+              }
+            ]
+          }
+        ],
+        "WAR152R2ANEW": [],
+        "WAR152R2AEDIT": [],
+        "WAR152R2ADIRTY": [],
+        "WAR152R2AIGNORED": []
+      },
+      "errors": []
+    },
+    {
+      "label": "worktree_added",
+      "roots": 2,
+      "rows": 4,
+      "unique": 2,
+      "content_added": 0,
+      "content_removed": 0,
+      "scan_ms": 20.7,
+      "update_ms": 149.2,
+      "update_log": "Updating 1 collection(s)...\n\n[1/1] fixture (**/*.md)\nCollection: /tmp/war152-r2a-q6ndhiv2/corpus (**/*.md)\n\nIndexed: 0 new, 0 updated, 2 unchanged, 0 removed\n\n✓ All collections updated.\n\nRun 'qmd embed' to update embeddings (2 unique hashes need vectors)\n",
+      "resolution": "FOUND",
+      "queries": {
+        "WAR152R2ABASE": [
+          {
+            "file": "qmd://fixture/5dd3ee6f7cf241135834a7dd45bb5e2d2e9e50757bbb9d698c11c46002d116ad.md",
+            "sources": [
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+                "path": "docs/scene.md",
+                "status": "tracked_clean",
+                "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+                "branch": "refs/heads/main"
+              },
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+                "path": "docs/scene.md",
+                "status": "tracked_clean",
+                "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+                "branch": "refs/heads/agent-test"
+              }
+            ]
+          }
+        ],
+        "WAR152R2ASHARED": [
+          {
+            "file": "qmd://fixture/ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23.md",
+            "sources": [
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+                "path": "docs/shared.md",
+                "status": "tracked_clean",
+                "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+                "branch": "refs/heads/main"
+              },
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+                "path": "docs/shared.md",
+                "status": "tracked_clean",
+                "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+                "branch": "refs/heads/agent-test"
+              }
+            ]
+          }
+        ],
+        "WAR152R2ANEW": [],
+        "WAR152R2AEDIT": [],
+        "WAR152R2ADIRTY": [],
+        "WAR152R2AIGNORED": []
+      },
+      "errors": []
+    },
+    {
+      "label": "dirty_and_untracked",
+      "roots": 2,
+      "rows": 6,
+      "unique": 4,
+      "content_added": 2,
+      "content_removed": 0,
+      "scan_ms": 21.53,
+      "update_ms": 145.88,
+      "update_log": "Updating 1 collection(s)...\n\n[1/1] fixture (**/*.md)\nCollection: /tmp/war152-r2a-q6ndhiv2/corpus (**/*.md)\n\nIndexed: 2 new, 0 updated, 2 unchanged, 0 removed\n\n✓ All collections updated.\n\nRun 'qmd embed' to update embeddings (4 unique hashes need vectors)\n",
+      "resolution": "AMBIGUOUS",
+      "queries": {
+        "WAR152R2ABASE": [
+          {
+            "file": "qmd://fixture/5dd3ee6f7cf241135834a7dd45bb5e2d2e9e50757bbb9d698c11c46002d116ad.md",
+            "sources": [
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+                "path": "docs/scene.md",
+                "status": "tracked_clean",
+                "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+                "branch": "refs/heads/main"
+              }
+            ]
+          }
+        ],
+        "WAR152R2ASHARED": [
+          {
+            "file": "qmd://fixture/ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23.md",
+            "sources": [
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+                "path": "docs/shared.md",
+                "status": "tracked_clean",
+                "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+                "branch": "refs/heads/main"
+              },
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+                "path": "docs/shared.md",
+                "status": "tracked_clean",
+                "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+                "branch": "refs/heads/agent-test"
+              }
+            ]
+          }
+        ],
+        "WAR152R2ANEW": [
+          {
+            "file": "qmd://fixture/2b3204a68929959cfa69df0eebca63c38ef3459a763e21dd536dfbbafa213da0.md",
+            "sources": [
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+                "path": "docs/new.md",
+                "status": "untracked",
+                "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+                "branch": "refs/heads/agent-test"
+              }
+            ]
+          }
+        ],
+        "WAR152R2AEDIT": [
+          {
+            "file": "qmd://fixture/52e5c73cf9c77ecb1114b1c05cf45361279fdbf4f0a20f5a874d8133d5e9adc8.md",
+            "sources": [
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+                "path": "docs/scene.md",
+                "status": "tracked_modified",
+                "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+                "branch": "refs/heads/agent-test"
+              }
+            ]
+          }
+        ],
+        "WAR152R2ADIRTY": [],
+        "WAR152R2AIGNORED": []
+      },
+      "errors": []
+    },
+    {
+      "label": "rename",
+      "roots": 2,
+      "rows": 6,
+      "unique": 4,
+      "content_added": 0,
+      "content_removed": 0,
+      "scan_ms": 20.88,
+      "update_ms": 144.23,
+      "update_log": "Updating 1 collection(s)...\n\n[1/1] fixture (**/*.md)\nCollection: /tmp/war152-r2a-q6ndhiv2/corpus (**/*.md)\n\nIndexed: 0 new, 0 updated, 4 unchanged, 0 removed\n\n✓ All collections updated.\n\nRun 'qmd embed' to update embeddings (4 unique hashes need vectors)\n",
+      "resolution": "AMBIGUOUS",
+      "queries": {
+        "WAR152R2ABASE": [
+          {
+            "file": "qmd://fixture/5dd3ee6f7cf241135834a7dd45bb5e2d2e9e50757bbb9d698c11c46002d116ad.md",
+            "sources": [
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+                "path": "docs/scene.md",
+                "status": "tracked_clean",
+                "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+                "branch": "refs/heads/main"
+              }
+            ]
+          }
+        ],
+        "WAR152R2ASHARED": [
+          {
+            "file": "qmd://fixture/ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23.md",
+            "sources": [
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+                "path": "docs/shared.md",
+                "status": "tracked_clean",
+                "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+                "branch": "refs/heads/main"
+              },
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+                "path": "docs/shared.md",
+                "status": "tracked_clean",
+                "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+                "branch": "refs/heads/agent-test"
+              }
+            ]
+          }
+        ],
+        "WAR152R2ANEW": [
+          {
+            "file": "qmd://fixture/2b3204a68929959cfa69df0eebca63c38ef3459a763e21dd536dfbbafa213da0.md",
+            "sources": [
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+                "path": "docs/renamed.md",
+                "status": "untracked",
+                "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+                "branch": "refs/heads/agent-test"
+              }
+            ]
+          }
+        ],
+        "WAR152R2AEDIT": [
+          {
+            "file": "qmd://fixture/52e5c73cf9c77ecb1114b1c05cf45361279fdbf4f0a20f5a874d8133d5e9adc8.md",
+            "sources": [
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+                "path": "docs/scene.md",
+                "status": "tracked_modified",
+                "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+                "branch": "refs/heads/agent-test"
+              }
+            ]
+          }
+        ],
+        "WAR152R2ADIRTY": [],
+        "WAR152R2AIGNORED": []
+      },
+      "errors": []
+    },
+    {
+      "label": "commit",
+      "roots": 2,
+      "rows": 6,
+      "unique": 4,
+      "content_added": 0,
+      "content_removed": 0,
+      "scan_ms": 20.19,
+      "update_ms": 140.39,
+      "update_log": "Updating 1 collection(s)...\n\n[1/1] fixture (**/*.md)\nCollection: /tmp/war152-r2a-q6ndhiv2/corpus (**/*.md)\n\nIndexed: 0 new, 0 updated, 4 unchanged, 0 removed\n\n✓ All collections updated.\n\nRun 'qmd embed' to update embeddings (4 unique hashes need vectors)\n",
+      "resolution": "AMBIGUOUS",
+      "queries": {
+        "WAR152R2ABASE": [
+          {
+            "file": "qmd://fixture/5dd3ee6f7cf241135834a7dd45bb5e2d2e9e50757bbb9d698c11c46002d116ad.md",
+            "sources": [
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+                "path": "docs/scene.md",
+                "status": "tracked_clean",
+                "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+                "branch": "refs/heads/main"
+              }
+            ]
+          }
+        ],
+        "WAR152R2ASHARED": [
+          {
+            "file": "qmd://fixture/ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23.md",
+            "sources": [
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+                "path": "docs/shared.md",
+                "status": "tracked_clean",
+                "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+                "branch": "refs/heads/main"
+              },
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+                "path": "docs/shared.md",
+                "status": "tracked_clean",
+                "head": "62b42f3740255eea227e01880fcb65c1541eb15f",
+                "branch": "refs/heads/agent-test"
+              }
+            ]
+          }
+        ],
+        "WAR152R2ANEW": [
+          {
+            "file": "qmd://fixture/2b3204a68929959cfa69df0eebca63c38ef3459a763e21dd536dfbbafa213da0.md",
+            "sources": [
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+                "path": "docs/renamed.md",
+                "status": "tracked_clean",
+                "head": "62b42f3740255eea227e01880fcb65c1541eb15f",
+                "branch": "refs/heads/agent-test"
+              }
+            ]
+          }
+        ],
+        "WAR152R2AEDIT": [
+          {
+            "file": "qmd://fixture/52e5c73cf9c77ecb1114b1c05cf45361279fdbf4f0a20f5a874d8133d5e9adc8.md",
+            "sources": [
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+                "path": "docs/scene.md",
+                "status": "tracked_clean",
+                "head": "62b42f3740255eea227e01880fcb65c1541eb15f",
+                "branch": "refs/heads/agent-test"
+              }
+            ]
+          }
+        ],
+        "WAR152R2ADIRTY": [],
+        "WAR152R2AIGNORED": []
+      },
+      "errors": []
+    },
+    {
+      "label": "worktree_removed",
+      "roots": 1,
+      "rows": 2,
+      "unique": 2,
+      "content_added": 0,
+      "content_removed": 2,
+      "scan_ms": 10.65,
+      "update_ms": 145.09,
+      "update_log": "Updating 1 collection(s)...\n\n[1/1] fixture (**/*.md)\nCollection: /tmp/war152-r2a-q6ndhiv2/corpus (**/*.md)\n\nIndexed: 0 new, 0 updated, 2 unchanged, 2 removed\n\n✓ All collections updated.\n\nRun 'qmd embed' to update embeddings (2 unique hashes need vectors)\n",
+      "resolution": "FOUND",
+      "queries": {
+        "WAR152R2ABASE": [
+          {
+            "file": "qmd://fixture/5dd3ee6f7cf241135834a7dd45bb5e2d2e9e50757bbb9d698c11c46002d116ad.md",
+            "sources": [
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+                "path": "docs/scene.md",
+                "status": "tracked_clean",
+                "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+                "branch": "refs/heads/main"
+              }
+            ]
+          }
+        ],
+        "WAR152R2ASHARED": [
+          {
+            "file": "qmd://fixture/ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23.md",
+            "sources": [
+              {
+                "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+                "path": "docs/shared.md",
+                "status": "tracked_clean",
+                "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+                "branch": "refs/heads/main"
+              }
+            ]
+          }
+        ],
+        "WAR152R2ANEW": [],
+        "WAR152R2AEDIT": [],
+        "WAR152R2ADIRTY": [],
+        "WAR152R2AIGNORED": []
+      },
+      "errors": []
+    }
+  ],
+  "states": {
+    "base": {
+      "rows": [
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+          "branch": "refs/heads/main",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/scene.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "bytes": 22152,
+          "sha256": "5dd3ee6f7cf241135834a7dd45bb5e2d2e9e50757bbb9d698c11c46002d116ad"
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+          "branch": "refs/heads/main",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/shared.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "bytes": 18,
+          "sha256": "ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23"
+        }
+      ],
+      "groups": {
+        "5dd3ee6f7cf241135834a7dd45bb5e2d2e9e50757bbb9d698c11c46002d116ad": [
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+            "path": "docs/scene.md",
+            "status": "tracked_clean",
+            "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+            "branch": "refs/heads/main"
+          }
+        ],
+        "ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23": [
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+            "path": "docs/shared.md",
+            "status": "tracked_clean",
+            "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+            "branch": "refs/heads/main"
+          }
+        ]
+      },
+      "roots": [
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "branch": "refs/heads/main",
+          "missing_tracked_markdown": []
+        }
+      ]
+    },
+    "worktree_added": {
+      "rows": [
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+          "branch": "refs/heads/main",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/scene.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "bytes": 22152,
+          "sha256": "5dd3ee6f7cf241135834a7dd45bb5e2d2e9e50757bbb9d698c11c46002d116ad"
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+          "branch": "refs/heads/main",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/shared.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "bytes": 18,
+          "sha256": "ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23"
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+          "branch": "refs/heads/agent-test",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/scene.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "bytes": 22152,
+          "sha256": "5dd3ee6f7cf241135834a7dd45bb5e2d2e9e50757bbb9d698c11c46002d116ad"
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+          "branch": "refs/heads/agent-test",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/shared.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "bytes": 18,
+          "sha256": "ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23"
+        }
+      ],
+      "groups": {
+        "5dd3ee6f7cf241135834a7dd45bb5e2d2e9e50757bbb9d698c11c46002d116ad": [
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+            "path": "docs/scene.md",
+            "status": "tracked_clean",
+            "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+            "branch": "refs/heads/main"
+          },
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+            "path": "docs/scene.md",
+            "status": "tracked_clean",
+            "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+            "branch": "refs/heads/agent-test"
+          }
+        ],
+        "ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23": [
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+            "path": "docs/shared.md",
+            "status": "tracked_clean",
+            "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+            "branch": "refs/heads/main"
+          },
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+            "path": "docs/shared.md",
+            "status": "tracked_clean",
+            "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+            "branch": "refs/heads/agent-test"
+          }
+        ]
+      },
+      "roots": [
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "branch": "refs/heads/main",
+          "missing_tracked_markdown": []
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "branch": "refs/heads/agent-test",
+          "missing_tracked_markdown": []
+        }
+      ]
+    },
+    "dirty_and_untracked": {
+      "rows": [
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+          "branch": "refs/heads/main",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/scene.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "bytes": 22152,
+          "sha256": "5dd3ee6f7cf241135834a7dd45bb5e2d2e9e50757bbb9d698c11c46002d116ad"
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+          "branch": "refs/heads/main",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/shared.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "bytes": 18,
+          "sha256": "ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23"
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+          "branch": "refs/heads/agent-test",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/scene.md",
+          "status": "tracked_modified",
+          "staged": false,
+          "bytes": 22152,
+          "sha256": "52e5c73cf9c77ecb1114b1c05cf45361279fdbf4f0a20f5a874d8133d5e9adc8"
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+          "branch": "refs/heads/agent-test",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/new.md",
+          "status": "untracked",
+          "staged": false,
+          "bytes": 15,
+          "sha256": "2b3204a68929959cfa69df0eebca63c38ef3459a763e21dd536dfbbafa213da0"
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+          "branch": "refs/heads/agent-test",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/shared.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "bytes": 18,
+          "sha256": "ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23"
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+          "branch": "refs/heads/agent-test",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/ignored.md",
+          "status": "ignored",
+          "staged": false,
+          "bytes": 19
+        }
+      ],
+      "groups": {
+        "5dd3ee6f7cf241135834a7dd45bb5e2d2e9e50757bbb9d698c11c46002d116ad": [
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+            "path": "docs/scene.md",
+            "status": "tracked_clean",
+            "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+            "branch": "refs/heads/main"
+          }
+        ],
+        "ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23": [
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+            "path": "docs/shared.md",
+            "status": "tracked_clean",
+            "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+            "branch": "refs/heads/main"
+          },
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+            "path": "docs/shared.md",
+            "status": "tracked_clean",
+            "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+            "branch": "refs/heads/agent-test"
+          }
+        ],
+        "52e5c73cf9c77ecb1114b1c05cf45361279fdbf4f0a20f5a874d8133d5e9adc8": [
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+            "path": "docs/scene.md",
+            "status": "tracked_modified",
+            "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+            "branch": "refs/heads/agent-test"
+          }
+        ],
+        "2b3204a68929959cfa69df0eebca63c38ef3459a763e21dd536dfbbafa213da0": [
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+            "path": "docs/new.md",
+            "status": "untracked",
+            "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+            "branch": "refs/heads/agent-test"
+          }
+        ]
+      },
+      "roots": [
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "branch": "refs/heads/main",
+          "missing_tracked_markdown": []
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "branch": "refs/heads/agent-test",
+          "missing_tracked_markdown": []
+        }
+      ]
+    },
+    "rename": {
+      "rows": [
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+          "branch": "refs/heads/main",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/scene.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "bytes": 22152,
+          "sha256": "5dd3ee6f7cf241135834a7dd45bb5e2d2e9e50757bbb9d698c11c46002d116ad"
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+          "branch": "refs/heads/main",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/shared.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "bytes": 18,
+          "sha256": "ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23"
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+          "branch": "refs/heads/agent-test",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/scene.md",
+          "status": "tracked_modified",
+          "staged": false,
+          "bytes": 22152,
+          "sha256": "52e5c73cf9c77ecb1114b1c05cf45361279fdbf4f0a20f5a874d8133d5e9adc8"
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+          "branch": "refs/heads/agent-test",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/renamed.md",
+          "status": "untracked",
+          "staged": false,
+          "bytes": 15,
+          "sha256": "2b3204a68929959cfa69df0eebca63c38ef3459a763e21dd536dfbbafa213da0"
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+          "branch": "refs/heads/agent-test",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/shared.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "bytes": 18,
+          "sha256": "ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23"
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+          "branch": "refs/heads/agent-test",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/ignored.md",
+          "status": "ignored",
+          "staged": false,
+          "bytes": 19
+        }
+      ],
+      "groups": {
+        "5dd3ee6f7cf241135834a7dd45bb5e2d2e9e50757bbb9d698c11c46002d116ad": [
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+            "path": "docs/scene.md",
+            "status": "tracked_clean",
+            "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+            "branch": "refs/heads/main"
+          }
+        ],
+        "ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23": [
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+            "path": "docs/shared.md",
+            "status": "tracked_clean",
+            "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+            "branch": "refs/heads/main"
+          },
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+            "path": "docs/shared.md",
+            "status": "tracked_clean",
+            "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+            "branch": "refs/heads/agent-test"
+          }
+        ],
+        "52e5c73cf9c77ecb1114b1c05cf45361279fdbf4f0a20f5a874d8133d5e9adc8": [
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+            "path": "docs/scene.md",
+            "status": "tracked_modified",
+            "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+            "branch": "refs/heads/agent-test"
+          }
+        ],
+        "2b3204a68929959cfa69df0eebca63c38ef3459a763e21dd536dfbbafa213da0": [
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+            "path": "docs/renamed.md",
+            "status": "untracked",
+            "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+            "branch": "refs/heads/agent-test"
+          }
+        ]
+      },
+      "roots": [
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "branch": "refs/heads/main",
+          "missing_tracked_markdown": []
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "branch": "refs/heads/agent-test",
+          "missing_tracked_markdown": []
+        }
+      ]
+    },
+    "commit": {
+      "rows": [
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+          "branch": "refs/heads/main",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/scene.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "bytes": 22152,
+          "sha256": "5dd3ee6f7cf241135834a7dd45bb5e2d2e9e50757bbb9d698c11c46002d116ad"
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+          "branch": "refs/heads/main",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/shared.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "bytes": 18,
+          "sha256": "ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23"
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+          "branch": "refs/heads/agent-test",
+          "head": "62b42f3740255eea227e01880fcb65c1541eb15f",
+          "path": "docs/scene.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "bytes": 22152,
+          "sha256": "52e5c73cf9c77ecb1114b1c05cf45361279fdbf4f0a20f5a874d8133d5e9adc8"
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+          "branch": "refs/heads/agent-test",
+          "head": "62b42f3740255eea227e01880fcb65c1541eb15f",
+          "path": "docs/renamed.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "bytes": 15,
+          "sha256": "2b3204a68929959cfa69df0eebca63c38ef3459a763e21dd536dfbbafa213da0"
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+          "branch": "refs/heads/agent-test",
+          "head": "62b42f3740255eea227e01880fcb65c1541eb15f",
+          "path": "docs/shared.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "bytes": 18,
+          "sha256": "ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23"
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+          "branch": "refs/heads/agent-test",
+          "head": "62b42f3740255eea227e01880fcb65c1541eb15f",
+          "path": "docs/ignored.md",
+          "status": "ignored",
+          "staged": false,
+          "bytes": 19
+        }
+      ],
+      "groups": {
+        "5dd3ee6f7cf241135834a7dd45bb5e2d2e9e50757bbb9d698c11c46002d116ad": [
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+            "path": "docs/scene.md",
+            "status": "tracked_clean",
+            "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+            "branch": "refs/heads/main"
+          }
+        ],
+        "ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23": [
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+            "path": "docs/shared.md",
+            "status": "tracked_clean",
+            "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+            "branch": "refs/heads/main"
+          },
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+            "path": "docs/shared.md",
+            "status": "tracked_clean",
+            "head": "62b42f3740255eea227e01880fcb65c1541eb15f",
+            "branch": "refs/heads/agent-test"
+          }
+        ],
+        "52e5c73cf9c77ecb1114b1c05cf45361279fdbf4f0a20f5a874d8133d5e9adc8": [
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+            "path": "docs/scene.md",
+            "status": "tracked_clean",
+            "head": "62b42f3740255eea227e01880fcb65c1541eb15f",
+            "branch": "refs/heads/agent-test"
+          }
+        ],
+        "2b3204a68929959cfa69df0eebca63c38ef3459a763e21dd536dfbbafa213da0": [
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+            "path": "docs/renamed.md",
+            "status": "tracked_clean",
+            "head": "62b42f3740255eea227e01880fcb65c1541eb15f",
+            "branch": "refs/heads/agent-test"
+          }
+        ]
+      },
+      "roots": [
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "branch": "refs/heads/main",
+          "missing_tracked_markdown": []
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/agent-worktree",
+          "head": "62b42f3740255eea227e01880fcb65c1541eb15f",
+          "branch": "refs/heads/agent-test",
+          "missing_tracked_markdown": []
+        }
+      ]
+    },
+    "worktree_removed": {
+      "rows": [
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+          "branch": "refs/heads/main",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/scene.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "bytes": 22152,
+          "sha256": "5dd3ee6f7cf241135834a7dd45bb5e2d2e9e50757bbb9d698c11c46002d116ad"
+        },
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+          "branch": "refs/heads/main",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "path": "docs/shared.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "bytes": 18,
+          "sha256": "ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23"
+        }
+      ],
+      "groups": {
+        "5dd3ee6f7cf241135834a7dd45bb5e2d2e9e50757bbb9d698c11c46002d116ad": [
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+            "path": "docs/scene.md",
+            "status": "tracked_clean",
+            "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+            "branch": "refs/heads/main"
+          }
+        ],
+        "ab51f72aa9b4113e26bf056054500ddef6e3c83b43179f8175b0f1e0e7204d23": [
+          {
+            "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+            "path": "docs/shared.md",
+            "status": "tracked_clean",
+            "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+            "branch": "refs/heads/main"
+          }
+        ]
+      },
+      "roots": [
+        {
+          "root": "/tmp/war152-r2a-q6ndhiv2/repo",
+          "head": "f1e3c437aba25bc030cc10d9691c24c17546edc8",
+          "branch": "refs/heads/main",
+          "missing_tracked_markdown": []
+        }
+      ]
+    }
+  },
+  "stale_source_rejected": true,
+  "explicit_scope_pass": true,
+  "lychee": {
+    "exit": 2,
+    "successful": 1,
+    "errors": 2
+  },
+  "final_status": "QMD Status\n\nIndex: /tmp/war152-r2a-q6ndhiv2/cache/qmd/index.sqlite\nSize:  408.0 KB\n\nDocuments\n  Total:    2 files indexed\n  Vectors:  0 embedded\n  Pending:  2 need embedding (run 'qmd embed')\n  Updated:  5s ago\n\nAST Chunking\n  Status:   active\n  Languages: typescript, tsx, javascript, python, go, rust\n\nCollections\n  fixture (qmd://fixture/)\n    Pattern:  **/*.md\n    Files:    2 (updated 3s ago)\n\nExamples\n  # List files in a collection\n  qmd ls fixture\n  # Get a document\n  qmd get qmd://fixture/path/to/file.md\n  # Search within a collection\n  qmd search \"query\" -c fixture\n\nModels\n  Embedding:   https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF\n  Reranking:   https://huggingface.co/ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF\n  Generation:  https://huggingface.co/tobil/qmd-query-expansion-1.7B-gguf\n\nTips\n  Add context to collections for better search results: fixture\n    qmd context add qmd://<name>/ \"What this collection contains\"\n    qmd context add qmd://<name>/meeting-notes \"Weekly team meeting notes\"\n"
+}

@@ -1,0 +1,25 @@
+subject_definitions:
+<Subject 1> is the woman in <Picture 1>, with short dark curly hair and a green cardigan. Her identity, facial features, hairstyle, and clothing remain consistent throughout the video.
+<Subject 2> is the man in <Picture 2>, with short dark hair and a navy jacket. His identity, facial features, hairstyle, and clothing remain consistent throughout the video.
+
+summary:
+[reference generation] An eight-second daytime scene follows <Subject 1> waiting on a park bench. <Subject 2> approaches from a distance with a small dog following behind him. She rises to greet him, then notices the dog and crouches to welcome it as he smiles.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - her identity, short dark curly hair, and green cardigan are retained across the scene.
+<Subject 2> (appears in [Shot 2], [Shot 3]): fully_preserved - his identity, short dark hair, and navy jacket are retained across the scene.
+
+detailed_description:
+The video has a naturalistic live-action look, with soft daylight and consistent colors throughout. All three shots take place in the same park, with the same bench, path, and surrounding trees.
+
+[Shot 1] A medium-wide shot frames <Subject 1>, the woman with short dark curly hair and a green cardigan, sitting alone on a wooden park bench beside a path. Daylight filters through the trees behind her. She glances down at her wristwatch, then looks along the empty path. Her shoulders gradually sink, and her hopeful expression gives way to disappointment. A faint breeze moves the leaves while distant birds call. The camera makes a slow, subtle push toward her.
+
+[Shot 2] At 00:02.500, the view cuts wider from beside the bench, keeping <Subject 1> in the foreground and the path visible behind her. <Subject 2>, the man with short dark hair and a navy jacket, approaches along the path from a distance. A small dog follows several steps behind him, initially partly hidden by his legs. <Subject 1> notices the man, rises from the bench, and turns toward him. As he draws closer, the dog steps into view behind him. Her eyes widen and her mouth opens slightly in surprise. Soft footsteps approach over the park ambience.
+
+[Shot 3] At 00:05.500, the view cuts to a medium-wide angle that keeps the bench, both people, and the dog in the same frame. <Subject 1> shifts her gaze from <Subject 2> down to the small dog, then bends her knees and crouches to welcome it with an outstretched hand. The dog trots toward her and sniffs her hand. Standing just behind the dog, <Subject 2> watches them and smiles. The camera holds steadily on their interaction until the video ends at 00:08.000. There is no dialogue or narration.
+
+overall_soundscape:
+Quiet daytime park ambience continues across the cuts: a light breeze in the leaves, distant birds, soft footsteps on the path, and the dog's light paw steps nearby.
+
+non_diegetic_music:
+A gentle instrumental piano melody plays quietly at a relaxed tempo, warming slightly as the dog approaches, without vocals.

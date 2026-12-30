@@ -1,0 +1,250 @@
+{
+  "experiment": "WAR-101 CAST-inspired Camera-Pose-Shape CPU synthetic A/B",
+  "truth": {
+    "camera": {
+      "W": 360,
+      "H": 240,
+      "fx": 324.72859594885625,
+      "fy": 324.72859594885625,
+      "cx": 180.0,
+      "cy": 120.0,
+      "fov_x_deg": 58.0,
+      "coordinate": "world right/up/forward; image u right/v down",
+      "eye": [
+        0.0,
+        1.15,
+        0.0
+      ],
+      "target": [
+        0.0,
+        0.56,
+        4.45
+      ],
+      "metric": "synthetic arbitrary units"
+    },
+    "chair_shape": "slats",
+    "pose": {
+      "x": -0.23,
+      "z": 4.45,
+      "yaw": 30.0,
+      "scale": 1.0
+    },
+    "occluder": "known fixed synthetic table nearer than chair"
+  },
+  "case_definition": {
+    "camera_only": "same mesh/pose vary fov",
+    "shape_only": "same K/pose vary mesh",
+    "pose_fit": "same image visible mask: fixed shape and FOV, optimize x,z,yaw,scale",
+    "alternation": "best mesh candidate at current pose, then reoptimize pose; repeated",
+    "evaluation": "image silhouette IoU; no world 3D GT inference from source image"
+  },
+  "camera_only": [
+    {
+      "fov": 46.0,
+      "fixed_pose_iou": 0.29235237173281703
+    },
+    {
+      "fov": 52.0,
+      "fixed_pose_iou": 0.5184606368431334
+    },
+    {
+      "fov": 58.0,
+      "fixed_pose_iou": 1.0
+    },
+    {
+      "fov": 64.0,
+      "fixed_pose_iou": 0.5338231568279707
+    },
+    {
+      "fov": 70.0,
+      "fixed_pose_iou": 0.3292831105710814
+    }
+  ],
+  "shape_only": [
+    {
+      "kind": "slats",
+      "fixed_camera_pose_iou": 1.0
+    },
+    {
+      "kind": "panel",
+      "fixed_camera_pose_iou": 0.810891089108911
+    },
+    {
+      "kind": "low",
+      "fixed_camera_pose_iou": 0.7020049436967866
+    }
+  ],
+  "pose_recovery": [
+    {
+      "fov": 46.0,
+      "kind": "panel",
+      "mask_iou": 0.7364378300528085,
+      "pose": {
+        "x": -0.2,
+        "z": 5.0200000000000005,
+        "yaw": 29.5,
+        "scale": 0.8475
+      },
+      "yaw_abs_error_deg": 0.5,
+      "scale_abs_error": 0.15249999999999997,
+      "z_abs_error": 0.5700000000000003
+    },
+    {
+      "fov": 46.0,
+      "kind": "slats",
+      "mask_iou": 0.8391627650784907,
+      "pose": {
+        "x": -0.2,
+        "z": 5.0200000000000005,
+        "yaw": 29.5,
+        "scale": 0.8475
+      },
+      "yaw_abs_error_deg": 0.5,
+      "scale_abs_error": 0.15249999999999997,
+      "z_abs_error": 0.5700000000000003
+    },
+    {
+      "fov": 58.0,
+      "kind": "panel",
+      "mask_iou": 0.6809450209759329,
+      "pose": {
+        "x": -0.2,
+        "z": 4.390000000000001,
+        "yaw": 27.0,
+        "scale": 1.01
+      },
+      "yaw_abs_error_deg": 3.0,
+      "scale_abs_error": 0.010000000000000009,
+      "z_abs_error": 0.05999999999999961
+    },
+    {
+      "fov": 58.0,
+      "kind": "slats",
+      "mask_iou": 0.7390300230946882,
+      "pose": {
+        "x": -0.2,
+        "z": 4.495000000000001,
+        "yaw": 24.75,
+        "scale": 1.01
+      },
+      "yaw_abs_error_deg": 5.25,
+      "scale_abs_error": 0.010000000000000009,
+      "z_abs_error": 0.04500000000000082
+    },
+    {
+      "fov": 70.0,
+      "kind": "panel",
+      "mask_iou": 0.5299657534246576,
+      "pose": {
+        "x": 0.11249999999999999,
+        "z": 3.970000000000001,
+        "yaw": -25.25,
+        "scale": 1.1400000000000001
+      },
+      "yaw_abs_error_deg": 55.25,
+      "scale_abs_error": 0.14000000000000012,
+      "z_abs_error": 0.4799999999999991
+    },
+    {
+      "fov": 70.0,
+      "kind": "slats",
+      "mask_iou": 0.5141903171953256,
+      "pose": {
+        "x": -0.575,
+        "z": 3.865000000000001,
+        "yaw": 60.25,
+        "scale": 1.1400000000000001
+      },
+      "yaw_abs_error_deg": 30.25,
+      "scale_abs_error": 0.14000000000000012,
+      "z_abs_error": 0.5849999999999991
+    }
+  ],
+  "alternation_trace": [
+    {
+      "iteration": 0,
+      "chosen_shape": "slats",
+      "score": 0.930432293157744,
+      "pose": {
+        "x": -0.23125,
+        "z": 4.442500000000001,
+        "yaw": 29.375,
+        "scale": 0.99375
+      },
+      "alternatives_at_before_pose": {
+        "panel": 0.6809450209759329,
+        "low": 0.5710109622411693,
+        "slats": 0.7513214195821797
+      }
+    },
+    {
+      "iteration": 1,
+      "chosen_shape": "slats",
+      "score": 0.930432293157744,
+      "pose": {
+        "x": -0.23125,
+        "z": 4.442500000000001,
+        "yaw": 29.375,
+        "scale": 0.99375
+      },
+      "alternatives_at_before_pose": {
+        "panel": 0.7896281800391389,
+        "low": 0.6808976464148878,
+        "slats": 0.930432293157744
+      }
+    }
+  ],
+  "fair_control": {
+    "starting_pose": {
+      "x": -0.2,
+      "z": 4.390000000000001,
+      "yaw": 27.0,
+      "scale": 1.01
+    },
+    "rounds": 4,
+    "fixed_wrong_shape": {
+      "shape": "panel",
+      "iou": 0.7896281800391389,
+      "pose": {
+        "x": -0.23125,
+        "z": 4.442500000000001,
+        "yaw": 29.375,
+        "scale": 0.99375
+      }
+    },
+    "fixed_true_shape_oracle": {
+      "shape": "slats",
+      "iou": 0.930432293157744,
+      "pose": {
+        "x": -0.23125,
+        "z": 4.442500000000001,
+        "yaw": 29.375,
+        "scale": 0.99375
+      }
+    },
+    "alternating": {
+      "shape": "slats",
+      "iou": 0.930432293157744,
+      "pose": {
+        "x": -0.23125,
+        "z": 4.442500000000001,
+        "yaw": 29.375,
+        "scale": 0.99375
+      }
+    },
+    "note": "Alternation selecting correct shape does not by itself prove an improvement over an oracle true-shape optimizer"
+  },
+  "counters": {
+    "objective_evaluations": 1183,
+    "wall_seconds": 0.87
+  },
+  "reproducibility": "python3 run_cpu.py; requires numpy and Pillow; no randomness",
+  "limitations": [
+    "synthetic cuboids, not Blender and not CAST ObjectGen/AlignGen",
+    "2D mask is not independent real-world 3D ground truth",
+    "scale/Z gauge ambiguous in monocular image",
+    "occluder represented by fixed nearer-table screen mask, not exact per-triangle z-buffer",
+    "discrete local optimizer and shape candidate set are not exhaustive",
+    "metric truth exists only by synthetic design"
+  ]
+}

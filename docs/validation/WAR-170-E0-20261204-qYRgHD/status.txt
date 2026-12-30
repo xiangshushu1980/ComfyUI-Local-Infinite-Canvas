@@ -1,0 +1,10 @@
+@canvas-lab/ai-director exit=0
+@infinite-canvas/server exit=0
+@infinite-canvas/workbench exit=0
+typecheck exit=1
+build-cli exit=0
+native-sdk-luna exit=1
+native-sdk-mock exit=0
+probe-typecheck exit=2
+probe-typecheck-r2 exit=0
+native-sdk-mock-r2 exit=0

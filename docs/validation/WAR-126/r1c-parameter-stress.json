@@ -1,0 +1,129 @@
+{
+  "stage": "R1c",
+  "source": "frozen R1c 20 observations / existing masks; no inference",
+  "algorithmRetunedUsingP4Labels": false,
+  "oracleUsedInAutoClustering": false,
+  "evaluationUsesP4OnlyAfterPrediction": true,
+  "parameterScenarios": [
+    {
+      "depthBand": 0.75,
+      "maxXY": 0.45,
+      "minCoverage": 0.45,
+      "predictedObjects": 5,
+      "singletonObjects": 1,
+      "heldoutAbstentions": 1,
+      "ms": 429.84,
+      "pairwiseF1VsP4": 1.0,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "depthBand": 0.75,
+      "maxXY": 0.45,
+      "minCoverage": 0.55,
+      "predictedObjects": 5,
+      "singletonObjects": 1,
+      "heldoutAbstentions": 1,
+      "ms": 391.22,
+      "pairwiseF1VsP4": 1.0,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "depthBand": 0.75,
+      "maxXY": 0.45,
+      "minCoverage": 0.7,
+      "predictedObjects": 6,
+      "singletonObjects": 1,
+      "heldoutAbstentions": 1,
+      "ms": 396.69,
+      "pairwiseF1VsP4": 0.9142857142857143,
+      "fp": 0,
+      "fn": 6
+    },
+    {
+      "depthBand": 0.75,
+      "maxXY": 0.3,
+      "minCoverage": 0.55,
+      "predictedObjects": 6,
+      "singletonObjects": 1,
+      "heldoutAbstentions": 1,
+      "ms": 395.18,
+      "pairwiseF1VsP4": 0.9142857142857143,
+      "fp": 0,
+      "fn": 6
+    },
+    {
+      "depthBand": 0.75,
+      "maxXY": 0.35,
+      "minCoverage": 0.55,
+      "predictedObjects": 5,
+      "singletonObjects": 1,
+      "heldoutAbstentions": 1,
+      "ms": 400.8,
+      "pairwiseF1VsP4": 1.0,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "depthBand": 0.75,
+      "maxXY": 0.55,
+      "minCoverage": 0.55,
+      "predictedObjects": 5,
+      "singletonObjects": 1,
+      "heldoutAbstentions": 1,
+      "ms": 404.2,
+      "pairwiseF1VsP4": 1.0,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "depthBand": 0.75,
+      "maxXY": 0.65,
+      "minCoverage": 0.55,
+      "predictedObjects": 5,
+      "singletonObjects": 1,
+      "heldoutAbstentions": 1,
+      "ms": 394.98,
+      "pairwiseF1VsP4": 1.0,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "depthBand": 0.35,
+      "maxXY": 0.45,
+      "minCoverage": 0.55,
+      "predictedObjects": 6,
+      "singletonObjects": 2,
+      "heldoutAbstentions": 1,
+      "ms": 345.67,
+      "pairwiseF1VsP4": 0.9295774647887324,
+      "fp": 0,
+      "fn": 5
+    },
+    {
+      "depthBand": 1.25,
+      "maxXY": 0.45,
+      "minCoverage": 0.55,
+      "predictedObjects": 6,
+      "singletonObjects": 1,
+      "heldoutAbstentions": 1,
+      "ms": 469.9,
+      "pairwiseF1VsP4": 0.9142857142857143,
+      "fp": 0,
+      "fn": 6
+    },
+    {
+      "depthBand": 2.5,
+      "maxXY": 0.45,
+      "minCoverage": 0.55,
+      "predictedObjects": 8,
+      "singletonObjects": 3,
+      "heldoutAbstentions": 1,
+      "ms": 568.07,
+      "pairwiseF1VsP4": 0.7540983606557377,
+      "fp": 0,
+      "fn": 15
+    }
+  ]
+}

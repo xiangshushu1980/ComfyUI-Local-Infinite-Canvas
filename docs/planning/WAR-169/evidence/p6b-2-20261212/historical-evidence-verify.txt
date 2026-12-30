@@ -1,0 +1,20 @@
+war-172-message-edit-20261206
+baseline.json: OK
+commit.txt: OK
+edited-branch.png: OK
+original-restored.png: OK
+progress.json: OK
+real-edit.log: OK
+real-edit.mts: OK
+results.json: OK
+server-regression.log: OK
+server-tsc.log: OK
+ui-build.log: OK
+wire.json: OK
+production-bridge-transport.log: OK
+
+war-172-integration-20261206
+commit.txt: OK
+targeted.log: OK
+h3-regression.log: OK
+ui-build.log: OK

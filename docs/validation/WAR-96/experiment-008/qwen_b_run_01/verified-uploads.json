@@ -1,0 +1,18 @@
+[
+  {
+    "index": 0,
+    "name": "WAR96_008_B_0_ffb61cf8392b_44500e55.png",
+    "role": "main_perspective_CPU_proxy",
+    "sha256": "ffb61cf8392b74d46f339145fc82a177074b6ed57e957d66de1b7d10084890c8",
+    "source": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-008/references/perspective-control.png",
+    "subfolder": ""
+  },
+  {
+    "index": 1,
+    "name": "WAR96_008_B_1_0c456cc43bbf_f2898ce3.png",
+    "role": "north_up_plan_CPU_proxy",
+    "sha256": "0c456cc43bbfc28e026d075b45096ed0f89fe4fe0d5bb8747c8453788e106f5f",
+    "source": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-008/references/topdown-control.png",
+    "subfolder": ""
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "status": "REOPEN_AND_REFERENCES_PASS",
+  "version": "5.3.0",
+  "frames": [
+    {
+      "frame": 1,
+      "file": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-105\\s2-camera-animation-20261120\\shot01_start_1536x864.png",
+      "elapsedSec": 1.476,
+      "bytes": 2756174
+    },
+    {
+      "frame": 84,
+      "file": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-105\\s2-camera-animation-20261120\\shot01_middle_1536x864.png",
+      "elapsedSec": 0.752,
+      "bytes": 2763092
+    },
+    {
+      "frame": 168,
+      "file": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-105\\s2-camera-animation-20261120\\shot01_end_1536x864.png",
+      "elapsedSec": 0.724,
+      "bytes": 2754927
+    }
+  ],
+  "gaussians": 1801850
+}

@@ -1,0 +1,16 @@
+{
+  "cli_calls": 2,
+  "commands": 2,
+  "wrapper_only": true,
+  "stdout_bytes": 6723,
+  "cli_ms": 169.74,
+  "nonzero": 0,
+  "usage": {
+    "input_tokens": 44951,
+    "cached_input_tokens": 35072,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 898,
+    "reasoning_output_tokens": 0
+  },
+  "thread": "01a21242-5ab4-7c01-a33e-84569f2ee368"
+}

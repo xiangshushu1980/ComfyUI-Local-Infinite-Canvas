@@ -1,0 +1,46 @@
+{
+  "project_sha256": "299c2775481d4a2e62ebb50643a1da85c3b7dbf676d8851d4a81d032a27d4271",
+  "agents": [
+    {
+      "threadId": "f54d99b0-abb6-40d2-a0e7-0cb1702cc4b1",
+      "runId": "a8deca29-092c-47dd-8115-85db9fa14ccf",
+      "role": "director",
+      "parentThreadId": null,
+      "status": "completed",
+      "archived": null
+    },
+    {
+      "threadId": "6a099d21-a14a-4436-88e4-65d13e3a9e55",
+      "runId": "bd005542-ae0a-4fc2-85c4-29061a65337c",
+      "role": "script",
+      "parentThreadId": null,
+      "status": "completed",
+      "archived": null
+    },
+    {
+      "threadId": "b842705c-f6d3-4b6f-b09b-04684b00da55",
+      "runId": "c268a9f5-b0b7-49a2-bc78-3c11dca338d6",
+      "role": "entity",
+      "parentThreadId": null,
+      "status": "completed",
+      "archived": null
+    },
+    {
+      "threadId": "dda8f935-5024-4fe1-9374-fac026f217a1",
+      "runId": "7eb58965-6ae9-4a6b-bff4-f560d89e5af2",
+      "role": "director",
+      "parentThreadId": null,
+      "status": "completed",
+      "archived": null
+    },
+    {
+      "threadId": "fd5b0e6b-b582-43fe-9915-1b619a5af2bb",
+      "runId": "a3ce1a80-2417-4040-87ee-76c6dc1e9634",
+      "role": "director",
+      "parentThreadId": "f54d99b0-abb6-40d2-a0e7-0cb1702cc4b1",
+      "status": "completed",
+      "archived": null
+    }
+  ],
+  "tasks": []
+}

@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "11": {
+      "display_node": "11",
+      "node_id": "11",
+      "parent_node": null,
+      "real_node_id": "11"
+    },
+    "30": {
+      "display_node": "30",
+      "node_id": "30",
+      "parent_node": null,
+      "real_node_id": "30"
+    },
+    "9": {
+      "display_node": "9",
+      "node_id": "9",
+      "parent_node": null,
+      "real_node_id": "9"
+    }
+  },
+  "outputs": {
+    "11": {
+      "images": [
+        {
+          "filename": "confidence_00001_.png",
+          "id": "4fb74993-cfb6-4cad-9db0-4b95571c4318",
+          "metadata": {
+            "height": 576,
+            "kind": "image",
+            "width": 1024
+          },
+          "subfolder": "war96/011_da3_living_20261119",
+          "type": "output"
+        }
+      ]
+    },
+    "30": {
+      "3d": [
+        {
+          "filename": "surface_00001_.glb",
+          "id": "449c33fa-51ec-4036-9ce0-9a46fb35ae7b",
+          "subfolder": "war96/011_da3_living_20261119",
+          "type": "output"
+        }
+      ],
+      "camera_info": [
+        null
+      ],
+      "model_3d_info": []
+    },
+    "9": {
+      "images": [
+        {
+          "filename": "depth_00001_.png",
+          "id": "15838bdb-dc25-4252-ac42-e817810b6e92",
+          "metadata": {
+            "height": 576,
+            "kind": "image",
+            "width": 1024
+          },
+          "subfolder": "war96/011_da3_living_20261119",
+          "type": "output"
+        }
+      ]
+    }
+  },
+  "prompt": [
+    19,
+    "09fcb490-56c6-4851-9c20-a74ae181a636",
+    {
+      "1": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "WAR96_011_LIVING_reference_1ac48c010c69.png"
+        }
+      },
+      "10": {
+        "class_type": "DA3Render",
+        "inputs": {
+          "da3_geometry": [
+            "7",
+            0
+          ],
+          "output": "confidence",
+          "output.colored": false
+        }
+      },
+      "11": {
+        "class_type": "SaveImage",
+        "inputs": {
+          "filename_prefix": "war96/011_da3_living_20261119/confidence",
+          "images": [
+            "10",
+            0
+          ]
+        }
+      },
+      "20": {
+        "class_type": "DA3GeometryToMesh",
+        "inputs": {
+          "batch_index": 0,
+          "confidence_threshold": 0.1,
+          "da3_geometry": [
+            "7",
+            0
+          ],
+          "decimation": 2,
+          "discontinuity_threshold": 0.04,
+          "texture": true,
+          "use_sky_mask": false
+        }
+      },
+      "30": {
+        "class_type": "SaveGLB",
+        "inputs": {
+          "filename_prefix": "war96/011_da3_living_20261119/surface",
+          "mesh": [
+            "20",
+            0
+          ]
+        }
+      },
+      "6": {
+        "class_type": "LoadDA3Model",
+        "inputs": {
+          "model_name": "depth_anything_3_base.safetensors",
+          "weight_dtype": "fp16"
+        }
+      },
+      "7": {
+        "class_type": "DA3Inference",
+        "inputs": {
+          "da3_model": [
+            "6",
+            0
+          ],
+          "image": [
+            "1",
+            0
+          ],
+          "mode": "mono",
+          "resize_method": "upper_bound_resize",
+          "resolution": 504
+        }
+      },
+      "8": {
+        "class_type": "DA3Render",
+        "inputs": {
+          "da3_geometry": [
+            "7",
+            0
+          ],
+          "output": "depth",
+          "output.apply_sky_clip": false,
+          "output.normalization": "v2_style"
+        }
+      },
+      "9": {
+        "class_type": "SaveImage",
+        "inputs": {
+          "filename_prefix": "war96/011_da3_living_20261119/depth",
+          "images": [
+            "8",
+            0
+          ]
+        }
+      }
+    },
+    {
+      "client_id": "war96-008-da3-b-87685c2fca25430183e697ef3f49246e",
+      "create_time": 1795096389364
+    },
+    [
+      "11",
+      "9",
+      "30"
+    ]
+  ],
+  "status": {
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "09fcb490-56c6-4851-9c20-a74ae181a636",
+          "timestamp": 1795096389370
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [],
+          "prompt_id": "09fcb490-56c6-4851-9c20-a74ae181a636",
+          "timestamp": 1795096389407
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "09fcb490-56c6-4851-9c20-a74ae181a636",
+          "timestamp": 1795096395370
+        }
+      ]
+    ],
+    "status_str": "success"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "professionalPanelHidden": true,
+  "ordinaryPanelRetained": true,
+  "toolbarDetail": true,
+  "sourceAndDocumentDetail": true,
+  "defaultFull": true,
+  "rightWaterfall": true,
+  "allOwnedHighlight": true,
+  "historicalOwnedHighlight": true,
+  "types": true,
+  "personLocationTimeEvent": true,
+  "distinctColors": 4,
+  "headingSize": true,
+  "collapseExpand": true,
+  "versionExact": true,
+  "documentUnaffected": true,
+  "recycleRestore": true,
+  "historicalViewReload": true,
+  "modelRequests": 0,
+  "pageErrors": []
+}

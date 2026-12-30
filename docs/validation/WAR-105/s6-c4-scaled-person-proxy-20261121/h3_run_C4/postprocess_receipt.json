@@ -1,0 +1,20 @@
+{
+  "status": "H3_GENERATED_ASSETS_VERIFIED",
+  "branch": "C4",
+  "original": "/mnt/i/BlenderAssets/Incoming/WAR105-s6-c4-scaled-person-proxy-20261121/H3_results/C4/WAR105_S6_H3_C4_SaveVideo_output.mp4",
+  "originalSHA256": "73dfa434b3aa746f7b3d10f201a3d2382477e0c65aad8ba06327d5fcb1489b35",
+  "source": "/home/sean/projects/ComfyUI/output/WAR-105/S6-C4/C4_scaled_person_proxy_1p62_1p76_seed34001_00001_.mp4",
+  "probe": {
+    "codec_name": "h264",
+    "width": 1024,
+    "height": 576,
+    "r_frame_rate": "24/1",
+    "duration": "5.875000",
+    "nb_frames": "141"
+  },
+  "canvasPreview": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s6-c4-scaled-person-proxy-20261121/S6_H3_C4_SaveVideo_canvas.mp4",
+  "canvasSHA256": "22acb7ba269ca0e7bdeca4bc35046f490fbfc251ff76d7f260df86b2b34f619e",
+  "filmstrip": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s6-c4-scaled-person-proxy-20261121/S6_H3_C4_SaveVideo_filmstrip.jpg",
+  "filmstripSHA256": "2f92a93973c3a5341cf6b1107e1d860673fb811e835e12f6e5a12812b8509c29",
+  "judgment": "MACHINE_ENCODING_ONLY; VISUAL_QUALITY_REQUIRES_REVIEW"
+}

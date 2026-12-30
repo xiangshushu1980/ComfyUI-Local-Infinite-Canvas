@@ -1,0 +1,128 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "QwenImage21Cache",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "device": "auto",
+      "dtype": "default"
+    }
+  },
+  "5": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "prompt": "Produce ONE realistic cinematic office interior photograph, EMPTY of people, corresponding to the spatial layout of the supplied schematic references. Image 1 is the main SOUTHWEST-to-NORTHEAST perspective geometry guide; Image 2 is a top-down plan of THE SAME ROOM. They are spatial evidence ONLY. DO NOT copy flat colors, boxy white-model furniture, CAD style, texture, material, outlines, typography or low-poly shape from either reference: replace all visual treatment with believable small contemporary Chinese-office furniture, authentic natural materials, realistic dimensions, attractive restrained environmental details and physically credible lighting. Preserve room topology and positions: north/back wall has exactly ONE long worktable (about 2m wide, 0.8m deep, 0.75m tall); east/right wall, PERPENDICULAR to the north/back wall, has the ONE doorway with clear walkable floor; doorway is to the RIGHT of the long table when viewing toward the northeast and is NOT on the same back wall as the table. Preserve approx positions of west-side cabinet and shelf and one simple empty visitor chair SOUTH of the table, with a clear walkway. On tabletop place ONE visible stack of WHITE PAPER sheets, ONE BLUE document folder and exactly ONE distinct SILVER metal KEY K, clearly identifiable as a metal key with loop and teeth, between the blue folder and right table edge. Keep these three recognizable separate tabletop objects, one of each, all resting on table surface and in realistic scale. Camera eye height about 1.6m from southwest inside the room, looking northeast; both north and east walls are visible at an obvious right angle and the door sits in the east wall. Single natural perspective, 16:9 wide composition, no floorplan inset or collage. Modest 5m by 4m office, editorial interior design photograph, soft daylight, believable proportions, moderate contrast, not oversaturated. These references dictate WHAT IS WHERE only, never what materials or object styles must look like.\nReference roles in actual input order:\n<image1> supplies: Image 1: perspective-only SPATIAL LAYOUT reference from southwest to northeast. Use furniture, tabletop placements, door position relative to north wall. Do not imitate proxy colors, surfaces, shape or rendering style.\n<image2> supplies: Image 2: NORTH-UP floor plan of same room. North is upper wall with long table, EAST is right-hand wall with a single door opening, and paper/blue folder/small key are all on tabletop. Preserve room topology and object relations ONLY. Do not reproduce overhead viewpoint, drawing, or appearance.",
+      "negative_prompt": "duplicate doors, back-wall door, doorway behind desk, same-wall table and door, second table, extra keys, no visible key, missing key, people, mannequin, character, prop crowding, cluttered entry, impossible scale, stylized 3D blocks, CAD, grey boxes, white model, flat-shaded surfaces, blueprints, labels, arrows, annotations, text, floor plan, bird's eye, split screen, collage, floating objects, fisheye, watermark",
+      "resolution": 1024,
+      "vae": [
+        "3",
+        0
+      ],
+      "images.image_1": [
+        "ref_0",
+        0
+      ],
+      "images.image_2": [
+        "ref_1",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 576,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "positive": [
+        "5",
+        0
+      ],
+      "negative": [
+        "5",
+        1
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 96111802,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "workflow_9763d96ec0614925b80af6186cb611ae/preview"
+    }
+  },
+  "ref_0": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "pending-upload-0"
+    }
+  },
+  "ref_1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "pending-upload-1"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "status": "RECOVERED_OFFICIAL_TYPE_PATCH",
+  "atUtc": "2026-11-19T13:10:23.777405+00:00",
+  "before": 79,
+  "after": 84,
+  "ids": [
+    "war96-009-main-markdown",
+    "war96-009-input-prompt",
+    "war96-009-input-qwen",
+    "war96-009-input-ref-c",
+    "war96-009-input-ref-d"
+  ],
+  "oldNodesUnchanged": true,
+  "browserPixelVerified": false
+}

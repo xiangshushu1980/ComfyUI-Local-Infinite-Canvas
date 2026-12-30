@@ -1,0 +1,289 @@
+{
+  "prompt": [
+    12,
+    "e39f5274-7362-4f5f-be24-1c65658c77eb",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "type": "minimax",
+          "device": "default"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "5": {
+        "class_type": "MiniMaxH3ReferenceToVideo",
+        "inputs": {
+          "clip": [
+            "2",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "audio_vae": [
+            "4",
+            0
+          ],
+          "prompt": "subject_definitions:\n<Subject 1> is Female A, whose identity and appearance are defined by <Picture 1>: short dark curly hair, a green cardigan, and a mauve top.\n<Subject 2> is Male B, whose identity and appearance are defined by <Picture 2>: cropped dark hair, a navy shirt-jacket, and a white T-shirt.\n<Subject 3> is the caf\u00e9 setting defined by <Picture 3>, including the round table, daylight window background, and the seated left-right arrangement with Female A on the left and Male B on the right. The white mug is near Female A.\n\nsummary:\n[reference generation] An 8-second, single-scene caf\u00e9 conversation in <Subject 3> between <Subject 1> (S1) and <Subject 2> (S2), organized around three broad beats: A asks, B hesitates, then B answers as A reacts. Preserve the reference identities, wardrobe, and spatial arrangement.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - Female A\u2019s identity, short dark curly hair, green cardigan, and mauve top are retained.\n<Subject 2> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - Male B\u2019s identity, cropped dark hair, navy shirt-jacket, and white T-shirt are retained.\n<Subject 3> (appears throughout): fully_preserved - the caf\u00e9 setting, round table, daylight window, left-right seating arrangement, and mug near Female A are retained.\n\ndetailed_description:\nThe target video is a naturalistic, restrained caf\u00e9 conversation in soft daylight. Keep the scene continuous for eight seconds, preserving the caf\u00e9 layout, the two people\u2019s identities and wardrobe, their left-right positions and eyelines, and the white mug beside Female A.\n[Shot 1] A medium-wide view establishes <Subject 3>, the round table, and the daylight window. Female A, <Subject 1> (S1), sits on the LEFT in her green cardigan and mauve top; Male B, <Subject 2> (S2), sits on the RIGHT in his navy shirt-jacket and white T-shirt. The mug is beside A. A asks B, <d>[Chinese] \u4f60\u6628\u665a\u4e3a\u4ec0\u4e48\u6ca1\u6765\uff1f</d> Both remain in their established seats across the table.\n[Shot 2] At 00:02.700, cut to a medium view favoring B while keeping enough of the table and A\u2019s position at frame-left to preserve their shared geography. B pauses briefly before speaking; the hesitation is clear as a conversational beat, without enlarging it into a separate dramatic event. Maintain his identity and clothing as he stays on the RIGHT.\n[Shot 3] At 00:03.800, cut back to a balanced two-shot. B answers in the same caf\u00e9 space, <d>[Chinese] \u6211\u6765\u4e86\u3002\u6211\u5728\u5916\u9762\u7ad9\u4e86\u5f88\u4e45\uff0c\u4f46\u6ca1\u6562\u8fdb\u53bb\u3002</d> A listens and shows a subtle reaction after the line. Keep the mug near her, the daylight window behind them, and the stable left-right eyeline intact through the final frame. The dialogue and reaction fit naturally inside the full eight seconds; no one speaks beyond the two specified lines.\n\noverall_soundscape:\nQuiet caf\u00e9 room tone with faint diffuse background activity and soft incidental movement. Keep both lines intelligible and the pauses natural; no additional voices or distinct unrequested sound events.\n\nnon_diegetic_music:\nN/A",
+          "width": 1024,
+          "height": 576,
+          "length": 192,
+          "ref_image_size": "match",
+          "ref_images.ref_image_0": [
+            "16",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "17",
+            0
+          ],
+          "ref_images.ref_image_2": [
+            "18",
+            0
+          ]
+        }
+      },
+      "6": {
+        "class_type": "LoraLoaderModelOnly",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "lora_name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+          "strength_model": 1.0
+        }
+      },
+      "7": {
+        "class_type": "BasicGuider",
+        "inputs": {
+          "model": [
+            "6",
+            0
+          ],
+          "conditioning": [
+            "5",
+            0
+          ]
+        }
+      },
+      "8": {
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 34001
+        }
+      },
+      "9": {
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "res_multistep"
+        }
+      },
+      "10": {
+        "class_type": "BasicScheduler",
+        "inputs": {
+          "model": [
+            "6",
+            0
+          ],
+          "scheduler": "simple",
+          "steps": 8,
+          "denoise": 1.0
+        }
+      },
+      "11": {
+        "class_type": "SamplerCustomAdvanced",
+        "inputs": {
+          "noise": [
+            "8",
+            0
+          ],
+          "guider": [
+            "7",
+            0
+          ],
+          "sampler": [
+            "9",
+            0
+          ],
+          "sigmas": [
+            "10",
+            0
+          ],
+          "latent_image": [
+            "5",
+            1
+          ]
+        }
+      },
+      "12": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "11",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "13": {
+        "class_type": "VAEDecodeAudio",
+        "inputs": {
+          "samples": [
+            "11",
+            0
+          ],
+          "vae": [
+            "4",
+            0
+          ]
+        }
+      },
+      "14": {
+        "class_type": "CreateVideo",
+        "inputs": {
+          "images": [
+            "12",
+            0
+          ],
+          "audio": [
+            "13",
+            0
+          ],
+          "fps": 24.0
+        }
+      },
+      "15": {
+        "class_type": "SaveVideo",
+        "inputs": {
+          "video": [
+            "14",
+            0
+          ],
+          "filename_prefix": "XIA-56/beat3_coarse-s34001-8step",
+          "format": "auto"
+        }
+      },
+      "16": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "XIA56_ref1_woman.png"
+        }
+      },
+      "17": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "XIA56_ref2_man.png"
+        }
+      },
+      "18": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "XIA56_ref3_cafe-two-shot.png"
+        }
+      }
+    },
+    {
+      "client_id": "xia55-controlled",
+      "create_time": 1793958738571
+    },
+    [
+      "15"
+    ]
+  ],
+  "outputs": {
+    "15": {
+      "images": [
+        {
+          "filename": "beat3_coarse-s34001-8step_00001_.mp4",
+          "subfolder": "XIA-56",
+          "type": "output",
+          "metadata": {
+            "kind": "video",
+            "width": 1024,
+            "height": 576,
+            "duration": 8.0,
+            "fps": 24.0,
+            "frame_count": 192
+          },
+          "id": "2fb872c4-e7a5-495d-a79f-29601ca89ed0"
+        }
+      ],
+      "animated": [
+        true
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "e39f5274-7362-4f5f-be24-1c65658c77eb",
+          "timestamp": 1793958738572
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6",
+            "8",
+            "9",
+            "10",
+            "16",
+            "17",
+            "18"
+          ],
+          "prompt_id": "e39f5274-7362-4f5f-be24-1c65658c77eb",
+          "timestamp": 1793958738600
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "e39f5274-7362-4f5f-be24-1c65658c77eb",
+          "timestamp": 1793958870391
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "15": {
+      "node_id": "15",
+      "display_node": "15",
+      "parent_node": null,
+      "real_node_id": "15"
+    }
+  }
+}

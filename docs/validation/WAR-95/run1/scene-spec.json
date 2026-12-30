@@ -1,0 +1,108 @@
+{
+  "task": "WAR-95",
+  "sceneId": "war95-key-room-v0",
+  "sourceCase": "WAR-65 D assisted v1 eight-shot / WAR-72 derived hypothesis, NOT WAR-90 four-shot",
+  "frozenSources": {
+    "WAR-65/d-assisted-v1-input.md": "d0d8968488d23e627bf020776786e64e1ac2efef94eadc974ed3704e3e7f6c49",
+    "WAR-65/d-assisted-v1-step3-raw.md": "eb9cde50bd2f7331c83e1baa67b3c13cd68a5c9de96c302a1df2e99ab9993fd8",
+    "WAR-65/d-assisted-v1-step6-raw.md": "3e889853b6f3471846f42829ca67518ea374b55dcbc4ca189b0b43507b91785a",
+    "WAR-65/d-assisted-v1-step7-raw.md": "e6d53368094b9398dc1d47002bfa17f8fe96c6d38dadded228bcc704eb792706"
+  },
+  "units": "meters; x east, y north, z up",
+  "derivedAssumptions": {
+    "tableCenter": [
+      0,
+      0.4,
+      0.725
+    ],
+    "tableDimensions": [
+      2.2,
+      0.8,
+      0.05
+    ],
+    "keyCenter": [
+      -0.265,
+      0.45,
+      0.755
+    ],
+    "linXY": [
+      0.42,
+      -0.28
+    ],
+    "zhouStart": [
+      2,
+      -1.3,
+      0
+    ],
+    "zhouEnd": [
+      1.1,
+      -0.52,
+      0
+    ],
+    "cameraShot02": [
+      -2.5,
+      -2.4,
+      1.7
+    ],
+    "cameraShot03": [
+      -0.95,
+      -0.65,
+      1.5
+    ],
+    "shot02Aim": [
+      0,
+      0,
+      1
+    ],
+    "shot03Aim": [
+      -0.36,
+      0.46,
+      0.817
+    ],
+    "frames": {
+      "covered": 1,
+      "revealed": 20,
+      "recovered": 40
+    },
+    "note": "Sizes, heights, endpoints and cameras are WAR-72-derived test hypotheses, not frozen director facts."
+  },
+  "cameras": {
+    "Shot02": {
+      "id": "camera:shot02",
+      "lensMm": 40,
+      "frame": [
+        1,
+        20
+      ]
+    },
+    "Shot03": {
+      "id": "camera:shot03",
+      "lensMm": 85,
+      "frame": [
+        20,
+        40
+      ]
+    }
+  },
+  "locks": [
+    "actor:lin",
+    "actor:zhou",
+    "prop:key",
+    "prop:paper",
+    "prop:folder",
+    "scene:desk",
+    "camera:shot03"
+  ],
+  "proposedPatch": {
+    "commandId": "war95-shot02-left-001",
+    "baseRevision": "baseline-v0",
+    "targetId": "camera:shot02",
+    "localCameraXDeltaMeters": -0.22,
+    "allowedProperties": [
+      "location",
+      "rotation_euler"
+    ],
+    "note": "Camera-local left dolly, re-aimed at original aim point, lens unchanged; improvement not assumed."
+  },
+  "reviewerDecision": "not_formal_DirectorPlan_approval"
+}

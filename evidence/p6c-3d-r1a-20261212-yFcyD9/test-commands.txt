@@ -1,0 +1,10 @@
+Reproduction (before code fix, candidate b387148 with six new negative tests):
+node --import tsx --test --test-name-pattern='R1a ' packages/server/src/models/{hive-memory-admission,tela-lifecycle,strata-lifecycle}.test.ts
+node --test --test-name-pattern='R1a ' comfyui-gateway/test/hive-execution-gate.test.js
+Final (private HOME/TMPDIR/XDG, env -i, NODE_ENV=test, concurrency2):
+node --import tsx --test --test-concurrency=2 packages/server/src/models/{hive-memory-admission,tela-lifecycle,tela-protocol,strata-lifecycle,strata-real-io,real-local-workflows}.test.ts
+node --test --test-concurrency=2 comfyui-gateway/test/{hive-execution-gate,hive-recovery,preview-hub}.test.js
+node --import tsx --test --test-name-pattern='C3 native' packages/server/src/models/local-workflows.test.ts
+node_modules/.bin/tsc -p packages/server/tsconfig.json --pretty false
+node --test scripts/strata-caller/controller.test.mjs
+scripts/strata-caller/build-gate.sh <candidate> 9d8158646ee05d15a839e67b50d2a84884f56eeb <new output> (twice, diff -r)

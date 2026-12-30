@@ -1,0 +1,17 @@
+{
+  "status": "FOUND",
+  "path": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124/docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+  "sha256": "aa0c7c3dfd3b624c026abae2203cd1aff15005c1ef77bb6a933312553bfb782a",
+  "line_start": 26,
+  "line_end": 33,
+  "text": "## 3. 未通过、优先级与个人工具验收\nP0（整合必须）：把场景输入/坐标绑定/冻结版本/查询/计划/执行回执整理为一个真实可调用入口；当前场景适配器、plan/executor、live MCP、AutoCam和Web实验散落。用用户真实任务验证，而不是扩写商业安全系统；复用已有工具，不拆重型服务。保证新场景不靠改核心代码，允许新场景注册数据和Agent语义提示。异常目标/空匹配给明确结果；实际执行需显式项目、场景与输出。\nP1（功能按需）：镜头目标级主动补采与视觉审阅、平移能力参数化、场景快速可复用输入/查询缓存、真实画布展示与用户操作体验。第三场景还没有真实Canvas Agent绑定，live MCP仅旧庭院原地转向；这些是产品验收的缺口。R3c7局部点云净距非完整碰撞证明。\n暂缓：全自动多房间拓扑、米制标定、完整碰撞/任意绕行与穿越、所有同类实例完全自动对应、完美美学、训练新分割模型/FlashSplat运行对照、商业多租户安全。若后续导演需求确实要求穿门/角色移动，再按WAR-121补地面、自由空间及障碍，不把当前缺口伪装成通过。R0原文完整导出、上游替代方案实跑、广义自动视角选择与任意场景完整地图仍未完成。\n\n## 4. 整合建议（待用户确认，不实施）\nI1：轻量统一SceneMap场景注册、持久读取与4查询入口；三场景回归，不重做上游推理。I2：复用一个DirectorReviewPlan入口连接固定机位、局部平移和现有Blender MCP/AutoCam，按需要补视觉提示/代理。I3：在真实用户画布做一次导演自然语言→查询→可审阅镜头计划→Blender→预览闭环，用户确认效果及操作成本，真实第三场景接入；仅在当轮明确授权下推理/渲染。I4：针对真实使用暴露的问题完善，不以增加场景数量代替验证。\n当前主工作树 HEAD 3f78ef4且存在其他未提交更改；隔离工作树包含R2k改动和R3证据。未合并、未部署、未触碰其他工作。后续先做变更范围/基线对照并审阅整合方案，不直接覆盖主工作树。是否新建产品任务或继续WAR-126由用户决策。R3研究子阶段收口；WAR-126保持In Progress等待整合决策，不宣称全任务所有原范围完成。\n",
+  "next_line": 34,
+  "total_lines": 36,
+  "generation_bound": true,
+  "snapshot_generation": null,
+  "source_id": "6323e1a8d896692363143d56",
+  "scope": "docs",
+  "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+  "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+  "source_status": "tracked_clean"
+}

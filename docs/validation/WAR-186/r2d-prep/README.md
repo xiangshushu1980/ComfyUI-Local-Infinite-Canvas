@@ -1,0 +1,2 @@
+# R2d offline preparation
+B0 text-only panorama-first; B1 original reference used for art/landmark only, new indoor perspective; B2 uses only the accepted B1 projection as image input (conditional). Templates are static candidates, not submitted, B1/B2 input placeholders must be replaced by verified upload receipts. No production files changed. See planning/WAR-186/r2d-interior-origin-plan-20261211.md. No GPU approval for this batch yet.

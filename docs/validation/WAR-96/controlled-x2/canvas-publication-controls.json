@@ -1,0 +1,49 @@
+{
+  "status": "X2_CONTROLS_PUBLISHED_QWEN_NOT_GENERATED_GPU_BLOCK",
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "oldCount": 31,
+  "newCount": 37,
+  "oldConnectionsPreserved": true,
+  "oldNodesPreserved": true,
+  "nodes": [
+    "war96-x2-controlled-20261119-perspective-input",
+    "war96-x2-controlled-20261119-topdown-input",
+    "war96-x2-controlled-20261119-perspective-review",
+    "war96-x2-controlled-20261119-topdown-review",
+    "war96-x2-controlled-20261119-notes",
+    "war96-x2-controlled-20261119-comparison"
+  ],
+  "images": [
+    {
+      "id": "war96-x2-controlled-20261119-perspective-input",
+      "file": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/controlled-x2/references/perspective-control.png",
+      "originalSha256": "842a925d2b5d2797db6afdab5431db0c0954b8c9fb2945dbde94f9652ac919ea",
+      "previewSha256": "154af93af90056c61bb9f746f8d890f6bd0a7a6ee3d489084678c6e851c28f69"
+    },
+    {
+      "id": "war96-x2-controlled-20261119-topdown-input",
+      "file": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/controlled-x2/references/topdown-control.png",
+      "originalSha256": "c7581d0423c3794abe947835528f4a0cf998446480c810e8aa3bda9cd5dc47d8",
+      "previewSha256": "52122d7496260e0fc0a4a6edb9c742453e06b93af7fce966b0dc069b6a671860"
+    },
+    {
+      "id": "war96-x2-controlled-20261119-perspective-review",
+      "file": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/controlled-x2/references/perspective-annotated-review.png",
+      "originalSha256": "b6f778f261b26be5ed1e6ac312a7c3c19d62a2cd655d3d5c7f80b5f7e4ec8587",
+      "previewSha256": "039b7c99decd9b421cfe0c1c4e301c859321ae78c37eb71384c7c42163849c29"
+    },
+    {
+      "id": "war96-x2-controlled-20261119-topdown-review",
+      "file": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/controlled-x2/references/topdown-annotated-review.png",
+      "originalSha256": "20b9b8619a7b94cabe9f7bcad209de4d9e0ab06ebf47eb09cec129ae569282fa",
+      "previewSha256": "b9f2a158297e6fa2a20e9c78541acb6659c997c71ad6daf25b5e4c7167cb644c"
+    }
+  ],
+  "viewport": {
+    "x": -4050,
+    "y": -20,
+    "k": 0.4
+  },
+  "browserPixelsIndependentlyVerified": false,
+  "claimBoundary": "Reference geometry is CPU heuristic; model generation NOT submitted."
+}

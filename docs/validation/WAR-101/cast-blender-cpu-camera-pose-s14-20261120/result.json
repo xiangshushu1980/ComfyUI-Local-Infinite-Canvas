@@ -1,0 +1,440 @@
+{
+  "experiment": "WAR-101 S14 Blender 5.2.3 Cycles CPU actual Mesh GT, independent numpy/Pillow projection",
+  "valid_scope": "synthetic 3D known ground truth only; real Qwen image and official CAST not run",
+  "blender_scene": "S14_camera_mesh_gt.blend",
+  "fov_truth_deg": 58.0,
+  "gt_pose": {
+    "x": -0.32,
+    "y": 0.32,
+    "z": 0,
+    "yaw_deg": 25.0,
+    "scale": 1.0
+  },
+  "camera_px_K": [
+    [
+      577.2952816868556,
+      0,
+      320.0
+    ],
+    [
+      0,
+      577.2952816868556,
+      240.0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "image_render_size": [
+    640,
+    480
+  ],
+  "fit_size": [
+    320,
+    240
+  ],
+  "validation": {
+    "max_K_projection_error_pixels": 1.3024418592522125e-05,
+    "true_mesh_blender_mask_IoU": {
+      "occluded": {
+        "iou": 0.9070069204152249,
+        "ref_pixels": 2108,
+        "candidate_pixels": 2301,
+        "occluder_pixels": 2125
+      },
+      "clear": {
+        "iou": 0.9136125654450262,
+        "ref_pixels": 2451,
+        "candidate_pixels": 2666,
+        "occluder_pixels": 0
+      }
+    },
+    "gate_iou_threshold": 0.9,
+    "passed": true
+  },
+  "side_view_heldout": {
+    "gt": {
+      "iou": 0.8624862486248625,
+      "mask_pixels": 907
+    },
+    "wrong_panel": {
+      "iou": 0.663963963963964,
+      "mask_pixels": 1061
+    },
+    "true_oracle": {
+      "iou": 0.8128898128898129,
+      "mask_pixels": 958
+    },
+    "alternating": {
+      "iou": 0.8128898128898129,
+      "mask_pixels": 958
+    }
+  },
+  "cross_cases": [
+    {
+      "case": "negative_yaw",
+      "true_shape": "slats",
+      "true_yaw_deg": -35.0,
+      "gt_mesh_projection_iou": 0.8780701754385964,
+      "occluder_pixels": 2125,
+      "ref_pixels": 2011,
+      "fit_candidates": {
+        "slats": {
+          "mask_iou": 0.892188213796254,
+          "pose": {
+            "x": -0.3175,
+            "y": 0.3400000000000001,
+            "z": 0.0,
+            "yaw_deg": -35.25,
+            "scale": 0.9875000000000002
+          },
+          "gt_errors": {
+            "x_abs": 0.0025000000000000022,
+            "y_abs": 0.020000000000000073,
+            "yaw_abs_deg": 0.25,
+            "scale_abs": 0.012499999999999845
+          }
+        },
+        "panel": {
+          "mask_iou": 0.75,
+          "pose": {
+            "x": -0.3175,
+            "y": 0.32,
+            "z": 0.0,
+            "yaw_deg": -35.25,
+            "scale": 1.005
+          },
+          "gt_errors": {
+            "x_abs": 0.0025000000000000022,
+            "y_abs": 0.0,
+            "yaw_abs_deg": 0.25,
+            "scale_abs": 0.004999999999999893
+          }
+        },
+        "low": {
+          "mask_iou": 0.7151730257320319,
+          "pose": {
+            "x": -0.3175,
+            "y": 0.32,
+            "z": 0.0,
+            "yaw_deg": -35.25,
+            "scale": 0.9874999999999999
+          },
+          "gt_errors": {
+            "x_abs": 0.0025000000000000022,
+            "y_abs": 0.0,
+            "yaw_abs_deg": 0.25,
+            "scale_abs": 0.012500000000000067
+          }
+        }
+      },
+      "best_shape": "slats"
+    },
+    {
+      "case": "panel_true_shape",
+      "true_shape": "panel",
+      "true_yaw_deg": 25.0,
+      "gt_mesh_projection_iou": 0.9500786163522013,
+      "occluder_pixels": 2125,
+      "ref_pixels": 2430,
+      "fit_candidates": {
+        "slats": {
+          "mask_iou": 0.7548579970104634,
+          "pose": {
+            "x": -0.3175,
+            "y": 0.32,
+            "z": 0.0,
+            "yaw_deg": 24.75,
+            "scale": 1.0050000000000001
+          },
+          "gt_errors": {
+            "x_abs": 0.0025000000000000022,
+            "y_abs": 0.0,
+            "yaw_abs_deg": 0.25,
+            "scale_abs": 0.0050000000000001155
+          }
+        },
+        "panel": {
+          "mask_iou": 0.9415887850467289,
+          "pose": {
+            "x": -0.3175,
+            "y": 0.32,
+            "z": 0.0,
+            "yaw_deg": 24.75,
+            "scale": 1.005
+          },
+          "gt_errors": {
+            "x_abs": 0.0025000000000000022,
+            "y_abs": 0.0,
+            "yaw_abs_deg": 0.25,
+            "scale_abs": 0.004999999999999893
+          }
+        },
+        "low": {
+          "mask_iou": 0.7386454183266933,
+          "pose": {
+            "x": -0.3175,
+            "y": 0.32,
+            "z": 0.0,
+            "yaw_deg": 24.75,
+            "scale": 1.0050000000000001
+          },
+          "gt_errors": {
+            "x_abs": 0.0025000000000000022,
+            "y_abs": 0.0,
+            "yaw_abs_deg": 0.25,
+            "scale_abs": 0.0050000000000001155
+          }
+        }
+      },
+      "best_shape": "panel"
+    }
+  ],
+  "camera_fixed_pose": [
+    {
+      "fov_deg": 46.0,
+      "blender_mask_iou": 0.3117311072056239
+    },
+    {
+      "fov_deg": 52.0,
+      "blender_mask_iou": 0.44412607449856734
+    },
+    {
+      "fov_deg": 58.0,
+      "blender_mask_iou": 0.9070069204152249
+    },
+    {
+      "fov_deg": 64.0,
+      "blender_mask_iou": 0.48382242287434163
+    },
+    {
+      "fov_deg": 70.0,
+      "blender_mask_iou": 0.34104704097116845
+    }
+  ],
+  "geometry_fixed_pose": [
+    {
+      "visibility": "occluded",
+      "kind": "slats",
+      "at_GT_pose_iou": 0.9070069204152249
+    },
+    {
+      "visibility": "occluded",
+      "kind": "panel",
+      "at_GT_pose_iou": 0.7439849624060151
+    },
+    {
+      "visibility": "occluded",
+      "kind": "low",
+      "at_GT_pose_iou": 0.7152513730460498
+    },
+    {
+      "visibility": "clear",
+      "kind": "slats",
+      "at_GT_pose_iou": 0.9136125654450262
+    },
+    {
+      "visibility": "clear",
+      "kind": "panel",
+      "at_GT_pose_iou": 0.7693580410324289
+    },
+    {
+      "visibility": "clear",
+      "kind": "low",
+      "at_GT_pose_iou": 0.7471601319164529
+    }
+  ],
+  "camera_pose_refit": [
+    {
+      "fov_deg": 46.0,
+      "shape": "slats",
+      "fit_iou": 0.910362920857018,
+      "pose": {
+        "x": -0.29000000000000004,
+        "y": 0.74,
+        "z": 0.0,
+        "yaw_deg": 25.25,
+        "scale": 0.8300000000000001
+      },
+      "gt_errors": {
+        "x_abs": 0.02999999999999997,
+        "y_abs": 0.42,
+        "yaw_abs_deg": 0.25,
+        "scale_abs": 0.16999999999999993
+      }
+    },
+    {
+      "fov_deg": 58.0,
+      "shape": "slats",
+      "fit_iou": 0.8145973154362416,
+      "pose": {
+        "x": -0.34500000000000003,
+        "y": 0.36,
+        "z": 0.0,
+        "yaw_deg": 22.0,
+        "scale": 0.9875000000000002
+      },
+      "gt_errors": {
+        "x_abs": 0.025000000000000022,
+        "y_abs": 0.03999999999999998,
+        "yaw_abs_deg": 3.0,
+        "scale_abs": 0.012499999999999845
+      }
+    },
+    {
+      "fov_deg": 70.0,
+      "shape": "slats",
+      "fit_iou": 0.8839779005524862,
+      "pose": {
+        "x": -0.34500000000000003,
+        "y": -0.07999999999999999,
+        "z": 0.0,
+        "yaw_deg": 27.0,
+        "scale": 1.1625000000000003
+      },
+      "gt_errors": {
+        "x_abs": 0.025000000000000022,
+        "y_abs": 0.4,
+        "yaw_abs_deg": 2.0,
+        "scale_abs": 0.1625000000000003
+      }
+    }
+  ],
+  "fair_start_pose": {
+    "x": -0.3175,
+    "y": 0.32,
+    "z": 0.0,
+    "yaw_deg": 24.75,
+    "scale": 1.0050000000000001
+  },
+  "wrong_initial_fit": 0.7409481149682717,
+  "fair_candidates": {
+    "wrong_panel": {
+      "iou": 0.7409481149682717,
+      "pose": {
+        "x": -0.3175,
+        "y": 0.32,
+        "z": 0.0,
+        "yaw_deg": 24.75,
+        "scale": 1.0050000000000001
+      },
+      "gt_errors": {
+        "x_abs": 0.0025000000000000022,
+        "y_abs": 0.0,
+        "yaw_abs_deg": 0.25,
+        "scale_abs": 0.0050000000000001155
+      }
+    },
+    "true_slats_oracle": {
+      "iou": 0.9175800087680842,
+      "pose": {
+        "x": -0.3175,
+        "y": 0.32,
+        "z": 0.0,
+        "yaw_deg": 24.75,
+        "scale": 1.0050000000000001
+      },
+      "gt_errors": {
+        "x_abs": 0.0025000000000000022,
+        "y_abs": 0.0,
+        "yaw_abs_deg": 0.25,
+        "scale_abs": 0.0050000000000001155
+      }
+    },
+    "low_shape": {
+      "iou": 0.714164546225615,
+      "pose": {
+        "x": -0.3175,
+        "y": 0.32,
+        "z": 0.0,
+        "yaw_deg": 24.75,
+        "scale": 1.0050000000000001
+      },
+      "gt_errors": {
+        "x_abs": 0.0025000000000000022,
+        "y_abs": 0.0,
+        "yaw_abs_deg": 0.25,
+        "scale_abs": 0.0050000000000001155
+      }
+    },
+    "alternating": {
+      "iou": 0.9175800087680842,
+      "kind": "slats",
+      "pose": {
+        "x": -0.3175,
+        "y": 0.32,
+        "z": 0.0,
+        "yaw_deg": 24.75,
+        "scale": 1.0050000000000001
+      },
+      "gt_errors": {
+        "x_abs": 0.0025000000000000022,
+        "y_abs": 0.0,
+        "yaw_abs_deg": 0.25,
+        "scale_abs": 0.0050000000000001155
+      }
+    }
+  },
+  "alternation_trace": [
+    {
+      "round": 1,
+      "before_fit_scores": {
+        "slats": 0.9175800087680842,
+        "panel": 0.7409481149682717,
+        "low": 0.714164546225615
+      },
+      "selected": "slats",
+      "fit_iou": 0.9175800087680842,
+      "pose": {
+        "x": -0.3175,
+        "y": 0.32,
+        "z": 0.0,
+        "yaw_deg": 24.75,
+        "scale": 1.0050000000000001
+      },
+      "gt_errors": {
+        "x_abs": 0.0025000000000000022,
+        "y_abs": 0.0,
+        "yaw_abs_deg": 0.25,
+        "scale_abs": 0.0050000000000001155
+      }
+    },
+    {
+      "round": 2,
+      "before_fit_scores": {
+        "slats": 0.9175800087680842,
+        "panel": 0.7409481149682717,
+        "low": 0.714164546225615
+      },
+      "selected": "slats",
+      "fit_iou": 0.9175800087680842,
+      "pose": {
+        "x": -0.3175,
+        "y": 0.32,
+        "z": 0.0,
+        "yaw_deg": 24.75,
+        "scale": 1.0050000000000001
+      },
+      "gt_errors": {
+        "x_abs": 0.0025000000000000022,
+        "y_abs": 0.0,
+        "yaw_abs_deg": 0.25,
+        "scale_abs": 0.0050000000000001155
+      }
+    }
+  ],
+  "counter": {
+    "objective_evaluations": 7543,
+    "elapsed_cpu_s": 12.292
+  },
+  "limitations": [
+    "Meshes were modeled in Blender and rendered via Cycles CPU, not naturally scanned assets",
+    "Independent projected mask uses Pillow polygon union (no z-buffer) and fixed Blender occluder mask for occluded frame",
+    "Ground truth camera and pose are known only because scene was constructed",
+    "Optimized image mask IoU does not imply unique 3D shape/yaw/metric scale",
+    "No external depth, MoGe, DA3, YOLO or trained CAST ObjectGen/AlignGen",
+    "No material realism, photometric consistency, multi-view recovery or contact SDF tested"
+  ]
+}

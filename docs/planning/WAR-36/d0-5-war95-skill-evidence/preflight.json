@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "source_is_WAR95": true,
+    "changed_only_shot02": true,
+    "shot03_static_and_pixel_same": true,
+    "key_clear_degraded": true,
+    "key_width_degraded": true,
+    "key_recovered_still_visible": true,
+    "no_formal_plan_identity": true,
+    "human_recognition_unknown": true
+  },
+  "passCount": 8,
+  "total": 8,
+  "skillActualVersion": "uninstalled candidate, text-guided review only",
+  "notAnIndependentModelBenchmark": true
+}

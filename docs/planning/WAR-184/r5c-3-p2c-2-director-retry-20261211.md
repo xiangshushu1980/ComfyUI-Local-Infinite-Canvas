@@ -1,0 +1,3 @@
+# P2c-2 导演实际参考任务恢复
+2026-12-11 CST，用户报告WSL刚重启并要求进入下一检查点。Eric重连，uptime不足1分钟；GPU 0MiB/0%，Hive occupancy空，ComfyUI及Strata inactive。上一P2c-2会话01a260f9-c46f-7821-9b6b-6cc4adea1111，01:21:51启动、01:27:00 exit=1（309秒），result.md为空；末尾事件仅有成功的文件读取，没有turn.completed或可定位的退出原因，不能断言由WSL重启导致。旧日志、失败证据全部保留，不发布空稿。全部25项输入SHA验证通过，包括4张已确认原始PNG；无需重新生成/审核。
+已实际启动同样作品输入的Luna High独立只读重试PID3191，thread 01a260ff-f634-72a2-b7d1-bb1b50ae7bb7，原型evidence/p2c2-director-reference-retry/。四张实际PNG由CLI -i重新附加，固定输入、原文及冻结V1校验；仅在任务末尾追加避免冗余重复读、优先C/D/E必要拍摄/补图判断的恢复要求。结果待审；未声称实际图像消费或P2c-2通过。先保留GPU空闲，待导演必要补图判断，按需Qwen，随后导演+H3技能制作Tela请求；未启媒体、不改生产/原文/V1、不启动Strata或派发WAR-185。用户已确认人物及美术，Canvas导入缺陷仍不阻塞创作。

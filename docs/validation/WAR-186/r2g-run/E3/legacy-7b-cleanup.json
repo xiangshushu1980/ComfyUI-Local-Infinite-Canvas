@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-12T14:07:15.194424+00:00",
+  "removed": "/mnt/model-store/library/comfy/SEEDVR2/seedvr2_ema_7b_fp8_e4m3fn_mixed_block35_fp16.safetensors",
+  "bytes": 8466296338,
+  "replacement": "/home/sean/projects/models/comfy/diffusion_models/seedvr2_7b_int8_convrot.safetensors",
+  "replacement_sha256": "5aa0d25fc9d35e449b659d0c9a5dcb22e2a4fa04032101b95a39da42b32c1be6",
+  "reason": "User previously approved cleanup once replacement usable; current native catalog excludes hidden legacy SeedVR2 workflows, E3 static image verified. Retain old 3B video model pending video equivalence; retain plugin/shared VAE.",
+  "status": "removed_verified"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "FOUND",
+  "path": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124/docs/knowledge-governance.md",
+  "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f",
+  "line_start": 3,
+  "line_end": 3,
+  "text": "本项目按需使用用户级 `project-docs` 维护本地文档与证据；Hindsight coding-agent 的记忆操作遵循当前环境的插件说明，不在项目内复制通用操作规则。\n",
+  "next_line": 4,
+  "total_lines": 10,
+  "generation_bound": true,
+  "snapshot_generation": null,
+  "source_id": "c5c7d791f568af12cdfdbe90",
+  "scope": "docs",
+  "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+  "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+  "source_status": "tracked_clean"
+}

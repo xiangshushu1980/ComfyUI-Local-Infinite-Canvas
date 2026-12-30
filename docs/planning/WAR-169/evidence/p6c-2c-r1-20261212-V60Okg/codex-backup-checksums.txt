@@ -1,0 +1,2 @@
+bd177f01088dc0b47c9da7bb42ae08325123926712afa3b439a0f04d6ac9f256  /home/sean/.local/share/fnm/node-versions/v24.18.0/installation/lib/node_modules/@openai/codex/package.json
+bd177f01088dc0b47c9da7bb42ae08325123926712afa3b439a0f04d6ac9f256  /home/sean/.local/share/codex-upgrade-backups/20261212-162053-0.175.0/codex/package.json

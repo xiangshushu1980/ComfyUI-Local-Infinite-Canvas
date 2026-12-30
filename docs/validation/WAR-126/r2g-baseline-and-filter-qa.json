@@ -1,0 +1,1435 @@
+{
+  "stage": "R2g CPU geometric baseline and conservative semantic conflict gate",
+  "input": "R2f real B/C SAM2 lift at 4 BU bands; no rerender, no models, no new GPU",
+  "exactReversePathCheck": {
+    "nFrames": 144,
+    "maxCenterDifferenceBU": 0.009098065887868812,
+    "meanCenterDifferenceBU": 0.004518298875903356,
+    "nWithin0p001BU": 30
+  },
+  "cPanCenterDriftBU": 0.0,
+  "removedRoofCandidates": [
+    "B_pull_f0001_traditional-tiled-roof_b00",
+    "B_pull_f0001_traditional-tiled-roof_b01"
+  ],
+  "roofCandidateCount": 8,
+  "conflictGate": {
+    "overlapThreshold": 0.85,
+    "source": "SAM2 roof-fence overlap; not independent pixel GT",
+    "usesHumanMasksForDecision": false,
+    "posthocManualRegionScores": [
+      {
+        "observationId": "B_pull_f0001_traditional-tiled-roof_b00",
+        "tp": 2,
+        "fn": 1045,
+        "fp": 2952,
+        "tn": 1665,
+        "precision": 0.0006770480704129993,
+        "recall": 0.0019102196752626551,
+        "sampledRegionIoU": 0.0005001250312578145,
+        "modelPredictedIoU": 0.6170871257781982
+      },
+      {
+        "observationId": "B_pull_f0001_traditional-tiled-roof_b01",
+        "tp": 26,
+        "fn": 1021,
+        "fp": 2977,
+        "tn": 1640,
+        "precision": 0.008658008658008658,
+        "recall": 0.024832855778414518,
+        "sampledRegionIoU": 0.0064612326043737576,
+        "modelPredictedIoU": 0.8477148413658142
+      }
+    ]
+  },
+  "fourBands": [
+    {
+      "depthBandBU": 0.2,
+      "before": {
+        "nClusters": 17,
+        "nMultiView": 5,
+        "nClustersByLabel": {
+          "bamboo fence": 7,
+          "small stone bridge": 1,
+          "stone lantern": 3,
+          "traditional tiled roof": 6
+        },
+        "nMasksByLabel": {
+          "bamboo fence": 9,
+          "small stone bridge": 6,
+          "stone lantern": 12,
+          "traditional tiled roof": 8
+        },
+        "bridgeViews": [
+          6
+        ],
+        "lanternViews": [
+          6,
+          5,
+          1
+        ],
+        "roofViews": [
+          3,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "after": {
+        "nClusters": 16,
+        "nMultiView": 5,
+        "nClustersByLabel": {
+          "bamboo fence": 7,
+          "small stone bridge": 1,
+          "stone lantern": 3,
+          "traditional tiled roof": 5
+        },
+        "nMasksByLabel": {
+          "bamboo fence": 9,
+          "small stone bridge": 6,
+          "stone lantern": 12,
+          "traditional tiled roof": 6
+        },
+        "bridgeViews": [
+          6
+        ],
+        "lanternViews": [
+          6,
+          5,
+          1
+        ],
+        "roofViews": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "unchangedNonRoofPartitions": true,
+      "candidateClustersAfter": [
+        {
+          "label": "bamboo fence",
+          "members": [
+            "B_pull_f0001_bamboo-fence_b00",
+            "B_pull_f0144_bamboo-fence_b01",
+            "C_pan_f0072_bamboo-fence_b01"
+          ],
+          "nViews": 3,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 2.768,
+          "maxCameraBaselineBU": 0.8674,
+          "nUniqueCameraCenters": 3,
+          "centerBU": [
+            -3.1691408157348633,
+            -1.310741901397705,
+            0.5633864402770996
+          ]
+        },
+        {
+          "label": "small stone bridge",
+          "members": [
+            "B_pull_f0001_small-stone-bridge_b00",
+            "B_pull_f0072_small-stone-bridge_b00",
+            "B_pull_f0144_small-stone-bridge_b00",
+            "C_pan_f0001_small-stone-bridge_b00",
+            "C_pan_f0072_small-stone-bridge_b00",
+            "C_pan_f0144_small-stone-bridge_b00"
+          ],
+          "nViews": 6,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 4.939,
+          "maxCameraBaselineBU": 0.8674,
+          "nUniqueCameraCenters": 4,
+          "centerBU": [
+            -1.865614794280163,
+            -0.3321026363042894,
+            -0.584081914785257
+          ]
+        },
+        {
+          "label": "stone lantern",
+          "members": [
+            "B_pull_f0001_stone-lantern_b00",
+            "B_pull_f0072_stone-lantern_b00",
+            "B_pull_f0144_stone-lantern_b00",
+            "C_pan_f0001_stone-lantern_b00",
+            "C_pan_f0072_stone-lantern_b00",
+            "C_pan_f0144_stone-lantern_b00"
+          ],
+          "nViews": 6,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 3.824,
+          "maxCameraBaselineBU": 0.8674,
+          "nUniqueCameraCenters": 4,
+          "centerBU": [
+            -2.261945577537451,
+            0.8355377435636138,
+            -0.364489887229703
+          ]
+        },
+        {
+          "label": "stone lantern",
+          "members": [
+            "B_pull_f0001_stone-lantern_b01"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -1.1126645853872386,
+            1.9537336167251955,
+            -0.3479543711843808
+          ]
+        },
+        {
+          "label": "stone lantern",
+          "members": [
+            "B_pull_f0001_stone-lantern_b02",
+            "B_pull_f0072_stone-lantern_b01",
+            "B_pull_f0144_stone-lantern_b01",
+            "C_pan_f0001_stone-lantern_b01",
+            "C_pan_f0144_stone-lantern_b01"
+          ],
+          "nViews": 5,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 4.36,
+          "maxCameraBaselineBU": 0.8674,
+          "nUniqueCameraCenters": 4,
+          "centerBU": [
+            -1.9654285018123798,
+            0.3643084970116615,
+            -0.4257879363000393
+          ]
+        },
+        {
+          "label": "bamboo fence",
+          "members": [
+            "B_pull_f0072_bamboo-fence_b00"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -2.2649380415678024,
+            0.448310486972332,
+            0.32472531497478485
+          ]
+        },
+        {
+          "label": "traditional tiled roof",
+          "members": [
+            "B_pull_f0072_traditional-tiled-roof_b00"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -3.4640567970852696,
+            -1.5303090123399612,
+            0.5345625848238987
+          ]
+        },
+        {
+          "label": "bamboo fence",
+          "members": [
+            "B_pull_f0144_bamboo-fence_b00"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -2.4720092128600752,
+            1.4273232559614544,
+            -0.053807424955101456
+          ]
+        },
+        {
+          "label": "traditional tiled roof",
+          "members": [
+            "B_pull_f0144_traditional-tiled-roof_b00",
+            "C_pan_f0001_traditional-tiled-roof_b00"
+          ],
+          "nViews": 2,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 0.804,
+          "maxCameraBaselineBU": 0.0995,
+          "nUniqueCameraCenters": 2,
+          "centerBU": [
+            -3.154376897432737,
+            -1.6783405077775777,
+            0.6264935308594817
+          ]
+        },
+        {
+          "label": "bamboo fence",
+          "members": [
+            "C_pan_f0001_bamboo-fence_b00"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -1.8155324158757102,
+            2.0836645822261435,
+            0.022901681122274274
+          ]
+        },
+        {
+          "label": "bamboo fence",
+          "members": [
+            "C_pan_f0001_bamboo-fence_b01"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -1.5784462605203902,
+            1.305634685925075,
+            0.08042640345437187
+          ]
+        },
+        {
+          "label": "bamboo fence",
+          "members": [
+            "C_pan_f0072_bamboo-fence_b00"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            0.72576402425766,
+            1.4340894937515258,
+            -0.27892996072769166
+          ]
+        },
+        {
+          "label": "traditional tiled roof",
+          "members": [
+            "C_pan_f0072_traditional-tiled-roof_b00"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -3.3172099765004783,
+            -1.5862219747284363,
+            0.5847564430200848
+          ]
+        },
+        {
+          "label": "bamboo fence",
+          "members": [
+            "C_pan_f0144_bamboo-fence_b00"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -3.1991217136383057,
+            -1.2660034894943237,
+            0.1763022541999817
+          ]
+        },
+        {
+          "label": "traditional tiled roof",
+          "members": [
+            "C_pan_f0144_traditional-tiled-roof_b00"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -3.776128691016582,
+            -1.3648791234744222,
+            0.5581272752596098
+          ]
+        },
+        {
+          "label": "traditional tiled roof",
+          "members": [
+            "C_pan_f0144_traditional-tiled-roof_b01"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -3.6065380230545996,
+            -1.3875330537557602,
+            0.5956600095145405
+          ]
+        }
+      ]
+    },
+    {
+      "depthBandBU": 0.4,
+      "before": {
+        "nClusters": 16,
+        "nMultiView": 6,
+        "nClustersByLabel": {
+          "bamboo fence": 8,
+          "small stone bridge": 1,
+          "stone lantern": 3,
+          "traditional tiled roof": 4
+        },
+        "nMasksByLabel": {
+          "bamboo fence": 9,
+          "small stone bridge": 6,
+          "stone lantern": 12,
+          "traditional tiled roof": 8
+        },
+        "bridgeViews": [
+          6
+        ],
+        "lanternViews": [
+          6,
+          5,
+          1
+        ],
+        "roofViews": [
+          4,
+          2,
+          1,
+          1
+        ]
+      },
+      "after": {
+        "nClusters": 15,
+        "nMultiView": 6,
+        "nClustersByLabel": {
+          "bamboo fence": 8,
+          "small stone bridge": 1,
+          "stone lantern": 3,
+          "traditional tiled roof": 3
+        },
+        "nMasksByLabel": {
+          "bamboo fence": 9,
+          "small stone bridge": 6,
+          "stone lantern": 12,
+          "traditional tiled roof": 6
+        },
+        "bridgeViews": [
+          6
+        ],
+        "lanternViews": [
+          6,
+          5,
+          1
+        ],
+        "roofViews": [
+          3,
+          2,
+          1
+        ]
+      },
+      "unchangedNonRoofPartitions": true,
+      "candidateClustersAfter": [
+        {
+          "label": "bamboo fence",
+          "members": [
+            "B_pull_f0001_bamboo-fence_b00"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -3.1951760053634644,
+            -1.231896996498108,
+            0.39557018876075745
+          ]
+        },
+        {
+          "label": "small stone bridge",
+          "members": [
+            "B_pull_f0001_small-stone-bridge_b00",
+            "B_pull_f0072_small-stone-bridge_b00",
+            "B_pull_f0144_small-stone-bridge_b00",
+            "C_pan_f0001_small-stone-bridge_b00",
+            "C_pan_f0072_small-stone-bridge_b00",
+            "C_pan_f0144_small-stone-bridge_b00"
+          ],
+          "nViews": 6,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 4.796,
+          "maxCameraBaselineBU": 0.8674,
+          "nUniqueCameraCenters": 4,
+          "centerBU": [
+            -1.9176956015067976,
+            -0.2545634471959951,
+            -0.5812772565491087
+          ]
+        },
+        {
+          "label": "stone lantern",
+          "members": [
+            "B_pull_f0001_stone-lantern_b00",
+            "B_pull_f0072_stone-lantern_b00",
+            "B_pull_f0144_stone-lantern_b00",
+            "C_pan_f0001_stone-lantern_b00",
+            "C_pan_f0072_stone-lantern_b00",
+            "C_pan_f0144_stone-lantern_b00"
+          ],
+          "nViews": 6,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 3.817,
+          "maxCameraBaselineBU": 0.8674,
+          "nUniqueCameraCenters": 4,
+          "centerBU": [
+            -2.267571076640988,
+            0.8377725681179151,
+            -0.36602670393684716
+          ]
+        },
+        {
+          "label": "stone lantern",
+          "members": [
+            "B_pull_f0001_stone-lantern_b01"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -1.1262745729742203,
+            1.9713830890502522,
+            -0.34843797670966165
+          ]
+        },
+        {
+          "label": "stone lantern",
+          "members": [
+            "B_pull_f0001_stone-lantern_b02",
+            "B_pull_f0072_stone-lantern_b01",
+            "B_pull_f0144_stone-lantern_b01",
+            "C_pan_f0001_stone-lantern_b01",
+            "C_pan_f0144_stone-lantern_b01"
+          ],
+          "nViews": 5,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 4.354,
+          "maxCameraBaselineBU": 0.8674,
+          "nUniqueCameraCenters": 4,
+          "centerBU": [
+            -1.972354696698166,
+            0.3685761199613507,
+            -0.43175093901272005
+          ]
+        },
+        {
+          "label": "bamboo fence",
+          "members": [
+            "B_pull_f0072_bamboo-fence_b00",
+            "C_pan_f0144_bamboo-fence_b00"
+          ],
+          "nViews": 2,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 1.74,
+          "maxCameraBaselineBU": 0.3712,
+          "nUniqueCameraCenters": 2,
+          "centerBU": [
+            -2.3063774375732127,
+            0.5137968789614163,
+            0.23615632692208657
+          ]
+        },
+        {
+          "label": "traditional tiled roof",
+          "members": [
+            "B_pull_f0072_traditional-tiled-roof_b00",
+            "C_pan_f0144_traditional-tiled-roof_b01"
+          ],
+          "nViews": 2,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 1.379,
+          "maxCameraBaselineBU": 0.3712,
+          "nUniqueCameraCenters": 2,
+          "centerBU": [
+            -3.5834087678008366,
+            -1.435745067255247,
+            0.5628196009798607
+          ]
+        },
+        {
+          "label": "bamboo fence",
+          "members": [
+            "B_pull_f0144_bamboo-fence_b00"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -2.5977480339060834,
+            1.2821178400044944,
+            -0.031670233173000044
+          ]
+        },
+        {
+          "label": "bamboo fence",
+          "members": [
+            "B_pull_f0144_bamboo-fence_b01"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -2.499835741519928,
+            0.07381247878074645,
+            0.33696835935115815
+          ]
+        },
+        {
+          "label": "traditional tiled roof",
+          "members": [
+            "B_pull_f0144_traditional-tiled-roof_b00",
+            "C_pan_f0001_traditional-tiled-roof_b00",
+            "C_pan_f0072_traditional-tiled-roof_b00"
+          ],
+          "nViews": 3,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 0.792,
+          "maxCameraBaselineBU": 0.0995,
+          "nUniqueCameraCenters": 2,
+          "centerBU": [
+            -3.187814381035849,
+            -1.6526230061417602,
+            0.5874644752478295
+          ]
+        },
+        {
+          "label": "bamboo fence",
+          "members": [
+            "C_pan_f0001_bamboo-fence_b00"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -2.078567736036359,
+            1.8305132944807394,
+            -0.03193972378782136
+          ]
+        },
+        {
+          "label": "bamboo fence",
+          "members": [
+            "C_pan_f0001_bamboo-fence_b01"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -1.7615770215683795,
+            1.3731485871558493,
+            0.04400048293965928
+          ]
+        },
+        {
+          "label": "bamboo fence",
+          "members": [
+            "C_pan_f0072_bamboo-fence_b00"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            0.6849590052257885,
+            1.4706355116584084,
+            -0.27962442419745703
+          ]
+        },
+        {
+          "label": "bamboo fence",
+          "members": [
+            "C_pan_f0072_bamboo-fence_b01"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -2.7226541519165037,
+            -0.3232420086860657,
+            0.3440039873123169
+          ]
+        },
+        {
+          "label": "traditional tiled roof",
+          "members": [
+            "C_pan_f0144_traditional-tiled-roof_b00"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -3.831131677840643,
+            -1.3318943823305305,
+            0.5701775599612994
+          ]
+        }
+      ]
+    },
+    {
+      "depthBandBU": 0.8,
+      "before": {
+        "nClusters": 13,
+        "nMultiView": 7,
+        "nClustersByLabel": {
+          "bamboo fence": 4,
+          "small stone bridge": 1,
+          "stone lantern": 3,
+          "traditional tiled roof": 5
+        },
+        "nMasksByLabel": {
+          "bamboo fence": 9,
+          "small stone bridge": 6,
+          "stone lantern": 12,
+          "traditional tiled roof": 8
+        },
+        "bridgeViews": [
+          6
+        ],
+        "lanternViews": [
+          6,
+          5,
+          1
+        ],
+        "roofViews": [
+          3,
+          2,
+          1,
+          1,
+          1
+        ]
+      },
+      "after": {
+        "nClusters": 11,
+        "nMultiView": 7,
+        "nClustersByLabel": {
+          "bamboo fence": 4,
+          "small stone bridge": 1,
+          "stone lantern": 3,
+          "traditional tiled roof": 3
+        },
+        "nMasksByLabel": {
+          "bamboo fence": 9,
+          "small stone bridge": 6,
+          "stone lantern": 12,
+          "traditional tiled roof": 6
+        },
+        "bridgeViews": [
+          6
+        ],
+        "lanternViews": [
+          6,
+          5,
+          1
+        ],
+        "roofViews": [
+          3,
+          2,
+          1
+        ]
+      },
+      "unchangedNonRoofPartitions": true,
+      "candidateClustersAfter": [
+        {
+          "label": "bamboo fence",
+          "members": [
+            "B_pull_f0001_bamboo-fence_b00"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -2.1485676566759744,
+            0.7947250405947367,
+            0.12677869200706482
+          ]
+        },
+        {
+          "label": "small stone bridge",
+          "members": [
+            "B_pull_f0001_small-stone-bridge_b00",
+            "B_pull_f0072_small-stone-bridge_b00",
+            "B_pull_f0144_small-stone-bridge_b00",
+            "C_pan_f0001_small-stone-bridge_b00",
+            "C_pan_f0072_small-stone-bridge_b00",
+            "C_pan_f0144_small-stone-bridge_b00"
+          ],
+          "nViews": 6,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 4.703,
+          "maxCameraBaselineBU": 0.8674,
+          "nUniqueCameraCenters": 4,
+          "centerBU": [
+            -1.96576923405922,
+            -0.23222761991005664,
+            -0.5873286046103703
+          ]
+        },
+        {
+          "label": "stone lantern",
+          "members": [
+            "B_pull_f0001_stone-lantern_b00",
+            "B_pull_f0072_stone-lantern_b00",
+            "B_pull_f0144_stone-lantern_b00",
+            "C_pan_f0001_stone-lantern_b00",
+            "C_pan_f0072_stone-lantern_b00",
+            "C_pan_f0144_stone-lantern_b00"
+          ],
+          "nViews": 6,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 3.766,
+          "maxCameraBaselineBU": 0.8674,
+          "nUniqueCameraCenters": 4,
+          "centerBU": [
+            -2.3055268344193562,
+            0.8615142206400899,
+            -0.36962399739988394
+          ]
+        },
+        {
+          "label": "stone lantern",
+          "members": [
+            "B_pull_f0001_stone-lantern_b01"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -1.1435122017872363,
+            1.9886975617038278,
+            -0.35652227793122293
+          ]
+        },
+        {
+          "label": "stone lantern",
+          "members": [
+            "B_pull_f0001_stone-lantern_b02",
+            "B_pull_f0072_stone-lantern_b01",
+            "B_pull_f0144_stone-lantern_b01",
+            "C_pan_f0001_stone-lantern_b01",
+            "C_pan_f0144_stone-lantern_b01"
+          ],
+          "nViews": 5,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 4.287,
+          "maxCameraBaselineBU": 0.8674,
+          "nUniqueCameraCenters": 4,
+          "centerBU": [
+            -2.0179955369574323,
+            0.39307227762388325,
+            -0.446285013920661
+          ]
+        },
+        {
+          "label": "bamboo fence",
+          "members": [
+            "B_pull_f0072_bamboo-fence_b00",
+            "B_pull_f0144_bamboo-fence_b01",
+            "C_pan_f0001_bamboo-fence_b01",
+            "C_pan_f0072_bamboo-fence_b01",
+            "C_pan_f0144_bamboo-fence_b00"
+          ],
+          "nViews": 5,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 2.343,
+          "maxCameraBaselineBU": 0.4365,
+          "nUniqueCameraCenters": 3,
+          "centerBU": [
+            -1.5954863355969482,
+            2.0796436320406935,
+            -0.00682673221284693
+          ]
+        },
+        {
+          "label": "traditional tiled roof",
+          "members": [
+            "B_pull_f0072_traditional-tiled-roof_b00",
+            "C_pan_f0144_traditional-tiled-roof_b01"
+          ],
+          "nViews": 2,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 1.33,
+          "maxCameraBaselineBU": 0.3712,
+          "nUniqueCameraCenters": 2,
+          "centerBU": [
+            -3.673360483111369,
+            -1.3954199372028508,
+            0.573575704367204
+          ]
+        },
+        {
+          "label": "bamboo fence",
+          "members": [
+            "B_pull_f0144_bamboo-fence_b00",
+            "C_pan_f0001_bamboo-fence_b00"
+          ],
+          "nViews": 2,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 0.465,
+          "maxCameraBaselineBU": 0.0995,
+          "nUniqueCameraCenters": 2,
+          "centerBU": [
+            -2.5686224865380245,
+            1.3000021950325418,
+            -0.03460746510770592
+          ]
+        },
+        {
+          "label": "traditional tiled roof",
+          "members": [
+            "B_pull_f0144_traditional-tiled-roof_b00",
+            "C_pan_f0001_traditional-tiled-roof_b00",
+            "C_pan_f0072_traditional-tiled-roof_b00"
+          ],
+          "nViews": 3,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 0.778,
+          "maxCameraBaselineBU": 0.0995,
+          "nUniqueCameraCenters": 2,
+          "centerBU": [
+            -3.303115831366377,
+            -1.616498761254795,
+            0.6055651232254031
+          ]
+        },
+        {
+          "label": "bamboo fence",
+          "members": [
+            "C_pan_f0072_bamboo-fence_b00"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            0.5634110963179005,
+            1.5392498307757907,
+            -0.3207326266500685
+          ]
+        },
+        {
+          "label": "traditional tiled roof",
+          "members": [
+            "C_pan_f0144_traditional-tiled-roof_b00"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -3.7123869943585217,
+            -1.0876523119559345,
+            0.560360638777359
+          ]
+        }
+      ]
+    },
+    {
+      "depthBandBU": 1.6,
+      "before": {
+        "nClusters": 12,
+        "nMultiView": 7,
+        "nClustersByLabel": {
+          "bamboo fence": 3,
+          "small stone bridge": 1,
+          "stone lantern": 3,
+          "traditional tiled roof": 5
+        },
+        "nMasksByLabel": {
+          "bamboo fence": 9,
+          "small stone bridge": 6,
+          "stone lantern": 12,
+          "traditional tiled roof": 8
+        },
+        "bridgeViews": [
+          6
+        ],
+        "lanternViews": [
+          6,
+          5,
+          1
+        ],
+        "roofViews": [
+          3,
+          2,
+          1,
+          1,
+          1
+        ]
+      },
+      "after": {
+        "nClusters": 10,
+        "nMultiView": 7,
+        "nClustersByLabel": {
+          "bamboo fence": 3,
+          "small stone bridge": 1,
+          "stone lantern": 3,
+          "traditional tiled roof": 3
+        },
+        "nMasksByLabel": {
+          "bamboo fence": 9,
+          "small stone bridge": 6,
+          "stone lantern": 12,
+          "traditional tiled roof": 6
+        },
+        "bridgeViews": [
+          6
+        ],
+        "lanternViews": [
+          6,
+          5,
+          1
+        ],
+        "roofViews": [
+          3,
+          2,
+          1
+        ]
+      },
+      "unchangedNonRoofPartitions": true,
+      "candidateClustersAfter": [
+        {
+          "label": "bamboo fence",
+          "members": [
+            "B_pull_f0001_bamboo-fence_b00",
+            "B_pull_f0072_bamboo-fence_b00",
+            "B_pull_f0144_bamboo-fence_b00",
+            "C_pan_f0001_bamboo-fence_b00"
+          ],
+          "nViews": 4,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 3.221,
+          "maxCameraBaselineBU": 0.8674,
+          "nUniqueCameraCenters": 4,
+          "centerBU": [
+            -2.586994371365773,
+            1.2767005720035736,
+            -0.04645711107216149
+          ]
+        },
+        {
+          "label": "small stone bridge",
+          "members": [
+            "B_pull_f0001_small-stone-bridge_b00",
+            "B_pull_f0072_small-stone-bridge_b00",
+            "B_pull_f0144_small-stone-bridge_b00",
+            "C_pan_f0001_small-stone-bridge_b00",
+            "C_pan_f0072_small-stone-bridge_b00",
+            "C_pan_f0144_small-stone-bridge_b00"
+          ],
+          "nViews": 6,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 4.702,
+          "maxCameraBaselineBU": 0.8674,
+          "nUniqueCameraCenters": 4,
+          "centerBU": [
+            -1.9662831235501335,
+            -0.231950645705692,
+            -0.5873799495742877
+          ]
+        },
+        {
+          "label": "stone lantern",
+          "members": [
+            "B_pull_f0001_stone-lantern_b00",
+            "B_pull_f0072_stone-lantern_b00",
+            "B_pull_f0144_stone-lantern_b00",
+            "C_pan_f0001_stone-lantern_b00",
+            "C_pan_f0072_stone-lantern_b00",
+            "C_pan_f0144_stone-lantern_b00"
+          ],
+          "nViews": 6,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 3.766,
+          "maxCameraBaselineBU": 0.8674,
+          "nUniqueCameraCenters": 4,
+          "centerBU": [
+            -2.3055268344193562,
+            0.8615142206400899,
+            -0.36962399739988394
+          ]
+        },
+        {
+          "label": "stone lantern",
+          "members": [
+            "B_pull_f0001_stone-lantern_b01"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -1.1435122017872363,
+            1.9886975617038278,
+            -0.35652227793122293
+          ]
+        },
+        {
+          "label": "stone lantern",
+          "members": [
+            "B_pull_f0001_stone-lantern_b02",
+            "B_pull_f0072_stone-lantern_b01",
+            "B_pull_f0144_stone-lantern_b01",
+            "C_pan_f0001_stone-lantern_b01",
+            "C_pan_f0144_stone-lantern_b01"
+          ],
+          "nViews": 5,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 4.287,
+          "maxCameraBaselineBU": 0.8674,
+          "nUniqueCameraCenters": 4,
+          "centerBU": [
+            -2.0179955369574323,
+            0.39307227762388325,
+            -0.446285013920661
+          ]
+        },
+        {
+          "label": "traditional tiled roof",
+          "members": [
+            "B_pull_f0072_traditional-tiled-roof_b00",
+            "C_pan_f0144_traditional-tiled-roof_b01"
+          ],
+          "nViews": 2,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 1.24,
+          "maxCameraBaselineBU": 0.3712,
+          "nUniqueCameraCenters": 2,
+          "centerBU": [
+            -3.918880395399372,
+            -1.317934048985966,
+            0.5555848501068645
+          ]
+        },
+        {
+          "label": "bamboo fence",
+          "members": [
+            "B_pull_f0144_bamboo-fence_b01",
+            "C_pan_f0001_bamboo-fence_b01",
+            "C_pan_f0072_bamboo-fence_b01",
+            "C_pan_f0144_bamboo-fence_b00"
+          ],
+          "nViews": 4,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 0.465,
+          "maxCameraBaselineBU": 0.0995,
+          "nUniqueCameraCenters": 2,
+          "centerBU": [
+            -2.6070633309369557,
+            1.2624195851541749,
+            -0.043855116622090476
+          ]
+        },
+        {
+          "label": "traditional tiled roof",
+          "members": [
+            "B_pull_f0144_traditional-tiled-roof_b00",
+            "C_pan_f0001_traditional-tiled-roof_b00",
+            "C_pan_f0072_traditional-tiled-roof_b00"
+          ],
+          "nViews": 3,
+          "nDifferentShots": 2,
+          "maxRayAngleDeg": 0.746,
+          "maxCameraBaselineBU": 0.0995,
+          "nUniqueCameraCenters": 2,
+          "centerBU": [
+            -3.5257754515177684,
+            -1.5239387041113925,
+            0.6054071024904666
+          ]
+        },
+        {
+          "label": "bamboo fence",
+          "members": [
+            "C_pan_f0072_bamboo-fence_b00"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -0.02861379301649029,
+            1.826621035398063,
+            -0.38801680884118805
+          ]
+        },
+        {
+          "label": "traditional tiled roof",
+          "members": [
+            "C_pan_f0144_traditional-tiled-roof_b00"
+          ],
+          "nViews": 1,
+          "nDifferentShots": 1,
+          "maxRayAngleDeg": null,
+          "maxCameraBaselineBU": 0.0,
+          "nUniqueCameraCenters": 1,
+          "centerBU": [
+            -3.8947883395057654,
+            -1.1117819310513166,
+            0.5467599529365841
+          ]
+        }
+      ]
+    }
+  ],
+  "rayStatsAt0p40BU": {
+    "small stone bridge": [
+      {
+        "label": "small stone bridge",
+        "nViews": 6,
+        "nDifferentShots": 2,
+        "maxRayAngleDeg": 4.796,
+        "maxCameraBaselineBU": 0.8674,
+        "nUniqueCameraCenters": 4,
+        "centerBU": [
+          -1.9176956015067976,
+          -0.2545634471959951,
+          -0.5812772565491087
+        ]
+      }
+    ],
+    "stone lantern": [
+      {
+        "label": "stone lantern",
+        "nViews": 6,
+        "nDifferentShots": 2,
+        "maxRayAngleDeg": 3.817,
+        "maxCameraBaselineBU": 0.8674,
+        "nUniqueCameraCenters": 4,
+        "centerBU": [
+          -2.267571076640988,
+          0.8377725681179151,
+          -0.36602670393684716
+        ]
+      },
+      {
+        "label": "stone lantern",
+        "nViews": 5,
+        "nDifferentShots": 2,
+        "maxRayAngleDeg": 4.354,
+        "maxCameraBaselineBU": 0.8674,
+        "nUniqueCameraCenters": 4,
+        "centerBU": [
+          -1.972354696698166,
+          0.3685761199613507,
+          -0.43175093901272005
+        ]
+      },
+      {
+        "label": "stone lantern",
+        "nViews": 1,
+        "nDifferentShots": 1,
+        "maxRayAngleDeg": null,
+        "maxCameraBaselineBU": 0.0,
+        "nUniqueCameraCenters": 1,
+        "centerBU": [
+          -1.1262745729742203,
+          1.9713830890502522,
+          -0.34843797670966165
+        ]
+      }
+    ],
+    "bamboo fence": [
+      {
+        "label": "bamboo fence",
+        "nViews": 2,
+        "nDifferentShots": 2,
+        "maxRayAngleDeg": 1.74,
+        "maxCameraBaselineBU": 0.3712,
+        "nUniqueCameraCenters": 2,
+        "centerBU": [
+          -2.3063774375732127,
+          0.5137968789614163,
+          0.23615632692208657
+        ]
+      },
+      {
+        "label": "bamboo fence",
+        "nViews": 1,
+        "nDifferentShots": 1,
+        "maxRayAngleDeg": null,
+        "maxCameraBaselineBU": 0.0,
+        "nUniqueCameraCenters": 1,
+        "centerBU": [
+          -3.1951760053634644,
+          -1.231896996498108,
+          0.39557018876075745
+        ]
+      },
+      {
+        "label": "bamboo fence",
+        "nViews": 1,
+        "nDifferentShots": 1,
+        "maxRayAngleDeg": null,
+        "maxCameraBaselineBU": 0.0,
+        "nUniqueCameraCenters": 1,
+        "centerBU": [
+          -2.5977480339060834,
+          1.2821178400044944,
+          -0.031670233173000044
+        ]
+      },
+      {
+        "label": "bamboo fence",
+        "nViews": 1,
+        "nDifferentShots": 1,
+        "maxRayAngleDeg": null,
+        "maxCameraBaselineBU": 0.0,
+        "nUniqueCameraCenters": 1,
+        "centerBU": [
+          -2.499835741519928,
+          0.07381247878074645,
+          0.33696835935115815
+        ]
+      },
+      {
+        "label": "bamboo fence",
+        "nViews": 1,
+        "nDifferentShots": 1,
+        "maxRayAngleDeg": null,
+        "maxCameraBaselineBU": 0.0,
+        "nUniqueCameraCenters": 1,
+        "centerBU": [
+          -2.078567736036359,
+          1.8305132944807394,
+          -0.03193972378782136
+        ]
+      },
+      {
+        "label": "bamboo fence",
+        "nViews": 1,
+        "nDifferentShots": 1,
+        "maxRayAngleDeg": null,
+        "maxCameraBaselineBU": 0.0,
+        "nUniqueCameraCenters": 1,
+        "centerBU": [
+          -1.7615770215683795,
+          1.3731485871558493,
+          0.04400048293965928
+        ]
+      },
+      {
+        "label": "bamboo fence",
+        "nViews": 1,
+        "nDifferentShots": 1,
+        "maxRayAngleDeg": null,
+        "maxCameraBaselineBU": 0.0,
+        "nUniqueCameraCenters": 1,
+        "centerBU": [
+          0.6849590052257885,
+          1.4706355116584084,
+          -0.27962442419745703
+        ]
+      },
+      {
+        "label": "bamboo fence",
+        "nViews": 1,
+        "nDifferentShots": 1,
+        "maxRayAngleDeg": null,
+        "maxCameraBaselineBU": 0.0,
+        "nUniqueCameraCenters": 1,
+        "centerBU": [
+          -2.7226541519165037,
+          -0.3232420086860657,
+          0.3440039873123169
+        ]
+      }
+    ],
+    "traditional tiled roof": [
+      {
+        "label": "traditional tiled roof",
+        "nViews": 3,
+        "nDifferentShots": 2,
+        "maxRayAngleDeg": 0.792,
+        "maxCameraBaselineBU": 0.0995,
+        "nUniqueCameraCenters": 2,
+        "centerBU": [
+          -3.187814381035849,
+          -1.6526230061417602,
+          0.5874644752478295
+        ]
+      },
+      {
+        "label": "traditional tiled roof",
+        "nViews": 2,
+        "nDifferentShots": 2,
+        "maxRayAngleDeg": 1.379,
+        "maxCameraBaselineBU": 0.3712,
+        "nUniqueCameraCenters": 2,
+        "centerBU": [
+          -3.5834087678008366,
+          -1.435745067255247,
+          0.5628196009798607
+        ]
+      },
+      {
+        "label": "traditional tiled roof",
+        "nViews": 1,
+        "nDifferentShots": 1,
+        "maxRayAngleDeg": null,
+        "maxCameraBaselineBU": 0.0,
+        "nUniqueCameraCenters": 1,
+        "centerBU": [
+          -3.831131677840643,
+          -1.3318943823305305,
+          0.5701775599612994
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "Ray angles computed from tentative splat-cluster centers, not physical object truth",
+    "A/B reversed trajectory cannot count as independent baselines",
+    "SceneMap Object/Room/Floor/Portal/Collider MUST remain empty"
+  ]
+}

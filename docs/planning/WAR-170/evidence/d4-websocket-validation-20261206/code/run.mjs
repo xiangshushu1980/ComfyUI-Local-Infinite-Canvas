@@ -1,0 +1,11 @@
+import {createChatGPT} from './sdk/index.js';
+import {persistentEncryption} from './persistent-encryption.mjs';
+import {join} from 'node:path';
+import {homedir} from 'node:os';
+const storageDir=join(homedir(),'.local/state/canvas-lab/siwc');
+const {encryption}=await persistentEncryption(storageDir);
+const client=createChatGPT({appName:'Canvas Lab',appId:'canvas-lab-siwc-preview',redirectPort:17483,storageDir,credentialEncryption:encryption});
+const s=await client.getSession();
+console.log('SESSION',s.status,s.sharing);
+if(s.status!=='connected'||!s.sharing)throw Error('Normal SIWC sign-in required');
+await client.runWebSocketExperiment({signal:AbortSignal.timeout(480000)});

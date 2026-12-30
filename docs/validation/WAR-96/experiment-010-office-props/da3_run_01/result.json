@@ -1,0 +1,41 @@
+{
+  "lease_release_responsibility": "DCR caller",
+  "limitations": [
+    "Model units are not meters",
+    "Unseen surfaces have no evidence",
+    "GLB is only projected visible surface geometry; not functional full room",
+    "No independent camera pose calibration or image-to-room object boxes"
+  ],
+  "mesh": "2.5d_single_view_visible_surface_not_complete_room",
+  "model": "DA3 Base fp16",
+  "output_files": [
+    {
+      "bytes": 93323,
+      "comfy_filename": "depth_00001_.png",
+      "node": "9",
+      "path": "depth.png",
+      "sha256": "3bb3a4209af8bd5331fb9bffce91da24c78fd0e69f6754bc908e445b416f5d8c",
+      "subfolder": "war96/010_da3_office_20261119"
+    },
+    {
+      "bytes": 186007,
+      "comfy_filename": "confidence_00001_.png",
+      "node": "11",
+      "path": "confidence.png",
+      "sha256": "0a9b0bc8f4df643016d100465394bbc060f5878cb1e7f9c0cde8d8b71b0dda07",
+      "subfolder": "war96/010_da3_office_20261119"
+    },
+    {
+      "bytes": 6873224,
+      "comfy_filename": "surface_00001_.glb",
+      "node": "30",
+      "path": "surface.glb",
+      "sha256": "e68af967cc9369d573a6b5fa2fa3f14a9643af0079602a6c60c2d9e72f42bbf9",
+      "subfolder": "war96/010_da3_office_20261119"
+    }
+  ],
+  "prompt_id": "09ee3055-867e-40ac-b816-a57ce5027b52",
+  "resolution": 504,
+  "source_png_sha256": "e04ed50aced7f0c377d627a42897afe1b08c40cfe2c9f3ace1b45447555116d5",
+  "status": "COMPLETED_MONO_DA3_ONE_IMAGE"
+}

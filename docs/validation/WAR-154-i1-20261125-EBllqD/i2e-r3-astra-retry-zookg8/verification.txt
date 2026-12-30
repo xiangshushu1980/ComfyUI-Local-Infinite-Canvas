@@ -1,0 +1,11 @@
+#1 PASS: sentinel and cache controls, waivers and both roots
+#2 PASS: bad UTF-8, zero links, selected/processed coverage and per-source positive controls
+#3 PASS: wrong shape, count, unknown and mutated source, timeout map and exception
+#4/#5 PASS: attribution, skipped-only and 44 mixed records with a terminal diagnostic; [7977, 7804, 7898]
+#6 controls PASS: SHA/SQLite paths, failed registration/coverage, healthy misses, true empty scope, exact and same-scope rebuild
+#7 PASS: eligibility, malformed/unmapped hits and source pagination; unregistered tree covered by actual 38-test run
+#8 PASS: kernel READ + queued WRITE, reader release during wait, stale old writer
+#9 PASS: 100-window boundary, byte cursors and terminal oversized record
+#6 FAIL: same current nonempty manifest, zero active rows, expected explicit index failure, got NOT_FOUND
+Command exited with non-zero status 1
+wall=0.03 exit=1

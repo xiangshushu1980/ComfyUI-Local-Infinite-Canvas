@@ -1,0 +1,125 @@
+{
+  "one": {
+    "prompt_id": "48335c48-8b62-478b-9c20-2fa055fe06c4",
+    "video": "/home/sean/projects/ComfyUI/output/XIA-55-controlled/1beat-jump-s34001_00001_.mp4",
+    "sha256": "95c78a2562b245f2e70238f1b7eb203d900557999f917da445182f912dedca4b",
+    "size_bytes": 5837328,
+    "duration": 8.0,
+    "streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "width": 1024,
+        "height": 576,
+        "nb_frames": "192",
+        "r_frame_rate": "24/1"
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null,
+        "nb_frames": "251",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "scene_gt_0_3_selected_frame_indexes": [],
+    "frames": [
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/one-t0.25.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/one-t1.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/one-t2.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/one-t3.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/one-t4.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/one-t5.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/one-t6.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/one-t7.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/one-t7.7.jpg"
+    ],
+    "elapsed_s": 182.4,
+    "human_review": "PENDING",
+    "review_type": "manual review of 9 sampled frames 0.25,1,2,3,4,5,6,7,7.7 seconds; not complete playback",
+    "sampled_visual_observation": "跳跃/跨溪可见；右岸泥地可辨；约 7s 起站定；但抽帧中飞跃到触地包含较多连续跨步，需全片人工确认恰好一次起跳。"
+  },
+  "two": {
+    "prompt_id": "7abd9557-6e16-4533-ad97-ee86ac0f1aaa",
+    "video": "/home/sean/projects/ComfyUI/output/XIA-55-controlled/2beat-jump-s34001_00001_.mp4",
+    "sha256": "12fd28365570397b62f34d7b6ed51243e973711b62299166d5fc2778e8888b2f",
+    "size_bytes": 5634421,
+    "duration": 8.0,
+    "streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "width": 1024,
+        "height": 576,
+        "nb_frames": "192",
+        "r_frame_rate": "24/1"
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null,
+        "nb_frames": "251",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "scene_gt_0_3_selected_frame_indexes": [],
+    "frames": [
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/two-t0.25.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/two-t1.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/two-t2.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/two-t3.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/two-t4.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/two-t5.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/two-t6.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/two-t7.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/two-t7.7.jpg"
+    ],
+    "elapsed_s": 86.7,
+    "human_review": "PENDING",
+    "review_type": "manual review of 9 sampled frames 0.25,1,2,3,4,5,6,7,7.7 seconds; not complete playback",
+    "sampled_visual_observation": "左岸短暂停顿/压身、约 4–5s 单次飞跃、6–7s 右岸泥地站定；按抽帧基本满足。"
+  },
+  "three": {
+    "prompt_id": "893128ef-0efa-4030-b762-aafef3db4263",
+    "video": "/home/sean/projects/ComfyUI/output/XIA-55-controlled/3beat-jump-s34001_00001_.mp4",
+    "sha256": "54819aa0a9860e18122d6430ac4c61b885a9979ecb1332024110d596a822643b",
+    "size_bytes": 6175994,
+    "duration": 8.0,
+    "streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "width": 1024,
+        "height": 576,
+        "nb_frames": "192",
+        "r_frame_rate": "24/1"
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null,
+        "nb_frames": "251",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "scene_gt_0_3_selected_frame_indexes": [],
+    "frames": [
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/three-t0.25.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/three-t1.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/three-t2.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/three-t3.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/three-t4.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/three-t5.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/three-t6.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/three-t7.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-controlled-jump/three-t7.7.jpg"
+    ],
+    "elapsed_s": 81.9,
+    "human_review": "PENDING",
+    "review_type": "manual review of 9 sampled frames 0.25,1,2,3,4,5,6,7,7.7 seconds; not complete playback",
+    "sampled_visual_observation": "左岸接近、短暂压低/蓄力、约 5s 单次飞跃、6s 右岸、7–7.7s 静止；压身姿态短暂但可观察。"
+  }
+}

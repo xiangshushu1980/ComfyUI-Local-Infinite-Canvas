@@ -1,0 +1,5 @@
+租约 db2d5d21-f966-40c9-933a-26e790e198b3 已授予（canvas-lab-chatgpt-dcr-WAR-186-R2b）
+  资源: gpu:0 · ttl 900000ms
+  到期: 2026-12-11T11:55:44.982963942Z
+  心跳: hive-resource lease heartbeat db2d5d21-f966-40c9-933a-26e790e198b3 --ttl 900000
+  释放: hive-resource lease release db2d5d21-f966-40c9-933a-26e790e198b3

@@ -1,0 +1,285 @@
+{
+  "task": "WAR-95",
+  "pass": "INDEPENDENT_REOPEN_AND_AUDIT",
+  "label": "candidate",
+  "blendPath": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-95\\run1\\candidate.blend",
+  "blenderVersion": "5.2.3 LTS",
+  "sceneId": "war95-key-room-v0",
+  "sourceHash": "1893d88705be8203cf36f439a05fa94981cb4b4490f179e9b9609b109fdf2e5d",
+  "objects": 45,
+  "objectStateHashesEveryFrame": {
+    "actor:lin:eye-left": "a5cdc488e58b79ec01f25b00c1650d6a65f02d4060de2bf54a6ea6290380d921",
+    "actor:lin:eye-right": "0ae148a71475463882f7d3474c1c030b7c66d065dd4d33f3e361d6e0f2050b48",
+    "actor:lin:forearm-left": "9da828a0011e6ffd93aa5cb07b2c6b3a341a16427fe779e51d4ddc1ef9e0200a",
+    "actor:lin:forearm-right": "93b7ab2054d1eaac176d2cab6052e6b32dd682b1dba7a447905168c61d748261",
+    "actor:lin:hand-left": "970a2169d710bc16fef1ef10be7d8029a1946ff6d74f23b1b45a7555877b03aa",
+    "actor:lin:hand-right": "d069c20fc7791945dfef91d8f930237734884c151a9dbf441a8c9dbf04e94728",
+    "actor:lin:head": "93ef6145e59f1b7c0c2f174314a67d327df64123bb7ca36079bafb3cefcbc12a",
+    "actor:lin:hips": "c8be786320325aea0a6e21bb4aa2bb44e9fc4ec1ec8eaec26270f8b966becbd1",
+    "actor:lin:leg:-1": "9565c64ce2177820e42ea4e747713160cdf96006037800a3041e7accfb674805",
+    "actor:lin:leg:1": "a4f63616c0c798e8ab4107fb5c8b1ff48342b770c33cfb01940172bbd0f154be",
+    "actor:lin:shoulders": "ad2e2573664535fa8aa09ba9c2fc0b70bfcb6c2990e7c61c2d9a30f04c0a2017",
+    "actor:lin:torso": "06dbcbda40e0825c74e935480a7b59a8cf3fc6fcd5e9f51800fe834fe51da831",
+    "actor:lin:upper-left": "5b5a8679a77a19bd569fcb666b3f002b11203f0bda7c95b03869be336a7d4267",
+    "actor:lin:upper-right": "d90083026197cc4def6209c8fc673b3c91fdb605cd6e5db7e65a681e6a51ad2c",
+    "actor:zhou:eye-left": "4f3dbc75e2d11da21ca570a3ec386e290f6a80749e1dd16616f0b1b531138197",
+    "actor:zhou:eye-right": "f8384516319119d28b4ef59fb6283b005ca2d457172ff9950fc12a18c6537bc4",
+    "actor:zhou:head": "a5e2aa071a5615372b0ff993fd1e013a845011b09e0774087223189072da4415",
+    "actor:zhou:leg:-1": "0567c4c6bb301f89c058c1962835e3005305b17c234b4687d5ef9d5834c219ec",
+    "actor:zhou:leg:1": "723a0ad519e69652cb2eaf9362500441cbf7ea6458c826440a2cfbf6542e1f33",
+    "actor:zhou:root": "397621fd6b9ac3f232466df2e00c5207acfebc7778e2108a365762b675fc303a",
+    "actor:zhou:shoulders": "563ee2e5aa4045ad476e9a59b7935ffba3a45fb3bb244b384eb62addc63c100d",
+    "actor:zhou:torso": "58b5e05946eb0eb108d24afaf0967b7209aec0cc1f0773137b66ef531b70cd32",
+    "camera:shot02": "16c4b97cde72d8cc039331d47f72c5b1aff82d2e8848daf3675dc4f72c280a89",
+    "camera:shot03": "fa918c6ca919b74db64e3a832820ff8bc35059580e4a7b1d5daa0d4bbed80a07",
+    "light:fill": "5a4253103ffbf56a443824f204e5482b3e8a4ecad66ee86c926b106de5f5d204",
+    "light:soft": "8ebd209e2d2585deff6c7efbdcb0ff5873e4161ea594f955eda7765bdd1a0d9d",
+    "prop:folder": "752cf083e462c8e9c637665c9bbc7fe29844e52f0a132b847a513a7220076d44",
+    "prop:key:ring": "a19c383388be9f406f41f1e2f6144c4c8b0ae6173998b73c46978463a59767ef",
+    "prop:key:stem": "b080f877b14ce13f6a391e85aaeccf6c0f22d3e8359c3e4b8b389a1fab76826d",
+    "prop:key:tooth": "3dbfeab2dd833e458590b0376a25b9ae7eb3f1268620b8cfe6ee32d4acdcad3f",
+    "prop:paper": "f0003b1cc75b41a2763a6c78ec7b96ba0b7bf5ec5563a2a1d11b7388f93b51ef",
+    "prop:stack:0": "2cab6eabd4a15f45df7f102fb6fdd4dd31ccbbba2e9391bb728aacf9661ec0ac",
+    "prop:stack:1": "6694a423c9b7a284163bb46081e3c348a0a72ad652a5d47fb2edc7a9dc984278",
+    "prop:stack:2": "d95d9c52bed661a19a0175698f3741d6c4a2693e5df35cef88adf15a1e620f37",
+    "prop:stack:3": "51f861e984e32a27b13f1b319487a40cd8abd1b6bd1a0b3473b8b2508fb0e4a6",
+    "scene:desk": "be8d8162e4c4bf2712d957b8c19d9ccc21d30dcdafd4ee51e45e2ef80aa63711",
+    "scene:desk-leg-0-0": "dbf7209c490ae2f98c75367e11865279301909bcbc4540302f4032028d55a7b7",
+    "scene:desk-leg-0-1": "184d36eaad19926f7c34f60a109cae87ce4798361556b84e3085917bf46cb3f1",
+    "scene:desk-leg-1-0": "7df55ad02d9f4be79040197fee29a74af4618906ed5d08110bf283967cdf9936",
+    "scene:desk-leg-1-1": "8eec1ec33711d0fa59b4a72fa5cca6503d5bdfdddbf9ec220484ad8f5a3c4844",
+    "scene:east-door": "d312154da33371c2456212eb32155894a12522f4948b0053897661e730d41b40",
+    "scene:east-wall-lower": "f04dfa1cab95ed4ca91f5ce384d099a0ac209906ff7381aad0de3e03b4ef4363",
+    "scene:east-wall-upper": "155051d98912a01e1a1046c3a1dce5393567fc40ae5e0206102d68fd21c58a5d",
+    "scene:floor": "74ec8afbf2c229556553c9e8ad02d84e116542d56e3dc60e54f72c9e0a91d95a",
+    "scene:north-wall": "d3a0b93aa451cfdc73f059eb809cf18382103f055d3f712e2ea73af149072992"
+  },
+  "checks": {
+    "covered": {
+      "camera:shot02": {
+        "position": [
+          -2.6523571,
+          -2.2412949,
+          1.7
+        ],
+        "lens": 40.0,
+        "keyInFrame": true,
+        "keyBox": {
+          "widthPx": 24.92,
+          "heightPx": 9.25,
+          "allVerticesInFrame": true
+        },
+        "keyPatchClearCount": 0,
+        "keyPatchBlockers": [
+          "prop:paper",
+          "prop:stack:0",
+          "prop:stack:1"
+        ],
+        "linHeadInFrame": true,
+        "zhouHeadInFrame": false,
+        "linHandInFrame": true
+      },
+      "camera:shot03": {
+        "position": [
+          -0.95,
+          -0.65,
+          1.5
+        ],
+        "lens": 85.0,
+        "keyInFrame": true,
+        "keyBox": {
+          "widthPx": 142.22,
+          "heightPx": 68.51,
+          "allVerticesInFrame": true
+        },
+        "keyPatchClearCount": 0,
+        "keyPatchBlockers": [
+          "prop:paper",
+          "prop:stack:3"
+        ],
+        "linHeadInFrame": false,
+        "zhouHeadInFrame": false,
+        "linHandInFrame": true
+      },
+      "zhouEyesToKey": {
+        "actor:zhou:eye-left": {
+          "blocked": true,
+          "blocker": "actor:lin:torso",
+          "fraction": 0.5551782
+        },
+        "actor:zhou:eye-right": {
+          "blocked": true,
+          "blocker": "actor:lin:torso",
+          "fraction": 0.5607551
+        }
+      },
+      "paperCenter": [
+        -0.265,
+        0.45,
+        0.764
+      ],
+      "folderCenter": [
+        -0.8,
+        0.13,
+        0.765
+      ]
+    },
+    "revealed": {
+      "camera:shot02": {
+        "position": [
+          -2.6523571,
+          -2.2412949,
+          1.7
+        ],
+        "lens": 40.0,
+        "keyInFrame": true,
+        "keyBox": {
+          "widthPx": 24.92,
+          "heightPx": 9.25,
+          "allVerticesInFrame": true
+        },
+        "keyPatchClearCount": 1,
+        "keyPatchBlockers": [
+          "prop:stack:0",
+          "prop:stack:1"
+        ],
+        "linHeadInFrame": true,
+        "zhouHeadInFrame": true,
+        "linHandInFrame": true
+      },
+      "camera:shot03": {
+        "position": [
+          -0.95,
+          -0.65,
+          1.5
+        ],
+        "lens": 85.0,
+        "keyInFrame": true,
+        "keyBox": {
+          "widthPx": 142.22,
+          "heightPx": 68.51,
+          "allVerticesInFrame": true
+        },
+        "keyPatchClearCount": 6,
+        "keyPatchBlockers": [
+          "prop:stack:3"
+        ],
+        "linHeadInFrame": false,
+        "zhouHeadInFrame": false,
+        "linHandInFrame": true
+      },
+      "zhouEyesToKey": {
+        "actor:zhou:eye-left": {
+          "blocked": true,
+          "blocker": "actor:lin:torso",
+          "fraction": 0.4102792
+        },
+        "actor:zhou:eye-right": {
+          "blocked": true,
+          "blocker": "actor:lin:torso",
+          "fraction": 0.4340012
+        }
+      },
+      "paperCenter": [
+        -0.53,
+        0.45,
+        0.836
+      ],
+      "folderCenter": [
+        -0.8,
+        0.13,
+        0.765
+      ]
+    },
+    "recovered": {
+      "camera:shot02": {
+        "position": [
+          -2.6523571,
+          -2.2412949,
+          1.7
+        ],
+        "lens": 40.0,
+        "keyInFrame": true,
+        "keyBox": {
+          "widthPx": 24.92,
+          "heightPx": 9.25,
+          "allVerticesInFrame": true
+        },
+        "keyPatchClearCount": 1,
+        "keyPatchBlockers": [
+          "prop:stack:0",
+          "prop:stack:1"
+        ],
+        "linHeadInFrame": true,
+        "zhouHeadInFrame": true,
+        "linHandInFrame": true
+      },
+      "camera:shot03": {
+        "position": [
+          -0.95,
+          -0.65,
+          1.5
+        ],
+        "lens": 85.0,
+        "keyInFrame": true,
+        "keyBox": {
+          "widthPx": 142.22,
+          "heightPx": 68.51,
+          "allVerticesInFrame": true
+        },
+        "keyPatchClearCount": 0,
+        "keyPatchBlockers": [
+          "prop:folder"
+        ],
+        "linHeadInFrame": false,
+        "zhouHeadInFrame": false,
+        "linHandInFrame": true
+      },
+      "zhouEyesToKey": {
+        "actor:zhou:eye-left": {
+          "blocked": true,
+          "blocker": "actor:lin:upper-right",
+          "fraction": 0.2207121
+        },
+        "actor:zhou:eye-right": {
+          "blocked": true,
+          "blocker": "actor:lin:upper-right",
+          "fraction": 0.2541543
+        }
+      },
+      "paperCenter": [
+        -0.53,
+        0.45,
+        0.836
+      ],
+      "folderCenter": [
+        -0.37,
+        0.46,
+        0.8265
+      ]
+    }
+  },
+  "coarseIntersection": {
+    "linForearmDeskAABB": false,
+    "linOtherForearmDeskAABB": false,
+    "method": "AABB overlap only; false positives possible. Not a continuous collision proof."
+  },
+  "render": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "resolution": [
+      960,
+      540
+    ],
+    "files": [
+      "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-95\\run1\\candidate-shot02-f20.png",
+      "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-95\\run1\\candidate-shot03-f40.png"
+    ]
+  },
+  "unknowns": [
+    "visual recognition of key by real people",
+    "natural acting and true hand-table contacts",
+    "continuous eye visibility between sampled points",
+    "H3 generation and formal DirectorPlan approval"
+  ]
+}

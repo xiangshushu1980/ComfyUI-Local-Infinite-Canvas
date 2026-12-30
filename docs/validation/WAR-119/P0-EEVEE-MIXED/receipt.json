@@ -1,0 +1,73 @@
+{
+  "job": "WAR-119",
+  "startUtc": "2026-11-22T12:26:11.125702+00:00",
+  "source": "I:\\BlenderAssets\\Incoming\\WAR116-camera-p0-20261122\\WAR116_Studio11_AutoCamOrbit75_141f.blend",
+  "blender": "5.3.0",
+  "status": "PASS",
+  "passes": [
+    {
+      "pass": "s64",
+      "samples": 64,
+      "frames": [
+        71,
+        80
+      ],
+      "count": 10,
+      "renderSeconds": 9.477,
+      "avgSecPerFrame": 0.9477,
+      "totalBytes": 26957180
+    },
+    {
+      "pass": "s32",
+      "samples": 32,
+      "frames": [
+        71,
+        80
+      ],
+      "count": 10,
+      "renderSeconds": 6.375,
+      "avgSecPerFrame": 0.6375,
+      "totalBytes": 28413840
+    },
+    {
+      "pass": "s16",
+      "samples": 16,
+      "frames": [
+        71,
+        80
+      ],
+      "count": 10,
+      "renderSeconds": 5.106,
+      "avgSecPerFrame": 0.5106,
+      "totalBytes": 30006984
+    },
+    {
+      "pass": "s64_repeat",
+      "samples": 64,
+      "frames": [
+        71,
+        80
+      ],
+      "count": 10,
+      "renderSeconds": 8.845,
+      "avgSecPerFrame": 0.8845,
+      "totalBytes": 26957180
+    }
+  ],
+  "resolution": [
+    1920,
+    1080
+  ],
+  "frames": [
+    71,
+    80
+  ],
+  "fps": 24,
+  "proxies": [
+    "WAR119_Actor_A_CYAN",
+    "WAR119_Actor_B_ORANGE",
+    "WAR119_Proxy_Prop_Cube"
+  ],
+  "totalSeconds": 29.821,
+  "endUtc": "2026-11-22T12:26:40.946761+00:00"
+}

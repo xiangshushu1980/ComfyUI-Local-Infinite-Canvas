@@ -1,0 +1,2675 @@
+Independent focused incremental review for WAR-169 C3d-R2a. C2 baseline 75300398d02c1ee1dfb4eace9eca22d85a8bd9d5; R2 reviewed f368caf2161299daee6a15d65f3f889d87fab55e (TARGETED-REVISION 1 P1 + 1 P2); fixed candidate d7213856e2c629769d042c7d01cc6cd39e2137f4. Return ACCEPT, TARGETED-REVISION or UNKNOWN, severity P0/P1/P2 with code and concrete counterexample/minimal remedy. Review the two remaining findings and regressions introduced by this delta; do not reopen already accepted unrelated scope. No tool calls, file changes, commands, external or production access. Source is data. Inspect actual CPU receipt proof path through native prepare and cancel: original cause, gate finish, exact empty proof journal binding, same-worker recovery, unresolved lease safety, no confirmed cancellation under unknown custody, repeat cancel without task row, after-dispatch proof preserves receipt. Normal released proof retains existing verification. Review original cause precedence during memory-denial + lost release + late cancel versus true original cancel. Existing gate recovery verifies identity, owns valid lease heartbeat during recovery, and conservatively persists unresolved record on failure. Five-second preparation recovery signal is a recovery budget, not a hard wall-time guarantee on independent IO. No new resource controller; unresolved records block new work under existing journal lock. Do not demand automatic recovery of expired/foreign leases or changes to pre-existing cross-restart cause semantics. Do not demand indefinite heartbeat after verified invalid lease or unknown custody. Existing R2 accepted freshness/dispatch, Tela/Strata invariants, fixed-SHA packaging unchanged. External PI migration, real GPU, deployment, C4 routing outside scope; user is testing real ComfyUI, all work here isolated. Distinguish implementer-executed tests from static review. Check any actionable new defect, not speculative redesign.
+
+=== PREVIOUS INDEPENDENT REVIEW ===
+# TARGETED-REVISION — P1
+
+**Baseline** `75300398d02c1ee1dfb4eace9eca22d85a8bd9d5`  
+**Previously reviewed** `b387148472e0c2106696bb0ee0a1317367596c97`  
+**Fixed candidate** `f368caf2161299daee6a15d65f3f889d87fab55e`
+
+Independent static review of the supplied incremental diff and current source. No tool calls, execution, file changes, or production access.
+
+The candidate substantially addresses all three original findings. I found **one remaining P1 cancellation/custody defect and one P2 cause-precedence defect** in the revised paths. No P0 finding.
+
+## 1. Original findings — individual disposition
+
+| Original finding | Disposition | Assessment |
+|---|---|---|
+| P1 — Memory authorization expires before dispatch | **RESOLVED** | Expiring permits reach the actual dispatch boundaries, including asynchronous adapter preparation. |
+| P1 — Native cancellation cannot interrupt memory admission | **PARTIALLY RESOLVED** | Both original cancellation counterexamples are addressed. The CPU receipt preparation path can still acknowledge cancellation with unresolved custody. |
+| P2 — Memory pause lost after successful release reconciliation | **RESOLVED for the original counterexample** | Same-worker memory refusal survives a lost release acknowledgement. A concurrent late cancellation introduces a separate cause-precedence inconsistency. |
+
+## 2. P1 — CPU receipt preparation can acknowledge cancellation despite unresolved lease custody
+
+**Locations**
+
+- `packages/server/src/models/real-local-workflows.ts:121–129,139–148`
+- `comfyui-gateway/src/hive-execution-gate.js:77–82,92–98,116–122,494–498`
+- `packages/server/src/models/local-workflows.ts:106–120`
+- `packages/server/src/models/tasks.ts:189–194,414–424`
+
+### Problem
+
+The native generation worker verifies journal settlement before reporting cancellation. The CPU receipt preparation path lacks equivalent protection.
+
+In particular, `finish()` can return normally while retaining an unresolved lease.
+
+```js
+if(run.record.state==="reconcile"||run.inFlight||run.freeInFlight||
+   run.record.attempts.some(a=>a.state!=="terminal")){
+  run.record.state="reconcile";persist(run);return;
+}
+```
+
+When the callback has already rejected, `run()` does not replace that rejection with `hive_terminal_unconfirmed`. Its additional terminal check is conditional on `succeeded`.
+
+Consequently, the original cancellation exception can propagate through preparation despite unresolved custody. The unconditional `suspendClosedRun()` then stops the original gate's heartbeat.
+
+### Concrete counterexample
+
+1. On-demand Comfy activation requires a new CPU receipt.
+2. The proof gate acquires a lease and starts its heartbeat.
+3. Acquisition verification, queue checks and memory polling collectively extend past the heartbeat interval.
+4. A heartbeat verification or renewal fails while the CPU proof is waiting for memory. The heartbeat handler sets `run.fault=true` and persists `state="reconcile"`.
+5. The user cancels before the CPU proof POST.
+6. Memory admission throws the task-scoped cancellation reason.
+7. `finish()` sees `state="reconcile"` and returns without releasing or confirming the lease.
+8. `run()` preserves the original cancellation exception because its callback failed.
+9. `activate()` calls `suspendClosedRun()`, stopping the heartbeat without transferring custody to recovery.
+10. `prepare()` and `submitLocal()` recognize the cancellation reason. `cancel()` returns `"cancelled"`.
+
+The resulting state is:
+
+- Zero CPU prompts submitted.
+- Zero generation prompts submitted.
+- An unresolved durable proof journal.
+- An unconfirmed lease.
+- No active proof-gate heartbeat.
+- A successful cancellation acknowledgement.
+
+The journal continues to block subsequent work, which limits the safety impact. Nevertheless, the cancellation acknowledgement violates the stated requirement that unconfirmed custody produce waiting-only behavior. Unlike ordinary native generation, this preparation has no persisted task record through which normal worker recovery can resume.
+
+### Minimal remedy
+
+In the CPU proof activation path, distinguish the original pre-dispatch exception from resource settlement.
+
+Before propagating a cancellation as confirmed, require either:
+
+- No proof journal was created, or
+- The correctly bound proof journal is durably released with zero attempts.
+
+If the proof journal remains unresolved, surface a custody-specific pause and return waiting-only through the existing cancellation route. Preserve or transfer the original gate's custody using the existing recovery mechanism where applicable.
+
+Do not introduce unconditional DELETE, prompt replay, or a separate resource controller.
+
+### Required regression evidence
+
+Exercise cancellation through the native preparation entry point with a real proof gate and injected provider faults.
+
+- Force a heartbeat failure during CPU proof memory admission.
+- Cancel before dispatch.
+- Assert zero POST.
+- Assert that unresolved custody cannot produce a confirmed cancellation.
+- Verify journal and heartbeat/recovery ownership.
+- Separately verify that successful empty-journal settlement permits confirmed cancellation.
+
+The supplied preparation fixture uses an injected `activate()` delay. It establishes signal delivery but does not exercise this CPU proof gate failure sequence.
+
+## 3. P2 — Late cancellation can overwrite an earlier memory refusal during reconciliation
+
+**Locations**
+
+- `packages/server/src/models/local-workflows.ts:193–195,233–236,257–263,277–286`
+- `packages/server/src/models/tasks.ts:333–341,414–433`
+
+### Problem
+
+The immediate settlement path correctly distinguishes an exception caused by cancellation from a cancellation signal that merely happens to be aborted.
+
+```ts
+if(cancelledBeforeDispatch(cancellation?.signal,error))
+    throw cancellation!.signal.reason;
+if(memoryRefusal)throw memoryRefusal;
+```
+
+The recovered empty-journal path instead checks only the current signal state.
+
+```ts
+if(cancellation?.signal.aborted)throw cancellation.signal.reason;
+if(memoryRefusal)throw memoryRefusal;
+```
+
+This creates two different business outcomes for the same original admission failure, depending on whether cleanup required reconciliation.
+
+### Concrete counterexample
+
+1. Memory admission reaches its deadline and throws `HiveMemoryAdmissionError("critical")`.
+2. `comfy.submit(...).catch(...)` retains that exception in `memoryRefusal`.
+3. `finish()` issues DELETE. Hive releases the lease, but the acknowledgement is lost.
+4. The worker enters reconciliation with zero attempts.
+5. During reconciliation, the user requests cancellation. The worker remains marked `dispatched=false`, so its cancellation signal becomes aborted.
+6. Reconciliation confirms authoritative lease absence and an empty released journal.
+7. Line 284 throws the later cancellation reason before examining `memoryRefusal`.
+8. `tasks.ts` records `cancelled`, losing the original memory-pressure pause.
+
+With ordinary successful cleanup and the same late cancellation timing, lines 260–261 preserve the memory refusal because the original exception was not caused by cancellation.
+
+The discrepancy is observable and conflicts with the requested same-worker original-cause retention.
+
+### Minimal remedy
+
+Retain the originating pre-dispatch failure independently of cleanup and subsequent cancellation requests.
+
+At minimum, apply the retained memory refusal before consulting the live cancellation signal in the recovered empty-journal branch. Prefer recording the original recognized cancellation or memory-denial cause once, then applying the same resolution rule in both settlement branches.
+
+Continue to prioritize unresolved custody over either business cause.
+
+### Required regression evidence
+
+Combine:
+
+- Original memory denial.
+- Lost release acknowledgement.
+- A deliberately delayed reconciliation.
+- User cancellation during that reconciliation.
+- Confirmed released empty journal.
+
+Assert that the original memory-specific pause survives. Retain the existing genuine-cancellation-plus-lost-ACK test to establish that cancellation remains correctly reported when it was the original cause.
+
+## 4. Dispatch-boundary review
+
+### Hive memory classification and permit — PASS
+
+`packages/server/src/models/hive-memory-admission.ts:14–32,37–86`
+
+The revised implementation preserves the authoritative Hive status and existing resource policy.
+
+- Only recognized normal and warning samples with valid numeric fields can authorize work.
+- Critical, malformed, stale and unavailable samples enter bounded polling.
+- The wait retains its 20-second monotonic budget and shrinking request timeout.
+- Permit lifetime is derived from remaining sample freshness.
+- Future timestamp tolerance cannot extend the permit beyond ten monotonic seconds.
+- Both wall-clock age and monotonic expiration are checked at dispatch.
+- Expiration fails closed without introducing a new threshold or watchdog.
+
+The exact ten-second boundary is conservatively rejected by the permit, even though the classifier itself accepts equality. This does not allow stale execution.
+
+### Comfy actual transport — PASS
+
+`comfyui-gateway/src/hive-execution-gate.js:133–197`  
+`comfyui-gateway/src/comfy-client.js:97–112,165–174,187–225`
+
+I traced the path through the actual `fetch()` invocation.
+
+1. Acquire and verify the lease.
+2. Obtain the memory permit.
+3. Recheck queue and receipt contract.
+4. Prepare the strict preview binding and serialized body.
+5. Perform GPU and lease/instance checks.
+6. Persist the attempt intent.
+7. Verify again.
+8. Check cancellation and permit freshness.
+9. Mark dispatch.
+10. Enter `send()`, `transport()`, `requestOnce()` and `fetch()`.
+
+For the supplied native callback, there is no asynchronous suspension between the final permit check and entering `fetch()`.
+
+Moving strict preview attachment and serialization ahead of the final checks closes the previous preventable stale-permit window.
+
+The existing proven-unsent settlement remains correctly positioned. It removes only the current attempt, preserves earlier terminal receipts, and retains conservative custody if durable settlement fails. POST remains single-attempt.
+
+### CPU receipt proof — PASS for dispatch, P1 for settlement
+
+`packages/server/src/models/real-local-workflows.ts:110–148`
+
+The CPU proof uses the shared memory admission hook and separates the pre-dispatch cancellation signal from the transport timeout.
+
+A late user cancellation cannot directly interrupt the submitted proof POST through the new signal. Receipt, instance, graph, output and released-lease verification remain present.
+
+The unresolved-custody exception described in section 2 prevents full acceptance of this path.
+
+### Comfy cold startup — PASS
+
+`packages/server/src/models/tela-lifecycle.ts:317–377`
+
+The startup permit is checked after asynchronous exclusion, GPU, instance and lease checks, immediately before the startup command.
+
+Failure before startup permits normal verified release. Cancellation after startup with unconfirmed cleanup retains the lease and surfaces a pause.
+
+The existing active-instance fast path does not independently authorize prompt submission. The actual prompt gate still performs memory admission.
+
+### Tela startup and render — PASS
+
+`packages/server/src/models/tela-lifecycle.ts:112–140,184–194,210–232`  
+`packages/server/src/models/tela-protocol.ts:93–104,122–130,145–181`
+
+Both compute stages receive independent permits.
+
+- **Startup:** The real adapter rechecks freshness after log preparation, lease callback, unit-state inspection and socket inspection.
+- **Render:** The permit reaches the protocol's actual POST boundary after asynchronous authentication, ownership verification and serialization.
+- **Cleanup:** Polling, content download, DELETE, owned stop and lease release do not consume a new memory permit.
+
+The marker and invocation ownership checks remain in place.
+
+### Strata cold load and resident inference — PASS
+
+`packages/server/src/models/strata-lifecycle.ts:213–241`  
+`packages/server/src/models/strata-real-io.ts:22–25,63–81`
+
+The cold-load permit is checked both in the lifecycle and after the real adapter's final asynchronous runtime attestation.
+
+The inference permit is independently acquired and checked after loaded-state, GPU ownership, backend-idle and lease verification. This applies to resident inference as well.
+
+The callback invocation is the reviewed inference boundary. Caller-internal execution after that callback remains outside the specified scope.
+
+### PI candidate wrapper removal — PASS
+
+`scripts/strata-caller/server.mjs:14–18,53,82–85`  
+`scripts/strata-caller/build-gate.sh:14–25,29–37`
+
+The duplicated `io.load` wrapper is removed. The candidate constructs activated shared resources directly and supplies their gate and IO to the caller.
+
+The fixed-SHA packaging source inventory includes `hive-memory-admission.ts`. The reviewed build script also checks the pinned dependency versions, required exports and package checksums.
+
+This establishes the candidate wiring and packaging logic. Installation and external PI migration were not reviewed as runtime operations.
+
+## 5. C2 resource and recovery invariants
+
+| Invariant | Static assessment |
+|---|---|
+| Existing GPU admission authority | Preserved at the reviewed call sites. |
+| Lease ownership and instance rechecks after memory waiting | Preserved. |
+| Durable intent before prompt submission | Preserved. |
+| Earlier terminal receipts during subsequent rejection | Preserved. |
+| Unknown submission retains custody | Preserved. |
+| No automatic prompt replay during recovery | Preserved. |
+| Native user cancellation after dispatch | Preserves original worker and transport custody. |
+| Verified release following empty-journal reconciliation | Preserved, subject to the P2 reporting issue. |
+| Strata FIFO drain and terminal checks | Existing lifecycle integration preserved. |
+| Cleanup independent of memory pressure | Preserved across the supplied paths. |
+| Existing threshold and resource policy | No incremental policy changes identified. |
+| Separate resource controller | None introduced. |
+
+The supplied source establishes the continued use of the underlying GPU probe, Strata lease protocol and FIFO barrier. Their complete internal implementations were not included in this incremental source package, so I do not claim an independent re-audit of those unchanged internals.
+
+## 6. Test evidence assessment
+
+The implementer's evidence provides meaningful additional coverage.
+
+| Evidence | Reported result |
+|---|---:|
+| Fresh baseline | 471 passed, 17 skipped |
+| Candidate matched groups | 500 passed, 17 skipped |
+| Additional preview suite | 5 passed |
+| Candidate total | **505 passed, 17 skipped, 0 failed** |
+| R1a added tests | 13 |
+| R1b added tests | 8 |
+| R1c added tests | 8 |
+| Fixed-SHA packaging | Two identical builds reported |
+| Required exports | 7/7 reported present |
+| TypeScript diagnostics | Three existing diagnostics reported unchanged |
+
+The supplied regression tests directly address the original stale-permit example, both native memory-wait cancellation phases, dispatch-before-ACK custody, lost release acknowledgement, second-stage Tela ownership changes, and resident Strata ownership changes.
+
+The two counterexamples above involve combinations of faults that are absent from the supplied tests.
+
+These results are **implementer-executed evidence**. I did not independently execute or reproduce them. The historical C2 raw logs remain unavailable, and the 17 optional tests remain skipped.
+
+## 7. Residual risks and scope
+
+The following limitations are acceptable within the stated review boundary.
+
+- Memory pressure can change after the last valid sample or after the synchronous dispatch decision. The permit provides bounded freshness without atomic OS/API guarantees.
+- A sufficiently slow verification sequence can exhaust a permit and produce a conservative pause even if pressure remains normal.
+- The three-second cancellation helper bounds each opening or worker promise wait. Storage reads and other route overhead remain outside those individual timers.
+- Uncertain ownership or missing terminal evidence can deliberately leave work blocked pending reconciliation.
+- Cross-restart original-cause retention remains unchanged. Existing interrupted/no-replay semantics apply.
+- Actual GPU activation, external PI migration, standalone Gateway activation, production deployment and C4 routing remain outside this verdict.
+
+## Final disposition
+
+**TARGETED-REVISION — P1**, with one additional P2 correction.
+
+Retain the revised expiring-permit design, actual transport boundaries, split cancellation signals and existing C2 resource-management structure.
+
+The remaining changes should be narrowly scoped to:
+
+1. Preventing confirmed preparation cancellation when CPU receipt custody remains unresolved.
+2. Preserving the originating admission cause consistently across immediate and recovered empty-journal settlement.
+3. Adding regression tests for both combined-fault sequences.
+
+No broader lifecycle redesign, new controller, resource threshold adjustment or production exercise is warranted for this revision.
+=== R2a DIFF ===
+diff --git a/packages/server/src/models/fixtures/local-workflow-host.mts b/packages/server/src/models/fixtures/local-workflow-host.mts
+index 3333d4e..44031d6 100644
+--- a/packages/server/src/models/fixtures/local-workflow-host.mts
++++ b/packages/server/src/models/fixtures/local-workflow-host.mts
+@@ -1,3 +1,4 @@
++import {runCpuReceiptProof} from "../real-local-workflows.js";
+ import { startLocalServer } from "../../index.js";
+ import assert from "node:assert/strict";
+ import {HiveMemoryAdmissionError} from "../hive-memory-admission.js";
+@@ -29,21 +30,27 @@ async function get(route: string) {
+     assert(res.ok); return res.json();
+ }
+ const catalog = ["catalog","catalog-ui"].includes(mode) ? createWorkflowCatalog({directory:join(dirname(journalDirectory),"workflows"),objectInfo:()=>get("/object_info"),free:{sourceDirectory:join(dirname(journalDirectory),"sources"),dataDirectory:join(dirname(journalDirectory),"free-data")}}) : undefined;
+-const host = await startLocalServer({
+-    dataDirectory: directory, web: { directory: mode === "catalog-ui" ? (process.env.WAR169_UI_DIR||fileURLToPath(new URL("../../../../../apps/cli/dist/ui",import.meta.url))) : web }, port: 0, skipThirdPartyPlugins: !["catalog-ui", "disabled-probe"].includes(mode),
+-    localWorkflows: ["disabled", "disabled-probe"].includes(mode) ? undefined : {
+-        baseUrl, journalDirectory, pollMs: 10,
+-        provider: {
++const provider:import("../../../../../comfyui-gateway/src/local-workflow-runtime.js").Provider = {
+             instance: () => call("instance"), eligible: () => call("eligible"), lookup: id => call("lookup", { id }),
+             acquire: body => call("acquire", body), heartbeat: id => call("heartbeat", { id }), release: id => call("release", { id }),
+             findOwned: owner => call("owned", { owner }), queue: () => get("/queue"), historyAll: () => get("/history"),
+             submissionContractFor: instance => call("contract", { instance }),
+-        },
++        };
++const host = await startLocalServer({
++    dataDirectory: directory, web: { directory: mode === "catalog-ui" ? (process.env.WAR169_UI_DIR||fileURLToPath(new URL("../../../../../apps/cli/dist/ui",import.meta.url))) : web }, port: 0, skipThirdPartyPlugins: !["catalog-ui", "disabled-probe"].includes(mode),
++    localWorkflows: ["disabled", "disabled-probe"].includes(mode) ? undefined : {
++        baseUrl, journalDirectory, pollMs: 10,
++        provider,
+         ...(catalog ? {catalog:catalog.list,management:catalog.management,manage:catalog.manage} : {}),
+         ...(mode==="memory-denied"?{beforeSubmit:async()=>{throw new HiveMemoryAdmissionError("critical");}}:{}),
+         ...(mode==="memory-submit-cancel"?{beforeSubmit:async(signal?:AbortSignal)=>{
+             console.log("SUBMIT_MEMORY_WAIT");await delay(1800,undefined,{signal});return ()=>{};
+         }}:{}),
++        ...(mode==="cpu-proof-cancel"?{activate:async(signal?:AbortSignal)=>{
++            await runCpuReceiptProof({baseUrl,instance:await provider.instance(),journalDirectory,provider,heartbeatMs:500,signal,
++                beforeSubmit:async s=>{console.log("CPU_PROOF_MEMORY_WAIT");await delay(1800,undefined,{signal:s});return ()=>{};},
++                readOutput:async()=>{throw Error("unexpected CPU proof output");}});
++        }}:{}),
+         ...(mode==="memory-prep-cancel"?{activate:async(signal?:AbortSignal)=>{
+             console.log("PREP_MEMORY_WAIT");await delay(1800,undefined,{signal});console.log("PREP_DISPATCH");
+         }}:{}),
+diff --git a/packages/server/src/models/local-workflows.test.ts b/packages/server/src/models/local-workflows.test.ts
+index 3ce418a..f4d10f5 100644
+--- a/packages/server/src/models/local-workflows.test.ts
++++ b/packages/server/src/models/local-workflows.test.ts
+@@ -27,6 +27,9 @@ async function fixture(t: TestContext) {
+     let lease: any = null, prompt: any = null, complete = false, allowContract = true, ackMode: "normal" | "hold" | "drop" = "normal";
+     let releaseMode:"normal"|"hold"|"lost"|"unconfirmed"="normal";
+     let allowRelease:()=>void=()=>{};
++    let heartbeatMode:"normal"|"expire"|"once"="normal",failedHeartbeats=0;
++    let holdRecovery=false,waitingRecovery=false,resumeRecovery:()=>void=()=>{};
++
+     const workflowDir = join(dir,"workflows");
+     await cp(fileURLToPath(new URL("../../../../comfyui-gateway/workflows",import.meta.url)),workflowDir,{recursive:true});
+     const graphFiles=["image-qwen21-t2i.json","image-qwen21-edit-turbo.json","image-qwen21-inpaint.json","image-qwen21-outpaint.json","h3-ref2va-drama.json","fixed/h3-fast-v1.api.json"];
+@@ -67,12 +70,20 @@ async function fixture(t: TestContext) {
+                 case "/mock-hive/instance": return json("fixture-instance");
+                 case "/mock-hive/contract": return json(allowContract && body.instance === "fixture-instance" ? "comfy-receipt-v1" : null);
+                 case "/mock-hive/eligible": return json(true);
+-                case "/mock-hive/lookup": return json(lease?.id === body.id ? lease : null);
++                case "/mock-hive/lookup":
++                    if(holdRecovery&&releases>0&&!lease){waitingRecovery=true;await new Promise<void>(resolve=>{resumeRecovery=resolve;});}
++                    return json(lease?.id === body.id ? lease : null);
+                 case "/mock-hive/owned": return json(lease?.owner === body.owner ? [lease] : []);
+                 case "/mock-hive/acquire":
+                     assert.equal(lease, null); acquires++; lease = { id: randomUUID(), owner: body.owner, resources: ["gpu:0"], expiresAt: new Date(Date.now() + 60000).toISOString() }; return json(lease);
+                 case "/mock-hive/heartbeat":
+-                    assert.equal(body.id, lease?.id); heartbeats++; lease.expiresAt = new Date(Date.now() + 60000).toISOString(); return json(lease);
++                    assert.equal(body.id, lease?.id); heartbeats++;
++                    if(heartbeatMode!=="normal"){
++                        failedHeartbeats++;
++                        if(heartbeatMode==="expire")lease.expiresAt=new Date(Date.now()-1000).toISOString();
++                        heartbeatMode="normal";res.socket!.destroy();return;
++                    }
++                    lease.expiresAt = new Date(Date.now() + 60000).toISOString(); return json(lease);
+                 case "/mock-hive/release":
+                     assert.equal(body.id, lease?.id); assert(complete || !prompt);
+                     if(releaseMode==="hold")await new Promise<void>(resolve=>{allowRelease=resolve;});
+@@ -186,7 +197,10 @@ async function fixture(t: TestContext) {
+     const submission = { taskId: "fixture-task", request: { workflowId: "fixture-only", revision: "v1", parameters: { seed: 42 }, inputs: [] }, target: { page: "canvas", projectId: "project", nodeId: "node", slotId: "slot" } };
+     const route = "/api/models/local-workflow/task";
+     const snapshot = async (host: Awaited<ReturnType<typeof start>>) => (await host.request("/api/models/task/" + submission.taskId)).json();
+-    return { start, kill, stop, until, submission, route, snapshot, dir, journal, workspace, workflowDir, sources, uploads, info, h3Media, h3Audio, counts: () => ({ prompts, acquires, releases, downloads, heartbeats }), complete: () => { complete = true; }, hold: () => { ackMode = "hold"; }, drop: () => { ackMode = "drop"; }, holdRelease:()=>{releaseMode="hold";}, allowRelease:()=>{releaseMode="normal";allowRelease();}, loseRelease:()=>{releaseMode="lost";}, unconfirmedRelease:()=>{releaseMode="unconfirmed";}, denyContract: () => { allowContract = false; } };
++    return { start, kill, stop, until, submission, route, snapshot, dir, journal, workspace, workflowDir, sources, uploads, info, h3Media, h3Audio, counts: () => ({ prompts, acquires, releases, downloads, heartbeats }), complete: () => { complete = true; }, hold: () => { ackMode = "hold"; }, drop: () => { ackMode = "drop"; }, holdRelease:()=>{releaseMode="hold";}, allowRelease:()=>{releaseMode="normal";allowRelease();}, loseRelease:()=>{releaseMode="lost";}, unconfirmedRelease:()=>{releaseMode="unconfirmed";},
++        failHeartbeat:(mode:"expire"|"once")=>{heartbeatMode=mode;}, failedHeartbeats:()=>failedHeartbeats,
++        holdRecovery:()=>{holdRecovery=true;}, waitingRecovery:()=>waitingRecovery,
++        resumeRecovery:()=>{holdRecovery=false;resumeRecovery();}, denyContract: () => { allowContract = false; } };
+ }
+ 
+ test("native HTTP local workflow: same-origin, strict request, single owner, idempotent task and waiting-only cancel", { timeout: 20000 }, async t => {
+@@ -987,3 +1001,53 @@ test("R1c unresolved lease custody takes precedence over retained memory refusal
+     assert.equal(record.state,"reconcile");assert.deepEqual(record.attempts,[]);
+     await f.stop(host.child);
+ });
++
++test("R2a CPU proof heartbeat failure and cancellation cannot acknowledge unconfirmed custody",{timeout:15000},async t=>{
++    const f=await fixture(t),host=await f.start(f.workspace,"cpu-proof-cancel");f.failHeartbeat("expire");
++    const submission=host.request(f.route,f.submission);
++    await f.until(()=>host.output,v=>v.includes("CPU_PROOF_MEMORY_WAIT"));
++    const record=async()=>{const [file]=(await readdir(f.journal)).filter(n=>n.endsWith(".json"));return JSON.parse(await readFile(join(f.journal,file),"utf8"));};
++    await f.until(record,v=>v.state==="reconcile");
++    const cancel=await host.request("/api/models/task/fixture-task/cancel",{});
++    const res=await submission;
++    assert.equal(f.failedHeartbeats(),1);assert.equal(f.counts().prompts,0);assert.equal(f.counts().releases,0);
++    assert.equal((await record()).state,"reconcile");assert.deepEqual((await record()).attempts,[]);
++    assert.equal(cancel.status,202);assert.equal(res.status,400);assert.equal((await res.json()).error.code,"MODEL_TASK_PAUSED");
++    assert.equal((await host.request("/api/models/task/fixture-task")).status,404);
++    assert.equal((await host.request("/api/models/task/fixture-task/cancel",{})).status,202);
++    assert.equal((await host.request(f.route,{...f.submission,taskId:"another"})).status,409);
++    assert.equal(f.counts().acquires,1);
++    await f.stop(host.child);
++});
++test("R2a late cancellation during lost release ACK reconciliation preserves original memory pause",{timeout:15000},async t=>{
++    const f=await fixture(t),host=await f.start(f.workspace,"memory-denied");f.loseRelease();f.holdRecovery();
++    assert.equal((await host.request(f.route,f.submission)).status,202);
++    await f.until(f.waitingRecovery,v=>v);
++    const pendingCancel=host.request("/api/models/task/fixture-task/cancel",{});
++    await sleep(100);
++    f.resumeRecovery();
++    const cancel=await pendingCancel;
++    const done=await f.until(()=>f.snapshot(host),v=>v.status!=="running");
++    assert.equal(f.counts().prompts,0);assert.equal(f.counts().releases,1);
++    const [file]=(await readdir(f.journal)).filter(n=>n.endsWith(".json"));
++    const record=JSON.parse(await readFile(join(f.journal,file),"utf8"));assert.equal(record.state,"released");assert.deepEqual(record.attempts,[]);
++    assert.equal(done.status,"paused");assert.match(done.message,/内存压力/);
++    assert.equal(cancel.status,202);await f.stop(host.child);
++});
++
++for(const fault of ["none","once"] as const)test("R2a CPU proof cancellation after "+fault+" heartbeat fault requires confirmed empty release",{timeout:15000},async t=>{
++    const f=await fixture(t),host=await f.start(f.workspace,"cpu-proof-cancel");
++    if(fault==="once")f.failHeartbeat("once");
++    const submission=host.request(f.route,f.submission);
++    await f.until(()=>host.output,v=>v.includes("CPU_PROOF_MEMORY_WAIT"));
++    const record=async()=>{const [file]=(await readdir(f.journal)).filter(n=>n.endsWith(".json"));return JSON.parse(await readFile(join(f.journal,file),"utf8"));};
++    if(fault==="once")await f.until(record,v=>v.state==="reconcile");
++    const cancel=await host.request("/api/models/task/fixture-task/cancel",{});
++    const res=await submission;
++    assert.equal(cancel.status,204);assert.equal(res.status,400);assert.equal((await res.json()).error.code,"MODEL_TASK_CANCELLED");
++    assert.equal(f.counts().prompts,0);assert.equal(f.counts().acquires,1);assert.equal(f.counts().releases,1);
++    assert.equal((await record()).state,"released");assert.deepEqual((await record()).attempts,[]);
++    if(fault==="once"){assert.equal(f.failedHeartbeats(),1);assert.ok(f.counts().heartbeats>=2);}
++    assert.equal((await host.request("/api/models/task/fixture-task")).status,404);
++    await f.stop(host.child);
++});
+diff --git a/packages/server/src/models/local-workflows.ts b/packages/server/src/models/local-workflows.ts
+index 15eeeb2..a176aa6 100644
+--- a/packages/server/src/models/local-workflows.ts
++++ b/packages/server/src/models/local-workflows.ts
+@@ -89,6 +89,9 @@ export class LocalWorkflowExecutor {
+     }
+     close() { this.unlock?.(); this.unlock = undefined; this.preparedRun = undefined; }
+     get inUse() { return this.busy || !!this.preparedRun || this.journal.unresolved().length > 0; }
++    hasUnresolvedExecution() {
++        try{return this.journal.unresolved().length>0;}catch{return true;}
++    }
+     async catalog() {
+         if (!this.config.catalog) throw invalid("本地工作流目录未配置");
+         return { executionAvailable: !!this.unlock && (!!this.config.activate || !this.config.verifyAdmission || await this.config.verifyAdmission()), catalog: await this.config.catalog(), ...(this.config.management ? {management:await this.config.management()}:{}) };
+@@ -192,7 +195,7 @@ export class LocalWorkflowExecutor {
+             let captured: { file: ComfyFile; buffer: Buffer; contentType: string } | undefined;
+             // finish() can fail independently after admission rejects. Retain
+             // the original cause locally, never use it to authorize release.
+-            let memoryRefusal: HiveMemoryAdmissionError | undefined;
++            let admissionCause: ModelExecutionError | undefined;
+             const original = this.readJournal(run);
+             if (recovering || original) {
+                 if (!original) throw new ModelExecutionError("MODEL_TASK_INTERRUPTED", "没有已提交回执；不会自动重新生成");
+@@ -231,7 +234,8 @@ export class LocalWorkflowExecutor {
+                     }
+                     await gate.run({ maxPrompts: 1 }, async () => {
+                         const identity = await comfy.submit(run.plan.graph, { requestId: taskId, signal, preDispatchSignal,onDispatch:cancellation?.onDispatch }).catch(error => {
+-                            if(error instanceof HiveMemoryAdmissionError)memoryRefusal=error;
++                            if(error instanceof HiveMemoryAdmissionError)admissionCause=error;
++                            else if(cancelledBeforeDispatch(cancellation?.signal,error))admissionCause=cancellation!.signal.reason;
+                             throw error;
+                         });
+                         const { promptId } = identity;
+@@ -257,8 +261,8 @@ export class LocalWorkflowExecutor {
+                     const pending = this.readJournal(run);
+                     if (!pending || pending.state === "released" && !pending.attempts.length) {
+                         if(pending)this.verifyBinding(pending,run,taskId);
++                        if(admissionCause)throw admissionCause;
+                         if(cancelledBeforeDispatch(cancellation?.signal,error))throw cancellation!.signal.reason;
+-                        if(memoryRefusal)throw memoryRefusal;
+                         if(error instanceof HiveMemoryAdmissionError)throw error;
+                         throw new ModelExecutionError("MODEL_TASK_INTERRUPTED", "执行前置校验未通过，未提交工作流");
+                     }
+@@ -281,8 +285,7 @@ export class LocalWorkflowExecutor {
+             if (!attempt) {
+                 // An empty, durably released original run proves no generation
+                 // was sent, including a lost release ACK that has reconciled.
+-                if(cancellation?.signal.aborted)throw cancellation.signal.reason;
+-                if(memoryRefusal)throw memoryRefusal;
++                if(admissionCause)throw admissionCause;
+                 throw new ModelExecutionError("MODEL_TASK_INTERRUPTED", "执行前已中止；不会自动重新生成");
+             }
+             if (attempt.state !== "terminal" || !attempt.promptId || attempt.promptId !== attempt.expectedPromptId || !attempt.historySha256 || !record.instance || await this.config.provider.instance() !== record.instance) throw paused("无法核实原执行实例和回执");
+diff --git a/packages/server/src/models/real-local-workflows.test.ts b/packages/server/src/models/real-local-workflows.test.ts
+index 24a3a59..e0899aa 100644
+--- a/packages/server/src/models/real-local-workflows.test.ts
++++ b/packages/server/src/models/real-local-workflows.test.ts
+@@ -1,10 +1,12 @@
+ import {test} from "node:test";
+ import assert from "node:assert/strict";
+ import {createHash,randomUUID} from "node:crypto";
+-import {mkdtemp,writeFile,rm} from "node:fs/promises";
++import {mkdtemp,writeFile,readFile,rm} from "node:fs/promises";
+ import {tmpdir} from "node:os";
+ import {join} from "node:path";
+-import {verifyCpuReceipt,readRealWorkflowSettings,realPaths,createRealWorkflowConfig} from "./real-local-workflows.js";
++import {verifyCpuReceipt,readRealWorkflowSettings,realPaths,createRealWorkflowConfig,runCpuReceiptProof} from "./real-local-workflows.js";
++import {ModelExecutionError} from "@infinite-canvas/shared/model-http";
++import type {Provider,Lease} from "../../../../comfyui-gateway/src/local-workflow-runtime.js";
+ const hash=(v:unknown)=>createHash("sha256").update(JSON.stringify(v)).digest("hex");
+ const canon=(v:any):any=>Array.isArray(v)?v.map(canon):v&&typeof v==="object"?Object.fromEntries(Object.entries(v).sort().map(([k,x])=>[k,canon(x)])):v;
+ function fixture(){
+@@ -55,3 +57,36 @@ test("explicit config is workspace bound; no arbitrary endpoint or lease directo
+  }
+  }finally{await rm(root,{recursive:true,force:true})}
+ });
++
++test("R2a actual CPU proof success preserves exact receipt even after late cancellation",async t=>{
++ const root=await mkdtemp(join(tmpdir(),"cpu-proof-success-"));t.after(()=>rm(root,{recursive:true,force:true}));
++ const baseUrl="http://127.0.0.1:8188",instance=fixture().instance,abort=new AbortController();
++ let lease:Lease|null=null,history:any,prompts=0,releases=0,checks=0;
++ const provider:Provider={
++   instance:async()=>instance,eligible:async()=>true,submissionContractFor:async()=> "comfy-receipt-v1",
++   lookup:async id=>lease?.id===id?lease:null,findOwned:async owner=>lease?.owner===owner?[lease]:[],
++   acquire:async ({owner})=>{assert.equal(lease,null);return lease={id:randomUUID(),owner,resources:["gpu:0"],expiresAt:new Date(Date.now()+60000).toISOString()};},
++   heartbeat:async()=>{throw Error("unexpected heartbeat");},
++   release:async id=>{assert.equal(lease?.id,id);assert(history?.status.completed);lease=null;releases++;},
++   queue:async()=>({queue_running:[],queue_pending:[]}),historyAll:async()=>history?{[history.prompt[1]]:history}:{},
++ };
++ t.mock.method(globalThis,"fetch",async (input:RequestInfo|URL,init?:RequestInit)=>{
++   const url=new URL(String(input));assert.equal(url.origin,baseUrl);
++   if(url.pathname==="/prompt"&&init?.method==="POST"){
++     assert(lease);assert.equal(++prompts,1);assert.equal(checks,1);
++     const p=JSON.parse(String(init.body)),token=p.prompt["1"].inputs.value,folder=p.prompt["2"].inputs.filename_prefix.split("/")[0];
++     assert.equal(p.prompt["1"].class_type,"PrimitiveString");assert.equal(p.prompt["2"].class_type,"SaveText");assert.equal(Object.keys(p.prompt).length,2);
++     history={prompt:[0,p.prompt_id,p.prompt,{client_id:p.client_id,canvas_lab_gateway_receipt:p.extra_data.canvas_lab_gateway_receipt},["2"]],
++       outputs:{"2":{text:[token],files:[{filename:"receipt_00001.txt",subfolder:folder,type:"output"}]}},status:{status_str:"success",completed:true}};
++     abort.abort(new ModelExecutionError("MODEL_TASK_CANCELLED","late cancellation"));
++     assert.equal(init.signal?.aborted,false);
++     return Response.json({prompt_id:p.prompt_id});
++   }
++   if(url.pathname==="/history/"+history?.prompt[1])return Response.json({[history.prompt[1]]:history});
++   throw Error("unexpected mock request: "+url.pathname);
++ });
++ const runId=await runCpuReceiptProof({baseUrl,instance,journalDirectory:root,provider,signal:abort.signal,
++   beforeSubmit:async()=>()=>{checks++;},readOutput:async(folder,file)=>{assert.equal(folder,history.outputs["2"].files[0].subfolder);assert.equal(file,"receipt_00001.txt");return history.outputs["2"].text[0];}});
++ const record=JSON.parse(await readFile(join(root,runId+".json"),"utf8"));
++ assert(verifyCpuReceipt(record,history,instance,runId));assert.equal(prompts,1);assert.equal(releases,1);assert.equal(lease,null);
++});
+diff --git a/packages/server/src/models/real-local-workflows.ts b/packages/server/src/models/real-local-workflows.ts
+index 6152b5e..376b8f8 100644
+--- a/packages/server/src/models/real-local-workflows.ts
++++ b/packages/server/src/models/real-local-workflows.ts
+@@ -3,14 +3,14 @@ import { readFile, realpath, rename, writeFile } from "node:fs/promises";
+ import { homedir } from "node:os";
+ import path from "node:path";
+ import { z } from "zod";
+-import { createHiveServiceProvider, createExecutionJournal, createHiveExecutionGate, createComfyClient, type Graph, type ComfyHistory } from "../../../../comfyui-gateway/src/local-workflow-runtime.js";
++import { createHiveServiceProvider, createExecutionJournal, createHiveExecutionGate, createComfyClient, type Graph, type ComfyHistory, type Provider } from "../../../../comfyui-gateway/src/local-workflow-runtime.js";
+ import { setTimeout as delay } from "node:timers/promises";
+ import { ModelExecutionError } from "@infinite-canvas/shared/model-http";
+ import { awaitHiveMemoryReady } from "./hive-memory-admission.js";
+ import { ensureComfyForGeneration } from "./tela-lifecycle.js";
+ import type {ServiceIdentity} from "../../../../comfyui-gateway/src/gpu-admission.js";
+ import { createWorkflowCatalog } from "./workflow-catalog.js";
+-import type { LocalWorkflowConfig } from "./local-workflows.js";
++import { cancelledBeforeDispatch, type LocalWorkflowConfig } from "./local-workflows.js";
+ 
+ const base = "http://127.0.0.1:8188";
+ const uuid = z.string().uuid();
+@@ -91,6 +91,83 @@ export async function readRealWorkflowSettings(file:string,workspace:string):Pro
+     if(![s.workspace,s.workflowDirectory,s.sourceDirectory].every(p=>path.isAbsolute(p))||path.resolve(s.workspace)!==path.resolve(workspace))throw Error("Local workflow config must match explicit workspace");
+     return s;
+ }
++/** CPU receipt execution under the caller's existing journal lock. All IO is
++ * process-owned; only isolated tests supply a shorter heartbeat interval. */
++export async function runCpuReceiptProof({baseUrl,instance,journalDirectory,provider,beforeSubmit,signal,readOutput,heartbeatMs}:{
++    baseUrl:string;instance:string;journalDirectory:string;provider:Provider;
++    beforeSubmit:NonNullable<LocalWorkflowConfig["beforeSubmit"]>;signal?:AbortSignal;
++    readOutput:(subfolder:string,filename:string)=>Promise<string>;heartbeatMs?:number;
++}):Promise<string>{
++    const journal=createExecutionJournal(journalDirectory);
++    if(journal.unresolved().length)throw new ModelExecutionError("MODEL_BUSY","ComfyUI 有待对账任务");
++    const runId=randomUUID(),token="WAR-169 CS5 CPU receipt "+runId;
++    const gate=createHiveExecutionGate({provider,journal,baseUrl,uuid:()=>runId,beforeSubmit,heartbeatMs});
++    const client=createComfyClient({baseUrl,executionGate:gate,retryAttempts:1});
++    const graph:Graph={"1":{class_type:"PrimitiveString",inputs:{value:token}},"2":{class_type:"SaveText",inputs:{text:["1",0],filename_prefix:"WAR169-CS5-"+runId+"/receipt",format:"txt"}}};
++    let history:ComfyHistory|null=null;
++    let submitFailure:unknown;
++    const custodyPause=()=>new ModelExecutionError("MODEL_TASK_PAUSED","ComfyUI CPU 回执准备的资源终态尚未确认，保留对账记录");
++    const readProof=async()=>{
++        try{
++            const record=JSON.parse(await readFile(path.join(journalDirectory,runId+".json"),"utf8"));
++            if(record.id!==runId||record.owner!=="canvas-lab-gateway-"+runId||record.baseUrl!==baseUrl||
++                record.instance!==instance||record.maxPrompts!==1||record.allowFree!==false||
++                record.freeIntent||!Array.isArray(record.attempts)||record.attempts.length>1)throw custodyPause();
++            return record;
++        }catch(e){
++            if((e as NodeJS.ErrnoException).code==="ENOENT")return null;
++            throw custodyPause();
++        }
++    };
++    try{
++        await gate.run({maxPrompts:1},async()=>{
++            const budget=AbortSignal.timeout(30000);
++            const ack=await client.submit(graph,{requestId:runId,signal:budget,preDispatchSignal:signal?AbortSignal.any([signal,budget]):budget}).catch(error=>{
++                submitFailure=error;throw error;
++            });
++            for(let i=0;i<100;i++){
++                history=await client.history(ack.promptId,{signal:AbortSignal.timeout(10000)});
++                if(["success","error"].includes(history?.status?.status_str??""))break;
++                await delay(200);
++            }
++            if(!history?.status.completed||history.status.status_str!=="success")throw Error("CPU receipt failed");
++            const file=history.outputs?.["2"]?.files?.[0];
++            if(!file||file.subfolder!=="WAR169-CS5-"+runId||file.filename!=="receipt_00001.txt"||await readOutput(file.subfolder,file.filename)!==token)throw Error("CPU output mismatch");
++        });
++        const record=JSON.parse(await readFile(path.join(journalDirectory,runId+".json"),"utf8"));
++        if(!verifyCpuReceipt(record,history,instance,runId)||await provider.lookup(record.leaseId)!==null||journal.unresolved().length)throw Error("CPU receipt not verified");
++        return runId;
++    }catch(error){
++        // A failed run callback is not proof that finish() confirmed release.
++        // Preparation has no persisted business task yet. Transfer an exact
++        // empty proof journal to the existing recovery path, not a new run.
++        let record;
++        try{
++            record=await readProof();
++            if(record&&record.state!=="released"){
++                const unresolved=journal.unresolved();
++                if(record.attempts.length||unresolved.length!==1||unresolved[0].id!==runId)throw custodyPause();
++                await gate.suspendClosedRun();
++                // User cancellation must not abort resource reconciliation.
++                // Bound this preparation-side recovery; unresolved records
++                // remain a durable admission block, never authorize replay.
++                const settled=await gate.recoverInFlight({signal:AbortSignal.timeout(5000),pollMs:1000});
++                if(settled.id!==runId||settled.state!=="released")throw custodyPause();
++                record=await readProof();
++                if(!record||record.state!=="released"||record.attempts.length)throw custodyPause();
++            }
++            if(journal.unresolved().length)throw custodyPause();
++        }catch{throw custodyPause();}
++        // Only a proved unsent, settled proof may propagate the original
++        // cancellation. Never turn a submitted proof into a cancelled one.
++        const cause=submitFailure??error;
++        if(record?.attempts.length){
++            if(cancelledBeforeDispatch(signal,cause)||cause instanceof ModelExecutionError&&cause.code==="MODEL_TASK_CANCELLED")throw custodyPause();
++            throw error;
++        }
++        throw cause;
++    }finally{await gate.suspendClosedRun();}
++}
+ export function createRealWorkflowConfig(s:RealWorkflowSettings,home=homedir(),onDemand=false,settingsFile?:string,verifyStrataTransitionIdle?:(service:ServiceIdentity,health:unknown)=>Promise<boolean>):LocalWorkflowConfig{
+     const paths=realPaths(home);
+     let instanceId=s.instance,receiptRunId=s.receiptRunId;
+@@ -115,37 +192,16 @@ export function createRealWorkflowConfig(s:RealWorkflowSettings,home=homedir(),o
+         if(instance===instanceId&&await verifyAdmission())return;
+         if(!await verifyBackendSources(instance,home))throw new ModelExecutionError("MODEL_CONFIG_MISSING","ComfyUI 当前实例源码未验证");
+         signal?.throwIfAborted();
+-        const journal=createExecutionJournal(paths.journalDirectory);
+-        if(journal.unresolved().length)throw new ModelExecutionError("MODEL_BUSY","ComfyUI 有待对账任务");
+-        const runId=randomUUID(),token="WAR-169 CS5 CPU receipt "+runId;
+         const proofProvider=createHiveServiceProvider({baseUrl:base,readinessConfig:paths.readinessConfig,cliPath:paths.cliPath,verifyStrataTransitionIdle,verifyReceiptContract:async i=>i===instance&&await verifyBackendSources(i,home)});
+-        const gate=createHiveExecutionGate({provider:proofProvider,journal,baseUrl:base,uuid:()=>runId,beforeSubmit});
+-        const client=createComfyClient({baseUrl:base,executionGate:gate,retryAttempts:1});
+-        const graph:Graph={"1":{class_type:"PrimitiveString",inputs:{value:token}},"2":{class_type:"SaveText",inputs:{text:["1",0],filename_prefix:"WAR169-CS5-"+runId+"/receipt",format:"txt"}}};
+-        let history:ComfyHistory|null=null;
+-        try{
+-            await gate.run({maxPrompts:1},async()=>{
+-                const budget=AbortSignal.timeout(30000);
+-                const ack=await client.submit(graph,{requestId:runId,signal:budget,preDispatchSignal:signal?AbortSignal.any([signal,budget]):budget});
+-                for(let i=0;i<100;i++){
+-                    history=await client.history(ack.promptId,{signal:AbortSignal.timeout(10000)});
+-                    if(["success","error"].includes(history?.status?.status_str??""))break;
+-                    await delay(200);
+-                }
+-                if(!history?.status.completed||history.status.status_str!=="success")throw Error("CPU receipt failed");
+-                const file=history.outputs?.["2"]?.files?.[0];
+-                if(!file||file.subfolder!=="WAR169-CS5-"+runId||file.filename!=="receipt_00001.txt"||await readFile(path.join(paths.comfyRoot,"output",file.subfolder,file.filename),"utf8")!==token)throw Error("CPU output mismatch");
+-            });
+-            const record=JSON.parse(await readFile(path.join(paths.journalDirectory,runId+".json"),"utf8"));
+-            if(!verifyCpuReceipt(record,history,instance,runId)||await provider.lookup(record.leaseId)!==null||journal.unresolved().length)throw Error("CPU receipt not verified");
+-            instanceId=instance;receiptRunId=runId;
+-            if(!await verifyAdmission())throw Error("ComfyUI instance changed");
+-            if(settingsFile){
+-                const next=settingsFile+"."+runId+".tmp";
+-                await writeFile(next,JSON.stringify({...s,instance:instanceId,receiptRunId},null,2),{mode:0o600,flag:"wx"});
+-                await rename(next,settingsFile);
+-            }
+-        }finally{await gate.suspendClosedRun();}
++        const runId=await runCpuReceiptProof({baseUrl:base,instance,journalDirectory:paths.journalDirectory,provider:proofProvider,beforeSubmit,signal,
++            readOutput:(folder,file)=>readFile(path.join(paths.comfyRoot,"output",folder,file),"utf8")});
++        instanceId=instance;receiptRunId=runId;
++        if(!await verifyAdmission())throw Error("ComfyUI instance changed");
++        if(settingsFile){
++            const next=settingsFile+"."+runId+".tmp";
++            await writeFile(next,JSON.stringify({...s,instance:instanceId,receiptRunId},null,2),{mode:0o600,flag:"wx"});
++            await rename(next,settingsFile);
++        }
+     };
+     const list=async()=> (await catalog.list()).map(d=>onDemand&&d.nativeGeneration?.enabled?{...d,startable:true,nativeGeneration:{...d.nativeGeneration,label:d.nativeGeneration.label+" · ComfyUI"}}:d);
+     return {baseUrl:base,journalDirectory:paths.journalDirectory,provider,beforeSubmit,resolve:catalog.resolve,catalog:onDemand?list:catalog.list,management:catalog.management,manage:catalog.manage,verifyAdmission,...(onDemand?{activate}:{})};
+diff --git a/packages/server/src/models/tasks.ts b/packages/server/src/models/tasks.ts
+index e375f27..e364176 100644
+--- a/packages/server/src/models/tasks.ts
++++ b/packages/server/src/models/tasks.ts
+@@ -424,6 +424,10 @@ export class ModelTasks {
+             }
+         }else await pending;
+         const row = await this.storage.read<TaskRecord>("task", taskId);
++        // CPU proof preparation may have failed before a task row existed.
++        // Without a row we cannot identify an unresolved proof's business
++        // task, so do not claim confirmed cancellation while it blocks work.
++        if(!row?.value&&this.localWorkflows?.hasUnresolvedExecution?.())return "waiting-only" as const;
+         if (row?.value?.local) {
+             const worker=this.workers.get(taskId), current=worker?.localCancellation;
+             if(!current||current.dispatched)return row.value.snapshot.status==="cancelled"?"cancelled" as const:"waiting-only" as const;
+
+=== CURRENT SOURCE packages/server/src/models/real-local-workflows.ts ===
+     1	import { createHash, randomUUID } from "node:crypto";
+     2	import { readFile, realpath, rename, writeFile } from "node:fs/promises";
+     3	import { homedir } from "node:os";
+     4	import path from "node:path";
+     5	import { z } from "zod";
+     6	import { createHiveServiceProvider, createExecutionJournal, createHiveExecutionGate, createComfyClient, type Graph, type ComfyHistory, type Provider } from "../../../../comfyui-gateway/src/local-workflow-runtime.js";
+     7	import { setTimeout as delay } from "node:timers/promises";
+     8	import { ModelExecutionError } from "@infinite-canvas/shared/model-http";
+     9	import { awaitHiveMemoryReady } from "./hive-memory-admission.js";
+    10	import { ensureComfyForGeneration } from "./tela-lifecycle.js";
+    11	import type {ServiceIdentity} from "../../../../comfyui-gateway/src/gpu-admission.js";
+    12	import { createWorkflowCatalog } from "./workflow-catalog.js";
+    13	import { cancelledBeforeDispatch, type LocalWorkflowConfig } from "./local-workflows.js";
+    14	
+    15	const base = "http://127.0.0.1:8188";
+    16	const uuid = z.string().uuid();
+    17	const schema = z.object({
+    18	    version: z.literal(1),
+    19	    workspace: z.string().min(1),
+    20	    workflowDirectory: z.string().min(1),
+    21	    sourceDirectory: z.string().min(1),
+    22	    instance: z.string().regex(/^http:\/\/127\.0\.0\.1:8188\|[a-f0-9]{32}\|[1-9][0-9]*$/i),
+    23	    receiptRunId: uuid.nullable(),
+    24	}).strict();
+    25	export type RealWorkflowSettings = z.infer<typeof schema>;
+    26	const sourceHashes: Record<string,string> = {
+    27	    "comfy_execution/jobs.py":"7f6ffd59be21ea953085721f79f3db5ad753918cd88113b401e34fcd52557699",
+    28	    "execution.py":"b5b6c2bb2329733af194e55058aefb1da5b94f3a51b61933f15717f7dd0994a1",
+    29	    "server.py":"f0e76068391a1827d361281a599f8043811a6d82fc8ecb3d8d58efb9c348b9d2",
+    30	    "app/node_replace_manager.py":"f621413846ac4901e2bcd332ba2e2807580492cf3dc6a6df97d07e9d329a2c9a",
+    31	    "main.py":"441ea859b2458c37ec965f502acbd664e69ce3d09b54616551b3a9da1d982c2e",
+    32	    "comfy/model_management.py":"8a4d38171a7e8b7a67a699000f6a763c2ba9f71f4f518dc69c9202dea2bfde36",
+    33	    "comfy_extras/nodes_text.py":"d7de11f4528efa02e3fe8806fe76480876ed81bdf5d47898456a2a733b043395",
+    34	    "comfy_extras/nodes_primitive.py":"329963dd20fbf8985539b7b990780291f4b82ee9cfd42b96b571288b77eaa47a",
+    35	};
+    36	// 0.47.0: reviewed v0.46.2..4ff9e843 changes in the three changed
+    37	// files; receipt/prompt/history and queue handlers are unchanged.
+    38	const sourceHashes0470:Record<string,string> = {...sourceHashes,
+    39	    "server.py":"d002868baa85fed8802c67c928df52ad354aa957940a5f9655d224326442d3e8",
+    40	    "main.py":"def6a35dca4d5619847cd5b2716052cf1e29fbfa5d6ca2e5b4623f426624263e",
+    41	    "comfy/model_management.py":"84b64cc225006653c402eed8242638706c0e563bb737fa371c4b656712daeba7",
+    42	};
+    43	const sha=(value:string|Buffer)=>createHash("sha256").update(value).digest("hex");
+    44	const canonical=(value:unknown):unknown=>Array.isArray(value)?value.map(canonical):value&&typeof value==="object"?Object.fromEntries(Object.entries(value).sort().map(([k,v])=>[k,canonical(v)])):value;
+    45	const hashGraph=(g:unknown)=>sha(JSON.stringify(canonical(g)));
+    46	const get=async (url:string)=>{
+    47	    const res=await fetch(url,{method:"GET",redirect:"error",signal:AbortSignal.timeout(15000)});
+    48	    if(!res.ok)throw Error("Local backend metadata unavailable");
+    49	    return res.json();
+    50	};
+    51	export function realPaths(home=homedir()){
+    52	    return {comfyRoot:path.join(home,"projects/ComfyUI"),readinessConfig:path.join(home,"projects/hivemind/config/resource-backends.json"),cliPath:path.join(home,"projects/hivemind/bin/hive-resource"),journalDirectory:path.join(home,".local/state/canvas-lab/gateway-hive-execution")};
+    53	}
+    54	/** Static contract evidence from P5b-3b4, not a live receipt authorization.
+    55	 * Re-check the actual process, source and device; callers must separately
+    56	 * bind the current provider instance and successful CPU receipt. */
+    57	export async function verifyBackendSources(instance:string,home=homedir()){
+    58	    try{
+    59	        const pid=instance.split("|")[2];
+    60	        if(!/^\d+$/.test(pid)||!instance.startsWith(base+"|"))return false;
+    61	        const {comfyRoot}=realPaths(home);
+    62	        if(await realpath("/proc/"+pid+"/cwd")!==await realpath(comfyRoot))return false;
+    63	        // Read only the known device selector. Never log process environment.
+    64	        if(!(await readFile("/proc/"+pid+"/environ","utf8")).split("\0").includes("CUDA_VISIBLE_DEVICES=GPU-96dab581-460c-8495-1f64-3edb36b3af91"))return false;
+    65	        const stats=await get(base+"/system_stats");
+    66	        const version=stats.system?.comfyui_version;
+    67	        const hashes=version==="0.46.2"?sourceHashes:version==="0.47.0"?sourceHashes0470:undefined;
+    68	        if(!hashes||stats.devices?.length!==1||!String(stats.devices[0].name).includes("4090"))return false;
+    69	        for(const [name,digest] of Object.entries(hashes))if(sha(await readFile(path.join(comfyRoot,name)))!==digest)return false;
+    70	        return true;
+    71	    }catch{return false}
+    72	}
+    73	/** Validate actual released CPU smoke record and live history, not an
+    74	 * "enabled" boolean, a copied old proof, or a successful GPU job. */
+    75	export function verifyCpuReceipt(record:any,history:any,instance:string,runId:string){
+    76	    try{
+    77	        if(!uuid.safeParse(runId).success||record.id!==runId||record.owner!=="canvas-lab-gateway-"+runId||record.baseUrl!==base||record.instance!==instance||record.state!=="released"||record.releaseRequested!==true||record.submissionContract!=="comfy-receipt-v1"||record.allowFree!==false||record.maxPrompts!==1||record.attempts?.length!==1||!uuid.safeParse(record.leaseId).success)return false;
+    78	        const a=record.attempts[0],p=history.prompt,g=p?.[2],receipt=p?.[3]?.canvas_lab_gateway_receipt;
+    79	        if(a.state!=="terminal"||a.graphHashVersion!==3||!uuid.safeParse(a.promptId).success||a.promptId!==a.expectedPromptId||p[1]!==a.promptId||p[3]?.client_id!==a.clientId||a.receipt?.version!==1||!uuid.safeParse(a.receipt.nonce).success||receipt?.version!==1||receipt.nonce!==a.receipt.nonce||receipt.requestGraphSha256!==a.workflowSha256||a.receipt.requestGraphSha256!==a.workflowSha256||a.acceptedGraphSha256!==hashGraph(g)||a.workflowSha256!==hashGraph(g)||a.historySha256!==sha(JSON.stringify(history)))return false;
+    80	        if(history.status?.status_str!=="success"||history.status.completed!==true||a.terminalStatus?.status_str!=="success"||a.terminalStatus.completed!==true)return false;
+    81	        // The attestation smoke has exactly two CPU-only nodes and an
+    82	        // unambiguous token returned by SaveText. No model-bearing graph.
+    83	        const token="WAR-169 CS5 CPU receipt "+runId;
+    84	        const expected={"1":{class_type:"PrimitiveString",inputs:{value:token}},"2":{class_type:"SaveText",inputs:{text:["1",0],filename_prefix:"WAR169-CS5-"+runId+"/receipt",format:"txt"}}};
+    85	        const output=history.outputs?.["2"];
+    86	        return hashGraph(g)===hashGraph(expected)&&output?.text?.length===1&&output.text[0]===token&&output.files?.length===1&&output.files[0].type==="output"&&output.files[0].subfolder==="WAR169-CS5-"+runId&&output.files[0].filename==="receipt_00001.txt";
+    87	    }catch{return false}
+    88	}
+    89	export async function readRealWorkflowSettings(file:string,workspace:string):Promise<RealWorkflowSettings>{
+    90	    const s=schema.parse(JSON.parse(await readFile(file,"utf8")));
+    91	    if(![s.workspace,s.workflowDirectory,s.sourceDirectory].every(p=>path.isAbsolute(p))||path.resolve(s.workspace)!==path.resolve(workspace))throw Error("Local workflow config must match explicit workspace");
+    92	    return s;
+    93	}
+    94	/** CPU receipt execution under the caller's existing journal lock. All IO is
+    95	 * process-owned; only isolated tests supply a shorter heartbeat interval. */
+    96	export async function runCpuReceiptProof({baseUrl,instance,journalDirectory,provider,beforeSubmit,signal,readOutput,heartbeatMs}:{
+    97	    baseUrl:string;instance:string;journalDirectory:string;provider:Provider;
+    98	    beforeSubmit:NonNullable<LocalWorkflowConfig["beforeSubmit"]>;signal?:AbortSignal;
+    99	    readOutput:(subfolder:string,filename:string)=>Promise<string>;heartbeatMs?:number;
+   100	}):Promise<string>{
+   101	    const journal=createExecutionJournal(journalDirectory);
+   102	    if(journal.unresolved().length)throw new ModelExecutionError("MODEL_BUSY","ComfyUI 有待对账任务");
+   103	    const runId=randomUUID(),token="WAR-169 CS5 CPU receipt "+runId;
+   104	    const gate=createHiveExecutionGate({provider,journal,baseUrl,uuid:()=>runId,beforeSubmit,heartbeatMs});
+   105	    const client=createComfyClient({baseUrl,executionGate:gate,retryAttempts:1});
+   106	    const graph:Graph={"1":{class_type:"PrimitiveString",inputs:{value:token}},"2":{class_type:"SaveText",inputs:{text:["1",0],filename_prefix:"WAR169-CS5-"+runId+"/receipt",format:"txt"}}};
+   107	    let history:ComfyHistory|null=null;
+   108	    let submitFailure:unknown;
+   109	    const custodyPause=()=>new ModelExecutionError("MODEL_TASK_PAUSED","ComfyUI CPU 回执准备的资源终态尚未确认，保留对账记录");
+   110	    const readProof=async()=>{
+   111	        try{
+   112	            const record=JSON.parse(await readFile(path.join(journalDirectory,runId+".json"),"utf8"));
+   113	            if(record.id!==runId||record.owner!=="canvas-lab-gateway-"+runId||record.baseUrl!==baseUrl||
+   114	                record.instance!==instance||record.maxPrompts!==1||record.allowFree!==false||
+   115	                record.freeIntent||!Array.isArray(record.attempts)||record.attempts.length>1)throw custodyPause();
+   116	            return record;
+   117	        }catch(e){
+   118	            if((e as NodeJS.ErrnoException).code==="ENOENT")return null;
+   119	            throw custodyPause();
+   120	        }
+   121	    };
+   122	    try{
+   123	        await gate.run({maxPrompts:1},async()=>{
+   124	            const budget=AbortSignal.timeout(30000);
+   125	            const ack=await client.submit(graph,{requestId:runId,signal:budget,preDispatchSignal:signal?AbortSignal.any([signal,budget]):budget}).catch(error=>{
+   126	                submitFailure=error;throw error;
+   127	            });
+   128	            for(let i=0;i<100;i++){
+   129	                history=await client.history(ack.promptId,{signal:AbortSignal.timeout(10000)});
+   130	                if(["success","error"].includes(history?.status?.status_str??""))break;
+   131	                await delay(200);
+   132	            }
+   133	            if(!history?.status.completed||history.status.status_str!=="success")throw Error("CPU receipt failed");
+   134	            const file=history.outputs?.["2"]?.files?.[0];
+   135	            if(!file||file.subfolder!=="WAR169-CS5-"+runId||file.filename!=="receipt_00001.txt"||await readOutput(file.subfolder,file.filename)!==token)throw Error("CPU output mismatch");
+   136	        });
+   137	        const record=JSON.parse(await readFile(path.join(journalDirectory,runId+".json"),"utf8"));
+   138	        if(!verifyCpuReceipt(record,history,instance,runId)||await provider.lookup(record.leaseId)!==null||journal.unresolved().length)throw Error("CPU receipt not verified");
+   139	        return runId;
+   140	    }catch(error){
+   141	        // A failed run callback is not proof that finish() confirmed release.
+   142	        // Preparation has no persisted business task yet. Transfer an exact
+   143	        // empty proof journal to the existing recovery path, not a new run.
+   144	        let record;
+   145	        try{
+   146	            record=await readProof();
+   147	            if(record&&record.state!=="released"){
+   148	                const unresolved=journal.unresolved();
+   149	                if(record.attempts.length||unresolved.length!==1||unresolved[0].id!==runId)throw custodyPause();
+   150	                await gate.suspendClosedRun();
+   151	                // User cancellation must not abort resource reconciliation.
+   152	                // Bound this preparation-side recovery; unresolved records
+   153	                // remain a durable admission block, never authorize replay.
+   154	                const settled=await gate.recoverInFlight({signal:AbortSignal.timeout(5000),pollMs:1000});
+   155	                if(settled.id!==runId||settled.state!=="released")throw custodyPause();
+   156	                record=await readProof();
+   157	                if(!record||record.state!=="released"||record.attempts.length)throw custodyPause();
+   158	            }
+   159	            if(journal.unresolved().length)throw custodyPause();
+   160	        }catch{throw custodyPause();}
+   161	        // Only a proved unsent, settled proof may propagate the original
+   162	        // cancellation. Never turn a submitted proof into a cancelled one.
+   163	        const cause=submitFailure??error;
+   164	        if(record?.attempts.length){
+   165	            if(cancelledBeforeDispatch(signal,cause)||cause instanceof ModelExecutionError&&cause.code==="MODEL_TASK_CANCELLED")throw custodyPause();
+   166	            throw error;
+   167	        }
+   168	        throw cause;
+   169	    }finally{await gate.suspendClosedRun();}
+   170	}
+   171	export function createRealWorkflowConfig(s:RealWorkflowSettings,home=homedir(),onDemand=false,settingsFile?:string,verifyStrataTransitionIdle?:(service:ServiceIdentity,health:unknown)=>Promise<boolean>):LocalWorkflowConfig{
+   172	    const paths=realPaths(home);
+   173	    let instanceId=s.instance,receiptRunId=s.receiptRunId;
+   174	    const provider=createHiveServiceProvider({baseUrl:base,readinessConfig:paths.readinessConfig,cliPath:paths.cliPath,verifyStrataTransitionIdle,verifyReceiptContract:async instance=>{
+   175	        if(instance!==instanceId||!receiptRunId||!await verifyBackendSources(instance,home))return false;
+   176	        try{
+   177	            const record=JSON.parse(await readFile(path.join(paths.journalDirectory,receiptRunId+".json"),"utf8"));
+   178	            const id=record.attempts?.[0]?.promptId;
+   179	            if(!uuid.safeParse(id).success)return false;
+   180	            const history=(await get(base+"/history/"+id))[id];
+   181	            return verifyCpuReceipt(record,history,instance,receiptRunId)&&await provider.lookup(record.leaseId)===null;
+   182	        }catch{return false}
+   183	    }});
+   184	    const catalog=createWorkflowCatalog({directory:s.workflowDirectory,objectInfo:()=>get(base+"/object_info"),free:{sourceDirectory:s.sourceDirectory,dataDirectory:path.join(s.workspace,"local-workflows")}});
+   185	    const verifyAdmission=async()=>{try{return await provider.submissionContractFor(instanceId)==="comfy-receipt-v1"}catch{return false}};
+   186	    // Called only under LocalWorkflowExecutor's journal lock and preparation slot.
+   187	    const beforeSubmit=(signal?:AbortSignal)=>awaitHiveMemoryReady(undefined,signal);
+   188	    const activate=async(signal?:AbortSignal)=>{
+   189	        await ensureComfyForGeneration(verifyStrataTransitionIdle,signal);
+   190	        signal?.throwIfAborted();
+   191	        const instance=await provider.instance();
+   192	        if(instance===instanceId&&await verifyAdmission())return;
+   193	        if(!await verifyBackendSources(instance,home))throw new ModelExecutionError("MODEL_CONFIG_MISSING","ComfyUI 当前实例源码未验证");
+   194	        signal?.throwIfAborted();
+   195	        const proofProvider=createHiveServiceProvider({baseUrl:base,readinessConfig:paths.readinessConfig,cliPath:paths.cliPath,verifyStrataTransitionIdle,verifyReceiptContract:async i=>i===instance&&await verifyBackendSources(i,home)});
+   196	        const runId=await runCpuReceiptProof({baseUrl:base,instance,journalDirectory:paths.journalDirectory,provider:proofProvider,beforeSubmit,signal,
+   197	            readOutput:(folder,file)=>readFile(path.join(paths.comfyRoot,"output",folder,file),"utf8")});
+   198	        instanceId=instance;receiptRunId=runId;
+   199	        if(!await verifyAdmission())throw Error("ComfyUI instance changed");
+   200	        if(settingsFile){
+   201	            const next=settingsFile+"."+runId+".tmp";
+   202	            await writeFile(next,JSON.stringify({...s,instance:instanceId,receiptRunId},null,2),{mode:0o600,flag:"wx"});
+   203	            await rename(next,settingsFile);
+   204	        }
+   205	    };
+   206	    const list=async()=> (await catalog.list()).map(d=>onDemand&&d.nativeGeneration?.enabled?{...d,startable:true,nativeGeneration:{...d.nativeGeneration,label:d.nativeGeneration.label+" · ComfyUI"}}:d);
+   207	    return {baseUrl:base,journalDirectory:paths.journalDirectory,provider,beforeSubmit,resolve:catalog.resolve,catalog:onDemand?list:catalog.list,management:catalog.management,manage:catalog.manage,verifyAdmission,...(onDemand?{activate}:{})};
+   208	}
+
+=== CURRENT SOURCE packages/server/src/models/local-workflows.ts ===
+     1	import { createHash, randomUUID } from "node:crypto";
+     2	import { readFileSync } from "node:fs";
+     3	import path from "node:path";
+     4	import { Readable } from "node:stream";
+     5	import { setTimeout as delay } from "node:timers/promises";
+     6	import { z } from "zod";
+     7	import { ModelExecutionError, type LocalTaskProgress, type ModelAsset, type ModelTaskTarget } from "@infinite-canvas/shared/model-http";
+     8	import { localWorkflowRequestSchema, nativeWorkflowRequestSchema, type LocalWorkflowRequest } from "@infinite-canvas/shared/local-workflow";
+     9	import { HiveMemoryAdmissionError } from "./hive-memory-admission.js";
+    10	import { createLocalWorkflowStatus } from "./local-workflow-status.js";
+    11	import { browserVideo } from "./video-delivery.js";
+    12	import type { FsStorage } from "../storage/fs-storage.js";
+    13	import { createExecutionJournal, createHiveExecutionGate, createComfyClient, createPreviewHub, estimateStepPlan, samplerNodeIds, lockStandaloneHiveJournal, type Graph, type Provider, type JournalRecord, type ComfyHistory, type ComfyFile } from "../../../../comfyui-gateway/src/local-workflow-runtime.js";
+    14	
+    15	const identifier = z.string().min(1).max(200);
+    16	export const localWorkflowSubmissionSchema = z.object({
+    17	    taskId: identifier,
+    18	    request: localWorkflowRequestSchema.refine(request => request.entryPoint !== "native" || nativeWorkflowRequestSchema.safeParse(request).success),
+    19	    target: z.object({ page: z.literal("canvas"), projectId: identifier, nodeId: identifier, slotId: identifier.optional() }).strict(),
+    20	}).strict();
+    21	export class LocalWorkflowAdmissionError extends ModelExecutionError {
+    22	    readonly admitted = false;
+    23	    constructor(code: ConstructorParameters<typeof ModelExecutionError>[0], detail?: string) { super(code, detail); }
+    24	}
+    25	export type { LocalWorkflowRequest };
+    26	/** User cancellation is scoped to a new task before its prompt dispatch.
+    27	 * Shutdown and recovery keep their independent worker signal. */
+    28	export type LocalPreDispatch = { signal: AbortSignal; onDispatch: () => void };
+    29	export function cancelledBeforeDispatch(signal:AbortSignal|undefined,error:unknown){
+    30	    return signal?.aborted===true && signal.reason instanceof ModelExecutionError &&
+    31	        signal.reason.code==="MODEL_TASK_CANCELLED" &&
+    32	        (error===signal.reason || error instanceof Error && error.cause===signal.reason);
+    33	}
+    34	
+    35	export function validLocalTarget(target: ModelTaskTarget | undefined, request: LocalWorkflowRequest, kind: "image" | "video") {
+    36	    if (target?.page !== "canvas" || !target.projectId || !target.nodeId) return false;
+    37	    if (request.entryPoint === "native" && kind === "video") return target.slotId === undefined;
+    38	    return !!target.slotId || kind === "video";
+    39	}
+    40	export type FrozenWorkflowInput = { source: LocalWorkflowRequest["inputs"][number]; filename: string; sha256: string; mime: string };
+    41	export type LocalWorkflowPlan = { uploads?: FrozenWorkflowInput[]; graph: Graph; output: { kind: "image" | "video"; nodeId: string; field: string } };
+    42	export type LocalWorkflowRun = { runId: string; baseUrl: string; request: LocalWorkflowRequest; plan: LocalWorkflowPlan; graphSha: string };
+    43	/** Process-owned configuration. Never populated from a request or a plugin script.
+    44	 * Real activation requires an explicit workspace and current receipt.
+    45	 */
+    46	export type LocalWorkflowConfig = {
+    47	    baseUrl: string; journalDirectory: string; provider: Provider;
+    48	    resolve(request: LocalWorkflowRequest, context: { runId: string; storage: FsStorage }): LocalWorkflowPlan | Promise<LocalWorkflowPlan>;
+    49	    catalog?: () => Promise<unknown>;
+    50	    management?: () => Promise<unknown>;
+    51	    manage?: (action: {op:"import";source:string}|{op:"sync";id:string}) => Promise<unknown>;
+    52	    pollMs?: number;
+    53	    verifyAdmission?: () => Promise<boolean>;
+    54	    activate?: (signal?:AbortSignal) => Promise<void>;
+    55	    beforeSubmit?: (signal?:AbortSignal) => Promise<() => void>;
+    56	};
+    57	const sha = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
+    58	const canonical = (value: unknown): unknown => Array.isArray(value) ? value.map(canonical) : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).sort().map(([key, item]) => [key, canonical(item)])) : value;
+    59	const graphSha = (graph: Graph) => sha(JSON.stringify(canonical(graph)));
+    60	const paused = (message: string) => new ModelExecutionError("MODEL_TASK_PAUSED", message);
+    61	const invalid = (message: string) => new ModelExecutionError("MODEL_CONFIG_MISSING", message);
+    62	function terminal(history: ComfyHistory | null) {
+    63	    return history && (history.status?.status_str === "success" && history.status.completed === true || history.status?.status_str === "error" && history.status.completed === false);
+    64	}
+    65	function resultFile(history: ComfyHistory, plan: LocalWorkflowPlan): ComfyFile {
+    66	    if (history.status.status_str !== "success" || !history.status.completed) throw new ModelExecutionError("MODEL_TASK_FAILED", "ComfyUI 工作流执行失败");
+    67	    const files = history.outputs?.[plan.output.nodeId]?.[plan.output.field];
+    68	    if (!Array.isArray(files) || files.length !== 1) throw new ModelExecutionError("MODEL_RESULT_MISSING", "此阶段仅支持已登记的单个输出");
+    69	    const file = files[0];
+    70	    if (!file || typeof file.filename !== "string" || !file.filename || file.type !== "output") throw new ModelExecutionError("MODEL_RESULT_MISSING", "无有效成品输出");
+    71	    return file;
+    72	}
+    73	
+    74	export class LocalWorkflowExecutor {
+    75	    private unlock?: () => void;
+    76	    private busy = false;
+    77	    private preparedRun?: string;
+    78	    private readonly journal;
+    79	    readonly status: ReturnType<typeof createLocalWorkflowStatus>;
+    80	    readonly disabledReason?: string;
+    81	    constructor(private storage: FsStorage, private config: LocalWorkflowConfig) {
+    82	        const endpoint = new URL(config.baseUrl);
+    83	        if (endpoint.protocol !== "http:" || endpoint.hostname !== "127.0.0.1" || endpoint.origin !== config.baseUrl || typeof config.provider.submissionContractFor !== "function") throw invalid("本地工作流必须使用明确的受控实例");
+    84	        this.status = createLocalWorkflowStatus(config.baseUrl);
+    85	        try { this.unlock = lockStandaloneHiveJournal(config.journalDirectory); }
+    86	        catch { this.disabledReason = "本地工作流执行权已被占用或不可用"; }
+    87	        try { this.journal = createExecutionJournal(config.journalDirectory); }
+    88	        catch (error) { this.close(); throw error; }
+    89	    }
+    90	    close() { this.unlock?.(); this.unlock = undefined; this.preparedRun = undefined; }
+    91	    get inUse() { return this.busy || !!this.preparedRun || this.journal.unresolved().length > 0; }
+    92	    hasUnresolvedExecution() {
+    93	        try{return this.journal.unresolved().length>0;}catch{return true;}
+    94	    }
+    95	    async catalog() {
+    96	        if (!this.config.catalog) throw invalid("本地工作流目录未配置");
+    97	        return { executionAvailable: !!this.unlock && (!!this.config.activate || !this.config.verifyAdmission || await this.config.verifyAdmission()), catalog: await this.config.catalog(), ...(this.config.management ? {management:await this.config.management()}:{}) };
+    98	    }
+    99	    async manage(action: {op:"import";source:string}|{op:"sync";id:string}) {
+   100	        if(!this.unlock||!this.config.manage)throw invalid("自由工作流管理未启用");
+   101	        return this.config.manage(action);
+   102	    }
+   103	    recoveryPriority() {
+   104	        if (!this.unlock) return undefined;
+   105	        try { const records = this.journal.unresolved(); return records.length === 1 ? records[0].id : undefined; }
+   106	        catch { return undefined; }
+   107	    }
+   108	    releasePreparation(runId: string) { if (this.preparedRun === runId) this.preparedRun = undefined; }
+   109	    async prepare(request: LocalWorkflowRequest, signal?:AbortSignal): Promise<LocalWorkflowRun> {
+   110	        if (!this.unlock) throw invalid(this.disabledReason ?? "本地工作流未启用");
+   111	        if (this.busy || this.preparedRun || this.journal.unresolved().length) throw new ModelExecutionError("MODEL_BUSY", "本地工作流正在执行或待对账");
+   112	        const runId = randomUUID();
+   113	        this.preparedRun = runId;
+   114	        try {
+   115	            signal?.throwIfAborted();
+   116	            await this.config.activate?.(signal);
+   117	            signal?.throwIfAborted();
+   118	            if(this.config.verifyAdmission&&!await this.config.verifyAdmission())throw invalid("当前 ComfyUI 实例回执未验证");
+   119	            const plan = JSON.parse(JSON.stringify(await this.config.resolve(request, { runId, storage: this.storage }))) as LocalWorkflowPlan;
+   120	            if (!plan?.graph || !Object.keys(plan.graph).length || !["image", "video"].includes(plan.output?.kind) || !plan.graph[plan.output.nodeId] || !plan.output.field) throw invalid("无有效工作流执行计划");
+   121	            signal?.throwIfAborted();
+   122	            return { runId, baseUrl: this.config.baseUrl, request, plan, graphSha: graphSha(plan.graph) };
+   123	        } catch (error) { this.releasePreparation(runId); if(cancelledBeforeDispatch(signal,error))throw signal!.reason; throw error; }
+   124	    }
+   125	    private readJournal(run: LocalWorkflowRun): JournalRecord | null {
+   126	        if (!/^[0-9a-f-]{36}$/.test(run.runId)) throw invalid("无效执行身份");
+   127	        try { return JSON.parse(readFileSync(path.join(this.config.journalDirectory, run.runId + ".json"), "utf8")) as JournalRecord; }
+   128	        catch (error) { if ((error as NodeJS.ErrnoException).code === "ENOENT") return null; throw error; }
+   129	    }
+   130	    private verifyBinding(record: JournalRecord, run: LocalWorkflowRun, taskId: string) {
+   131	        if (record.id !== run.runId || record.baseUrl !== run.baseUrl || record.attempts.length > 1 || record.attempts.some(a => a.requestId !== taskId || a.graphHashVersion !== 3 || a.workflowSha256 !== run.graphSha)) throw paused("原任务执行身份不匹配");
+   132	    }
+   133	    async execute(run: LocalWorkflowRun, taskId: string, target: ModelTaskTarget | undefined, signal: AbortSignal, recovering: boolean, progress: (value: LocalTaskProgress) => void, cancellation?:LocalPreDispatch): Promise<ModelAsset[] | ModelAsset> {
+   134	        if (!this.unlock || this.busy || this.preparedRun && this.preparedRun !== run.runId) throw paused(this.disabledReason ?? "本地执行权当前不可用");
+   135	        this.releasePreparation(run.runId);
+   136	        if (run.baseUrl !== this.config.baseUrl || run.graphSha !== graphSha(run.plan.graph) || !validLocalTarget(target, run.request, run.plan.output.kind)) throw paused("本地任务原始绑定不可验证");
+   137	        this.busy = true;
+   138	        const preDispatchSignal=cancellation?AbortSignal.any([signal,cancellation.signal]):signal;
+   139	        let uploadInstance: string | undefined;
+   140	        const provider = { ...this.config.provider, instance: async () => {
+   141	            const current = await this.config.provider.instance();
+   142	            if (uploadInstance && current !== uploadInstance) throw paused("素材上传后执行实例已变化");
+   143	            return current;
+   144	        }};
+   145	        const gate = createHiveExecutionGate({ provider, journal: this.journal, baseUrl: run.baseUrl, uuid: () => run.runId, beforeSubmit: this.config.beforeSubmit });
+   146	        const native = run.request.entryPoint === "native";
+   147	        const preview = native ? createPreviewHub({ comfyUrl: run.baseUrl, strictProgress: true }) : undefined;
+   148	        const report = (value: LocalTaskProgress) => { if (native) progress(value); };
+   149	        const pollMs = this.config.pollMs ?? 1000;
+   150	        let timer: ReturnType<typeof setInterval> | undefined;
+   151	        function watch(identity: { promptId: string; clientId: string }, fallback: "queued" | "recovering") {
+   152	            if (!preview) return;
+   153	            if (timer) clearInterval(timer);
+   154	            const plan = { ...estimateStepPlan(run.plan.graph), samplers: samplerNodeIds(run.plan.graph) };
+   155	            let reconnecting = false;
+   156	            const tick = () => {
+   157	                if (signal.aborted) return;
+   158	                const { clientId, promptId } = identity;
+   159	                const event = preview.getByRequest(taskId);
+   160	                if (!preview.connected(clientId)) {
+   161	                    report({ phase: "recovering" });
+   162	                    if (!reconnecting) {
+   163	                        reconnecting = true;
+   164	                        void preview.ensure(clientId).then(ok => {
+   165	                            if (ok && !signal.aborted) preview.bindPrompt(clientId, promptId, { requestId: taskId, plan });
+   166	                        }).catch(() => {}).finally(() => { reconnecting = false; });
+   167	                    }
+   168	                } else if (event?.clientId === clientId && event.promptId === promptId && event.state === "running") {
+   169	                    report(event.sampling
+   170	                        ? { phase: "sampling", ...(event.measured && event.total > 0 ? { sampled: { step: event.step, total: event.total } } : {}) }
+   171	                        : { phase: "loading" });
+   172	                } else if (event?.clientId === clientId && event.promptId === promptId && event.state === "queued") {
+   173	                    report({ phase: fallback });
+   174	                } else report({ phase: "recovering" });
+   175	            };
+   176	            tick();
+   177	            timer = setInterval(tick, pollMs);
+   178	        }
+   179	        const downloading = () => {
+   180	            if (timer) clearInterval(timer);
+   181	            preview?.close();
+   182	            report({ phase: "downloading" });
+   183	        };
+   184	        const recoverProgress = async (record: JournalRecord) => {
+   185	            report({ phase: "recovering" });
+   186	            const attempt = record.attempts[0];
+   187	            if (preview && attempt?.clientId && attempt.expectedPromptId && record.instance &&
+   188	                (await this.config.provider.instance().catch(() => undefined)) === record.instance) {
+   189	                watch({ clientId: attempt.clientId, promptId: attempt.expectedPromptId }, "recovering");
+   190	            }
+   191	        };
+   192	        try {
+   193	            report({ phase: recovering ? "recovering" : "accepted" });
+   194	            const comfy = createComfyClient({ baseUrl: run.baseUrl, executionGate: gate, retryAttempts: 1, previewHub: preview });
+   195	            let captured: { file: ComfyFile; buffer: Buffer; contentType: string } | undefined;
+   196	            // finish() can fail independently after admission rejects. Retain
+   197	            // the original cause locally, never use it to authorize release.
+   198	            let admissionCause: ModelExecutionError | undefined;
+   199	            const original = this.readJournal(run);
+   200	            if (recovering || original) {
+   201	                if (!original) throw new ModelExecutionError("MODEL_TASK_INTERRUPTED", "没有已提交回执；不会自动重新生成");
+   202	                this.verifyBinding(original, run, taskId);
+   203	                if (original.state !== "released") {
+   204	                    const unresolved = this.journal.unresolved();
+   205	                    if (unresolved.length !== 1 || unresolved[0].id !== run.runId) throw paused("存在其他待对账任务");
+   206	                    await recoverProgress(original);
+   207	                    const settled = await gate.recoverInFlight({ signal, pollMs: this.config.pollMs });
+   208	                    if (settled.state !== "released" || settled.id !== run.runId) throw paused("远端执行尚未完成对账");
+   209	                }
+   210	            } else {
+   211	                if (this.journal.unresolved().length) throw paused("存在待对账任务");
+   212	                try {
+   213	                    preDispatchSignal.throwIfAborted();
+   214	                    if (run.plan.uploads?.length) {
+   215	                        uploadInstance = await provider.instance();
+   216	                        if (await provider.submissionContractFor(uploadInstance) !== "comfy-receipt-v1") throw invalid("执行实例回执契约未验证");
+   217	                        // Upload only uniquely named, frozen local assets. Never reuse
+   218	                        // a user-supplied ComfyUI input path or silently accept a rename.
+   219	                        for (const input of run.plan.uploads) {
+   220	                            preDispatchSignal.throwIfAborted();
+   221	                            const asset = await this.storage.openAsset(input.source.collection, input.source.key);
+   222	                            if (!asset) throw new ModelExecutionError("MODEL_REFERENCE_MISSING");
+   223	                            let bytes: Buffer;
+   224	                            try {
+   225	                                bytes = await asset.handle.readFile();
+   226	                                if (asset.mime !== input.mime || sha(bytes) !== input.sha256) throw invalid("参考素材在提交前已变化");
+   227	                            } finally { await asset.handle.close(); }
+   228	                            await provider.instance();
+   229	                            preDispatchSignal.throwIfAborted();
+   230	                            const uploaded = await comfy.uploadImage(bytes, input.filename, input.mime);
+   231	                            if (uploaded.name !== input.filename || uploaded.subfolder || uploaded.type !== "input") throw invalid("参考素材上传回执不一致");
+   232	                            await provider.instance();
+   233	                        }
+   234	                    }
+   235	                    await gate.run({ maxPrompts: 1 }, async () => {
+   236	                        const identity = await comfy.submit(run.plan.graph, { requestId: taskId, signal, preDispatchSignal,onDispatch:cancellation?.onDispatch }).catch(error => {
+   237	                            if(error instanceof HiveMemoryAdmissionError)admissionCause=error;
+   238	                            else if(cancelledBeforeDispatch(cancellation?.signal,error))admissionCause=cancellation!.signal.reason;
+   239	                            throw error;
+   240	                        });
+   241	                        const { promptId } = identity;
+   242	                        watch(identity, "queued");
+   243	                        while (true) {
+   244	                            signal.throwIfAborted();
+   245	                            const history = await comfy.history(promptId, { signal });
+   246	                            if (terminal(history)) {
+   247	                                if (timer) clearInterval(timer);
+   248	                                if (history!.status.status_str === "success") {
+   249	                                    downloading();
+   250	                                    const file = resultFile(history!, run.plan);
+   251	                                    captured = { file, ...await comfy.view(file, { signal }) };
+   252	                                }
+   253	                                break;
+   254	                            }
+   255	                            await delay(pollMs, undefined, { signal });
+   256	                        }
+   257	                    });
+   258	                } catch (error) {
+   259	                    // Same worker transfers the original closed gate's heartbeat
+   260	                    // to recovery. Never acquire/submit again for this task.
+   261	                    const pending = this.readJournal(run);
+   262	                    if (!pending || pending.state === "released" && !pending.attempts.length) {
+   263	                        if(pending)this.verifyBinding(pending,run,taskId);
+   264	                        if(admissionCause)throw admissionCause;
+   265	                        if(cancelledBeforeDispatch(cancellation?.signal,error))throw cancellation!.signal.reason;
+   266	                        if(error instanceof HiveMemoryAdmissionError)throw error;
+   267	                        throw new ModelExecutionError("MODEL_TASK_INTERRUPTED", "执行前置校验未通过，未提交工作流");
+   268	                    }
+   269	                    if (signal.aborted || pending.state === "released") throw error;
+   270	                    this.verifyBinding(pending, run, taskId);
+   271	                    await gate.suspendClosedRun();
+   272	                    const unresolved = this.journal.unresolved();
+   273	                    if (unresolved.length !== 1 || unresolved[0].id !== run.runId) throw paused("存在其他待对账任务");
+   274	                    await recoverProgress(pending);
+   275	                    const settled = await gate.recoverInFlight({ signal, pollMs: this.config.pollMs });
+   276	                    if (settled.state !== "released" || settled.id !== run.runId) throw paused("远端执行尚未完成对账");
+   277	                }
+   278	            }
+   279	            // Resource custody and business delivery are separate. A released record
+   280	            // is still required to prove which output belongs to this task.
+   281	            const record = this.readJournal(run);
+   282	            if (!record || record.state !== "released") throw paused("远端执行终态尚未确认");
+   283	            this.verifyBinding(record, run, taskId);
+   284	            const attempt = record.attempts[0];
+   285	            if (!attempt) {
+   286	                // An empty, durably released original run proves no generation
+   287	                // was sent, including a lost release ACK that has reconciled.
+   288	                if(admissionCause)throw admissionCause;
+   289	                throw new ModelExecutionError("MODEL_TASK_INTERRUPTED", "执行前已中止；不会自动重新生成");
+   290	            }
+   291	            if (attempt.state !== "terminal" || !attempt.promptId || attempt.promptId !== attempt.expectedPromptId || !attempt.historySha256 || !record.instance || await this.config.provider.instance() !== record.instance) throw paused("无法核实原执行实例和回执");
+   292	            const history = await comfy.history(attempt.promptId, { signal, observe: false });
+   293	            if (!history || sha(JSON.stringify(history)) !== attempt.historySha256) throw paused("原任务终态证据不可用");
+   294	            const file = resultFile(history, run.plan);
+   295	            if (captured && JSON.stringify(captured.file) !== JSON.stringify(file)) throw paused("原任务输出身份不一致");
+   296	            downloading();
+   297	            const { buffer, contentType } = captured ?? await comfy.view(file, { signal });
+   298	            const recordedOutput = attempt.outputs?.find(item => item.filename === file.filename && item.subfolder === (file.subfolder ?? ""));
+   299	            if (recordedOutput && (recordedOutput.sha256 !== sha(buffer) || recordedOutput.bytes !== buffer.length)) throw paused("原任务输出内容不一致");
+   300	            signal.throwIfAborted();
+   301	            if (await this.config.provider.instance() !== record.instance) throw paused("获取输出期间执行实例已改变");
+   302	            let mime = contentType.split(";")[0].trim();
+   303	            if (!buffer.length || !mime.startsWith(run.plan.output.kind + "/")) throw new ModelExecutionError("MODEL_RESULT_MISSING", "输出素材类型不匹配");
+   304	            let delivered=buffer;
+   305	            if(run.plan.output.kind==="video"&&(run.plan.output.field==="gifs"||run.plan.graph[run.plan.output.nodeId]?.class_type==="SaveVideo")){
+   306	                // Keep the original bytes under a separate deterministic key,
+   307	                // so delivery conversion never overwrites upstream evidence.
+   308	                const rawKey="comfy-raw-"+sha(JSON.stringify([taskId,target,run.runId,0])).slice(0,48);
+   309	                const raw=await this.storage.openAsset("media",rawKey);
+   310	                if(raw){try{if(raw.mime!==mime||sha(await raw.handle.readFile())!==sha(buffer))throw paused("原始视频证据冲突");}finally{await raw.handle.close();}}
+   311	                else await this.storage.saveAsset("media",rawKey,Readable.from(buffer),mime,"models");
+   312	                try{delivered=await browserVideo(buffer,signal);mime="video/mp4";}
+   313	                catch(error){if(signal.aborted)throw error;throw paused("视频兼容转码未完成，可恢复原任务；不会重新生成");}
+   314	            }
+   315	            const collection = run.plan.output.kind === "image" ? "images" : "media";
+   316	            const key = "comfy-" + sha(JSON.stringify([taskId, target, run.runId, 0])).slice(0, 48);
+   317	            const existing = await this.storage.openAsset(collection, key);
+   318	            if (existing) {
+   319	                try { if (existing.mime !== mime || sha(await existing.handle.readFile()) !== sha(delivered)) throw paused("原任务素材内容冲突"); }
+   320	                finally { await existing.handle.close(); }
+   321	            } else await this.storage.saveAsset(collection, key, Readable.from(delivered), mime, "models");
+   322	            const asset: ModelAsset = { collection, key, mimeType: mime };
+   323	            return collection === "images" ? [asset] : asset;
+   324	        } finally {
+   325	            if (timer) clearInterval(timer);
+   326	            preview?.close();
+   327	            try { await gate.suspendClosedRun(); } finally { this.busy = false; }
+   328	        }
+   329	    }
+   330	}
+
+=== CURRENT SOURCE packages/server/src/models/tasks.ts ===
+     1	import { createHash, randomUUID } from "node:crypto";
+     2	import { setTimeout as delay } from "node:timers/promises";
+     3	import { ModelExecutionError, type LocalModelRequest, type ModelTaskTarget, type ModelTask, type LocalTaskProgress, type ModelErrorCode } from "@infinite-canvas/shared/model-http";
+     4	import type { ModelCallUpstream } from "@infinite-canvas/shared/model-calls";
+     5	import type { FsStorage } from "../storage/fs-storage.js";
+     6	import { logger } from "../utils/logger.js";
+     7	import { toModelError } from "@infinite-canvas/model-runtime/execute";
+     8	import { executeModel, type RemoteVideo } from "./execute.js";
+     9	import { cancelledBeforeDispatch, LocalWorkflowAdmissionError, validLocalTarget, type LocalWorkflowExecutor, type LocalWorkflowRequest, type LocalWorkflowRun } from "./local-workflows.js";
+    10	
+    11	import { disabledLocalWorkflowStatus } from "./local-workflow-status.js";
+    12	
+    13	import { type TelaRun, type TelaTaskRequest, type TelaTaskExecutor, validTelaTarget } from "./tela-tasks.js";
+    14	
+    15	import { readHiveGpuOccupancy, readTelaStatus } from "./tela-lifecycle.js";
+    16	import { telaSizeDefault, type TelaTimingSample } from "@infinite-canvas/shared/tela-performance";
+    17	import { telaCatalog, telaNativeRequest } from "./tela-catalog.js";
+    18	import { telaWorkflowId, type NativeWorkflowDescriptor } from "@infinite-canvas/shared/local-workflow";
+    19	
+    20	type TaskRecord = { snapshot: ModelTask; fingerprint: string; remote?: RemoteVideo; local?: LocalWorkflowRun; tela?: TelaRun };
+    21	type LocalCancellation = { controller: AbortController; dispatched: boolean };
+    22	type Worker = { controller: AbortController; started: Promise<void>; done: Promise<void>; localCancellation?:LocalCancellation };
+    23	const userCancelled=()=>new ModelExecutionError("MODEL_TASK_CANCELLED","ComfyUI 工作流在提交前已取消");
+    24	// A cleanup/reconciliation that cannot confirm cancellation promptly must not
+    25	// block the HTTP caller indefinitely. The original worker retains custody.
+    26	async function confirmedWithinCancelReply(work:Promise<unknown>){
+    27	    const timer=new AbortController();
+    28	    try{return await Promise.race([work.then(()=>true),delay(3000,false,{signal:timer.signal,ref:false})]);}
+    29	    finally{timer.abort();}
+    30	}
+    31	
+    32	/** 页面展示用的错误码与模型服务说明。 */
+    33	export function modelErrorInfo(error: unknown): { code: ModelErrorCode; message?: string } {
+    34	    const mapped = toModelError(error);
+    35	    const { code, detail } = mapped instanceof ModelExecutionError ? mapped : new ModelExecutionError("MODEL_FAILED");
+    36	    logger.warn("Model execution failed", { name: error instanceof Error ? error.name : "Error", code });
+    37	    return { code, message: detail };
+    38	}
+    39	
+    40	export class ModelTasks {
+    41	    private workers = new Map<string, Worker>();
+    42	    private opening = new Map<string, Promise<ModelTask>>();
+    43	    private closing = false;
+    44	    private readonly preparationAbort = new AbortController();
+    45	    private readonly localOpening = new Map<string, LocalCancellation>();
+    46	    private activeLocalTask?: { id:string; backend:"comfy"|"tela" };
+    47	    private claimLocal(id:string,backend:"comfy"|"tela"){
+    48	        if(this.activeLocalTask && this.activeLocalTask.id!==id)throw new LocalWorkflowAdmissionError("MODEL_BUSY","本地生成任务正在执行，不排队");
+    49	        this.activeLocalTask={id,backend};
+    50	    }
+    51	    private releaseLocal(id:string){if(this.activeLocalTask?.id===id)this.activeLocalTask=undefined;}
+    52	    private writeFailures = new Set<string>();
+    53	    private localProgress = new Map<string, { revision: string; value: LocalTaskProgress }>();
+    54	    private observers = new Map<string, Set<() => void>>();
+    55	    readonly ready: Promise<void>;
+    56	
+    57	    constructor(private storage: FsStorage, private localWorkflows?: LocalWorkflowExecutor, private tela?: TelaTaskExecutor) {
+    58	        this.ready = this.restore();
+    59	    }
+    60	
+    61	    private async restore() {
+    62	        const rows = await this.storage.list("task");
+    63	        const priority = this.localWorkflows?.recoveryPriority();
+    64	        // Recovery owns one machine-level execution slot; prefer the original
+    65	        // unresolved journal. Other incomplete jobs stay visible for explicit resume.
+    66	        if (priority) rows.sort((a, b) => Number((b.value as TaskRecord).local?.runId === priority) - Number((a.value as TaskRecord).local?.runId === priority));
+    67	        let recoveringLocal = false;
+    68	        for (const row of rows) {
+    69	            const record = row.value as TaskRecord;
+    70	            const { status, code } = record.snapshot;
+    71	            if (record.tela) {
+    72	                if (status === "running") {
+    73	                    await this.storage.save("task", row.key, { ...record, snapshot: { ...record.snapshot, status: "paused", code: "MODEL_TASK_PAUSED", message: "Tela 原任务待对账，不会自动重新生成", revision: randomUUID(), updatedAt: Date.now() } }, "models");
+    74	                }
+    75	                continue;
+    76	            }
+    77	            if (record.local) {
+    78	                if (status === "running" || status === "paused") {
+    79	                    if (this.localWorkflows && !recoveringLocal && (!priority || record.local.runId === priority)) {
+    80	                        recoveringLocal = true;
+    81	                        this.launch(record);
+    82	                    } else await this.storage.save("task", row.key, { ...record, snapshot: { ...record.snapshot, status: "paused", code: "MODEL_TASK_PAUSED", message: "本地工作流未启用或其他任务正在恢复，请稍后查询", revision: randomUUID(), updatedAt: Date.now() } }, "models");
+    83	                }
+    84	                continue;
+    85	            }
+    86	            if (record.remote && !record.remote.channelFingerprint && (status === "running" || status === "paused")) {
+    87	                if (status !== "paused" || code !== "MODEL_LOCAL_VIDEO_CONNECTION_UNVERIFIED") await this.storage.save("task", row.key, { ...record, snapshot: { ...record.snapshot, status: "paused", code: "MODEL_LOCAL_VIDEO_CONNECTION_UNVERIFIED", updatedAt: Date.now(), revision: randomUUID() } }, "models");
+    88	                continue;
+    89	            }
+    90	            if (record.snapshot.status !== "running") continue;
+    91	            if (record.remote) this.launch(record);
+    92	            else await this.storage.save("task", row.key, { ...record, snapshot: { ...record.snapshot, status: "interrupted", code: "MODEL_TASK_INTERRUPTED", updatedAt: Date.now(), revision: randomUUID() } }, "models");
+    93	        }
+    94	    }
+    95	
+    96	    async submit(taskId: string, request: LocalModelRequest, target?: ModelTaskTarget): Promise<ModelTask> {
+    97	        await this.ready;
+    98	        if (this.closing) throw new ModelExecutionError("MODEL_UNAVAILABLE");
+    99	        if (request.action === "video-query") throw new ModelExecutionError("MODEL_CONFIG_MISSING");
+   100	        const fingerprint = createHash("sha256").update(JSON.stringify([request, target])).digest("hex");
+   101	        const opening = this.opening.get(taskId);
+   102	        if (opening) await opening;
+   103	        const action = request.action;
+   104	        const create = async () => {
+   105	            const existing = await this.storage.read<TaskRecord>("task", taskId);
+   106	            if (existing?.value) {
+   107	                if (existing.value.fingerprint !== fingerprint) throw new ModelExecutionError("MODEL_TASK_CONFLICT");
+   108	                return existing.value.snapshot;
+   109	            }
+   110	            const createdAt = Date.now();
+   111	            const snapshot: ModelTask = { taskId, action, status: "running", model: request.call.model, target, createdAt, updatedAt: createdAt, revision: randomUUID() };
+   112	            const record: TaskRecord = { snapshot, fingerprint };
+   113	            await this.storage.save("task", taskId, record, "models");
+   114	            this.launch(record, request);
+   115	            return snapshot;
+   116	        };
+   117	        const pending = create();
+   118	        this.opening.set(taskId, pending);
+   119	        try { return await pending; } finally { if (this.opening.get(taskId) === pending) this.opening.delete(taskId); }
+   120	    }
+   121	
+   122	    async localStatus() {
+   123	        const active=this.activeLocalTask;
+   124	        if(this.tela){
+   125	            const [tela,comfy]=await Promise.all([readTelaStatus(active?.backend==="tela"),this.localWorkflows?.status()]);
+   126	            if(tela.service==="running")return tela;
+   127	            if(comfy?.comfy==="available")return {...comfy,backend:"comfy" as const,service:"running" as const,hive:tela.hive,gpu:tela.gpu,active:!!active};
+   128	            if(active?.backend==="comfy")return {...tela,backend:"comfy" as const,service:"starting" as const,active:true,comfy:"unavailable" as const};
+   129	            return tela;
+   130	        }
+   131	        if(!this.localWorkflows)return disabledLocalWorkflowStatus();
+   132	        const [status,hive]=await Promise.all([this.localWorkflows.status(),readHiveGpuOccupancy()]);
+   133	        return {...status,backend:"comfy" as const,hive,active:!!active};
+   134	    }
+   135	
+   136	    async localCatalog() {
+   137	        const samples:TelaTimingSample[]=[];
+   138	        if(this.tela){
+   139	            const rows=(await this.storage.list("task")).map(row=>row.value as TaskRecord)
+   140	                .filter(r=>r.tela&&r.snapshot.status==="completed"&&r.snapshot.generationTiming?.elapsedMs)
+   141	                .sort((a,b)=>b.snapshot.updatedAt-a.snapshot.updatedAt).slice(0,100);
+   142	            for(const row of rows){
+   143	                const r=row.tela!.request, timing=row.snapshot.generationTiming!;
+   144	                if(r.video||r.audioRef||r.audio==="none")continue;
+   145	                samples.push({size:r.size??telaSizeDefault,frames:r.frames,mode:r.mode,text:r.text,refs:r.refs.length,elapsedMs:timing.elapsedMs!,renderMs:timing.renderMs,ditMs:timing.ditMs});
+   146	            }
+   147	        }
+   148	        const tela=this.tela?telaCatalog(samples):undefined;
+   149	        if(!this.localWorkflows){
+   150	            if(tela)return tela;
+   151	            throw new ModelExecutionError("MODEL_UNAVAILABLE");
+   152	        }
+   153	        const comfy=await this.localWorkflows.catalog();
+   154	        return {...comfy,telaSamples:tela?.telaSamples,executionAvailable:comfy.executionAvailable||!!tela?.executionAvailable,catalog:[...(comfy.catalog as NativeWorkflowDescriptor[]),...(tela?.catalog??[])]};
+   155	    }
+   156	
+   157	    async manageLocal(action: {op:"import";source:string}|{op:"sync";id:string}) {
+   158	        await this.ready;
+   159	        if(this.closing||!this.localWorkflows)throw new ModelExecutionError("MODEL_UNAVAILABLE");
+   160	        return this.localWorkflows.manage(action);
+   161	    }
+   162	    async submitLocal(taskId: string, request: LocalWorkflowRequest, target: ModelTaskTarget): Promise<ModelTask> {
+   163	        await this.ready;
+   164	        if (request.workflowId === telaWorkflowId) {
+   165	            let input: TelaTaskRequest;
+   166	            try { input = telaNativeRequest(request); }
+   167	            catch (error) { if(error instanceof ModelExecutionError)throw new LocalWorkflowAdmissionError(error.code,error.detail);throw error; }
+   168	            return this.submitTela(taskId,input,target);
+   169	        }
+   170	        const fingerprint = createHash("sha256").update(JSON.stringify(["local-workflow", request, target])).digest("hex");
+   171	        // Recheck after a concurrent opening settles, so duplicate callers
+   172	        // cannot overwrite a new opening's cancellation context.
+   173	        while(this.opening.has(taskId))await this.opening.get(taskId);
+   174	        const cancellation:LocalCancellation={controller:new AbortController(),dispatched:false};
+   175	        const prepSignal=AbortSignal.any([this.preparationAbort.signal,cancellation.controller.signal]);
+   176	        this.localOpening.set(taskId,cancellation);
+   177	        const create = async () => {
+   178	            const existing = await this.storage.read<TaskRecord>("task", taskId);
+   179	            if (existing?.value) {
+   180	                if (!existing.value.local || existing.value.fingerprint !== fingerprint) throw new ModelExecutionError("MODEL_TASK_CONFLICT");
+   181	                return existing.value.snapshot;
+   182	            }
+   183	            if (this.closing || !this.localWorkflows) throw new LocalWorkflowAdmissionError("MODEL_UNAVAILABLE");
+   184	            if (target.page !== "canvas") throw new LocalWorkflowAdmissionError("MODEL_CONFIG_MISSING");
+   185	            this.claimLocal(taskId,"comfy");
+   186	            const createdAt = Date.now();
+   187	            try {
+   188	                let local: LocalWorkflowRun;
+   189	                try { local = await this.localWorkflows!.prepare(request,prepSignal); }
+   190	                catch (error) {
+   191	                    // Only an explicit abort with successful preparation cleanup is cancellation.
+   192	                    if(cancelledBeforeDispatch(cancellation.controller.signal,error))throw new LocalWorkflowAdmissionError("MODEL_TASK_CANCELLED",cancellation.controller.signal.reason.detail);
+   193	                    if (error instanceof ModelExecutionError) throw new LocalWorkflowAdmissionError(error.code, error.detail);
+   194	                    throw new LocalWorkflowAdmissionError("MODEL_CONFIG_MISSING", "工作流配置无法解析，请刷新");
+   195	                }
+   196	                if (!validLocalTarget(target, request, local.plan.output.kind)) {
+   197	                    this.localWorkflows.releasePreparation(local.runId);
+   198	                    throw new LocalWorkflowAdmissionError("MODEL_CONFIG_MISSING", "工作流输出与画布目标不匹配");
+   199	                }
+   200	                const snapshot: ModelTask = { taskId, action: local.plan.output.kind, status: "running", model: request.workflowId, target, createdAt, updatedAt: createdAt, revision: randomUUID() };
+   201	                const record: TaskRecord = { snapshot, fingerprint, local };
+   202	                try {
+   203	                    await this.storage.save("task", taskId, record, "models");
+   204	                    this.launch(record, undefined, true,cancellation);
+   205	                    return snapshot;
+   206	                } catch (error) {
+   207	                    this.localWorkflows!.releasePreparation(local.runId);
+   208	                    throw error;
+   209	                }
+   210	            } catch(error) { this.releaseLocal(taskId);throw error; }
+   211	        };
+   212	        const pending = create();
+   213	        this.opening.set(taskId, pending);
+   214	        try { return await pending; } finally {
+   215	            if (this.opening.get(taskId) === pending) this.opening.delete(taskId);
+   216	            if(this.localOpening.get(taskId)===cancellation)this.localOpening.delete(taskId);
+   217	        }
+   218	    }
+   219	
+   220	    async submitTela(taskId: string, request: TelaTaskRequest, target: ModelTaskTarget): Promise<ModelTask> {
+   221	        await this.ready;
+   222	        const fingerprint = createHash("sha256").update(JSON.stringify(["tela", request, target])).digest("hex");
+   223	        const opening = this.opening.get(taskId);
+   224	        if (opening) await opening;
+   225	        const create = async () => {
+   226	            const existing = await this.storage.read<TaskRecord>("task", taskId);
+   227	            if (existing?.value) {
+   228	                if (!existing.value.tela || existing.value.fingerprint !== fingerprint) throw new ModelExecutionError("MODEL_TASK_CONFLICT");
+   229	                return existing.value.snapshot;
+   230	            }
+   231	            if (this.closing || !this.tela) throw new LocalWorkflowAdmissionError("MODEL_UNAVAILABLE");
+   232	            if (!validTelaTarget(target)) throw new LocalWorkflowAdmissionError("MODEL_CONFIG_MISSING");
+   233	            if(this.localWorkflows?.inUse)throw new LocalWorkflowAdmissionError("MODEL_BUSY","ComfyUI 正在执行或有待对账任务");
+   234	            this.claimLocal(taskId,"tela");
+   235	            try {
+   236	                let tela: TelaRun;
+   237	                try { await this.tela.admit?.(); tela = await this.tela.prepare(request); }
+   238	                catch(error) { if(error instanceof ModelExecutionError)throw new LocalWorkflowAdmissionError(error.code,error.detail);throw error; }
+   239	                const createdAt = Date.now();
+   240	                const snapshot: ModelTask = { taskId, action: "video", status: "running", model: telaWorkflowId, target, createdAt, updatedAt: createdAt, revision: randomUUID() };
+   241	                const record: TaskRecord = { snapshot, fingerprint, tela };
+   242	                await this.storage.save("task", taskId, record, "models");
+   243	                this.launch(record, undefined, true);
+   244	                return snapshot;
+   245	            } catch(error) { this.releaseLocal(taskId);throw error; }
+   246	        };
+   247	        const pending = create();
+   248	        this.opening.set(taskId, pending);
+   249	        try { return await pending; } finally { if (this.opening.get(taskId) === pending) this.opening.delete(taskId); }
+   250	    }
+   251	
+   252	    private launch(record: TaskRecord, request?: LocalModelRequest, newLocal = false,localCancellation?:LocalCancellation) {
+   253	        const { taskId } = record.snapshot;
+   254	        const active = this.workers.get(taskId);
+   255	        if (active || this.closing) return active?.started;
+   256	        if(record.local||record.tela)this.claimLocal(taskId,record.tela?"tela":"comfy");
+   257	        const controller = new AbortController();
+   258	        const { signal } = controller;
+   259	        const save = async (patch: Partial<ModelTask>) => {
+   260	            const snapshot = { ...record.snapshot, ...patch, updatedAt: Date.now(), revision: randomUUID() };
+   261	            await this.storage.save("task", taskId, { ...record, snapshot }, "models");
+   262	            record.snapshot = snapshot;
+   263	            for (const wake of this.observers.get(taskId) ?? []) wake();
+   264	        };
+   265	        const started = request || newLocal ? Promise.resolve() : save({ status: "running", code: undefined, message: undefined });
+   266	        const run = async () => {
+   267	            let pendingWrite = Promise.resolve();
+   268	            let latestText = record.snapshot.text;
+   269	            // 只保存提交阶段的请求；后续查询按固定间隔重复，不写入任务记录。
+   270	            const upstream: ModelCallUpstream[] = [];
+   271	            const onText = (text: string) => {
+   272	                latestText = text;
+   273	                pendingWrite = pendingWrite.then(async () => {
+   274	                    if (latestText !== record.snapshot.text) await save({ text: latestText });
+   275	                });
+   276	                void pendingWrite.catch(() => {});
+   277	            };
+   278	            try {
+   279	                await started;
+   280	                if (record.tela) {
+   281	                    if (!this.tela) throw new ModelExecutionError("MODEL_UNAVAILABLE");
+   282	                    let timing:ModelTask["generationTiming"];
+   283	                    const result = await this.tela.execute(record.tela, taskId, record.snapshot.target, signal, !newLocal, value => {
+   284	                        this.localProgress.set(taskId, { revision: randomUUID(), value });
+   285	                        for (const wake of this.observers.get(taskId) ?? []) wake();
+   286	                    },value=>{timing=value;});
+   287	                    const generationTiming={...record.snapshot.generationTiming,...timing,...(newLocal?{elapsedMs:Date.now()-record.snapshot.createdAt}:{})};
+   288	                    await save({ status: "completed", result, code: undefined, message: undefined, generationTiming });
+   289	                    return;
+   290	                }
+   291	                if (record.local) {
+   292	                    if (!this.localWorkflows) throw new ModelExecutionError("MODEL_UNAVAILABLE");
+   293	                    const result = await this.localWorkflows.execute(record.local, taskId, record.snapshot.target, signal, !newLocal, value => {
+   294	                        const previous = this.localProgress.get(taskId)?.value;
+   295	                        if (previous?.phase === value.phase && previous.sampled?.step === value.sampled?.step &&
+   296	                            previous.sampled?.total === value.sampled?.total) return;
+   297	                        this.localProgress.set(taskId, { revision: randomUUID(), value });
+   298	                        for (const wake of this.observers.get(taskId) ?? []) wake();
+   299	                    },localCancellation?{signal:localCancellation.controller.signal,onDispatch:()=>{localCancellation.dispatched=true;}}:undefined);
+   300	                    await save({ status: "completed", result, code: undefined, message: undefined, ...(newLocal?{generationTiming:{elapsedMs:Date.now()-record.snapshot.createdAt}}:{}) });
+   301	                    return;
+   302	                }
+   303	                if (request) {
+   304	                    const result = await executeModel(this.storage, request, signal, onText, { taskId, onUpstream: (entry) => upstream.push(entry) });
+   305	                    await pendingWrite;
+   306	                    if (typeof result === "object" && "upstreamId" in result) {
+   307	                        record.remote = result;
+   308	                        await save({ upstream });
+   309	                    } else {
+   310	                        if (typeof result === "object" && "pending" in result) throw new ModelExecutionError("MODEL_RESULT_MISSING");
+   311	                        await save({ status: "completed", result, upstream });
+   312	                        return;
+   313	                    }
+   314	                }
+   315	                const remote = record.remote!;
+   316	                for (let attempt = 0; attempt < 120; attempt++) {
+   317	                    signal.throwIfAborted();
+   318	                    const result = await executeModel(this.storage, { action: "video-query", call: remote.call }, signal, onText, { taskId, remote });
+   319	                    if (typeof result === "object" && "collection" in result) {
+   320	                        await save({ status: "completed", result });
+   321	                        return;
+   322	                    }
+   323	                    if (attempt < 119) await delay(2500, undefined, { signal });
+   324	                }
+   325	                await save({ status: "paused", code: "MODEL_TASK_PAUSED" });
+   326	            } catch (error) {
+   327	                await pendingWrite.catch(() => {});
+   328	                if (record.tela) {
+   329	                    const info = modelErrorInfo(error);
+   330	                    await save(info.code === "MODEL_TASK_CANCELLED" && !this.closing ? { status: "cancelled", code: info.code, message: info.message } : { status: "paused", code: "MODEL_TASK_PAUSED", message: info.message ?? "Tela 原任务待对账，不会自动重新生成" });
+   331	                    return;
+   332	                }
+   333	                if (record.local) {
+   334	                    const info = modelErrorInfo(error);
+   335	                    if(!this.closing&&localCancellation&&!localCancellation.dispatched&&
+   336	                        cancelledBeforeDispatch(localCancellation.controller.signal,error)){
+   337	                        await save({status:"cancelled",code:"MODEL_TASK_CANCELLED",message:info.message});
+   338	                        return;
+   339	                    }
+   340	                    const final = info.code === "MODEL_TASK_FAILED" || info.code === "MODEL_TASK_INTERRUPTED";
+   341	                    await save({ status: final ? "failed" : "paused", code: final ? info.code : "MODEL_TASK_PAUSED", message: info.message ?? "本地工作流结果待对账，不会自动重新提交" });
+   342	                    return;
+   343	                }
+   344	                if (signal.aborted) {
+   345	                    if (this.closing && record.remote) return;
+   346	                    await save(this.closing ? { status: "interrupted", code: "MODEL_TASK_INTERRUPTED" } : { status: "cancelled", code: "MODEL_TASK_CANCELLED" });
+   347	                } else {
+   348	                    const { code, message } = modelErrorInfo(error);
+   349	                    const pauseCode = code === "MODEL_VIDEO_CONNECTION_CHANGED" || code === "MODEL_LOCAL_VIDEO_CONNECTION_UNVERIFIED" ? code : "MODEL_TASK_PAUSED";
+   350	                    await save(record.remote && code !== "MODEL_TASK_FAILED" ? { status: "paused", code: pauseCode, message: undefined } : { status: "failed", code, message, ...(request && { upstream }) });
+   351	                }
+   352	            }
+   353	        };
+   354	        const done = run().catch((error) => {
+   355	            this.writeFailures.add(taskId);
+   356	            for (const wake of this.observers.get(taskId) ?? []) wake();
+   357	            logger.error("Task could not be saved", { taskId, error });
+   358	        }).finally(() => {
+   359	            this.localProgress.delete(taskId);
+   360	            this.workers.delete(taskId);
+   361	            if(record.local||record.tela)this.releaseLocal(taskId);
+   362	        });
+   363	        this.workers.set(taskId, { controller, started, done, localCancellation });
+   364	        return started;
+   365	    }
+   366	
+   367	    async read(taskId: string, after: string | undefined, signal: AbortSignal): Promise<ModelTask> {
+   368	        await this.ready;
+   369	        // 先订阅再读，终态即使恰好写在两者之间也不会漏掉。
+   370	        let wake!: () => void;
+   371	        const changed = new Promise<void>((resolve) => { wake = resolve; });
+   372	        const observers = this.observers.get(taskId) ?? new Set();
+   373	        this.observers.set(taskId, observers);
+   374	        observers.add(wake);
+   375	        signal.addEventListener("abort", wake, { once: true });
+   376	        try {
+   377	            signal.throwIfAborted();
+   378	            const row = await this.storage.read<TaskRecord>("task", taskId);
+   379	            if (!row?.value) throw new ModelExecutionError("MODEL_TASK_MISSING");
+   380	            if (this.writeFailures.has(taskId)) throw new ModelExecutionError("MODEL_UNAVAILABLE");
+   381	            const task = this.withProgress(row.value.snapshot);
+   382	            if (task.status !== "running" || task.revision !== after) return task;
+   383	            await changed;
+   384	            signal.throwIfAborted();
+   385	            if (this.writeFailures.has(taskId)) throw new ModelExecutionError("MODEL_UNAVAILABLE");
+   386	            return this.withProgress((await this.storage.read<TaskRecord>("task", taskId))!.value!.snapshot);
+   387	        } finally {
+   388	            observers.delete(wake);
+   389	            if (!observers.size) this.observers.delete(taskId);
+   390	            signal.removeEventListener("abort", wake);
+   391	        }
+   392	    }
+   393	
+   394	    private withProgress(task: ModelTask): ModelTask {
+   395	        const progress = task.status === "running" ? this.localProgress.get(task.taskId) : undefined;
+   396	        return progress ? { ...task, localProgress: progress.value, revision: `${task.revision}.${progress.revision}` } : task;
+   397	    }
+   398	
+   399	    async resume(taskId: string) {
+   400	        await this.ready;
+   401	        const row = await this.storage.read<TaskRecord>("task", taskId);
+   402	        if (!row?.value) throw new ModelExecutionError("MODEL_TASK_MISSING");
+   403	        if (row.value.snapshot.status === "paused" && (row.value.remote?.channelFingerprint || row.value.local && this.localWorkflows || row.value.tela && this.tela)) {
+   404	            await this.workers.get(taskId)?.done;
+   405	            const latest = await this.storage.read<TaskRecord>("task", taskId);
+   406	            if (latest?.value?.snapshot.status === "paused") await this.launch(latest.value);
+   407	        }
+   408	    }
+   409	
+   410	    async cancel(taskId: string) {
+   411	        await this.ready;
+   412	        // Do not wait behind preparation before delivering its cancellation.
+   413	        // A started worker owns the dispatch phase; never abort after that boundary.
+   414	        const opening=this.localOpening.get(taskId);
+   415	        const initial=this.workers.get(taskId)?.localCancellation;
+   416	        const cancellation=initial??opening;
+   417	        if(cancellation&&!cancellation.dispatched)cancellation.controller.abort(userCancelled());
+   418	        const pending=this.opening.get(taskId);
+   419	        if(opening&&pending){
+   420	            try{if(!await confirmedWithinCancelReply(pending))return "waiting-only" as const;}
+   421	            catch(error){
+   422	                if(opening.controller.signal.aborted&&error instanceof LocalWorkflowAdmissionError&&error.code==="MODEL_TASK_CANCELLED")return "cancelled" as const;
+   423	                return "waiting-only" as const;
+   424	            }
+   425	        }else await pending;
+   426	        const row = await this.storage.read<TaskRecord>("task", taskId);
+   427	        // CPU proof preparation may have failed before a task row existed.
+   428	        // Without a row we cannot identify an unresolved proof's business
+   429	        // task, so do not claim confirmed cancellation while it blocks work.
+   430	        if(!row?.value&&this.localWorkflows?.hasUnresolvedExecution?.())return "waiting-only" as const;
+   431	        if (row?.value?.local) {
+   432	            const worker=this.workers.get(taskId), current=worker?.localCancellation;
+   433	            if(!current||current.dispatched)return row.value.snapshot.status==="cancelled"?"cancelled" as const:"waiting-only" as const;
+   434	            current.controller.abort(userCancelled());
+   435	            if(!await confirmedWithinCancelReply(worker.done))return "waiting-only" as const;
+   436	            const latest=await this.storage.read<TaskRecord>("task",taskId);
+   437	            return latest?.value?.snapshot.status==="cancelled"?"cancelled" as const:"waiting-only" as const;
+   438	        }
+   439	        if (row?.value?.tela) {
+   440	            if (!this.tela?.canCancel) return "waiting-only" as const;
+   441	            const worker = this.workers.get(taskId);
+   442	            worker?.controller.abort();
+   443	            await worker?.done;
+   444	            const latest = await this.storage.read<TaskRecord>("task", taskId);
+   445	            return latest?.value?.snapshot.status === "cancelled" ? "cancelled" as const : "waiting-only" as const;
+   446	        }
+   447	        const worker = this.workers.get(taskId);
+   448	        worker?.controller.abort();
+   449	        await worker?.done;
+   450	        return "cancelled" as const;
+   451	    }
+   452	
+   453	    async close() {
+   454	        this.closing = true;
+   455	        this.preparationAbort.abort(new ModelExecutionError("MODEL_TASK_CANCELLED","本地准备正在关闭"));
+   456	        await this.ready;
+   457	        await Promise.allSettled(this.opening.values());
+   458	        for (const worker of this.workers.values()) worker.controller.abort();
+   459	        await Promise.allSettled([...this.workers.values()].map((worker) => worker.done));
+   460	    }
+   461	}
+
+=== CURRENT SOURCE packages/server/src/models/hive-memory-admission.ts ===
+     1	import { setTimeout as delay } from "node:timers/promises";
+     2	import { ModelExecutionError } from "@infinite-canvas/shared/model-http";
+     3	
+     4	/** Synchronous, process-local freshness guard. No renewal or watchdog. */
+     5	export type MemoryPermit = () => void;
+     6	
+     7	type MemoryStatus = "normal" | "warning" | "critical" | "unknown";
+     8	type AdmissionIO = {
+     9	    read(signal:AbortSignal|undefined,timeoutMs:number):Promise<unknown>;
+    10	    now():number;
+    11	    monotonicNow?():number;
+    12	    sleep(ms:number,signal?:AbortSignal):Promise<void>;
+    13	};
+    14	const maxWaitMs=20_000, pollMs=2_000, freshMs=10_000;
+    15	const defaultHive="http://127.0.0.1:3190";
+    16	export class HiveMemoryAdmissionError extends ModelExecutionError {
+    17	    constructor(status:MemoryStatus){
+    18	        super("MODEL_TASK_PAUSED",status==="critical"
+    19	            ?"WSL 内存压力持续过高，已暂停新的 GPU 工作；待 Hive 压力恢复后重试。"
+    20	            :"Hive 内存压力采样不可用或过期，无法确认新 GPU 工作的资源安全。");
+    21	    }
+    22	}
+    23	export function memoryAdmissionStatus(value:unknown,now:number):MemoryStatus{
+    24	    if(!value||typeof value!=="object")return "unknown";
+    25	    const v=value as Record<string,unknown>;
+    26	    const at=typeof v.sampledAt==="string"?Date.parse(v.sampledAt):NaN;
+    27	    if(!Number.isFinite(at)||now-at>freshMs||at-now>2_000)return "unknown";
+    28	    if(v.status!=="normal"&&v.status!=="warning"&&v.status!=="critical")return "unknown";
+    29	    for(const key of ["availableMb","swapInMiBps","swapOutMiBps","psiSomeAvg10","psiFullAvg10"]){
+    30	        const n=v[key];if(typeof n!=="number"||!Number.isFinite(n)||n<0)return "unknown";
+    31	    }
+    32	    return v.status;
+    33	}
+    34	/** Admission only, never an active-job watchdog. Hive owns the thresholds.
+    35	 * A transient critical sample can recover; stale/unavailable data cannot
+    36	 * silently authorize allocation. No memory budget or model setting changes. */
+    37	export async function waitForMemoryAdmission(io:AdmissionIO,signal?:AbortSignal):Promise<MemoryPermit>{
+    38	    // Wall time is for Hive sample age; elapsed waiting uses a monotonic clock.
+    39	    const clock=io.monotonicNow??io.now;
+    40	    const deadline=clock()+maxWaitMs;
+    41	    let status:MemoryStatus="unknown";
+    42	    for(;;){
+    43	        signal?.throwIfAborted();
+    44	        const budget=deadline-clock();
+    45	        if(budget<=0)throw new HiveMemoryAdmissionError(status);
+    46	        let sample:unknown;
+    47	        try{sample=await io.read(signal,Math.min(pollMs,budget));}
+    48	        catch{signal?.throwIfAborted();}
+    49	        const acceptedAt=io.now(), acceptedMono=clock();
+    50	        status=memoryAdmissionStatus(sample,acceptedAt);
+    51	        signal?.throwIfAborted();
+    52	        const remaining=deadline-clock();
+    53	        if(remaining<=0)throw new HiveMemoryAdmissionError(status==="critical"?"critical":"unknown");
+    54	        if(status==="normal"||status==="warning"){
+    55	            const sampledAt=Date.parse((sample as {sampledAt:string}).sampledAt);
+    56	            // Future skew is tolerated by classification, never extra lifetime.
+    57	            const lifetime=Math.min(freshMs,freshMs-(acceptedAt-sampledAt));
+    58	            const expires=acceptedMono+lifetime;
+    59	            const permit=()=>{
+    60	                const age=io.now()-sampledAt;
+    61	                if(clock()>=expires||age>=freshMs||age< -2_000)throw new HiveMemoryAdmissionError("unknown");
+    62	            };
+    63	            permit();
+    64	            return permit;
+    65	        }
+    66	        try{await io.sleep(Math.min(pollMs,remaining),signal);}
+    67	        catch(error){signal?.throwIfAborted();throw error;}
+    68	    }
+    69	}
+    70	export async function awaitHiveMemoryReady(hiveUrl=defaultHive,signal?:AbortSignal,request:typeof fetch=fetch):Promise<MemoryPermit>{
+    71	    return waitForMemoryAdmission({
+    72	        now:Date.now,
+    73	        monotonicNow:()=>performance.now(),
+    74	        async read(s,budget){
+    75	            const timeout=AbortSignal.timeout(Math.ceil(budget));
+    76	            const combined=s?AbortSignal.any([s,timeout]):timeout;
+    77	            const response=await request(hiveUrl.replace(/\/$/,"")+"/api/resources/memory-pressure",{
+    78	                redirect:"error",signal:combined,
+    79	            });
+    80	            if(!response.ok)throw Error("Hive memory HTTP "+response.status);
+    81	            const value=await response.json();
+    82	            combined.throwIfAborted();
+    83	            return value;
+    84	        },
+    85	        sleep:(ms,s)=>delay(ms,undefined,{signal:s}),
+    86	    },signal);
+    87	}
+
+=== CURRENT SOURCE comfyui-gateway/src/hive-execution-gate.js ===
+     1	import { AsyncLocalStorage } from "node:async_hooks";
+     2	import { randomUUID, createHash } from "node:crypto";
+     3	import fs from "node:fs";
+     4	import path from "node:path";
+     5	
+     6	const error = (code, message = code) => Object.assign(new Error(message), { code, status: 409 });
+     7	const idle = q => Array.isArray(q?.queue_running) && Array.isArray(q?.queue_pending) && !q.queue_running.length && !q.queue_pending.length;
+     8	const terminal = h => (h?.status?.status_str==="success"&&h.status.completed===true)||(h?.status?.status_str==="error"&&h.status.completed===false);
+     9	const delay = ms => new Promise(resolve => setTimeout(resolve,ms));
+    10	const canonical = value => Array.isArray(value) ? value.map(canonical) : value && typeof value === "object" ? Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])])) : value;
+    11	const graphHash = graph => createHash("sha256").update(JSON.stringify(canonical(graph))).digest("hex");
+    12	
+    13	// Durable intent records, never overwritten by a new run. Any unresolved receipt
+    14	// on restart blocks new GPU work until reconciled; TTL is not execution evidence.
+    15	export function createExecutionJournal(dir) {
+    16	  fs.mkdirSync(dir,{recursive:true,mode:0o700});
+    17	  return {
+    18	    unresolved() {
+    19	      return fs.readdirSync(dir).filter(n=>n.endsWith(".json")).map(n=>JSON.parse(fs.readFileSync(path.join(dir,n),"utf8"))).filter(r=>r.state!=="released");
+    20	    },
+    21	    write(record) {
+    22	      const target=path.join(dir,record.id+".json"), temp=target+"."+randomUUID()+".tmp";
+    23	      const fd=fs.openSync(temp,"wx",0o600);
+    24	      try { fs.writeFileSync(fd,JSON.stringify(record,null,2));fs.fsyncSync(fd); } finally {fs.closeSync(fd);}
+    25	      fs.renameSync(temp,target);
+    26	      const parent=fs.openSync(dir,"r");try{fs.fsyncSync(parent);}finally{fs.closeSync(parent);}
+    27	    }
+    28	  };
+    29	}
+    30	
+    31	// provider: existing Hive adapter, not a resource scheduler. No provider means
+    32	// GPU side effects are denied. Test providers are injected in process, never via HTTP/env.
+    33	export function createHiveExecutionGate({provider=null,journal,baseUrl,now=Date.now,heartbeatMs=30000,idleGapMs=100,cancelConfirmMs=5000,uuid=randomUUID,beforeSubmit}={}) {
+    34	  const context=new AsyncLocalStorage(), prompts=new Map();
+    35	  let active=null, acquiring=false;
+    36	  function persist(run){journal.write(structuredClone(run.record));}
+    37	  const blocked=()=>error("hive_gate_unavailable","Gateway GPU 执行门未配置或不可用");
+    38	  async function verify(run,base,{recovery=false}={}) {
+    39	    if(!provider||!run?.lease)throw blocked();
+    40	    if(run.fault&&!recovery)throw error("hive_lease_unverified");
+    41	    if(base!==baseUrl || run.record.baseUrl!==base)throw error("hive_wrong_instance");
+    42	    const current=await provider.lookup(run.lease.id);
+    43	    if(!current || current.id!==run.lease.id || current.owner!==run.record.owner || !current.resources?.includes("gpu:0") || !(Date.parse(current.expiresAt)>now())) throw error("hive_invalid_lease");
+    44	    if(await provider.instance()!==run.record.instance) throw error("hive_wrong_instance");
+    45	    if(!(Date.parse(current.expiresAt)>now()))throw error("hive_invalid_lease");
+    46	    return current;
+    47	  }
+    48	  async function twoIdle(run,base){
+    49	    await verify(run,base);
+    50	    if(!idle(await provider.queue()))throw error("hive_queue_busy");
+    51	    await delay(idleGapMs);
+    52	    await verify(run,base);
+    53	    if(!idle(await provider.queue()))throw error("hive_queue_busy");
+    54	  }
+    55	  async function acquire(run) {
+    56	    if(run.lease)return;
+    57	    if(!provider||!journal)throw blocked();
+    58	    if(active||acquiring||journal.unresolved().length)throw error("hive_unresolved_or_busy");
+    59	    acquiring=true; active=run;
+    60	    run.record.state="acquiring";persist(run);
+    61	    try{
+    62	      run.record.instance=await provider.instance();
+    63	      if(!run.record.instance)throw error("hive_not_eligible");
+    64	      if(typeof provider.submissionContractFor==="function"){
+    65	        // Real providers may not fall back to the old protocol on unknown
+    66	        // deployment capabilities. Reject before requesting a lease.
+    67	        run.record.submissionContract=await provider.submissionContractFor(run.record.instance);
+    68	        if(run.record.submissionContract!=="comfy-receipt-v1")throw error("hive_submission_contract_unverified");
+    69	      }
+    70	      if(!(await provider.eligible()))throw error("hive_not_eligible");
+    71	      if(!idle(await provider.queue()))throw error("hive_queue_busy");
+    72	      // Acquisition may succeed even if the response is lost: retain receipt and block.
+    73	      run.record.state="acquire_intent";persist(run);
+    74	      run.lease=await provider.acquire({owner:run.record.owner,resource:"gpu:0"});
+    75	      run.record.leaseId=run.lease?.id||null;run.record.state="held";persist(run);
+    76	      await verify(run,baseUrl);
+    77	      run.timer=setInterval(async()=>{
+    78	        if(run.beating||run.finished||run.fault)return;
+    79	        run.beating=true;
+    80	        try{await verify(run,baseUrl);await provider.heartbeat(run.lease.id);await verify(run,baseUrl);}
+    81	        catch(e){run.fault=true;run.record.state="reconcile";run.record.reason=e.code||String(e);persist(run);}
+    82	        finally{run.beating=false;}
+    83	      },heartbeatMs);
+    84	      run.timer.unref?.();
+    85	    }catch(e){
+    86	      if(run.record.state==="acquiring" || e.definitelyNotAcquired===true){
+    87	        run.record.state="released";persist(run);active=null;
+    88	      }else{run.record.state="reconcile";run.record.reason=e.code||String(e);persist(run);}
+    89	      throw e;
+    90	    }finally{acquiring=false;}
+    91	  }
+    92	  async function finish(run) {
+    93	    if(!run.lease)return;
+    94	    for(const a of run.record.attempts){ const pending=a.promptId&&prompts.get(a.promptId)?.cancelPromise; if(pending)await pending.catch(()=>{}); }
+    95	    // No release for an unknown submit, unfinished execution, or invalid lease.
+    96	    if(run.record.state==="reconcile"||run.inFlight||run.freeInFlight||run.record.attempts.some(a=>a.state!=="terminal")){
+    97	      run.record.state="reconcile";persist(run);return;
+    98	    }
+    99	    try{
+   100	      await twoIdle(run,baseUrl);
+   101	      run.record.state="release_intent";run.record.releaseRequested=true;persist(run);
+   102	      run.finished=true;clearInterval(run.timer);
+   103	      while(run.beating)await delay(5);
+   104	      await verify(run,baseUrl);
+   105	      await provider.release(run.lease.id);
+   106	      if(await provider.lookup(run.lease.id))throw error("hive_release_unconfirmed");
+   107	      run.record.state="released";persist(run);active=null;
+   108	      for(const a of run.record.attempts)if(a.promptId)prompts.delete(a.promptId);
+   109	    }catch(e){run.record.state="reconcile";run.record.reason=e.code||String(e);persist(run);throw e;}
+   110	  }
+   111	  async function run({maxPrompts=1,allowFree=false}={},fn){
+   112	    if(context.getStore())return fn();
+   113	    if(!Number.isInteger(maxPrompts)||maxPrompts<0||maxPrompts>100)throw error("hive_bad_budget");
+   114	    const id=uuid();
+   115	    const r={record:{id,owner:"canvas-lab-gateway-"+id,baseUrl,state:"new",maxPrompts,allowFree:allowFree===true,attempts:[]},lease:null,inFlight:false};
+   116	    return context.run(r,async()=>{
+   117	      let succeeded=false;
+   118	      try{const result=await fn();succeeded=true;return result;}
+   119	      finally{
+   120	        try{await finish(r);}finally{r.closed=true;}
+   121	        if(succeeded&&r.lease&&r.record.state!=="released")throw error("hive_terminal_unconfirmed","执行终态未确认，已保留租约和对账记录");
+   122	      }
+   123	    });
+   124	  }
+   125	  async function submit(base,workflow,send,{clientId,requestId,signal,prepareSend,onDispatch}={}){
+   126	    const r=context.getStore();
+   127	    if(!r)throw error("hive_missing_run");
+   128	    if(typeof clientId!=="string"||!clientId)throw error("hive_missing_client_id");
+   129	    if(r.inFlight||r.freeInFlight||r.record.attempts.some(a=>a.state!=="terminal")||r.record.state==="reconcile")throw error("hive_unresolved_submit");
+   130	    if(r.record.attempts.length>=r.record.maxPrompts)throw error("hive_prompt_budget");
+   131	    r.inFlight=true;
+   132	    try{
+   133	      signal?.throwIfAborted();
+   134	      await acquire(r);await twoIdle(r,base);await verify(r,base);
+   135	      let permit;
+   136	      if(beforeSubmit){
+   137	        permit=await beforeSubmit(signal);
+   138	        if(typeof permit!=="function")throw error("hive_memory_permit_missing");
+   139	        signal?.throwIfAborted();
+   140	        await twoIdle(r,base);
+   141	      }
+   142	      const attempt={ordinal:r.record.attempts.length+1,state:"intent",clientId,requestId:requestId||null,intentAt:new Date(now()).toISOString(),workflowSha256:graphHash(workflow),graphHashVersion:2};
+   143	      // Only the explicitly configured current ComfyUI protocol supports
+   144	      // client-assigned IDs and echoed extra_data receipts. Old journals and
+   145	      // legacy fixtures keep exact graph matching, with no automatic upgrade.
+   146	      const contract=typeof provider.submissionContractFor==="function"
+   147	        ?await provider.submissionContractFor(r.record.instance)
+   148	        :provider.submissionContract;
+   149	      if(typeof provider.submissionContractFor==="function"&&contract!=="comfy-receipt-v1")throw error("hive_submission_contract_unverified");
+   150	      if(contract==="comfy-receipt-v1"){
+   151	        attempt.graphHashVersion=3;
+   152	        attempt.expectedPromptId=randomUUID();
+   153	        attempt.receipt={version:1,nonce:randomUUID(),requestGraphSha256:attempt.workflowSha256};
+   154	      }
+   155	      const payload=attempt.receipt?{prompt_id:attempt.expectedPromptId,extra_data:{canvas_lab_gateway_receipt:structuredClone(attempt.receipt)}}:undefined;
+   156	      // Finish asynchronous preview attachment/body preparation before the
+   157	      // final compute checks, intent and dispatch. Nothing has been sent.
+   158	      if(prepareSend)await prepareSend(payload);
+   159	      // New compute admission is deliberately separate from verify(), which
+   160	      // also protects cancel/free/receipt reconciliation/release. A denied
+   161	      // preflight is not an ambiguous submission: no intent was sent.
+   162	      if(typeof provider.verifyGpuAdmission==="function"){
+   163	        await verify(r,base);
+   164	        if(await provider.verifyGpuAdmission(r.lease) !== true)throw error("hive_gpu_admission_unverified");
+   165	        await verify(r,base);
+   166	      }
+   167	      signal?.throwIfAborted();
+   168	      r.record.attempts.push(attempt);
+   169	      try{
+   170	        persist(r);
+   171	        await verify(r,base);
+   172	        signal?.throwIfAborted();
+   173	        permit?.();
+   174	        onDispatch?.();
+   175	      }catch(e){
+   176	        // The send callback has definitely not been invoked. Remove only
+   177	        // this last attempt and durably persist before normal verified
+   178	        // cleanup. Preserve every earlier terminal receipt.
+   179	        r.record.attempts.pop();
+   180	        try{persist(r);}
+   181	        catch(writeError){
+   182	          // If settling the intent failed, retain conservative custody.
+   183	          // A crash before this write still leaves the original intent.
+   184	          r.record.attempts.push(attempt);r.record.state="reconcile";r.record.reason="hive_unsent_settlement_unconfirmed";
+   185	          throw writeError;
+   186	        }
+   187	        throw e;
+   188	      }
+   189	      try{
+   190	        const result=await send(payload);
+   191	        if(typeof result?.promptId!=="string"||!result.promptId||prompts.has(result.promptId)||(attempt.expectedPromptId&&result.promptId!==attempt.expectedPromptId))throw error("hive_missing_or_duplicate_prompt");
+   192	        attempt.promptId=result.promptId;attempt.state="submitted";prompts.set(result.promptId,{r,attempt});persist(r);
+   193	        return result;
+   194	      }catch(e){
+   195	        attempt.state="unknown";r.record.state="reconcile";r.record.reason=e.code||String(e);persist(r);throw e;
+   196	      }
+   197	    }finally{r.inFlight=false;}
+   198	  }
+   199	  function matchingHistory(a,id,h){
+   200	    const p=h?.prompt;
+   201	    if(!Array.isArray(p)||p[1]!==id||p[3]?.client_id!==a.clientId||!p[2]||typeof p[2]!=="object"||Array.isArray(p[2]))return false;
+   202	    if(a.graphHashVersion===3){
+   203	      const receipt=p[3]?.canvas_lab_gateway_receipt;
+   204	      // The receipt establishes provenance at the trusted instance, not
+   205	      // semantic equivalence of the submitted and normalized graphs.
+   206	      return id===a.expectedPromptId&&(!a.promptId||a.promptId===id)&&
+   207	        a.receipt?.version===1&&a.receipt.requestGraphSha256===a.workflowSha256&&
+   208	        typeof a.receipt.nonce==="string"&&a.receipt.nonce.length>0&&
+   209	        receipt?.version===1&&receipt.nonce===a.receipt.nonce&&
+   210	        receipt.requestGraphSha256===a.workflowSha256&&
+   211	        (!a.acceptedGraphSha256||graphHash(p[2])===a.acceptedGraphSha256);
+   212	    }
+   213	    const sha=a.graphHashVersion===2?graphHash(p[2]):createHash("sha256").update(JSON.stringify(p[2])).digest("hex");
+   214	    return sha===a.workflowSha256;
+   215	  }
+   216	  function rememberAcceptedGraph(a,tuple){
+   217	    if(a.graphHashVersion===3)a.acceptedGraphSha256=graphHash(tuple[2]);
+   218	  }
+   219	  async function observeHistory(promptId,history,{cancel=false}={}){
+   220	
+   221	    const found=prompts.get(promptId);
+   222	    if(!found||!terminal(history))return;
+   223	    if(!cancel&&context.getStore()!==found.r)return;
+   224	    const verifyHistory=()=>{
+   225	      if(!matchingHistory(found.attempt,promptId,history)){
+   226	        found.r.record.state="reconcile";
+   227	        found.r.record.reason="hive_history_identity_mismatch";persist(found.r);
+   228	        throw error("hive_history_identity_mismatch");
+   229	      }
+   230	    };
+   231	    verifyHistory();
+   232	    await verify(found.r,baseUrl);
+   233	    // Recheck after async instance verification, in case a concurrent
+   234	    // observation has already pinned the accepted graph.
+   235	    verifyHistory();
+   236	    rememberAcceptedGraph(found.attempt,history.prompt);
+   237	    found.attempt.state="terminal";
+   238	    found.attempt.terminalStatus=history.status;
+   239	    found.attempt.historySha256=createHash("sha256").update(JSON.stringify(history)).digest("hex");
+   240	    persist(found.r);
+   241	  }
+   242	  function observeOutput(file,buffer){
+   243	    const r=context.getStore();
+   244	    const a=r?.record.attempts.at(-1);
+   245	    if(!a||a.state!=="terminal")return;
+   246	    a.outputs ||= [];
+   247	    a.outputs.push({filename:String(file.filename||""),subfolder:String(file.subfolder||""),sha256:createHash("sha256").update(buffer).digest("hex"),bytes:buffer.length});
+   248	    persist(r);
+   249	  }
+   250	  async function cancel(base,promptId,send,readHistory){
+   251	    const found=prompts.get(promptId);
+   252	    if(!promptId||!found)throw error("hive_foreign_prompt");
+   253	    const {r,attempt}=found;
+   254	    const scoped=context.getStore();
+   255	    if(scoped&&scoped!==r)throw error("hive_foreign_prompt");
+   256	    if(attempt.state==="terminal")return;
+   257	    // Keep Promise outside durable record.
+   258	    if(found.cancelPromise)return found.cancelPromise;
+   259	    found.cancelPromise=(async()=>{
+   260	      await verify(r,base);
+   261	      if(!await provider.canCancelScoped(r.record.instance))throw error("hive_scoped_cancel_unverified");
+   262	      await verify(r,base);
+   263	      if(attempt.cancelIntent)throw error("hive_cancel_unconfirmed");
+   264	      if(attempt.graphHashVersion===3){
+   265	        const q=await provider.queue();
+   266	        if(!Array.isArray(q?.queue_running)||!Array.isArray(q?.queue_pending))throw error("hive_cancel_identity_unproven");
+   267	        const candidates=[...q.queue_running,...q.queue_pending].filter(p=>p?.[1]===promptId||p?.[3]?.client_id===attempt.clientId);
+   268	        if(candidates.length!==1||!matchingHistory(attempt,promptId,{prompt:candidates[0]}))throw error("hive_cancel_identity_unproven");
+   269	        await verify(r,base);
+   270	        if(!matchingHistory(attempt,promptId,{prompt:candidates[0]}))throw error("hive_cancel_identity_unproven");
+   271	        rememberAcceptedGraph(attempt,candidates[0]);
+   272	      }
+   273	      attempt.cancelIntent={state:"intent"};persist(r);
+   274	      try{await verify(r,base);await send(()=>verify(r,base));}
+   275	      catch(e){r.record.state="reconcile";r.record.reason="hive_cancel_unconfirmed";persist(r);throw e;}
+   276	      attempt.cancelIntent.state="sent";persist(r);
+   277	      const deadline=Date.now()+cancelConfirmMs;
+   278	      do{
+   279	        await verify(r,base);
+   280	        const h=await readHistory();
+   281	        if(terminal(h)){await observeHistory(promptId,h,{cancel:true});attempt.cancelIntent.state="confirmed";persist(r);return;}
+   282	        if(Date.now()>=deadline)break;
+   283	        await delay(Math.max(10,idleGapMs));
+   284	      }while(true);
+   285	      r.record.state="reconcile";r.record.reason="hive_cancel_unconfirmed";persist(r);
+   286	      throw error("hive_cancel_unconfirmed","取消已发送，但未确认计算终止");
+   287	    })();
+   288	    // Retain uncertainty after a dispatch; allow a fresh pre-dispatch capability check.
+   289	    const promise=found.cancelPromise;
+   290	    try{return await promise;}finally{if(found.cancelPromise===promise)found.cancelPromise=null;}
+   291	  }
+   292	  async function free(base,send){
+   293	    const r=context.getStore();
+   294	    if(!r||!r.record.allowFree)throw error("hive_free_not_authorized");
+   295	    if(typeof provider?.canConfirmFree!=="function")throw error("hive_free_completion_unverified");
+   296	    if(r.inFlight||r.record.attempts.some(a=>a.state!=="terminal")||r.record.state==="reconcile")throw error("hive_unresolved_submit");
+   297	    if(r.freeInFlight || r.record.freeIntent)throw error("hive_free_budget");
+   298	    r.freeInFlight=true;
+   299	    try{
+   300	      if(!await provider.canConfirmFree())throw error("hive_free_completion_unverified");
+   301	      await acquire(r);await twoIdle(r,base);await verify(r,base);
+   302	      r.record.freeIntent={state:"intent"};persist(r);
+   303	      try{await verify(r,base);const result=await send();r.record.freeIntent.state="confirmed";persist(r);return result;}
+   304	      catch(e){r.record.freeIntent.state="unknown";r.record.state="reconcile";persist(r);throw e;}
+   305	    }finally{r.freeInFlight=false;}
+   306	  }
+   307	  // Explicit reconciliation, never a submit/retry path. No missing-history or
+   308	  // expired-lease inference. Only one exact, terminal history record per attempt.
+   309	  async function reconcile(){
+   310	    if(!provider||!journal||typeof provider.historyAll!=="function")throw blocked();
+   311	    if(acquiring || (active&&!active.closed))throw error("hive_unresolved_or_busy");
+   312	    const records=journal.unresolved();
+   313	    if(records.length!==1)throw error("hive_reconcile_ambiguous");
+   314	    const record=records[0];
+   315	    if(record.baseUrl!==baseUrl||!record.instance||record.freeIntent)throw error("hive_reconcile_unproven");
+   316	    const r=active||{record,lease:record.leaseId?{id:record.leaseId}:null,closed:true};
+   317	    if(r.record.id!==record.id)throw error("hive_reconcile_ambiguous");
+   318	    acquiring=true;
+   319	    try{
+   320	      if(await provider.instance()!==record.instance)throw error("hive_wrong_instance");
+   321	      if(!r.lease){
+   322	        if(record.attempts.length||typeof provider.findOwned!=="function")throw error("hive_reconcile_unproven");
+   323	        const leases=await provider.findOwned(record.owner);
+   324	        if(!Array.isArray(leases)||leases.length!==1)throw error("hive_reconcile_unproven");
+   325	        r.lease=leases[0];r.record.leaseId=r.lease.id;persist(r);
+   326	      }
+   327	      const missing=!(await provider.lookup(r.lease.id));
+   328	      if(missing&&!record.releaseRequested)throw error("hive_invalid_lease");
+   329	      if(!missing)await verify(r,baseUrl,{recovery:true});
+   330	      const history=await provider.historyAll();
+   331	      if(!history||typeof history!=="object"||Array.isArray(history))throw error("hive_reconcile_unproven");
+   332	      for(const a of r.record.attempts){
+   333	        const matches=Object.entries(history).filter(([,h])=>h?.prompt?.[3]?.client_id===a.clientId);
+   334	        if(matches.length!==1||!matchingHistory(a,...matches[0])||!terminal(matches[0][1])||(a.promptId&&a.promptId!==matches[0][0]))throw error("hive_reconcile_unproven");
+   335	        const [id,h]=matches[0];
+   336	        rememberAcceptedGraph(a,h.prompt);
+   337	        a.promptId=id;a.state="terminal";a.terminalStatus=h.status;
+   338	        a.historySha256=createHash("sha256").update(JSON.stringify(h)).digest("hex");
+   339	      }
+   340	      // A durable release intent plus exact terminal evidence and authoritative
+   341	      // absence can settle a lost DELETE response, without issuing a second DELETE.
+   342	      if(missing){
+   343	        r.finished=true;clearInterval(r.timer);
+   344	        while(r.beating)await delay(5);
+   345	        for(let i=0;i<2;i++){
+   346	          if(await provider.instance()!==record.instance||!idle(await provider.queue())||await provider.lookup(r.lease.id))throw error("hive_reconcile_unproven");
+   347	          if(i===0)await delay(idleGapMs);
+   348	        }
+   349	      }else{
+   350	        r.fault=false;
+   351	        await twoIdle(r,baseUrl);
+   352	        r.record.state="release_intent";r.record.releaseRequested=true;persist(r);
+   353	        r.finished=true;clearInterval(r.timer);
+   354	        while(r.beating)await delay(5);
+   355	        await verify(r,baseUrl);
+   356	        await provider.release(r.lease.id);
+   357	        if(await provider.lookup(r.lease.id))throw error("hive_release_unconfirmed");
+   358	      }
+   359	      r.record.state="released";persist(r);active=null;
+   360	      for(const a of r.record.attempts)if(a.promptId)prompts.delete(a.promptId);
+   361	      return {id:r.record.id,state:"released"};
+   362	    }catch(e){r.record.state="reconcile";r.record.reason=e.code||String(e);persist(r);throw e;}
+   363	    finally{acquiring=false;}
+   364	  }
+   365	  // Fresh process recovery under the standalone journal flock. Keep the
+   366	  // original *valid* lease alive; never acquire, submit, cancel or replay work.
+   367	  // Absence of a prompt in a snapshot is not evidence it was never accepted.
+   368	  async function recoverInFlight({signal,onStatus=()=>{},pollMs=5000}={}){
+   369	    if(!provider||!journal||typeof provider.historyAll!=="function")throw blocked();
+   370	    if(active||acquiring)throw error("hive_unresolved_or_busy");
+   371	    const records=journal.unresolved();
+   372	    if(!records.length)return {state:"clean"};
+   373	    if(records.length!==1)throw error("hive_reconcile_ambiguous");
+   374	    let record=records[0];
+   375	    if(record.baseUrl!==baseUrl||!Array.isArray(record.attempts))throw error("hive_reconcile_unproven");
+   376	    // acquire() durably advances to acquire_intent *before* sending the
+   377	    // request. The exact pre-intent crash cannot have acquired any lease.
+   378	    if(record.state==="acquiring"&&!record.leaseId&&!record.attempts.length&&!record.freeIntent&&!record.releaseRequested){
+   379	      record.state="released";record.reason="pre_acquire_intent_crash";journal.write(record);
+   380	      return {id:record.id,state:"released"};
+   381	    }
+   382	    if(!record.instance||record.freeIntent||record.attempts.some(a=>!a.clientId||!a.workflowSha256))throw error("hive_reconcile_unproven");
+   383	    if(new Set(record.attempts.map(a=>a.clientId)).size!==record.attempts.length)throw error("hive_reconcile_ambiguous");
+   384	    if(!record.leaseId&&record.attempts.length)throw error("hive_reconcile_unproven");
+   385	    const r={record,lease:record.leaseId?{id:record.leaseId}:null,closed:true};
+   386	    acquiring=true;
+   387	    let lastState="";
+   388	    function status(state){
+   389	      if(state!==lastState){lastState=state;onStatus({id:record.id,state});}
+   390	    }
+   391	    const fatal=e=>["hive_invalid_lease","hive_wrong_instance","hive_gate_unavailable","hive_reconcile_ambiguous"].includes(e?.code);
+   392	    async function retryReconcile(){
+   393	      // reconcile owns the same admission flag through its async work. Reload
+   394	      // the authoritative receipt even on failure (notably lost DELETE ACK).
+   395	      acquiring=false;
+   396	      try{return await reconcile();}
+   397	      catch(e){
+   398	        const fresh=journal.unresolved();
+   399	        if(fresh.length!==1||fresh[0].id!==record.id)throw error("hive_reconcile_ambiguous");
+   400	        record=fresh[0];r.record=record;r.lease=record.leaseId?{id:record.leaseId}:null;
+   401	        if(fatal(e)&&!(e.code==="hive_invalid_lease"&&record.releaseRequested))throw e;
+   402	        status("reconciliation_retry");
+   403	        return null;
+   404	      }finally{acquiring=true;}
+   405	    }
+   406	    try{
+   407	      while(true){
+   408	        if(signal?.aborted)throw error("hive_recovery_interrupted");
+   409	        // Verify same identity and validity before *every* heartbeat. The
+   410	        // daemon atomically rejects a lease expiring between verify and renew.
+   411	        let absentAfterRelease=false;
+   412	        try{
+   413	          if(!r.lease){
+   414	            // Lost acquisition response, but no prompt could have been sent.
+   415	            // Recover only a unique lease owned by this durable run identity.
+   416	            if(typeof provider.findOwned!=="function")throw error("hive_reconcile_ambiguous");
+   417	            const owned=await provider.findOwned(record.owner);
+   418	            if(!Array.isArray(owned)||owned.length!==1){
+   419	              status("awaiting_owned_lease_evidence");await delay(pollMs);continue;
+   420	            }
+   421	            r.lease={id:owned[0].id};record.leaseId=r.lease.id;persist(r);
+   422	          }
+   423	          absentAfterRelease=record.releaseRequested===true&&!(await provider.lookup(r.lease.id));
+   424	          if(!absentAfterRelease){
+   425	            await verify(r,baseUrl,{recovery:true});
+   426	            await provider.heartbeat(r.lease.id);
+   427	            await verify(r,baseUrl,{recovery:true});
+   428	          }
+   429	        }catch(e){
+   430	          if(fatal(e))throw e;
+   431	          // A lost heartbeat ACK may have renewed the lease. Keep flock,
+   432	          // re-read occupancy and identity on next pass, never reacquire.
+   433	          status("custody_unverified_retry");await delay(pollMs);continue;
+   434	        }
+   435	        if(absentAfterRelease||!record.attempts.length){
+   436	          const result=await retryReconcile();if(result)return result;
+   437	          await delay(pollMs);continue;
+   438	        }
+   439	        record.recoveryHeartbeatAt=new Date(now()).toISOString();
+   440	        record.state="reconcile";persist(r);
+   441	        let q,h;
+   442	        try{q=await provider.queue();h=await provider.historyAll();}
+   443	        catch(e){status("observation_unavailable");await delay(pollMs);continue;}
+   444	        if(!Array.isArray(q?.queue_running)||!Array.isArray(q?.queue_pending)||!h||typeof h!=="object"||Array.isArray(h)){
+   445	          status("observation_unavailable");await delay(pollMs);continue;
+   446	        }
+   447	        try{await verify(r,baseUrl,{recovery:true});}
+   448	        catch(e){if(fatal(e))throw e;status("custody_unverified_retry");await delay(pollMs);continue;}
+   449	        const queue=[...q.queue_running,...q.queue_pending];
+   450	        let allTerminal=true, uncertain=false;
+   451	        const ownedQueue=new Set();
+   452	        for(const a of record.attempts){
+   453	          const matches=Object.entries(h).filter(([,v])=>v?.prompt?.[3]?.client_id===a.clientId);
+   454	          const pending=queue.filter(p=>p?.[3]?.client_id===a.clientId);
+   455	          // A queue-to-history transition can appear in both snapshots; only
+   456	          // one ID with exact graph and client is admissible in either.
+   457	          if(matches.length>1||pending.length>1){uncertain=true;allTerminal=false;continue;}
+   458	          const ids=new Set([...matches.map(([id])=>id),...pending.map(p=>p[1])]);
+   459	          if(ids.size>1||(a.promptId&&ids.size&&!ids.has(a.promptId))||
+   460	             matches.some(([id,v])=>!matchingHistory(a,id,v))||
+   461	             pending.some(p=>typeof p[1]!=="string"||!p[1]||!matchingHistory(a,p[1],{prompt:p}))||
+   462	             (a.graphHashVersion===3&&matches.length===1&&pending.length===1&&graphHash(matches[0][1].prompt[2])!==graphHash(pending[0][2]))){
+   463	            uncertain=true;allTerminal=false;continue;
+   464	          }
+   465	          if(ids.size===1){
+   466	            a.promptId=[...ids][0];
+   467	            rememberAcceptedGraph(a,matches[0]?.[1]?.prompt||pending[0]);
+   468	          }
+   469	          if(pending.length)ownedQueue.add(pending[0]);
+   470	          if(matches.length===1&&terminal(matches[0][1])){
+   471	            if(pending.length)allTerminal=false;
+   472	          }else{
+   473	            allTerminal=false;
+   474	            if(!pending.length)uncertain=true;
+   475	            else a.state="submitted";
+   476	          }
+   477	        }
+   478	        if(queue.some(p=>!ownedQueue.has(p)))uncertain=true;
+   479	        persist(r);
+   480	        if(allTerminal&&!uncertain&&idle(q)){
+   481	          // Re-read terminal evidence and double-idle. A transient failure
+   482	          // here returns to custody monitoring instead of losing heartbeat.
+   483	          const result=await retryReconcile();if(result)return result;
+   484	        }else status(uncertain?"awaiting_exact_evidence":"original_execution_in_flight");
+   485	        await delay(pollMs);
+   486	      }
+   487	    }catch(e){
+   488	      record.state="reconcile";record.reason=e.code||String(e);persist(r);throw e;
+   489	    }finally{acquiring=false;}
+   490	  }
+   491	  // A trusted host holding the journal flock may transfer custody from a
+   492	  // completed callback to recovery, or stop on host shutdown. No release,
+   493	  // new lease, or replay is implied. Keep the durable record unchanged.
+   494	  async function suspendClosedRun(){
+   495	    if(acquiring || (active&&!active.closed))throw error("hive_unresolved_or_busy");
+   496	    const r=active;
+   497	    if(r){r.finished=true;clearInterval(r.timer);while(r.beating)await delay(5);active=null;}
+   498	  }
+   499	  return {run,submit,observeHistory,observeOutput,cancel,free,reconcile,recoverInFlight,suspendClosedRun,canShutdown:()=>!active&&!acquiring&&!journal?.unresolved().length,hasRun:()=>Boolean(context.getStore()),configured:()=>Boolean(provider&&journal)};
+   500	}
+
+=== CURRENT SOURCE comfyui-gateway/src/comfy-client.js ===
+     1	import { estimateStepPlan, samplerNodeIds } from "./step-plan.js";
+     2	import { randomId, sleep, truncate } from "./util.js";
+     3	
+     4	export class ComfyUIError extends Error {
+     5	  constructor(message, { status = 502, code = "comfy_error", details, httpStatus } = {}) {
+     6	    super(message);
+     7	    this.name = "ComfyUIError";
+     8	    this.status = status;
+     9	    this.code = code;
+    10	    this.details = details;
+    11	    this.httpStatus = httpStatus;
+    12	  }
+    13	}
+    14	
+    15	function formatNodeErrors(nodeErrors) {
+    16	  if (!nodeErrors || typeof nodeErrors !== "object") return "";
+    17	  const messages = [];
+    18	  for (const [nodeId, value] of Object.entries(nodeErrors)) {
+    19	    const errors = Array.isArray(value?.errors) ? value.errors : [];
+    20	    for (const error of errors) {
+    21	      messages.push(`节点 ${nodeId}: ${error.message || error.details || "校验失败"}`);
+    22	    }
+    23	    if (!errors.length && value) messages.push(`节点 ${nodeId}: ${truncate(JSON.stringify(value), 300)}`);
+    24	  }
+    25	  return messages.slice(0, 8).join("；");
+    26	}
+    27	
+    28	export function createComfyClient({ baseUrl, timeoutMs = 10 * 60 * 1000, retryAttempts = 3, retryDelayMs = 500, logger, previewHub, executionGate = null, pinned = false } = {}) {
+    29	  const base = String(baseUrl || "").replace(/\/+$/, "");
+    30	  if (!base) throw new Error("ComfyUI baseUrl 不能为空");
+    31	  let activeBase = base;
+    32	  let lastDiscoverAt = 0;
+    33	  let discovery = null;
+    34	
+    35	  function loopbackHost() {
+    36	    try {
+    37	      return ["127.0.0.1", "localhost", "::1", "[::1]"].includes(new URL(base).hostname);
+    38	    } catch {
+    39	      return false;
+    40	    }
+    41	  }
+    42	
+    43	  function candidateBases() {
+    44	    if (!loopbackHost()) return [base];
+    45	    const ports = new Set();
+    46	    const add = (value) => {
+    47	      const port = Number(value);
+    48	      if (Number.isInteger(port) && port > 0 && port < 65536) ports.add(port);
+    49	    };
+    50	    try {
+    51	      add(new URL(base).port || (new URL(base).protocol === "https:" ? 443 : 80));
+    52	    } catch {
+    53	      /* 配置地址异常时只扫默认端口 */
+    54	    }
+    55	    for (const port of [8188, 8000, 7860, 8080, 8888, 18000]) add(port);
+    56	    for (const value of String(process.env.COMFY_PORT_SCAN || "").split(",")) add(value.trim());
+    57	    for (let port = 8189; port <= 8199; port += 1) add(port);
+    58	    const selfPort = Number(process.env.PORT || 0);
+    59	    if (selfPort) ports.delete(selfPort);
+    60	    return [...ports].map((port) => `http://127.0.0.1:${port}`);
+    61	  }
+    62	
+    63	  async function probeBase(url) {
+    64	    const controller = new AbortController();
+    65	    const timer = setTimeout(() => controller.abort(), 1500);
+    66	    try {
+    67	      const response = await fetch(`${url}/system_stats`, { signal: controller.signal });
+    68	      return response.ok;
+    69	    } catch {
+    70	      return false;
+    71	    } finally {
+    72	      clearTimeout(timer);
+    73	    }
+    74	  }
+    75	
+    76	  // 启动器可能还没探测到 ComfyUI，或整合包自己换了端口；
+    77	  // 连不上时扫一遍本机常见端口，避免画布永久停在“离线/识别不到”。
+    78	  async function discoverBase({ force = false } = {}) {
+    79	    if (pinned || executionGate || !loopbackHost()) return "";
+    80	    if (discovery) return discovery;
+    81	    if (!force && Date.now() - lastDiscoverAt < 15000) return "";
+    82	    discovery = (async () => {
+    83	      const hits = await Promise.all(candidateBases().map(async (url) => (await probeBase(url) ? url : "")));
+    84	      const found = hits.find(Boolean) || "";
+    85	      if (found && found !== activeBase) {
+    86	        logger?.warn?.(`ComfyUI 地址自动切换：${activeBase} → ${found}`);
+    87	        activeBase = found;
+    88	      }
+    89	      return found;
+    90	    })().finally(() => {
+    91	      discovery = null;
+    92	      lastDiscoverAt = Date.now();
+    93	    });
+    94	    return discovery;
+    95	  }
+    96	
+    97	  async function requestOnce(pathname, { method = "GET", body, headers = {}, signal, timeout = timeoutMs, raw = false } = {}) {
+    98	    const controller = new AbortController();
+    99	    const timer = setTimeout(() => controller.abort(new Error("ComfyUI 请求超时")), timeout);
+   100	    const onAbort = () => controller.abort(signal.reason);
+   101	    if (signal) {
+   102	      if (signal.aborted) controller.abort(signal.reason);
+   103	      else signal.addEventListener("abort", onAbort, { once: true });
+   104	    }
+   105	    try {
+   106	      const response = await fetch(`${activeBase}${pathname}`, {
+   107	        method,
+   108	        headers,
+   109	        body,
+   110	        signal: controller.signal,
+   111	        redirect: pinned || executionGate ? "error" : "follow",
+   112	      });
+   113	      if (raw) {
+   114	        if (!response.ok) throw new ComfyUIError(`ComfyUI ${pathname} 返回 ${response.status}`, { status: 502, code: "comfy_http_error", httpStatus: response.status });
+   115	        return {
+   116	          buffer: Buffer.from(await response.arrayBuffer()),
+   117	          contentType: response.headers.get("content-type") || "application/octet-stream",
+   118	        };
+   119	      }
+   120	      const text = await response.text();
+   121	      let data;
+   122	      try {
+   123	        data = text ? JSON.parse(text) : {};
+   124	      } catch {
+   125	        data = { raw: text };
+   126	      }
+   127	      if (!response.ok) {
+   128	        const rawMessage = data?.error?.message || data?.error || data?.raw || `ComfyUI ${pathname} 返回 ${response.status}`;
+   129	        const baseMessage = typeof rawMessage === "string" ? rawMessage : JSON.stringify(rawMessage);
+   130	        const nodeMessage = formatNodeErrors(data?.node_errors);
+   131	        const message = nodeMessage && !baseMessage.includes(nodeMessage) ? `${baseMessage}；${nodeMessage}` : baseMessage;
+   132	        throw new ComfyUIError(truncate(message, 1200), {
+   133	          status: response.status === 400 ? 400 : 502,
+   134	          code: "comfy_http_error",
+   135	          details: data,
+   136	          httpStatus: response.status,
+   137	        });
+   138	      }
+   139	      return data;
+   140	    } catch (error) {
+   141	      if (error instanceof ComfyUIError) throw error;
+   142	      if (controller.signal.aborted || error?.name === "AbortError") {
+   143	        throw new ComfyUIError("ComfyUI 请求已取消或超时", { status: 504, code: "comfy_aborted", details: error?.message || String(error) });
+   144	      }
+   145	      throw new ComfyUIError(`无法连接 ComfyUI：${error?.message || error}`, { status: 502, code: "comfy_unreachable" });
+   146	    } finally {
+   147	      clearTimeout(timer);
+   148	      if (signal) signal.removeEventListener("abort", onAbort);
+   149	    }
+   150	  }
+   151	
+   152	  function isRetryable(error) {
+   153	    if (error?.code === "comfy_unreachable") return true;
+   154	    return error?.code === "comfy_http_error" && Number(error.httpStatus) >= 500;
+   155	  }
+   156	
+   157	  // 只重试 GET；提交/上传类 POST 重试可能造成重复任务。
+   158	  async function request(pathname, options = {}) {
+   159	    if (executionGate && !["GET","HEAD"].includes(String(options.method || "GET").toUpperCase())) {
+   160	      throw new ComfyUIError("原始写入必须经过受控接口", {status:409,code:"hive_raw_write_denied"});
+   161	    }
+   162	    return transport(pathname, options);
+   163	  }
+   164	
+   165	  async function transport(pathname, options = {}) {
+   166	    const attempts = options.method && options.method !== "GET" ? 1 : Math.max(1, Number(retryAttempts) || 1);
+   167	    let lastError;
+   168	    for (let attempt = 1; attempt <= attempts; attempt += 1) {
+   169	      try {
+   170	        return await requestOnce(pathname, options);
+   171	      } catch (error) {
+   172	        lastError = error;
+   173	        if (attempt >= attempts || !isRetryable(error) || options.signal?.aborted) throw error;
+   174	        if (error?.code === "comfy_unreachable") {
+   175	          const found = await discoverBase({ force: attempt > 1 });
+   176	          if (found) {
+   177	            logger?.warn?.(`ComfyUI 已重新定位到 ${found}，重试 ${pathname}`);
+   178	          }
+   179	        }
+   180	        logger?.warn?.(`ComfyUI ${pathname} 第 ${attempt} 次请求失败，${retryDelayMs * attempt}ms 后重试：${error.message}`);
+   181	        await sleep(retryDelayMs * attempt);
+   182	      }
+   183	    }
+   184	    throw lastError;
+   185	  }
+   186	
+   187	  async function submit(workflow, { clientId = randomId("canvas-"), signal, preDispatchSignal = signal, requestId, onDispatch } = {}) {
+   188	    if (executionGate) {
+   189	      clientId = randomId("gateway-");
+   190	      // Hash and send the same JSON value even if the caller later mutates
+   191	      // its object while Hive readiness or preview attachment is pending.
+   192	      workflow = JSON.parse(JSON.stringify(workflow));
+   193	    }
+   194	    if (previewHub && !previewHub.strictProgress) {
+   195	      await previewHub.ensure(clientId).catch(() => false);
+   196	    }
+   197	    let body;
+   198	    const prepareSend = async (identity = {}) => {
+   199	    if (previewHub?.strictProgress && identity.prompt_id) {
+   200	      const plan = { ...estimateStepPlan(workflow), samplers: samplerNodeIds(workflow) };
+   201	      await previewHub.ensure(clientId).catch(() => false);
+   202	      previewHub.bindPrompt(clientId, identity.prompt_id, { requestId, plan });
+   203	      preDispatchSignal?.throwIfAborted();
+   204	    }
+   205	    body = JSON.stringify({ prompt: workflow, client_id: clientId, ...identity });
+   206	    };
+   207	    const send = async (identity = {}) => {
+   208	    const data = await transport("/prompt", {
+   209	      method: "POST",
+   210	      headers: { "content-type": "application/json" },
+   211	      body: body ?? JSON.stringify({ prompt: workflow, client_id: clientId, ...identity }),
+   212	      signal,
+   213	    });
+   214	    const nodeErrors = formatNodeErrors(data?.node_errors);
+   215	    if (nodeErrors) {
+   216	      throw new ComfyUIError(`ComfyUI 工作流校验失败：${nodeErrors}`, { status: 400, code: "node_errors", details: data.node_errors });
+   217	    }
+   218	    if (!data?.prompt_id) {
+   219	      throw new ComfyUIError(`ComfyUI 未返回 prompt_id：${truncate(JSON.stringify(data), 500)}`, { status: 502, code: "no_prompt_id", details: data });
+   220	    }
+   221	    if(identity.prompt_id&&data.prompt_id!==identity.prompt_id)throw new ComfyUIError("ComfyUI returned unexpected prompt ID",{status:502,code:"hive_prompt_identity_mismatch"});
+   222	    if (previewHub && !previewHub.strictProgress) previewHub.bindPrompt(clientId, data.prompt_id, { requestId, plan: estimateStepPlan(workflow) });
+   223	    return { promptId: data.prompt_id, clientId, number: data.number, raw: data };
+   224	    };
+   225	    return executionGate ? executionGate.submit(activeBase,workflow,send,{clientId,requestId,signal:preDispatchSignal,prepareSend,onDispatch}) : send();
+   226	  }
+   227	
+   228	  async function history(promptId, { signal, observe=true } = {}) {
+   229	    const data = await request(`/history/${encodeURIComponent(promptId)}`, { signal });
+   230	    const result = data?.[promptId] || data?.[String(promptId)] || null;
+   231	    if(observe)await executionGate?.observeHistory(promptId,result);
+   232	    return result;
+   233	  }
+   234	
+   235	  async function view(file, { signal } = {}) {
+   236	    const params = new URLSearchParams({
+   237	      filename: String(file.filename || ""),
+   238	      subfolder: String(file.subfolder || ""),
+   239	      type: String(file.type || "output"),
+   240	    });
+   241	    const result=await request(`/view?${params.toString()}`, { raw: true, signal });
+   242	    executionGate?.observeOutput(file,result.buffer);
+   243	    return result;
+   244	  }
+   245	
+   246	  async function uploadImage(buffer, filename = "input.png", mimeType = "image/png") {
+   247	    const form = new FormData();
+   248	    form.append("image", new Blob([buffer], { type: mimeType || "image/png" }), filename);
+   249	    form.append("overwrite", "true");
+   250	    if (executionGate && !executionGate.configured()) throw new ComfyUIError("Gateway GPU 执行门未配置", {status:409,code:"hive_gate_unavailable"});
+   251	    const data = await transport("/upload/image", { method: "POST", body: form, timeout: Math.min(timeoutMs, 120000) });
+   252	    if (!data?.name) {
+   253	      throw new ComfyUIError(`ComfyUI 上传图片失败：${truncate(JSON.stringify(data), 500)}`, { status: 502, code: "upload_failed", details: data });
+   254	    }
+   255	    return { name: data.name, subfolder: data.subfolder || "", type: data.type || "input" };
+   256	  }
+   257	
+   258	  async function interrupt(promptId, { signal } = {}) {
+   259	    try {
+   260	      const send = () => transport("/interrupt", {
+   261	        method: "POST",
+   262	        headers: { "content-type": "application/json" },
+   263	        body: JSON.stringify(promptId ? { prompt_id: promptId } : {}),
+   264	        timeout: 5000,
+   265	        signal,
+   266	      });
+   267	      if (executionGate) await cancel(promptId,{signal});
+   268	      else await send();
+   269	    } catch (error) {
+   270	      logger?.warn?.(`interrupt failed: ${error.message}`);
+   271	      throw error;
+   272	    }
+   273	  }
+   274	
+   275	  // 同时删掉排队项并打断当前采样；运行项删除失败可由 interrupt 兜底，但打断失败不能静默成功。
+   276	  async function cancel(promptId, { signal } = {}) {
+   277	    if (executionGate) {
+   278	      return executionGate.cancel(activeBase,promptId,async recheck => {
+   279	        await recheck();
+   280	        const result=await transport("/api/jobs/"+encodeURIComponent(promptId)+"/cancel",{method:"POST",headers:{"content-type":"application/json"},body:"{}",timeout:5000,signal});
+   281	        if(typeof result?.cancelled!=="boolean")throw new ComfyUIError("Invalid scoped cancel acknowledgement",{status:502,code:"hive_cancel_unconfirmed"});
+   282	      },()=>history(promptId,{observe:false}));
+   283	    }
+   284	    const tasks = [
+   285	      request("/queue", {
+   286	        method: "POST",
+   287	        headers: { "content-type": "application/json" },
+   288	        body: JSON.stringify({ delete: [promptId] }),
+   289	        timeout: 5000,
+   290	        signal,
+   291	      }).catch((error) => logger?.warn?.(`queue delete failed: ${error.message}`)),
+   292	      interrupt(promptId, { signal }),
+   293	    ];
+   294	    const results = await Promise.allSettled(tasks);
+   295	    if (results[1].status === "rejected") throw results[1].reason;
+   296	  }
+   297	
+   298	  const freeMemory = () => {
+   299	    const send = () => transport("/free", {
+   300	      method: "POST",
+   301	      headers: { "content-type": "application/json" },
+   302	      body: JSON.stringify({ unload_models: true, free_memory: true }),
+   303	      timeout: 15000,
+   304	    });
+   305	    return executionGate ? executionGate.free(activeBase,send) : send();
+   306	  };
+   307	
+   308	  const objectInfo = () => request("/object_info", { timeout: 30000 });
+   309	  const systemStats = () => request("/system_stats", { timeout: 3000 });
+   310	  // ComfyUI 会把 extra_model_paths.yaml / 目录映射后的真实路径都列出来；
+   311	  // 老版本没有这个接口时返回空对象，由调用方回退到 models/<类型>。
+   312	  const folderPaths = async () => {
+   313	    try {
+   314	      const data = await request("/internal/folder_paths", { timeout: 5000 });
+   315	      return data && typeof data === "object" ? data : {};
+   316	    } catch (error) {
+   317	      logger?.warn?.(`读取 ComfyUI 模型目录失败：${error.message}`);
+   318	      return {};
+   319	    }
+   320	  };
+   321	  const queue = () => request("/queue", { timeout: 5000 });
+   322	
+   323	  async function isReachable() {
+   324	    try {
+   325	      await systemStats();
+   326	      return true;
+   327	    } catch {
+   328	      return false;
+   329	    }
+   330	  }
+   331	
+   332	  return { baseUrl: () => activeBase, configuredBaseUrl: () => base, executionGate, request, submit, history, view, uploadImage, interrupt, cancel, freeMemory, objectInfo, systemStats, folderPaths, queue, isReachable };
+   333	}

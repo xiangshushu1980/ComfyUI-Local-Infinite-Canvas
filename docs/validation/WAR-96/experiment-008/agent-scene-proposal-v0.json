@@ -1,0 +1,37 @@
+{
+  "experimentNo": 8,
+  "revisionId": "008-layout-v0",
+  "sourceInput": "request-frozen.json",
+  "sourceImage": "qwen_b_run_01/output-00.png",
+  "sourceDA3": "da3_b_run_01/surface.glb",
+  "AgentObservationSummary": [
+    "B image visibly suggests a room open at front, centrally placed table, east/right doorway and four chairs.",
+    "Red mug and pen visible in B image, but DA3 does NOT isolate them as reliable semantic meshes.",
+    "DA3 visible mesh has no hidden geometry or metric calibration; use only as side-by-side reference.",
+    "Absolute room dimensions and object anchors come from frozen scene proposal, NOT recovered from Qwen/DA3."
+  ],
+  "constructionDecision": "Blender editable graybox built from frozen scene dimensions. Chair anchors initially all use default +Y heading; this is deliberately a naive orientation baseline, NOT an observed agent image-reading error.",
+  "initialChairHeading": "all face +Y (world north); by construction west/east/north wrong, south correct",
+  "desiredFunctionalHeadings": {
+    "chair_w": "+X toward table",
+    "chair_e": "-X toward table",
+    "chair_n": "-Y toward table",
+    "chair_s": "+Y toward table"
+  },
+  "constraints": [
+    "one single room",
+    "one central long table",
+    "one single EAST wall door",
+    "exactly four chairs all facing INWARD",
+    "exactly one red mug and one pen visible ON tabletop",
+    "no humans",
+    "walkable clear space"
+  ],
+  "room": [
+    5.5,
+    4.2,
+    2.8
+  ],
+  "status": "CANDIDATE_NOT_APPROVED",
+  "createdAtUtc": "2026-11-19T08:36:27.899387+00:00"
+}

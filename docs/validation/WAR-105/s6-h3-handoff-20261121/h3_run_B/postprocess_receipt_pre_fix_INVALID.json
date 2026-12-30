@@ -1,0 +1,20 @@
+{
+  "status": "H3_GENERATED_ASSETS_VERIFIED",
+  "branch": "B",
+  "original": "/mnt/i/BlenderAssets/Incoming/WAR105-s6-h3-comparison-20261121/B/WAR105_S6_H3_B_original.mp4",
+  "originalSHA256": "578cc7cbfda5d173c0a8b533160eb33bf6400d98f26a1aefc378d8cb0fdf1db9",
+  "source": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_video1_B_141f_24fps_h264.mp4",
+  "probe": {
+    "codec_name": "h264",
+    "width": 960,
+    "height": 540,
+    "r_frame_rate": "24/1",
+    "duration": "5.875000",
+    "nb_frames": "141"
+  },
+  "canvasPreview": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s6-h3-handoff-20261121/S6_H3_B_canvas.mp4",
+  "canvasSHA256": "f00ada66c8e121c0b4667c5edaac61eaf4dd5bc7067f8207b5df2f76bf6d9fd1",
+  "filmstrip": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s6-h3-handoff-20261121/S6_H3_B_filmstrip.jpg",
+  "filmstripSHA256": "0a6a81910dbde28391695e8f81c3350ce47b533b9df6ea1436da992d9353a13c",
+  "judgment": "MACHINE_ENCODING_ONLY; VISUAL_QUALITY_REQUIRES_REVIEW"
+}

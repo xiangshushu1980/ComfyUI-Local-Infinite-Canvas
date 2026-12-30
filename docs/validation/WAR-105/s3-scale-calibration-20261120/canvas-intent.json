@@ -1,0 +1,13 @@
+{
+  "beforeNodes": 52,
+  "beforeEdges": 46,
+  "ids": {
+    "header": "war105-s3-20261120-header",
+    "landmarks": "war105-s3-20261120-landmarks",
+    "compare_left": "war105-s3-20261120-compare_left",
+    "compare_right": "war105-s3-20261120-compare_right",
+    "before_after": "war105-s3-20261120-before_after",
+    "summary": "war105-s3-20261120-summary"
+  },
+  "project": "coD6mFizSohl4Bl0sx_mm"
+}

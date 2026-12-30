@@ -1,0 +1,55 @@
+{
+  "experimentNo": 11,
+  "scene": "living",
+  "sourceImagePath": "qwen_source.png",
+  "sourceSha256": "1ac48c010c6924cc863b2ec87d97235767dac6d138c8b70d840e6c17fa0ff045",
+  "sourceKindForDirect": "O_IMAGE_PIXELS",
+  "observedObjects": [
+    {
+      "id": "sofa",
+      "visibleState": "visible",
+      "description": "back wall sofa"
+    },
+    {
+      "id": "armchair",
+      "visibleState": "visible",
+      "description": "left front armchair"
+    },
+    {
+      "id": "coffee_table",
+      "visibleState": "visible",
+      "description": "central table"
+    },
+    {
+      "id": "door",
+      "visibleState": "visible_open",
+      "description": "single open right/back doorway"
+    },
+    {
+      "id": "tv_remote",
+      "visibleState": "visible",
+      "description": "black TV remote atop magazine, not tucked beneath it"
+    },
+    {
+      "id": "magazine",
+      "visibleState": "visible",
+      "description": "flat magazine underneath remote"
+    },
+    {
+      "id": "bowl",
+      "visibleState": "visible",
+      "description": "small white bowl on table"
+    }
+  ],
+  "promptMismatch": [
+    "remote/magazine occlusion order reversed: image shows remote ON magazine, prompt asked remote partly UNDER"
+  ],
+  "unknowns": [
+    "exact room dimensions",
+    "remote and magazine depth separation from DA3",
+    "hidden floor surfaces"
+  ],
+  "provenanceRule": "Prompt and C are requirements, not direct image evidence",
+  "status": "PARTIAL_IMAGE_PASS_WITH_GAPS",
+  "recordedAtUtc": "2026-11-19T13:52:55.362586+00:00"
+}

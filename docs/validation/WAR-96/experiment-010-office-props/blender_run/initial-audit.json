@@ -1,0 +1,134 @@
+{
+  "stage": {
+    "experimentNo": 10,
+    "stageId": "03_blender_office_initial",
+    "startedAtUtc": "2026-11-19T13:25:27.470253+00:00",
+    "endedAtUtc": "2026-11-19T13:25:28.475396+00:00",
+    "wallDurationMs": 1005,
+    "status": "SUCCESS",
+    "blendSha256": "398b632f3183381e2dfe6b7cafb02873f503cb883ac7725399135a2495b431da",
+    "sourceQwenSha256": "e04ed50aced7f0c377d627a42897afe1b08c40cfe2c9f3ace1b45447555116d5",
+    "sourceGlbSha256": "e68af967cc9369d573a6b5fa2fa3f14a9643af0079602a6c60c2d9e72f42bbf9",
+    "renderSha256": {
+      "main": "69196650fae76b5fe07e6043da5970ed1b55254413848f7e4df6408877fff45b",
+      "top": "d03a173427f9bb49ffcacb80c2e75dc7fd1a238401bdba06b8b99341a44ad15c",
+      "reverse": "00f3ffc19b49a8a68225dcc49f81be5ab3f189b4cff2feb9db80150624297fa0",
+      "detail": "fa7ab78b205a4bf30fcd502fea08b566d053549b72a351328fd40b3a38b3dfdd"
+    },
+    "editableSemanticProps": [
+      "laptop",
+      "smartphone",
+      "pen",
+      "file_folder"
+    ],
+    "metricScaleRecovered": false
+  },
+  "worldTransforms": {
+    "laptop": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -0.5
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.7
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.83
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "smartphone": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.16
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.23
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.837
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "pen": [
+      [
+        -0.0,
+        -0.1494381,
+        0.9887711,
+        -0.27
+      ],
+      [
+        -0.0,
+        0.9887711,
+        0.1494381,
+        0.22
+      ],
+      [
+        -1.0,
+        0.0,
+        -0.0,
+        0.833
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "file_folder": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -1.2
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.52
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.826
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "cabinetAndDoorAssumed": "metric and location unverified",
+  "imageDoorMismatch": "Generated door is closed, while prompt requested open"
+}

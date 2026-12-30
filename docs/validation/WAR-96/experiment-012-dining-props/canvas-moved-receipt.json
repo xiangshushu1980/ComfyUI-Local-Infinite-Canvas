@@ -1,0 +1,17 @@
+{
+  "status": "PASS_OFFICIAL_API_READBACK",
+  "experimentNo": 12,
+  "stage": "moved",
+  "completedAtUtc": "2026-11-19T14:05:41.744356+00:00",
+  "wallDurationMs": 140,
+  "newNodeCount": 143,
+  "oldNodesUnchangedExceptOwnMain": true,
+  "oldConnectionsUnchanged": true,
+  "publishedNodeIds": [
+    "war96-012-moved-main",
+    "war96-012-moved-top",
+    "war96-012-moved-reverse",
+    "war96-012-moved-detail"
+  ],
+  "browserPixelVerified": false
+}

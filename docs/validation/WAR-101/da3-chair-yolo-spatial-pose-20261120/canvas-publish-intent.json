@@ -1,0 +1,22 @@
+{
+  "status": "BEFORE_WRITE",
+  "projectId": "coD6mFizSohl4Bl0sx_mm",
+  "beforeNodes": 24,
+  "beforeConnections": 20,
+  "newIDs": [
+    "war101-20261120-s9-overlay",
+    "war101-20261120-s9-a-original",
+    "war101-20261120-s9-b-original",
+    "war101-20261120-s9-a-side",
+    "war101-20261120-s9-b-side",
+    "war101-20261120-s9-note"
+  ],
+  "utc": "2026-11-20T12:34:29.772948+00:00",
+  "fileHashes": {
+    "A_vs_B_original_camera.png": "3f1112a01645f6abf9192bddd1403d00a92788a70ae8c71baff0b52b495a0b5d",
+    "A_mask_only_original_blender.png": "bf1cb1d350f9bfb4b75a3dc097597278e2503208cc4cb2294d40822d135bcc5b",
+    "B_mask_plus_DA3_original_blender.png": "3a9c4505aef7169ce06760741459b3758b0fd87518aa92b7d47e524245d76716",
+    "A_mask_only_side_blender.png": "73096f49fb0d35a14325c782655cdcfcf9ff68cc86dd3d1112c235953d59ef40",
+    "B_mask_plus_DA3_side_blender.png": "284167a544760dc0cb168a4929f4bb17973ca24a894e445f78c07caea77035e3"
+  }
+}

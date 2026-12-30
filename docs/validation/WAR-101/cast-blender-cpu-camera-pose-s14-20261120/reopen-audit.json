@@ -1,0 +1,36 @@
+{
+  "status": "REOPEN_PASS",
+  "blender": "5.2.3 LTS",
+  "camera": "Camera_K_gt",
+  "engine": "CYCLES",
+  "cycles_device": "CPU",
+  "fov_x_deg": 58.00000174459762,
+  "resolution": [
+    640,
+    480
+  ],
+  "mesh_parts": {
+    "slats": 12,
+    "panel": 8,
+    "low": 8
+  },
+  "visible_mesh_children": {
+    "slats": 12,
+    "panel": 0,
+    "low": 0
+  },
+  "original_pose": {
+    "location": [
+      -0.3199999928474426,
+      0.3199999928474426,
+      0.0
+    ],
+    "rotation_rad": [
+      0.0,
+      0.0,
+      0.4363323152065277
+    ]
+  },
+  "elapsed_sec": 0.177,
+  "notes": "saved .blend reopened in a fresh Blender process; no GPU/device selection and no rendering done in reopen"
+}

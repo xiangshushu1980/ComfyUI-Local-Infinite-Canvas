@@ -1,0 +1,10 @@
+**PASS — scoped to `22030990 → 0d7064a`. No new P0/P1 found.** Requirement value and implementation quality both pass.
+
+- **Legacy deletion blocked:** project PUT tombstones without `deletion.deletedAt` and direct project DELETE reject before mutation. See [storage.ts:147](/home/sean/projects/canvas-lab-worktrees/war-187-maintenance-20261212/packages/server/src/server/storage.ts:147) and [storage.ts:157](/home/sean/projects/canvas-lab-worktrees/war-187-maintenance-20261212/packages/server/src/server/storage.ts:157).
+- **Timestamped sync unchanged:** validated timestamps still reach the existing merge logic, preserving stale/equal tombstone handling. See [fs-storage.ts:349](/home/sean/projects/canvas-lab-worktrees/war-187-maintenance-20261212/packages/server/src/storage/fs-storage.ts:349).
+- **Unknown status fails closed:** the six allowed statuses exactly match the [domain constraint:12](/home/sean/projects/canvas-lab-worktrees/war-187-maintenance-20261212/packages/ai-director/src/director-domain/task-schema.ts:12); unrecognized values produce `COORDINATOR_UNAVAILABLE`. See [director-text.ts:490](/home/sean/projects/canvas-lab-worktrees/war-187-maintenance-20261212/packages/server/src/models/director-text.ts:490).
+- **CLI fix appropriate:** `createRequire(import.meta.url)` supplies native `require` for bundled CommonJS built-ins such as `path` in the Node ESM output. See [build.mjs:17](/home/sean/projects/canvas-lab-worktrees/war-187-maintenance-20261212/apps/cli/build.mjs:17).
+
+Deployment caveats: refresh all old browser tabs when switching versions. Explicit timestamped sync intentionally remains outside coordinated local deletion. Reported 17/17 tests and CLI help/archive checks are supplied evidence, not independently rerun; they do not verify the subsequent final build artifact.
+
+Read-only review completed; no tests, writes, production access, or other agents.

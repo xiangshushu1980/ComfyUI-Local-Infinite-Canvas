@@ -1,0 +1,16 @@
+{
+  "status": "PASS_OFFICIAL_API_READBACK",
+  "stage": "blender",
+  "before": 86,
+  "after": 89,
+  "addIds": [
+    "war96-009-blender-main",
+    "war96-009-blender-top",
+    "war96-009-blender-reverse"
+  ],
+  "oldNodesUnchanged": true,
+  "oldConnectionsUnchanged": true,
+  "browserPixelVerified": false,
+  "finishedUtc": "2026-11-19T13:14:55.430727+00:00",
+  "wallDurationMs": 130
+}

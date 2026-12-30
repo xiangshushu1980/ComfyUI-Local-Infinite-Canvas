@@ -1,0 +1,16 @@
+{
+  "beforeNodes": 68,
+  "beforeEdges": 60,
+  "ids": {
+    "header": "war105-s5-20261121-header",
+    "path": "war105-s5-20261121-path",
+    "matrix": "war105-s5-20261121-speed-matrix",
+    "summary": "war105-s5-20261121-summary",
+    "slow_video": "war105-s5-20261121-slow-video",
+    "slow_film": "war105-s5-20261121-slow-filmstrip",
+    "normal_video": "war105-s5-20261121-normal-video",
+    "normal_film": "war105-s5-20261121-normal-filmstrip",
+    "brisk_video": "war105-s5-20261121-brisk-video",
+    "brisk_film": "war105-s5-20261121-brisk-filmstrip"
+  }
+}

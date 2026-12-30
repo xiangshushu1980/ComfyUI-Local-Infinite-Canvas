@@ -1,0 +1,164 @@
+{
+  "beat1": {
+    "prompt_id": "c7e10f0e-4dcd-408f-91c2-835f5b357b95",
+    "video": "/home/sean/projects/ComfyUI/output/XIA-56/beat1-s34001-8step_00001_.mp4",
+    "sha256": "8ee8132bb4ae850360b04e004b06ae82769f37e75d52eff0b2d88bbe45e2fb54",
+    "size_bytes": 1208198,
+    "duration": 8.0,
+    "streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "width": 1024,
+        "height": 576,
+        "nb_frames": "192",
+        "r_frame_rate": "24/1"
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null,
+        "nb_frames": "251",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "scene_gt_0_3_selected_frame_indexes": [],
+    "frames": [
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat1-t0.25.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat1-t1.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat1-t2.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat1-t3.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat1-t4.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat1-t5.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat1-t6.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat1-t7.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat1-t7.7.jpg"
+    ],
+    "elapsed_s": 237.7,
+    "human_review": "PENDING"
+  },
+  "beat2": {
+    "prompt_id": "e83f7783-0c90-4bab-a17e-ace23180ed9c",
+    "video": "/home/sean/projects/ComfyUI/output/XIA-56/beat2-s34001-8step_00001_.mp4",
+    "sha256": "1c8dcceca41b378e264144dc2cd8771152bbfcc56d662386f8dcfed7023a9ca3",
+    "size_bytes": 1318362,
+    "duration": 8.0,
+    "streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "width": 1024,
+        "height": 576,
+        "nb_frames": "192",
+        "r_frame_rate": "24/1"
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null,
+        "nb_frames": "251",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "scene_gt_0_3_selected_frame_indexes": [],
+    "frames": [
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat2-t0.25.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat2-t1.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat2-t2.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat2-t3.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat2-t4.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat2-t5.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat2-t6.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat2-t7.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat2-t7.7.jpg"
+    ],
+    "elapsed_s": 136.4,
+    "human_review": "PENDING"
+  },
+  "beat3_coarse": {
+    "prompt_id": "e39f5274-7362-4f5f-be24-1c65658c77eb",
+    "video": "/home/sean/projects/ComfyUI/output/XIA-56/beat3_coarse-s34001-8step_00001_.mp4",
+    "sha256": "85e47d275908c2bd2c62eb34cbb271f48ba9afa3b50a07a1799dc41cadf4f74b",
+    "size_bytes": 1712292,
+    "duration": 8.0,
+    "streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "width": 1024,
+        "height": 576,
+        "nb_frames": "192",
+        "r_frame_rate": "24/1"
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null,
+        "nb_frames": "251",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "scene_gt_0_3_selected_frame_indexes": [
+      65,
+      93
+    ],
+    "frames": [
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat3_coarse-t0.25.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat3_coarse-t1.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat3_coarse-t2.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat3_coarse-t3.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat3_coarse-t4.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat3_coarse-t5.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat3_coarse-t6.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat3_coarse-t7.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat3_coarse-t7.7.jpg"
+    ],
+    "elapsed_s": 136.3,
+    "human_review": "PENDING"
+  },
+  "beat3_focused": {
+    "prompt_id": "b7da36c5-5440-4c48-8015-c88c4ae706d6",
+    "video": "/home/sean/projects/ComfyUI/output/XIA-56/beat3_focused-s34001-8step_00001_.mp4",
+    "sha256": "ba2a4cfcb729dce3a63859fd3d58d53fdeca7a801d6948ff6ed2e4cf07ff801a",
+    "size_bytes": 1563219,
+    "duration": 8.0,
+    "streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "width": 1024,
+        "height": 576,
+        "nb_frames": "192",
+        "r_frame_rate": "24/1"
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null,
+        "nb_frames": "251",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "scene_gt_0_3_selected_frame_indexes": [
+      65,
+      93
+    ],
+    "frames": [
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat3_focused-t0.25.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat3_focused-t1.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat3_focused-t2.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat3_focused-t3.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat3_focused-t4.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat3_focused-t5.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat3_focused-t6.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat3_focused-t7.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat3_focused-t7.7.jpg"
+    ],
+    "elapsed_s": 136.2,
+    "human_review": "PENDING"
+  }
+}

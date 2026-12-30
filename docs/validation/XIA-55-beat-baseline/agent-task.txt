@@ -1,0 +1,16 @@
+You are running XIA-55 controlled research. Read EXACTLY the following official-compatible MiniMax H3 Prompt Skill before writing:
+ /home/sean/projects/comfy-ops/.pi/skills/h3-prompt-writing/SKILL.md
+ /home/sean/projects/comfy-ops/.pi/skills/h3-prompt-writing/references/ref-en.txt
+ /home/sean/projects/comfy-ops/docs/17_h3_prompt_writing_rules.md
+Do NOT load DirectorSKILL, Add Guide, Hybrid, or unrelated prompt samples. Follow official six-section Ref2VA formatting and real label mapping.
+Create 3 distinct FULL English Ref2VA prompts for one 8-second fox creek-crossing story, exactly 1, 2, and 3 observable Beats, respectively; no manually prescribed shot count/cuts. You choose cinematic shot structure autonomously. Common identical scene/fox: sunrise evergreen forest stream, one orange fox with white chest/black legs walking from left mossy near bank across stream to far bank on right; single crossing, no second jump, no teleport, no backtracking. All versions must end with fox safely on RIGHT far bank, stationary.
+Beat definitions:
+one: fox on LEFT near bank -> crosses water exactly once -> fox on RIGHT far bank;
+two: fox pauses/crouches on LEFT bank -> single jump across -> stable landing RIGHT bank;
+three: fox approaches on LEFT bank -> crouches/coils at edge -> launches once and lands RIGHT bank.
+For EACH version, give explicit initial, intermediate, final visible action state and preserve natural continuity without forcing one shot per beat. Three real stills are provided to model IN THIS ORDER:
+<Picture 1> fox identity close-up cropped from master photo;
+<Picture 2> creek environment cropped from exact same master photo (no fox visible);
+<Picture 3> fox standing LEFT on creek edge, master wide shot establishes original fox/terrain scale and creek geometry. Labels must be bound to these assets precisely. None is compulsory first frame.
+Reference constraints: Picture 1 only identity, Picture 2 setting, Picture 3 common identity/left-right spatial proportions; no other Picture N, no video/audio references.
+Return ONLY one valid JSON object with keys "method", "skill_path", "reference_mapping", "one", "two", "three", "agent_notes". Values one/two/three are complete verbatim six-section prompts, not summaries. Ensure no template placeholders. Record autonomous shot choices and any limitations in agent_notes. Do not run H3 yourself.

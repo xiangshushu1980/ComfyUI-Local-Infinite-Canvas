@@ -1,0 +1,42 @@
+{
+  "identity": "008-LC1-v2",
+  "purpose": "Only constrain room boundary topology, east door, table zone, four seat anchors, walkable east access, rough camera; Qwen controls shape/material/visual style/realistic proportions.",
+  "inputSceneSha256": "e163e77f1d83522f9f95bd4e8cce5184e54e36a1eafe638c806bf887c4b01336",
+  "images": [
+    {
+      "path": "layout-control-lc1-v2/C-anchor-only-topdown.png",
+      "sha256": "91293a4b36a6dc49cef7831a3d63fbc5db6a2fa8e3cb2200113eae5673f0797f",
+      "bytes": 22387,
+      "width": 1024,
+      "height": 576
+    },
+    {
+      "path": "layout-control-lc1-v2/D-minimal-view-scaffold.png",
+      "sha256": "b9bb4c823d022873796733e9ab30f94984d67ce6353d6bf9f0b07368ca78d043",
+      "bytes": 18191,
+      "width": 1024,
+      "height": 576
+    }
+  ],
+  "roles": {
+    "C": [
+      "C-anchor-only-topdown.png"
+    ],
+    "D": [
+      "C-anchor-only-topdown.png",
+      "D-minimal-view-scaffold.png"
+    ]
+  },
+  "locked": "one room, east door, table central region, 4 functional chair anchors around, circulation intent, no people",
+  "soft": "furniture footprint dimensions; room metric measurements; exact table/seat placement and camera projection",
+  "unlocked": "furniture shape/color/material, architectural style, detailed proportions, decoration, lights, realistic photography",
+  "props": "red mug and pen controlled by frozen TEXT only; deliberately omitted from images to avoid small object silhouettes",
+  "noTextLabels": true,
+  "notMeasuredGeometry": true,
+  "notGeneratedByQwen": true,
+  "modelRunsThisStage": 0,
+  "usesGpu": false,
+  "startedAtUtc": "2026-11-19T09:42:21.995586+00:00",
+  "endedAtUtc": "2026-11-19T09:42:22.137113+00:00",
+  "wallDurationMs": 142
+}

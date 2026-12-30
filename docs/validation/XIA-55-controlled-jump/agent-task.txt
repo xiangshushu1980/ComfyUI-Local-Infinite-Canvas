@@ -1,0 +1,15 @@
+XIA-55 controlled follow-up, approved by user. Read skill /home/sean/projects/comfy-ops/.pi/skills/h3-prompt-writing/SKILL.md and its references/ref-en.txt, plus /home/sean/projects/comfy-ops/docs/17_h3_prompt_writing_rules.md. Follow the actual official-compatible skill faithfully. Do not use Add Guide, DirectorSKILL, Hybrid, or any other skills. Create three complete 8-second English MiniMax H3 Ref2VA prompts in the SIX required sections, one for each beat count. Preserve identical single action in ALL versions: a small orange-red fox crosses a shallow forest creek exactly ONCE by jumping, from LEFT near bank to RIGHT dry far bank, ending with FOUR PAWS clearly planted on DRY FAR BANK and then fully motionless before end of 8 sec. Never wading, multiple jumps, bouncing, repeated crossing, teleporting, or returning. Same sunrise evergreen forest scene.
+The sole controlled variable is the requested number of observable beats:
+1 BEAT: initial on left near bank -> a single physical jump across -> four paws on dry right far bank, still.
+2 BEATS: observable crouch/pause on left edge -> a single physical jump across -> four paws on dry right far bank, still.
+3 BEATS: observable approach from behind on left bank -> observable stop and crouch/coil at left edge -> one jump across -> four paws on dry right far bank, still.
+All three must use same jump and same right dry bank terminal state; beat granularity differs. Include enough closing time for fully stationary state (last ~1s). Do not pre-impose cut counts or cut times, let official skill freely choose shots. No one-beat-one-shot assumption.
+All three input reference images, correctly wired IN ORDER:
+<Picture 1> close-up fox identity, crop from existing master.
+<Picture 2> scene stream/trees environment, same master cropped.
+<Picture 3> wide fox LEFT bank and creek spatial scale, same master full shot.
+All are references and not mandatory first/last frame. No <Picture 4> or other asset. Keep labels consistent. We already have these three assets:
+ /home/sean/projects/ComfyUI/input/XIA55_ref1_fox-identity.png
+ /home/sean/projects/ComfyUI/input/XIA55_ref2_creek-scene.png
+ /home/sean/projects/ComfyUI/input/XIA55_ref3_fox-creek-spatial.png
+Produce ONLY valid JSON with fields method, skill_path, reference_mapping, one, two, three, agent_notes. one/two/three must each be complete SIX-section final prompt, preserving official syntax. Do not run GPU yourself or alter Canvas/workflows.

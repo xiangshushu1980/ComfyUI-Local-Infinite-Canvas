@@ -1,0 +1,10 @@
+{
+  "acquire": {
+    "code": 0,
+    "stderr": "",
+    "stdout": "租约 02006d9e-ab93-4598-997b-91c98fdc4604 已授予（ChatGPT-DCR-WAR96-X2-Native）\n  资源: gpu:0 · ttl 900000ms\n  到期: 2026-11-18T17:21:44.170997149Z\n  心跳: hive-resource lease heartbeat 02006d9e-ab93-4598-997b-91c98fdc4604 --ttl 900000\n  释放: hive-resource lease release 02006d9e-ab93-4598-997b-91c98fdc4604"
+  },
+  "at": "2026-11-18T17:06:44.241541+00:00",
+  "leaseId": "02006d9e-ab93-4598-997b-91c98fdc4604",
+  "owner": "ChatGPT-DCR-WAR96-X2-Native"
+}

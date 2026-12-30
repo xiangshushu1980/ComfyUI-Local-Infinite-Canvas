@@ -1,0 +1,101 @@
+{
+  "status": "ASSET_PREPARED_NO_GPU",
+  "test": "WAR105-S6-H3-A-B-C",
+  "approval": {
+    "route": "P0-P5 approved",
+    "speed": "B=0.20 BU/s approved",
+    "visualScale": "0.45 BU/m UNAPPROVED"
+  },
+  "characterSource": "XIA-56 historical refs, cropped to exclude cafe cups and hand interactions",
+  "alignment": {
+    "blenderFrameCount": 144,
+    "referenceFrameCount": 141,
+    "fps": 24,
+    "durationSeconds": 5.875
+  },
+  "assets": {
+    "picture1_woman_lead": {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture1_woman_lead.png",
+      "inputName": "WAR105_S6_20261121_picture1_woman_lead.png",
+      "sha256": "0db06fb77dee17283b43addd4b1a22da179560be096d1711e2970995d3ad5957",
+      "origin": "/home/sean/projects/ComfyUI/input/XIA56_ref1_woman.png",
+      "originSHA256": "8b846eabbc58600c43c36d322ab341ab13034cdbca38cfb3c1f91ea18b4ae5d7",
+      "cropBox": [
+        30,
+        0,
+        455,
+        398
+      ],
+      "size": [
+        425,
+        398
+      ],
+      "referenceDuty": "identity-and-clothes-only"
+    },
+    "picture2_man_follow": {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture2_man_follow.png",
+      "inputName": "WAR105_S6_20261121_picture2_man_follow.png",
+      "sha256": "d9ea2cfa7691f3c0352555e5635c8963e49031271a7bfa6787a4efb0d151d6e8",
+      "origin": "/home/sean/projects/ComfyUI/input/XIA56_ref2_man.png",
+      "originSHA256": "d70ec498a488d6ee57710162e12606e993a3deeb41a3286f183e69ca0c949554",
+      "cropBox": [
+        26,
+        0,
+        477,
+        381
+      ],
+      "size": [
+        451,
+        381
+      ],
+      "referenceDuty": "identity-and-clothes-only"
+    },
+    "picture3_courtyard_cleanplate": {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture3_courtyard_cleanplate.png",
+      "inputName": "WAR105_S6_20261121_picture3_courtyard_cleanplate.png",
+      "sha256": "71c80efaf9737115dfea9af6572d2b1b78c0d5ac7ce717b8867ddbe6fca195c6",
+      "origin": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s6-h3-handoff-20261121/cleanplate_frame_0001.png",
+      "size": [
+        960,
+        540
+      ],
+      "referenceDuty": "environment-and-style"
+    },
+    "video1_B_motion": {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_video1_B_141f_24fps_h264.mp4",
+      "inputName": "WAR105_S6_20261121_video1_B_141f_24fps_h264.mp4",
+      "sha256": "578cc7cbfda5d173c0a8b533160eb33bf6400d98f26a1aefc378d8cb0fdf1db9",
+      "origin": "/mnt/i/BlenderAssets/Incoming/WAR105-s6-formal-h3-handoff-20261121/frames",
+      "sourceFrames": 144,
+      "h3AlignedFrames": 141,
+      "probe": {
+        "width": 960,
+        "height": 540,
+        "r_frame_rate": "24/1",
+        "duration": "5.875000",
+        "nb_frames": "141"
+      },
+      "referenceDuty": "soft-blocking-motion-camera-only",
+      "caveat": "Video duration 141/24s; last 3 of original Blender 144 frames excluded for 17n+5 alignment"
+    },
+    "formal_144f_video": {
+      "path": "/mnt/i/BlenderAssets/Incoming/WAR105-s6-formal-h3-handoff-20261121/WAR105_S6_B_FORMAL_144f_6s_960x540.mp4",
+      "sha256": "e39a0c64354e03ebb7af69f83d1fa8115309abc77f93ab4cb513656c50dec874",
+      "sourceFrames": 144
+    },
+    "first_frame": {
+      "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s6-h3-handoff-20261121/selected_B_first_0001.png",
+      "sha256": "3b2e540c96689c3e38a316504a33c10332d35bf4af7450ed71d0105c1818d376"
+    },
+    "middle_frame": {
+      "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s6-h3-handoff-20261121/selected_B_middle_0072.png",
+      "sha256": "4e5cb62d543b569f8721a0aeeecf6be8358210b5e622d973ce7766864ae35a79"
+    },
+    "last_frame": {
+      "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s6-h3-handoff-20261121/selected_B_last_0141.png",
+      "sha256": "cbcfd115eef2b9edcb218deb59d07d4d07aba06f5d17501cf6744d65701f8e0e"
+    }
+  },
+  "referenceRisk": "Proxy colors/lighting and Gaussian holes remain in Video 1; potential reference leakage",
+  "preflightGate": "CONDITIONAL: historical character refs cropped to remove visible cups, scene clean plate; proxy appearance leakage unproven"
+}

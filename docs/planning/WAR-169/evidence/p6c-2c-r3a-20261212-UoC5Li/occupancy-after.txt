@@ -1,0 +1,1 @@
+[{'resources': ['gpu:0'], 'caller': 'strata-caller'}]

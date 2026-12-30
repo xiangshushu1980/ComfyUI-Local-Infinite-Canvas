@@ -1,0 +1,8 @@
+✔ R1b native user cancels while preparation waits; no startup or task even after memory recovers (2687.121824ms)
+✔ R1b native user cancels held-lease memory wait; released empty journal and no prompt after recovery (3729.2864ms)
+✔ R1b native cancelled before send retains custody until release confirmation (3983.974949ms)
+✔ R1b native user cancellation with lost release ACK settles empty journal without resending (1235.463678ms)
+✔ R1b native cancellation after dispatch but before ACK never interrupts original custody (1964.037182ms)
+✔ R1b Comfy cancelled after startup with unconfirmed cleanup does not report cancellation or release (0.22526ms)
+✔ R1b cancellation during final persisted intent check settles unsent and never marks dispatch (27.104715ms)
+✔ R1b pre-dispatch abort after boundary does not abort transport or remove original receipt (32.508164ms)

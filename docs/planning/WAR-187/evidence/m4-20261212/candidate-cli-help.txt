@@ -1,0 +1,10 @@
+用法：infinite-canvas serve [--data-dir <目录>] [--port <端口>] [--open] [--skip-plugins] [--local-workflow-config <文件>]
+      infinite-canvas mcp [--url <本机宿主地址>]
+      infinite-canvas archive resources <document.json>
+      infinite-canvas archive create <document.json> <resources.json> <output.zip>
+      infinite-canvas archive validate <file.zip> [sha256]
+      infinite-canvas plugin add|update|remove|enable|disable|list|registry
+
+serve 启动画布并把业务数据保存在目录中；mcp 连接已启动的服务。
+--skip-plugins 本次跳过第三方插件启动，保留数据和启用选择，可在插件设置中逐个重新启用。
+需要 Node.js 22 或更高版本。按 Ctrl+C 停止服务。

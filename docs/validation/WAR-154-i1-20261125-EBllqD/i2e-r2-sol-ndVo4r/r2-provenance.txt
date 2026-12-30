@@ -1,0 +1,24 @@
+2026-11-25T19:31:50+08:00
+7dff87be28cc505b60e725910a3823c1c33229cc WAR-154 I2e-R1: enforce read-only complete Lychee audit and bounded pages
+war-154/i2
+Python 3.12.3
+git version 2.43.0
+ripgrep 15.2.0 (rev e89fff89ac)
+
+features:+pcre2
+simd(compile):+SSE2,-SSSE3,-AVX2
+simd(runtime):+SSE2,+SSSE3,+AVX2
+
+PCRE2 10.45 is available (JIT is available)
+v24.18.0
+qmd 2.9.0 (aa247d0)
+lychee 0.24.2
+QMD_FORCE_CPU=1 QMD_LLAMA_GPU=off CUDA_VISIBLE_DEVICES=''
+3f5cbf656ea6febd357d13f3226d6ac93dcfd94f54c791795021e7f792c183f4  pdocs.py
+29ed249639599e22395783baeb2e7597c367e53990d8e6fc0eae1e5f674cdd4e  tests/test_pdocs.py
+850b36ed5d41512271c7bab5875cc6b0cb3ec6713224e9036cf3a7bb2af24952  /tmp/war152-r1b-BABeYx/runtime/node_modules/@tobilu/qmd/bin/qmd
+5c44b077feb43359fb7ad0fd60452e33e1ed8a7bfdbfe6fdad029a020252943b  /tmp/war152-r1a-fx1VAC/lychee
+7e0c66a14fddc6b2b2fa4397012e96bae9c68783c748cfc3e3d940780e5f2a51  /home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2e-astra-veRmx6/I2e-functional-review.md
+40c420d1773c5bab3984c9c2a14afd58b37b006c548ae1477c29e63354d78ac2  /home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2e-astra-veRmx6/probe.py
+2f20a17c4c956da450728f2b1af75e584421b2680e70fc2f022c9469845d5840  /home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2e-astra-veRmx6/probes.json
+1b3a63b37a3b288fd0cf8b4a35293f3245ddb0e26b139e22a59c2a5a4ace3f48  /home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2e-r2-sol-ndVo4r/r2-astra-qmd-probe.py

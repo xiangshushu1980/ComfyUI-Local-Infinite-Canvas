@@ -1,0 +1,77 @@
+{
+  "at": "2026-11-22T09:52:09.292868+00:00",
+  "projectId": "agT7vpK6byyrnTd4jI1ps",
+  "title": "无限画布 7",
+  "totalNodes": 9,
+  "typeCounts": {
+    "text": 3,
+    "video": 2,
+    "image": 4
+  },
+  "mediaNodes": 6,
+  "nodes": [
+    {
+      "id": "war116-orbit75-title",
+      "nodeType": "text",
+      "title": "WAR-116 | Studio11 AutoCam 75° 室内环绕渲染",
+      "contentLength": 123,
+      "hasDataUrl": false
+    },
+    {
+      "id": "war116-orbit75-before-video",
+      "nodeType": "video",
+      "title": "A · WAR-105 原侧移 + 前推镜头",
+      "contentLength": 123,
+      "hasDataUrl": true
+    },
+    {
+      "id": "war116-orbit75-orbit-video",
+      "nodeType": "video",
+      "title": "B · WAR-116 AutoCam 75° 弧线环绕",
+      "contentLength": 123,
+      "hasDataUrl": true
+    },
+    {
+      "id": "war116-orbit75-params",
+      "nodeType": "text",
+      "title": "真实参数与可复现证据",
+      "contentLength": 123,
+      "hasDataUrl": false
+    },
+    {
+      "id": "war116-orbit75-review",
+      "nodeType": "text",
+      "title": "视觉验收重点（请观看双视频）",
+      "contentLength": 224,
+      "hasDataUrl": false
+    },
+    {
+      "id": "war116-orbit75-key01",
+      "nodeType": "image",
+      "title": "关键帧 · 01 / 开始",
+      "contentLength": 123,
+      "hasDataUrl": true
+    },
+    {
+      "id": "war116-orbit75-key71",
+      "nodeType": "image",
+      "title": "关键帧 · 71 / 中间",
+      "contentLength": 123,
+      "hasDataUrl": true
+    },
+    {
+      "id": "war116-orbit75-key141",
+      "nodeType": "image",
+      "title": "关键帧 · 141 / 结束",
+      "contentLength": 123,
+      "hasDataUrl": true
+    },
+    {
+      "id": "war116-orbit75-contact",
+      "nodeType": "image",
+      "title": "七时间点镜头对照 · 上旧下新",
+      "contentLength": 123,
+      "hasDataUrl": true
+    }
+  ]
+}

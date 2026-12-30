@@ -1,0 +1,177 @@
+{
+  "schema": "WAR-126/SceneMap-Query-v0.1",
+  "sceneId": "OldCourtyard-HY",
+  "source": "WAR105 S3 existing annotated visual landmark samples (NOT automatic segmentation)",
+  "unit": "BU (uncalibrated source scene units; NOT meters)",
+  "automaticSemanticObjectAssociation": false,
+  "rooms": [],
+  "floors": [],
+  "portals": [],
+  "objects": [
+    {
+      "id": "anchor-fence-left",
+      "label": "fence",
+      "centerXYZ": [
+        -3.738615,
+        0.01491,
+        -0.104885
+      ],
+      "evidenceKind": "WAR105-S3 manually selected image landmark rays + Gaussian anchors",
+      "sourceFrames": [
+        "WAR105 S3 single prior camera"
+      ],
+      "independentViewCount": 1,
+      "confidence": {
+        "semantic": {
+          "status": "manual-visual-proxy-not-independent-truth"
+        },
+        "position": {
+          "status": "candidate-3D-anchor",
+          "confidence": "unverified-visual"
+        },
+        "geometry": {
+          "status": "not-verified"
+        },
+        "collider": {
+          "status": "none"
+        }
+      },
+      "physicalBoundsVerified": false,
+      "collider": null,
+      "mayUseForNavigation": false,
+      "warning": "Prior human-curated landmark; no auto segmentation or true object extent"
+    },
+    {
+      "id": "anchor-fence-center",
+      "label": "fence",
+      "centerXYZ": [
+        -2.31355,
+        1.595655,
+        -0.087805
+      ],
+      "evidenceKind": "WAR105-S3 manually selected image landmark rays + Gaussian anchors",
+      "sourceFrames": [
+        "WAR105 S3 single prior camera"
+      ],
+      "independentViewCount": 1,
+      "confidence": {
+        "semantic": {
+          "status": "manual-visual-proxy-not-independent-truth"
+        },
+        "position": {
+          "status": "candidate-3D-anchor",
+          "confidence": "unverified-visual"
+        },
+        "geometry": {
+          "status": "not-verified"
+        },
+        "collider": {
+          "status": "none"
+        }
+      },
+      "physicalBoundsVerified": false,
+      "collider": null,
+      "mayUseForNavigation": false,
+      "warning": "Prior human-curated landmark; no auto segmentation or true object extent"
+    },
+    {
+      "id": "anchor-fence-right",
+      "label": "fence",
+      "centerXYZ": [
+        -2.091205,
+        1.82211,
+        -0.068805
+      ],
+      "evidenceKind": "WAR105-S3 manually selected image landmark rays + Gaussian anchors",
+      "sourceFrames": [
+        "WAR105 S3 single prior camera"
+      ],
+      "independentViewCount": 1,
+      "confidence": {
+        "semantic": {
+          "status": "manual-visual-proxy-not-independent-truth"
+        },
+        "position": {
+          "status": "candidate-3D-anchor",
+          "confidence": "unverified-visual"
+        },
+        "geometry": {
+          "status": "not-verified"
+        },
+        "collider": {
+          "status": "none"
+        }
+      },
+      "physicalBoundsVerified": false,
+      "collider": null,
+      "mayUseForNavigation": false,
+      "warning": "Prior human-curated landmark; no auto segmentation or true object extent"
+    },
+    {
+      "id": "anchor-stone-lantern",
+      "label": "lantern",
+      "centerXYZ": [
+        -2.119385,
+        0.66839,
+        -0.25831
+      ],
+      "evidenceKind": "WAR105-S3 manually selected image landmark rays + Gaussian anchors",
+      "sourceFrames": [
+        "WAR105 S3 single prior camera"
+      ],
+      "independentViewCount": 1,
+      "confidence": {
+        "semantic": {
+          "status": "manual-visual-proxy-not-independent-truth"
+        },
+        "position": {
+          "status": "candidate-3D-anchor",
+          "confidence": "unverified-visual"
+        },
+        "geometry": {
+          "status": "not-verified"
+        },
+        "collider": {
+          "status": "none"
+        }
+      },
+      "physicalBoundsVerified": false,
+      "collider": null,
+      "mayUseForNavigation": false,
+      "warning": "Prior human-curated landmark; no auto segmentation or true object extent"
+    },
+    {
+      "id": "anchor-bridge-post-LOW-CONFIDENCE",
+      "label": "bridge",
+      "centerXYZ": [
+        -2.202275,
+        -0.17186,
+        -0.593385
+      ],
+      "evidenceKind": "WAR105-S3 manually selected image landmark rays + Gaussian anchors",
+      "sourceFrames": [
+        "WAR105 S3 single prior camera"
+      ],
+      "independentViewCount": 1,
+      "confidence": {
+        "semantic": {
+          "status": "manual-visual-proxy-not-independent-truth"
+        },
+        "position": {
+          "status": "candidate-3D-anchor",
+          "confidence": "low"
+        },
+        "geometry": {
+          "status": "not-verified"
+        },
+        "collider": {
+          "status": "none"
+        }
+      },
+      "physicalBoundsVerified": false,
+      "collider": null,
+      "mayUseForNavigation": false,
+      "warning": "Prior human-curated landmark; no auto segmentation or true object extent"
+    }
+  ]
+}

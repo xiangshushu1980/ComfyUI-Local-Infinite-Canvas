@@ -1,0 +1,11 @@
+ .../src/models/professional-candidates.test.ts     |  69 +++++++++++
+ .../server/src/models/professional-candidates.ts   |  78 +++++++++++++
+ .../src/models/professional-provider.test.ts       |  60 ++++++++++
+ .../server/src/models/professional-provider.ts     |  53 +++++++++
+ .../server/src/models/professional-sdk.test.ts     | 129 +++++++++++++++++++++
+ packages/server/src/models/strata-failure.test.ts  |  28 +++++
+ packages/server/src/models/strata-failure.ts       |  16 +++
+ .../server/src/models/strata-responses.test.ts     |  70 +++++++++++
+ packages/server/src/models/strata-responses.ts     |  66 +++++++++++
+ packages/shared/src/professional-model-route.ts    |  68 +++++++++++
+ 10 files changed, 637 insertions(+)

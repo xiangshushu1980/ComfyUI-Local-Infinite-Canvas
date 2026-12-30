@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-19T12:14:53.724606+00:00",
+  "clientId": "war96-008-lc2-p-96111921-d7e8c428e2be4af1b9dabd6533106256",
+  "freeGiB": 6.725,
+  "leaseId": "af2ad34d-f045-4878-81ee-5f473f163899",
+  "queue": [
+    0,
+    0
+  ],
+  "requestSha256": "647964fdc4efc686051305cd5e20eebd447b4de688e80b52fdb86ad55448388b",
+  "status": "POST_ONCE_NO_RETRY",
+  "workflowSha256": "5666e534ad1253e1e4563223336c36a85e3ad1e76da4080c1f1bc294f2496d59"
+}

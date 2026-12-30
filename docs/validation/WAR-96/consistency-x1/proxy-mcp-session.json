@@ -1,0 +1,10 @@
+{
+  "task": "WAR-96",
+  "transport": "isolated MCP stdio existing Blender pool",
+  "changed_mcp_config": false,
+  "blender_executable_direct": false,
+  "stage": "CLIENT_ERROR",
+  "errors": [
+    "ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)"
+  ]
+}

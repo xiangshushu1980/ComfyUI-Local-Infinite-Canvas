@@ -1,0 +1,8 @@
+ packages/server/src/models/director-text.test.ts | 17 +++++++++++++-
+ packages/server/src/models/director-text.ts      | 12 +++++++---
+ scripts/canvas-siwc/README.md                    |  3 ++-
+ scripts/canvas-siwc/bridge.mjs                   |  4 +++-
+ scripts/canvas-siwc/prepare-ws-runtime.mjs       | 12 +++++++---
+ scripts/canvas-siwc/ws/transport.test.mjs        | 30 ++++++++++++++++++++----
+ scripts/canvas-siwc/ws/ws-transport.js           | 22 ++++++++---------
+ 7 files changed, 76 insertions(+), 24 deletions(-)

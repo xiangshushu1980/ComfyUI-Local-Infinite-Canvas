@@ -1,0 +1,179 @@
+{
+  "version": 4,
+  "sha256": "9ae560cefb2e92736ff70a48b28b91e296f117a879594f961a16bd1ccf80332d",
+  "bytes": 24679601,
+  "entries": [
+    {
+      "kind": "canvas",
+      "id": "war186-panorama-review-v1",
+      "title": "WAR-186 · 360°场景实验审阅 V1",
+      "nodes": 22,
+      "connections": 0,
+      "threads": 0
+    }
+  ],
+  "resources": [
+    {
+      "resource": {
+        "collection": "images",
+        "key": "image:war186-panorama-review-v1-original"
+      },
+      "mime": "image/png",
+      "bytes": 2057625,
+      "sha256": "566486317fa8a39e9ccea86dea9981f24cf6e3ed873ca6d071cb32f6892b5bf2"
+    },
+    {
+      "resource": {
+        "collection": "images",
+        "key": "image:war186-panorama-review-v1-projection"
+      },
+      "mime": "image/png",
+      "bytes": 194618,
+      "sha256": "d60c860f7fbd49164727d0aa8ae26e5616e268ac5973e7e6ab534fce99e8e9e2"
+    },
+    {
+      "resource": {
+        "collection": "images",
+        "key": "image:war186-panorama-review-v1-failed"
+      },
+      "mime": "image/png",
+      "bytes": 2458979,
+      "sha256": "8e7eaf46c0cb7f99b8a755551eb36159c1b16178afe6061ad8561aed288f98d0"
+    },
+    {
+      "resource": {
+        "collection": "images",
+        "key": "image:war186-panorama-review-v1-a0"
+      },
+      "mime": "image/png",
+      "bytes": 2744429,
+      "sha256": "9f5322f06b15516878266756a21adbb244520aa3c5c62b693f4c8dc59e19323c"
+    },
+    {
+      "resource": {
+        "collection": "images",
+        "key": "image:war186-panorama-review-v1-a0-views"
+      },
+      "mime": "image/jpeg",
+      "bytes": 51072,
+      "sha256": "6693003e54f4ebbb542ca58748917a3cd196f2beabf4e842e122df70be5c9fb9"
+    },
+    {
+      "resource": {
+        "collection": "images",
+        "key": "image:war186-panorama-review-v1-a1"
+      },
+      "mime": "image/png",
+      "bytes": 2906425,
+      "sha256": "0e30483e6f7ef36a35ddab0bde8d626046ca1f92e997b2d701dda777a61f5202"
+    },
+    {
+      "resource": {
+        "collection": "images",
+        "key": "image:war186-panorama-review-v1-a1-views"
+      },
+      "mime": "image/jpeg",
+      "bytes": 45421,
+      "sha256": "f637e1842201c08e34d17be81fa91b9dc4b5fad94fa6de5400a6678d08df8afd"
+    },
+    {
+      "resource": {
+        "collection": "images",
+        "key": "image:war186-panorama-review-v1-a2"
+      },
+      "mime": "image/png",
+      "bytes": 3358801,
+      "sha256": "29a0bd77c3c19b5ec5a36efce70836860483b836be653ee135fe24a13d59b5b4"
+    },
+    {
+      "resource": {
+        "collection": "images",
+        "key": "image:war186-panorama-review-v1-a2-views"
+      },
+      "mime": "image/jpeg",
+      "bytes": 65210,
+      "sha256": "97b93730ded5c0668f635b0ea7112ac1903ea101dd371e63a19f29eb734b33e5"
+    },
+    {
+      "resource": {
+        "collection": "images",
+        "key": "image:war186-panorama-review-v1-a3"
+      },
+      "mime": "image/png",
+      "bytes": 3314342,
+      "sha256": "927fdc875143ac6dc3a6a256c1309a271ac99e5c48fa4372c4d4cdcf0fc5fb7b"
+    },
+    {
+      "resource": {
+        "collection": "images",
+        "key": "image:war186-panorama-review-v1-a3-views"
+      },
+      "mime": "image/jpeg",
+      "bytes": 62108,
+      "sha256": "b231ec5080a4e523e0c381cd33c28847b91bce72565333c6fcc345f24dc40fff"
+    },
+    {
+      "resource": {
+        "collection": "images",
+        "key": "image:war186-panorama-review-v1-b0"
+      },
+      "mime": "image/png",
+      "bytes": 2401690,
+      "sha256": "c99e3261ca60e449c25ab25fcadf7ef59336422f0cd0e20f4c30b3cc189d0f61"
+    },
+    {
+      "resource": {
+        "collection": "images",
+        "key": "image:war186-panorama-review-v1-b0-views"
+      },
+      "mime": "image/jpeg",
+      "bytes": 89107,
+      "sha256": "b625e635988651817accbd51cb220bf5e98e4485cd07cf41c9817da2a434ab27"
+    },
+    {
+      "resource": {
+        "collection": "images",
+        "key": "image:war186-panorama-review-v1-b1"
+      },
+      "mime": "image/png",
+      "bytes": 2465332,
+      "sha256": "c1b11fabb2babfbe43ba65a1ed08f9e5ee64fe0b0acdfbf345ee63356b9146c8"
+    },
+    {
+      "resource": {
+        "collection": "images",
+        "key": "image:war186-panorama-review-v1-b0-table"
+      },
+      "mime": "image/png",
+      "bytes": 686430,
+      "sha256": "9718415ad823716c0fe827bac464def0e0b24ffc49bc4f8f90d8bd0ea134dc2c"
+    },
+    {
+      "resource": {
+        "collection": "images",
+        "key": "image:war186-panorama-review-v1-cutout"
+      },
+      "mime": "image/png",
+      "bytes": 876145,
+      "sha256": "eaf1ada7c1abb476d94aad93df1923b242478e1897ada33e62500c1a1feec887"
+    },
+    {
+      "resource": {
+        "collection": "images",
+        "key": "image:war186-panorama-review-v1-mask"
+      },
+      "mime": "image/png",
+      "bytes": 849556,
+      "sha256": "d70d97907f0c8795cf046dec79de98d01107287a105108b26c298da03624f5de"
+    },
+    {
+      "resource": {
+        "collection": "images",
+        "key": "image:war186-panorama-review-v1-erp-mask"
+      },
+      "mime": "image/png",
+      "bytes": 30498,
+      "sha256": "49090d864a3dde94e7266d5bc98580232c50c95aa0321deaa5adf1262ee08538"
+    }
+  ]
+}

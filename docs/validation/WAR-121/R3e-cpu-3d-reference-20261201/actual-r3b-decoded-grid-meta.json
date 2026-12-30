@@ -1,0 +1,12 @@
+{
+  "shape_zyx": [
+    20,
+    28,
+    28
+  ],
+  "occupied_voxels": 13894,
+  "total_voxels": 15680,
+  "nonempty_blocks": 233,
+  "decoded_sha256": "7e8b370e6cdba2dee64d6228ad6ceff6c97241a1f8eb82d27f3a77ed77259fd2",
+  "source_voxel_bin_sha256": "6a9b2c348a50eb34fa81c216b2549ab18078f7fdf3072ba3b51e18445ffe7c8d"
+}

@@ -1,0 +1,1252 @@
+{
+  "stage": "WAR126 R2f B/C real upstream segment-3gs lift plus unchanged R1d candidate association",
+  "nInputMasks": 35,
+  "groundTruthObjectIDs": null,
+  "validForNavigation": false,
+  "units": "unscaled Blender BU, not meters",
+  "bands": [
+    {
+      "depthBandBU": 0.2,
+      "nInputs": 35,
+      "nGroups": 17,
+      "multiView": 5,
+      "crossShot": 5,
+      "byLabel": {
+        "bamboo fence": 7,
+        "small stone bridge": 1,
+        "stone lantern": 3,
+        "traditional tiled roof": 6
+      },
+      "bridgeViews": [
+        6
+      ],
+      "lanternViews": [
+        6,
+        5,
+        1
+      ],
+      "fenceViews": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "roofViews": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "clusters": [
+        {
+          "id": "candidate-00",
+          "label": "bamboo fence",
+          "views": 3,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0001_bamboo-fence_b00",
+            "B_pull_f0144_bamboo-fence_b01",
+            "C_pan_f0072_bamboo-fence_b01"
+          ],
+          "medianXYZ_BU": [
+            -3.1691408157348633,
+            -1.310741901397705,
+            0.5633864402770996
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-01",
+          "label": "small stone bridge",
+          "views": 6,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0001_small-stone-bridge_b00",
+            "B_pull_f0072_small-stone-bridge_b00",
+            "B_pull_f0144_small-stone-bridge_b00",
+            "C_pan_f0001_small-stone-bridge_b00",
+            "C_pan_f0072_small-stone-bridge_b00",
+            "C_pan_f0144_small-stone-bridge_b00"
+          ],
+          "medianXYZ_BU": [
+            -1.865614794280163,
+            -0.3321026363042894,
+            -0.584081914785257
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-02",
+          "label": "stone lantern",
+          "views": 6,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0001_stone-lantern_b00",
+            "B_pull_f0072_stone-lantern_b00",
+            "B_pull_f0144_stone-lantern_b00",
+            "C_pan_f0001_stone-lantern_b00",
+            "C_pan_f0072_stone-lantern_b00",
+            "C_pan_f0144_stone-lantern_b00"
+          ],
+          "medianXYZ_BU": [
+            -2.261945577537451,
+            0.8355377435636138,
+            -0.364489887229703
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-03",
+          "label": "stone lantern",
+          "views": 1,
+          "shots": [
+            "B_pull"
+          ],
+          "members": [
+            "B_pull_f0001_stone-lantern_b01"
+          ],
+          "medianXYZ_BU": [
+            -1.1126645853872386,
+            1.9537336167251955,
+            -0.3479543711843808
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-04",
+          "label": "stone lantern",
+          "views": 5,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0001_stone-lantern_b02",
+            "B_pull_f0072_stone-lantern_b01",
+            "B_pull_f0144_stone-lantern_b01",
+            "C_pan_f0001_stone-lantern_b01",
+            "C_pan_f0144_stone-lantern_b01"
+          ],
+          "medianXYZ_BU": [
+            -1.9654285018123798,
+            0.3643084970116615,
+            -0.4257879363000393
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-05",
+          "label": "traditional tiled roof",
+          "views": 1,
+          "shots": [
+            "B_pull"
+          ],
+          "members": [
+            "B_pull_f0001_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_BU": [
+            -0.10866839438676834,
+            1.2902134656906128,
+            -0.49036312103271484
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-06",
+          "label": "traditional tiled roof",
+          "views": 3,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0001_traditional-tiled-roof_b01",
+            "B_pull_f0144_traditional-tiled-roof_b00",
+            "C_pan_f0001_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_BU": [
+            -3.137652665493535,
+            -1.6532184707118933,
+            0.5928092205207528
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-07",
+          "label": "bamboo fence",
+          "views": 1,
+          "shots": [
+            "B_pull"
+          ],
+          "members": [
+            "B_pull_f0072_bamboo-fence_b00"
+          ],
+          "medianXYZ_BU": [
+            -2.2649380415678024,
+            0.448310486972332,
+            0.32472531497478485
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-08",
+          "label": "traditional tiled roof",
+          "views": 1,
+          "shots": [
+            "B_pull"
+          ],
+          "members": [
+            "B_pull_f0072_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_BU": [
+            -3.4640567970852696,
+            -1.5303090123399612,
+            0.5345625848238987
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-09",
+          "label": "bamboo fence",
+          "views": 1,
+          "shots": [
+            "B_pull"
+          ],
+          "members": [
+            "B_pull_f0144_bamboo-fence_b00"
+          ],
+          "medianXYZ_BU": [
+            -2.4720092128600752,
+            1.4273232559614544,
+            -0.053807424955101456
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-10",
+          "label": "bamboo fence",
+          "views": 1,
+          "shots": [
+            "C_pan"
+          ],
+          "members": [
+            "C_pan_f0001_bamboo-fence_b00"
+          ],
+          "medianXYZ_BU": [
+            -1.8155324158757102,
+            2.0836645822261435,
+            0.022901681122274274
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-11",
+          "label": "bamboo fence",
+          "views": 1,
+          "shots": [
+            "C_pan"
+          ],
+          "members": [
+            "C_pan_f0001_bamboo-fence_b01"
+          ],
+          "medianXYZ_BU": [
+            -1.5784462605203902,
+            1.305634685925075,
+            0.08042640345437187
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-12",
+          "label": "bamboo fence",
+          "views": 1,
+          "shots": [
+            "C_pan"
+          ],
+          "members": [
+            "C_pan_f0072_bamboo-fence_b00"
+          ],
+          "medianXYZ_BU": [
+            0.72576402425766,
+            1.4340894937515258,
+            -0.27892996072769166
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-13",
+          "label": "traditional tiled roof",
+          "views": 1,
+          "shots": [
+            "C_pan"
+          ],
+          "members": [
+            "C_pan_f0072_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_BU": [
+            -3.3172099765004783,
+            -1.5862219747284363,
+            0.5847564430200848
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-14",
+          "label": "bamboo fence",
+          "views": 1,
+          "shots": [
+            "C_pan"
+          ],
+          "members": [
+            "C_pan_f0144_bamboo-fence_b00"
+          ],
+          "medianXYZ_BU": [
+            -3.1991217136383057,
+            -1.2660034894943237,
+            0.1763022541999817
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-15",
+          "label": "traditional tiled roof",
+          "views": 1,
+          "shots": [
+            "C_pan"
+          ],
+          "members": [
+            "C_pan_f0144_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_BU": [
+            -3.776128691016582,
+            -1.3648791234744222,
+            0.5581272752596098
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-16",
+          "label": "traditional tiled roof",
+          "views": 1,
+          "shots": [
+            "C_pan"
+          ],
+          "members": [
+            "C_pan_f0144_traditional-tiled-roof_b01"
+          ],
+          "medianXYZ_BU": [
+            -3.6065380230545996,
+            -1.3875330537557602,
+            0.5956600095145405
+          ],
+          "physicalObjectVerified": false
+        }
+      ]
+    },
+    {
+      "depthBandBU": 0.4,
+      "nInputs": 35,
+      "nGroups": 16,
+      "multiView": 6,
+      "crossShot": 6,
+      "byLabel": {
+        "bamboo fence": 8,
+        "small stone bridge": 1,
+        "stone lantern": 3,
+        "traditional tiled roof": 4
+      },
+      "bridgeViews": [
+        6
+      ],
+      "lanternViews": [
+        6,
+        5,
+        1
+      ],
+      "fenceViews": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "roofViews": [
+        4,
+        2,
+        1,
+        1
+      ],
+      "clusters": [
+        {
+          "id": "candidate-00",
+          "label": "bamboo fence",
+          "views": 1,
+          "shots": [
+            "B_pull"
+          ],
+          "members": [
+            "B_pull_f0001_bamboo-fence_b00"
+          ],
+          "medianXYZ_BU": [
+            -3.1951760053634644,
+            -1.231896996498108,
+            0.39557018876075745
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-01",
+          "label": "small stone bridge",
+          "views": 6,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0001_small-stone-bridge_b00",
+            "B_pull_f0072_small-stone-bridge_b00",
+            "B_pull_f0144_small-stone-bridge_b00",
+            "C_pan_f0001_small-stone-bridge_b00",
+            "C_pan_f0072_small-stone-bridge_b00",
+            "C_pan_f0144_small-stone-bridge_b00"
+          ],
+          "medianXYZ_BU": [
+            -1.9176956015067976,
+            -0.2545634471959951,
+            -0.5812772565491087
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-02",
+          "label": "stone lantern",
+          "views": 6,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0001_stone-lantern_b00",
+            "B_pull_f0072_stone-lantern_b00",
+            "B_pull_f0144_stone-lantern_b00",
+            "C_pan_f0001_stone-lantern_b00",
+            "C_pan_f0072_stone-lantern_b00",
+            "C_pan_f0144_stone-lantern_b00"
+          ],
+          "medianXYZ_BU": [
+            -2.267571076640988,
+            0.8377725681179151,
+            -0.36602670393684716
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-03",
+          "label": "stone lantern",
+          "views": 1,
+          "shots": [
+            "B_pull"
+          ],
+          "members": [
+            "B_pull_f0001_stone-lantern_b01"
+          ],
+          "medianXYZ_BU": [
+            -1.1262745729742203,
+            1.9713830890502522,
+            -0.34843797670966165
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-04",
+          "label": "stone lantern",
+          "views": 5,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0001_stone-lantern_b02",
+            "B_pull_f0072_stone-lantern_b01",
+            "B_pull_f0144_stone-lantern_b01",
+            "C_pan_f0001_stone-lantern_b01",
+            "C_pan_f0144_stone-lantern_b01"
+          ],
+          "medianXYZ_BU": [
+            -1.972354696698166,
+            0.3685761199613507,
+            -0.43175093901272005
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-05",
+          "label": "traditional tiled roof",
+          "views": 1,
+          "shots": [
+            "B_pull"
+          ],
+          "members": [
+            "B_pull_f0001_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_BU": [
+            -1.2071953910318287,
+            0.4911889813163064,
+            -0.42462610656564886
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-06",
+          "label": "traditional tiled roof",
+          "views": 4,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0001_traditional-tiled-roof_b01",
+            "B_pull_f0144_traditional-tiled-roof_b00",
+            "C_pan_f0001_traditional-tiled-roof_b00",
+            "C_pan_f0072_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_BU": [
+            -3.191381663381258,
+            -1.6192083325345035,
+            0.5880993956111007
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-07",
+          "label": "bamboo fence",
+          "views": 2,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0072_bamboo-fence_b00",
+            "C_pan_f0144_bamboo-fence_b00"
+          ],
+          "medianXYZ_BU": [
+            -2.3063774375732127,
+            0.5137968789614163,
+            0.23615632692208657
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-08",
+          "label": "traditional tiled roof",
+          "views": 2,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0072_traditional-tiled-roof_b00",
+            "C_pan_f0144_traditional-tiled-roof_b01"
+          ],
+          "medianXYZ_BU": [
+            -3.5834087678008366,
+            -1.435745067255247,
+            0.5628196009798607
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-09",
+          "label": "bamboo fence",
+          "views": 1,
+          "shots": [
+            "B_pull"
+          ],
+          "members": [
+            "B_pull_f0144_bamboo-fence_b00"
+          ],
+          "medianXYZ_BU": [
+            -2.5977480339060834,
+            1.2821178400044944,
+            -0.031670233173000044
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-10",
+          "label": "bamboo fence",
+          "views": 1,
+          "shots": [
+            "B_pull"
+          ],
+          "members": [
+            "B_pull_f0144_bamboo-fence_b01"
+          ],
+          "medianXYZ_BU": [
+            -2.499835741519928,
+            0.07381247878074645,
+            0.33696835935115815
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-11",
+          "label": "bamboo fence",
+          "views": 1,
+          "shots": [
+            "C_pan"
+          ],
+          "members": [
+            "C_pan_f0001_bamboo-fence_b00"
+          ],
+          "medianXYZ_BU": [
+            -2.078567736036359,
+            1.8305132944807394,
+            -0.03193972378782136
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-12",
+          "label": "bamboo fence",
+          "views": 1,
+          "shots": [
+            "C_pan"
+          ],
+          "members": [
+            "C_pan_f0001_bamboo-fence_b01"
+          ],
+          "medianXYZ_BU": [
+            -1.7615770215683795,
+            1.3731485871558493,
+            0.04400048293965928
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-13",
+          "label": "bamboo fence",
+          "views": 1,
+          "shots": [
+            "C_pan"
+          ],
+          "members": [
+            "C_pan_f0072_bamboo-fence_b00"
+          ],
+          "medianXYZ_BU": [
+            0.6849590052257885,
+            1.4706355116584084,
+            -0.27962442419745703
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-14",
+          "label": "bamboo fence",
+          "views": 1,
+          "shots": [
+            "C_pan"
+          ],
+          "members": [
+            "C_pan_f0072_bamboo-fence_b01"
+          ],
+          "medianXYZ_BU": [
+            -2.7226541519165037,
+            -0.3232420086860657,
+            0.3440039873123169
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-15",
+          "label": "traditional tiled roof",
+          "views": 1,
+          "shots": [
+            "C_pan"
+          ],
+          "members": [
+            "C_pan_f0144_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_BU": [
+            -3.831131677840643,
+            -1.3318943823305305,
+            0.5701775599612994
+          ],
+          "physicalObjectVerified": false
+        }
+      ]
+    },
+    {
+      "depthBandBU": 0.8,
+      "nInputs": 35,
+      "nGroups": 13,
+      "multiView": 7,
+      "crossShot": 7,
+      "byLabel": {
+        "bamboo fence": 4,
+        "small stone bridge": 1,
+        "stone lantern": 3,
+        "traditional tiled roof": 5
+      },
+      "bridgeViews": [
+        6
+      ],
+      "lanternViews": [
+        6,
+        5,
+        1
+      ],
+      "fenceViews": [
+        5,
+        2,
+        1,
+        1
+      ],
+      "roofViews": [
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "clusters": [
+        {
+          "id": "candidate-00",
+          "label": "bamboo fence",
+          "views": 1,
+          "shots": [
+            "B_pull"
+          ],
+          "members": [
+            "B_pull_f0001_bamboo-fence_b00"
+          ],
+          "medianXYZ_BU": [
+            -2.1485676566759744,
+            0.7947250405947367,
+            0.12677869200706482
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-01",
+          "label": "small stone bridge",
+          "views": 6,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0001_small-stone-bridge_b00",
+            "B_pull_f0072_small-stone-bridge_b00",
+            "B_pull_f0144_small-stone-bridge_b00",
+            "C_pan_f0001_small-stone-bridge_b00",
+            "C_pan_f0072_small-stone-bridge_b00",
+            "C_pan_f0144_small-stone-bridge_b00"
+          ],
+          "medianXYZ_BU": [
+            -1.96576923405922,
+            -0.23222761991005664,
+            -0.5873286046103703
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-02",
+          "label": "stone lantern",
+          "views": 6,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0001_stone-lantern_b00",
+            "B_pull_f0072_stone-lantern_b00",
+            "B_pull_f0144_stone-lantern_b00",
+            "C_pan_f0001_stone-lantern_b00",
+            "C_pan_f0072_stone-lantern_b00",
+            "C_pan_f0144_stone-lantern_b00"
+          ],
+          "medianXYZ_BU": [
+            -2.3055268344193562,
+            0.8615142206400899,
+            -0.36962399739988394
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-03",
+          "label": "stone lantern",
+          "views": 1,
+          "shots": [
+            "B_pull"
+          ],
+          "members": [
+            "B_pull_f0001_stone-lantern_b01"
+          ],
+          "medianXYZ_BU": [
+            -1.1435122017872363,
+            1.9886975617038278,
+            -0.35652227793122293
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-04",
+          "label": "stone lantern",
+          "views": 5,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0001_stone-lantern_b02",
+            "B_pull_f0072_stone-lantern_b01",
+            "B_pull_f0144_stone-lantern_b01",
+            "C_pan_f0001_stone-lantern_b01",
+            "C_pan_f0144_stone-lantern_b01"
+          ],
+          "medianXYZ_BU": [
+            -2.0179955369574323,
+            0.39307227762388325,
+            -0.446285013920661
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-05",
+          "label": "traditional tiled roof",
+          "views": 1,
+          "shots": [
+            "B_pull"
+          ],
+          "members": [
+            "B_pull_f0001_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_BU": [
+            -1.7934330035791253,
+            0.043980226372227524,
+            -0.18198935010216452
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-06",
+          "label": "traditional tiled roof",
+          "views": 1,
+          "shots": [
+            "B_pull"
+          ],
+          "members": [
+            "B_pull_f0001_traditional-tiled-roof_b01"
+          ],
+          "medianXYZ_BU": [
+            -3.125379618476419,
+            -0.8149824801613302,
+            0.5186159898253048
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-07",
+          "label": "bamboo fence",
+          "views": 5,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0072_bamboo-fence_b00",
+            "B_pull_f0144_bamboo-fence_b01",
+            "C_pan_f0001_bamboo-fence_b01",
+            "C_pan_f0072_bamboo-fence_b01",
+            "C_pan_f0144_bamboo-fence_b00"
+          ],
+          "medianXYZ_BU": [
+            -1.5954863355969482,
+            2.0796436320406935,
+            -0.00682673221284693
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-08",
+          "label": "traditional tiled roof",
+          "views": 2,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0072_traditional-tiled-roof_b00",
+            "C_pan_f0144_traditional-tiled-roof_b01"
+          ],
+          "medianXYZ_BU": [
+            -3.673360483111369,
+            -1.3954199372028508,
+            0.573575704367204
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-09",
+          "label": "bamboo fence",
+          "views": 2,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0144_bamboo-fence_b00",
+            "C_pan_f0001_bamboo-fence_b00"
+          ],
+          "medianXYZ_BU": [
+            -2.5686224865380245,
+            1.3000021950325418,
+            -0.03460746510770592
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-10",
+          "label": "traditional tiled roof",
+          "views": 3,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0144_traditional-tiled-roof_b00",
+            "C_pan_f0001_traditional-tiled-roof_b00",
+            "C_pan_f0072_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_BU": [
+            -3.303115831366377,
+            -1.616498761254795,
+            0.6055651232254031
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-11",
+          "label": "bamboo fence",
+          "views": 1,
+          "shots": [
+            "C_pan"
+          ],
+          "members": [
+            "C_pan_f0072_bamboo-fence_b00"
+          ],
+          "medianXYZ_BU": [
+            0.5634110963179005,
+            1.5392498307757907,
+            -0.3207326266500685
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-12",
+          "label": "traditional tiled roof",
+          "views": 1,
+          "shots": [
+            "C_pan"
+          ],
+          "members": [
+            "C_pan_f0144_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_BU": [
+            -3.7123869943585217,
+            -1.0876523119559345,
+            0.560360638777359
+          ],
+          "physicalObjectVerified": false
+        }
+      ]
+    },
+    {
+      "depthBandBU": 1.6,
+      "nInputs": 35,
+      "nGroups": 12,
+      "multiView": 7,
+      "crossShot": 7,
+      "byLabel": {
+        "bamboo fence": 3,
+        "small stone bridge": 1,
+        "stone lantern": 3,
+        "traditional tiled roof": 5
+      },
+      "bridgeViews": [
+        6
+      ],
+      "lanternViews": [
+        6,
+        5,
+        1
+      ],
+      "fenceViews": [
+        4,
+        4,
+        1
+      ],
+      "roofViews": [
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "clusters": [
+        {
+          "id": "candidate-00",
+          "label": "bamboo fence",
+          "views": 4,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0001_bamboo-fence_b00",
+            "B_pull_f0072_bamboo-fence_b00",
+            "B_pull_f0144_bamboo-fence_b00",
+            "C_pan_f0001_bamboo-fence_b00"
+          ],
+          "medianXYZ_BU": [
+            -2.586994371365773,
+            1.2767005720035736,
+            -0.04645711107216149
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-01",
+          "label": "small stone bridge",
+          "views": 6,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0001_small-stone-bridge_b00",
+            "B_pull_f0072_small-stone-bridge_b00",
+            "B_pull_f0144_small-stone-bridge_b00",
+            "C_pan_f0001_small-stone-bridge_b00",
+            "C_pan_f0072_small-stone-bridge_b00",
+            "C_pan_f0144_small-stone-bridge_b00"
+          ],
+          "medianXYZ_BU": [
+            -1.9662831235501335,
+            -0.231950645705692,
+            -0.5873799495742877
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-02",
+          "label": "stone lantern",
+          "views": 6,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0001_stone-lantern_b00",
+            "B_pull_f0072_stone-lantern_b00",
+            "B_pull_f0144_stone-lantern_b00",
+            "C_pan_f0001_stone-lantern_b00",
+            "C_pan_f0072_stone-lantern_b00",
+            "C_pan_f0144_stone-lantern_b00"
+          ],
+          "medianXYZ_BU": [
+            -2.3055268344193562,
+            0.8615142206400899,
+            -0.36962399739988394
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-03",
+          "label": "stone lantern",
+          "views": 1,
+          "shots": [
+            "B_pull"
+          ],
+          "members": [
+            "B_pull_f0001_stone-lantern_b01"
+          ],
+          "medianXYZ_BU": [
+            -1.1435122017872363,
+            1.9886975617038278,
+            -0.35652227793122293
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-04",
+          "label": "stone lantern",
+          "views": 5,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0001_stone-lantern_b02",
+            "B_pull_f0072_stone-lantern_b01",
+            "B_pull_f0144_stone-lantern_b01",
+            "C_pan_f0001_stone-lantern_b01",
+            "C_pan_f0144_stone-lantern_b01"
+          ],
+          "medianXYZ_BU": [
+            -2.0179955369574323,
+            0.39307227762388325,
+            -0.446285013920661
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-05",
+          "label": "traditional tiled roof",
+          "views": 1,
+          "shots": [
+            "B_pull"
+          ],
+          "members": [
+            "B_pull_f0001_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_BU": [
+            -1.7467613628364922,
+            1.9698916273063354,
+            0.10591009522185606
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-06",
+          "label": "traditional tiled roof",
+          "views": 1,
+          "shots": [
+            "B_pull"
+          ],
+          "members": [
+            "B_pull_f0001_traditional-tiled-roof_b01"
+          ],
+          "medianXYZ_BU": [
+            -2.3256249780413625,
+            1.5338280243949252,
+            -0.004501112181162957
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-07",
+          "label": "traditional tiled roof",
+          "views": 2,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0072_traditional-tiled-roof_b00",
+            "C_pan_f0144_traditional-tiled-roof_b01"
+          ],
+          "medianXYZ_BU": [
+            -3.918880395399372,
+            -1.317934048985966,
+            0.5555848501068645
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-08",
+          "label": "bamboo fence",
+          "views": 4,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0144_bamboo-fence_b01",
+            "C_pan_f0001_bamboo-fence_b01",
+            "C_pan_f0072_bamboo-fence_b01",
+            "C_pan_f0144_bamboo-fence_b00"
+          ],
+          "medianXYZ_BU": [
+            -2.6070633309369557,
+            1.2624195851541749,
+            -0.043855116622090476
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-09",
+          "label": "traditional tiled roof",
+          "views": 3,
+          "shots": [
+            "B_pull",
+            "C_pan"
+          ],
+          "members": [
+            "B_pull_f0144_traditional-tiled-roof_b00",
+            "C_pan_f0001_traditional-tiled-roof_b00",
+            "C_pan_f0072_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_BU": [
+            -3.5257754515177684,
+            -1.5239387041113925,
+            0.6054071024904666
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-10",
+          "label": "bamboo fence",
+          "views": 1,
+          "shots": [
+            "C_pan"
+          ],
+          "members": [
+            "C_pan_f0072_bamboo-fence_b00"
+          ],
+          "medianXYZ_BU": [
+            -0.02861379301649029,
+            1.826621035398063,
+            -0.38801680884118805
+          ],
+          "physicalObjectVerified": false
+        },
+        {
+          "id": "candidate-11",
+          "label": "traditional tiled roof",
+          "views": 1,
+          "shots": [
+            "C_pan"
+          ],
+          "members": [
+            "C_pan_f0144_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_BU": [
+            -3.8947883395057654,
+            -1.1117819310513166,
+            0.5467599529365841
+          ],
+          "physicalObjectVerified": false
+        }
+      ]
+    }
+  ]
+}

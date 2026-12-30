@@ -1,0 +1,6 @@
+codex-cli 0.175.0
+requested_model=gpt-6-astra
+reasoning_effort=high
+sandbox=read-only
+ephemeral=true
+ignore-user-config=true

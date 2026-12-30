@@ -1,0 +1,25 @@
+{
+  "id": "WAR-154",
+  "status": "Done",
+  "updatedAt": "2026-11-26T04:35:19.295Z",
+  "relations": {
+    "blocks": [],
+    "blockedBy": [],
+    "relatedTo": [
+      {
+        "id": "WAR-152",
+        "title": "Project Docs｜文档检索与治理工具开源选型预研"
+      },
+      {
+        "id": "WAR-153",
+        "title": "Project Docs｜统一知识协作规范与 Skill 触发机制"
+      },
+      {
+        "id": "WAR-156",
+        "title": "Project Docs｜通用文档治理与增量维护能力建设（G0–G6）"
+      }
+    ],
+    "duplicateOf": null
+  },
+  "parentId": null
+}

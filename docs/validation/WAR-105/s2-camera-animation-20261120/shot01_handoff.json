@@ -1,0 +1,120 @@
+{
+  "schema": "canvas-lab-shot-camera-candidate-v0",
+  "shotId": "WAR105_S2_SHOT01_YARD_PUSH",
+  "sceneAssetId": "GS-HUNYUAN-YARD-CANDIDATE-001",
+  "cameraObject": "SHOT01_CAMERA_ANIMATED",
+  "lookAtObject": "SHOT01_LOOK_AT_ANIMATED",
+  "cameraType": "Perspective",
+  "sensorWidthMm": 36,
+  "focalLengthMm": 28,
+  "moveType": "Slow dolly forward with subtle reframing; 3 Blender location keyframes and 3 target keyframes",
+  "timeline": {
+    "fps": 24,
+    "frameStart": 1,
+    "frameEnd": 168,
+    "durationSec": 7.0,
+    "timecodes": [
+      0,
+      3.458333,
+      6.958333
+    ]
+  },
+  "keyframes": {
+    "1": {
+      "camera": [
+        2.05,
+        -2.05,
+        1.72
+      ],
+      "target": [
+        -3.05,
+        1.45,
+        0.15
+      ]
+    },
+    "84": {
+      "camera": [
+        1.65,
+        -1.88,
+        1.68
+      ],
+      "target": [
+        -2.95,
+        1.45,
+        0.11
+      ]
+    },
+    "168": {
+      "camera": [
+        1.25,
+        -1.73,
+        1.62
+      ],
+      "target": [
+        -2.85,
+        1.45,
+        0.1
+      ]
+    }
+  },
+  "animationBlend": {
+    "path": "/mnt/i/BlenderAssets/Incoming/WAR105-s2-camera-animation-20261120/WAR105_S2_shot01_animated_camera.blend",
+    "bytes": 92312302,
+    "sha256": "84be3f3248e902daae97990c81bec71d42ce7a9d433e8df23426504d89f5b5b3"
+  },
+  "cleanPlateVideo": {
+    "path": "/mnt/i/BlenderAssets/Incoming/WAR105-s2-camera-animation-20261120/WAR105_S2_shot01_yard_push_7s.mp4",
+    "bytes": 5782539,
+    "sha256": "e5c1108c5e9465a5da93ec22edcb92d3f3cf94d38d0705874223e9aa8d214547",
+    "resolution": [
+      960,
+      540
+    ],
+    "codec": "H.264",
+    "fps": 24,
+    "frames": 168
+  },
+  "canvasVideoPreview": {
+    "path": "/mnt/i/BlenderAssets/Incoming/WAR105-s2-camera-animation-20261120/WAR105_S2_shot01_canvas_preview_800x450.mp4",
+    "bytes": 492900,
+    "sha256": "5dd84f704fcbd28365430425712378df9e67b61c5a4660f450634ac4eebcfd7f",
+    "resolution": [
+      800,
+      450
+    ]
+  },
+  "highResKeyframes": {
+    "start": {
+      "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s2-camera-animation-20261120/shot01_start_1536x864.png",
+      "sha256": "ebe7d0b808cb25e0d61d640a1bb692c32e16afb26c7212b57791c360f6122b4d"
+    },
+    "middle": {
+      "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s2-camera-animation-20261120/shot01_middle_1536x864.png",
+      "sha256": "9308f4511a1ccbfb86138cae2a7560c51b7bb5b4ef0b79475fe94fd369be67d0"
+    },
+    "end": {
+      "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s2-camera-animation-20261120/shot01_end_1536x864.png",
+      "sha256": "d80f0bc5e36f7c7232a0e9479645f4e6c947af99de4064344ca31c6005d9fb01"
+    }
+  },
+  "fullCameraTrajectory": "camera_trajectory.json",
+  "referencesForFutureVideo": [
+    "start 1536x864",
+    "middle 1536x864",
+    "end 1536x864",
+    "7s clean plate MP4 as motion example"
+  ],
+  "actorProxyHiddenInCleanPlate": true,
+  "constraints": {
+    "cameraMeshCollision": "not checked, rough safe view only",
+    "scenesplatOcclusion": "not ground-truth tested",
+    "h3FidelityToCamera": "NOT_TESTED",
+    "commercialLicense": "UNKNOWN"
+  },
+  "provenance": {
+    "buildScript": "render_camera_shot.py",
+    "reopenScript": "reopen_keyframes.py",
+    "renderLog": "render_camera.log",
+    "audit": "motion_audit.json"
+  }
+}

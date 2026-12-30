@@ -1,0 +1,151 @@
+{
+  "stage": "R2f sparse human RGB pixel-region validation",
+  "labelingScope": "8 category/frame samples from 2 frames; multiple candidates scored without winner selection",
+  "metricNotFullMaskIoU": true,
+  "unlabeledPixelsIgnored": true,
+  "results": [
+    {
+      "observationId": "B_pull_f0001_bamboo-fence_b00",
+      "tp": 5196,
+      "fn": 95,
+      "fp": 0,
+      "tn": 4371,
+      "precision": 1.0,
+      "recall": 0.982044982044982,
+      "sampledRegionIoU": 0.982044982044982,
+      "modelPredictedIoU": 0.8862336874008179
+    },
+    {
+      "observationId": "B_pull_f0001_traditional-tiled-roof_b00",
+      "tp": 2,
+      "fn": 1045,
+      "fp": 2952,
+      "tn": 1665,
+      "precision": 0.0006770480704129993,
+      "recall": 0.0019102196752626551,
+      "sampledRegionIoU": 0.0005001250312578145,
+      "modelPredictedIoU": 0.6170871257781982
+    },
+    {
+      "observationId": "B_pull_f0001_traditional-tiled-roof_b01",
+      "tp": 26,
+      "fn": 1021,
+      "fp": 2977,
+      "tn": 1640,
+      "precision": 0.008658008658008658,
+      "recall": 0.024832855778414518,
+      "sampledRegionIoU": 0.0064612326043737576,
+      "modelPredictedIoU": 0.8477148413658142
+    },
+    {
+      "observationId": "B_pull_f0001_stone-lantern_b00",
+      "tp": 416,
+      "fn": 13,
+      "fp": 0,
+      "tn": 864,
+      "precision": 1.0,
+      "recall": 0.9696969696969697,
+      "sampledRegionIoU": 0.9696969696969697,
+      "modelPredictedIoU": 0.9260091185569763
+    },
+    {
+      "observationId": "B_pull_f0001_stone-lantern_b01",
+      "tp": 0,
+      "fn": 429,
+      "fp": 0,
+      "tn": 864,
+      "precision": null,
+      "recall": 0.0,
+      "sampledRegionIoU": 0.0,
+      "modelPredictedIoU": 0.9159488081932068
+    },
+    {
+      "observationId": "B_pull_f0001_stone-lantern_b02",
+      "tp": 0,
+      "fn": 429,
+      "fp": 0,
+      "tn": 864,
+      "precision": null,
+      "recall": 0.0,
+      "sampledRegionIoU": 0.0,
+      "modelPredictedIoU": 0.9340322613716125
+    },
+    {
+      "observationId": "B_pull_f0001_small-stone-bridge_b00",
+      "tp": 487,
+      "fn": 436,
+      "fp": 852,
+      "tn": 1399,
+      "precision": 0.3637042569081404,
+      "recall": 0.5276273022751896,
+      "sampledRegionIoU": 0.27436619718309857,
+      "modelPredictedIoU": 0.8862558007240295
+    },
+    {
+      "observationId": "C_pan_f0144_bamboo-fence_b00",
+      "tp": 5196,
+      "fn": 148,
+      "fp": 0,
+      "tn": 2673,
+      "precision": 1.0,
+      "recall": 0.9723053892215568,
+      "sampledRegionIoU": 0.9723053892215568,
+      "modelPredictedIoU": 0.8967728614807129
+    },
+    {
+      "observationId": "C_pan_f0144_traditional-tiled-roof_b00",
+      "tp": 1298,
+      "fn": 0,
+      "fp": 0,
+      "tn": 5293,
+      "precision": 1.0,
+      "recall": 1.0,
+      "sampledRegionIoU": 1.0,
+      "modelPredictedIoU": 0.8002102375030518
+    },
+    {
+      "observationId": "C_pan_f0144_traditional-tiled-roof_b01",
+      "tp": 1298,
+      "fn": 0,
+      "fp": 0,
+      "tn": 5293,
+      "precision": 1.0,
+      "recall": 1.0,
+      "sampledRegionIoU": 1.0,
+      "modelPredictedIoU": 0.967298150062561
+    },
+    {
+      "observationId": "C_pan_f0144_stone-lantern_b00",
+      "tp": 545,
+      "fn": 6,
+      "fp": 0,
+      "tn": 1071,
+      "precision": 1.0,
+      "recall": 0.9891107078039928,
+      "sampledRegionIoU": 0.9891107078039928,
+      "modelPredictedIoU": 0.9138540625572205
+    },
+    {
+      "observationId": "C_pan_f0144_stone-lantern_b01",
+      "tp": 0,
+      "fn": 551,
+      "fp": 0,
+      "tn": 1071,
+      "precision": null,
+      "recall": 0.0,
+      "sampledRegionIoU": 0.0,
+      "modelPredictedIoU": 0.9189292192459106
+    },
+    {
+      "observationId": "C_pan_f0144_small-stone-bridge_b00",
+      "tp": 727,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1753,
+      "precision": 1.0,
+      "recall": 1.0,
+      "sampledRegionIoU": 1.0,
+      "modelPredictedIoU": 0.873050332069397
+    }
+  ]
+}

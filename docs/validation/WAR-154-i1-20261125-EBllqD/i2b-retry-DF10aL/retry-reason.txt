@@ -1,0 +1,1 @@
+Original startup blocked reading open DCR stdin; zero events, clean frozen tree, terminated PID 118186. Restart with stdin /dev/null. Original logs retained at /home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2b-p6hSAw.

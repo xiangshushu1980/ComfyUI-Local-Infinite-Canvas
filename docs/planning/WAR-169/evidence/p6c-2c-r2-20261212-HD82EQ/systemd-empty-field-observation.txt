@@ -1,0 +1,22 @@
+systemctl version
+systemd 255 (255.4-1ubuntu8.18)
+Default explicit properties
+MainPID=0
+ControlGroup=
+KillMode=control-group
+TriggeredBy=
+LoadState=not-found
+ActiveState=inactive
+SubState=dead
+NeedDaemonReload=no
+InvocationID=
+Same with --all
+MainPID=0
+ControlGroup=
+KillMode=control-group
+TriggeredBy=
+LoadState=not-found
+ActiveState=inactive
+SubState=dead
+NeedDaemonReload=no
+InvocationID=

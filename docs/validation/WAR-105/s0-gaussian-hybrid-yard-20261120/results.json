@@ -1,0 +1,170 @@
+{
+  "version": "5.3.0",
+  "start": 1795185961.1171842,
+  "steps": [
+    {
+      "image": "A_base.png",
+      "actor": null,
+      "gs": true,
+      "proxy": false,
+      "render_sec": 2.647,
+      "bytes": 1150174
+    },
+    {
+      "image": "A_front_GS.png",
+      "actor": "front",
+      "gs": true,
+      "proxy": false,
+      "render_sec": 0.832,
+      "bytes": 1128324
+    },
+    {
+      "image": "A_front_solo.png",
+      "actor": "front",
+      "gs": false,
+      "proxy": false,
+      "render_sec": 0.181,
+      "bytes": 252116
+    },
+    {
+      "image": "A_middle_GS.png",
+      "actor": "middle",
+      "gs": true,
+      "proxy": false,
+      "render_sec": 0.562,
+      "bytes": 1130368
+    },
+    {
+      "image": "A_middle_solo.png",
+      "actor": "middle",
+      "gs": false,
+      "proxy": false,
+      "render_sec": 0.137,
+      "bytes": 266017
+    },
+    {
+      "image": "A_back_GS.png",
+      "actor": "back",
+      "gs": true,
+      "proxy": false,
+      "render_sec": 0.529,
+      "bytes": 1148124
+    },
+    {
+      "image": "A_back_solo.png",
+      "actor": "back",
+      "gs": false,
+      "proxy": false,
+      "render_sec": 0.135,
+      "bytes": 251444
+    },
+    {
+      "image": "B_base.png",
+      "actor": null,
+      "gs": true,
+      "proxy": false,
+      "render_sec": 0.514,
+      "bytes": 1105148
+    },
+    {
+      "image": "B_middle_GS.png",
+      "actor": "middle",
+      "gs": true,
+      "proxy": false,
+      "render_sec": 0.501,
+      "bytes": 1093594
+    },
+    {
+      "image": "C_base.png",
+      "actor": null,
+      "gs": true,
+      "proxy": false,
+      "render_sec": 0.478,
+      "bytes": 1136190
+    },
+    {
+      "image": "C_middle_GS.png",
+      "actor": "middle",
+      "gs": true,
+      "proxy": false,
+      "render_sec": 0.501,
+      "bytes": 1098351
+    },
+    {
+      "image": "A_middle_proxy_debug.png",
+      "actor": "middle",
+      "gs": true,
+      "proxy": true,
+      "render_sec": 0.511,
+      "bytes": 1129794
+    }
+  ],
+  "cameras": {
+    "A": {
+      "position": [
+        2,
+        -2,
+        1.65
+      ],
+      "target": [
+        -3,
+        1.5,
+        0
+      ],
+      "lens": 28
+    },
+    "B": {
+      "position": [
+        2.5,
+        -2.8,
+        1.8
+      ],
+      "target": [
+        -3,
+        1.5,
+        0
+      ],
+      "lens": 26
+    },
+    "C": {
+      "position": [
+        0.6,
+        -1.2,
+        1.55
+      ],
+      "target": [
+        -2.7,
+        1.45,
+        0.0
+      ],
+      "lens": 27
+    }
+  },
+  "assumptions": {
+    "human_height_units": 1.73,
+    "actor_foot_points": {
+      "front": [
+        0.9,
+        -1.3,
+        -0.68
+      ],
+      "middle": [
+        -0.8,
+        -0.25,
+        -0.72
+      ],
+      "back": [
+        -2.5,
+        0.8,
+        -0.4
+      ]
+    },
+    "walkway_proxy": "box at (-0.8,-0.3,-0.79) size 3.4x2.8; unvalidated XY coverage and not a collision surface",
+    "coordinate_system": "source PLY/Blender local coordinates; no calibrated world meters",
+    "claim": "Visual occlusion experiment only, not correct support/collision"
+  },
+  "input_cloud_name": "scene",
+  "gaussians": 1801850,
+  "saved_blend": "I:\\BlenderAssets\\Incoming\\WAR105-gaussian-hybrid-yard-20261120\\WAR105_S0_GS_actor_proxy.blend",
+  "status": "RENDER_PASS"
+}

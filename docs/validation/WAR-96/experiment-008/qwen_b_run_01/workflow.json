@@ -1,0 +1,128 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "device": "default",
+      "type": "qwen_image"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "QwenImage21Cache",
+    "inputs": {
+      "device": "auto",
+      "dtype": "default",
+      "model": [
+        "1",
+        0
+      ]
+    }
+  },
+  "5": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "images.image_1": [
+        "ref_0",
+        0
+      ],
+      "images.image_2": [
+        "ref_1",
+        0
+      ],
+      "negative_prompt": "duplicate doors, back-wall door, doorway behind desk, same-wall table and door, second table, extra keys, no visible key, missing key, people, mannequin, character, prop crowding, cluttered entry, impossible scale, stylized 3D blocks, CAD, grey boxes, white model, flat-shaded surfaces, blueprints, labels, arrows, annotations, text, floor plan, bird's eye, split screen, collage, floating objects, fisheye, watermark",
+      "prompt": "ONE single realistic cinematic interior photograph, empty contemporary SMALL MEETING ROOM, NO PEOPLE. Camera at southwest corner eye height 1.6 m looking northeast, showing NORTH/back wall and EAST/right wall in a believable 16:9 wide-angle human-eye view. The room has ONE centrally positioned rectangular long conference table with realistic wood and metal materials, approximately 2.35 m long, 1 m wide, normal 0.76 m height. Exactly FOUR independent modern meeting chairs: one WEST/left of table, one EAST/right, one NORTH/far side, one SOUTH/near side; EVERY chair is turned INWARD and faces the TABLE, with the chair BACKREST on the OUTER/FAR SIDE away from the table. An OPEN single doorway is on the EAST/right wall, NOT on the back/north wall, and the walkable floor to it is clear. On the tabletop put EXACTLY ONE visibly RED CERAMIC COFFEE MUG near the right half, and EXACTLY ONE thin PEN near the left half, both separate, clearly recognizable and correctly scaled; NO additional cups or pens. Warm natural daylight, harmonious realistic furniture proportions, contemporary tasteful office decor with uncluttered walls, precise perspective, clear floor and readable table/chair silhouettes, realistic photography rather than CGI. Honor spatial relationships and furniture facing directions above. No second table, no duplicate door, no reversed chairs, no people, no text, labels, CAD drawing, wireframe, floorplan inset, collage, fish-eye, extra mug or pen.",
+      "resolution": 1024,
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "batch_size": 1,
+      "height": 576,
+      "width": 1024
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "cfg": 1.0,
+      "denoise": 1.0,
+      "latent_image": [
+        "6",
+        0
+      ],
+      "model": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        1
+      ],
+      "positive": [
+        "5",
+        0
+      ],
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "seed": 96111908,
+      "steps": 8
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "WAR96_008_B_20261119/e1aa0f74865a",
+      "images": [
+        "8",
+        0
+      ]
+    }
+  },
+  "ref_0": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "WAR96_008_B_0_ffb61cf8392b_44500e55.png"
+    }
+  },
+  "ref_1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "WAR96_008_B_1_0c456cc43bbf_f2898ce3.png"
+    }
+  }
+}

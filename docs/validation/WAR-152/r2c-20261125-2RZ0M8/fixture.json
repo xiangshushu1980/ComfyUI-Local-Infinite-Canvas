@@ -1,0 +1,2653 @@
+{
+  "cases": [
+    [
+      "用户同时开两个编辑页面，旧页面的修改是否会覆盖新页面？项目采用什么机制保护，失败时应怎样处理？哪些能力明确未做？",
+      "",
+      ""
+    ],
+    [
+      "三维空间理解研究告一段落后，应该继续扩大样本还是进入工具整合？指出承接任务、已冻结的证据和仍未认证的能力。",
+      "",
+      ""
+    ],
+    [
+      "项目中关于知识归属的同路径文档是否存在不同版本？比较各版本第三行的规定，提供来源，并说明是否能只凭文件名认定现行规则。",
+      "",
+      ""
+    ]
+  ],
+  "selected": {
+    "6677d3b9d4df1e8a/planning/document-system-governance-discussion-20261125.md": {
+      "sha256": "6677d3b9d4df1e8af638325c55ed23f535cdd26f4e98d46c226ec4ce20c9f585",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/planning/document-system-governance-discussion-20261125.md",
+          "status": "untracked",
+          "staged": false,
+          "size": 8193,
+          "sha256": "6677d3b9d4df1e8af638325c55ed23f535cdd26f4e98d46c226ec4ce20c9f585"
+        }
+      ]
+    },
+    "863c7edae46118ed/validation/WAR-126/WAR-151-integration-transfer-20261124.md": {
+      "sha256": "863c7edae46118edc7c6dfcf21ef14810f49eaaac3b6c60a2e53d5f04c467fc3",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/WAR-151-integration-transfer-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 1129,
+          "sha256": "863c7edae46118edc7c6dfcf21ef14810f49eaaac3b6c60a2e53d5f04c467fc3"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/WAR-151-integration-transfer-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 1129,
+          "sha256": "863c7edae46118edc7c6dfcf21ef14810f49eaaac3b6c60a2e53d5f04c467fc3"
+        }
+      ]
+    },
+    "aa0c7c3dfd3b624c/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md": {
+      "sha256": "aa0c7c3dfd3b624c026abae2203cd1aff15005c1ef77bb6a933312553bfb782a",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6348,
+          "sha256": "aa0c7c3dfd3b624c026abae2203cd1aff15005c1ef77bb6a933312553bfb782a"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6348,
+          "sha256": "aa0c7c3dfd3b624c026abae2203cd1aff15005c1ef77bb6a933312553bfb782a"
+        }
+      ]
+    },
+    "b1d08560634c87c7/validation/WAR-108/run_V4_close_splat_20261122/README.md": {
+      "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 8146,
+          "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 8146,
+          "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 8146,
+          "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+          "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 8146,
+          "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+          "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 8146,
+          "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+          "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 8146,
+          "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+          "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 8146,
+          "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+          "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 8146,
+          "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "head": "7d016522258600e495283f7338b19e511fc33210",
+          "branch": "refs/heads/codex/war-38-h3-compiler",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 8146,
+          "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+        }
+      ]
+    },
+    "bc3d11ca8423cff1/validation/WAR-126/R2k-4b-Lite-dual-web-acceptance-20261124.md": {
+      "sha256": "bc3d11ca8423cff16fc19a78bd11347a3bae2bfe2e3927c3a5342f42d8497705",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/R2k-4b-Lite-dual-web-acceptance-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6422,
+          "sha256": "bc3d11ca8423cff16fc19a78bd11347a3bae2bfe2e3927c3a5342f42d8497705"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/R2k-4b-Lite-dual-web-acceptance-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6422,
+          "sha256": "bc3d11ca8423cff16fc19a78bd11347a3bae2bfe2e3927c3a5342f42d8497705"
+        }
+      ]
+    },
+    "c9eecd9589887bcc/planning/h3-ref2va-reference-preflight-v0.1.md": {
+      "sha256": "c9eecd9589887bccfb88a6c90a36f5e77467d0c0d8862e4b5b44d97b5ff55bbe",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/planning/h3-ref2va-reference-preflight-v0.1.md",
+          "status": "untracked",
+          "staged": false,
+          "size": 8649,
+          "sha256": "c9eecd9589887bccfb88a6c90a36f5e77467d0c0d8862e4b5b44d97b5ff55bbe"
+        }
+      ]
+    },
+    "e3628612f7ac9c37/validation/WAR-121/P3-studio11-navigation-follow-20261123.md": {
+      "sha256": "e3628612f7ac9c370208f04a4f362733250e2300bf8b146bb76cd443a92a35e7",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/WAR-121/P3-studio11-navigation-follow-20261123.md",
+          "status": "untracked",
+          "staged": false,
+          "size": 9623,
+          "sha256": "e3628612f7ac9c370208f04a4f362733250e2300bf8b146bb76cd443a92a35e7"
+        }
+      ]
+    },
+    "fc8a8eb36d86e0b9/validation/WAR-117/README.md": {
+      "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/WAR-117/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 22133,
+          "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-117/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 22133,
+          "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/validation/WAR-117/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 22133,
+          "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+          "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+          "path": "docs/validation/WAR-117/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 22133,
+          "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+          "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+          "path": "docs/validation/WAR-117/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 22133,
+          "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+          "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+          "path": "docs/validation/WAR-117/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 22133,
+          "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+          "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+          "path": "docs/validation/WAR-117/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 22133,
+          "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+          "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+          "path": "docs/validation/WAR-117/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 22133,
+          "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "head": "7d016522258600e495283f7338b19e511fc33210",
+          "branch": "refs/heads/codex/war-38-h3-compiler",
+          "path": "docs/validation/WAR-117/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 22133,
+          "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+        }
+      ]
+    },
+    "fdc3406a85eeb74b/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md": {
+      "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 11184,
+          "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 11184,
+          "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 11184,
+          "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+          "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 11184,
+          "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+          "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 11184,
+          "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+          "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 11184,
+          "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+          "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 11184,
+          "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+          "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 11184,
+          "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "head": "7d016522258600e495283f7338b19e511fc33210",
+          "branch": "refs/heads/codex/war-38-h3-compiler",
+          "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 11184,
+          "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+        }
+      ]
+    },
+    "ee387ac5c362425d/validation/WAR-126/R3b4-real-render-visual-acceptance-20261124.md": {
+      "sha256": "ee387ac5c362425de8300926fda60f92d0ccae33fc517dfaa0e27be8a63a129c",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/R3b4-real-render-visual-acceptance-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 5256,
+          "sha256": "ee387ac5c362425de8300926fda60f92d0ccae33fc517dfaa0e27be8a63a129c"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/R3b4-real-render-visual-acceptance-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 5256,
+          "sha256": "ee387ac5c362425de8300926fda60f92d0ccae33fc517dfaa0e27be8a63a129c"
+        }
+      ]
+    },
+    "2b17821c881e5b4f/validation/WAR-126/R2k-4a-Lite-scope-20261124.md": {
+      "sha256": "2b17821c881e5b4f8872131962129f6262786c18e77e12d4aa49c06d6d708880",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/R2k-4a-Lite-scope-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4043,
+          "sha256": "2b17821c881e5b4f8872131962129f6262786c18e77e12d4aa49c06d6d708880"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/R2k-4a-Lite-scope-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4043,
+          "sha256": "2b17821c881e5b4f8872131962129f6262786c18e77e12d4aa49c06d6d708880"
+        }
+      ]
+    },
+    "d68e800f7aca540f/validation/WAR-126/R3c5-visual-composition-20261124.md": {
+      "sha256": "d68e800f7aca540f5bcb18d11e7b67662d19223291acc877a87c953f9c493177",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/R3c5-visual-composition-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 3842,
+          "sha256": "d68e800f7aca540f5bcb18d11e7b67662d19223291acc877a87c953f9c493177"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/R3c5-visual-composition-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 3842,
+          "sha256": "d68e800f7aca540f5bcb18d11e7b67662d19223291acc877a87c953f9c493177"
+        }
+      ]
+    },
+    "af0b1dde14723151/validation/WAR-126/R1c-blind-instance-association-20261123.md": {
+      "sha256": "af0b1dde147231514b0eee76f95637108340e35602eec22d2433362900ba7124",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/WAR-126/R1c-blind-instance-association-20261123.md",
+          "status": "untracked",
+          "staged": false,
+          "size": 12121,
+          "sha256": "af0b1dde147231514b0eee76f95637108340e35602eec22d2433362900ba7124"
+        }
+      ]
+    },
+    "af5ddc90f8150bde/validation/WAR-108/run_V0_video_edit_dusk_20261122/README.md": {
+      "sha256": "af5ddc90f8150bde198d35baeaabfbf63e23c4644a67e4f3f191282ad16733fd",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/WAR-108/run_V0_video_edit_dusk_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4086,
+          "sha256": "af5ddc90f8150bde198d35baeaabfbf63e23c4644a67e4f3f191282ad16733fd"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-108/run_V0_video_edit_dusk_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4086,
+          "sha256": "af5ddc90f8150bde198d35baeaabfbf63e23c4644a67e4f3f191282ad16733fd"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/validation/WAR-108/run_V0_video_edit_dusk_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4086,
+          "sha256": "af5ddc90f8150bde198d35baeaabfbf63e23c4644a67e4f3f191282ad16733fd"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+          "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+          "path": "docs/validation/WAR-108/run_V0_video_edit_dusk_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4086,
+          "sha256": "af5ddc90f8150bde198d35baeaabfbf63e23c4644a67e4f3f191282ad16733fd"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+          "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+          "path": "docs/validation/WAR-108/run_V0_video_edit_dusk_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4086,
+          "sha256": "af5ddc90f8150bde198d35baeaabfbf63e23c4644a67e4f3f191282ad16733fd"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+          "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+          "path": "docs/validation/WAR-108/run_V0_video_edit_dusk_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4086,
+          "sha256": "af5ddc90f8150bde198d35baeaabfbf63e23c4644a67e4f3f191282ad16733fd"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+          "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+          "path": "docs/validation/WAR-108/run_V0_video_edit_dusk_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4086,
+          "sha256": "af5ddc90f8150bde198d35baeaabfbf63e23c4644a67e4f3f191282ad16733fd"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+          "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+          "path": "docs/validation/WAR-108/run_V0_video_edit_dusk_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4086,
+          "sha256": "af5ddc90f8150bde198d35baeaabfbf63e23c4644a67e4f3f191282ad16733fd"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "head": "7d016522258600e495283f7338b19e511fc33210",
+          "branch": "refs/heads/codex/war-38-h3-compiler",
+          "path": "docs/validation/WAR-108/run_V0_video_edit_dusk_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4086,
+          "sha256": "af5ddc90f8150bde198d35baeaabfbf63e23c4644a67e4f3f191282ad16733fd"
+        }
+      ]
+    },
+    "7dce0c3bc943850a/validation/WAR-121/README.md": {
+      "sha256": "7dce0c3bc943850a93c5d46f9d8a805260edf231b75025323e7aa1bc2fcb5193",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/WAR-121/README.md",
+          "status": "untracked",
+          "staged": false,
+          "size": 13723,
+          "sha256": "7dce0c3bc943850a93c5d46f9d8a805260edf231b75025323e7aa1bc2fcb5193"
+        }
+      ]
+    },
+    "b0930bf74a0a00df/validation/WAR-126/R2k-4a-Lite-step3-resource-lifecycle-20261124.md": {
+      "sha256": "b0930bf74a0a00df46b41a50c8ee0cbdc190a9c4926db291fe36816830225e31",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/R2k-4a-Lite-step3-resource-lifecycle-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2814,
+          "sha256": "b0930bf74a0a00df46b41a50c8ee0cbdc190a9c4926db291fe36816830225e31"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/R2k-4a-Lite-step3-resource-lifecycle-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2814,
+          "sha256": "b0930bf74a0a00df46b41a50c8ee0cbdc190a9c4926db291fe36816830225e31"
+        }
+      ]
+    },
+    "73d0cbed3e7ad522/validation/WAR-126/R3c1-intent-reuse-canvas-package-20261124.md": {
+      "sha256": "73d0cbed3e7ad522e2cd61e7182256832fb3b9343afd02d5219e4ba09020690a",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/R3c1-intent-reuse-canvas-package-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2611,
+          "sha256": "73d0cbed3e7ad522e2cd61e7182256832fb3b9343afd02d5219e4ba09020690a"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/R3c1-intent-reuse-canvas-package-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2611,
+          "sha256": "73d0cbed3e7ad522e2cd61e7182256832fb3b9343afd02d5219e4ba09020690a"
+        }
+      ]
+    },
+    "9339e64f418b2813/validation/WAR-108/run_V1_daylight_surface_edit_20261122/README.md": {
+      "sha256": "9339e64f418b2813d6c33daa8f9d92326e6f7f993e1e4cf1964a5b9182e78b23",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/WAR-108/run_V1_daylight_surface_edit_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 3202,
+          "sha256": "9339e64f418b2813d6c33daa8f9d92326e6f7f993e1e4cf1964a5b9182e78b23"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-108/run_V1_daylight_surface_edit_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 3202,
+          "sha256": "9339e64f418b2813d6c33daa8f9d92326e6f7f993e1e4cf1964a5b9182e78b23"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/validation/WAR-108/run_V1_daylight_surface_edit_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 3202,
+          "sha256": "9339e64f418b2813d6c33daa8f9d92326e6f7f993e1e4cf1964a5b9182e78b23"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+          "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+          "path": "docs/validation/WAR-108/run_V1_daylight_surface_edit_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 3202,
+          "sha256": "9339e64f418b2813d6c33daa8f9d92326e6f7f993e1e4cf1964a5b9182e78b23"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+          "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+          "path": "docs/validation/WAR-108/run_V1_daylight_surface_edit_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 3202,
+          "sha256": "9339e64f418b2813d6c33daa8f9d92326e6f7f993e1e4cf1964a5b9182e78b23"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+          "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+          "path": "docs/validation/WAR-108/run_V1_daylight_surface_edit_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 3202,
+          "sha256": "9339e64f418b2813d6c33daa8f9d92326e6f7f993e1e4cf1964a5b9182e78b23"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+          "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+          "path": "docs/validation/WAR-108/run_V1_daylight_surface_edit_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 3202,
+          "sha256": "9339e64f418b2813d6c33daa8f9d92326e6f7f993e1e4cf1964a5b9182e78b23"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+          "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+          "path": "docs/validation/WAR-108/run_V1_daylight_surface_edit_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 3202,
+          "sha256": "9339e64f418b2813d6c33daa8f9d92326e6f7f993e1e4cf1964a5b9182e78b23"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "head": "7d016522258600e495283f7338b19e511fc33210",
+          "branch": "refs/heads/codex/war-38-h3-compiler",
+          "path": "docs/validation/WAR-108/run_V1_daylight_surface_edit_20261122/README.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 3202,
+          "sha256": "9339e64f418b2813d6c33daa8f9d92326e6f7f993e1e4cf1964a5b9182e78b23"
+        }
+      ]
+    },
+    "d48941b22cf0ec47/validation/WAR-126/R2b-courtyard-cpu-semantic-lift-20261123.md": {
+      "sha256": "d48941b22cf0ec478f9f856366dc65dbed148cffb5d42641aa2a0e162ae475d7",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/WAR-126/R2b-courtyard-cpu-semantic-lift-20261123.md",
+          "status": "untracked",
+          "staged": false,
+          "size": 10917,
+          "sha256": "d48941b22cf0ec478f9f856366dc65dbed148cffb5d42641aa2a0e162ae475d7"
+        }
+      ]
+    },
+    "2f0f351790bd8225/validation/WAR-121/P1-P3-stage-handoff-20261123.md": {
+      "sha256": "2f0f351790bd8225b10fb2a96cfa317b32bd9d94eb8366f5c3d5e4065ac2742a",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/WAR-121/P1-P3-stage-handoff-20261123.md",
+          "status": "untracked",
+          "staged": false,
+          "size": 11429,
+          "sha256": "2f0f351790bd8225b10fb2a96cfa317b32bd9d94eb8366f5c3d5e4065ac2742a"
+        }
+      ]
+    },
+    "f91f6994d7d4eb27/validation/WAR-126/R2k-4a-Lite-step5-p1p2-web-lifecycle-20261124.md": {
+      "sha256": "f91f6994d7d4eb279e3914987dc67b352d269a7cda0d25c694a94b8bba9b1a26",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/R2k-4a-Lite-step5-p1p2-web-lifecycle-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4174,
+          "sha256": "f91f6994d7d4eb279e3914987dc67b352d269a7cda0d25c694a94b8bba9b1a26"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/R2k-4a-Lite-step5-p1p2-web-lifecycle-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4174,
+          "sha256": "f91f6994d7d4eb279e3914987dc67b352d269a7cda0d25c694a94b8bba9b1a26"
+        }
+      ]
+    },
+    "3c8e0a65750c9b5f/validation/WAR-126/R2k-isolated-canvas-binding-20261124.md": {
+      "sha256": "3c8e0a65750c9b5fabad969346f6b4524e4757bcb9ced06e30c919b673c1c172",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/WAR-126/R2k-isolated-canvas-binding-20261124.md",
+          "status": "untracked",
+          "staged": false,
+          "size": 5906,
+          "sha256": "3c8e0a65750c9b5fabad969346f6b4524e4757bcb9ced06e30c919b673c1c172"
+        }
+      ]
+    },
+    "4934cf5aad889b3f/planning/WAR-151/I4-tool-skill-handoff-20261125.md": {
+      "sha256": "4934cf5aad889b3fa40ebdf699460498cae8f51a0d796dd332a6c48a1513ca7e",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/planning/WAR-151/I4-tool-skill-handoff-20261125.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 3910,
+          "sha256": "4934cf5aad889b3fa40ebdf699460498cae8f51a0d796dd332a6c48a1513ca7e"
+        }
+      ]
+    },
+    "5b4b17584991a82b/validation/WAR-121/P4-studio11-furniture-low-obstacles-20261123.md": {
+      "sha256": "5b4b17584991a82bf8909758f9612ab4dcd61194e17f5844efd959c34f1070c9",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/WAR-121/P4-studio11-furniture-low-obstacles-20261123.md",
+          "status": "untracked",
+          "staged": false,
+          "size": 9965,
+          "sha256": "5b4b17584991a82bf8909758f9612ab4dcd61194e17f5844efd959c34f1070c9"
+        }
+      ]
+    },
+    "52cfe84bbe0c93d7/validation/WAR-126/R2k-4a-Lite-closure-20261124.md": {
+      "sha256": "52cfe84bbe0c93d70faf34781de48da3f7db6b7cd52a2e237917f42b6cf44953",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/R2k-4a-Lite-closure-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6309,
+          "sha256": "52cfe84bbe0c93d70faf34781de48da3f7db6b7cd52a2e237917f42b6cf44953"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/R2k-4a-Lite-closure-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6309,
+          "sha256": "52cfe84bbe0c93d70faf34781de48da3f7db6b7cd52a2e237917f42b6cf44953"
+        }
+      ]
+    },
+    "28f95617b647a8b8/validation/WAR-126/R2k-3-real-http-mcp-chromium-20261124.md": {
+      "sha256": "28f95617b647a8b8235fd395a413226e00780254ae8d243968a5fb32a285a4ec",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/R2k-3-real-http-mcp-chromium-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 7040,
+          "sha256": "28f95617b647a8b8235fd395a413226e00780254ae8d243968a5fb32a285a4ec"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/R2k-3-real-http-mcp-chromium-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 7040,
+          "sha256": "28f95617b647a8b8235fd395a413226e00780254ae8d243968a5fb32a285a4ec"
+        }
+      ]
+    },
+    "4fbecf074823c9d8/validation/WAR-126/R2d-anchorless-mask-and-model-selection-20261123.md": {
+      "sha256": "4fbecf074823c9d8214f64e501d4bccda10c00200a42af6aaa3069408f316d8d",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/WAR-126/R2d-anchorless-mask-and-model-selection-20261123.md",
+          "status": "untracked",
+          "staged": false,
+          "size": 13101,
+          "sha256": "4fbecf074823c9d8214f64e501d4bccda10c00200a42af6aaa3069408f316d8d"
+        }
+      ]
+    },
+    "b880ca7cb5385dee/validation/WAR-126/R3c2-live-Blender-MCP-20261124.md": {
+      "sha256": "b880ca7cb5385deef112781db38b6be23abfcb3d94c442adec414773f23b9d29",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/R3c2-live-Blender-MCP-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2049,
+          "sha256": "b880ca7cb5385deef112781db38b6be23abfcb3d94c442adec414773f23b9d29"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/R3c2-live-Blender-MCP-20261124.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2049,
+          "sha256": "b880ca7cb5385deef112781db38b6be23abfcb3d94c442adec414773f23b9d29"
+        }
+      ]
+    },
+    "05812bc42acf331c/validation/WAR-121/P5-studio11-existing-multiview-20261123.md": {
+      "sha256": "05812bc42acf331c642e58e4cdb865b0e8b47483bf976652daf204064244338a",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/WAR-121/P5-studio11-existing-multiview-20261123.md",
+          "status": "untracked",
+          "staged": false,
+          "size": 6962,
+          "sha256": "05812bc42acf331c642e58e4cdb865b0e8b47483bf976652daf204064244338a"
+        }
+      ]
+    },
+    "05e4a8a00de612de/planning/WAR-89/three-source-directing-knowledge-cross-audit-v0.md": {
+      "sha256": "05e4a8a00de612de7eb80674713dffea55800f1523df59379f67f7c6a0f17d30",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/planning/WAR-89/three-source-directing-knowledge-cross-audit-v0.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17353,
+          "sha256": "05e4a8a00de612de7eb80674713dffea55800f1523df59379f67f7c6a0f17d30"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/planning/WAR-89/three-source-directing-knowledge-cross-audit-v0.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17353,
+          "sha256": "05e4a8a00de612de7eb80674713dffea55800f1523df59379f67f7c6a0f17d30"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/planning/WAR-89/three-source-directing-knowledge-cross-audit-v0.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17353,
+          "sha256": "05e4a8a00de612de7eb80674713dffea55800f1523df59379f67f7c6a0f17d30"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+          "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+          "path": "docs/planning/WAR-89/three-source-directing-knowledge-cross-audit-v0.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17353,
+          "sha256": "05e4a8a00de612de7eb80674713dffea55800f1523df59379f67f7c6a0f17d30"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+          "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+          "path": "docs/planning/WAR-89/three-source-directing-knowledge-cross-audit-v0.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17353,
+          "sha256": "05e4a8a00de612de7eb80674713dffea55800f1523df59379f67f7c6a0f17d30"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+          "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+          "path": "docs/planning/WAR-89/three-source-directing-knowledge-cross-audit-v0.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17353,
+          "sha256": "05e4a8a00de612de7eb80674713dffea55800f1523df59379f67f7c6a0f17d30"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+          "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+          "path": "docs/planning/WAR-89/three-source-directing-knowledge-cross-audit-v0.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17353,
+          "sha256": "05e4a8a00de612de7eb80674713dffea55800f1523df59379f67f7c6a0f17d30"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+          "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+          "path": "docs/planning/WAR-89/three-source-directing-knowledge-cross-audit-v0.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17353,
+          "sha256": "05e4a8a00de612de7eb80674713dffea55800f1523df59379f67f7c6a0f17d30"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "head": "7d016522258600e495283f7338b19e511fc33210",
+          "branch": "refs/heads/codex/war-38-h3-compiler",
+          "path": "docs/planning/WAR-89/three-source-directing-knowledge-cross-audit-v0.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17353,
+          "sha256": "05e4a8a00de612de7eb80674713dffea55800f1523df59379f67f7c6a0f17d30"
+        }
+      ]
+    },
+    "2f5b988a1ac7afe1/validation/WAR-59/toonflow-upstream-v118workflow/references/storySkeleton.md": {
+      "sha256": "2f5b988a1ac7afe172df37cdf6c7b74c20816cbaf4e3af2d570411a47713056d",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/WAR-59/toonflow-upstream-v118workflow/references/storySkeleton.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4530,
+          "sha256": "2f5b988a1ac7afe172df37cdf6c7b74c20816cbaf4e3af2d570411a47713056d"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-59/toonflow-upstream-v118workflow/references/storySkeleton.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4530,
+          "sha256": "2f5b988a1ac7afe172df37cdf6c7b74c20816cbaf4e3af2d570411a47713056d"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/validation/WAR-59/toonflow-upstream-v118workflow/references/storySkeleton.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4530,
+          "sha256": "2f5b988a1ac7afe172df37cdf6c7b74c20816cbaf4e3af2d570411a47713056d"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-20261117",
+          "head": "d2ec0028a63084b54f3a09b173ac989765926177",
+          "branch": "refs/heads/war-35-stage-b-20261117",
+          "path": "docs/validation/WAR-59/toonflow-upstream-v118workflow/references/storySkeleton.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4530,
+          "sha256": "2f5b988a1ac7afe172df37cdf6c7b74c20816cbaf4e3af2d570411a47713056d"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-rc2-20261117",
+          "head": "baced88c1071ac235f4194331673a44ea60c4164",
+          "branch": "refs/heads/war-35-stage-b-rc2-20261117",
+          "path": "docs/validation/WAR-59/toonflow-upstream-v118workflow/references/storySkeleton.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4530,
+          "sha256": "2f5b988a1ac7afe172df37cdf6c7b74c20816cbaf4e3af2d570411a47713056d"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-v0-freeze-preflight-20261117",
+          "head": "f00be854382259a3dc8f7aff4958570807b4a6fc",
+          "branch": "refs/heads/war-35-v0-freeze-preflight-20261117",
+          "path": "docs/validation/WAR-59/toonflow-upstream-v118workflow/references/storySkeleton.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4530,
+          "sha256": "2f5b988a1ac7afe172df37cdf6c7b74c20816cbaf4e3af2d570411a47713056d"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+          "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+          "path": "docs/validation/WAR-59/toonflow-upstream-v118workflow/references/storySkeleton.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4530,
+          "sha256": "2f5b988a1ac7afe172df37cdf6c7b74c20816cbaf4e3af2d570411a47713056d"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+          "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+          "path": "docs/validation/WAR-59/toonflow-upstream-v118workflow/references/storySkeleton.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4530,
+          "sha256": "2f5b988a1ac7afe172df37cdf6c7b74c20816cbaf4e3af2d570411a47713056d"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+          "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+          "path": "docs/validation/WAR-59/toonflow-upstream-v118workflow/references/storySkeleton.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4530,
+          "sha256": "2f5b988a1ac7afe172df37cdf6c7b74c20816cbaf4e3af2d570411a47713056d"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+          "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+          "path": "docs/validation/WAR-59/toonflow-upstream-v118workflow/references/storySkeleton.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4530,
+          "sha256": "2f5b988a1ac7afe172df37cdf6c7b74c20816cbaf4e3af2d570411a47713056d"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+          "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+          "path": "docs/validation/WAR-59/toonflow-upstream-v118workflow/references/storySkeleton.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4530,
+          "sha256": "2f5b988a1ac7afe172df37cdf6c7b74c20816cbaf4e3af2d570411a47713056d"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "head": "7d016522258600e495283f7338b19e511fc33210",
+          "branch": "refs/heads/codex/war-38-h3-compiler",
+          "path": "docs/validation/WAR-59/toonflow-upstream-v118workflow/references/storySkeleton.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 4530,
+          "sha256": "2f5b988a1ac7afe172df37cdf6c7b74c20816cbaf4e3af2d570411a47713056d"
+        }
+      ]
+    },
+    "f5986bfb83364105/planning/beat-first-directing-research.md": {
+      "sha256": "f5986bfb83364105a7dce2613360820f8a7fecb8531cb4372bf8af7c665e0a0b",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/planning/beat-first-directing-research.md",
+          "status": "untracked",
+          "staged": false,
+          "size": 14103,
+          "sha256": "f5986bfb83364105a7dce2613360820f8a7fecb8531cb4372bf8af7c665e0a0b"
+        }
+      ]
+    },
+    "074963c73eba6385/planning/WAR-35/final-independent-rc1-freeze-review-20261114.md": {
+      "sha256": "074963c73eba638565a8de994e30b66cebd968b02994c967df0b912de8fd4d00",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/planning/WAR-35/final-independent-rc1-freeze-review-20261114.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17141,
+          "sha256": "074963c73eba638565a8de994e30b66cebd968b02994c967df0b912de8fd4d00"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/planning/WAR-35/final-independent-rc1-freeze-review-20261114.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17141,
+          "sha256": "074963c73eba638565a8de994e30b66cebd968b02994c967df0b912de8fd4d00"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/planning/WAR-35/final-independent-rc1-freeze-review-20261114.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17141,
+          "sha256": "074963c73eba638565a8de994e30b66cebd968b02994c967df0b912de8fd4d00"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-20261117",
+          "head": "d2ec0028a63084b54f3a09b173ac989765926177",
+          "branch": "refs/heads/war-35-stage-b-20261117",
+          "path": "docs/planning/WAR-35/final-independent-rc1-freeze-review-20261114.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17141,
+          "sha256": "074963c73eba638565a8de994e30b66cebd968b02994c967df0b912de8fd4d00"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-rc2-20261117",
+          "head": "baced88c1071ac235f4194331673a44ea60c4164",
+          "branch": "refs/heads/war-35-stage-b-rc2-20261117",
+          "path": "docs/planning/WAR-35/final-independent-rc1-freeze-review-20261114.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17141,
+          "sha256": "074963c73eba638565a8de994e30b66cebd968b02994c967df0b912de8fd4d00"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-v0-freeze-preflight-20261117",
+          "head": "f00be854382259a3dc8f7aff4958570807b4a6fc",
+          "branch": "refs/heads/war-35-v0-freeze-preflight-20261117",
+          "path": "docs/planning/WAR-35/final-independent-rc1-freeze-review-20261114.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17141,
+          "sha256": "074963c73eba638565a8de994e30b66cebd968b02994c967df0b912de8fd4d00"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+          "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+          "path": "docs/planning/WAR-35/final-independent-rc1-freeze-review-20261114.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17141,
+          "sha256": "074963c73eba638565a8de994e30b66cebd968b02994c967df0b912de8fd4d00"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+          "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+          "path": "docs/planning/WAR-35/final-independent-rc1-freeze-review-20261114.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17141,
+          "sha256": "074963c73eba638565a8de994e30b66cebd968b02994c967df0b912de8fd4d00"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+          "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+          "path": "docs/planning/WAR-35/final-independent-rc1-freeze-review-20261114.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17141,
+          "sha256": "074963c73eba638565a8de994e30b66cebd968b02994c967df0b912de8fd4d00"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+          "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+          "path": "docs/planning/WAR-35/final-independent-rc1-freeze-review-20261114.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17141,
+          "sha256": "074963c73eba638565a8de994e30b66cebd968b02994c967df0b912de8fd4d00"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+          "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+          "path": "docs/planning/WAR-35/final-independent-rc1-freeze-review-20261114.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17141,
+          "sha256": "074963c73eba638565a8de994e30b66cebd968b02994c967df0b912de8fd4d00"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "head": "7d016522258600e495283f7338b19e511fc33210",
+          "branch": "refs/heads/codex/war-38-h3-compiler",
+          "path": "docs/planning/WAR-35/final-independent-rc1-freeze-review-20261114.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17141,
+          "sha256": "074963c73eba638565a8de994e30b66cebd968b02994c967df0b912de8fd4d00"
+        }
+      ]
+    },
+    "fbff98929fe7be70/validation/XIA-56-pure-beat-p0/README.md": {
+      "sha256": "fbff98929fe7be70e8b1bbd88bf2beea2ab65ac57ad9b9a9fb13662fb5c58679",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/XIA-56-pure-beat-p0/README.md",
+          "status": "untracked",
+          "staged": false,
+          "size": 20464,
+          "sha256": "fbff98929fe7be70e8b1bbd88bf2beea2ab65ac57ad9b9a9fb13662fb5c58679"
+        }
+      ]
+    },
+    "a3b57d8f5038282c/validation/XIA-56-dialogue-beat/README.md": {
+      "sha256": "a3b57d8f5038282c88ab75617397ae1d458c9be4f6b2e435bd398e71d153c4ba",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/XIA-56-dialogue-beat/README.md",
+          "status": "untracked",
+          "staged": false,
+          "size": 5889,
+          "sha256": "a3b57d8f5038282c88ab75617397ae1d458c9be4f6b2e435bd398e71d153c4ba"
+        }
+      ]
+    },
+    "4117b3f8545a1172/planning/WAR-90/review-B-round1-20261115/main-reviewer/result.md": {
+      "sha256": "4117b3f8545a117272da914ec5828c064d8ee513ebf27e65601fcb3baf50cd38",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/planning/WAR-90/review-B-round1-20261115/main-reviewer/result.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 3917,
+          "sha256": "4117b3f8545a117272da914ec5828c064d8ee513ebf27e65601fcb3baf50cd38"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/planning/WAR-90/review-B-round1-20261115/main-reviewer/result.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 3917,
+          "sha256": "4117b3f8545a117272da914ec5828c064d8ee513ebf27e65601fcb3baf50cd38"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/planning/WAR-90/review-B-round1-20261115/main-reviewer/result.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 3917,
+          "sha256": "4117b3f8545a117272da914ec5828c064d8ee513ebf27e65601fcb3baf50cd38"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+          "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+          "path": "docs/planning/WAR-90/review-B-round1-20261115/main-reviewer/result.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 3917,
+          "sha256": "4117b3f8545a117272da914ec5828c064d8ee513ebf27e65601fcb3baf50cd38"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+          "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+          "path": "docs/planning/WAR-90/review-B-round1-20261115/main-reviewer/result.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 3917,
+          "sha256": "4117b3f8545a117272da914ec5828c064d8ee513ebf27e65601fcb3baf50cd38"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+          "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+          "path": "docs/planning/WAR-90/review-B-round1-20261115/main-reviewer/result.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 3917,
+          "sha256": "4117b3f8545a117272da914ec5828c064d8ee513ebf27e65601fcb3baf50cd38"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+          "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+          "path": "docs/planning/WAR-90/review-B-round1-20261115/main-reviewer/result.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 3917,
+          "sha256": "4117b3f8545a117272da914ec5828c064d8ee513ebf27e65601fcb3baf50cd38"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+          "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+          "path": "docs/planning/WAR-90/review-B-round1-20261115/main-reviewer/result.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 3917,
+          "sha256": "4117b3f8545a117272da914ec5828c064d8ee513ebf27e65601fcb3baf50cd38"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "head": "7d016522258600e495283f7338b19e511fc33210",
+          "branch": "refs/heads/codex/war-38-h3-compiler",
+          "path": "docs/planning/WAR-90/review-B-round1-20261115/main-reviewer/result.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 3917,
+          "sha256": "4117b3f8545a117272da914ec5828c064d8ee513ebf27e65601fcb3baf50cd38"
+        }
+      ]
+    },
+    "d1ff30e407e65c5c/planning/WAR-90/permission-compact-20261116/review/frozen-packet.md": {
+      "sha256": "d1ff30e407e65c5c589dd5fdd70d96d286186083fd64031601242ad520f0f509",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/frozen-packet.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 19780,
+          "sha256": "d1ff30e407e65c5c589dd5fdd70d96d286186083fd64031601242ad520f0f509"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/frozen-packet.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 19780,
+          "sha256": "d1ff30e407e65c5c589dd5fdd70d96d286186083fd64031601242ad520f0f509"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/frozen-packet.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 19780,
+          "sha256": "d1ff30e407e65c5c589dd5fdd70d96d286186083fd64031601242ad520f0f509"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+          "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/frozen-packet.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 19780,
+          "sha256": "d1ff30e407e65c5c589dd5fdd70d96d286186083fd64031601242ad520f0f509"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+          "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/frozen-packet.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 19780,
+          "sha256": "d1ff30e407e65c5c589dd5fdd70d96d286186083fd64031601242ad520f0f509"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+          "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/frozen-packet.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 19780,
+          "sha256": "d1ff30e407e65c5c589dd5fdd70d96d286186083fd64031601242ad520f0f509"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+          "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/frozen-packet.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 19780,
+          "sha256": "d1ff30e407e65c5c589dd5fdd70d96d286186083fd64031601242ad520f0f509"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+          "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/frozen-packet.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 19780,
+          "sha256": "d1ff30e407e65c5c589dd5fdd70d96d286186083fd64031601242ad520f0f509"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "head": "7d016522258600e495283f7338b19e511fc33210",
+          "branch": "refs/heads/codex/war-38-h3-compiler",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/frozen-packet.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 19780,
+          "sha256": "d1ff30e407e65c5c589dd5fdd70d96d286186083fd64031601242ad520f0f509"
+        }
+      ]
+    },
+    "196894d99c6595d0/planning/WAR-90/permission-compact-20261116/review/reviewer-director/result.md": {
+      "sha256": "196894d99c6595d07d882d9556c07f682d512dceb6b1e86e9ecd1a63a8b2d99a",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/reviewer-director/result.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2998,
+          "sha256": "196894d99c6595d07d882d9556c07f682d512dceb6b1e86e9ecd1a63a8b2d99a"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/reviewer-director/result.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2998,
+          "sha256": "196894d99c6595d07d882d9556c07f682d512dceb6b1e86e9ecd1a63a8b2d99a"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/reviewer-director/result.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2998,
+          "sha256": "196894d99c6595d07d882d9556c07f682d512dceb6b1e86e9ecd1a63a8b2d99a"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+          "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/reviewer-director/result.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2998,
+          "sha256": "196894d99c6595d07d882d9556c07f682d512dceb6b1e86e9ecd1a63a8b2d99a"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+          "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/reviewer-director/result.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2998,
+          "sha256": "196894d99c6595d07d882d9556c07f682d512dceb6b1e86e9ecd1a63a8b2d99a"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+          "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/reviewer-director/result.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2998,
+          "sha256": "196894d99c6595d07d882d9556c07f682d512dceb6b1e86e9ecd1a63a8b2d99a"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+          "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/reviewer-director/result.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2998,
+          "sha256": "196894d99c6595d07d882d9556c07f682d512dceb6b1e86e9ecd1a63a8b2d99a"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+          "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/reviewer-director/result.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2998,
+          "sha256": "196894d99c6595d07d882d9556c07f682d512dceb6b1e86e9ecd1a63a8b2d99a"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "head": "7d016522258600e495283f7338b19e511fc33210",
+          "branch": "refs/heads/codex/war-38-h3-compiler",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/reviewer-director/result.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2998,
+          "sha256": "196894d99c6595d07d882d9556c07f682d512dceb6b1e86e9ecd1a63a8b2d99a"
+        }
+      ]
+    },
+    "bbadca6f9023bdba/validation/XIA-56-pure-beat-p0/genre-romance-prompts.md": {
+      "sha256": "bbadca6f9023bdba806e54d68a0c443544cf4e608057fbff8a3275e89305d0bd",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/XIA-56-pure-beat-p0/genre-romance-prompts.md",
+          "status": "untracked",
+          "staged": false,
+          "size": 3994,
+          "sha256": "bbadca6f9023bdba806e54d68a0c443544cf4e608057fbff8a3275e89305d0bd"
+        }
+      ]
+    },
+    "66f4dffebce73c85/validation/WAR-96/experiment-010-office-props/main-source-v1.md": {
+      "sha256": "66f4dffebce73c85bbc06655272b2af402edc95e8cdd80618046d80e565dc42c",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/WAR-96/experiment-010-office-props/main-source-v1.md",
+          "status": "untracked",
+          "staged": false,
+          "size": 708,
+          "sha256": "66f4dffebce73c85bbc06655272b2af402edc95e8cdd80618046d80e565dc42c"
+        }
+      ]
+    },
+    "2e26928c3d36577e/current-code-map.md": {
+      "sha256": "2e26928c3d36577e2594c1348077fb5d6a1316f0163c272bfe4864988565d04f",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/current-code-map.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 7738,
+          "sha256": "2e26928c3d36577e2594c1348077fb5d6a1316f0163c272bfe4864988565d04f"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/current-code-map.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 7738,
+          "sha256": "2e26928c3d36577e2594c1348077fb5d6a1316f0163c272bfe4864988565d04f"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/current-code-map.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 7738,
+          "sha256": "2e26928c3d36577e2594c1348077fb5d6a1316f0163c272bfe4864988565d04f"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-20261117",
+          "head": "d2ec0028a63084b54f3a09b173ac989765926177",
+          "branch": "refs/heads/war-35-stage-b-20261117",
+          "path": "docs/current-code-map.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 7738,
+          "sha256": "2e26928c3d36577e2594c1348077fb5d6a1316f0163c272bfe4864988565d04f"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-rc2-20261117",
+          "head": "baced88c1071ac235f4194331673a44ea60c4164",
+          "branch": "refs/heads/war-35-stage-b-rc2-20261117",
+          "path": "docs/current-code-map.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 7738,
+          "sha256": "2e26928c3d36577e2594c1348077fb5d6a1316f0163c272bfe4864988565d04f"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-v0-freeze-preflight-20261117",
+          "head": "f00be854382259a3dc8f7aff4958570807b4a6fc",
+          "branch": "refs/heads/war-35-v0-freeze-preflight-20261117",
+          "path": "docs/current-code-map.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 7738,
+          "sha256": "2e26928c3d36577e2594c1348077fb5d6a1316f0163c272bfe4864988565d04f"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+          "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+          "path": "docs/current-code-map.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 7738,
+          "sha256": "2e26928c3d36577e2594c1348077fb5d6a1316f0163c272bfe4864988565d04f"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+          "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+          "path": "docs/current-code-map.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 7738,
+          "sha256": "2e26928c3d36577e2594c1348077fb5d6a1316f0163c272bfe4864988565d04f"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+          "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+          "path": "docs/current-code-map.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 7738,
+          "sha256": "2e26928c3d36577e2594c1348077fb5d6a1316f0163c272bfe4864988565d04f"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+          "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+          "path": "docs/current-code-map.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 7738,
+          "sha256": "2e26928c3d36577e2594c1348077fb5d6a1316f0163c272bfe4864988565d04f"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+          "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+          "path": "docs/current-code-map.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 7738,
+          "sha256": "2e26928c3d36577e2594c1348077fb5d6a1316f0163c272bfe4864988565d04f"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "head": "7d016522258600e495283f7338b19e511fc33210",
+          "branch": "refs/heads/codex/war-38-h3-compiler",
+          "path": "docs/current-code-map.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 7738,
+          "sha256": "2e26928c3d36577e2594c1348077fb5d6a1316f0163c272bfe4864988565d04f"
+        }
+      ]
+    },
+    "034786ada520381e/validation/WAR-101/da3-tabletop-four-props-20261120/README.md": {
+      "sha256": "034786ada520381e7a1c3bcb69bbd23110e462b7efa6871c8fe556128abd0541",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/WAR-101/da3-tabletop-four-props-20261120/README.md",
+          "status": "untracked",
+          "staged": false,
+          "size": 6058,
+          "sha256": "034786ada520381e7a1c3bcb69bbd23110e462b7efa6871c8fe556128abd0541"
+        }
+      ]
+    },
+    "88bed3bf947bf4d5/validation/WAR-103/luna/runs/p83-retry/answer.md": {
+      "sha256": "88bed3bf947bf4d55319e584fd5877af8078558ff81c563296a1e52e2ed42883",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/WAR-103/luna/runs/p83-retry/answer.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2654,
+          "sha256": "88bed3bf947bf4d55319e584fd5877af8078558ff81c563296a1e52e2ed42883"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-103/luna/runs/p83-retry/answer.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2654,
+          "sha256": "88bed3bf947bf4d55319e584fd5877af8078558ff81c563296a1e52e2ed42883"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/validation/WAR-103/luna/runs/p83-retry/answer.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2654,
+          "sha256": "88bed3bf947bf4d55319e584fd5877af8078558ff81c563296a1e52e2ed42883"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+          "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+          "path": "docs/validation/WAR-103/luna/runs/p83-retry/answer.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2654,
+          "sha256": "88bed3bf947bf4d55319e584fd5877af8078558ff81c563296a1e52e2ed42883"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+          "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+          "path": "docs/validation/WAR-103/luna/runs/p83-retry/answer.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2654,
+          "sha256": "88bed3bf947bf4d55319e584fd5877af8078558ff81c563296a1e52e2ed42883"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+          "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+          "path": "docs/validation/WAR-103/luna/runs/p83-retry/answer.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2654,
+          "sha256": "88bed3bf947bf4d55319e584fd5877af8078558ff81c563296a1e52e2ed42883"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+          "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+          "path": "docs/validation/WAR-103/luna/runs/p83-retry/answer.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2654,
+          "sha256": "88bed3bf947bf4d55319e584fd5877af8078558ff81c563296a1e52e2ed42883"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+          "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+          "path": "docs/validation/WAR-103/luna/runs/p83-retry/answer.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2654,
+          "sha256": "88bed3bf947bf4d55319e584fd5877af8078558ff81c563296a1e52e2ed42883"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "head": "7d016522258600e495283f7338b19e511fc33210",
+          "branch": "refs/heads/codex/war-38-h3-compiler",
+          "path": "docs/validation/WAR-103/luna/runs/p83-retry/answer.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2654,
+          "sha256": "88bed3bf947bf4d55319e584fd5877af8078558ff81c563296a1e52e2ed42883"
+        }
+      ]
+    },
+    "93d064b026a789b1/knowledge-governance.md": {
+      "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/knowledge-governance.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 1199,
+          "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/knowledge-governance.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 1199,
+          "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-20261117",
+          "head": "d2ec0028a63084b54f3a09b173ac989765926177",
+          "branch": "refs/heads/war-35-stage-b-20261117",
+          "path": "docs/knowledge-governance.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 1199,
+          "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-rc2-20261117",
+          "head": "baced88c1071ac235f4194331673a44ea60c4164",
+          "branch": "refs/heads/war-35-stage-b-rc2-20261117",
+          "path": "docs/knowledge-governance.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 1199,
+          "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-v0-freeze-preflight-20261117",
+          "head": "f00be854382259a3dc8f7aff4958570807b4a6fc",
+          "branch": "refs/heads/war-35-v0-freeze-preflight-20261117",
+          "path": "docs/knowledge-governance.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 1199,
+          "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+          "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+          "path": "docs/knowledge-governance.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 1199,
+          "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+          "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+          "path": "docs/knowledge-governance.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 1199,
+          "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+          "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+          "path": "docs/knowledge-governance.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 1199,
+          "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+          "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+          "path": "docs/knowledge-governance.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 1199,
+          "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+          "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+          "path": "docs/knowledge-governance.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 1199,
+          "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "head": "7d016522258600e495283f7338b19e511fc33210",
+          "branch": "refs/heads/codex/war-38-h3-compiler",
+          "path": "docs/knowledge-governance.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 1199,
+          "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f"
+        }
+      ]
+    },
+    "bcf8a9f687822801/validation/WAR-103/runs/p17/answer.md": {
+      "sha256": "bcf8a9f687822801ff35e5385a1ce16748da8f8ae55112a922f7cf31ddcb884b",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/WAR-103/runs/p17/answer.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2694,
+          "sha256": "bcf8a9f687822801ff35e5385a1ce16748da8f8ae55112a922f7cf31ddcb884b"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-103/runs/p17/answer.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2694,
+          "sha256": "bcf8a9f687822801ff35e5385a1ce16748da8f8ae55112a922f7cf31ddcb884b"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/validation/WAR-103/runs/p17/answer.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2694,
+          "sha256": "bcf8a9f687822801ff35e5385a1ce16748da8f8ae55112a922f7cf31ddcb884b"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+          "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+          "path": "docs/validation/WAR-103/runs/p17/answer.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2694,
+          "sha256": "bcf8a9f687822801ff35e5385a1ce16748da8f8ae55112a922f7cf31ddcb884b"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+          "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+          "path": "docs/validation/WAR-103/runs/p17/answer.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2694,
+          "sha256": "bcf8a9f687822801ff35e5385a1ce16748da8f8ae55112a922f7cf31ddcb884b"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+          "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+          "path": "docs/validation/WAR-103/runs/p17/answer.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2694,
+          "sha256": "bcf8a9f687822801ff35e5385a1ce16748da8f8ae55112a922f7cf31ddcb884b"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+          "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+          "path": "docs/validation/WAR-103/runs/p17/answer.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2694,
+          "sha256": "bcf8a9f687822801ff35e5385a1ce16748da8f8ae55112a922f7cf31ddcb884b"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+          "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+          "path": "docs/validation/WAR-103/runs/p17/answer.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2694,
+          "sha256": "bcf8a9f687822801ff35e5385a1ce16748da8f8ae55112a922f7cf31ddcb884b"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "head": "7d016522258600e495283f7338b19e511fc33210",
+          "branch": "refs/heads/codex/war-38-h3-compiler",
+          "path": "docs/validation/WAR-103/runs/p17/answer.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 2694,
+          "sha256": "bcf8a9f687822801ff35e5385a1ce16748da8f8ae55112a922f7cf31ddcb884b"
+        }
+      ]
+    },
+    "8c6f05d9fecb44e3/validation/WAR-68/c-interactive-trace.md": {
+      "sha256": "8c6f05d9fecb44e33f0faa761e8874fb8cece5fd54b90f3c00cd282012ed60b0",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/WAR-68/c-interactive-trace.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17394,
+          "sha256": "8c6f05d9fecb44e33f0faa761e8874fb8cece5fd54b90f3c00cd282012ed60b0"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-68/c-interactive-trace.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17394,
+          "sha256": "8c6f05d9fecb44e33f0faa761e8874fb8cece5fd54b90f3c00cd282012ed60b0"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/validation/WAR-68/c-interactive-trace.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17394,
+          "sha256": "8c6f05d9fecb44e33f0faa761e8874fb8cece5fd54b90f3c00cd282012ed60b0"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-20261117",
+          "head": "d2ec0028a63084b54f3a09b173ac989765926177",
+          "branch": "refs/heads/war-35-stage-b-20261117",
+          "path": "docs/validation/WAR-68/c-interactive-trace.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17394,
+          "sha256": "8c6f05d9fecb44e33f0faa761e8874fb8cece5fd54b90f3c00cd282012ed60b0"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-rc2-20261117",
+          "head": "baced88c1071ac235f4194331673a44ea60c4164",
+          "branch": "refs/heads/war-35-stage-b-rc2-20261117",
+          "path": "docs/validation/WAR-68/c-interactive-trace.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17394,
+          "sha256": "8c6f05d9fecb44e33f0faa761e8874fb8cece5fd54b90f3c00cd282012ed60b0"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-v0-freeze-preflight-20261117",
+          "head": "f00be854382259a3dc8f7aff4958570807b4a6fc",
+          "branch": "refs/heads/war-35-v0-freeze-preflight-20261117",
+          "path": "docs/validation/WAR-68/c-interactive-trace.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17394,
+          "sha256": "8c6f05d9fecb44e33f0faa761e8874fb8cece5fd54b90f3c00cd282012ed60b0"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+          "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+          "path": "docs/validation/WAR-68/c-interactive-trace.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17394,
+          "sha256": "8c6f05d9fecb44e33f0faa761e8874fb8cece5fd54b90f3c00cd282012ed60b0"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+          "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+          "path": "docs/validation/WAR-68/c-interactive-trace.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17394,
+          "sha256": "8c6f05d9fecb44e33f0faa761e8874fb8cece5fd54b90f3c00cd282012ed60b0"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+          "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+          "path": "docs/validation/WAR-68/c-interactive-trace.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17394,
+          "sha256": "8c6f05d9fecb44e33f0faa761e8874fb8cece5fd54b90f3c00cd282012ed60b0"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+          "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+          "path": "docs/validation/WAR-68/c-interactive-trace.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17394,
+          "sha256": "8c6f05d9fecb44e33f0faa761e8874fb8cece5fd54b90f3c00cd282012ed60b0"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+          "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+          "path": "docs/validation/WAR-68/c-interactive-trace.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17394,
+          "sha256": "8c6f05d9fecb44e33f0faa761e8874fb8cece5fd54b90f3c00cd282012ed60b0"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "head": "7d016522258600e495283f7338b19e511fc33210",
+          "branch": "refs/heads/codex/war-38-h3-compiler",
+          "path": "docs/validation/WAR-68/c-interactive-trace.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 17394,
+          "sha256": "8c6f05d9fecb44e33f0faa761e8874fb8cece5fd54b90f3c00cd282012ed60b0"
+        }
+      ]
+    },
+    "f20a69d07b0c11ab/planning/WAR-90/permission-compact-20261116/review/reviewer-security/prompt.md": {
+      "sha256": "f20a69d07b0c11abc0ceefb4f035e3fde594a8735a8b7a6ba47e41c008b2b6ed",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/reviewer-security/prompt.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 20643,
+          "sha256": "f20a69d07b0c11abc0ceefb4f035e3fde594a8735a8b7a6ba47e41c008b2b6ed"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/reviewer-security/prompt.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 20643,
+          "sha256": "f20a69d07b0c11abc0ceefb4f035e3fde594a8735a8b7a6ba47e41c008b2b6ed"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/reviewer-security/prompt.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 20643,
+          "sha256": "f20a69d07b0c11abc0ceefb4f035e3fde594a8735a8b7a6ba47e41c008b2b6ed"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+          "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/reviewer-security/prompt.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 20643,
+          "sha256": "f20a69d07b0c11abc0ceefb4f035e3fde594a8735a8b7a6ba47e41c008b2b6ed"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+          "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/reviewer-security/prompt.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 20643,
+          "sha256": "f20a69d07b0c11abc0ceefb4f035e3fde594a8735a8b7a6ba47e41c008b2b6ed"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+          "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/reviewer-security/prompt.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 20643,
+          "sha256": "f20a69d07b0c11abc0ceefb4f035e3fde594a8735a8b7a6ba47e41c008b2b6ed"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+          "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/reviewer-security/prompt.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 20643,
+          "sha256": "f20a69d07b0c11abc0ceefb4f035e3fde594a8735a8b7a6ba47e41c008b2b6ed"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+          "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/reviewer-security/prompt.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 20643,
+          "sha256": "f20a69d07b0c11abc0ceefb4f035e3fde594a8735a8b7a6ba47e41c008b2b6ed"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "head": "7d016522258600e495283f7338b19e511fc33210",
+          "branch": "refs/heads/codex/war-38-h3-compiler",
+          "path": "docs/planning/WAR-90/permission-compact-20261116/review/reviewer-security/prompt.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 20643,
+          "sha256": "f20a69d07b0c11abc0ceefb4f035e3fde594a8735a8b7a6ba47e41c008b2b6ed"
+        }
+      ]
+    },
+    "4d8edcb664659d78/planning/WAR-90/pilot-D/skill/references/knowledge-index.md": {
+      "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/planning/WAR-90/pilot-D/skill/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/planning/WAR-89/director-skill-v0-candidate/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/planning/WAR-89/text-test-round1-20261114/skill-snapshot/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/planning/WAR-90/pilot-D/skill/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/planning/WAR-89/director-skill-v0-candidate/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+          "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+          "path": "docs/planning/WAR-89/text-test-round1-20261114/skill-snapshot/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/planning/WAR-90/pilot-D/skill/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/planning/WAR-89/director-skill-v0-candidate/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+          "branch": "refs/heads/codex/war-151-i1-20261124",
+          "path": "docs/planning/WAR-89/text-test-round1-20261114/skill-snapshot/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+          "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+          "path": "docs/planning/WAR-90/pilot-D/skill/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+          "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+          "path": "docs/planning/WAR-89/director-skill-v0-candidate/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+          "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+          "path": "docs/planning/WAR-89/text-test-round1-20261114/skill-snapshot/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+          "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+          "path": "docs/planning/WAR-90/pilot-D/skill/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+          "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+          "path": "docs/planning/WAR-89/director-skill-v0-candidate/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+          "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+          "path": "docs/planning/WAR-89/text-test-round1-20261114/skill-snapshot/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+          "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+          "path": "docs/planning/WAR-90/pilot-D/skill/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+          "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+          "path": "docs/planning/WAR-89/director-skill-v0-candidate/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+          "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+          "path": "docs/planning/WAR-89/text-test-round1-20261114/skill-snapshot/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+          "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+          "path": "docs/planning/WAR-90/pilot-D/skill/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+          "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+          "path": "docs/planning/WAR-89/director-skill-v0-candidate/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+          "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+          "path": "docs/planning/WAR-89/text-test-round1-20261114/skill-snapshot/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+          "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+          "path": "docs/planning/WAR-90/pilot-D/skill/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+          "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+          "path": "docs/planning/WAR-89/director-skill-v0-candidate/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+          "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+          "path": "docs/planning/WAR-89/text-test-round1-20261114/skill-snapshot/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "head": "7d016522258600e495283f7338b19e511fc33210",
+          "branch": "refs/heads/codex/war-38-h3-compiler",
+          "path": "docs/planning/WAR-90/pilot-D/skill/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "head": "7d016522258600e495283f7338b19e511fc33210",
+          "branch": "refs/heads/codex/war-38-h3-compiler",
+          "path": "docs/planning/WAR-89/director-skill-v0-candidate/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        },
+        {
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "head": "7d016522258600e495283f7338b19e511fc33210",
+          "branch": "refs/heads/codex/war-38-h3-compiler",
+          "path": "docs/planning/WAR-89/text-test-round1-20261114/skill-snapshot/references/knowledge-index.md",
+          "status": "tracked_clean",
+          "staged": false,
+          "size": 6799,
+          "sha256": "4d8edcb664659d78f897aa7baa8c1f275a57b5ff128ab433c95745b32a5e2519"
+        }
+      ]
+    },
+    "a89f362ec06d1ca5/validation/XIA-56-pure-beat-p0/sample-2.md": {
+      "sha256": "a89f362ec06d1ca541de380c536b350010fa328cf41e51c7300ea1539894a425",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/validation/XIA-56-pure-beat-p0/sample-2.md",
+          "status": "untracked",
+          "staged": false,
+          "size": 9833,
+          "sha256": "a89f362ec06d1ca541de380c536b350010fa328cf41e51c7300ea1539894a425"
+        }
+      ]
+    },
+    "26309700e8108704/knowledge-governance.md": {
+      "sha256": "26309700e81087047a40530721549eea11df0878ffac980a21c44c961d452985",
+      "sources": [
+        {
+          "root": "/home/sean/projects/canvas-lab",
+          "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+          "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+          "path": "docs/knowledge-governance.md",
+          "status": "tracked_modified",
+          "staged": false,
+          "size": 1273,
+          "sha256": "26309700e81087047a40530721549eea11df0878ffac980a21c44c961d452985"
+        }
+      ]
+    }
+  },
+  "bytes": 401176,
+  "seed": 152
+}

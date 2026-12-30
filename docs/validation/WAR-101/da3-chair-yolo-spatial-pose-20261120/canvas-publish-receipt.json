@@ -1,0 +1,16 @@
+{
+  "status": "PUBLISHED_AND_READ_BACK",
+  "projectId": "coD6mFizSohl4Bl0sx_mm",
+  "nodeCount": 30,
+  "connectionCount": 26,
+  "ids": [
+    "war101-20261120-s9-overlay",
+    "war101-20261120-s9-a-original",
+    "war101-20261120-s9-b-original",
+    "war101-20261120-s9-a-side",
+    "war101-20261120-s9-b-side",
+    "war101-20261120-s9-note"
+  ],
+  "seconds": 0.56,
+  "utc": "2026-11-20T12:34:30.458231+00:00"
+}

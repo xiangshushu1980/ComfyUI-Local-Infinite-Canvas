@@ -1,0 +1,106 @@
+[
+  {
+    "label": "L1_mode_only",
+    "model": "gpt-6-luna",
+    "transport": "http",
+    "explicit": false,
+    "options": {
+      "prompt_cache_options": {
+        "mode": "implicit"
+      }
+    },
+    "elapsedMs": 865,
+    "error": {
+      "name": "ChatGPTError",
+      "code": "invalid_parameter",
+      "status": 400,
+      "message": "ChatGPT rejected this request. Check its input, model, and supported options."
+    }
+  },
+  {
+    "label": "L2_ttl_only",
+    "model": "gpt-6-luna",
+    "transport": "http",
+    "explicit": false,
+    "options": {
+      "prompt_cache_options": {
+        "ttl": "30m"
+      }
+    },
+    "elapsedMs": 585,
+    "error": {
+      "name": "ChatGPTError",
+      "code": "invalid_parameter",
+      "status": 400,
+      "message": "ChatGPT rejected this request. Check its input, model, and supported options."
+    }
+  },
+  {
+    "label": "L3_breakpoint_only",
+    "model": "gpt-6-luna",
+    "transport": "http",
+    "explicit": true,
+    "options": {},
+    "elapsedMs": 494,
+    "error": {
+      "name": "ChatGPTError",
+      "code": "invalid_parameter",
+      "status": 400,
+      "message": "ChatGPT rejected this request. Check its input, model, and supported options."
+    }
+  },
+  {
+    "label": "L4_explicit_mode",
+    "model": "gpt-6-luna",
+    "transport": "http",
+    "explicit": true,
+    "options": {
+      "prompt_cache_options": {
+        "mode": "explicit"
+      }
+    },
+    "elapsedMs": 509,
+    "error": {
+      "name": "ChatGPTError",
+      "code": "invalid_parameter",
+      "status": 400,
+      "message": "ChatGPT rejected this request. Check its input, model, and supported options."
+    }
+  },
+  {
+    "label": "S1_mode_only",
+    "model": "gpt-6.2-sol",
+    "transport": "http",
+    "explicit": false,
+    "options": {
+      "prompt_cache_options": {
+        "mode": "implicit"
+      }
+    },
+    "elapsedMs": 422,
+    "error": {
+      "name": "ChatGPTError",
+      "code": "invalid_parameter",
+      "status": 400,
+      "message": "ChatGPT rejected this request. Check its input, model, and supported options."
+    }
+  },
+  {
+    "label": "S2_ttl_only",
+    "model": "gpt-6.2-sol",
+    "transport": "http",
+    "explicit": false,
+    "options": {
+      "prompt_cache_options": {
+        "ttl": "30m"
+      }
+    },
+    "elapsedMs": 617,
+    "error": {
+      "name": "ChatGPTError",
+      "code": "invalid_parameter",
+      "status": 400,
+      "message": "ChatGPT rejected this request. Check its input, model, and supported options."
+    }
+  }
+]

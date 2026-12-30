@@ -1,0 +1,21 @@
+{
+  "source": "/home/sean/.local/share/strata/components/control/0.1.78/serve/server.py",
+  "source_sha256": "7891dddebf601bf0482287cc45eff7082e37ef1cb1a15c40a8c097e27857ed4b",
+  "runner_config_sha256": "9911e7266193d5c26b589b3a12b1ba8b7b3194cca9acb721676e777e47f85ba7",
+  "installed_hook_sha256": "fbe0a9dfcf84098c494645fd935fda53098b9f26be3f75f61f9d467d47832d2b",
+  "arch": "qwen4exp_q4_lite",
+  "vision_gpu": false,
+  "vision_elastic_explicit": null,
+  "idle_unload_s": 0,
+  "strict_hook": true,
+  "hook_timeout": 15,
+  "lazy": true,
+  "cli_idle_override": false,
+  "source_evidence": [
+    "ensure_loaded caller holds FIFO; before_load strict refusal precedes engine restart (5359-5458)",
+    "load() FIFO (5504-5537); unload() nonblocking FIFO, busy or terminal ack, cleanup before return (5580-5610)",
+    "/load and /unload HTTP response contract (8386-8427)",
+    "vision reader cpu_only from cfg.gpu (3368), elastic GPU path _vision_up (5156-5205) and image pre-processing before generation (6019-6036, 6155-6167); currently CPU reader only, future GPU vision cannot inherit this attestation",
+    "vision defaults require gpu=true (9661-9708); runtime idle setting from cli/config (10404)"
+  ]
+}

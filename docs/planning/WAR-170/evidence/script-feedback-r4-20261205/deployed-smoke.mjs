@@ -1,0 +1,30 @@
+import {createRequire} from "node:module";
+import {writeFile} from "node:fs/promises";
+import assert from "node:assert/strict";
+const {chromium}=createRequire(import.meta.url)("/home/sean/.npm/_npx/e41f203b7505f1fb/node_modules/playwright");
+const id="war170-e1-last-letter",base="http://127.0.0.1:3000";
+const read=async()=> (await fetch(base+"/api/storage/projects/"+id).then(r=>r.json())).value;
+const before=await read();
+const browser=await chromium.launch({headless:true,executablePath:"/home/sean/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome",args:["--host-resolver-rules=MAP canvas.localhost 127.0.0.1","--no-proxy-server","--disable-gpu","--disable-background-networking","--no-first-run","--disable-dev-shm-usage"]});
+try{
+ const p=await browser.newPage({viewport:{width:1800,height:1100}});
+ const errors=[];p.on("pageerror",e=>errors.push(e.message));
+ await p.goto("http://canvas.localhost/canvas/"+id);
+ const status=p.getByLabel("本地工作流状态",{exact:true});
+ await status.locator("[data-local-status-compact]").waitFor({timeout:15000});
+ assert.equal(await status.locator("[data-local-status-compact] svg").count(),3);
+ const headings=p.locator("[data-professional-title]");
+ await headings.first().waitFor({timeout:15000});
+ const texts=await headings.allTextContents();
+ const visible=await p.locator("[data-professional-heading]").evaluateAll(els=>els.map(el=>({text:el.textContent,bodyH1:el.parentElement.querySelectorAll(".cnv-md h1").length})));
+ assert.ok(texts.length>0);
+ assert.ok(visible.some(x=>x.bodyH1===0));
+ assert.equal(await p.locator("[data-node-panel]").count(),0);
+ const after=await read();
+ assert.deepEqual(after.nodes.map(n=>[n.id,n.title,n.metadata?.content]),before.nodes.map(n=>[n.id,n.title,n.metadata?.content]));
+ assert.deepEqual(errors,[]);
+ const proof={headings:texts,visibleCards:visible,status:await status.locator("[data-local-status-compact]").innerText(),svgCount:3,pageErrors:errors,storedContentUnchanged:true,version:after.nodes.find(n=>n.metadata?.war170Projection==="overall")?.metadata?.projectionVersion};
+ await p.screenshot({path:new URL("./deployed-r4.png",import.meta.url).pathname});
+ await writeFile(new URL("./deployed-smoke.json",import.meta.url),JSON.stringify(proof,null,2));
+ console.log(JSON.stringify(proof));
+}finally{await browser.close();}

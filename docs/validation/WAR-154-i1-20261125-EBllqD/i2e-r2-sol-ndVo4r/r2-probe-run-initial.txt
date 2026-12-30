@@ -1,0 +1,8 @@
+$ /usr/bin/time -f "wall=%e exit=%x" python3 -B /home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2e-r2-sol-ndVo4r/r2-astra-qmd-probe.py /home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2e-r2-sol-ndVo4r/r2-probes.json
+Traceback (most recent call last):
+  File "/home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2e-r2-sol-ndVo4r/r2-astra-qmd-probe.py", line 263, in <module>
+    assert result(key)["status"] == "STALE", (key, result(key))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('q-generation-after-failure', {'status': 'INCOMPLETE', 'error': 'lexical index missing; run refresh', 'generation': 2, 'scope': ['docs']})
+Command exited with non-zero status 1
+wall=21.43 exit=1

@@ -1,0 +1,37 @@
+{
+  "commandId": "war95-shot02-left-001",
+  "status": "MCP_PATCH_SAVED",
+  "sourceCase": "WAR-65 D assisted v1 eight-shot / WAR-72 derived hypothesis, NOT WAR-90 four-shot",
+  "baseHash": "f65b0ceaa0779c5bf1856237835cdfcc13c04919bc950075ee8725d73dc8d4c3",
+  "candidate": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-95\\run1\\candidate.blend",
+  "allowedChangedId": "camera:shot02",
+  "deltaLocalCameraX": -0.22,
+  "deltaWorldXYZ": [
+    -0.1523571,
+    0.1587052,
+    0.0
+  ],
+  "oldPosition": [
+    -2.5,
+    -2.4000001,
+    1.7
+  ],
+  "newPosition": [
+    -2.6523571,
+    -2.2412949,
+    1.7
+  ],
+  "oldEuler": [
+    1.3714895,
+    -0.0,
+    -0.8058035
+  ],
+  "newEuler": [
+    1.3718796,
+    1e-07,
+    -0.8692006
+  ],
+  "otherCameraUnaffected": true,
+  "sceneSaved": true,
+  "notFormalApproval": true
+}

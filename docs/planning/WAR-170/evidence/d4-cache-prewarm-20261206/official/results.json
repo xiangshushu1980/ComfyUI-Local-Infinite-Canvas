@@ -1,0 +1,136 @@
+[
+  {
+    "label": "P0_default_control",
+    "model": "gpt-6-luna",
+    "transport": "http",
+    "explicit": false,
+    "options": {},
+    "elapsedMs": 4001,
+    "id": "resp_08fe33df3d09de9c016b14ec0bbbd087d0adc761b3df4d7d0a",
+    "returnedModel": "gpt-6-luna",
+    "serviceTier": "default",
+    "usage": {
+      "input_tokens": 3268,
+      "input_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_30m_tokens": 0,
+          "ttl_12h_tokens": 0
+        }
+      },
+      "output_tokens": 9,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 3277,
+      "attribution": {
+        "items": {
+          "msg_08fe33df3d09de9c016b14ec0bbc2487d08b5cc4268369a754": {
+            "input_tokens": 3219,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "output_tokens": 0,
+            "content": [
+              {
+                "input_tokens": 3219,
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "output_tokens": 0
+              }
+            ]
+          },
+          "msg_08fe33df3d09de9c016b14ec0bbc2487d08dfce81a1955f34d": {
+            "input_tokens": 13,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "output_tokens": 0,
+            "content": [
+              {
+                "input_tokens": 13,
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "output_tokens": 0
+              }
+            ]
+          },
+          "msg_08fe33df3d09de9c016b14ec0c773c87d0861ed57030ab1562": {
+            "input_tokens": 2,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "output_tokens": 9,
+            "content": [
+              {
+                "input_tokens": 2,
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "output_tokens": 9
+              }
+            ]
+          }
+        },
+        "request_fields": {
+          "tools": {
+            "input_tokens": 34,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "output_tokens": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "label": "P1_prewarm_http",
+    "model": "gpt-6-luna",
+    "transport": "http",
+    "explicit": false,
+    "options": {
+      "prompt_cache_options": {
+        "prewarm": true
+      }
+    },
+    "elapsedMs": 1126,
+    "error": {
+      "name": "ChatGPTError",
+      "code": "invalid_parameter",
+      "status": 400,
+      "message": "ChatGPT rejected this request. Check its input, model, and supported options."
+    }
+  },
+  {
+    "label": "P2_prewarm_ws",
+    "model": "gpt-6-luna",
+    "transport": "ws",
+    "explicit": false,
+    "options": {
+      "prompt_cache_options": {
+        "prewarm": true
+      }
+    },
+    "elapsedMs": 777,
+    "error": {
+      "name": "ChatGPTError",
+      "code": "stream_interrupted",
+      "message": "WebSocket response interrupted."
+    }
+  },
+  {
+    "label": "P3_prewarm_sol",
+    "model": "gpt-6.2-sol",
+    "transport": "http",
+    "explicit": false,
+    "options": {
+      "prompt_cache_options": {
+        "prewarm": true
+      }
+    },
+    "elapsedMs": 454,
+    "error": {
+      "name": "ChatGPTError",
+      "code": "invalid_parameter",
+      "status": 400,
+      "message": "ChatGPT rejected this request. Check its input, model, and supported options."
+    }
+  }
+]

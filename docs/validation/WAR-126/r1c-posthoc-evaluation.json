@@ -1,0 +1,239 @@
+{
+  "stage": "WAR-126 R1c independent post-hoc evaluation",
+  "reference": "WAR-121 P4 candidate associations plus R2 table identity; not independent physical ground truth",
+  "leakageGuard": "reference file only read in this evaluator, never clustering",
+  "nObservations": 20,
+  "referenceGroups": {
+    "P4_Chair_Cluster_01": 5,
+    "P4_Chair_Cluster_02": 5,
+    "P4_Couch_Cluster_03": 3,
+    "table": 6,
+    "P4_Chair_Cluster_04": 1
+  },
+  "predictedGroups": {
+    "candidate-chair-01": 1,
+    "candidate-chair-02": 5,
+    "candidate-chair-03": 5,
+    "candidate-couch-01": 3,
+    "candidate-dining-table-01": 6
+  },
+  "pairwise": {
+    "tp": 38,
+    "fp": 0,
+    "fn": 0,
+    "tn": 152,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "ARI": 1.0
+  },
+  "objectPurityAgainstP4": {
+    "candidate-chair-01": {
+      "P4_Chair_Cluster_04": 1
+    },
+    "candidate-chair-02": {
+      "P4_Chair_Cluster_02": 5
+    },
+    "candidate-chair-03": {
+      "P4_Chair_Cluster_01": 5
+    },
+    "candidate-couch-01": {
+      "P4_Couch_Cluster_03": 3
+    },
+    "candidate-dining-table-01": {
+      "table": 6
+    }
+  },
+  "heldout": {
+    "total": 20,
+    "correct": 19,
+    "wrong": 0,
+    "abstained": 1,
+    "coverage": 0.95,
+    "accuracyOnAccepted": 1.0,
+    "rows": [
+      {
+        "obs": "f0001-chair-00",
+        "oracleGroup": "P4_Chair_Cluster_01",
+        "decision": "MATCH",
+        "correctAgainstP4": true,
+        "matchedTrainingSourceGroups": [
+          "P4_Chair_Cluster_01"
+        ]
+      },
+      {
+        "obs": "f0001-chair-02",
+        "oracleGroup": "P4_Chair_Cluster_02",
+        "decision": "MATCH",
+        "correctAgainstP4": true,
+        "matchedTrainingSourceGroups": [
+          "P4_Chair_Cluster_02"
+        ]
+      },
+      {
+        "obs": "f0001-couch-00",
+        "oracleGroup": "P4_Couch_Cluster_03",
+        "decision": "MATCH",
+        "correctAgainstP4": true,
+        "matchedTrainingSourceGroups": [
+          "P4_Couch_Cluster_03"
+        ]
+      },
+      {
+        "obs": "f0001-dining-table-00",
+        "oracleGroup": "table",
+        "decision": "MATCH",
+        "correctAgainstP4": true,
+        "matchedTrainingSourceGroups": [
+          "table"
+        ]
+      },
+      {
+        "obs": "f0024-chair-00",
+        "oracleGroup": "P4_Chair_Cluster_01",
+        "decision": "MATCH",
+        "correctAgainstP4": true,
+        "matchedTrainingSourceGroups": [
+          "P4_Chair_Cluster_01"
+        ]
+      },
+      {
+        "obs": "f0024-chair-02",
+        "oracleGroup": "P4_Chair_Cluster_02",
+        "decision": "MATCH",
+        "correctAgainstP4": true,
+        "matchedTrainingSourceGroups": [
+          "P4_Chair_Cluster_02"
+        ]
+      },
+      {
+        "obs": "f0024-couch-00",
+        "oracleGroup": "P4_Couch_Cluster_03",
+        "decision": "MATCH",
+        "correctAgainstP4": true,
+        "matchedTrainingSourceGroups": [
+          "P4_Couch_Cluster_03"
+        ]
+      },
+      {
+        "obs": "f0024-dining-table-00",
+        "oracleGroup": "table",
+        "decision": "MATCH",
+        "correctAgainstP4": true,
+        "matchedTrainingSourceGroups": [
+          "table"
+        ]
+      },
+      {
+        "obs": "f0048-chair-00",
+        "oracleGroup": "P4_Chair_Cluster_01",
+        "decision": "MATCH",
+        "correctAgainstP4": true,
+        "matchedTrainingSourceGroups": [
+          "P4_Chair_Cluster_01"
+        ]
+      },
+      {
+        "obs": "f0048-chair-02",
+        "oracleGroup": "P4_Chair_Cluster_02",
+        "decision": "MATCH",
+        "correctAgainstP4": true,
+        "matchedTrainingSourceGroups": [
+          "P4_Chair_Cluster_02"
+        ]
+      },
+      {
+        "obs": "f0048-couch-00",
+        "oracleGroup": "P4_Couch_Cluster_03",
+        "decision": "MATCH",
+        "correctAgainstP4": true,
+        "matchedTrainingSourceGroups": [
+          "P4_Couch_Cluster_03"
+        ]
+      },
+      {
+        "obs": "f0048-dining-table-00",
+        "oracleGroup": "table",
+        "decision": "MATCH",
+        "correctAgainstP4": true,
+        "matchedTrainingSourceGroups": [
+          "table"
+        ]
+      },
+      {
+        "obs": "f0071-chair-00",
+        "oracleGroup": "P4_Chair_Cluster_01",
+        "decision": "MATCH",
+        "correctAgainstP4": true,
+        "matchedTrainingSourceGroups": [
+          "P4_Chair_Cluster_01"
+        ]
+      },
+      {
+        "obs": "f0071-chair-01",
+        "oracleGroup": "P4_Chair_Cluster_04",
+        "decision": "ABSTAIN"
+      },
+      {
+        "obs": "f0071-chair-02",
+        "oracleGroup": "P4_Chair_Cluster_02",
+        "decision": "MATCH",
+        "correctAgainstP4": true,
+        "matchedTrainingSourceGroups": [
+          "P4_Chair_Cluster_02"
+        ]
+      },
+      {
+        "obs": "f0071-dining-table-00",
+        "oracleGroup": "table",
+        "decision": "MATCH",
+        "correctAgainstP4": true,
+        "matchedTrainingSourceGroups": [
+          "table"
+        ]
+      },
+      {
+        "obs": "f0094-chair-00",
+        "oracleGroup": "P4_Chair_Cluster_01",
+        "decision": "MATCH",
+        "correctAgainstP4": true,
+        "matchedTrainingSourceGroups": [
+          "P4_Chair_Cluster_01"
+        ]
+      },
+      {
+        "obs": "f0094-chair-01",
+        "oracleGroup": "P4_Chair_Cluster_02",
+        "decision": "MATCH",
+        "correctAgainstP4": true,
+        "matchedTrainingSourceGroups": [
+          "P4_Chair_Cluster_02"
+        ]
+      },
+      {
+        "obs": "f0094-dining-table-00",
+        "oracleGroup": "table",
+        "decision": "MATCH",
+        "correctAgainstP4": true,
+        "matchedTrainingSourceGroups": [
+          "table"
+        ]
+      },
+      {
+        "obs": "f0141-dining-table-00",
+        "oracleGroup": "table",
+        "decision": "MATCH",
+        "correctAgainstP4": true,
+        "matchedTrainingSourceGroups": [
+          "table"
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "P4 reference association is itself estimated and not independent 3D ground truth",
+    "No R2 second scene, no Blender Agent natural-language test",
+    "Association hyperparameters selected using Studio11 geometry, not blind held-out scene",
+    "Single-view unseen objects intentionally abstain instead of asserting identity"
+  ]
+}

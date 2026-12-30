@@ -1,0 +1,160 @@
+{
+  "status": "PASS",
+  "shotResults": {
+    "A_push": {
+      "shot": "A_push",
+      "frames": 144,
+      "seconds": 6,
+      "fps": 24,
+      "originalMP4": {
+        "path": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/A_push_6s_original_960x540.mp4",
+        "sha256": "292d8bc05982e5ac8ff3bf06bf1ed4b3f4760a61fef7937d0bb7c45391e7f440",
+        "bytes": 5006407
+      },
+      "previewMP4": {
+        "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/A_push_canvas_800x450.mp4",
+        "sha256": "0ee86392ef293920d222d821652fe9bcacb9bd7126d5f7594c854ef5b20ae59b",
+        "bytes": 430386
+      },
+      "filmstrip": {
+        "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/A_push_filmstrip.jpg",
+        "sha256": "88462a8311c580d95681774e014a7c2fa4d1517ef832cf89b72e116ab474fb21"
+      },
+      "blend": {
+        "path": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/A_push_gaussian_camera_6s.blend",
+        "sha256": "a0ae4014cba5adaa52ae36fbbe83ccca66acd6b1000ac40d2c79c9b0484cecd6",
+        "bytes": 92312136
+      },
+      "trajectory": {
+        "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/A_push_trajectory.json",
+        "sha256": "87a9ea7f6bf4d5569f605df64f30729fb1afe4743238caf7c5e3e907d4743d8e"
+      },
+      "maxSmallPixelDiff": 1.6085185185185185,
+      "meanSmallPixelDiff": 1.250532731157731,
+      "fullVideoInfo": {
+        "width": 960,
+        "height": 540,
+        "r_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_frames": "144"
+      }
+    },
+    "B_pull": {
+      "shot": "B_pull",
+      "frames": 144,
+      "seconds": 6,
+      "fps": 24,
+      "originalMP4": {
+        "path": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/B_pull/B_pull_6s_original_960x540.mp4",
+        "sha256": "aef4bf19f7126b322a6fbe82d540697b1280f720e2bb649ede3ba1145518f566",
+        "bytes": 4989722
+      },
+      "previewMP4": {
+        "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/B_pull_canvas_800x450.mp4",
+        "sha256": "d6a01585dab7ae1e927807552940522ca1c1c6facd8af8be76d4cf9f19db1857",
+        "bytes": 415645
+      },
+      "filmstrip": {
+        "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/B_pull_filmstrip.jpg",
+        "sha256": "cc9ad119431febbf60520f2a1cb69537693e68ea80ca26893149feb06e93160c"
+      },
+      "blend": {
+        "path": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/B_pull/B_pull_gaussian_camera_6s.blend",
+        "sha256": "abe55d518a755a4d19a99d8dc45f3518b1cbe71b6936260b53c8a269c703dcd7",
+        "bytes": 92312244
+      },
+      "trajectory": {
+        "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/B_pull_trajectory.json",
+        "sha256": "146f07dcb1c4e6c66d3e460a878d6b53639b6590085dd02e9732134f78676a8e"
+      },
+      "maxSmallPixelDiff": 1.6047685185185185,
+      "meanSmallPixelDiff": 1.2502432983682983,
+      "fullVideoInfo": {
+        "width": 960,
+        "height": 540,
+        "r_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_frames": "144"
+      }
+    },
+    "C_pan": {
+      "shot": "C_pan",
+      "frames": 144,
+      "seconds": 6,
+      "fps": 24,
+      "originalMP4": {
+        "path": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/C_pan/C_pan_6s_original_960x540.mp4",
+        "sha256": "08d55bcb91d3266e54727796bb689ee32587260b2b0a1f06a0c52dc2f241c84f",
+        "bytes": 5219409
+      },
+      "previewMP4": {
+        "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/C_pan_canvas_800x450.mp4",
+        "sha256": "5c61472d6678f19bb54b840e6d33f7c4a680e813de7d785aec2155d7fd804853",
+        "bytes": 391706
+      },
+      "filmstrip": {
+        "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/C_pan_filmstrip.jpg",
+        "sha256": "acb640e6f90b54abd1699e3fe80dd7902b9b2b5f27449057284ef29f44d449e7"
+      },
+      "blend": {
+        "path": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/C_pan/C_pan_gaussian_camera_6s.blend",
+        "sha256": "7c1774e82cb89987ea1a4f98a55d07623bd8338af6da5a7d44b8f32bcd2b5a96",
+        "bytes": 92312211
+      },
+      "trajectory": {
+        "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/C_pan_trajectory.json",
+        "sha256": "c07631c4fe52418d7db90c0a9e5ac04f01945c1fdcde2ec90ba0db0030a5f3e6"
+      },
+      "maxSmallPixelDiff": 2.153726851851852,
+      "meanSmallPixelDiff": 1.5848467042217045,
+      "fullVideoInfo": {
+        "width": 960,
+        "height": 540,
+        "r_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_frames": "144"
+      }
+    },
+    "D_truck": {
+      "shot": "D_truck",
+      "frames": 144,
+      "seconds": 6,
+      "fps": 24,
+      "originalMP4": {
+        "path": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/D_truck_6s_original_960x540.mp4",
+        "sha256": "835e3e118de95264827dfa3d0a7e147b2968b1f7be5c5d2434591f7e0f3bd04c",
+        "bytes": 4954270
+      },
+      "previewMP4": {
+        "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/D_truck_canvas_800x450.mp4",
+        "sha256": "431daa1e29b75a2df18f18346d75aa34abfb895079e6c215528a3e07273dad1b",
+        "bytes": 427632
+      },
+      "filmstrip": {
+        "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/D_truck_filmstrip.jpg",
+        "sha256": "44f9cbb57b36b88328e126161fbdf6c8cf76974e1960152704f71045581a70bb"
+      },
+      "blend": {
+        "path": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/D_truck_gaussian_camera_6s.blend",
+        "sha256": "65649f36d1f3cb95625430aff0069c107096e107e503215eff88fcd265a88c56",
+        "bytes": 92312314
+      },
+      "trajectory": {
+        "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s4-camera-basics-20261121/D_truck_trajectory.json",
+        "sha256": "0f05f80869a6a670e92c16b914bf136e7cc265c6d3b5bca1fef5564630a84da4"
+      },
+      "maxSmallPixelDiff": 1.184837962962963,
+      "meanSmallPixelDiff": 1.004069055944056,
+      "fullVideoInfo": {
+        "width": 960,
+        "height": 540,
+        "r_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_frames": "144"
+      }
+    }
+  },
+  "startedUnix": 1795191836.1616626,
+  "sourceScene": "WAR105-S0, frozen 3DGS",
+  "elapsedSeconds": 53.768
+}

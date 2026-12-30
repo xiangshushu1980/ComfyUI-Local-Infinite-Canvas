@@ -1,0 +1,8 @@
+All tests use isolated candidate; env -i private HOME/TMPDIR/XDG NODE_ENV=test LANG=C.UTF-8 timeout150; no real inference.
+First: node --import tsx --test --test-concurrency=2 packages/server/src/models/{director-text,director-e1c,strata-real-io}.test.ts
+First suite exit0, server/workbench tsc exit2 unchanged. Outer shell exited1 only because root was unbound during diff; subsequent separate cmp verified diagnostics byte-identical.
+Final: node --import tsx --test --test-concurrency=2 packages/server/src/models/{professional-provider,professional-candidates,strata-responses,strata-failure,professional-sdk,director-text,professional-chat-fork,professional-usage,professional-work-context,professional-activity,hive-memory-admission,strata-lifecycle,strata-lease-protocol,strata-drain-barrier,strata-real-io,director-e1c,project-deletion}.test.ts packages/server/src/server/http-local-origin.test.ts
+Workbench (cwd packages/workbench): node --import tsx --test tests/*.test.ts
+Formal (cwd packages/server): node --import tsx --test --test-concurrency=2 src/models/script-stage-host.test.ts
+Typecheck: node_modules/.bin/tsc -p packages/server/tsconfig.json --pretty false; node_modules/.bin/tsc -p packages/workbench/tsconfig.json --incremental false --pretty false
+Browser: copy browser-fixture.html=>index.html, browser-fixture.tsx=>main.tsx, browser-run.mjs=>run.mjs into temporary packages/workbench/.c4e-r1a-fixture-XXXXXX; NODE_ENV=development env -i private HOME/TMP/XDG timeout120 node <fixture>/run.mjs <evidence>. Chromium --disable-gpu, random localhost port, mock API, external origins blocked. Cleanup scratch fixture.

@@ -1,0 +1,61 @@
+{
+  "experimentNo": 9,
+  "stageId": "03b_correct_chair_layout",
+  "startedAtUtc": "2026-11-19T13:17:11.217638+00:00",
+  "endedAtUtc": "2026-11-19T13:17:11.860494+00:00",
+  "wallDurationMs": 643,
+  "status": "SUCCESS",
+  "revisionId": "009-corrected-2rows-of-2",
+  "previousCandidateFailure": "v1 reused compass four-side layout; Qwen image visibly two chairs far/two near",
+  "sourceEvidence": "qwen_source.png",
+  "chairChange": [
+    {
+      "oldId": "chair_w",
+      "newId": "chair_nw",
+      "xy": [
+        -0.57,
+        1.16
+      ],
+      "headingDeg": 180,
+      "basis": "Qwen visible 2 far + 2 near chairs; world XY metric hypothetical"
+    },
+    {
+      "oldId": "chair_e",
+      "newId": "chair_ne",
+      "xy": [
+        0.57,
+        1.16
+      ],
+      "headingDeg": 180,
+      "basis": "Qwen visible 2 far + 2 near chairs; world XY metric hypothetical"
+    },
+    {
+      "oldId": "chair_n",
+      "newId": "chair_sw",
+      "xy": [
+        -0.57,
+        -1.18
+      ],
+      "headingDeg": 0,
+      "basis": "Qwen visible 2 far + 2 near chairs; world XY metric hypothetical"
+    },
+    {
+      "oldId": "chair_s",
+      "newId": "chair_se",
+      "xy": [
+        0.57,
+        -1.18
+      ],
+      "headingDeg": 0,
+      "basis": "Qwen visible 2 far + 2 near chairs; world XY metric hypothetical"
+    }
+  ],
+  "penUnchanged": true,
+  "mugUnchanged": true,
+  "newBlendSha256": "0873c7361b407f9f883e37a55b0d8ba7e4c5643bb94b1738cb24d9fcc0f63b1c",
+  "renderSha256": {
+    "main": "da0e16a7065800a5ccb0db3eeddec60450bc8572e78906f257e6d9109ea331e5",
+    "top": "a5453e4afdaca3f5d6b61fedd8c91bf6ca2e7c3d2892f8b0e602a621bbdd6b3a",
+    "reverse": "1345e7b20046d701afa05cae3b1c08915752b29026cfbebb033cdd747fb7a825"
+  }
+}

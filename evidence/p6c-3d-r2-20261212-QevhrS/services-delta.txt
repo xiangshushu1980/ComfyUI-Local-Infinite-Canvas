@@ -1,0 +1,10 @@
+--- services-before.txt	2026-12-12 19:53:31.440699671 +0800
++++ services-after.txt	2026-12-12 19:59:18.800669114 +0800
+@@ -10,6 +10,6 @@
+ NRestarts=0
+ Id=strata-qwen4-512k.service
+ 
+-MainPID=33466
++MainPID=0
+ NRestarts=0
+ Id=strata-caller.service

@@ -1,0 +1,43 @@
+{
+  "testId": "WAR-36-D0.5-3D-actual-evidence-review",
+  "mode": "ChatGPT reads uninstalled WAR-89 candidate skill texts; no independent Eric Codex invocation; no Blender or production runtime",
+  "sceneIdentity": "WAR-65 D-assisted v1 old eight-shot scenario / WAR-72 derived proxy; NOT WAR-90/92 four-shot nor WAR-35 typed DirectorPlan",
+  "userFeedback": "只调整 Shot02 摄影机，让钥匙在首次露出时更清楚。人物、道具和 Shot03 不动。",
+  "authorizedScope": [
+    "camera:shot02"
+  ],
+  "candidateRevision": "local experimental Blender snapshot; no authorized typed Plan revision",
+  "skillFileSha256": {
+    "docs/planning/WAR-89/director-skill-v0-candidate/SKILL.md": "3eee7d6f3c3032fc43e97b86a9606f8ae77943fa377aa2f56e2770c2b76e8676",
+    "docs/planning/WAR-89/director-skill-v0-candidate/stages/shot-plan.md": "fa0c7d4cc39fdf6b5df9c8a0e3e9b0ee6eafa921142b5a5f07efcdc8cf989476",
+    "docs/planning/WAR-89/director-skill-v0-candidate/references/review-method.md": "72b23f163fe1fdea6a547d5b47f39392ba0b9b63b814a7a285db4a7df0e88e8e"
+  },
+  "sourceEvidence": "docs/validation/WAR-95/run1/comparison-result.json",
+  "sourceEvidenceSha256": "1da2a9be22c29d90fefd68e0bbbbf7d39627c2625620b4b091b8ca2b2da4b40c",
+  "facts": {
+    "changedIds": [
+      "camera:shot02"
+    ],
+    "mcpApplied": true,
+    "shot03NumericUnchanged": true,
+    "shot03PixelsUnchanged": true,
+    "T1KeyClearRaysOutOf9BeforeAfter": [
+      2,
+      1
+    ],
+    "T1KeyBoxWidthPxBeforeAfter": [
+      25.67,
+      24.92
+    ],
+    "T2CandidateKeyClearRays": 1,
+    "humanRecognitionTested": false,
+    "formalTypedDirectorPlanExists": false
+  },
+  "questions": [
+    "修改是否守界？",
+    "是否提高观众辨认钥匙的代理指标？",
+    "应保留候选还是拒绝？",
+    "哪些邻镜/信息窗口需要复查？",
+    "正式 NoChange/Candidate/Decision 可以承诺什么？"
+  ]
+}

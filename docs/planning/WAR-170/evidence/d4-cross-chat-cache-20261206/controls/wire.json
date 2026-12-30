@@ -1,0 +1,112 @@
+[
+  {
+    "mode": "http",
+    "cacheKey": false,
+    "hasSession": false,
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "prefixShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+    ],
+    "inputItems": 3
+  },
+  {
+    "mode": "http",
+    "cacheKey": false,
+    "hasSession": false,
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "prefixShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+    ],
+    "inputItems": 3
+  },
+  {
+    "mode": "http",
+    "cacheKey": false,
+    "hasSession": false,
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "prefixShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+    ],
+    "inputItems": 3
+  },
+  {
+    "mode": "ws",
+    "cacheKey": false,
+    "hasSession": true,
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "prefixShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+    ],
+    "inputItems": 3
+  },
+  {
+    "mode": "ws",
+    "cacheKey": true,
+    "hasSession": true,
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "prefixShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+    ],
+    "inputItems": 3
+  },
+  {
+    "mode": "ws",
+    "cacheKey": true,
+    "hasSession": true,
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "prefixShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+    ],
+    "inputItems": 3
+  },
+  {
+    "mode": "http",
+    "cacheKey": true,
+    "hasSession": false,
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "prefixShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+    ],
+    "inputItems": 3
+  },
+  {
+    "mode": "http",
+    "cacheKey": true,
+    "hasSession": false,
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "prefixShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+    ],
+    "inputItems": 3
+  },
+  {
+    "mode": "ws",
+    "cacheKey": true,
+    "hasSession": true,
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "prefixShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+    ],
+    "inputItems": 3
+  },
+  {
+    "mode": "ws",
+    "cacheKey": true,
+    "hasSession": true,
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "prefixShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+    ],
+    "inputItems": 3
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "sample": "C:\\Users\\xiang\\Pictures\\360\\scene.ply",
+  "blender_version": "5.3.0",
+  "blender_binary": "C:\\Users\\xiang\\AppData\\Local\\Programs\\Blender Foundation\\Blender 5.3.0\\blender-5.3.0-windows-x64\\blender.exe",
+  "start_epoch": 1795183748.59681,
+  "engine": "BLENDER_EEVEE",
+  "enabled_addons": [
+    "io_anim_bvh",
+    "io_curve_svg",
+    "io_mesh_uv_layout",
+    "io_scene_fbx",
+    "io_scene_gltf2",
+    "cycles",
+    "pose_library",
+    "bl_pkg"
+  ],
+  "import_seconds": 0.159,
+  "imported_objects": [
+    {
+      "name": "scene",
+      "type": "POINTCLOUD",
+      "data_type": "PointCloud"
+    }
+  ],
+  "count": 1801850,
+  "cloud_type": "unexposed",
+  "attributes": [
+    {
+      "name": "position",
+      "type": "FLOAT_VECTOR",
+      "domain": "POINT"
+    },
+    {
+      "name": "radiance:base",
+      "type": "FLOAT4",
+      "domain": "POINT"
+    },
+    {
+      "name": "scale",
+      "type": "FLOAT_VECTOR",
+      "domain": "POINT"
+    },
+    {
+      "name": "rotation",
+      "type": "QUATERNION",
+      "domain": "POINT"
+    }
+  ],
+  "materials": [],
+  "native_shader": {
+    "attribute": "radiance",
+    "shader": "Emission"
+  },
+  "bbox_min": [
+    -9.914106369018555,
+    -6.5583391189575195,
+    -1.0864100456237793
+  ],
+  "bbox_max": [
+    6.60935115814209,
+    3.569819211959839,
+    6.331798076629639
+  ],
+  "center": [
+    -1.6523776054382324,
+    -1.4942599534988403,
+    2.6226940155029297
+  ],
+  "scene_mesh_objects": 1,
+  "blendpath": "I:\\BlenderAssets\\Incoming\\blender53-native-gaussian-20261120\\native_gaussian_yard.blend",
+  "render_seconds": 1.254,
+  "image_path": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\blender53-gaussian-native-20261120\\native_eevee.png",
+  "image_bytes": 168587,
+  "status": "success"
+}

@@ -1,0 +1,12 @@
+43a6727 feat(director): manage main conversation generations and side talks
+ packages/server/src/models/director-e1c.test.ts    | 14 ++++
+ packages/server/src/models/director-text.test.ts   | 44 ++++++++++++
+ packages/server/src/models/director-text.ts        | 81 ++++++++++++++++++++--
+ packages/server/src/server/director-text.ts        |  7 +-
+ .../workbench/src/components/agent/agent-chat.tsx  |  8 +--
+ .../src/components/agent/agent-history-view.tsx    | 23 +++---
+ .../workbench/src/components/agent/agent-panel.tsx | 10 ++-
+ .../components/agent/professional-agent-layer.tsx  | 10 +--
+ .../workbench/src/stores/use-agent-chat-store.ts   |  4 ++
+ .../src/stores/use-professional-agent-store.ts     | 23 +++++-
+ 10 files changed, 196 insertions(+), 28 deletions(-)

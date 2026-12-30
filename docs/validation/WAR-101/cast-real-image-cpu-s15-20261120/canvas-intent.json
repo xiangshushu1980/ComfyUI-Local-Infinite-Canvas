@@ -1,0 +1,13 @@
+{
+  "status": "BEFORE_WRITE",
+  "projectId": "coD6mFizSohl4Bl0sx_mm",
+  "beforeNodes": 52,
+  "beforeConnections": 46,
+  "nodeIds": [
+    "war101-20261120-s15-overview",
+    "war101-20261120-s15-four-meshes",
+    "war101-20261120-s15-best-side",
+    "war101-20261120-s15-depth-gate",
+    "war101-20261120-s15-conclusion"
+  ]
+}

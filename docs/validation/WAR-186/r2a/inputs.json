@@ -1,0 +1,22 @@
+[
+  {
+    "file": "restaurant-v2.png",
+    "source": "/home/sean/projects/war184-prototype/works/p2-first-film/references/candidates/restaurant-v2.png",
+    "sha256": "566486317fa8a39e9ccea86dea9981f24cf6e3ed873ca6d071cb32f6892b5bf2",
+    "size": [
+      1536,
+      1024
+    ],
+    "role": "user-approved art/layout reference; not geometric truth"
+  },
+  {
+    "file": "failed-angle01.png",
+    "source": "/home/sean/projects/war184-prototype/evidence/p2c2-qwen-angle01/angle-execution/output-00.png",
+    "sha256": "8e7eaf46c0cb7f99b8a755551eb36159c1b16178afe6061ad8561aed288f98d0",
+    "size": [
+      1536,
+      1024
+    ],
+    "role": "failed new angle; comparison only, not conditioning input"
+  }
+]

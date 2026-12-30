@@ -1,0 +1,24 @@
+subject_definitions:
+<Subject 1> is the woman in <Picture 1>, with short dark curly hair and a green cardigan. Preserve her recognizable identity and clothing throughout.
+<Subject 2> is the man in <Picture 2>, with short dark hair and a navy jacket. Preserve his recognizable identity and clothing throughout.
+
+summary:
+[reference generation] In an eight-second scene set in a hotel room late at night, <Subject 1> hears a light knock, opens the door to find nobody outside, then turns to see <Subject 2> already standing in a corner. Close-ups reveal her trembling fingers and his slowly fading smile.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1], [Shot 2], [Shot 3], [Shot 4]): fully_preserved - retain her identity, short dark curly hair, and green cardigan from <Picture 1> across all views.
+<Subject 2> (appears in [Shot 4], [Shot 5]): fully_preserved - retain his identity, short dark hair, and navy jacket from <Picture 2> across both views.
+
+detailed_description:
+A realistic, restrained suspense scene unfolds in a hotel room late at night. Dim room lighting leaves the corner darker than the doorway; the door and room remain spatially consistent across the cuts.
+[Shot 1] In a close view inside the room, <Subject 1>, the woman with short dark curly hair and a green cardigan from <Picture 1>, hears a light knock from beyond the closed door. Her eyes shift toward it; her pupils widen visibly and her breathing becomes shallow. Hold on her face long enough to register the change, then follow as she moves toward the door. The faint knock comes from outside, followed by her short, quiet breaths.
+[Shot 2] At 00:02.000, cut to a tight local close-up of her hand at the door handle, with the green cardigan sleeve identifying <Subject 1>. Her fingers close around the handle and tremble slightly before she turns it. The camera stays close and steady, making the subtle movement legible. A faint handle click and her shallow breathing are audible.
+[Shot 3] At 00:03.200, cut wider as <Subject 1> pulls the door open and looks out. The space immediately outside the doorway is empty: no one is there. Hold the open doorway and her searching gaze together in frame, then show her beginning to turn back into the room. The door moves softly; the quiet room tone continues.
+[Shot 4] At 00:04.700, cut to her turning toward the room's corner. <Subject 2>, the man with short dark hair and a navy jacket from <Picture 2>, is already standing there, facing her with a smile. Keep both visible long enough to establish that she sees him. Her lips become still and rigid. He remains in the corner, his eyes fixed on her; neither speaks.
+[Shot 5] At 00:06.000, cut to a tight close-up of <Subject 2>'s face. His eyes stay trained on <Subject 1> off camera while the corners of his mouth descend little by little. Hold steadily on the gradual change until his smile has disappeared by 00:08.000. Her faint, shallow breathing remains audible off screen.
+
+overall_soundscape:
+Quiet late-night room tone, a light knock beyond the door, shallow breathing, a faint handle click, and soft door movement. No dialogue.
+
+non_diegetic_music:
+N/A

@@ -1,0 +1,278 @@
+{
+  "prompt": [
+    22,
+    "831b4f85-d9e7-46ed-bf84-e15bc77d09e1",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "type": "minimax",
+          "device": "default"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "5": {
+        "class_type": "MiniMaxH3ReferenceToVideo",
+        "inputs": {
+          "clip": [
+            "2",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "audio_vae": [
+            "4",
+            0
+          ],
+          "prompt": "subject_definitions:\n<Subject 1> is the woman from <Picture 1>, with short dark curly hair and a green cardigan; preserve her identity and clothing throughout.\n<Subject 2> is the man from <Picture 2>, with short dark hair and a navy jacket; preserve his identity and clothing throughout.\n\nsummary:\n[reference generation] An eight-second, dialogue-free late-night hotel-room encounter follows <Subject 1> to an empty doorway and reveals <Subject 2> already standing in the room's corner, his smile fading as she freezes.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - her recognizable identity, short dark curly hair, and green cardigan remain consistent.\n<Subject 2> (appears in [Shot 3]): fully_preserved - his recognizable identity, short dark hair, and navy jacket remain consistent.\n\ndetailed_description:\nA realistic, tense nighttime scene uses dim warm hotel-room light and cooler light from the corridor. The camera follows the action closely without abrupt motion.\n[Shot 1] In a medium-wide view of a small hotel room, <Subject 1>, the woman with short dark curly hair and a green cardigan, walks toward the closed door. A light knock comes from the other side. She stops mid-step, holds her breath, and looks toward the door. The camera moves gently with her as she slowly approaches it; the rest of the room recedes into shadow.\n[Shot 2] At 00:02.500, cut closer to her hand and the door. Her fingertips tremble slightly as she grips the handle, turns it, and pulls the door open. A soft latch click and a faint hinge sound accompany the movement. The camera looks past her into the corridor: it is empty, with nobody standing outside. She pauses at the open doorway.\n[Shot 3] At 00:05.000, cut to a medium view from inside the room as she turns away from the empty corridor. <Subject 2>, the man with short dark hair and a navy jacket, is already standing still in a corner of the room. He initially smiles at her, then his smile slowly disappears. <Subject 1> freezes and looks directly at him, her hand still near the open door. Hold their positions through 00:08.000. No one speaks.\n\noverall_soundscape:\nQuiet nighttime room tone, a faint ventilation hum, the light knock, soft footsteps, a latch click, and a subdued hinge sound. No dialogue or narration.\n\nnon_diegetic_music:\nA very low, sustained string tone builds subtly after the knock and remains restrained through the final frame; no vocals.",
+          "width": 1024,
+          "height": 576,
+          "length": 192,
+          "ref_image_size": "match",
+          "ref_images.ref_image_0": [
+            "16",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "17",
+            0
+          ]
+        }
+      },
+      "6": {
+        "class_type": "LoraLoaderModelOnly",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "lora_name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+          "strength_model": 1.0
+        }
+      },
+      "7": {
+        "class_type": "BasicGuider",
+        "inputs": {
+          "model": [
+            "6",
+            0
+          ],
+          "conditioning": [
+            "5",
+            0
+          ]
+        }
+      },
+      "8": {
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 34001
+        }
+      },
+      "9": {
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "res_multistep"
+        }
+      },
+      "10": {
+        "class_type": "BasicScheduler",
+        "inputs": {
+          "model": [
+            "6",
+            0
+          ],
+          "scheduler": "simple",
+          "steps": 8,
+          "denoise": 1.0
+        }
+      },
+      "11": {
+        "class_type": "SamplerCustomAdvanced",
+        "inputs": {
+          "noise": [
+            "8",
+            0
+          ],
+          "guider": [
+            "7",
+            0
+          ],
+          "sampler": [
+            "9",
+            0
+          ],
+          "sigmas": [
+            "10",
+            0
+          ],
+          "latent_image": [
+            "5",
+            1
+          ]
+        }
+      },
+      "12": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "11",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "13": {
+        "class_type": "VAEDecodeAudio",
+        "inputs": {
+          "samples": [
+            "11",
+            0
+          ],
+          "vae": [
+            "4",
+            0
+          ]
+        }
+      },
+      "14": {
+        "class_type": "CreateVideo",
+        "inputs": {
+          "images": [
+            "12",
+            0
+          ],
+          "audio": [
+            "13",
+            0
+          ],
+          "fps": 24.0
+        }
+      },
+      "15": {
+        "class_type": "SaveVideo",
+        "inputs": {
+          "video": [
+            "14",
+            0
+          ],
+          "filename_prefix": "XIA-56/pair-h-details-s34001-8step",
+          "format": "auto"
+        }
+      },
+      "16": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "XIA56_ref1_woman.png"
+        }
+      },
+      "17": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "XIA56_ref2_man.png"
+        }
+      }
+    },
+    {
+      "client_id": "0cd2d10d-f22f-4e14-8d4d-3fb4838b8328",
+      "create_time": 1793977292212
+    },
+    [
+      "15"
+    ]
+  ],
+  "outputs": {
+    "15": {
+      "images": [
+        {
+          "filename": "pair-h-details-s34001-8step_00001_.mp4",
+          "subfolder": "XIA-56",
+          "type": "output",
+          "metadata": {
+            "kind": "video",
+            "width": 1024,
+            "height": 576,
+            "duration": 8.0,
+            "fps": 24.0,
+            "frame_count": 192
+          },
+          "id": "6bb26095-6889-435d-9813-efe2405fe877"
+        }
+      ],
+      "animated": [
+        true
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "831b4f85-d9e7-46ed-bf84-e15bc77d09e1",
+          "timestamp": 1793977292438
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6",
+            "8",
+            "9",
+            "10",
+            "16",
+            "17"
+          ],
+          "prompt_id": "831b4f85-d9e7-46ed-bf84-e15bc77d09e1",
+          "timestamp": 1793977293181
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "831b4f85-d9e7-46ed-bf84-e15bc77d09e1",
+          "timestamp": 1793977539616
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "15": {
+      "node_id": "15",
+      "display_node": "15",
+      "parent_node": null,
+      "real_node_id": "15"
+    }
+  }
+}

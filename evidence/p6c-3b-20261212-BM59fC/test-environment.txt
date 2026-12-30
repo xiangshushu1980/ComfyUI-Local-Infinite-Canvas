@@ -1,0 +1,7 @@
+node v24.18.0
+tsx runner: /home/sean/projects/canvas-lab-worktrees/war-169-p6-main-20261212/node_modules/tsx/dist/loader.mjs (read-only)
+Candidate module resolution:
+/home/sean/projects/canvas-lab-worktrees/war-169-p6-c3-20261212/packages/shared
+/home/sean/projects/canvas-lab-worktrees/war-169-p6-c3-20261212/node_modules/.pnpm/zod@3.25.76/node_modules/zod
+Test command: node --import /home/sean/projects/canvas-lab-worktrees/war-169-p6-main-20261212/node_modules/tsx/dist/loader.mjs --test packages/server/src/models/hive-memory-admission.test.ts
+No package installation; only candidate-local zod copy and workspace symlink.

@@ -1,0 +1,13 @@
+{
+  "status": "PASS_OFFICIAL_CANVAS_API",
+  "atUtc": "2026-11-19T13:23:13.232883+00:00",
+  "before": 98,
+  "after": 101,
+  "ids": [
+    "war96-010-main-markdown",
+    "war96-010-input-prompt",
+    "war96-010-qwen-output"
+  ],
+  "oldNodesPreserved": true,
+  "browserPixelVerified": false
+}

@@ -1,0 +1,84 @@
+{
+  "fox-B": {
+    "video": "/home/sean/projects/ComfyUI/output/XIA-53/independent-fox-B_00001_.mp4",
+    "bytes": 7281687,
+    "sha256": "60c5eb226d008b0f4a18d9cd1a698f33b7fd30af3ae0576d611e6d3c9c92ca78",
+    "guides": [
+      {
+        "frame": 65,
+        "mae": 69.793
+      },
+      {
+        "frame": 110,
+        "mae": 41.705
+      }
+    ],
+    "scene_cut_frames": [
+      46,
+      86,
+      129
+    ],
+    "prompt_id": "e5dfa530-ab8d-4b21-9cc8-46f5d22023af",
+    "duration_s": 87.76
+  },
+  "fox-C": {
+    "video": "/home/sean/projects/ComfyUI/output/XIA-53/independent-fox-C_00001_.mp4",
+    "bytes": 6054452,
+    "sha256": "c01be30cea4505e03de7712f3df2bbd5534222da64ba7737425e4591e453acc2",
+    "guides": [
+      {
+        "frame": 65,
+        "mae": 5.682
+      },
+      {
+        "frame": 110,
+        "mae": 6.042
+      }
+    ],
+    "scene_cut_frames": [],
+    "prompt_id": "bf0380e4-c2b6-4609-a9d8-8fa70c733a8e",
+    "duration_s": 69.27
+  },
+  "dialogue-B": {
+    "video": "/home/sean/projects/ComfyUI/output/XIA-53/independent-dialogue-B_00001_.mp4",
+    "bytes": 1963635,
+    "sha256": "8715adb90d4d9615c016a95b36dc9b04754bff789d22cd4218b871eed734815d",
+    "guides": [
+      {
+        "frame": 75,
+        "mae": 45.29
+      },
+      {
+        "frame": 140,
+        "mae": 47.258
+      }
+    ],
+    "scene_cut_frames": [
+      55,
+      121
+    ],
+    "prompt_id": "3c03fb05-d649-4a5f-a0f9-251dd7cad8d6",
+    "duration_s": 69.66
+  },
+  "dialogue-C": {
+    "video": "/home/sean/projects/ComfyUI/output/XIA-53/independent-dialogue-C_00001_.mp4",
+    "bytes": 1803799,
+    "sha256": "4783af77f32ac4c0dbad87201a23d92e00420206a362250b37f1d7906be2cbd5",
+    "guides": [
+      {
+        "frame": 75,
+        "mae": 4.59
+      },
+      {
+        "frame": 140,
+        "mae": 4.031
+      }
+    ],
+    "scene_cut_frames": [
+      55,
+      121
+    ],
+    "prompt_id": "bff44d47-c2d9-4ff2-ab43-159a4415a1a4",
+    "duration_s": 69.71
+  }
+}

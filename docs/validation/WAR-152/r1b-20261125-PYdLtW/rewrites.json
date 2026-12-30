@@ -1,0 +1,3212 @@
+[
+  {
+    "query": "SceneMap 摄影机",
+    "ms": 138.72,
+    "exit": 0,
+    "hits": [
+      {
+        "docid": "#bc3d11",
+        "score": 0.88,
+        "file": "qmd://war152/bc3d11ca8423cff1/validation/WAR-126/R2k-4b-Lite-dual-web-acceptance-20261124.md",
+        "line": 8,
+        "title": "WAR-126 · R2k-4b Lite · 双项目真实 Web 查询验收",
+        "snippet": "1: @@ -7,4 @@ (6 before, 22 after)\n2: B R2k4b-Studio11：R1c 既有5候选，3 chair、1 couch、1 dining table，共20条观察；复制原始证据/自动关联文件至 r2k4b-studio-fixture（原始字节不变）：\n3: - r1c-scenemap-evidence-v1.json SHA256 636926319f05cd6113112f56971c18f7538be9fd8a2f4a2373e16dd643109c68\n4: - r1c-auto-associations.json SHA256 2bcdb0736257c35caab90d4e8f6d5670133b7ef66c98e3d...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-126/R2k-4b-Lite-dual-web-acceptance-20261124.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 6422,
+            "sha256": "bc3d11ca8423cff16fc19a78bd11347a3bae2bfe2e3927c3a5342f42d8497705"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-126/R2k-4b-Lite-dual-web-acceptance-20261124.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 6422,
+            "sha256": "bc3d11ca8423cff16fc19a78bd11347a3bae2bfe2e3927c3a5342f42d8497705"
+          }
+        ]
+      },
+      {
+        "docid": "#2b1782",
+        "score": 0.87,
+        "file": "qmd://war152/2b17821c881e5b4f/validation/WAR-126/R2k-4a-Lite-scope-20261124.md",
+        "line": 21,
+        "title": "WAR-126 R2k-4a Lite — 用户确认的个人工具可靠性整改",
+        "snippet": "1: @@ -20,3 @@ (19 before, 0 after)\n2: ## 当前状态\n3: 第1项已完成隔离源码整改和针对性回归：Agent build、136/136原测试、15/15 SceneMap测试、33/33隔离HTTP/MCP/Chromium SSE检查通过；Web typecheck有已在4e15626独立复现的既有TS2339错误。详见 R2k-4a-Lite-step1-lifecycle-20261124.md。第2项已完成：正式HTTP/MCP入口不再由旧测试环境注入，独立测试入口固定fixture，四业务查询严格重建参数；Agent build、136/136原测试、16/16 SceneMap测试、40/40隔离全链路检查通过。详见...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-126/R2k-4a-Lite-scope-20261124.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 4043,
+            "sha256": "2b17821c881e5b4f8872131962129f6262786c18e77e12d4aa49c06d6d708880"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-126/R2k-4a-Lite-scope-20261124.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 4043,
+            "sha256": "2b17821c881e5b4f8872131962129f6262786c18e77e12d4aa49c06d6d708880"
+          }
+        ]
+      },
+      {
+        "docid": "#265a40",
+        "score": 0.87,
+        "file": "qmd://war152/265a40fb33d074bf/validation/WAR-126/R2k-2-isolated-canvas-agent-integration-20261124.md",
+        "line": 7,
+        "title": "WAR-126 · R2k-2｜隔离 Canvas Agent 源码接入与真实路由测试（2026-11-24）",
+        "snippet": "1: @@ -6,4 @@ (5 before, 23 after)\n2: \n3: 本轮在**真正的CanvasSession TypeScript代码路径**加入 `scenemap_query_readonly`，调用的R2j真实冻结Python查询；使用模拟SSE客户端进行显式路由和跨调用检查。**不是**生产Canvas HTTP服务/真实浏览器/内置Codex到MCP完整联调；R2k-1的独立本机HTTP模拟也不能算作本轮生产端到端。现场生产Canvas Agent `/health: ok=true, hasCanvas=false, clients=0`，未启动第二份服务。\n4: \n5: ## 实现位置",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-126/R2k-2-isolated-canvas-agent-integration-20261124.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 5157,
+            "sha256": "265a40fb33d074bf4900fb20cdf92c1b1ea33b405f29b2eb000c679b33469a8b"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-126/R2k-2-isolated-canvas-agent-integration-20261124.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 5157,
+            "sha256": "265a40fb33d074bf4900fb20cdf92c1b1ea33b405f29b2eb000c679b33469a8b"
+          }
+        ]
+      },
+      {
+        "docid": "#d1e84c",
+        "score": 0.87,
+        "file": "qmd://war152/d1e84c5a9028c390/validation/WAR-126/R2j-astra-review-and-strict-query-20261124.md",
+        "line": 1,
+        "title": "WAR-126 · R2j｜Astra审阅与严格只读SceneMap契约（2026-11-24）",
+        "snippet": "1: @@ -1,3 @@ (0 before, 50 after)\n2: # WAR-126 · R2j｜Astra审阅与严格只读SceneMap契约（2026-11-24）\n3: \n4: ## 结论",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-126/R2j-astra-review-and-strict-query-20261124.md",
+            "status": "untracked",
+            "staged": false,
+            "size": 6457,
+            "sha256": "d1e84c5a9028c390de6ce3347762c4a5442f62b96b5226cd946a7a8468dcb4e9"
+          }
+        ]
+      },
+      {
+        "docid": "#28f956",
+        "score": 0.87,
+        "file": "qmd://war152/28f95617b647a8b8/validation/WAR-126/R2k-3-real-http-mcp-chromium-20261124.md",
+        "line": 5,
+        "title": "WAR-126 · R2k-3｜隔离真实 MCP + HTTP + 双 Chromium SSE 验证（2026-11-24）",
+        "snippet": "1: @@ -4,4 @@ (3 before, 38 after)\n2: \n3: **隔离全链协议验收 PASS：32/32 具体检查**。Eric 独立工作树 WAR-126 R2k-2 commit da034bf 上继续实现了真实 stdio MCP 客户端→正式 Canvas Agent 工具转发→隔离启动的 Canvas Agent HTTP→两个 Node SSE 客户端及两个真实 Headless Chromium 浏览器页面的 SSE→R2j 冻结 Python SceneMap 查询，并从指定浏览器回读项目快照前后验证。调用和 HTTP 是真实运行，不是直接单元测试 CanvasSession。实际Chromium UA为HeadlessChrom...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-126/R2k-3-real-http-mcp-chromium-20261124.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 7040,
+            "sha256": "28f95617b647a8b8235fd395a413226e00780254ae8d243968a5fb32a285a4ec"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-126/R2k-3-real-http-mcp-chromium-20261124.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 7040,
+            "sha256": "28f95617b647a8b8235fd395a413226e00780254ae8d243968a5fb32a285a4ec"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "query": "高斯 摄影机",
+    "ms": 145.83,
+    "exit": 0,
+    "hits": [
+      {
+        "docid": "#9e4d1d",
+        "score": 0.87,
+        "file": "qmd://war152/9e4d1d11309fe342/study/gaussian-splat-scale-calibration-lighting-proposal-20261120.md",
+        "line": 11,
+        "title": "WAR-105｜现成高斯场景的尺度标定与轻量光照匹配（方案讨论稿）",
+        "snippet": "1: @@ -10,4 @@ (9 before, 102 after)\n2: - S0 用二维落脚点附近 GS 前层点回投估算坐标 `(-1.03,0.65,-0.71)` 与 `(-0.54,0.80,-0.68)`，只能改进视觉站位，不是米制标定或可信碰撞网格。两项应分开。\n3: - S2 相机动画已有真实 7 秒 / 168 帧的高斯场景路径，摄影机坐标沿原 GS 世界；**不要重缩放源 3DGS 并破坏历史已冻结机位**。\n4: \n5: ## 2. 首先避免误诊光照",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/study/gaussian-splat-scale-calibration-lighting-proposal-20261120.md",
+            "status": "untracked",
+            "staged": false,
+            "size": 10473,
+            "sha256": "9e4d1d11309fe3424e030c5f8e7626781f6cca410adc3162022662677e4fae1a"
+          }
+        ]
+      },
+      {
+        "docid": "#702bb9",
+        "score": 0.87,
+        "file": "qmd://war152/702bb9fe6e037957/validation/WAR-105/s5-dual-walk-follow-20261121/README.md",
+        "line": 1,
+        "title": "WAR-105 S5｜双人沿石板路行走 + 摄影机跟拍（待人工审批）",
+        "snippet": "1: @@ -1,3 @@ (0 before, 66 after)\n2: # WAR-105 S5｜双人沿石板路行走 + 摄影机跟拍（待人工审批）\n3: \n4: 日期：2026-11-21；工作机器 Eric。阶段状态：Blender 三档速度预览已经渲染、编码、保存/重开，并在 Canvas Lab 发布；路径、速度、尺度、构图均待用户确认；没有调用 H3。",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-105/s5-dual-walk-follow-20261121/README.md",
+            "status": "untracked",
+            "staged": false,
+            "size": 5053,
+            "sha256": "702bb9fe6e037957963fd6ca25a6fccc945c62928c6fc00265574972e0ecca4c"
+          }
+        ]
+      },
+      {
+        "docid": "#168793",
+        "score": 0.87,
+        "file": "qmd://war152/168793a372dd9758/validation/WAR-105/s3-scale-calibration-20261120/README.md",
+        "line": 33,
+        "title": "WAR-105 / S3｜高斯庭院尺度锚点测量 + 人物代理 16 图对照",
+        "snippet": "1: @@ -32,4 @@ (31 before, 20 after)\n2: - 如果用该起点换算，1.73 米人物应当高 `1.73×0.45 = 0.7785 BU`。旧 Agent 代理约 **1.73 BU**，相当约 **3.84 米**，即大约**放大了 2.22 倍**。此结论依赖估计比例，不是对旧人物实际身高的外部测量。\n3: - 代理比例应保存在 Scene Asset 的暂定 `unitsPerMeter`，保持高斯原始坐标及已冻结 S2 7 秒摄影机轨迹**完全不变**。落脚/碰撞另外使用可信地面代理，不因为尺度看起来合理就宣称脚底接触准确。\n4: - 候选机器可读结构：`scale_candidate_UNAPPROVED.json`，状态 `ESTI...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-105/s3-scale-calibration-20261120/README.md",
+            "status": "untracked",
+            "staged": false,
+            "size": 7095,
+            "sha256": "168793a372dd97584eeb11d4bb75f3acf25a58a4fdf852fc7fadc780dff7dde6"
+          }
+        ]
+      },
+      {
+        "docid": "#ec6027",
+        "score": 0.86,
+        "file": "qmd://war152/ec60273ee063831a/study/gaussian-splat-render-acceleration-20261122.md",
+        "line": 114,
+        "title": "3D Gaussian Splatting 专用快速渲染研究｜Blender 镜头复用与视频导出（2026-11-22）",
+        "snippet": "1: @@ -113,4 @@ (112 before, 110 after)\n2: - **Blender 5.3 gsplats** 是原生的几何数据/渲染功能：EEVEE 采用 Blender 自己的基于GPU的随机透明度绘制路线，Cycles 采用自己的高斯射线求交与路径追踪实现。Blender 5.3能显示/渲染 Splat，不意味着它用 Nerfstudio `gsplat` 作为内核。Cycles 能让高斯资产参与其他Mesh的光照、间接光、反射等，但高斯场景源本身的颜色通常已经“烘焙”了照明，色彩和伪影可能不同。\n3: - **Nerfstudio `gsplat`**：独立的 **Apache-2.0** 开源 CUDA/PyTorch 高斯光栅化库，核心调用...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/study/gaussian-splat-render-acceleration-20261122.md",
+            "status": "untracked",
+            "staged": false,
+            "size": 35831,
+            "sha256": "ec60273ee063831a4e81a425767920ceb13a28306cf6b03d56beffcf1104d5b5"
+          }
+        ]
+      },
+      {
+        "docid": "#c9bbd3",
+        "score": 0.86,
+        "file": "qmd://war152/c9bbd3f54ffe3be8/study/scene-asset-first-director-strategy-20261121.md",
+        "line": 9,
+        "title": "Canvas Lab｜现成 3D 场景资产优先的 AI 导演路线（2026-11-21）",
+        "snippet": "1: @@ -8,4 @@ (7 before, 31 after)\n2: \n3: - 原生 3DGS 高斯泼溅：采集的外观和原有光照表现直接可用；但可见区受采集视角限制，白洞/漂浮噪点、地面/接触/遮挡和动态人物匹配是明显问题。高斯外观隐含烘焙/采集光照，通常不支持像 Mesh 一样重新布光。\n4: - 完整 Mesh 场景（Blender / FBX / glTF / USD 等）：几何、地面、物体、相机与灯光通常更适合精确 Blocking、可行走路径、道具移动与重新布光；**材质、贴图、灯光可能需修复**。尤其外部 3ds Max 工程 `.max` 不能假定 Blender 原生直接导入，需由 3ds Max 或可用导出路径转成 FBX/glTF 等；V-Ray/...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/study/scene-asset-first-director-strategy-20261121.md",
+            "status": "untracked",
+            "staged": false,
+            "size": 5323,
+            "sha256": "c9bbd3f54ffe3be86c45f48e92f4a1ebfe5625b1ef2c33991b98df40a313026a"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "query": "碰撞 摄影机",
+    "ms": 152.03,
+    "exit": 0,
+    "hits": [
+      {
+        "docid": "#21b1d7",
+        "score": 0.86,
+        "file": "qmd://war152/21b1d7690a9951e0/validation/WAR-96/experiment-015-mesh-camera-blocking/canvas-main-source-v1.md",
+        "line": 12,
+        "title": "015 · WAR-96 / 餐厅人物网格与摄影机通路验证",
+        "snippet": "1: @@ -11,4 @@ (10 before, 10 after)\n2: - 人物从东门到餐桌路径：75 个离散位置，碰撞 0。\n3: - 摄影机碰撞球路径：68 个离散位置，碰撞 0。\n4: - 5 个 35 mm 候选机位，餐巾顶部每机位 9/9 射线样本可见。\n5: - Blender 内实测：2026-11-20T06:47:16.833449+00:00 → 2026-11-20T06:47:18.194156+00:00，1361 ms（不含 MCP/ChatGPT 调度）。",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/canvas-main-source-v1.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1659,
+            "sha256": "21b1d7690a9951e0388882066c445e13b716087f6fa3ad24ed4f963c14a14539"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/canvas-main-source-v1.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1659,
+            "sha256": "21b1d7690a9951e0388882066c445e13b716087f6fa3ad24ed4f963c14a14539"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/canvas-main-source-v1.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1659,
+            "sha256": "21b1d7690a9951e0388882066c445e13b716087f6fa3ad24ed4f963c14a14539"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/canvas-main-source-v1.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1659,
+            "sha256": "21b1d7690a9951e0388882066c445e13b716087f6fa3ad24ed4f963c14a14539"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/canvas-main-source-v1.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1659,
+            "sha256": "21b1d7690a9951e0388882066c445e13b716087f6fa3ad24ed4f963c14a14539"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/canvas-main-source-v1.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1659,
+            "sha256": "21b1d7690a9951e0388882066c445e13b716087f6fa3ad24ed4f963c14a14539"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/canvas-main-source-v1.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1659,
+            "sha256": "21b1d7690a9951e0388882066c445e13b716087f6fa3ad24ed4f963c14a14539"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/canvas-main-source-v1.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1659,
+            "sha256": "21b1d7690a9951e0388882066c445e13b716087f6fa3ad24ed4f963c14a14539"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/canvas-main-source-v1.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1659,
+            "sha256": "21b1d7690a9951e0388882066c445e13b716087f6fa3ad24ed4f963c14a14539"
+          }
+        ]
+      },
+      {
+        "docid": "#e36286",
+        "score": 0.86,
+        "file": "qmd://war152/e3628612f7ac9c37/validation/WAR-121/P3-studio11-navigation-follow-20261123.md",
+        "line": 25,
+        "title": "WAR-121 · P3｜Studio11 人物胶囊与 AutoCam 跟拍的真实场景空间导航（2026-11-23）",
+        "snippet": "1: @@ -24,4 @@ (23 before, 41 after)\n2: \n3: 1. **P3-v0｜只用区域代理规划**。Gaussian 500k 地面点支撑、AutoTable+门洞四个 R2 代理和额外的局部墙/地面 Box。二维 A* 0.1m 网格，身体半径0.28m，连续路径0.035m抽样。代理路径没有碰撞，但对照旧粗 Mesh，人物约 **122/169 帧**、摄影机 **19/169 帧**存在距离低于各自半径的告警。原始中间输入/输出保存：`p3_cpu_routes_v2.json`、`WAR121_P3_Studio11_ActorCameraNav_ProxyVsCoarse.blend`、`p3_blender_report.jso...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-121/P3-studio11-navigation-follow-20261123.md",
+            "status": "untracked",
+            "staged": false,
+            "size": 9623,
+            "sha256": "e3628612f7ac9c370208f04a4f362733250e2300bf8b146bb76cd443a92a35e7"
+          }
+        ]
+      },
+      {
+        "docid": "#f0aa1e",
+        "score": 0.85,
+        "file": "qmd://war152/f0aa1eb7142686eb/validation/WAR-96/experiment-015-mesh-camera-blocking/README.md",
+        "line": 25,
+        "title": "WAR-96｜015 人物网格与摄影机通路验证（离线 Blender）",
+        "snippet": "1: @@ -24,4 @@ (23 before, 30 after)\n2: | 人形网格：东门→餐桌 | 路线每 ≤0.05m 一次，共 **75 采样，0 次相交** | MESH_SAMPLE_LIMITED_PASS |\n3: | 摄影机碰撞球：东门→桌侧 | 每 ≤0.05m 一次，共 **68 采样，0 次相交** | MESH_SAMPLE_LIMITED_PASS |\n4: | 5 个 35mm 候选机位 | 每机位对餐巾顶部 3×3 个目标点做实际 Mesh raycast；**5×9/9** 可见，机位碰撞球无交集 | LIMITED_PASS；不是构图专业批准 |\n5: | Blender 可编辑成果 | blender_run/15_blocking_cam...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 5706,
+            "sha256": "f0aa1eb7142686eb8a6b7f8ab9bbb49f43e36d7623308c0bee63f42d8734714f"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 5706,
+            "sha256": "f0aa1eb7142686eb8a6b7f8ab9bbb49f43e36d7623308c0bee63f42d8734714f"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 5706,
+            "sha256": "f0aa1eb7142686eb8a6b7f8ab9bbb49f43e36d7623308c0bee63f42d8734714f"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 5706,
+            "sha256": "f0aa1eb7142686eb8a6b7f8ab9bbb49f43e36d7623308c0bee63f42d8734714f"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 5706,
+            "sha256": "f0aa1eb7142686eb8a6b7f8ab9bbb49f43e36d7623308c0bee63f42d8734714f"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 5706,
+            "sha256": "f0aa1eb7142686eb8a6b7f8ab9bbb49f43e36d7623308c0bee63f42d8734714f"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 5706,
+            "sha256": "f0aa1eb7142686eb8a6b7f8ab9bbb49f43e36d7623308c0bee63f42d8734714f"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 5706,
+            "sha256": "f0aa1eb7142686eb8a6b7f8ab9bbb49f43e36d7623308c0bee63f42d8734714f"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 5706,
+            "sha256": "f0aa1eb7142686eb8a6b7f8ab9bbb49f43e36d7623308c0bee63f42d8734714f"
+          }
+        ]
+      },
+      {
+        "docid": "#a9637f",
+        "score": 0.85,
+        "file": "qmd://war152/a9637f5fb1cd2aac/validation/WAR-116/p10-studio11-gaussian-collision-20261123.md",
+        "line": 1,
+        "title": "WAR-116 / P10 · Studio11 3DGS → PlayCanvas碰撞体最小实测（2026-11-23）",
+        "snippet": "1: @@ -1,3 @@ (0 before, 21 after)\n2: # WAR-116 / P10 · Studio11 3DGS → PlayCanvas碰撞体最小实测（2026-11-23）\n3: \n4: ## 边界",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-116/p10-studio11-gaussian-collision-20261123.md",
+            "status": "untracked",
+            "staged": false,
+            "size": 4945,
+            "sha256": "a9637f5fb1cd2aac024eeee04b1b9415ddceceaadb843fa79287891cdd8a1c0c"
+          }
+        ]
+      },
+      {
+        "docid": "#ec731f",
+        "score": 0.84,
+        "file": "qmd://war152/ec731f855c40abf4/study/WAR-116-director-intent-camera-workflow-20261122.md",
+        "line": 7,
+        "title": "WAR-116 · 导演意图驱动的通用 Blender 摄影机工作流（讨论版，2026-11-22）",
+        "snippet": "1: @@ -6,4 @@ (5 before, 37 after)\n2: - 用户想要的是跨场景通用能力：自然语言导演意图→语义场景锚点→镜头模板/路径→交互预览→可编辑Rig→Bake→必要时正式渲染。\n3: - Studio11 仅为验证场景，不按单个房间手写固定摄影机技能。真实遮挡/安全路径需要在不同场景中读取几何/代理碰撞信息，而不是记住该房间的坐标。\n4: \n5: ## 最小可复用机制（先验证，不新建大系统）",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/study/WAR-116-director-intent-camera-workflow-20261122.md",
+            "status": "untracked",
+            "staged": false,
+            "size": 6524,
+            "sha256": "ec731f855c40abf458e624d42adcf284a52f72f34023abf4af94006325a3ca47"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "query": "光斑 修复",
+    "ms": 131.42,
+    "exit": 0,
+    "hits": [
+      {
+        "docid": "#b1d085",
+        "score": 0.91,
+        "file": "qmd://war152/b1d08560634c87c7/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+        "line": 1,
+        "title": "WAR-108｜V4 近物高斯光斑修复 A/B 对照（2026-11-22）",
+        "snippet": "1: @@ -1,3 @@ (0 before, 54 after)\n2: # WAR-108｜V4 近物高斯光斑修复 A/B 对照（2026-11-22）\n3: \n4: ## 用户目标与实验设计",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8146,
+            "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8146,
+            "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8146,
+            "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8146,
+            "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8146,
+            "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8146,
+            "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8146,
+            "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8146,
+            "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8146,
+            "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+          }
+        ]
+      },
+      {
+        "docid": "#61069e",
+        "score": 0.91,
+        "file": "qmd://war152/61069e9821ff1360/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+        "line": 7,
+        "title": "WAR-108｜高斯近物/边缘“光斑”候选证据（R0-close；2026-11-22）",
+        "snippet": "1: @@ -6,4 @@ (5 before, 13 after)\n2: \n3: 用户审阅 V0–V3 后反馈视频编辑本身均已生效；但原先 V1 无法判断真正瑕疵。高斯场景在**相机逼近物体、场景边缘或重建覆盖边界**时，会出现类似光斑的明显异常，需用这些缺陷真实出现在 Video1 的视频来验证 H3 修复。\n4: \n5: ## 原始候选与缩放证据",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1987,
+            "sha256": "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1987,
+            "sha256": "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1987,
+            "sha256": "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1987,
+            "sha256": "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1987,
+            "sha256": "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1987,
+            "sha256": "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1987,
+            "sha256": "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1987,
+            "sha256": "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1987,
+            "sha256": "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29"
+          }
+        ]
+      },
+      {
+        "docid": "#75685d",
+        "score": 0.91,
+        "file": "qmd://war152/75685d1e8319ec45/study/3dgs-native-artifact-repair-courtyard-20261122.md",
+        "line": 1,
+        "title": "3DGS 庭院原生修复可行性研究｜白色光斑与模糊区域（2026-11-22）",
+        "snippet": "1: @@ -1,3 @@ (0 before, 40 after)\n2: # 3DGS 庭院原生修复可行性研究｜白色光斑与模糊区域（2026-11-22）\n3: \n4: ## 范围与证据边界",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/study/3dgs-native-artifact-repair-courtyard-20261122.md",
+            "status": "untracked",
+            "staged": false,
+            "size": 6566,
+            "sha256": "75685d1e8319ec4557c4ef48310647be19982ced1f5de71d777e0584fa8f73fd"
+          }
+        ]
+      },
+      {
+        "docid": "#40cb43",
+        "score": 0.89,
+        "file": "qmd://war152/40cb43b80bb7ca4e/validation/WAR-108/README.md",
+        "line": 723,
+        "title": "WAR-108｜H3 Ref2VA × Blender 白模视频参考：证据索引与视频编辑验证 v1.3",
+        "snippet": "1: @@ -722,4 @@ (721 before, 102 after)\n2: - 用户审阅 V0–V3 后反馈：“**编辑都成功了**”，但“瑕疵和细节”可能无法确认。重点不是任意物体看起来粗糙，而是**相机靠近场景边缘或实体物体时，高斯渲染出现明显的光斑**。\n3: - 这一区分非常重要：V0–V3 的 V1 用的是经过 H3 再生成、从较远处俯视的 G1 成片。用户指明的“靠近物体/场景边缘才出现的光斑”在 V1 测试画面中未被明确标注并证明存在，所以 **V1 只能认定“抽象材质重绘未产生明显可见变化”，不能得出“H3 无法修复真正光斑瑕疵”的结论**。早先 §22 把 V1 的修复目标判 FAIL，是就当时的宽泛 Prompt 目标而言；针对用户新定义的缺陷，应...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          }
+        ]
+      },
+      {
+        "docid": "#d6d024",
+        "score": 0.83,
+        "file": "qmd://war152/d6d0245793b70a7b/study/blender-camera-plugin-selection-20261122.md",
+        "line": 9,
+        "title": "WAR-116｜Blender 摄影机插件选型：Cinemachine 类镜头能力（2026-11-22）",
+        "snippet": "1: @@ -8,4 @@ (7 before, 75 after)\n2: - **新 Canvas**：http://canvas.localhost/canvas/agT7vpK6byyrnTd4jI1ps，独立项目已发布并回读 9 节点（原旧镜头与新环绕两视频、三个关键帧、七时点对照、参数/审核说明），未改其他 Canvas 项目。\n3: - 视觉初步抽帧显示运镜与视差明显、整体房间连续；**后半段画面受近处墙面/门框遮挡更多，可能影响构图**。3DGS 细小光斑、真实穿墙风险不能仅依靠抽帧/无 Mesh 的 PointCloud 完全证实，用户视觉审阅与 Blender MCP live 调用为剩余项。\n4: - **选型仍维持**：AutoCam 主打曲线环绕/目...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/study/blender-camera-plugin-selection-20261122.md",
+            "status": "untracked",
+            "staged": false,
+            "size": 15208,
+            "sha256": "d6d0245793b70a7b4194f9e10c531e807564af139ed1d4e05fba32f15d652295"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "query": "H3 光斑",
+    "ms": 133.72,
+    "exit": 0,
+    "hits": [
+      {
+        "docid": "#61069e",
+        "score": 0.9,
+        "file": "qmd://war152/61069e9821ff1360/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+        "line": 7,
+        "title": "WAR-108｜高斯近物/边缘“光斑”候选证据（R0-close；2026-11-22）",
+        "snippet": "1: @@ -6,4 @@ (5 before, 13 after)\n2: \n3: 用户审阅 V0–V3 后反馈视频编辑本身均已生效；但原先 V1 无法判断真正瑕疵。高斯场景在**相机逼近物体、场景边缘或重建覆盖边界**时，会出现类似光斑的明显异常，需用这些缺陷真实出现在 Video1 的视频来验证 H3 修复。\n4: \n5: ## 原始候选与缩放证据",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1987,
+            "sha256": "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1987,
+            "sha256": "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1987,
+            "sha256": "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1987,
+            "sha256": "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1987,
+            "sha256": "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1987,
+            "sha256": "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1987,
+            "sha256": "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1987,
+            "sha256": "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 1987,
+            "sha256": "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29"
+          }
+        ]
+      },
+      {
+        "docid": "#b1d085",
+        "score": 0.9,
+        "file": "qmd://war152/b1d08560634c87c7/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+        "line": 5,
+        "title": "WAR-108｜V4 近物高斯光斑修复 A/B 对照（2026-11-22）",
+        "snippet": "1: @@ -4,4 @@ (3 before, 50 after)\n2: \n3: 用户批准继续执行两种编辑语义的真实对照，优先检查相机靠近屋檐、树木等 GS 覆盖边缘时出现的白色光斑与半透明抹影。A 组仅要求画面自然、真实、完整，让 H3 自行识别异常；B 组明确标记左侧屋檐下方白色半透明高斯伪影及目标结构。共享原始 GS-only 视频、同一 Ref2VA 模型、seed、步数、分辨率、帧数和空间保留契约。两条都按 Video Editing 任务输入，不提供额外风格图，不引入人物。\n4: \n5: ## 新 GS 视频源：R0",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8146,
+            "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8146,
+            "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8146,
+            "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8146,
+            "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8146,
+            "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8146,
+            "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8146,
+            "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8146,
+            "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8146,
+            "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce"
+          }
+        ]
+      },
+      {
+        "docid": "#75685d",
+        "score": 0.89,
+        "file": "qmd://war152/75685d1e8319ec45/study/3dgs-native-artifact-repair-courtyard-20261122.md",
+        "line": 5,
+        "title": "3DGS 庭院原生修复可行性研究｜白色光斑与模糊区域（2026-11-22）",
+        "snippet": "1: @@ -4,4 @@ (3 before, 36 after)\n2: \n3: - 用户当前问题：能否在 3D Gaussian Splatting 数据层修复庭院的屋檐白色光斑及局部模糊，而不是仅在 H3 输出视频中重新演绎。\n4: - 本轮只读核查 Eric 现有素材与外部方法；**不修改 PLY/.blend、不装插件、不调用 Blender/GPU/H3**。\n5: - 当前源 PLY：`/mnt/c/Users/xiang/Pictures/360/scene.ply`（Windows `C:\\\\Users\\\\xiang\\\\Pictures\\\\360\\\\scene.ply`），1801850 splats、约 97 MB；2026-11-20 WAR-105/S0 ...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/study/3dgs-native-artifact-repair-courtyard-20261122.md",
+            "status": "untracked",
+            "staged": false,
+            "size": 6566,
+            "sha256": "75685d1e8319ec4557c4ef48310647be19982ced1f5de71d777e0584fa8f73fd"
+          }
+        ]
+      },
+      {
+        "docid": "#a2c2a5",
+        "score": 0.88,
+        "file": "qmd://war152/a2c2a59736ff4444/validation/director-leave-a-light-review-20261123/lead-review.md",
+        "line": 22,
+        "title": "《留一盏灯》主审阅裁决",
+        "snippet": "1: @@ -21,4 @@ (20 before, 17 after)\n2: | 工作流实参 | 当前 Gateway 的 T2VA 入口把整个 prompt 送进文本输入，并单独绑定秒数转换的帧长、seed、尺寸和采样参数。三次请求各自采样，没有角色图、场景图、首尾帧、上一段视听流或跨请求连接的媒体输入。同 seed 或相同描述均不提供身份或接缝锁。配置核验涵盖工作流接线，实际提交状态为空。[T2VA registry](../../../comfyui-gateway/workflows/registry.json#L350) |\n3: | 提示词内的目标 | 三段分别从本段 0 秒开始，各写一个 `[Shot 1]`，包含英文音画描述、中文原话及说话人标记、环境音...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/director-leave-a-light-review-20261123/lead-review.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9732,
+            "sha256": "a2c2a59736ff4444b541932224ad57a31e5d1d0cc67dc686b1b12144bdf38776"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/director-leave-a-light-review-20261123/lead-review.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9732,
+            "sha256": "a2c2a59736ff4444b541932224ad57a31e5d1d0cc67dc686b1b12144bdf38776"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/director-leave-a-light-review-20261123/lead-review.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9732,
+            "sha256": "a2c2a59736ff4444b541932224ad57a31e5d1d0cc67dc686b1b12144bdf38776"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/validation/director-leave-a-light-review-20261123/lead-review.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9732,
+            "sha256": "a2c2a59736ff4444b541932224ad57a31e5d1d0cc67dc686b1b12144bdf38776"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/validation/director-leave-a-light-review-20261123/lead-review.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9732,
+            "sha256": "a2c2a59736ff4444b541932224ad57a31e5d1d0cc67dc686b1b12144bdf38776"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/validation/director-leave-a-light-review-20261123/lead-review.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9732,
+            "sha256": "a2c2a59736ff4444b541932224ad57a31e5d1d0cc67dc686b1b12144bdf38776"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/validation/director-leave-a-light-review-20261123/lead-review.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9732,
+            "sha256": "a2c2a59736ff4444b541932224ad57a31e5d1d0cc67dc686b1b12144bdf38776"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/validation/director-leave-a-light-review-20261123/lead-review.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9732,
+            "sha256": "a2c2a59736ff4444b541932224ad57a31e5d1d0cc67dc686b1b12144bdf38776"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/validation/director-leave-a-light-review-20261123/lead-review.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9732,
+            "sha256": "a2c2a59736ff4444b541932224ad57a31e5d1d0cc67dc686b1b12144bdf38776"
+          }
+        ]
+      },
+      {
+        "docid": "#40cb43",
+        "score": 0.87,
+        "file": "qmd://war152/40cb43b80bb7ca4e/validation/WAR-108/README.md",
+        "line": 723,
+        "title": "WAR-108｜H3 Ref2VA × Blender 白模视频参考：证据索引与视频编辑验证 v1.3",
+        "snippet": "1: @@ -722,4 @@ (721 before, 102 after)\n2: - 用户审阅 V0–V3 后反馈：“**编辑都成功了**”，但“瑕疵和细节”可能无法确认。重点不是任意物体看起来粗糙，而是**相机靠近场景边缘或实体物体时，高斯渲染出现明显的光斑**。\n3: - 这一区分非常重要：V0–V3 的 V1 用的是经过 H3 再生成、从较远处俯视的 G1 成片。用户指明的“靠近物体/场景边缘才出现的光斑”在 V1 测试画面中未被明确标注并证明存在，所以 **V1 只能认定“抽象材质重绘未产生明显可见变化”，不能得出“H3 无法修复真正光斑瑕疵”的结论**。早先 §22 把 V1 的修复目标判 FAIL，是就当时的宽泛 Prompt 目标而言；针对用户新定义的缺陷，应...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "query": "去背景 Picture",
+    "ms": 133.7,
+    "exit": 0,
+    "hits": [
+      {
+        "docid": "#fc8a8e",
+        "score": 0.93,
+        "file": "qmd://war152/fc8a8eb36d86e0b9/validation/WAR-117/README.md",
+        "line": 52,
+        "title": "WAR-117｜Picture + Video 参考控制，Studio11 单图增量验证（2026-11-22）",
+        "snippet": "1: @@ -51,4 @@ (50 before, 59 after)\n2: - **重要副作用**：新 B 原先偏白的后侧墙面明显变得更暖、偏橙棕色，菜单招牌更突出，与输入照片的橙色墙面/文字元素相呼应，属于**物件图片背景视觉泄漏**；Prompt 虽明确“只引用设备、不复制橙墙/菜单/品牌”，实际局部编辑仍非硬遮罩。没有逐像素复现参考咖啡机的型号/结构/尺寸，也未证真实按钮、品牌或双研磨机的功能准确性。\n3: - **限定结论**：Picture 可以让设备表达向图片特征靠近，但物件身份/外形控制**弱于准确的产品参考替换**；图像背景污染在此样本中可见，需在后续研究对照“干净透明物件图/去背景图”或遮罩辅助，不能宣称当前已经具备局部精确替换。与 A 一样，新增了...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-117/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 22133,
+            "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-117/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 22133,
+            "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-117/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 22133,
+            "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/validation/WAR-117/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 22133,
+            "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/validation/WAR-117/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 22133,
+            "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/validation/WAR-117/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 22133,
+            "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/validation/WAR-117/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 22133,
+            "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/validation/WAR-117/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 22133,
+            "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/validation/WAR-117/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 22133,
+            "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+          }
+        ]
+      },
+      {
+        "docid": "#227dda",
+        "score": 0.91,
+        "file": "qmd://war152/227dda72dda2a452/study/h3-picture-video-editing-reference-control-20261122.md",
+        "line": 81,
+        "title": "WAR-117｜H3 Picture + Video 编辑参考控制（2026-11-22）",
+        "snippet": "1: @@ -80,4 @@ (79 before, 15 after)\n2: - **仍待收口**：Canvas Agent 当前目标客户端不是 Studio11，而是正在使用的 Unity 项目 `U9Eo7EWito0VsM0xKkhBR`，所以实验输出**已保存但尚未发布至 Studio11 画布**； `docs/validation/WAR-117/publish_canvas.py` 严格校验 Studio11 projectId `rfhwTAgLAH4xwzA71ryEU`，待该项目浏览器客户端实际连入后发布并回读。任务保持 In Progress，未因生成成功而标记 Done。\n3: - **建议后续最小消融**：B 的**同一物件照片**先去背景/做...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 17573,
+            "sha256": "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 17573,
+            "sha256": "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 17573,
+            "sha256": "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 17573,
+            "sha256": "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 17573,
+            "sha256": "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 17573,
+            "sha256": "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 17573,
+            "sha256": "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 17573,
+            "sha256": "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 17573,
+            "sha256": "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "query": "设备 Picture",
+    "ms": 137.24,
+    "exit": 0,
+    "hits": [
+      {
+        "docid": "#fc8a8e",
+        "score": 0.9,
+        "file": "qmd://war152/fc8a8eb36d86e0b9/validation/WAR-117/README.md",
+        "line": 7,
+        "title": "WAR-117｜Picture + Video 参考控制，Studio11 单图增量验证（2026-11-22）",
+        "snippet": "1: @@ -6,4 @@ (5 before, 104 after)\n2: - 本轮用户“你来决定吧. 继续.”，按上一轮明确的 A/B 两条增量实验推进；每组最多一次真实 POST，不重跑旧基线。Hive0 真实租约、ComfyUI History、原始证据全部保留。\n3: - 用户目标是判定新增 Picture 在**风格细节**或**指定设备外观**上的客观增益，而不是再证明 Prompt 文字能够大幅重绘。\n4: - A/B 不是完全严格单变量：新增图片时补充对应的 `<Subject 2>` 声明和 attribute_transfer/详细描述；保留 WAR-105 已冻的完整其余语义。Prompt diff、工作流变更单独保存，不将差异直接归于图片像素本身。\n5: ",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-117/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 22133,
+            "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-117/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 22133,
+            "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-117/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 22133,
+            "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/validation/WAR-117/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 22133,
+            "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/validation/WAR-117/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 22133,
+            "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/validation/WAR-117/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 22133,
+            "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/validation/WAR-117/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 22133,
+            "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/validation/WAR-117/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 22133,
+            "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/validation/WAR-117/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 22133,
+            "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac"
+          }
+        ]
+      },
+      {
+        "docid": "#227dda",
+        "score": 0.9,
+        "file": "qmd://war152/227dda72dda2a452/study/h3-picture-video-editing-reference-control-20261122.md",
+        "line": 65,
+        "title": "WAR-117｜H3 Picture + Video 编辑参考控制（2026-11-22）",
+        "snippet": "1: @@ -64,4 @@ (63 before, 31 after)\n2: - A：保留原 `<Subject 1>`（视频源室内）和 `<Video 1>` 的定义；新增 `<Subject 2>` 为 `<Picture 1>` 中的侘寂视觉语言（材料、色彩、细节、家具风格），明确**不以图片构图、房间大小或摄影机作为新镜头参考**；在 summary 中标明 `[video editing + reference generation]`，在 retention_analysis 中为 Subject 2 写 `attribute_transfer` 或 `weak_reference`（按实际意图），在 detailed_description 中指明应...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 17573,
+            "sha256": "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 17573,
+            "sha256": "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 17573,
+            "sha256": "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 17573,
+            "sha256": "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 17573,
+            "sha256": "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 17573,
+            "sha256": "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 17573,
+            "sha256": "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 17573,
+            "sha256": "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 17573,
+            "sha256": "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960"
+          }
+        ]
+      },
+      {
+        "docid": "#7d7acc",
+        "score": 0.86,
+        "file": "qmd://war152/7d7acc308e3a7210/validation/WAR-105/studio11-strong-edit-20261122/README.md",
+        "line": 48,
+        "title": "WAR-105｜Studio11 · 更大运镜与 H3 三组强编辑（2026-11-22）",
+        "snippet": "1: @@ -47,4 @@ (46 before, 20 after)\n2: - Hive lease b8377dfa-e05a-486b-a8ab-5277df4f9686 已 release，leaseAbsentAfterRelease=true，工作流未重复提交。与 A 同一视频/seed/8step/141f，无图片参考。\n3: - 视频视觉 QC：ABCD_3cols_5times.jpg，Blender/A/B 三列 × 0.2/1.4/2.6/3.8/5.4 秒；原来的深木色桌子与整套餐椅消失，右侧变成白色+木制吧台、三张高吧椅、真实双组咖啡机/磨豆机、杯架和菜单牌。所有时点吧台与设备位置连续、透视基本稳定；左前景沙发、墙画和开口保持大体一致。对象组合...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-105/studio11-strong-edit-20261122/README.md",
+            "status": "untracked",
+            "staged": false,
+            "size": 10822,
+            "sha256": "7d7acc308e3a7210599159f85120122eaf98e42e5197f1c2c988fcd42dc8614c"
+          }
+        ]
+      },
+      {
+        "docid": "#f3429b",
+        "score": 0.84,
+        "file": "qmd://war152/f3429b54d87a1536/validation/blender53-gaussian-native-20261120/README.md",
+        "line": 15,
+        "title": "Blender 5.3 原生 3D Gaussian Splat：Eric 最小验证（2026-11-20）",
+        "snippet": "1: @@ -14,4 @@ (13 before, 56 after)\n2: \n3: - 设备 Eric（Windows+WSL），Windows 官方便携版 Blender **5.3.0**，构建日期 2026-11-10。\n4: - 5.3 存放：`C:\\Users\\xiang\\AppData\\Local\\Programs\\Blender Foundation\\Blender 5.3.0\\blender-5.3.0-windows-x64\\`（独立安装，不覆盖旧版）。\n5: - 官方 zip：`https://download.blender.org/release/Blender5.3/blender-5.3.0-windows-x64.zip`，大小 425299259 ...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/blender53-gaussian-native-20261120/README.md",
+            "status": "untracked",
+            "staged": false,
+            "size": 7551,
+            "sha256": "f3429b54d87a15364d6136c082bd777b95e4f6fcc24644b8d74743dc6a3395d5"
+          }
+        ]
+      },
+      {
+        "docid": "#40cb43",
+        "score": 0.81,
+        "file": "qmd://war152/40cb43b80bb7ca4e/validation/WAR-108/README.md",
+        "line": 19,
+        "title": "WAR-108｜H3 Ref2VA × Blender 白模视频参考：证据索引与视频编辑验证 v1.3",
+        "snippet": "1: @@ -18,4 @@ (17 before, 806 after)\n2: - 完整结构六段依次为 subject_definitions、summary、retention_analysis、detailed_description、overall_soundscape、non_diegetic_music。Ref2VA 的 summary 用 [reference generation] 等真实任务类型；若视频只借摄像机运动/节奏或动作参考，不等于 video editing 或硬条件。\n3: - Subject 标记人物、环境或可复用可见内容；Picture 是参考资产或关键帧/构图锚点；Video 主要标原视频整体关系、摄影机、切镜、节奏、时间结构。来自视频的...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/validation/WAR-108/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 139464,
+            "sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "query": "多窗口 覆盖",
+    "ms": 139.8,
+    "exit": 0,
+    "hits": [
+      {
+        "docid": "#cc94e6",
+        "score": 0.88,
+        "file": "qmd://war152/cc94e6afb4394b90/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+        "line": 124,
+        "title": "WAR-98 · 阶段 A：多窗口持久化安全与刷新恢复证据（2026-11-20）",
+        "snippet": "1: @@ -123,2 @@ (122 before, 0 after)\n2: \n3: **结论分类：** 已观察事实：178/83 已持久化、118/118 关键图片键可读、隔离前端刷新加载新版、仅缩放可把新版覆盖为旧版；推断：当前架构对多窗口旧快照缺少可靠保护；尚未知：正式旧窗口此刻实际内存状态、具体原窗口在未保护时是否已覆盖过、完整媒体在所有实际运行环境是否可解码。",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 13191,
+            "sha256": "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 13191,
+            "sha256": "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 13191,
+            "sha256": "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 13191,
+            "sha256": "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 13191,
+            "sha256": "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 13191,
+            "sha256": "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 13191,
+            "sha256": "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 13191,
+            "sha256": "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 13191,
+            "sha256": "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87"
+          }
+        ]
+      },
+      {
+        "docid": "#1bb74c",
+        "score": 0.85,
+        "file": "qmd://war152/1bb74c13507467b2/validation/WAR-96/layered-recovery-lessons.md",
+        "line": 3,
+        "title": "WAR-96｜分层恢复经验与回归记录",
+        "snippet": "1: @@ -2,4 @@ (1 before, 58 after)\n2: \n3: 每条经验应有来源、误判/成功、原因、修改阶段、回归样本与未解决限制。只追加新版本，不覆盖以前证据。权威流程位于 docs/agent/scene-layout-layered-recovery-playbook.md。\n4: \n5: | 编号 | 来源/阶段 | 实际证据 | 经验及应对 | 回归状态 |",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9376,
+            "sha256": "1bb74c13507467b214aefa45ce098e9c57eb7ebe2d3354e4edb463850fab1c44"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9376,
+            "sha256": "1bb74c13507467b214aefa45ce098e9c57eb7ebe2d3354e4edb463850fab1c44"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9376,
+            "sha256": "1bb74c13507467b214aefa45ce098e9c57eb7ebe2d3354e4edb463850fab1c44"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9376,
+            "sha256": "1bb74c13507467b214aefa45ce098e9c57eb7ebe2d3354e4edb463850fab1c44"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9376,
+            "sha256": "1bb74c13507467b214aefa45ce098e9c57eb7ebe2d3354e4edb463850fab1c44"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9376,
+            "sha256": "1bb74c13507467b214aefa45ce098e9c57eb7ebe2d3354e4edb463850fab1c44"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9376,
+            "sha256": "1bb74c13507467b214aefa45ce098e9c57eb7ebe2d3354e4edb463850fab1c44"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9376,
+            "sha256": "1bb74c13507467b214aefa45ce098e9c57eb7ebe2d3354e4edb463850fab1c44"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9376,
+            "sha256": "1bb74c13507467b214aefa45ce098e9c57eb7ebe2d3354e4edb463850fab1c44"
+          }
+        ]
+      },
+      {
+        "docid": "#fdc340",
+        "score": 0.85,
+        "file": "qmd://war152/fdc3406a85eeb74b/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+        "line": 7,
+        "title": "WAR-98 · 阶段 B：单用户画布 v2 持久化保护与回归（2026-11-20）",
+        "snippet": "1: @@ -6,4 @@ (5 before, 93 after)\n2: \n3: 只解决同一用户不同页面的旧快照覆盖风险，不做实时多窗口同步、自动合并、协作锁或多人协作。主要工作是：新旧客户端存储隔离、原子版本控制、viewport 与内容隔离、Agent 定向和写入成功回执。\n4: \n5: 实施前依据：阶段 A 报告 `docs/validation/WAR-98/stage-a-persistence-safety-20261120.md`，冻结 178 节点/83 连线、118 图片 storageKey、v1 JSON SHA-256 `123420e1293d144685adc95b5dff7f1e8689055509f89205761e914b5bd49eeb`；阶...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 11184,
+            "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 11184,
+            "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 11184,
+            "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 11184,
+            "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 11184,
+            "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 11184,
+            "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 11184,
+            "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 11184,
+            "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 11184,
+            "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+          }
+        ]
+      },
+      {
+        "docid": "#748cc8",
+        "score": 0.84,
+        "file": "qmd://war152/748cc8d18d90d6ca/validation/WAR-96/experiment-014-dining-props/README.md",
+        "line": 36,
+        "title": "WAR-96｜014 S3 独立发布验证（餐厅）",
+        "snippet": "1: @@ -35,4 @@ (34 before, 4 after)\n2: - 同一个 canvas.localhost 项目的另一个 Chrome 窗口仍显示 **162 节点且无 014**；browser-014/after014-window-1.png。两个窗口各自拥有真实 Canvas Agent 客户端，同项目但内存状态不同。canvas-multiclient-divergence.json 记录目标客户端 178 节点／83 连线与旧客户端 162 节点／75 连线。\n3: - **浏览器可见性对正确窗口 PASS，跨客户端一致性 FAIL/UNRESOLVED**。不能把 API PASS、正确窗口像素 PASS 解释为所有用户窗口已同步。暂不刷新...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-96/experiment-014-dining-props/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 4406,
+            "sha256": "748cc8d18d90d6cae293503bd1ab615806ed0b332818fb3761d4d4e8e283fa12"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-96/experiment-014-dining-props/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 4406,
+            "sha256": "748cc8d18d90d6cae293503bd1ab615806ed0b332818fb3761d4d4e8e283fa12"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-96/experiment-014-dining-props/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 4406,
+            "sha256": "748cc8d18d90d6cae293503bd1ab615806ed0b332818fb3761d4d4e8e283fa12"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/validation/WAR-96/experiment-014-dining-props/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 4406,
+            "sha256": "748cc8d18d90d6cae293503bd1ab615806ed0b332818fb3761d4d4e8e283fa12"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/validation/WAR-96/experiment-014-dining-props/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 4406,
+            "sha256": "748cc8d18d90d6cae293503bd1ab615806ed0b332818fb3761d4d4e8e283fa12"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/validation/WAR-96/experiment-014-dining-props/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 4406,
+            "sha256": "748cc8d18d90d6cae293503bd1ab615806ed0b332818fb3761d4d4e8e283fa12"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/validation/WAR-96/experiment-014-dining-props/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 4406,
+            "sha256": "748cc8d18d90d6cae293503bd1ab615806ed0b332818fb3761d4d4e8e283fa12"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/validation/WAR-96/experiment-014-dining-props/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 4406,
+            "sha256": "748cc8d18d90d6cae293503bd1ab615806ed0b332818fb3761d4d4e8e283fa12"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/validation/WAR-96/experiment-014-dining-props/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 4406,
+            "sha256": "748cc8d18d90d6cae293503bd1ab615806ed0b332818fb3761d4d4e8e283fa12"
+          }
+        ]
+      },
+      {
+        "docid": "#250609",
+        "score": 0.84,
+        "file": "qmd://war152/25060938dd3bbbe0/planning/WAR-90/main-entry-preflight-20261116/review/frozen-packet.md",
+        "line": 20,
+        "title": "Current candidate and decisions",
+        "snippet": "1: @@ -19,4 @@ (18 before, 409 after)\n2: \n3: **Chat 只读前检**：新增纯数据函数 chat_read_preflight.verify（不发网络请求、不写 Canvas）。仅当确切一名浏览器客户端连接、Codex 不忙、用户明确指定的 project/client/node/Shot ID 与新近读到的快照和选区完全匹配、并且 Runtime 已批准 B/source/shot SHA 相符时返回只读上下文匹配；无论如何 can_write=false。它不能验证画布节点全文与 B 候选一致、真实审批身份，也不能在检查到写入间提供 CAS。13 项离线测试通过（多窗口、忙碌、ID/版本/选区错误全部拒绝），源码与测试在 c...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/frozen-packet.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 30806,
+            "sha256": "25060938dd3bbbe0ee7f50c152a60d2ebed30cea93e412411c095debb1487cc9"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/frozen-packet.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 30806,
+            "sha256": "25060938dd3bbbe0ee7f50c152a60d2ebed30cea93e412411c095debb1487cc9"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/frozen-packet.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 30806,
+            "sha256": "25060938dd3bbbe0ee7f50c152a60d2ebed30cea93e412411c095debb1487cc9"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/frozen-packet.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 30806,
+            "sha256": "25060938dd3bbbe0ee7f50c152a60d2ebed30cea93e412411c095debb1487cc9"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/frozen-packet.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 30806,
+            "sha256": "25060938dd3bbbe0ee7f50c152a60d2ebed30cea93e412411c095debb1487cc9"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/frozen-packet.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 30806,
+            "sha256": "25060938dd3bbbe0ee7f50c152a60d2ebed30cea93e412411c095debb1487cc9"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/frozen-packet.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 30806,
+            "sha256": "25060938dd3bbbe0ee7f50c152a60d2ebed30cea93e412411c095debb1487cc9"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/frozen-packet.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 30806,
+            "sha256": "25060938dd3bbbe0ee7f50c152a60d2ebed30cea93e412411c095debb1487cc9"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/frozen-packet.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 30806,
+            "sha256": "25060938dd3bbbe0ee7f50c152a60d2ebed30cea93e412411c095debb1487cc9"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "query": "revision CAS",
+    "ms": 162.85,
+    "exit": 0,
+    "hits": [
+      {
+        "docid": "#fdc340",
+        "score": 0.72,
+        "file": "qmd://war152/fdc3406a85eeb74b/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+        "line": 44,
+        "title": "WAR-98 · 阶段 B：单用户画布 v2 持久化保护与回归（2026-11-20）",
+        "snippet": "1: @@ -43,4 @@ (42 before, 56 after)\n2: | 旧 JS 仍写 v1 | 将 v1 改为 162/75，v2 仍为 178/83 | PASS |\n3: | 两窗口相近并发 CAS | A revision 1 → 2 成功；B expected=1 返回 `CanvasRevisionConflict` | PASS |\n4: | 旧窗口仅滚轮缩放 | v2 仍 179/83, revision 2 | PASS |\n5: | 刷新旧窗口 | UI 由旧 178 加载到 179，v2 revision 2 不变 | PASS |",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 11184,
+            "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 11184,
+            "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 11184,
+            "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 11184,
+            "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 11184,
+            "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 11184,
+            "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 11184,
+            "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 11184,
+            "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 11184,
+            "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db"
+          }
+        ]
+      },
+      {
+        "docid": "#cdf3d8",
+        "score": 0.71,
+        "file": "qmd://war152/cdf3d827c568b1f4/planning/WAR-89/codex-f1-f2-revision-brief-20261114.md",
+        "line": 1,
+        "title": "codex-f1-f2-revision-brief-20261114",
+        "snippet": "1: @@ -1,3 @@ (0 before, 3 after)\n2: WAR-89 独立候选 v0：用户已采纳 ChatGPT 上轮审阅建议 F1/F2。本轮你是 Eric 上的 Codex Luna (Low) **狭义修订作者**，ChatGPT 独立审阅。项目根 /home/sean/projects/canvas-lab。先读取 /home/sean/.pi/agent/skills/linear-task-collab/SKILL.md（本轮此前已被 ChatGPT 读过），按需读 /home/sean/projects/canvas-lab/docs/planning/WAR-89/director-skill-v0-chatgpt-revie...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/planning/WAR-89/codex-f1-f2-revision-brief-20261114.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 2375,
+            "sha256": "cdf3d827c568b1f451fa6e2713fd1b98b85ba292212f66d893dd0b7f3a414b88"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/planning/WAR-89/codex-f1-f2-revision-brief-20261114.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 2375,
+            "sha256": "cdf3d827c568b1f451fa6e2713fd1b98b85ba292212f66d893dd0b7f3a414b88"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/planning/WAR-89/codex-f1-f2-revision-brief-20261114.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 2375,
+            "sha256": "cdf3d827c568b1f451fa6e2713fd1b98b85ba292212f66d893dd0b7f3a414b88"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/planning/WAR-89/codex-f1-f2-revision-brief-20261114.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 2375,
+            "sha256": "cdf3d827c568b1f451fa6e2713fd1b98b85ba292212f66d893dd0b7f3a414b88"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/planning/WAR-89/codex-f1-f2-revision-brief-20261114.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 2375,
+            "sha256": "cdf3d827c568b1f451fa6e2713fd1b98b85ba292212f66d893dd0b7f3a414b88"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/planning/WAR-89/codex-f1-f2-revision-brief-20261114.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 2375,
+            "sha256": "cdf3d827c568b1f451fa6e2713fd1b98b85ba292212f66d893dd0b7f3a414b88"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/planning/WAR-89/codex-f1-f2-revision-brief-20261114.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 2375,
+            "sha256": "cdf3d827c568b1f451fa6e2713fd1b98b85ba292212f66d893dd0b7f3a414b88"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/planning/WAR-89/codex-f1-f2-revision-brief-20261114.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 2375,
+            "sha256": "cdf3d827c568b1f451fa6e2713fd1b98b85ba292212f66d893dd0b7f3a414b88"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/planning/WAR-89/codex-f1-f2-revision-brief-20261114.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 2375,
+            "sha256": "cdf3d827c568b1f451fa6e2713fd1b98b85ba292212f66d893dd0b7f3a414b88"
+          }
+        ]
+      },
+      {
+        "docid": "#36b10c",
+        "score": 0.71,
+        "file": "qmd://war152/36b10c74b44a28e9/planning/WAR-36/shot-planner-adr-and-revision-contract-v0.md",
+        "line": 135,
+        "title": "WAR-36｜Shot Planner 复用 ADR 与局部修订接口 v0（D0 已确认）",
+        "snippet": "1: @@ -134,4 @@ (133 before, 184 after)\n2: \n3: - **WAR-35 字段绑定**：稳定 ref 的编码、Revision/CAS 的适用规则、指纹/证据的可继承边界、Gate 必审 Check 和 Decision 身份真实性以 WAR-35 最新规范为准；WAR-36 只消费，不另造 authoritative Schema。\n4: - **模型输出与结构边界**：首版生成可提出不同数量/节奏方案，局部修订是否允许重排/增删 Shot 应由请求显式 scope 与适用契约判断；WAR-90 现有基于 ShotNN 文本段的守门仅覆盖“同镜序、指定镜头文本修改”的试点，不代表正式通用 Planner 的全部能力。\n5: - **专业复检准则*...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/planning/WAR-36/shot-planner-adr-and-revision-contract-v0.md",
+            "status": "untracked",
+            "staged": false,
+            "size": 41986,
+            "sha256": "36b10c74b44a28e9260d226e091c39fe23b68e65f25998b73767898a48d771ca"
+          }
+        ]
+      },
+      {
+        "docid": "#d211f6",
+        "score": 0.71,
+        "file": "qmd://war152/d211f6eb9e9c1112/planning/WAR-36/pre-d1-review-20261120/review-record.md",
+        "line": 23,
+        "title": "评审委托、调用状态与原始材料",
+        "snippet": "1: @@ -22,4 @@ (21 before, 15 after)\n2: \n3: > 独立 Reviewer B，Eric /home/sean/projects/canvas-lab，WAR-36 D1前设计评审，专攻Scope/Diff/Impact/连续性、回滚/审阅、最小实现，攻击现有离线验证假设。只读资料、不要写文件或Linear/运行GPU服务，不查其他评审。冻结包 docs/planning/WAR-36/shot-planner-adr-and-revision-contract-v0.md SHA36b10c74...d771ca 尤其§8/9，verify_revision_d0_cases.py + 报告，d0-5-war95-skill-ev...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/planning/WAR-36/pre-d1-review-20261120/review-record.md",
+            "status": "untracked",
+            "staged": false,
+            "size": 6419,
+            "sha256": "d211f6eb9e9c1112b6cad9cab7a33cec88f410fdfab057498642e198bfde4da4"
+          }
+        ]
+      },
+      {
+        "docid": "#fc64b4",
+        "score": 0.71,
+        "file": "qmd://war152/fc64b4a882a3b7f3/planning/WAR-90/main-entry-preflight-20261116/review/reviewer-skill-lifecycle/result.md",
+        "line": 1,
+        "title": "结论：targeted-revision",
+        "snippet": "1: @@ -1,3 @@ (0 before, 57 after)\n2: # 结论：targeted-revision\n3: \n4: 冻结包足以支持“有限的原生 Skill 生命周期通过”和“Chat 只读前检通过”，但不足以证明 Canvas Agent HTTP 路由、正式安装或生产操作已通过。对 WAR-90 的阶段性预检可有条件接受；不得据此批准 A/B 或开放 Chat 写入。",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/reviewer-skill-lifecycle/result.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 6500,
+            "sha256": "fc64b4a882a3b7f3277165d68b4eddc12c46ea917d55b722e39f39e7f84f7095"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/reviewer-skill-lifecycle/result.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 6500,
+            "sha256": "fc64b4a882a3b7f3277165d68b4eddc12c46ea917d55b722e39f39e7f84f7095"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/reviewer-skill-lifecycle/result.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 6500,
+            "sha256": "fc64b4a882a3b7f3277165d68b4eddc12c46ea917d55b722e39f39e7f84f7095"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/reviewer-skill-lifecycle/result.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 6500,
+            "sha256": "fc64b4a882a3b7f3277165d68b4eddc12c46ea917d55b722e39f39e7f84f7095"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/reviewer-skill-lifecycle/result.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 6500,
+            "sha256": "fc64b4a882a3b7f3277165d68b4eddc12c46ea917d55b722e39f39e7f84f7095"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/reviewer-skill-lifecycle/result.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 6500,
+            "sha256": "fc64b4a882a3b7f3277165d68b4eddc12c46ea917d55b722e39f39e7f84f7095"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/reviewer-skill-lifecycle/result.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 6500,
+            "sha256": "fc64b4a882a3b7f3277165d68b4eddc12c46ea917d55b722e39f39e7f84f7095"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/reviewer-skill-lifecycle/result.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 6500,
+            "sha256": "fc64b4a882a3b7f3277165d68b4eddc12c46ea917d55b722e39f39e7f84f7095"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/reviewer-skill-lifecycle/result.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 6500,
+            "sha256": "fc64b4a882a3b7f3277165d68b4eddc12c46ea917d55b722e39f39e7f84f7095"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "query": "多窗口 一致性",
+    "ms": 135.33,
+    "exit": 0,
+    "hits": [
+      {
+        "docid": "#cc94e6",
+        "score": 0.9,
+        "file": "qmd://war152/cc94e6afb4394b90/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+        "line": 1,
+        "title": "WAR-98 · 阶段 A：多窗口持久化安全与刷新恢复证据（2026-11-20）",
+        "snippet": "1: @@ -1,3 @@ (0 before, 121 after)\n2: # WAR-98 · 阶段 A：多窗口持久化安全与刷新恢复证据（2026-11-20）\n3: \n4: > 状态：阶段 A 的**隔离验证已完成**；正式旧浏览器窗口未刷新、未覆盖。本文是本任务的研究与实验权威正文。所有实验都不运行 GPU、Qwen、DA3、H3。",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 13191,
+            "sha256": "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 13191,
+            "sha256": "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 13191,
+            "sha256": "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 13191,
+            "sha256": "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 13191,
+            "sha256": "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 13191,
+            "sha256": "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 13191,
+            "sha256": "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 13191,
+            "sha256": "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 13191,
+            "sha256": "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87"
+          }
+        ]
+      },
+      {
+        "docid": "#1bb74c",
+        "score": 0.89,
+        "file": "qmd://war152/1bb74c13507467b2/validation/WAR-96/layered-recovery-lessons.md",
+        "line": 42,
+        "title": "WAR-96｜分层恢复经验与回归记录",
+        "snippet": "1: @@ -41,4 @@ (40 before, 19 after)\n2: \n3: ## 014｜S3 独立发布和多窗口真实显示回归（2026-11-20）\n4: \n5: | 编号 | 来源/阶段 | 实际证据 | 经验及应对 | 回归状态 |",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9376,
+            "sha256": "1bb74c13507467b214aefa45ce098e9c57eb7ebe2d3354e4edb463850fab1c44"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9376,
+            "sha256": "1bb74c13507467b214aefa45ce098e9c57eb7ebe2d3354e4edb463850fab1c44"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9376,
+            "sha256": "1bb74c13507467b214aefa45ce098e9c57eb7ebe2d3354e4edb463850fab1c44"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9376,
+            "sha256": "1bb74c13507467b214aefa45ce098e9c57eb7ebe2d3354e4edb463850fab1c44"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9376,
+            "sha256": "1bb74c13507467b214aefa45ce098e9c57eb7ebe2d3354e4edb463850fab1c44"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9376,
+            "sha256": "1bb74c13507467b214aefa45ce098e9c57eb7ebe2d3354e4edb463850fab1c44"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9376,
+            "sha256": "1bb74c13507467b214aefa45ce098e9c57eb7ebe2d3354e4edb463850fab1c44"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9376,
+            "sha256": "1bb74c13507467b214aefa45ce098e9c57eb7ebe2d3354e4edb463850fab1c44"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 9376,
+            "sha256": "1bb74c13507467b214aefa45ce098e9c57eb7ebe2d3354e4edb463850fab1c44"
+          }
+        ]
+      },
+      {
+        "docid": "#748cc8",
+        "score": 0.89,
+        "file": "qmd://war152/748cc8d18d90d6ca/validation/WAR-96/experiment-014-dining-props/README.md",
+        "line": 36,
+        "title": "WAR-96｜014 S3 独立发布验证（餐厅）",
+        "snippet": "1: @@ -35,4 @@ (34 before, 4 after)\n2: - 同一个 canvas.localhost 项目的另一个 Chrome 窗口仍显示 **162 节点且无 014**；browser-014/after014-window-1.png。两个窗口各自拥有真实 Canvas Agent 客户端，同项目但内存状态不同。canvas-multiclient-divergence.json 记录目标客户端 178 节点／83 连线与旧客户端 162 节点／75 连线。\n3: - **浏览器可见性对正确窗口 PASS，跨客户端一致性 FAIL/UNRESOLVED**。不能把 API PASS、正确窗口像素 PASS 解释为所有用户窗口已同步。暂不刷新...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/validation/WAR-96/experiment-014-dining-props/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 4406,
+            "sha256": "748cc8d18d90d6cae293503bd1ab615806ed0b332818fb3761d4d4e8e283fa12"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/validation/WAR-96/experiment-014-dining-props/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 4406,
+            "sha256": "748cc8d18d90d6cae293503bd1ab615806ed0b332818fb3761d4d4e8e283fa12"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/validation/WAR-96/experiment-014-dining-props/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 4406,
+            "sha256": "748cc8d18d90d6cae293503bd1ab615806ed0b332818fb3761d4d4e8e283fa12"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/validation/WAR-96/experiment-014-dining-props/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 4406,
+            "sha256": "748cc8d18d90d6cae293503bd1ab615806ed0b332818fb3761d4d4e8e283fa12"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/validation/WAR-96/experiment-014-dining-props/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 4406,
+            "sha256": "748cc8d18d90d6cae293503bd1ab615806ed0b332818fb3761d4d4e8e283fa12"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/validation/WAR-96/experiment-014-dining-props/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 4406,
+            "sha256": "748cc8d18d90d6cae293503bd1ab615806ed0b332818fb3761d4d4e8e283fa12"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/validation/WAR-96/experiment-014-dining-props/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 4406,
+            "sha256": "748cc8d18d90d6cae293503bd1ab615806ed0b332818fb3761d4d4e8e283fa12"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/validation/WAR-96/experiment-014-dining-props/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 4406,
+            "sha256": "748cc8d18d90d6cae293503bd1ab615806ed0b332818fb3761d4d4e8e283fa12"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/validation/WAR-96/experiment-014-dining-props/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 4406,
+            "sha256": "748cc8d18d90d6cae293503bd1ab615806ed0b332818fb3761d4d4e8e283fa12"
+          }
+        ]
+      },
+      {
+        "docid": "#250609",
+        "score": 0.86,
+        "file": "qmd://war152/25060938dd3bbbe0/planning/WAR-90/main-entry-preflight-20261116/review/frozen-packet.md",
+        "line": 20,
+        "title": "Current candidate and decisions",
+        "snippet": "1: @@ -19,4 @@ (18 before, 409 after)\n2: \n3: **Chat 只读前检**：新增纯数据函数 chat_read_preflight.verify（不发网络请求、不写 Canvas）。仅当确切一名浏览器客户端连接、Codex 不忙、用户明确指定的 project/client/node/Shot ID 与新近读到的快照和选区完全匹配、并且 Runtime 已批准 B/source/shot SHA 相符时返回只读上下文匹配；无论如何 can_write=false。它不能验证画布节点全文与 B 候选一致、真实审批身份，也不能在检查到写入间提供 CAS。13 项离线测试通过（多窗口、忙碌、ID/版本/选区错误全部拒绝），源码与测试在 c...",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/frozen-packet.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 30806,
+            "sha256": "25060938dd3bbbe0ee7f50c152a60d2ebed30cea93e412411c095debb1487cc9"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/frozen-packet.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 30806,
+            "sha256": "25060938dd3bbbe0ee7f50c152a60d2ebed30cea93e412411c095debb1487cc9"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/frozen-packet.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 30806,
+            "sha256": "25060938dd3bbbe0ee7f50c152a60d2ebed30cea93e412411c095debb1487cc9"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/frozen-packet.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 30806,
+            "sha256": "25060938dd3bbbe0ee7f50c152a60d2ebed30cea93e412411c095debb1487cc9"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/frozen-packet.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 30806,
+            "sha256": "25060938dd3bbbe0ee7f50c152a60d2ebed30cea93e412411c095debb1487cc9"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/frozen-packet.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 30806,
+            "sha256": "25060938dd3bbbe0ee7f50c152a60d2ebed30cea93e412411c095debb1487cc9"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/frozen-packet.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 30806,
+            "sha256": "25060938dd3bbbe0ee7f50c152a60d2ebed30cea93e412411c095debb1487cc9"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/frozen-packet.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 30806,
+            "sha256": "25060938dd3bbbe0ee7f50c152a60d2ebed30cea93e412411c095debb1487cc9"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/review/frozen-packet.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 30806,
+            "sha256": "25060938dd3bbbe0ee7f50c152a60d2ebed30cea93e412411c095debb1487cc9"
+          }
+        ]
+      },
+      {
+        "docid": "#2eeb91",
+        "score": 0.86,
+        "file": "qmd://war152/2eeb9135d1c7413d/planning/WAR-90/main-entry-preflight-20261116/README.md",
+        "line": 34,
+        "title": "WAR-90｜Canvas 主入口接入预检与 Chat 第二入口边界（2026-11-16）",
+        "snippet": "1: @@ -33,4 @@ (32 before, 15 after)\n2: | 媒体/ComfyUI/H3 | 另行明确授权 | 本轮不调用 | 未测试 |\n3: | 并发 | 原生 busy 与 Runtime 文件锁是局部门禁 | 多窗口/忙碌/不一致拒绝继续 | 没有跨入口统一 CAS 和事务 |\n4: \n5: 重要：Canvas Agent 代码中的 default_tools_approval_mode=approve 不等于每次 MCP 工具调用都会请求真人允许。之前主审已明确当前 codex_approval 事件不能直接作为 MCP 工具执行拒绝的证明，正式工具授权须单独核证。",
+        "sources": [
+          {
+            "root": "/home/sean/projects/canvas-lab",
+            "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+            "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8309,
+            "sha256": "2eeb9135d1c7413d715a2e21e5dac40009ffe10e45dd8ff856f2abd9cf329ddb"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+            "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+            "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8309,
+            "sha256": "2eeb9135d1c7413d715a2e21e5dac40009ffe10e45dd8ff856f2abd9cf329ddb"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+            "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+            "branch": "refs/heads/codex/war-151-i1-20261124",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8309,
+            "sha256": "2eeb9135d1c7413d715a2e21e5dac40009ffe10e45dd8ff856f2abd9cf329ddb"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+            "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+            "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8309,
+            "sha256": "2eeb9135d1c7413d715a2e21e5dac40009ffe10e45dd8ff856f2abd9cf329ddb"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+            "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+            "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8309,
+            "sha256": "2eeb9135d1c7413d715a2e21e5dac40009ffe10e45dd8ff856f2abd9cf329ddb"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+            "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+            "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8309,
+            "sha256": "2eeb9135d1c7413d715a2e21e5dac40009ffe10e45dd8ff856f2abd9cf329ddb"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+            "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+            "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8309,
+            "sha256": "2eeb9135d1c7413d715a2e21e5dac40009ffe10e45dd8ff856f2abd9cf329ddb"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+            "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+            "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8309,
+            "sha256": "2eeb9135d1c7413d715a2e21e5dac40009ffe10e45dd8ff856f2abd9cf329ddb"
+          },
+          {
+            "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+            "head": "7d016522258600e495283f7338b19e511fc33210",
+            "branch": "refs/heads/codex/war-38-h3-compiler",
+            "path": "docs/planning/WAR-90/main-entry-preflight-20261116/README.md",
+            "status": "tracked_clean",
+            "staged": false,
+            "size": 8309,
+            "sha256": "2eeb9135d1c7413d715a2e21e5dac40009ffe10e45dd8ff856f2abd9cf329ddb"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,96 @@
+{
+  "blend_sha256": "4f1379486f678a5017a11ef0ca029f37ae6285f340a4830e14a575e626f72aa3",
+  "camera_revision": {
+    "camera:reverse": {
+      "new_lens_mm": 26,
+      "new_location": [
+        0,
+        1.86,
+        2.54
+      ],
+      "original": {
+        "lens": 35.0,
+        "location": [
+          0.0,
+          1.850000023841858,
+          1.899999976158142
+        ]
+      },
+      "target": [
+        0,
+        1.4,
+        0.75
+      ]
+    }
+  },
+  "geometry_unchanged": true,
+  "images": [
+    {
+      "bytes": 496244,
+      "file": "main.png",
+      "sha256": "2acefbffe0d9aee5473eb6ba3a341a03122cf34f7401534210f5126991183a75",
+      "type": "rgb",
+      "view": "main"
+    },
+    {
+      "bytes": 487630,
+      "file": "reverse.png",
+      "sha256": "816f7aad2ccd8be71b1108921f675246994a2610d8611f5672dfd1f012a60924",
+      "type": "rgb",
+      "view": "reverse"
+    },
+    {
+      "bytes": 436854,
+      "file": "top.png",
+      "sha256": "a6193dbf9d1f85c923703ab8d42049c6b26e52b54a1f97d4b2a6682d1638838d",
+      "type": "rgb",
+      "view": "top"
+    },
+    {
+      "bytes": 130048,
+      "file": "main-mask.png",
+      "sha256": "c2051f839788d36c3e11bc73612d18bdf635fbcc3882f2bbb0306f7baa235c29",
+      "type": "semantic_color_mask",
+      "view": "main"
+    },
+    {
+      "bytes": 150691,
+      "file": "reverse-mask.png",
+      "sha256": "ca51df09f581aaacf16c27cb848bee35d2a4b3fd001ad41ebb6bf07c0ded8716",
+      "type": "semantic_color_mask",
+      "view": "reverse"
+    },
+    {
+      "bytes": 147421,
+      "file": "top-mask.png",
+      "sha256": "eb5d7fabef4a5348c26583a7d7862c0ad1b017f06f668589d92c2271bf0284ef",
+      "type": "semantic_color_mask",
+      "view": "top"
+    }
+  ],
+  "input_blend_sha256": "7d6d00a9451c62e7657584dcfc2877cbea844a2fc355fd1f3b2be9a5e311b33b",
+  "layout_compiler_transform_unchanged": true,
+  "lighting_revision": {
+    "area_energy": {
+      "new": 80,
+      "old": 700.0
+    },
+    "exposure": {
+      "new": -2.1,
+      "old": 0.0
+    },
+    "world_strength": {
+      "new": 0.32,
+      "old": 0.699999988079071
+    }
+  },
+  "limits": [
+    "No production manifest or real prepared assets",
+    "Masks are semantic emissive color previews, not integer-ID buffers"
+  ],
+  "mcp_isolated": true,
+  "same_session_reopen": true,
+  "separate_process_reopen": false,
+  "status": "B1_RENDERED_REOPENED",
+  "visual_review": "pending"
+}

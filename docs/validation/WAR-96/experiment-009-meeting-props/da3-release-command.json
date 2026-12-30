@@ -1,0 +1,6 @@
+{
+  "atUtc": "2026-11-19T13:06:57.944715+00:00",
+  "stdout": "{\"status\": \"LEASE_RELEASED\", \"lease_id\": \"81d9bfc6-ba3a-4049-9ff5-3f28f6d2cd28\", \"leaseAbsentAfterRelease\": true}\n",
+  "stderr": "",
+  "exitCode": 0
+}

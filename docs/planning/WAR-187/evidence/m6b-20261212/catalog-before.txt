@@ -1,0 +1,2 @@
+catalog type dict keys ['executionAvailable', 'catalog', 'management', 'telaSamples']
+{'catalog': 9, 'telaSamples': 0}

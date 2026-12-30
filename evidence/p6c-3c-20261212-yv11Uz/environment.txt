@@ -1,0 +1,8 @@
+Node v24.18.0, pnpm 12.6.0
+Candidate dependency copies from main, no install; same workspace relative symlinks.
+/home/sean/projects/canvas-lab-worktrees/war-169-p6-c3-20261212/packages/shared
+/home/sean/projects/canvas-lab-worktrees/war-169-p6-c3-20261212/packages/model-runtime
+gateway: node --test comfyui-gateway/test/hive-execution-gate.test.js comfyui-gateway/test/hive-recovery.test.js
+server: node --import tsx --test packages/server/src/models/{hive-memory-admission,tela-lifecycle,tela-protocol,strata-lifecycle,strata-real-io,real-local-workflows}.test.ts
+native: node --import tsx --test --test-name-pattern='C3 native' packages/server/src/models/local-workflows.test.ts
+tsc: node_modules/.bin/tsc -p packages/server/tsconfig.json --pretty false

@@ -1,0 +1,11 @@
+{
+  "decision": "fail",
+  "sha256": "c1b11fabb2babfbe43ba65a1ed08f9e5ee64fe0b0acdfbf345ee63356b9146c8",
+  "criteria": {
+    "source_art_direction": "pass",
+    "visible_landmarks": "pass",
+    "new_interior_optical_center": "not_demonstrated",
+    "window_side_aisle": "not_demonstrated"
+  },
+  "reason": "Green door frame removed but image remains near-frontal rear-door view with foreground side wall edges; no clearly new oblique window-side viewpoint; right chair-to-wall clearance not sufficiently shown. B2 not submitted."
+}

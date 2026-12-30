@@ -1,0 +1,9 @@
+{
+  "label": "E4-VAE",
+  "repo": "black-forest-labs/FLUX.1-schnell",
+  "revision": "6b3a268cdf1b45cec28ff31b87f2d21b9ef0304e",
+  "path": "/home/sean/projects/models/comfy/vae/ae.safetensors",
+  "size": 335304388,
+  "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
+  "elapsed": 17.443308089998027
+}

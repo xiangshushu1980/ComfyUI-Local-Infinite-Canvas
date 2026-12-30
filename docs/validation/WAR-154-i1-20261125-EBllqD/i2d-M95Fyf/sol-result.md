@@ -1,0 +1,7 @@
+### I4 交接
+
+**定案规则。** Linear 管任务、状态和资料入口，项目本地 Markdown 承载权威研究与知识，Git 管版本，原始证据独立保存，同一正文只有一个日常编辑入口。Read 从任务和项目入口出发，按缺口渐进展开，读到足够即停，无固定 token 或文件数上限。Maintain 只在知识有实质变化时局部维护，重复实验无新增结论时沿用已有记录。Audit 的全面治理须明确授权。保留宿主自动记忆，Agent 主动检索按认知缺口与插件规则执行，记忆不可用时继续走项目入口。权威分工以本轮提供的 AGENTS 为准。`docs/validation/WAR-153/R3-final-policy-20261125.md:2–4`（`0f5fc213`）；`docs/validation/WAR-153/R2-luna-probe-review-20261125.md:7–10`（`033b2ba7`）。
+
+**实际观察。** Luna 会话的自动 Reflect 在 50,037 ms 后失败，随后降级到 Pages，耗时 1,343 ms，日志计数为 8，另有 `pages_ok`（72 ms，8）。Stop 自动 Retain 成功（213 ms，17 条），Retain 和 usage 均有明确的会话 ID。符合条件时降级到 Pages/Recall 属于机制说明，本次实测落到 Pages。尚未证实 Pi 上 Eric 实际注册、最终规则的新会话盲测、无 Hindsight 接续、Skill 隐式调用和跨工作树最新知识的完整发现。Luna 当时读取了可用记忆，知识写入与收口只做了口述演练。`docs/validation/WAR-153/R2-hindsight-hook-analysis-20261125.md:5–9`（`8476413b`）；`docs/validation/WAR-153/R2-luna-probe-review-20261125.md:7–11`（`033b2ba7`）；`docs/validation/WAR-153/R3-final-policy-20261125.md:7–7`（`0f5fc213`）。
+
+**已关闭与下一步。** WAR-153 已 Done，完成规则对齐、Pi/Codex AGENTS 生成和静态校验。Project Docs Skill 两文件已在 `main` 提交 `cb6cbbb`，尚未推送。Linear Skill、全局规则和 Canvas Lab 入口的混合改动保留在工作区，有备份和 SHA，归档范围仍待明确。WAR-154 I4 负责真实 CLI 接入和无 Hindsight 接续。本轮已从给定入口用 wrapper 取回可追溯的原文，完成只读交接。下一步是在确认 Hindsight 不可用的新会话中，从具体 Issue 入口验证接续和跨工作树的当前版本定位。Skill 改动限于 CLI 接入所需，混合改动待单独定界，Hook、超时、插件配置、服务和 GPU 均在本次验证范围之外。`docs/validation/WAR-153/R3-final-policy-20261125.md:4–7`（`0f5fc213`）；`docs/validation/WAR-153/R2-luna-probe-review-20261125.md:12–13`（`033b2ba7`）；`docs/validation/WAR-153/R2-hindsight-hook-analysis-20261125.md:10–11`（`8476413b`）。

@@ -1,0 +1,19 @@
+{
+  "object": "WAR116_P10_Studio11_GS_Collision_500k_Aligned",
+  "meshVertices": 6320,
+  "meshFaces": 12760,
+  "connectedComponents": 9,
+  "componentSizesTop25": [
+    3781,
+    2451,
+    22,
+    12,
+    12,
+    12,
+    10,
+    10,
+    10
+  ],
+  "hasSemanticRooms": false,
+  "hasNamedObjectParts": false
+}

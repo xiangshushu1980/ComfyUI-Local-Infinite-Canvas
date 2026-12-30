@@ -1,0 +1,264 @@
+{
+  "status": "CAMERA_PROJECTED_GEOMETRY_MARKERS_ONLY",
+  "sceneBlendSha256": "5147d7869bd0808397a00c6c8cca80a5b8a703765ac6a55974d49bf5a4879a1f",
+  "renderReportSha256": "fd3b2bcaf66040bf5d9916854b7cad4d0acddaa133a909c955da6d2e41b51327",
+  "anchors": [
+    {
+      "image": "storyboard-shot01-f001.png",
+      "shot": "Shot01",
+      "frame": 1,
+      "projection": {
+        "x": 0.32306,
+        "yFromTop": 0.66146,
+        "inFrame": true
+      },
+      "label": "暂不提示",
+      "geometryOnly": true,
+      "targetCenterWorld": [
+        -0.265,
+        0.45,
+        0.755
+      ]
+    },
+    {
+      "image": "storyboard-shot01-f008.png",
+      "shot": "Shot01",
+      "frame": 8,
+      "projection": {
+        "x": 0.32306,
+        "yFromTop": 0.66146,
+        "inFrame": true
+      },
+      "label": "暂不提示",
+      "geometryOnly": true,
+      "targetCenterWorld": [
+        -0.265,
+        0.45,
+        0.755
+      ]
+    },
+    {
+      "image": "storyboard-shot02-f018.png",
+      "shot": "Shot02",
+      "frame": 18,
+      "projection": {
+        "x": 0.4408,
+        "yFromTop": 0.58944,
+        "inFrame": true
+      },
+      "label": "K 初露",
+      "geometryOnly": true,
+      "targetCenterWorld": [
+        -0.265,
+        0.45,
+        0.755
+      ]
+    },
+    {
+      "image": "storyboard-shot02-f028.png",
+      "shot": "Shot02",
+      "frame": 28,
+      "projection": {
+        "x": 0.4408,
+        "yFromTop": 0.58944,
+        "inFrame": true
+      },
+      "label": "K 归属位置（代理）",
+      "geometryOnly": true,
+      "targetCenterWorld": [
+        -0.265,
+        0.45,
+        0.755
+      ]
+    },
+    {
+      "image": "storyboard-shot02-f035.png",
+      "shot": "Shot02",
+      "frame": 35,
+      "projection": {
+        "x": 0.4408,
+        "yFromTop": 0.58944,
+        "inFrame": true
+      },
+      "label": "K 被遮挡",
+      "geometryOnly": true,
+      "targetCenterWorld": [
+        -0.265,
+        0.45,
+        0.755
+      ]
+    },
+    {
+      "image": "storyboard-shot02-f040.png",
+      "shot": "Shot02",
+      "frame": 40,
+      "projection": {
+        "x": 0.4408,
+        "yFromTop": 0.58944,
+        "inFrame": true
+      },
+      "label": "K 被遮挡",
+      "geometryOnly": true,
+      "targetCenterWorld": [
+        -0.265,
+        0.45,
+        0.755
+      ]
+    },
+    {
+      "image": "storyboard-shot03-f041.png",
+      "shot": "Shot03",
+      "frame": 41,
+      "projection": {
+        "x": 0.34227,
+        "yFromTop": 0.6635,
+        "inFrame": true
+      },
+      "label": "K 被遮挡",
+      "geometryOnly": true,
+      "targetCenterWorld": [
+        -0.265,
+        0.45,
+        0.755
+      ]
+    },
+    {
+      "image": "storyboard-shot03-f054.png",
+      "shot": "Shot03",
+      "frame": 54,
+      "projection": {
+        "x": 0.34227,
+        "yFromTop": 0.6635,
+        "inFrame": true
+      },
+      "label": "K 被遮挡",
+      "geometryOnly": true,
+      "targetCenterWorld": [
+        -0.265,
+        0.45,
+        0.755
+      ]
+    },
+    {
+      "image": "storyboard-shot03-f061.png",
+      "shot": "Shot03",
+      "frame": 61,
+      "projection": {
+        "x": 0.34227,
+        "yFromTop": 0.6635,
+        "inFrame": true
+      },
+      "label": "K 归属位置（代理）",
+      "geometryOnly": true,
+      "targetCenterWorld": [
+        -0.265,
+        0.45,
+        0.755
+      ]
+    },
+    {
+      "image": "storyboard-shot03-f067.png",
+      "shot": "Shot03",
+      "frame": 67,
+      "projection": {
+        "x": 0.34227,
+        "yFromTop": 0.6635,
+        "inFrame": true
+      },
+      "label": "K 归属位置（代理）",
+      "geometryOnly": true,
+      "targetCenterWorld": [
+        -0.265,
+        0.45,
+        0.755
+      ]
+    },
+    {
+      "image": "storyboard-shot04-f073.png",
+      "shot": "Shot04",
+      "frame": 73,
+      "projection": {
+        "x": 0.3532,
+        "yFromTop": 0.61874,
+        "inFrame": true
+      },
+      "label": "K 归属位置（代理）",
+      "geometryOnly": true,
+      "targetCenterWorld": [
+        -0.265,
+        0.45,
+        0.755
+      ]
+    },
+    {
+      "image": "storyboard-shot04-f085.png",
+      "shot": "Shot04",
+      "frame": 85,
+      "projection": {
+        "x": 0.35277,
+        "yFromTop": 0.59717,
+        "inFrame": true
+      },
+      "label": "K 归属位置（代理）",
+      "geometryOnly": true,
+      "targetCenterWorld": [
+        -0.265,
+        0.45,
+        0.82
+      ]
+    },
+    {
+      "image": "storyboard-shot04-f094.png",
+      "shot": "Shot04",
+      "frame": 94,
+      "projection": {
+        "x": 0.5245,
+        "yFromTop": 0.52321,
+        "inFrame": true
+      },
+      "label": "K 归属位置（代理）",
+      "geometryOnly": true,
+      "targetCenterWorld": [
+        0.45,
+        -0.1,
+        1.0
+      ]
+    },
+    {
+      "image": "storyboard-shot04-f101.png",
+      "shot": "Shot04",
+      "frame": 101,
+      "projection": {
+        "x": 0.5245,
+        "yFromTop": 0.52321,
+        "inFrame": true
+      },
+      "label": "K 归属位置（代理）",
+      "geometryOnly": true,
+      "targetCenterWorld": [
+        0.45,
+        -0.1,
+        1.0
+      ]
+    },
+    {
+      "image": "storyboard-shot04-f111.png",
+      "shot": "Shot04",
+      "frame": 111,
+      "projection": {
+        "x": 0.56135,
+        "yFromTop": 0.49333,
+        "inFrame": true
+      },
+      "label": "K 归属位置（代理）",
+      "geometryOnly": true,
+      "targetCenterWorld": [
+        0.635,
+        -0.2,
+        1.075
+      ]
+    }
+  ],
+  "isObjectDetection": false,
+  "isAudienceVisibilityProof": false
+}

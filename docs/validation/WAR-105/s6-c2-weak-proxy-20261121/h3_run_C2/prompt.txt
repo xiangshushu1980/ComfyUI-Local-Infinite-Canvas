@@ -1,0 +1,22 @@
+subject_definitions:
+<Subject 1> is the woman in <Picture 1>: short curly dark hair, green cardigan, muted purple top. She is 1.62 m tall, the SHORTER person, walking IN FRONT and FARTHER from the camera.
+<Subject 2> is the man in <Picture 2>: close cropped hair, navy overshirt, pale T-shirt. He is 1.76 m tall, the TALLER person, following BEHIND and CLOSER to the camera.
+<Picture 3> shows the real outdoor courtyard with stepping stones, stone bridge, bamboo fence, shaped trees and pink flowering bushes.
+<Video 1> uses anonymous identical gray geometry stand-ins. The smaller FRONT stand-in represents Subject 1 (woman); the taller BACK stand-in represents Subject 2 (man).
+
+summary:
+A single continuous 5.9-second cinematic shot. The shorter woman leads on the stepping-stone path and the taller man follows at a short steady distance, slightly to one side. Both naturally walk away from the camera as it gently advances behind them.
+
+reference_guidance:
+Use <Picture 1> and <Picture 2> for real human identity, faces and clothing; <Picture 3> for environment appearance and layout.
+<Video 1> is only a WEAK BLOCKING DIAGRAM for person-to-scene size, who is farther/closer, facing direction, forward path, travel speed and gentle forward camera-follow tendency. Its figures have deliberately frozen limbs and no realistic walk animation. Completely ignore their stiff poses, mannequin shape, gray materials and any puppet-like movement. Do not copy motion literally frame by frame. Invent natural human steps, swinging arms, weight transfers and feet-ground contact appropriate to the walking pace and path.
+Keep the woman (Subject 1) in front, the man (Subject 2) behind for the whole shot. Their height relationship remains physically plausible; do not shrink, stretch or resize them during the shot.
+
+detailed_description:
+[Shot 1] Daytime Japanese garden courtyard, realistic live action. Both are visible from the rear, walking away across the stepping stones, turning slightly with the path. The woman with curly dark hair and green cardigan stays ahead; the man in navy follows a little behind. Slow unhurried natural human steps, no rigid robot legs, no sliding feet, no abrupt pose or scale changes. Camera floats forward smoothly in a gentle rear follow, with freedom for natural cinematic micro-adjustments. Retain the actual stone path, arch bridge, pink flowers, bamboo fence and plants from <Picture 3>. Do not add an imaginary doorway, room, extra people, new buildings, or a cut. Do not reproduce Gaussian splat white holes, floating noise or geometry clipping visible in the proxy. No dialogue.
+
+overall_soundscape:
+Soft garden ambience and subtle natural footsteps on stone.
+
+non_diegetic_music:
+N/A

@@ -1,0 +1,23 @@
+{
+  "540p": {
+    "resolution": [
+      960,
+      540
+    ],
+    "renderSeconds": 6.114,
+    "perFrame": 0.6114,
+    "estimated141Sec": 86.21
+  },
+  "1080p": {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "renderSeconds": 9.795,
+    "perFrame": 0.9795,
+    "estimated141Sec": 138.11
+  },
+  "1080pCostMultiplier": 1.602,
+  "extraPercent": 60.2,
+  "notes": "Consecutive frames 71-80; matching script except resolution/output. 141 extrapolation is not a measured 141-frame render."
+}

@@ -1,0 +1,5 @@
+1. **旧页不会静默覆盖新页。** 整个项目集合用 IndexedDB 的 `storageRevision` 做事务内比较并发写；过期提交会被拒绝。失败时页面显示错误、Agent 返回工具错误，不写库也不报保存成功；应先人工处理冲突，再刷新。没有跨刷新冲突草稿、自动合并、实时多窗口同步、协作锁或多人协作。`docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md` 行17–32、76–78，来源 ID **50**。
+
+2. **进入工具整合，不继续扩样本。** 承接任务是 WAR-151 产品整合，先做 I0 设计讨论；冻结基线为 `fd2e30c…`，研究按三个场景的限定证据收口。未认证完整地图、自动采集、任意通行、替代框架运行 A/B、生产集成；第三场景无真实 Canvas Agent 绑定，局部净距也不等于完整碰撞证明。`docs/validation/WAR-126/WAR-151-integration-transfer-20261124.md` 行1–6，来源 **23**；细节见 `docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md` 行26–33，来源 **30**。
+
+3. **存在同路径不同版本。** `docs/knowledge-governance.md` 的来源 ID **6**（主树，head `bb5aca7…`，tracked_modified）第三行规定遵循用户级 Read/Maintain/Audit、任务协作规则，并提及 DCR 与可选 Hindsight；来源 **27** 有11份工作树副本，第三行仅规定按需使用 `project-docs`、遵循 Hindsight 插件说明。文件名相同不能判定现行规则；仅凭这些材料无法证明哪份是权威现行版。

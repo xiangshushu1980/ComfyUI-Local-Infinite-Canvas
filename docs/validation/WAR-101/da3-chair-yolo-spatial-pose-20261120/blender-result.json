@@ -1,0 +1,27 @@
+{
+  "status": "BLENDER_CLEAN_PROXY_PASS",
+  "blenderVersion": "5.2.3 LTS",
+  "chairComponents": 12,
+  "meshObjects": 24,
+  "sourceCamera": "CAM_DA3_ORIGINAL_PROJECTED",
+  "sideCamera": "CAM_SIDE_CLEAN_PROXY",
+  "result": {
+    "A_mask_only_original": {
+      "file": "A_mask_only_original_blender.png",
+      "sha256": "bf1cb1d350f9bfb4b75a3dc097597278e2503208cc4cb2294d40822d135bcc5b"
+    },
+    "A_mask_only_side": {
+      "file": "A_mask_only_side_blender.png",
+      "sha256": "73096f49fb0d35a14325c782655cdcfcf9ff68cc86dd3d1112c235953d59ef40"
+    },
+    "B_mask_plus_DA3_original": {
+      "file": "B_mask_plus_DA3_original_blender.png",
+      "sha256": "3a9c4505aef7169ce06760741459b3758b0fd87518aa92b7d47e524245d76716"
+    },
+    "B_mask_plus_DA3_side": {
+      "file": "B_mask_plus_DA3_side_blender.png",
+      "sha256": "284167a544760dc0cb168a4929f4bb17973ca24a894e445f78c07caea77035e3"
+    }
+  },
+  "blendSHA256": "14de0b92a92199d0abfad6f6f1b585c37b6d7ac3ee00e373022316892c091586"
+}

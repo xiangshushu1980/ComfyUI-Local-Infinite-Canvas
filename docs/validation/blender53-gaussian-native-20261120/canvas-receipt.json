@@ -1,0 +1,20 @@
+{
+  "status": "published_and_read_back",
+  "projectId": "coD6mFizSohl4Bl0sx_mm",
+  "nodeCountBefore": 42,
+  "nodeCountAfter": 46,
+  "connectionsBefore": 38,
+  "connectionsAfter": 41,
+  "newIds": {
+    "header": "war104-20261120-blender53-gs-header",
+    "camera1": "war104-20261120-blender53-gs-yard-original",
+    "camera2": "war104-20261120-blender53-gs-yard-side",
+    "summary": "war104-20261120-blender53-gs-summary"
+  },
+  "viewport": {
+    "x": -20550,
+    "y": 190,
+    "k": 0.5
+  },
+  "timeSeconds": 0.681
+}

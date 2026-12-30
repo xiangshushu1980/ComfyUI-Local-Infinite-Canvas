@@ -1,0 +1,42 @@
+[
+  {
+    "scope": "A",
+    "elapsed_seconds": 34,
+    "input_bytes": 64974,
+    "input_tokens": 28727,
+    "cached_input_tokens": 9472,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 822,
+    "reasoning_output_tokens": 80
+  },
+  {
+    "scope": "B",
+    "elapsed_seconds": 36,
+    "input_bytes": 88099,
+    "input_tokens": 35524,
+    "cached_input_tokens": 9472,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 782,
+    "reasoning_output_tokens": 62
+  },
+  {
+    "scope": "C",
+    "elapsed_seconds": 35,
+    "input_bytes": 71166,
+    "input_tokens": 30617,
+    "cached_input_tokens": 9472,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 815,
+    "reasoning_output_tokens": 48
+  },
+  {
+    "scope": "S",
+    "elapsed_seconds": 38,
+    "input_bytes": 60797,
+    "input_tokens": 28074,
+    "cached_input_tokens": 11648,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 923,
+    "reasoning_output_tokens": 0
+  }
+]

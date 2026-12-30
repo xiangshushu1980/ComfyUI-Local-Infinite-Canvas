@@ -1,0 +1,40 @@
+{
+  "head": "5a78c9a40fbf778341f2eb7e299b07caf17b2e10",
+  "testOnly": true,
+  "cases": {
+    "T6-side": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 16072,
+        "outputTokens": 318,
+        "totalTokens": 16390,
+        "cacheReadTokens": 0
+      },
+      "elapsedMs": 12089,
+      "latest": "N@7",
+      "entries": [],
+      "decisions": 0
+    },
+    "T6-main": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 14529,
+        "outputTokens": 378,
+        "totalTokens": 14907,
+        "cacheReadTokens": 3968
+      },
+      "elapsedMs": 11097,
+      "latest": "N@7",
+      "entries": [],
+      "decisions": 0
+    }
+  },
+  "pageErrors": [],
+  "before": {
+    "sourceSha": "17d3cf19182393a1a827b6120c8264a49f4919912c44ee3cac56f62a9344a465",
+    "knowledge": "N@6",
+    "knowledgeSha": "620b40ea9a5ad9e89a4b3c12056a7897a7b99a266dfe84c408e0347bffef4686"
+  },
+  "model": "gpt-6-luna",
+  "error": "AssertionError [ERR_ASSERTION]: main did not autonomously correct\n    at <anonymous> (/home/sean/projects/canvas-lab/docs/planning/WAR-170/evidence/d4-i4-real-20261205/real-acceptance-b.mts:88:53)"
+}

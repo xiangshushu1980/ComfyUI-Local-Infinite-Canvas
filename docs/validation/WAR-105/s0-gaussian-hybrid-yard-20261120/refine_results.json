@@ -1,0 +1,53 @@
+{
+  "status": "PASS_RENDER_ONLY",
+  "placements": {
+    "path_left": [
+      -1.03,
+      0.65,
+      -0.71
+    ],
+    "path_right": [
+      -0.54,
+      0.8,
+      -0.68
+    ]
+  },
+  "foot_pixels_source": {
+    "path_left": [
+      550,
+      475
+    ],
+    "path_right": [
+      625,
+      495
+    ]
+  },
+  "path_meters_calibrated": false,
+  "times": [
+    {
+      "image": "A_path_left_GS.png",
+      "seconds": 1.688
+    },
+    {
+      "image": "B_path_left_GS.png",
+      "seconds": 0.548
+    },
+    {
+      "image": "C_path_left_GS.png",
+      "seconds": 0.53
+    },
+    {
+      "image": "A_path_right_GS.png",
+      "seconds": 0.478
+    },
+    {
+      "image": "B_path_right_GS.png",
+      "seconds": 0.479
+    },
+    {
+      "image": "C_path_right_GS.png",
+      "seconds": 0.498
+    }
+  ],
+  "blend": "I:\\BlenderAssets\\Incoming\\WAR105-gaussian-hybrid-yard-20261120\\WAR105_S0_projection_selected_proxy.blend"
+}

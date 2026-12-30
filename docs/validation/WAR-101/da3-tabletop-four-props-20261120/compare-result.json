@@ -1,0 +1,266 @@
+{
+  "status": "A_B_TABLETOP_PROXY_PARAMETERS_DONE",
+  "source": "950970dc5e27f797bc253af55aff35be4140602fb1751a2e6eb98831eed280b0",
+  "sharedBaseline": "same DA3 self-camera and DA3-derived tabletop plane in BOTH A and B",
+  "A": "2D image mask footprints backprojected onto table plane, cup height inferred from 2D top/base; other 3 thicknesses assumed",
+  "B": "keep identical 2D footprint location/dimensions/yaw, replace vertical surface height with per-object DA3 sample p90",
+  "tablePlane": {
+    "point": [
+      -0.022082833006380524,
+      -0.005952194477347269,
+      -0.7216862630600203
+    ],
+    "normal": [
+      -0.022253731907109765,
+      0.8961111156259459,
+      0.4432715193510961
+    ],
+    "dotFloorNormal": 0.9994550099841697,
+    "inliers": 23431,
+    "samples": 29675,
+    "thresholdRelative": 0.006
+  },
+  "frame": {
+    "origin": [
+      -0.022082833006380524,
+      -0.005952194477347269,
+      -0.7216862630600203
+    ],
+    "rowBasis": [
+      [
+        0.9997523550440911,
+        0.01994675623969034,
+        0.00986688903899753
+      ],
+      [
+        0.0,
+        0.4433813204986618,
+        -0.8963330879940018
+      ],
+      [
+        -0.022253731907109765,
+        0.8961111156259459,
+        0.4432715193510961
+      ]
+    ]
+  },
+  "objects": {
+    "napkin": {
+      "label": "napkin",
+      "maskSource": "manual-polygon",
+      "maskPixels": 7726,
+      "maskPixelCentroid": [
+        429.568728967124,
+        304.6504012425576
+      ],
+      "DA3VisibleSurfaceSignedHeightP10P50P90": [
+        -0.001391444896818107,
+        0.0007779156330874845,
+        0.012723012895093236
+      ],
+      "poses": {
+        "A_2D_on_table": {
+          "centerTableXY": [
+            -0.05977294453467474,
+            -0.008352421601280401
+          ],
+          "yawRad": 1.5412667468280121,
+          "dimensionsXYTableRelative": [
+            0.1591318471836149,
+            0.10103236609927471
+          ],
+          "heightDA3Relative": 0.002,
+          "centerWorldDA3": [
+            -0.08184097507284144,
+            -0.010847778550646208,
+            -0.7147894842251746
+          ]
+        },
+        "B_plus_DA3": {
+          "centerTableXY": [
+            -0.05977294453467474,
+            -0.008352421601280401
+          ],
+          "yawRad": 1.5412667468280121,
+          "dimensionsXYTableRelative": [
+            0.1591318471836149,
+            0.10103236609927471
+          ],
+          "heightDA3Relative": 0.012723012895093236,
+          "centerWorldDA3": [
+            -0.08184097507284144,
+            -0.010847778550646208,
+            -0.7147894842251746
+          ]
+        }
+      },
+      "A_heightMethod": "type-specific minimal thickness prior",
+      "B_heightMethod": "DA3 visible surface 90th percentile; not true physical max height"
+    },
+    "plate": {
+      "label": "plate",
+      "maskSource": "manual-polygon",
+      "maskPixels": 7349,
+      "maskPixelCentroid": [
+        560.9375425227922,
+        316.3656279765955
+      ],
+      "DA3VisibleSurfaceSignedHeightP10P50P90": [
+        -0.0010830438880101946,
+        0.0005469503793849742,
+        0.014258838513703291
+      ],
+      "poses": {
+        "A_2D_on_table": {
+          "centerTableXY": [
+            0.069662869675912,
+            -0.04484763903206434
+          ],
+          "yawRad": 0.0,
+          "dimensionsXYTableRelative": [
+            0.11834632321991435,
+            0.11894564606521696
+          ],
+          "heightDA3Relative": 0.004,
+          "centerWorldDA3": [
+            0.047562785011242094,
+            -0.02444725161224855,
+            -0.6808004844719393
+          ]
+        },
+        "B_plus_DA3": {
+          "centerTableXY": [
+            0.069662869675912,
+            -0.04484763903206434
+          ],
+          "yawRad": 0.0,
+          "dimensionsXYTableRelative": [
+            0.11834632321991435,
+            0.11894564606521696
+          ],
+          "heightDA3Relative": 0.014258838513703291,
+          "centerWorldDA3": [
+            0.047562785011242094,
+            -0.02444725161224855,
+            -0.6808004844719393
+          ]
+        }
+      },
+      "A_heightMethod": "type-specific minimal thickness prior",
+      "B_heightMethod": "DA3 visible surface 90th percentile; not true physical max height"
+    },
+    "fork": {
+      "label": "fork",
+      "maskSource": "YOLO bbox 0.9346 + human polygon",
+      "maskPixels": 1547,
+      "maskPixelCentroid": [
+        504.98319327731093,
+        319.6748545572075
+      ],
+      "DA3VisibleSurfaceSignedHeightP10P50P90": [
+        -0.0018526399815733232,
+        -0.0003887386514318969,
+        0.0017080558074726014
+      ],
+      "poses": {
+        "A_2D_on_table": {
+          "centerTableXY": [
+            0.010418309533591144,
+            -0.042620960490332524
+          ],
+          "yawRad": 2.056233967687811,
+          "dimensionsXYTableRelative": [
+            0.15216219917752197,
+            0.028551509895250078
+          ],
+          "heightDA3Relative": 0.001,
+          "centerWorldDA3": [
+            -0.011667103514594471,
+            -0.024641720739776014,
+            -0.6833808896263083
+          ]
+        },
+        "B_plus_DA3": {
+          "centerTableXY": [
+            0.010418309533591144,
+            -0.042620960490332524
+          ],
+          "yawRad": 2.056233967687811,
+          "dimensionsXYTableRelative": [
+            0.15216219917752197,
+            0.028551509895250078
+          ],
+          "heightDA3Relative": 0.0017080558074726014,
+          "centerWorldDA3": [
+            -0.011667103514594471,
+            -0.024641720739776014,
+            -0.6833808896263083
+          ]
+        }
+      },
+      "A_heightMethod": "type-specific minimal thickness prior",
+      "B_heightMethod": "DA3 visible surface 90th percentile; not true physical max height"
+    },
+    "cup": {
+      "label": "cup",
+      "maskSource": "YOLO bbox 0.9012 + human polygon",
+      "maskPixels": 2959,
+      "maskPixelCentroid": [
+        607.5049003041568,
+        216.43021290976682
+      ],
+      "DA3VisibleSurfaceSignedHeightP10P50P90": [
+        0.009759456710419768,
+        0.03233322585292224,
+        0.06281699932847097
+      ],
+      "poses": {
+        "A_2D_on_table": {
+          "centerTableXY": [
+            0.14673973014820474,
+            0.22538825588918204
+          ],
+          "yawRad": 0.0,
+          "dimensionsXYTableRelative": [
+            0.03402404168041443,
+            0.03402404168041443
+          ],
+          "heightDA3Relative": 0.04351711348972058,
+          "centerWorldDA3": [
+            0.12462055778782158,
+            0.09690772967163273,
+            -0.9222613498237683
+          ]
+        },
+        "B_plus_DA3": {
+          "centerTableXY": [
+            0.14673973014820474,
+            0.22538825588918204
+          ],
+          "yawRad": 0.0,
+          "dimensionsXYTableRelative": [
+            0.03402404168041443,
+            0.03402404168041443
+          ],
+          "heightDA3Relative": 0.06281699932847097,
+          "centerWorldDA3": [
+            0.12462055778782158,
+            0.09690772967163273,
+            -0.9222613498237683
+          ]
+        }
+      },
+      "A_heightMethod": "2D cup top pixel alignment",
+      "B_heightMethod": "DA3 visible surface 90th percentile; not true physical max height",
+      "A_imageCupTopResidualPixels": 3.3536661224443227,
+      "B_imageCupTopResidualPixels": 15.328271294666239
+    }
+  },
+  "limits": [
+    "Cannot claim 3D accuracy without 3D GT",
+    "Not pure non-DA3 baseline: A uses DA3-derived common plane/camera",
+    "Object masks are manually outlined; cup and fork bounded by existing YOLO detections",
+    "DA3 local height p90 is not mesh envelope or physical thickness",
+    "Comparison isolates added per-object DA3 height; cannot test added benefit to XY or yaw"
+  ]
+}

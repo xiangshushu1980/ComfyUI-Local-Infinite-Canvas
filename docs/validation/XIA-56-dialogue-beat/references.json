@@ -1,0 +1,32 @@
+[
+  {
+    "picture": 1,
+    "path": "/home/sean/projects/ComfyUI/input/XIA56_ref1_woman.png",
+    "filename": "XIA56_ref1_woman.png",
+    "sha256": "8b846eabbc58600c43c36d322ab341ab13034cdbca38cfb3c1f91ea18b4ae5d7",
+    "size": [
+      490,
+      535
+    ]
+  },
+  {
+    "picture": 2,
+    "path": "/home/sean/projects/ComfyUI/input/XIA56_ref2_man.png",
+    "filename": "XIA56_ref2_man.png",
+    "sha256": "d70ec498a488d6ee57710162e12606e993a3deeb41a3286f183e69ca0c949554",
+    "size": [
+      504,
+      535
+    ]
+  },
+  {
+    "picture": 3,
+    "path": "/home/sean/projects/ComfyUI/input/XIA56_ref3_cafe-two-shot.png",
+    "filename": "XIA56_ref3_cafe-two-shot.png",
+    "sha256": "721617ab9d9f761c4c515da270de72fe3c7087b381a1a35e34412c4dbada75bf",
+    "size": [
+      1024,
+      576
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "when": 1795261568.4882307,
+  "lease": "0bc7c077-7e1b-47b9-bd93-f32befeede0d",
+  "workflowSHA256": "f5468ed8683e7d66b5944c7fb4c51e23b734d334872ab1d4d4af0d5f31c42cbe",
+  "refs": [
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_C5_clean_person_1.png",
+      "sha256": "7bf030690fdcb8b06cc15766a665c4f7afa7b8411369638e7c90e7634c6dfd7d"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_C5_clean_person_2.png",
+      "sha256": "4387f45f5c8f95cf83474258cb430b2388a2a3f55e7e53d966d81852fb4ddeff"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_C4_video1_scaled_person_proxy_141f_24fps.mp4",
+      "sha256": "d23c2477d4c26be49c5548c5e76cf4101372435e2968dfd01db81d5f0f25ff32"
+    }
+  ],
+  "seed": 34001,
+  "intent": "ONE SUBMISSION ONLY"
+}

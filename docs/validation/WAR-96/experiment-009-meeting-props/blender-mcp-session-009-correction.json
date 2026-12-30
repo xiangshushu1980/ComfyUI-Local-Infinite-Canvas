@@ -1,0 +1,14 @@
+{
+  "task": "WAR-96-009",
+  "transport": "existing isolated Blender MCP pool",
+  "stage": "SUCCESS",
+  "errors": [],
+  "preflight": {
+    "isError": false,
+    "sample": "[TextContent(type='text', text=\"Scene 'Scene' | 1 camera, 1 light, 1 mesh | active Cube | selected Cube | mode OBJECT\\n\\nShowing 3 of 3 (name | type | location | size | hidden | children):\\nCube | mesh | at (0.0, 0.0, 0.0) | size 2.0x2.0x2.0\\nLight | light | at (4.08, 1.01, 5.9)\\nCamera | camera | at (7.36, -6.93, 4.96)\", annotations=None, meta=None)]"
+  },
+  "result": {
+    "isError": false,
+    "sample": "[TextContent(type='text', text='Code executed successfully: Info: Saved as \"009_chairs_corrected.blend\"\\n009_CHAIRS_CORRECTED 643 0873c7361b407f9f883e37a55b0d8ba7e4c5643bb94b1738cb24d9fcc0f63b1c\\nInfo: Saved as \"009_chairs_corrected_mug_moved.blend\"\\n009_CORRECTED_MUG_MOVED 350 b4e28fadce52054cf18767834186ed3b00be582a123ec21348acdc9807262198\\n', annotations=None, meta=None)]"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "status": "H3_GENERATED_ASSETS_VERIFIED",
+  "branch": "C3",
+  "original": "/mnt/i/BlenderAssets/Incoming/WAR105-s6-c3-head-facing-20261121/H3_results/C3/WAR105_S6_H3_C3_SaveVideo_output.mp4",
+  "originalSHA256": "daace7756f2d80a922b9c0c3414327b72ec4799a2159eef1d5ac3247d09b32f4",
+  "source": "/home/sean/projects/ComfyUI/output/WAR-105/S6-C3/C3_head_facing_1p62_1p76_seed34001_00001_.mp4",
+  "probe": {
+    "codec_name": "h264",
+    "width": 1024,
+    "height": 576,
+    "r_frame_rate": "24/1",
+    "duration": "5.875000",
+    "nb_frames": "141"
+  },
+  "canvasPreview": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s6-c3-head-facing-20261121/S6_H3_C3_SaveVideo_canvas.mp4",
+  "canvasSHA256": "cb7a4166a8d3f437fe2e348f73d97c7a37b394839179b15e5a3b007a5af91a51",
+  "filmstrip": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s6-c3-head-facing-20261121/S6_H3_C3_SaveVideo_filmstrip.jpg",
+  "filmstripSHA256": "e2d85c12a105322b759168f8f398167213aff00efe708269f733ea63d58a3787",
+  "judgment": "MACHINE_ENCODING_ONLY; VISUAL_QUALITY_REQUIRES_REVIEW"
+}

@@ -1,0 +1,217 @@
+{
+  "stage": "WAR-126 R2 courtyard true upstream index / camera-metadata compatibility",
+  "source": "WAR-105 S4 existing camera paths and old courtyard original PLY",
+  "sourceGaussianCount": 1801850,
+  "sampleGaussianCount": 180185,
+  "sampleStride": 10,
+  "renderNewFrames": false,
+  "originalSceneUnits": "unscaled Blender/source units, NOT meters",
+  "gridMethod": "actual segment-3gs SplatGrid.fromSplatEntity",
+  "gridCellSizeInSourceUnits": 0.22,
+  "gridMs": 16.79,
+  "gridCells": 101250,
+  "worldBoundsPlayCanvas": {
+    "min": [
+      -9.603947639465332,
+      -0.9408172965049744,
+      -3.1503891944885254
+    ],
+    "max": [
+      6.504263401031494,
+      5.4143548011779785,
+      6.4279608726501465
+    ]
+  },
+  "anchorNeighborhoods": [
+    {
+      "name": "fence_left",
+      "worldPointBlenderXYZ": [
+        -3.7293,
+        0.04495,
+        0.29466
+      ],
+      "nearbySampledSplatCount": 741
+    },
+    {
+      "name": "fence_center",
+      "worldPointBlenderXYZ": [
+        -2.31529,
+        1.59432,
+        0.25016
+      ],
+      "nearbySampledSplatCount": 906
+    },
+    {
+      "name": "fence_right",
+      "worldPointBlenderXYZ": [
+        -2.09205,
+        1.80637,
+        0.23887
+      ],
+      "nearbySampledSplatCount": 1225
+    },
+    {
+      "name": "stone_lantern",
+      "worldPointBlenderXYZ": [
+        -2.10171,
+        0.63782,
+        0.00042
+      ],
+      "nearbySampledSplatCount": 877
+    },
+    {
+      "name": "bridge_post_LOW_CONFIDENCE",
+      "worldPointBlenderXYZ": [
+        -2.60107,
+        0.02816,
+        -0.52948
+      ],
+      "nearbySampledSplatCount": 616
+    }
+  ],
+  "knownLandmarksWithSupport": 5,
+  "cameraProjectionChecks": [
+    {
+      "shot": "A_push",
+      "frame": 1,
+      "centerAimResidualPx": 0.00006,
+      "lookDepth": 6.381606148183346,
+      "anchorFenceProjectedPixel": [
+        548.26,
+        274.07
+      ],
+      "anchorFenceInFront": true
+    },
+    {
+      "shot": "A_push",
+      "frame": 72,
+      "centerAimResidualPx": 0.00007,
+      "lookDepth": 5.8918414229154585,
+      "anchorFenceProjectedPixel": [
+        547.12,
+        267.17
+      ],
+      "anchorFenceInFront": true
+    },
+    {
+      "shot": "A_push",
+      "frame": 144,
+      "centerAimResidualPx": 0.00009,
+      "lookDepth": 5.40673645304212,
+      "anchorFenceProjectedPixel": [
+        545.39,
+        262.57
+      ],
+      "anchorFenceInFront": true
+    },
+    {
+      "shot": "B_pull",
+      "frame": 1,
+      "centerAimResidualPx": 0.00009,
+      "lookDepth": 5.40673645304212,
+      "anchorFenceProjectedPixel": [
+        545.39,
+        262.57
+      ],
+      "anchorFenceInFront": true
+    },
+    {
+      "shot": "B_pull",
+      "frame": 72,
+      "centerAimResidualPx": 0.00007,
+      "lookDepth": 5.8918414229154585,
+      "anchorFenceProjectedPixel": [
+        547.12,
+        267.17
+      ],
+      "anchorFenceInFront": true
+    },
+    {
+      "shot": "B_pull",
+      "frame": 144,
+      "centerAimResidualPx": 0.00006,
+      "lookDepth": 6.381606148183346,
+      "anchorFenceProjectedPixel": [
+        548.26,
+        274.07
+      ],
+      "anchorFenceInFront": true
+    },
+    {
+      "shot": "C_pan",
+      "frame": 1,
+      "centerAimResidualPx": 0.00012,
+      "lookDepth": 6.716212303936482,
+      "anchorFenceProjectedPixel": [
+        580.82,
+        280.2
+      ],
+      "anchorFenceInFront": true
+    },
+    {
+      "shot": "C_pan",
+      "frame": 72,
+      "centerAimResidualPx": 0.00005,
+      "lookDepth": 6.269370077550411,
+      "anchorFenceProjectedPixel": [
+        545.74,
+        266.58
+      ],
+      "anchorFenceInFront": true
+    },
+    {
+      "shot": "C_pan",
+      "frame": 144,
+      "centerAimResidualPx": 0.00007,
+      "lookDepth": 5.840162375569344,
+      "anchorFenceProjectedPixel": [
+        505.38,
+        251.93
+      ],
+      "anchorFenceInFront": true
+    },
+    {
+      "shot": "D_truck",
+      "frame": 1,
+      "centerAimResidualPx": 0.00014,
+      "lookDepth": 6.300071632862091,
+      "anchorFenceProjectedPixel": [
+        544.35,
+        266.38
+      ],
+      "anchorFenceInFront": true
+    },
+    {
+      "shot": "D_truck",
+      "frame": 72,
+      "centerAimResidualPx": 0.00008,
+      "lookDepth": 6.2970233544707295,
+      "anchorFenceProjectedPixel": [
+        540.82,
+        267.31
+      ],
+      "anchorFenceInFront": true
+    },
+    {
+      "shot": "D_truck",
+      "frame": 144,
+      "centerAimResidualPx": 0.00003,
+      "lookDepth": 6.315924555063248,
+      "anchorFenceProjectedPixel": [
+        536.8,
+        268.13
+      ],
+      "anchorFenceInFront": true
+    }
+  ],
+  "referenceFramesInspected": 12,
+  "maxCenterAimResidualPx": 0.00014,
+  "sourceRendererImagesExistFromWAR105": true,
+  "segmentationMaskAvailability": "no independent semantic masks verified for this courtyard",
+  "semanticEntityReconstructionVerified": false,
+  "roomPortalVerified": false,
+  "blenderAgentApiVerified": false,
+  "GPUUsed": false,
+  "sourcePlyOrBlenderModified": false,
+  "notes": "Camera aim test is metadata self-consistency, NOT pixel-level image/landmark reprojection ground-truth. No masks or semantic object linkage, so R2 scene-transfer semantics remain unverified."
+}

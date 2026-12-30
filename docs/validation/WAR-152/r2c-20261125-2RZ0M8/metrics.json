@@ -1,0 +1,109 @@
+{
+  "rg": {
+    "mode": "rg",
+    "exit": 0,
+    "elapsed_s": 27.08,
+    "calls": 10,
+    "types": {
+      "list": 1,
+      "search": 3,
+      "read": 4,
+      "sources": 2
+    },
+    "total_bytes": 57978,
+    "bytes_by_type": {
+      "list": 5487,
+      "search": 34534,
+      "read": 14883,
+      "sources": 3074
+    },
+    "read_ids": [
+      "27",
+      "30",
+      "50",
+      "6"
+    ],
+    "usage": [
+      {
+        "input_tokens": 94324,
+        "cached_input_tokens": 68096,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 959,
+        "reasoning_output_tokens": 134
+      }
+    ],
+    "thread": "01a210d4-1b20-7b43-a114-69354ed211b7"
+  },
+  "lexical": {
+    "mode": "lexical",
+    "exit": 0,
+    "elapsed_s": 41.27,
+    "calls": 18,
+    "types": {
+      "list": 1,
+      "search": 8,
+      "read": 5,
+      "sources": 4
+    },
+    "total_bytes": 42010,
+    "bytes_by_type": {
+      "list": 5487,
+      "search": 6447,
+      "read": 23751,
+      "sources": 6325
+    },
+    "read_ids": [
+      "14",
+      "27",
+      "30",
+      "50",
+      "6"
+    ],
+    "usage": [
+      {
+        "input_tokens": 143631,
+        "cached_input_tokens": 122752,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1437,
+        "reasoning_output_tokens": 247
+      }
+    ],
+    "thread": "01a210d4-1b1e-7c32-9438-0bfeaceb87eb"
+  },
+  "hybrid": {
+    "mode": "hybrid",
+    "exit": 0,
+    "elapsed_s": 48.08,
+    "calls": 17,
+    "types": {
+      "list": 2,
+      "search": 6,
+      "read": 6,
+      "sources": 3
+    },
+    "total_bytes": 72368,
+    "bytes_by_type": {
+      "list": 10974,
+      "search": 35724,
+      "read": 19749,
+      "sources": 5921
+    },
+    "read_ids": [
+      "23",
+      "27",
+      "30",
+      "50",
+      "6"
+    ],
+    "usage": [
+      {
+        "input_tokens": 317666,
+        "cached_input_tokens": 266624,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1435,
+        "reasoning_output_tokens": 0
+      }
+    ],
+    "thread": "01a210d4-1b21-7f60-b92f-b88d0e4535df"
+  }
+}

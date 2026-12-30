@@ -1,0 +1,7 @@
+**P2 complete. Verdict: `targeted-revision` for voxelization and parity.** The recorded R3b run has exact final-voxel parity. The implementation needs a narrower claim about which Gaussians the CPU considers at block boundaries.
+
+I compared the retained CPU final directly against the original R3b sparse binary, independently of the saved decoder. **All 15,680 voxel addresses matched**: 13,894 occupied, 1,786 empty, zero mismatches, occupied IoU 1.0. All input and output manifest hashes matched. The retained CPU cleanup arrays also confirmed six removals and 23 additions.
+
+The principal finding is a concrete float32 boundary case. A Gaussian whose upper face touches block 15 can be assigned a maximum block index of 14 by the CPU, while the upstream shader’s inclusive overlap test accepts it in block 15. **Whether this occurred in Studio11 is unknown.** No original GPU raw or post-cleanup occupancy was retained, and the final fill, carve and crop can erase intermediate differences.
+
+These findings do not block CPU-only R3f research on the frozen baseline. I completed P2 in the same `gpt-6.2-astra` / `high` session as P1, wrote and read back both checkpoint files, and stopped before P3. The isolated review and overall R3e verdict remain pending. [P2 report](/home/sean/projects/canvas-lab/docs/validation/WAR-121/R3e-astra-high-review-20261201/02-voxelization-parity.md) · [Review status](/home/sean/projects/canvas-lab/docs/validation/WAR-121/R3e-astra-high-review-20261201/STATUS.md)

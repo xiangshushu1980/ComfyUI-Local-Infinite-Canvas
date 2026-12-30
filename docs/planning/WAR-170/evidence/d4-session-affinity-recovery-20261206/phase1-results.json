@@ -1,0 +1,826 @@
+[
+  {
+    "label": "cold-1-none-1",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:19:53.495Z",
+    "elapsedMs": 1269,
+    "affinity": false,
+    "affinitySha": null,
+    "localSha": "77e0e9905a678d632c418ae1d306a9d1d8ff94a413b20802484a56fe75dd357c",
+    "inputItems": 3,
+    "inputShas": [
+      "23f9eb15eaeede94a9e2038a0f95a44fc8947aa1a035c2cd8e149e99ac8a7f79",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "c5e56e10042d7b5269f3b718a60959c6a879abe58f25b79666e77af755ea2a2d"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6805,
+    "cached": 3968,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "OK",
+    "match": true,
+    "answerLength": 2
+  },
+  {
+    "label": "cold-1-fixed-1",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:19:54.766Z",
+    "elapsedMs": 1706,
+    "affinity": true,
+    "affinitySha": "092104686012a13eef12a589b49c868ccdeba4d3fb30fb5b2bd1e046b03de482",
+    "localSha": "aaee6e70ccfe03f09c1dc91e7e0ee1b269239a5d1b11558104bdf549866121a5",
+    "inputItems": 3,
+    "inputShas": [
+      "cec867ebf5d6e018e87d571dc0bb8a8241354921ce78038728cbe25dcb4a5838",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "fadac3c35e0e5defb64f48e281fd26375cedb5f3ced96349c4169cf144e7876f"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6800,
+    "cached": 3968,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "OK",
+    "match": true,
+    "answerLength": 2
+  },
+  {
+    "label": "cold-1-rotating-1",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:19:56.473Z",
+    "elapsedMs": 1545,
+    "affinity": true,
+    "affinitySha": "3c6ee24613812f67b06e7f96ce2a21846ea085308428db6db5fb20544b49eff1",
+    "localSha": "7af58a4c55989a911083e6c5898dfaf58d289eae3a19205ace1082128f0705dc",
+    "inputItems": 3,
+    "inputShas": [
+      "9615502aae8bb8cc3c5938b34d17b46c2bbfd96a350b5e9cb6df2051a218d768",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "af7c674201f43876a3bd5f9e900aacc74a1bfc641c58cdeb172abd98cfc58351"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6805,
+    "cached": 3968,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "OK",
+    "match": true,
+    "answerLength": 2
+  },
+  {
+    "label": "cold-1-fixed-2",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:19:58.019Z",
+    "elapsedMs": 2087,
+    "affinity": true,
+    "affinitySha": "092104686012a13eef12a589b49c868ccdeba4d3fb30fb5b2bd1e046b03de482",
+    "localSha": "34b06d8ad24edb7ca9b997d9547d53cbc101cc37dd8256961e7063559b5135f3",
+    "inputItems": 3,
+    "inputShas": [
+      "cec867ebf5d6e018e87d571dc0bb8a8241354921ce78038728cbe25dcb4a5838",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "5c1a1e970d7bf0affae59e6feca70eb2ffd418301296e8f1736bb9327004983f"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6800,
+    "cached": 0,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "OK",
+    "match": true,
+    "answerLength": 2
+  },
+  {
+    "label": "cold-1-rotating-2",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:20:00.107Z",
+    "elapsedMs": 1207,
+    "affinity": true,
+    "affinitySha": "72e99a44a69406335b899ae29f8ced763b09813ef57710aaeb3966cfd00c2026",
+    "localSha": "ae41b9ab2fc6f2479fcbfcd03bec1b4368bff11d633ea95421aafd629299e51c",
+    "inputItems": 3,
+    "inputShas": [
+      "9615502aae8bb8cc3c5938b34d17b46c2bbfd96a350b5e9cb6df2051a218d768",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "f71a20daf27c534579db2acf4e10696bfea2e17ed4281da2bc0f083381cc4c9c"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6805,
+    "cached": 6656,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "OK",
+    "match": true,
+    "answerLength": 2
+  },
+  {
+    "label": "cold-1-none-2",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:20:01.315Z",
+    "elapsedMs": 2538,
+    "affinity": false,
+    "affinitySha": null,
+    "localSha": "adb16dbca63fed9925b0af737f0c010477cd1d01ee113adaa14239a351d56083",
+    "inputItems": 3,
+    "inputShas": [
+      "23f9eb15eaeede94a9e2038a0f95a44fc8947aa1a035c2cd8e149e99ac8a7f79",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "624cbf2feea5ff1656d727f0c9d79319a6398838bcc19d1798660a2003cda62f"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6805,
+    "cached": 3968,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "OK",
+    "match": true,
+    "answerLength": 2
+  },
+  {
+    "label": "cold-1-rotating-3",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:20:03.854Z",
+    "elapsedMs": 2425,
+    "affinity": true,
+    "affinitySha": "d5a8b6d8099c1613a872ffd0b88190dc4aa59eae01bc47f3078be26e9206a739",
+    "localSha": "c5603748dc98acb310f604a69d68e26aaf6a95bc693e5c49e35f570c3dbb3ab5",
+    "inputItems": 3,
+    "inputShas": [
+      "9615502aae8bb8cc3c5938b34d17b46c2bbfd96a350b5e9cb6df2051a218d768",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "a401bcd36c5ea72cac886fd4cfb1dcfc83635c3de8711bc009a5ecb9b5327804"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6805,
+    "cached": 3968,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "OK",
+    "match": true,
+    "answerLength": 2
+  },
+  {
+    "label": "cold-1-none-3",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:20:06.280Z",
+    "elapsedMs": 2508,
+    "affinity": false,
+    "affinitySha": null,
+    "localSha": "5b21a7b1e39b57c1212792acf7aca86a820cafcc3120ce939e3b2564a8ad50e7",
+    "inputItems": 3,
+    "inputShas": [
+      "23f9eb15eaeede94a9e2038a0f95a44fc8947aa1a035c2cd8e149e99ac8a7f79",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "fc1ad3caf09ee1c8581a05fa29703913db939568fe2f48d3e7167bb7ce948352"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6805,
+    "cached": 3968,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "OK",
+    "match": true,
+    "answerLength": 2
+  },
+  {
+    "label": "cold-1-fixed-3",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:20:08.789Z",
+    "elapsedMs": 1634,
+    "affinity": true,
+    "affinitySha": "092104686012a13eef12a589b49c868ccdeba4d3fb30fb5b2bd1e046b03de482",
+    "localSha": "6067b287ba29316741d372cfb3ee68dfdd4c500e6a76efef54f4989170de2fa3",
+    "inputItems": 3,
+    "inputShas": [
+      "cec867ebf5d6e018e87d571dc0bb8a8241354921ce78038728cbe25dcb4a5838",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "bf6a1e1a32e076c84e2af66f3248ad5dba1f4cad55d2a699f10be2bdaeb7467a"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6800,
+    "cached": 6656,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "OK",
+    "match": true,
+    "answerLength": 2
+  },
+  {
+    "label": "cold-2-fixed-1",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:20:10.424Z",
+    "elapsedMs": 1562,
+    "affinity": true,
+    "affinitySha": "464f8649c3cc325ecd5116db4e96a65684ba9f06e9f27c023945b295223c61fb",
+    "localSha": "92ea6601f56a8da05b555ee70c772e4ca9879af64d75e60224986b32812a845b",
+    "inputItems": 3,
+    "inputShas": [
+      "a94ca9efa4cda4f2dc4d15d1597c163e08b6b6b02c68ea893acdc1f5009aea80",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "d747be7ce1613383f802ac6b163d9dbdcb45d7983ed18ce26286a315dbfbb9bc"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6804,
+    "cached": 3968,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "OK",
+    "match": true,
+    "answerLength": 2
+  },
+  {
+    "label": "cold-2-rotating-1",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:20:11.987Z",
+    "elapsedMs": 1398,
+    "affinity": true,
+    "affinitySha": "28ab52dddd835d6624ec7019a01df5da670e5908217c03bca5c3a6f1a1fdb58c",
+    "localSha": "cfb2a9032bab5f48e5968e72c2d37512f9bda923dd60e7ea5826bfe025d26863",
+    "inputItems": 3,
+    "inputShas": [
+      "298790cb4a1f91e0325682ff638f56d6adc98b29ff5a85d68988096d461b203c",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "71bc79f10b08099bedd6d7403ec3f650653d9f5a19c9ad58007ff088e2f779fa"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6805,
+    "cached": 3968,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "OK",
+    "match": true,
+    "answerLength": 2
+  },
+  {
+    "label": "cold-2-none-1",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:20:13.386Z",
+    "elapsedMs": 2022,
+    "affinity": false,
+    "affinitySha": null,
+    "localSha": "6cdf7982ff401ea1094816f68e7435e21440830ac7bc74d81bf68cec6a25986d",
+    "inputItems": 3,
+    "inputShas": [
+      "9120a2c822ca0086b72e78a86a7ae853c3a75e5a8d79b34ddc2b5fe2ecb64ec8",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "13bf21e6f617350df445144e5132bd8d4e5c87e59521c259d1db7d4007c9cd66"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6801,
+    "cached": 3968,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "OK",
+    "match": true,
+    "answerLength": 2
+  },
+  {
+    "label": "cold-2-rotating-2",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:20:15.409Z",
+    "elapsedMs": 2175,
+    "affinity": true,
+    "affinitySha": "b58b08f4bf08cca28e06c069da1d93c54396dfa1ff829a6dbeafd1397516975c",
+    "localSha": "7df17df70ca68cf9b1bc602fc5390a4486351b6d7b6bbad300440090d71776f4",
+    "inputItems": 3,
+    "inputShas": [
+      "298790cb4a1f91e0325682ff638f56d6adc98b29ff5a85d68988096d461b203c",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "dd39132bdc0d1385afa16a5825aa9b35c3be15d88c4383a74b6c64ca95015b2e"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6805,
+    "cached": 3968,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "OK",
+    "match": true,
+    "answerLength": 2
+  },
+  {
+    "label": "cold-2-none-2",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:20:17.585Z",
+    "elapsedMs": 1458,
+    "affinity": false,
+    "affinitySha": null,
+    "localSha": "367344d1c7fa8e5407f74956e8b538252782056946763a5f677c4e8182135e33",
+    "inputItems": 3,
+    "inputShas": [
+      "9120a2c822ca0086b72e78a86a7ae853c3a75e5a8d79b34ddc2b5fe2ecb64ec8",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "d66f91670cf4beb3311c3838b5e9b869f64233a15020b5b9381054dc361fd6e1"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6801,
+    "cached": 3968,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "OK",
+    "match": true,
+    "answerLength": 2
+  },
+  {
+    "label": "cold-2-fixed-2",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:20:19.044Z",
+    "elapsedMs": 2695,
+    "affinity": true,
+    "affinitySha": "464f8649c3cc325ecd5116db4e96a65684ba9f06e9f27c023945b295223c61fb",
+    "localSha": "cffb3e0236d10d2fb1c726d1d43663581ffc81c8096beab794ce226cecda55a6",
+    "inputItems": 3,
+    "inputShas": [
+      "a94ca9efa4cda4f2dc4d15d1597c163e08b6b6b02c68ea893acdc1f5009aea80",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "985214617d9ff08d4be0c18d12f5fc7403ca9fb6d99ca2666a21eb0adc5fa390"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6804,
+    "cached": 6656,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "OK",
+    "match": true,
+    "answerLength": 2
+  },
+  {
+    "label": "cold-2-none-3",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:20:21.740Z",
+    "elapsedMs": 2089,
+    "affinity": false,
+    "affinitySha": null,
+    "localSha": "59051659b7a58b08145002ab31f1d23e1faa7b52cf355d28da80bc6a8babbb97",
+    "inputItems": 3,
+    "inputShas": [
+      "9120a2c822ca0086b72e78a86a7ae853c3a75e5a8d79b34ddc2b5fe2ecb64ec8",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "2997a91acfb580ab0c4c089fd2783440472d54d46506b4e2f998c75a52f6f40f"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6801,
+    "cached": 3968,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "OK",
+    "match": true,
+    "answerLength": 2
+  },
+  {
+    "label": "cold-2-fixed-3",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:20:23.830Z",
+    "elapsedMs": 1709,
+    "affinity": true,
+    "affinitySha": "464f8649c3cc325ecd5116db4e96a65684ba9f06e9f27c023945b295223c61fb",
+    "localSha": "51a314b5281cc9b4ca8ab7a6e1d47e1fced65e2c0200e889abc1e05759cd333d",
+    "inputItems": 3,
+    "inputShas": [
+      "a94ca9efa4cda4f2dc4d15d1597c163e08b6b6b02c68ea893acdc1f5009aea80",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "bd18b8602a00127bd7a95d6e1d142a33f0ce543c8f7a470df44679ae6b865974"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6804,
+    "cached": 6656,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "OK",
+    "match": true,
+    "answerLength": 2
+  },
+  {
+    "label": "cold-2-rotating-3",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:20:25.540Z",
+    "elapsedMs": 1695,
+    "affinity": true,
+    "affinitySha": "153ac9798a8e67cbf1875fb6a99c21f5bfdb6eca596fe2632315f9f2946d2c1a",
+    "localSha": "175c4a2b7ba0de6294d42279fbd83694c2f040accb51e7b3bfcedc99c0361463",
+    "inputItems": 3,
+    "inputShas": [
+      "298790cb4a1f91e0325682ff638f56d6adc98b29ff5a85d68988096d461b203c",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "2c3389f49a30482f3486d797f4c3846f07761c5fc8c6e83635a774e1769e5c47"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6805,
+    "cached": 0,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "OK",
+    "match": true,
+    "answerLength": 2
+  },
+  {
+    "label": "parent-init",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:20:27.236Z",
+    "elapsedMs": 1286,
+    "affinity": true,
+    "affinitySha": "69e9c49637b69291fe427ebb905521622615b2bdeec14ebcec029154f221ecfe",
+    "localSha": "e31e1f443ba5da4f95255ccebb05e60d51a158d36f5400090fd6c43c9eb42062",
+    "inputItems": 3,
+    "inputShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "f12fa2d2b55d99d2fd88e3b95a261335bde71ee5ef4812640e75f185d662e017"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6781,
+    "cached": 6656,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "MAPLE-57",
+    "match": true,
+    "answerLength": 8
+  },
+  {
+    "label": "A-init",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:20:28.523Z",
+    "elapsedMs": 3276,
+    "affinity": true,
+    "affinitySha": "69e9c49637b69291fe427ebb905521622615b2bdeec14ebcec029154f221ecfe",
+    "localSha": "798640599597df7a8daa32b1132f07850a68b5e71bd295650399a38074f52804",
+    "inputItems": 5,
+    "inputShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "f12fa2d2b55d99d2fd88e3b95a261335bde71ee5ef4812640e75f185d662e017",
+      "9cdd13f5d678ca406cf382aa925c3376d4818723daa55ebe045fb253b29e5666",
+      "b39b922b2a222b4c1f3aeeeb9473c498f5797d546748e68eda9bda4563a6454a"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6839,
+    "cached": 6656,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "BLUE-13",
+    "match": true,
+    "answerLength": 7
+  },
+  {
+    "label": "B-init",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:20:31.800Z",
+    "elapsedMs": 2074,
+    "affinity": true,
+    "affinitySha": "69e9c49637b69291fe427ebb905521622615b2bdeec14ebcec029154f221ecfe",
+    "localSha": "955cca1ceba45052d85984d3a2565f4ce25b7488602c60a165598bf80b26e472",
+    "inputItems": 5,
+    "inputShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "f12fa2d2b55d99d2fd88e3b95a261335bde71ee5ef4812640e75f185d662e017",
+      "9cdd13f5d678ca406cf382aa925c3376d4818723daa55ebe045fb253b29e5666",
+      "e91937d719f581660d06b2581531d9ba607fb274f03c87eb39e8fa5661f6d701"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6839,
+    "cached": 6656,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "RED-29",
+    "match": true,
+    "answerLength": 6
+  },
+  {
+    "label": "C-control-init",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:20:33.875Z",
+    "elapsedMs": 1567,
+    "affinity": false,
+    "affinitySha": null,
+    "localSha": "c2e8c0cc2e73b9bd1ba9ef1979e73169b471e25b0e9909efe98fde462c0bf55f",
+    "inputItems": 5,
+    "inputShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "f12fa2d2b55d99d2fd88e3b95a261335bde71ee5ef4812640e75f185d662e017",
+      "9cdd13f5d678ca406cf382aa925c3376d4818723daa55ebe045fb253b29e5666",
+      "e9f14ffa707b9f04026c5656d3e01adc304b65ac00d27a9d83d123174e14221a"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6840,
+    "cached": 6656,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "FIR-731",
+    "match": true,
+    "answerLength": 7
+  },
+  {
+    "label": "A-warm",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:20:35.443Z",
+    "elapsedMs": 897,
+    "affinity": true,
+    "affinitySha": "69e9c49637b69291fe427ebb905521622615b2bdeec14ebcec029154f221ecfe",
+    "localSha": "798640599597df7a8daa32b1132f07850a68b5e71bd295650399a38074f52804",
+    "inputItems": 7,
+    "inputShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "f12fa2d2b55d99d2fd88e3b95a261335bde71ee5ef4812640e75f185d662e017",
+      "9cdd13f5d678ca406cf382aa925c3376d4818723daa55ebe045fb253b29e5666",
+      "b39b922b2a222b4c1f3aeeeb9473c498f5797d546748e68eda9bda4563a6454a",
+      "977194a97bd2f4f778cfa141170b0a4f77f633c439043c64e2a319407b6ced9a",
+      "50b4368799cee8d3c97b0bc8a41d0c5104446604a43a5068555f560f3b54cd43"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6916,
+    "cached": 6656,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "BLUE-13",
+    "match": true,
+    "answerLength": 7
+  },
+  {
+    "label": "B-warm",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:20:36.341Z",
+    "elapsedMs": 3646,
+    "affinity": true,
+    "affinitySha": "69e9c49637b69291fe427ebb905521622615b2bdeec14ebcec029154f221ecfe",
+    "localSha": "955cca1ceba45052d85984d3a2565f4ce25b7488602c60a165598bf80b26e472",
+    "inputItems": 7,
+    "inputShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "f12fa2d2b55d99d2fd88e3b95a261335bde71ee5ef4812640e75f185d662e017",
+      "9cdd13f5d678ca406cf382aa925c3376d4818723daa55ebe045fb253b29e5666",
+      "e91937d719f581660d06b2581531d9ba607fb274f03c87eb39e8fa5661f6d701",
+      "c9cb33ecae8e4e6a4927e31f6d7b3d67979e6e3fd7c47080f96475bf9b675a90",
+      "50b4368799cee8d3c97b0bc8a41d0c5104446604a43a5068555f560f3b54cd43"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6916,
+    "cached": 6144,
+    "write": 0,
+    "outputTypes": [
+      "reasoning",
+      "message"
+    ],
+    "expected": "RED-29",
+    "match": true,
+    "answerLength": 6
+  },
+  {
+    "label": "C-control-warm",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:20:39.988Z",
+    "elapsedMs": 4748,
+    "affinity": false,
+    "affinitySha": null,
+    "localSha": "c2e8c0cc2e73b9bd1ba9ef1979e73169b471e25b0e9909efe98fde462c0bf55f",
+    "inputItems": 7,
+    "inputShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "f12fa2d2b55d99d2fd88e3b95a261335bde71ee5ef4812640e75f185d662e017",
+      "9cdd13f5d678ca406cf382aa925c3376d4818723daa55ebe045fb253b29e5666",
+      "e9f14ffa707b9f04026c5656d3e01adc304b65ac00d27a9d83d123174e14221a",
+      "e243e2ee6379b5d689db380b84aa45ac8f34df158e5deb64b6aa6365464f0227",
+      "50b4368799cee8d3c97b0bc8a41d0c5104446604a43a5068555f560f3b54cd43"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6918,
+    "cached": 6656,
+    "write": 0,
+    "outputTypes": [
+      "reasoning",
+      "message"
+    ],
+    "expected": "FIR-731",
+    "match": true,
+    "answerLength": 7
+  },
+  {
+    "label": "A-after-idle",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:22:49.743Z",
+    "elapsedMs": 6791,
+    "affinity": true,
+    "affinitySha": "69e9c49637b69291fe427ebb905521622615b2bdeec14ebcec029154f221ecfe",
+    "localSha": "798640599597df7a8daa32b1132f07850a68b5e71bd295650399a38074f52804",
+    "inputItems": 9,
+    "inputShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "f12fa2d2b55d99d2fd88e3b95a261335bde71ee5ef4812640e75f185d662e017",
+      "9cdd13f5d678ca406cf382aa925c3376d4818723daa55ebe045fb253b29e5666",
+      "b39b922b2a222b4c1f3aeeeb9473c498f5797d546748e68eda9bda4563a6454a",
+      "977194a97bd2f4f778cfa141170b0a4f77f633c439043c64e2a319407b6ced9a",
+      "50b4368799cee8d3c97b0bc8a41d0c5104446604a43a5068555f560f3b54cd43",
+      "254c586135db8ebb3154555939e84c0e9d76bb3d9ae7dfb8608f3445f53cf440",
+      "50b4368799cee8d3c97b0bc8a41d0c5104446604a43a5068555f560f3b54cd43"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6993,
+    "cached": 6784,
+    "write": 0,
+    "outputTypes": [
+      "reasoning",
+      "message"
+    ],
+    "expected": "BLUE-13",
+    "match": true,
+    "answerLength": 7
+  },
+  {
+    "label": "C-control-after-idle",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:22:56.535Z",
+    "elapsedMs": 1919,
+    "affinity": false,
+    "affinitySha": null,
+    "localSha": "c2e8c0cc2e73b9bd1ba9ef1979e73169b471e25b0e9909efe98fde462c0bf55f",
+    "inputItems": 10,
+    "inputShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "f12fa2d2b55d99d2fd88e3b95a261335bde71ee5ef4812640e75f185d662e017",
+      "9cdd13f5d678ca406cf382aa925c3376d4818723daa55ebe045fb253b29e5666",
+      "e9f14ffa707b9f04026c5656d3e01adc304b65ac00d27a9d83d123174e14221a",
+      "e243e2ee6379b5d689db380b84aa45ac8f34df158e5deb64b6aa6365464f0227",
+      "50b4368799cee8d3c97b0bc8a41d0c5104446604a43a5068555f560f3b54cd43",
+      "91326653e6ccd1d41d2092f6ad1ee4f884ef163d8e090ea8c42e199ca203a41c",
+      "85cf0569a2d45d2d7fb5b467bbeb461542328eab90831d3bbb63013b5d0739f2",
+      "50b4368799cee8d3c97b0bc8a41d0c5104446604a43a5068555f560f3b54cd43"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 7009,
+    "cached": 6656,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "FIR-731",
+    "match": true,
+    "answerLength": 7
+  },
+  {
+    "label": "B-after-idle",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:22:58.455Z",
+    "elapsedMs": 2048,
+    "affinity": true,
+    "affinitySha": "69e9c49637b69291fe427ebb905521622615b2bdeec14ebcec029154f221ecfe",
+    "localSha": "955cca1ceba45052d85984d3a2565f4ce25b7488602c60a165598bf80b26e472",
+    "inputItems": 10,
+    "inputShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "f12fa2d2b55d99d2fd88e3b95a261335bde71ee5ef4812640e75f185d662e017",
+      "9cdd13f5d678ca406cf382aa925c3376d4818723daa55ebe045fb253b29e5666",
+      "e91937d719f581660d06b2581531d9ba607fb274f03c87eb39e8fa5661f6d701",
+      "c9cb33ecae8e4e6a4927e31f6d7b3d67979e6e3fd7c47080f96475bf9b675a90",
+      "50b4368799cee8d3c97b0bc8a41d0c5104446604a43a5068555f560f3b54cd43",
+      "f58068426b7a00ee3b40777f019120ea6dd5e12f7d391ecf98a7e6ba5b2e36f5",
+      "6ec4e4a141ec01cd5bd153690a05b5d7d85eb26b187479a0def2879efa242b9a",
+      "50b4368799cee8d3c97b0bc8a41d0c5104446604a43a5068555f560f3b54cd43"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 7006,
+    "cached": 6144,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "RED-29",
+    "match": true,
+    "answerLength": 6
+  },
+  {
+    "label": "fresh-no-branch-state",
+    "phase": "phase1",
+    "pid": 63076,
+    "started": "2026-12-06T05:23:00.504Z",
+    "elapsedMs": 1382,
+    "affinity": true,
+    "affinitySha": "69e9c49637b69291fe427ebb905521622615b2bdeec14ebcec029154f221ecfe",
+    "localSha": "b1e5780cb6ded9edcf5bac26c937adb4aa3023ab34d951398d5b4bed5ae4e115",
+    "inputItems": 3,
+    "inputShas": [
+      "b2597e9fe174f3ee993d15f5d5c1723e1d0b65c6777a2ae12259c6baba623f29",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "50b4368799cee8d3c97b0bc8a41d0c5104446604a43a5068555f560f3b54cd43"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6802,
+    "cached": 6144,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "NONE",
+    "match": true,
+    "answerLength": 4
+  }
+]

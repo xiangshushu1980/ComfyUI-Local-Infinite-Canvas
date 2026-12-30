@@ -1,0 +1,59 @@
+{
+  "reviewType": "ChatGPT visual review of native PNGs with known spatial brief; NOT independent blind VLM extraction or user approval",
+  "resultSha256": "f1d7904f099b0d711d27d8c8566f04a61841a8e3bec07921c37e29087267e5f5",
+  "baselineA1Sha256": "ee02e80157f45940b6825a2c1ce89b3a13981095bc13ac9a47cf943e888846ca",
+  "singleImage": true,
+  "noPeopleVisible": true,
+  "observations": {
+    "north_table": {
+      "status": "VISIBLE_MATCH",
+      "evidence": "one long table sits on image rear wall, mapped to north by control plan"
+    },
+    "east_door": {
+      "status": "VISIBLE_MATCH",
+      "evidence": "one door on visually perpendicular RIGHT-side wall, not the table rear wall; visible distinct corner"
+    },
+    "paper_stack": {
+      "status": "VISIBLE_PARTIAL",
+      "evidence": "one flat stack or pad of white papers on tabletop; individual sheets not clearly separated"
+    },
+    "blue_folder": {
+      "status": "VISIBLE_MATCH_WITH_ID_UNCERTAINTY",
+      "evidence": "one blue flat rectangular item on tabletop; folder identity inferred from color and context"
+    },
+    "unique_key_K": {
+      "status": "VISIBLE_MATCH",
+      "evidence": "one silver key-shaped object with ring and blade on tabletop, right of blue folder; size may be a little emphasized for readability"
+    },
+    "support_relation": {
+      "status": "VISUALLY_PLAUSIBLE",
+      "evidence": "paper, blue folder and key rest on table without visible floating; not full-mesh contact proof"
+    },
+    "secondary_furniture": {
+      "status": "VISIBLE_MATCH",
+      "evidence": "one empty chair in front/south of table, western low cabinet and tall shelf"
+    },
+    "walkway": {
+      "status": "VISUALLY_CLEAR",
+      "evidence": "floor space between right door and table appears unobstructed; no actual clearance measurement"
+    },
+    "topology_3d_truth": {
+      "status": "NOT_PROVEN",
+      "evidence": "single Qwen image cannot prove hidden walls, metric dimensions or reverse-angle consistency"
+    },
+    "photorealism": {
+      "status": "MIXED",
+      "evidence": "believable furniture dimensions and lighting but sparse, stylized CG-like box furniture relative to A1 photographic look; possible white-model style leakage"
+    }
+  },
+  "comparisonWithA1": {
+    "door_table_wall_separation": "A1 FAIL (same visible rear wall) -> X2 VISIBLE MATCH (perpendicular side wall)",
+    "key_identifiability": "A1 NOT RELIABLY IDENTIFIABLE -> X2 clearly key-shaped",
+    "spatial_control": "X2 visibly closer to reference placement; cannot separate image-reference effect from changed detailed prompt",
+    "scale": "Both show plausible furniture scale; X2 key slightly oversized for legibility",
+    "aesthetic": "A1 has more photographic realism and natural shading; X2 is cleaner and spatially legible but visibly geometric/CG-like",
+    "evidence_limit": "single matched seed, changed prompts and two references, no controlled ablation or repeat-seed distribution"
+  },
+  "overall": "X2_CONTROLLED_SINGLE_IMAGE_VISIBLE_CONSTRAINTS_PASS_WITH_AESTHETIC_CAVEAT; NOT_APPROVED_AS_3D_TRUTH",
+  "next": "publish to Canvas and have user visually review; later 3D/DA3/Blender consistency verification, no automatic model replacement"
+}

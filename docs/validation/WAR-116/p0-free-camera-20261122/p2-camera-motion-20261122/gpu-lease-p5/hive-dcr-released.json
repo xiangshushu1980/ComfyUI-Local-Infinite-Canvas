@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-22T13:10:11.623350+00:00",
+  "leaseAbsentAfterRelease": true,
+  "lease_id": "2aa500e8-e7fc-47d3-afd4-8198a3ce3406",
+  "owner": "canvas-lab-chatgpt-dcr-WAR-116-P5-SAFEORBIT",
+  "queue": {
+    "pending": 0,
+    "running": 0
+  },
+  "releaseOutput": "租约 2aa500e8-e7fc-47d3-afd4-8198a3ce3406 已释放（2026-11-22T13:10:11.550786377Z）\n"
+}

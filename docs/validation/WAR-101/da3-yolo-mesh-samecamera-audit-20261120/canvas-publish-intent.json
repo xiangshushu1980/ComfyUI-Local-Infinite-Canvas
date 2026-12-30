@@ -1,0 +1,22 @@
+{
+  "status": "BEFORE_WRITE",
+  "project": "coD6mFizSohl4Bl0sx_mm",
+  "previous": {
+    "nodes": 20,
+    "connections": 16
+  },
+  "newIDs": [
+    "war101-20261120-s8-original",
+    "war101-20261120-s8-exact",
+    "war101-20261120-s8-decimated",
+    "war101-20261120-s8-note"
+  ],
+  "sameCamera": "CAM_SIDE_GEOMETRY_AUDIT",
+  "noteSHA": "e38171ad82adadabd2c064d544b223152a296ce6525a85d2ef9c79dbfbf707d2",
+  "renderHashes": {
+    "01_all_DA3_original": "dd173688c030d4eeab43f7c25197e8aa364c04743019f044885b7c9d00a75769",
+    "02_YOLO_exact_unreduced": "115fff4fbb2728ec7595e335c174029866cfe29630f779e20d6fddc9cee39043",
+    "03_YOLO_decimated_75pct": "5f795f1c2958fbc244848e2c1212b52fe6f30b0b1fd81237e73505f4c9b06c17"
+  },
+  "utc": "2026-11-20T12:17:44.834309+00:00"
+}

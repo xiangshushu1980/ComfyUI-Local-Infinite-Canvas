@@ -1,0 +1,224 @@
+{
+  "status": "S15_CPU_BLENDER_CANDIDATE_SCENE_SAVED",
+  "source": "frozen S7 1 chair, S9 ground/camera, S14 real full Mesh candidates",
+  "kind": "4 ALTERNATIVE candidates for SINGLE chair; 3 other frozen YOLO chairs are not rebuilt",
+  "blender_version": "5.2.3 LTS",
+  "render_engine": "CYCLES",
+  "cycles_device": "CPU",
+  "source_camera": "S9 DA3 estimated K, NOT true calibrated camera",
+  "camera_K_requested": {
+    "fx": 718.2027166604291,
+    "fy": 719.2975429562201,
+    "cx": 512.5009714787352,
+    "cy": 288.50174150443723
+  },
+  "principal_point_inexact": true,
+  "project_anchor_pixel_errors": [
+    [
+      0.5009714355793449,
+      0.3922234148699033
+    ],
+    [
+      0.5009832688825782,
+      0.2671236438758342
+    ],
+    [
+      0.5009914641550495,
+      0.693312330491608
+    ]
+  ],
+  "root_pose_metadata": {
+    "S9_original_proxy": {
+      "parts": 12,
+      "triangles": 144,
+      "params": [
+        -0.1696330215567128,
+        0.5424015334316181,
+        -0.8079088640793232,
+        0.4437443177758369
+      ],
+      "mask_iou_cpu_256": 0.8357698289269051,
+      "pose_root_world": [
+        [
+          0.30655160546302795,
+          0.32067322731018066,
+          -0.010189796797931194,
+          -0.15216189622879028
+        ],
+        [
+          -0.28598296642303467,
+          0.2667250633239746,
+          -0.2097153514623642,
+          0.8384612798690796
+        ],
+        [
+          -0.14542660117149353,
+          0.15144459903240204,
+          0.3909279704093933,
+          -0.4155813455581665
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "is_best_default": false
+    },
+    "slats": {
+      "parts": 12,
+      "triangles": 664,
+      "params": [
+        -0.20242700727461999,
+        0.5608569941318267,
+        -0.8028466834470749,
+        0.4319692691663146
+      ],
+      "mask_iou_cpu_256": 0.8777419354838709,
+      "pose_root_world": [
+        [
+          0.2999934256076813,
+          0.3106493055820465,
+          -0.009919403120875359,
+          -0.18494725227355957
+        ],
+        [
+          -0.27707627415657043,
+          0.261053204536438,
+          -0.20415039360523224,
+          0.8550803065299988
+        ],
+        [
+          -0.1408194750547409,
+          0.14814065396785736,
+          0.3805544078350067,
+          -0.4075205326080322
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "is_best_default": true
+    },
+    "panel": {
+      "parts": 8,
+      "triangles": 448,
+      "params": [
+        -0.17389028049443594,
+        0.5700228650858001,
+        -0.31888127367230623,
+        0.4612058466382029
+      ],
+      "mask_iou_cpu_256": 0.8477157360406091,
+      "pose_root_world": [
+        [
+          0.43783947825431824,
+          0.14455194771289825,
+          -0.010590768419206142,
+          -0.15641802549362183
+        ],
+        [
+          -0.13216811418533325,
+          0.38435986638069153,
+          -0.21796773374080658,
+          0.862847626209259
+        ],
+        [
+          -0.05948968976736069,
+          0.2099597007036209,
+          0.40631112456321716,
+          -0.40261009335517883
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "is_best_default": false
+    },
+    "low": {
+      "parts": 8,
+      "triangles": 448,
+      "params": [
+        -0.1935048147675478,
+        0.5550950609035736,
+        -0.8449956818374713,
+        0.44677543842384354
+      ],
+      "mask_iou_cpu_256": 0.8394044979410833,
+      "pose_root_world": [
+        [
+          0.2964620888233185,
+          0.33408573269844055,
+          -0.010259400121867657,
+          -0.17602738738059998
+        ],
+        [
+          -0.29769572615623474,
+          0.2576860785484314,
+          -0.21114785969257355,
+          0.8499060273170471
+        ],
+        [
+          -0.1519729495048523,
+          0.14694522321224213,
+          0.3935982882976532,
+          -0.41006380319595337
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "is_best_default": false
+    }
+  },
+  "render_records": [
+    {
+      "name": "blender_source_S9_original_proxy.png",
+      "active_kind": "S9_original_proxy",
+      "side": false,
+      "wall_seconds": 0.436
+    },
+    {
+      "name": "blender_source_slats.png",
+      "active_kind": "slats",
+      "side": false,
+      "wall_seconds": 0.406
+    },
+    {
+      "name": "blender_source_panel.png",
+      "active_kind": "panel",
+      "side": false,
+      "wall_seconds": 0.405
+    },
+    {
+      "name": "blender_source_low.png",
+      "active_kind": "low",
+      "side": false,
+      "wall_seconds": 0.41
+    },
+    {
+      "name": "blender_side_slats.png",
+      "active_kind": "slats",
+      "side": true,
+      "wall_seconds": 0.402
+    }
+  ],
+  "source_packed_image": "qwen_source.png",
+  "wall_seconds": 2.363,
+  "limitations": [
+    "Mesh is modeled shape prior; no actual backside recovery or 3D metric GT",
+    "Camera intrinsics DA3-derived and may compensate geometry",
+    "Source projected mesh render and YOLO 2D masks measured separately",
+    "Four candidate collections are mutually exclusive alternatives, not four real chairs"
+  ]
+}

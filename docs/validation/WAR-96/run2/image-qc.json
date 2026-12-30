@@ -1,0 +1,38 @@
+{
+  "kind": "WAR96-image-qc",
+  "limitations": "Outline is a derivative 2D edge display, not verified hidden geometry; emission colors are not pixel-exact integer ID masks",
+  "method": "PIL RGB values and edge threshold from Blender semantic color mask",
+  "revision": "run2",
+  "views": {
+    "main": {
+      "outline_sha256": "3873eaac4cc73062f6cda8933e2d51a14413010884e7d164af914f8d32f47e41",
+      "rgb_mean": [
+        109.06,
+        112.41,
+        113.9
+      ],
+      "rgb_white_near_fraction": 0.0,
+      "semantic_mask_sha256": "c2051f839788d36c3e11bc73612d18bdf635fbcc3882f2bbb0306f7baa235c29"
+    },
+    "reverse": {
+      "outline_sha256": "58536b825b950c8af30b337854a1cf54f230ade42f3937c5508ff36f1df4f706",
+      "rgb_mean": [
+        112.19,
+        115.26,
+        116.49
+      ],
+      "rgb_white_near_fraction": 0.0,
+      "semantic_mask_sha256": "ca51df09f581aaacf16c27cb848bee35d2a4b3fd001ad41ebb6bf07c0ded8716"
+    },
+    "top": {
+      "outline_sha256": "6080f6d260b88b55b718296feeaf0949b4a144096510ec79f171cbc596ca2581",
+      "rgb_mean": [
+        107.87,
+        110.95,
+        112.66
+      ],
+      "rgb_white_near_fraction": 0.0,
+      "semantic_mask_sha256": "eb5d7fabef4a5348c26583a7d7862c0ad1b017f06f668589d92c2271bf0284ef"
+    }
+  }
+}

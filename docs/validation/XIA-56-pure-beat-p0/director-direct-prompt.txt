@@ -1,0 +1,20 @@
+subject_definitions:
+<Subject 1> is the woman in <Picture 1>, with short dark curly hair and a green cardigan. Preserve her identity and clothing throughout.
+<Subject 2> is the man in <Picture 2>, with short dark hair and a navy jacket. Preserve his identity and clothing throughout.
+
+summary:
+[reference generation] An eight-second nighttime café exchange places <Subject 1> and <Subject 2> seated on opposite sides of a table. The two image references guide their respective identities and clothing throughout the conversation.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - retain her identity, short dark curls, and green cardigan from <Picture 1>.
+<Subject 2> (appears in [Shot 1]): fully_preserved - retain his identity, short dark hair, and navy jacket from <Picture 2>.
+
+detailed_description:
+A naturalistic, intimate nighttime café scene is lit by warm interior light against a dark window. The complete shot lasts eight seconds.
+[Shot 1] A steady medium two-shot frames <Subject 1>, the short dark curly-haired woman in the green cardigan, seated on the left side of a small table, and <Subject 2>, the short dark-haired man in the navy jacket, seated opposite her on the right. Both remain in their seats and visible throughout; their identities, clothing, and positions remain consistent. The table separates them, with the dark café window behind them. From the opening, <Subject 1> (S1) fixes her gaze on <Subject 2> and asks in a lowered voice, <d>[Chinese] 你昨晚为什么没来？</d> He avoids her gaze, his lips part slightly, and his fingers tighten against one another near the edge of the table. He takes a short audible breath, then <Subject 2> (S2) answers quietly, <d>[Chinese] 我来了。我在外面站了很久，但没敢进去。</d> His mouth movements follow his words. After he finishes, <Subject 1> looks at him and her brow relaxes slightly. Hold the two-shot through 00:08.000, with no additional dialogue.
+
+overall_soundscape:
+Quiet nighttime café room tone and a faint ventilation hum under the close, clear voices; the man's brief inhalation is audible before his answer.
+
+non_diegetic_music:
+N/A

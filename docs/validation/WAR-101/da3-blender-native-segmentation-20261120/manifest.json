@@ -1,0 +1,104 @@
+{
+  "status": "FROZEN_LOCAL",
+  "input": {
+    "docs/validation/WAR-96/experiment-012-dining-props/qwen_source.png": {
+      "sha256": "88ebcc6388fd08253058fb8f31d772df36a14914857b39addc4fe55b11f6fb28",
+      "bytes": 861705
+    },
+    "docs/validation/WAR-96/experiment-012-dining-props/da3_run_01/surface.glb": {
+      "sha256": "950970dc5e27f797bc253af55aff35be4140602fb1751a2e6eb98831eed280b0",
+      "bytes": 6476712
+    }
+  },
+  "artifacts": {
+    "DA3_visible_mesh_manual_parts_simplified.blend": {
+      "sha256": "cb665a0652b93b3703f133268382eea899f935bd535c9c4ae5413b4bad786db0",
+      "bytes": 12870788
+    },
+    "DA3_visible_mesh_manual_parts_simplified_v2.blend": {
+      "sha256": "91e1b8f773523b6187f8f1ee99e1d684dd559963f726f1e5236d005643bbd1b1",
+      "bytes": 12870789
+    },
+    "README.md": {
+      "sha256": "ebd7a4ebf0709aa4e96691a941a792c78878ae6e090172333aee1d979eb7ac72",
+      "bytes": 6606
+    },
+    "blender-log-v2.txt": {
+      "sha256": "179265130ed994370c3bcde7124ba81eb58811085d32daf75807b0d964a0a125",
+      "bytes": 2265
+    },
+    "blender-log.txt": {
+      "sha256": "c0e2e24f643285451081244b5765d02f0a932da5ec84c8330c59ddaf60e6607c",
+      "bytes": 2260
+    },
+    "canvas-publish-intent.json": {
+      "sha256": "a778ddb8ccf55f90f9ce55a36c74d289dfa07aff279eae0492c982fa899e6e68",
+      "bytes": 294
+    },
+    "canvas-publish-receipt.json": {
+      "sha256": "41917179aee63dd0e023107ef6f0c523eb08de6926ef790d53e71c6da8edfc29",
+      "bytes": 317
+    },
+    "isolation-log.txt": {
+      "sha256": "299dfa4d5f9dde094f9a8f52b1f280fa323632144b71b7bf77dc72042528199d",
+      "bytes": 1024
+    },
+    "isolation-result.json": {
+      "sha256": "e7cdce1e3d9f877e48d3d31d6ca3d65f990bfcdab85fa172268e932c8ab43ade",
+      "bytes": 526
+    },
+    "isolation_move_test_only.blend": {
+      "sha256": "99046b5050b3d5ec5e0ad169b2603887099a64b0248e2110b2b11694c1feadbc",
+      "bytes": 12867158
+    },
+    "make_cpu_previews.py": {
+      "sha256": "1c8307988f9d5d10bfb1c5a0bcae0f9aabe35981a4c9c3a714b9caff56382a5b",
+      "bytes": 3961
+    },
+    "proof-oblique-3d.png": {
+      "sha256": "4452f976bb301d54b62ed7e3db06740267d62ab2c2c2d2c8731d1946d0ea76e1",
+      "bytes": 17918
+    },
+    "proof-over-source.png": {
+      "sha256": "896baa5f691a93675dddc6af2dba9417aa79a8d9aee62ac8066ec733c37796cf",
+      "bytes": 771369
+    },
+    "publish_canvas.py": {
+      "sha256": "767374f07be03b1db757a076981bfdbb2892f95d15df435e1b74ee91d0537235",
+      "bytes": 4841
+    },
+    "reopen-audit.json": {
+      "sha256": "9f07e63bac80074cdc013b0e48bf697ea85d408cf37428839ef7e87e8b096bbf",
+      "bytes": 750
+    },
+    "reopen-log.txt": {
+      "sha256": "c71b4e03c1ee4e2312d44693093d004c729c2e44c52a87d28baf6d0211ec8efa",
+      "bytes": 940
+    },
+    "reopen_audit.py": {
+      "sha256": "c26fb9282327c0bb0cf02dbceee9216368b9311a206c63338981406191c4f710",
+      "bytes": 1964
+    },
+    "result-v2.json": {
+      "sha256": "b79c2aa2bd2fa8f2f7f6657bf9679ace02b0e3bf96962ac039f93373653216e1",
+      "bytes": 3675
+    },
+    "result.json": {
+      "sha256": "c875d280df262d95030ea819cb2244f3b68da4e95d303fd2970b63c974a1d942",
+      "bytes": 3670
+    },
+    "run_blender.py": {
+      "sha256": "b774bad267b6b5a68897ca72f631a45a92d1bc1e88a4d702b7d6d40470a5e495",
+      "bytes": 11346
+    },
+    "run_blender_v2.py": {
+      "sha256": "a1cd3d140c95ad669dfcfb55f14a00f74fae6a607d046a93094836440956b9c1",
+      "bytes": 11470
+    },
+    "test_isolation.py": {
+      "sha256": "ba4a2c0f78e288ca28268cee41ad2da3679be2ca33d069c040ccb17b91576bb1",
+      "bytes": 1732
+    }
+  },
+  "notes": "v1 failed camera check frozen; v2 successful, model .blend and move-test copy kept locally; no GPU/cloud/DA3 rerun"
+}

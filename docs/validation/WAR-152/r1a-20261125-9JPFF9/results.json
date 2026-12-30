@@ -1,0 +1,957 @@
+{
+  "inventory_ms": 4545.83,
+  "roots": [
+    {
+      "root": "/home/sean/projects/canvas-lab",
+      "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+      "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+      "counts": {
+        "tracked_modified": 8,
+        "tracked_clean": 2077,
+        "untracked": 3636,
+        "ignored": 1059,
+        "unclassified": 84
+      },
+      "bytes": {
+        "tracked_modified": 104228,
+        "tracked_clean": 81096987,
+        "untracked": 721184053,
+        "ignored": 151786333,
+        "unclassified": 1805884
+      },
+      "markdown": {
+        "tracked_modified": 8,
+        "tracked_clean": 479,
+        "untracked": 201,
+        "unclassified": 48,
+        "ignored": 35
+      },
+      "top_extensions": [
+        [
+          ".json",
+          2000
+        ],
+        [
+          ".png",
+          867
+        ],
+        [
+          ".md",
+          771
+        ],
+        [
+          ".jpg",
+          753
+        ],
+        [
+          ".py",
+          608
+        ],
+        [
+          ".txt",
+          581
+        ],
+        [
+          ".log",
+          413
+        ],
+        [
+          ".pyc",
+          152
+        ],
+        [
+          ".jsonl",
+          144
+        ],
+        [
+          ".bin",
+          139
+        ]
+      ],
+      "symlink_files_excluded": 0,
+      "tracked_missing": 0
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+      "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+      "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+      "counts": {
+        "tracked_clean": 2632,
+        "ignored": 2
+      },
+      "bytes": {
+        "tracked_clean": 96296888,
+        "ignored": 23313
+      },
+      "markdown": {
+        "tracked_clean": 514
+      },
+      "top_extensions": [
+        [
+          ".json",
+          827
+        ],
+        [
+          ".md",
+          514
+        ],
+        [
+          ".txt",
+          336
+        ],
+        [
+          ".py",
+          260
+        ],
+        [
+          ".log",
+          164
+        ],
+        [
+          ".bin",
+          113
+        ],
+        [
+          ".png",
+          110
+        ],
+        [
+          ".jsonl",
+          93
+        ],
+        [
+          ".jpg",
+          89
+        ],
+        [
+          "(none)",
+          40
+        ]
+      ],
+      "symlink_files_excluded": 0,
+      "tracked_missing": 0
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+      "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+      "branch": "refs/heads/codex/war-151-i1-20261124",
+      "counts": {
+        "tracked_clean": 2791,
+        "ignored": 3
+      },
+      "bytes": {
+        "tracked_clean": 99872997,
+        "ignored": 61991
+      },
+      "markdown": {
+        "tracked_clean": 525
+      },
+      "top_extensions": [
+        [
+          ".json",
+          912
+        ],
+        [
+          ".md",
+          525
+        ],
+        [
+          ".txt",
+          347
+        ],
+        [
+          ".py",
+          261
+        ],
+        [
+          ".log",
+          207
+        ],
+        [
+          ".png",
+          114
+        ],
+        [
+          ".bin",
+          113
+        ],
+        [
+          ".jsonl",
+          93
+        ],
+        [
+          ".jpg",
+          89
+        ],
+        [
+          "(none)",
+          47
+        ]
+      ],
+      "symlink_files_excluded": 0,
+      "tracked_missing": 0
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-20261117",
+      "head": "d2ec0028a63084b54f3a09b173ac989765926177",
+      "branch": "refs/heads/war-35-stage-b-20261117",
+      "counts": {
+        "tracked_clean": 592,
+        "ignored": 2
+      },
+      "bytes": {
+        "tracked_clean": 30200426,
+        "ignored": 23510
+      },
+      "markdown": {
+        "tracked_clean": 161
+      },
+      "top_extensions": [
+        [
+          ".md",
+          161
+        ],
+        [
+          ".json",
+          146
+        ],
+        [
+          ".txt",
+          131
+        ],
+        [
+          ".png",
+          49
+        ],
+        [
+          ".py",
+          42
+        ],
+        [
+          ".jpg",
+          33
+        ],
+        [
+          ".jsonl",
+          8
+        ],
+        [
+          ".bin",
+          5
+        ],
+        [
+          ".blend",
+          5
+        ],
+        [
+          ".csv",
+          5
+        ]
+      ],
+      "symlink_files_excluded": 0,
+      "tracked_missing": 0
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-rc2-20261117",
+      "head": "baced88c1071ac235f4194331673a44ea60c4164",
+      "branch": "refs/heads/war-35-stage-b-rc2-20261117",
+      "counts": {
+        "tracked_clean": 594,
+        "ignored": 2
+      },
+      "bytes": {
+        "tracked_clean": 30226551,
+        "ignored": 25710
+      },
+      "markdown": {
+        "tracked_clean": 163
+      },
+      "top_extensions": [
+        [
+          ".md",
+          163
+        ],
+        [
+          ".json",
+          146
+        ],
+        [
+          ".txt",
+          131
+        ],
+        [
+          ".png",
+          49
+        ],
+        [
+          ".py",
+          42
+        ],
+        [
+          ".jpg",
+          33
+        ],
+        [
+          ".jsonl",
+          8
+        ],
+        [
+          ".bin",
+          5
+        ],
+        [
+          ".blend",
+          5
+        ],
+        [
+          ".csv",
+          5
+        ]
+      ],
+      "symlink_files_excluded": 0,
+      "tracked_missing": 0
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-35-v0-freeze-preflight-20261117",
+      "head": "f00be854382259a3dc8f7aff4958570807b4a6fc",
+      "branch": "refs/heads/war-35-v0-freeze-preflight-20261117",
+      "counts": {
+        "tracked_clean": 602,
+        "ignored": 2
+      },
+      "bytes": {
+        "tracked_clean": 30342894,
+        "ignored": 25726
+      },
+      "markdown": {
+        "tracked_clean": 163
+      },
+      "top_extensions": [
+        [
+          ".md",
+          163
+        ],
+        [
+          ".json",
+          151
+        ],
+        [
+          ".txt",
+          131
+        ],
+        [
+          ".png",
+          49
+        ],
+        [
+          ".py",
+          43
+        ],
+        [
+          ".jpg",
+          33
+        ],
+        [
+          ".jsonl",
+          8
+        ],
+        [
+          ".bin",
+          5
+        ],
+        [
+          ".blend",
+          5
+        ],
+        [
+          ".csv",
+          5
+        ]
+      ],
+      "symlink_files_excluded": 0,
+      "tracked_missing": 0
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+      "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+      "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+      "counts": {
+        "tracked_clean": 2102
+      },
+      "bytes": {
+        "tracked_clean": 81214032
+      },
+      "markdown": {
+        "tracked_clean": 494
+      },
+      "top_extensions": [
+        [
+          ".json",
+          692
+        ],
+        [
+          ".md",
+          494
+        ],
+        [
+          ".txt",
+          300
+        ],
+        [
+          ".py",
+          206
+        ],
+        [
+          ".jsonl",
+          93
+        ],
+        [
+          ".jpg",
+          75
+        ],
+        [
+          ".png",
+          73
+        ],
+        [
+          ".log",
+          52
+        ],
+        [
+          "(none)",
+          40
+        ],
+        [
+          ".sha256",
+          31
+        ]
+      ],
+      "symlink_files_excluded": 0,
+      "tracked_missing": 0
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+      "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+      "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+      "counts": {
+        "tracked_clean": 2128
+      },
+      "bytes": {
+        "tracked_clean": 82116888
+      },
+      "markdown": {
+        "tracked_clean": 498
+      },
+      "top_extensions": [
+        [
+          ".json",
+          701
+        ],
+        [
+          ".md",
+          498
+        ],
+        [
+          ".txt",
+          302
+        ],
+        [
+          ".py",
+          214
+        ],
+        [
+          ".jsonl",
+          93
+        ],
+        [
+          ".jpg",
+          75
+        ],
+        [
+          ".png",
+          73
+        ],
+        [
+          ".log",
+          52
+        ],
+        [
+          "(none)",
+          40
+        ],
+        [
+          ".sha256",
+          31
+        ]
+      ],
+      "symlink_files_excluded": 0,
+      "tracked_missing": 0
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+      "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+      "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+      "counts": {
+        "tracked_clean": 2113
+      },
+      "bytes": {
+        "tracked_clean": 81900137
+      },
+      "markdown": {
+        "tracked_clean": 495
+      },
+      "top_extensions": [
+        [
+          ".json",
+          696
+        ],
+        [
+          ".md",
+          495
+        ],
+        [
+          ".txt",
+          302
+        ],
+        [
+          ".py",
+          210
+        ],
+        [
+          ".jsonl",
+          93
+        ],
+        [
+          ".jpg",
+          75
+        ],
+        [
+          ".png",
+          73
+        ],
+        [
+          ".log",
+          52
+        ],
+        [
+          "(none)",
+          40
+        ],
+        [
+          ".sha256",
+          31
+        ]
+      ],
+      "symlink_files_excluded": 0,
+      "tracked_missing": 0
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+      "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+      "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+      "counts": {
+        "tracked_clean": 2146
+      },
+      "bytes": {
+        "tracked_clean": 82341303
+      },
+      "markdown": {
+        "tracked_clean": 501
+      },
+      "top_extensions": [
+        [
+          ".json",
+          705
+        ],
+        [
+          ".md",
+          501
+        ],
+        [
+          ".txt",
+          304
+        ],
+        [
+          ".py",
+          217
+        ],
+        [
+          ".jsonl",
+          93
+        ],
+        [
+          ".jpg",
+          75
+        ],
+        [
+          ".png",
+          73
+        ],
+        [
+          ".log",
+          52
+        ],
+        [
+          "(none)",
+          41
+        ],
+        [
+          ".sha256",
+          31
+        ]
+      ],
+      "symlink_files_excluded": 0,
+      "tracked_missing": 0
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+      "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+      "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+      "counts": {
+        "tracked_clean": 2118
+      },
+      "bytes": {
+        "tracked_clean": 85801330
+      },
+      "markdown": {
+        "tracked_clean": 491
+      },
+      "top_extensions": [
+        [
+          ".json",
+          714
+        ],
+        [
+          ".md",
+          491
+        ],
+        [
+          ".txt",
+          298
+        ],
+        [
+          ".py",
+          203
+        ],
+        [
+          ".jsonl",
+          93
+        ],
+        [
+          ".jpg",
+          76
+        ],
+        [
+          ".png",
+          73
+        ],
+        [
+          ".log",
+          52
+        ],
+        [
+          "(none)",
+          40
+        ],
+        [
+          ".sha256",
+          32
+        ]
+      ],
+      "symlink_files_excluded": 0,
+      "tracked_missing": 0
+    },
+    {
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+      "head": "7d016522258600e495283f7338b19e511fc33210",
+      "branch": "refs/heads/codex/war-38-h3-compiler",
+      "counts": {
+        "tracked_clean": 2115,
+        "ignored": 2
+      },
+      "bytes": {
+        "tracked_clean": 85796887,
+        "ignored": 9237
+      },
+      "markdown": {
+        "tracked_clean": 490
+      },
+      "top_extensions": [
+        [
+          ".json",
+          714
+        ],
+        [
+          ".md",
+          490
+        ],
+        [
+          ".txt",
+          296
+        ],
+        [
+          ".py",
+          203
+        ],
+        [
+          ".jsonl",
+          93
+        ],
+        [
+          ".jpg",
+          76
+        ],
+        [
+          ".png",
+          73
+        ],
+        [
+          ".log",
+          52
+        ],
+        [
+          "(none)",
+          40
+        ],
+        [
+          ".sha256",
+          32
+        ]
+      ],
+      "symlink_files_excluded": 0,
+      "tracked_missing": 0
+    },
+    {
+      "root": "/tmp/war35-rc4-cleanpush-8Akk3K",
+      "head": "d3246c5de7b563bb5cc9de9607133a57d6c19bb6",
+      "branch": null,
+      "skipped": "missing/prunable/no docs"
+    }
+  ],
+  "sections": [
+    {
+      "name": "h3",
+      "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-108/README.md",
+      "source_sha256": "40cb43b80bb7ca4edd6c4eacc2ffeb3e1882881304c553f51ce4ac230b164789",
+      "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+      "status": "tracked_clean",
+      "heading_matches": [
+        [
+          772,
+          "### 24.4 方法结论、后续分叉与已知边界"
+        ]
+      ],
+      "raw_range": [
+        772,
+        779
+      ],
+      "source_bytes": 139464,
+      "rg_ms": 5.19,
+      "rg_exit": 0,
+      "rg_bytes": 56,
+      "mdq_ms": 68.67,
+      "mdq_exit": 0,
+      "mdq_bytes": 1906,
+      "mdq_expected": true,
+      "mdq_json_ms": 69.88,
+      "mdq_json_exit": 0,
+      "json_top_keys": [
+        "items"
+      ]
+    },
+    {
+      "name": "picture",
+      "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-117/README.md",
+      "source_sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac",
+      "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+      "status": "tracked_clean",
+      "heading_matches": [
+        [
+          72,
+          "## 2026-11-22｜B 去背景 Picture 单变量消融（第二轮，用户继续授权）"
+        ]
+      ],
+      "raw_range": [
+        72,
+        104
+      ],
+      "source_bytes": 22133,
+      "rg_ms": 2.12,
+      "rg_exit": 0,
+      "rg_bytes": 91,
+      "mdq_ms": 16.14,
+      "mdq_exit": 0,
+      "mdq_bytes": 7068,
+      "mdq_expected": true,
+      "mdq_json_ms": 16.48,
+      "mdq_json_exit": 0,
+      "json_top_keys": [
+        "items"
+      ]
+    },
+    {
+      "name": "untracked",
+      "path": "/home/sean/projects/canvas-lab/docs/planning/document-system-governance-discussion-20261125.md",
+      "source_sha256": "6677d3b9d4df1e8af638325c55ed23f535cdd26f4e98d46c226ec4ce20c9f585",
+      "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+      "status": "untracked",
+      "heading_matches": [
+        [
+          39,
+          "## 5. 新对话重点：是否需要先做治理工具"
+        ]
+      ],
+      "raw_range": [
+        39,
+        48
+      ],
+      "source_bytes": 8193,
+      "rg_ms": 2.08,
+      "rg_exit": 0,
+      "rg_bytes": 58,
+      "mdq_ms": 5.44,
+      "mdq_exit": 0,
+      "mdq_bytes": 1865,
+      "mdq_expected": true,
+      "mdq_json_ms": 5.45,
+      "mdq_json_exit": 0,
+      "json_top_keys": [
+        "items"
+      ]
+    },
+    {
+      "name": "worktree",
+      "path": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124/docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+      "source_sha256": "aa0c7c3dfd3b624c026abae2203cd1aff15005c1ef77bb6a933312553bfb782a",
+      "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+      "status": "tracked_clean",
+      "heading_matches": [
+        [
+          18,
+          "## 2. 推荐保留的技术栈与职责"
+        ]
+      ],
+      "raw_range": [
+        18,
+        25
+      ],
+      "source_bytes": 6348,
+      "rg_ms": 2.18,
+      "rg_exit": 0,
+      "rg_bytes": 43,
+      "mdq_ms": 4.37,
+      "mdq_exit": 0,
+      "mdq_bytes": 1136,
+      "mdq_expected": true,
+      "mdq_json_ms": 4.2,
+      "mdq_json_exit": 0,
+      "json_top_keys": [
+        "items"
+      ]
+    },
+    {
+      "name": "modified",
+      "path": "/home/sean/projects/canvas-lab/docs/README.md",
+      "source_sha256": "9ca8d8225813c3001f02ba8d186699afc6969e9f841fbf992464ce1ee77f5ca5",
+      "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+      "status": "tracked_modified",
+      "heading_matches": [
+        [
+          5,
+          "## Agent 快速入口"
+        ]
+      ],
+      "raw_range": [
+        5,
+        17
+      ],
+      "source_bytes": 3092,
+      "rg_ms": 2.03,
+      "rg_exit": 0,
+      "rg_bytes": 24,
+      "mdq_ms": 5.55,
+      "mdq_exit": 0,
+      "mdq_bytes": 986,
+      "mdq_expected": true,
+      "mdq_json_ms": 5.46,
+      "mdq_json_exit": 0,
+      "json_top_keys": [
+        "items",
+        "links"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "name": "fixture",
+      "files": [
+        "/tmp/war152-r1a-fx1VAC/fixture/source.md"
+      ],
+      "ms": 27.86,
+      "exit": 2,
+      "summary": {
+        "total": 6,
+        "unique": 6,
+        "successful": 3,
+        "unknown": 0,
+        "unsupported": 0,
+        "timeouts": 0,
+        "redirects": 0,
+        "remaps": 0,
+        "excludes": 1,
+        "errors": 2,
+        "cached": 0,
+        "detailed_stats": false
+      }
+    },
+    {
+      "name": "main-nav",
+      "files": [
+        "/home/sean/projects/canvas-lab/docs/README.md",
+        "/home/sean/projects/canvas-lab/docs/planning/README.md",
+        "/home/sean/projects/canvas-lab/docs/validation/README.md",
+        "/home/sean/projects/canvas-lab/docs/agent/README.md",
+        "/home/sean/projects/canvas-lab/docs/architecture/README.md"
+      ],
+      "ms": 28.32,
+      "exit": 0,
+      "summary": {
+        "total": 50,
+        "unique": 37,
+        "successful": 50,
+        "unknown": 0,
+        "unsupported": 0,
+        "timeouts": 0,
+        "redirects": 0,
+        "remaps": 0,
+        "excludes": 0,
+        "errors": 0,
+        "cached": 0,
+        "detailed_stats": false
+      }
+    },
+    {
+      "name": "worktree-nav",
+      "files": [
+        "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124/docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+        "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124/docs/validation/WAR-126/WAR-151-integration-transfer-20261124.md"
+      ],
+      "ms": 26.95,
+      "exit": 0,
+      "summary": {
+        "total": 2,
+        "unique": 2,
+        "successful": 1,
+        "unknown": 0,
+        "unsupported": 0,
+        "timeouts": 0,
+        "redirects": 0,
+        "remaps": 0,
+        "excludes": 1,
+        "errors": 0,
+        "cached": 0,
+        "detailed_stats": false
+      }
+    }
+  ]
+}

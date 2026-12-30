@@ -1,0 +1,137 @@
+{
+  "total": {
+    "tests": 352,
+    "pass": 352,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "groups": {
+    "server-base": {
+      "baseline": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 55,
+      "added": []
+    },
+    "server-resource": {
+      "baseline": {
+        "tests": 219,
+        "pass": 219,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 224,
+        "pass": 224,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 219,
+      "added": [
+        "C4eR5a F2 load-ack revokes stale load custody, never unloads unknown model",
+        "C4eR5a F2 resident-memory revokes stale load custody, never unloads unknown model",
+        "C4eR5a F2 resident-gpu revokes stale load custody, never unloads unknown model",
+        "C4eR5a F2 resident-reappears revokes stale load custody, never unloads unknown model",
+        "C4eR5a F2 genuine cold reload of a disappeared resident establishes fresh custody"
+      ]
+    },
+    "replacement": {
+      "baseline": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 31,
+        "pass": 31,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 20,
+      "added": [
+        "C4eR5a F1 missing-history at durable point 0 refuses recovery without touching rows",
+        "C4eR5a F1 missing-related at durable point 0 refuses recovery without touching rows",
+        "C4eR5a F1 missing-binding at durable point 0 refuses recovery without touching rows",
+        "C4eR5a F1 wrong-history-run at durable point 0 refuses recovery without touching rows",
+        "C4eR5a F1 wrong-parent at durable point 0 refuses recovery without touching rows",
+        "C4eR5a F1 missing-history at durable point 4 refuses recovery without touching rows",
+        "C4eR5a F1 missing-related at durable point 4 refuses recovery without touching rows",
+        "C4eR5a F1 missing-binding at durable point 4 refuses recovery without touching rows",
+        "C4eR5a F1 wrong-history-run at durable point 4 refuses recovery without touching rows",
+        "C4eR5a F1 wrong-parent at durable point 4 refuses recovery without touching rows",
+        "C4eR5a F1 sealed semantic faults and unsealed v1 are rejected before any replay"
+      ]
+    },
+    "c4-modules": {
+      "baseline": {
+        "tests": 35,
+        "pass": 35,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 35,
+        "pass": 35,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 35,
+      "added": []
+    },
+    "stage": {
+      "baseline": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 4,
+      "added": []
+    },
+    "pi": {
+      "baseline": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 3,
+      "added": []
+    }
+  }
+}

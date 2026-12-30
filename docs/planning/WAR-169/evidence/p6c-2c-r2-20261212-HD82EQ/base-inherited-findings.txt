@@ -1,0 +1,74 @@
+Base Comfy submit
+      const contract=typeof provider.submissionContractFor==="function"
+        ?await provider.submissionContractFor(r.record.instance)
+        :provider.submissionContract;
+      if(typeof provider.submissionContractFor==="function"&&contract!=="comfy-receipt-v1")throw error("hive_submission_contract_unverified");
+      if(contract==="comfy-receipt-v1"){
+        attempt.graphHashVersion=3;
+        attempt.expectedPromptId=randomUUID();
+        attempt.receipt={version:1,nonce:randomUUID(),requestGraphSha256:attempt.workflowSha256};
+      }
+      r.record.attempts.push(attempt);persist(r);
+      try{
+        await verify(r,base);
+        const result=await send(attempt.receipt?{prompt_id:attempt.expectedPromptId,extra_data:{canvas_lab_gateway_receipt:structuredClone(attempt.receipt)}}:undefined);
+        if(typeof result?.promptId!=="string"||!result.promptId||prompts.has(result.promptId)||(attempt.expectedPromptId&&result.promptId!==attempt.expectedPromptId))throw error("hive_missing_or_duplicate_prompt");
+        attempt.promptId=result.promptId;attempt.state="submitted";prompts.set(result.promptId,{r,attempt});persist(r);
+        return result;
+      }catch(e){
+        attempt.state="unknown";r.record.state="reconcile";r.record.reason=e.code||String(e);persist(r);throw e;
+      }
+    }finally{r.inFlight=false;}
+  }
+  function matchingHistory(a,id,h){
+    const p=h?.prompt;
+    if(!Array.isArray(p)||p[1]!==id||p[3]?.client_id!==a.clientId||!p[2]||typeof p[2]!=="object"||Array.isArray(p[2]))return false;
+    if(a.graphHashVersion===3){
+      const receipt=p[3]?.canvas_lab_gateway_receipt;
+Base Tela launch and cleanup
+        let lease:Lease|undefined, started=false, confirmed=false;
+        const abort=new AbortController();
+        const combined=AbortSignal.any([signal,abort.signal]);
+        let heartbeat:ReturnType<typeof setInterval>|undefined;
+        let renewing:Promise<void>|undefined;
+        try{
+            combined.throwIfAborted();
+            await io.ensureNoTela();
+            lease=await io.acquire("canvas-lab-tela-"+randomUUID());
+            await io.check(lease);
+            heartbeat=setInterval(()=>{
+                if(renewing)return;
+                renewing=io.renew(lease!).then(()=>io.check(lease!)).catch(e=>{abort.abort(e);}).finally(()=>{renewing=undefined;});
+            },30_000);
+            await io.ensureNoTela();
+            combined.throwIfAborted();
+            await io.stopComfy();
+            await io.gpuIdle();
+            await io.check(lease);
+            combined.throwIfAborted();
+            // Record intent before systemd launch; a lost response still requires stop.
+            started=true;
+            await io.start(telaServeArgs(profile),join(dirname(input.out),"tela-server.log"));
+            await io.ready(combined);
+            await io.check(lease);
+            combined.throwIfAborted();
+            progress({phase:"sampling"});
+            return await io.render(profile,input,combined,progress);
+        }catch(error){
+            if(signal.aborted)throw new ModelExecutionError("MODEL_TASK_CANCELLED","Tela 已终止");
+            throw error;
+        }finally{
+            try{
+                if(started){await io.stop();await io.gpuIdle();confirmed=true;}
+                else confirmed=true;
+                if(heartbeat)clearInterval(heartbeat);
+                await renewing;
+                if(lease&&confirmed)await io.release(lease);
+            }finally{
+                if(heartbeat)clearInterval(heartbeat);
+                busy=false;
+            }
+        }
+    };
+}
+export function realTelaLifecycle():TelaLifecycle{

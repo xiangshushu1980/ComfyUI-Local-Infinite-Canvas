@@ -1,0 +1,37 @@
+{
+  "baseline_b_sha256": "c9fc07d58676b21cde3910dcb2bc510cbd607ff8a51de64ac5333587b5e8853f",
+  "blind_observations_sha256": "ad2a11835d42f7b3231e8032485e87a56ef7c14c637b6507e1ed0de22d1810eb",
+  "evidence_limits": [
+    "One seed and one generated image; no repeated prompt comparison",
+    "No evidence generated image has consistent reverse view or hidden geometry",
+    "No image-to-Blender stage executed because required constraints failed",
+    "Estimated metric sizes from door are not measured facts",
+    "No formal user visual acceptance or final DirectorPlan approval"
+  ],
+  "gates": {
+    "all_required_spatial_constraints_verified": false,
+    "blue_folder_like_visible": true,
+    "door_on_required_east_wall_verified": false,
+    "key_K_visually_identifiable": false,
+    "north_wall_identity_verified": false,
+    "one_door_visible": true,
+    "one_room_visual": true,
+    "paper_visible": true,
+    "table_visible": true
+  },
+  "kind": "war96_a1_comparison",
+  "next_gate": "Review image and constraints; choose a targeted image edit with same door/key requirements or manually reconcile to a versioned plan, without rewriting B source.",
+  "observations": {
+    "baseline_b": "B0 had valid declared cardinal binding and explicit key, but only simple proxy furniture and basic visual polish",
+    "cardinality": "Absolute north/east cannot be recovered from this perspective photo",
+    "extra_furniture": "Chair, cabinet, shelf are image-derived optional scene enrichment, not mandatory script props",
+    "key_identity": "Image-only agent does not label any key; small dark tabletop mark remains unknown",
+    "relation_direction_quality": "Blind relation table says table in_front_of chair; this is likely reversed in the visible scene. Retain raw observation, mark untrusted",
+    "same_wall_door_conflict": "Independent blind vision model reports door and desk at same rear wall, while frozen script requires east wall door and north wall table",
+    "visual_plausibility": "Single modest office with desk, chair, left storage furnishing; proportion and negative floor space appear coherent (qualitative only)"
+  },
+  "observed_object_count": 7,
+  "proposed_relation_count": 8,
+  "source_image_sha256": "ee02e80157f45940b6825a2c1ce89b3a13981095bc13ac9a47cf943e888846ca",
+  "status": "A1_IMAGE_STAGE_FAILS_REQUIRED_STORY_CONSTRAINTS"
+}

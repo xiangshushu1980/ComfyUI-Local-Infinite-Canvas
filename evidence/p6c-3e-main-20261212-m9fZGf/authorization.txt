@@ -1,0 +1,1 @@
+User approved C3e main integration; ComfyUI testing stopped. No production release or GPU execution authorized.

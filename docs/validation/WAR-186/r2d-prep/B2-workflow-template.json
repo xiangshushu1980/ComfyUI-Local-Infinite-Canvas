@@ -1,0 +1,136 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen_image_2.1_bf16.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "prompt": "Fill the green areas to complete one seamless 360-degree equirectangular panorama from the fixed optical center of the supplied projected indoor perspective. Preserve all visible pixels' layout and art direction as closely as possible; do not relocate the camera or recreate the previous entrance view. A modest neighborhood noodle restaurant at night after closing, one coherent compact interior. Muted old teal-green door and window trim, cream-gray plaster, dark wood furniture, restrained terracotta, warm practical lights and cool kitchen fill, clean but slightly worn, grounded realistic live-action film art direction. North wall: one central green back door, small low cabinet to its left with stable adjacent support. West wall: open kitchen serving hatch and long dark counter; separate small work table near the south-west. East wall: one large dark window and warm wall lamp, one square dark wooden dining table with exactly two chairs facing each other across it, with the outer chair separated from the window wall by a clearly walkable floor aisle and room to pull it back. One small peacock-blue ceramic saucer on the empty table. South wall: entrance and entry ceiling lamp, distinct from window lamp. Maintain an open central aisle connecting work area, back door and table. Empty room, no people, no food. The room footprint of roughly 6 by 5 meters and clearances are design candidates, not measured facts. The optical center is in the open restaurant interior, not outside. The reference forward direction defines yaw zero; extend around it into a single room with coherent continuous floor and ceiling, one rear door, one entrance, one kitchen, one window-side table, exactly two opposing chairs and a walkable window-side aisle. Do not duplicate visible fixtures. Keep the entrance part of the surrounding wall, not a nearby frame in the center of view.",
+      "negative_prompt": "",
+      "resolution": 0,
+      "vae": [
+        "12",
+        0
+      ],
+      "images.image_1": [
+        "ref_0",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 2048,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "11",
+        0
+      ],
+      "positive": [
+        "5",
+        0
+      ],
+      "negative": [
+        "5",
+        1
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 421121,
+      "steps": 25,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "12",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "WAR-186/r2d/B2"
+    }
+  },
+  "ref_0": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "__APPROVED_B1_PROJECTED_UPLOAD__"
+    }
+  },
+  "10": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "qwen_image_2_1_360_panorama_outpaint_lora_v0_1.safetensors",
+      "strength_model": 0.8
+    }
+  },
+  "11": {
+    "class_type": "PanoramaCircularRoPE",
+    "inputs": {
+      "model": [
+        "10",
+        0
+      ]
+    }
+  },
+  "12": {
+    "class_type": "PanoramaCircularVAE",
+    "inputs": {
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  }
+}

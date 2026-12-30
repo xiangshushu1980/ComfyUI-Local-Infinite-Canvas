@@ -1,0 +1,8 @@
+{
+  "id": "c3e30655-322c-4f8a-a2cf-cbd18a1e2027",
+  "reused": true,
+  "owner": "XIA-56-room-reference",
+  "resources": [
+    "gpu:0"
+  ]
+}

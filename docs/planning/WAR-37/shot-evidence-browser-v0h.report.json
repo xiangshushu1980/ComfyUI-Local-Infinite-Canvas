@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "testType": "isolated native Canvas browser / real WAR42 still images",
+  "time": "2026-11-18",
+  "projectId": "private-temp-not-user",
+  "pluginVersion": "0.2.0",
+  "checks": [
+    {
+      "name": "Isolated Canvas loads in private Chromium",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Real plugin installed and v0.2 enabled",
+      "passed": true,
+      "details": "{'ok': True, 'id': 'war37-director-preview', 'version': '0.2.0', 'types': 3}"
+    },
+    {
+      "name": "Private project holds 2 Shot + 4 evidence nodes",
+      "passed": true,
+      "details": "{'ok': True, 'id': 'bgPUS0Lwg8BXLVpAgs7GG', 'count': 6}"
+    },
+    {
+      "name": "Live plugin update registered on current Canvas project",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Native Canvas renders two Shot evidence cards",
+      "passed": true,
+      "details": "2"
+    },
+    {
+      "name": "Shot02 and Shot03 each show failure + purpose + f18/f35 or f41/f61",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Shot review button invokes native Canvas Panel",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Native Panel shows two images, diagnosis, evidence tier and actions",
+      "passed": true,
+      "details": "{'panels': 1, 'photos': 2, 'diagnosis': True, 'copyright': True, 'source': 1, 'buttons': ['定位两张原图', '复制问题给 Agent']}"
+    },
+    {
+      "name": "Visual screenshot saved from real browser",
+      "passed": true,
+      "details": ""
+    }
+  ],
+  "screenshotFile": "shot-evidence-browser-v0h.png",
+  "screenshotSha256": "58a55d4e63f5a49a3bd0a5361fb4a74a89b6d3ac7ee33988289ed737728e3c5a",
+  "userCanvasModified": false,
+  "agentConnected": false
+}

@@ -1,0 +1,2 @@
+fbe0a9dfcf84098c494645fd935fda53098b9f26be3f75f61f9d467d47832d2b  scripts/strata-before-load.mjs
+fbe0a9dfcf84098c494645fd935fda53098b9f26be3f75f61f9d467d47832d2b  /home/sean/.local/libexec/canvas-lab/strata-before-load.mjs

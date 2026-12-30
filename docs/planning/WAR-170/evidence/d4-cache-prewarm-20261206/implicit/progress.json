@@ -1,0 +1,328 @@
+{
+  "head": "ba6848603915601d3008013ab6050a922a264e4f",
+  "testOnly": true,
+  "cases": {},
+  "pageErrors": [],
+  "before": {
+    "sourceSha": "17d3cf19182393a1a827b6120c8264a49f4919912c44ee3cac56f62a9344a465",
+    "knowledge": "N@6",
+    "knowledgeSha": "620b40ea9a5ad9e89a4b3c12056a7897a7b99a266dfe84c408e0347bffef4686"
+  },
+  "model": "gpt-6-luna",
+  "comparisonsBeforeTestMarker": [
+    {
+      "label": "W_CONTROL_701_2",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 2,
+      "oldItems": 3,
+      "newItems": 3
+    },
+    {
+      "label": "W_CONTROL_701_3",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 2,
+      "oldItems": 3,
+      "newItems": 3
+    },
+    {
+      "label": "W_WARM_702_1",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 3,
+      "oldItems": 3,
+      "newItems": 3
+    },
+    {
+      "label": "W_WARM_702_2",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 2,
+      "oldItems": 3,
+      "newItems": 3
+    },
+    {
+      "label": "W_WARM_702_3",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 2,
+      "oldItems": 3,
+      "newItems": 3
+    },
+    {
+      "label": "H_WARM_703_1",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 3,
+      "oldItems": 3,
+      "newItems": 3
+    },
+    {
+      "label": "H_WARM_703_2",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 2,
+      "oldItems": 3,
+      "newItems": 3
+    },
+    {
+      "label": "H_WARM_703_3",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 2,
+      "oldItems": 3,
+      "newItems": 3
+    },
+    {
+      "label": "H_CONTROL_704_1",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 3,
+      "oldItems": 3,
+      "newItems": 3
+    },
+    {
+      "label": "H_CONTROL_704_2",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 2,
+      "oldItems": 3,
+      "newItems": 3
+    },
+    {
+      "label": "H_CONTROL_704_3",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 2,
+      "oldItems": 3,
+      "newItems": 3
+    }
+  ],
+  "wire": [
+    {
+      "mode": "ws",
+      "group": "W_CONTROL_701",
+      "prewarm": false,
+      "hasSession": true,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "prefixShas": [
+        "746d07e5d5d73323a720a8b19ca46d93600ee2f58c47616e1d3ffc3bddd26ff5",
+        "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+      ],
+      "roles": [
+        "developer",
+        "user"
+      ]
+    },
+    {
+      "mode": "ws",
+      "group": "W_CONTROL_701",
+      "prewarm": false,
+      "hasSession": true,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "prefixShas": [
+        "746d07e5d5d73323a720a8b19ca46d93600ee2f58c47616e1d3ffc3bddd26ff5",
+        "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+      ],
+      "roles": [
+        "developer",
+        "user"
+      ]
+    },
+    {
+      "mode": "ws",
+      "group": "W_CONTROL_701",
+      "prewarm": false,
+      "hasSession": true,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "prefixShas": [
+        "746d07e5d5d73323a720a8b19ca46d93600ee2f58c47616e1d3ffc3bddd26ff5",
+        "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+      ],
+      "roles": [
+        "developer",
+        "user"
+      ]
+    },
+    {
+      "mode": "ws",
+      "group": "W_WARM_702",
+      "prewarm": true,
+      "hasSession": true,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "prefixShas": [
+        "093a9160991584599abd785737a37f860a1927b65469a899c937c8d8ddf8fe9e",
+        "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+      ],
+      "roles": [
+        "developer",
+        "user"
+      ]
+    },
+    {
+      "mode": "ws",
+      "group": "W_WARM_702",
+      "prewarm": false,
+      "hasSession": true,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "prefixShas": [
+        "093a9160991584599abd785737a37f860a1927b65469a899c937c8d8ddf8fe9e",
+        "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+      ],
+      "roles": [
+        "developer",
+        "user"
+      ]
+    },
+    {
+      "mode": "ws",
+      "group": "W_WARM_702",
+      "prewarm": false,
+      "hasSession": true,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "prefixShas": [
+        "093a9160991584599abd785737a37f860a1927b65469a899c937c8d8ddf8fe9e",
+        "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+      ],
+      "roles": [
+        "developer",
+        "user"
+      ]
+    },
+    {
+      "mode": "http",
+      "group": "H_WARM_703",
+      "prewarm": true,
+      "hasSession": false,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "prefixShas": [
+        "013456a97a3a179f3315ffb7034c007ca758a7d4c57336f5fff0239b3b314a5b",
+        "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+      ],
+      "roles": [
+        "developer",
+        "user"
+      ]
+    },
+    {
+      "mode": "http",
+      "group": "H_WARM_703",
+      "prewarm": false,
+      "hasSession": false,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "prefixShas": [
+        "013456a97a3a179f3315ffb7034c007ca758a7d4c57336f5fff0239b3b314a5b",
+        "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+      ],
+      "roles": [
+        "developer",
+        "user"
+      ]
+    },
+    {
+      "mode": "http",
+      "group": "H_WARM_703",
+      "prewarm": false,
+      "hasSession": false,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "prefixShas": [
+        "013456a97a3a179f3315ffb7034c007ca758a7d4c57336f5fff0239b3b314a5b",
+        "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+      ],
+      "roles": [
+        "developer",
+        "user"
+      ]
+    },
+    {
+      "mode": "http",
+      "group": "H_CONTROL_704",
+      "prewarm": false,
+      "hasSession": false,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "prefixShas": [
+        "529e49675b1a747e0a204739bffdbd309f3f45c37507d4d68d83fbfbecfdc640",
+        "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+      ],
+      "roles": [
+        "developer",
+        "user"
+      ]
+    },
+    {
+      "mode": "http",
+      "group": "H_CONTROL_704",
+      "prewarm": false,
+      "hasSession": false,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "prefixShas": [
+        "529e49675b1a747e0a204739bffdbd309f3f45c37507d4d68d83fbfbecfdc640",
+        "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+      ],
+      "roles": [
+        "developer",
+        "user"
+      ]
+    },
+    {
+      "mode": "http",
+      "group": "H_CONTROL_704",
+      "prewarm": false,
+      "hasSession": false,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "prefixShas": [
+        "529e49675b1a747e0a204739bffdbd309f3f45c37507d4d68d83fbfbecfdc640",
+        "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+      ],
+      "roles": [
+        "developer",
+        "user"
+      ]
+    }
+  ],
+  "warm": [
+    {
+      "group": "W_WARM_702",
+      "mode": "ws",
+      "status": 200,
+      "terminal": true,
+      "error": false,
+      "input": 6752,
+      "cached": 0,
+      "write": 0,
+      "elapsedMs": 2878,
+      "prefixShas": [
+        "093a9160991584599abd785737a37f860a1927b65469a899c937c8d8ddf8fe9e",
+        "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+      ]
+    },
+    {
+      "group": "H_WARM_703",
+      "mode": "http",
+      "status": 200,
+      "terminal": true,
+      "error": false,
+      "input": 6752,
+      "cached": 0,
+      "write": 0,
+      "elapsedMs": 3001,
+      "prefixShas": [
+        "013456a97a3a179f3315ffb7034c007ca758a7d4c57336f5fff0239b3b314a5b",
+        "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+      ]
+    }
+  ],
+  "businessUnchanged": true
+}

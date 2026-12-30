@@ -1,0 +1,111 @@
+{
+  "status": "CANVAS_PUBLISHED_NATIVE_IMAGE_TEXT_NODES_REVIEW_PENDING",
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "clientIdPrefix": "KUjMN5a8",
+  "beforeNodes": 12,
+  "afterNodes": 23,
+  "allOriginalNodesPreserved": true,
+  "originalConnections": 0,
+  "newNodes": [
+    "war96-b1-review-20261118-rgb-main",
+    "war96-b1-review-20261118-rgb-reverse",
+    "war96-b1-review-20261118-rgb-top",
+    "war96-b1-review-20261118-semantic_color_mask-main",
+    "war96-b1-review-20261118-semantic_color_mask-reverse",
+    "war96-b1-review-20261118-semantic_color_mask-top",
+    "war96-b1-review-20261118-outline-main",
+    "war96-b1-review-20261118-outline-reverse",
+    "war96-b1-review-20261118-outline-top",
+    "war96-b1-review-20261118-summary",
+    "war96-b1-review-20261118-limits"
+  ],
+  "images": [
+    {
+      "nodeId": "war96-b1-review-20261118-rgb-main",
+      "filename": "main.png",
+      "kind": "rgb",
+      "sourceSha256": "2acefbffe0d9aee5473eb6ba3a341a03122cf34f7401534210f5126991183a75",
+      "previewSha256": "e03ae128251e9b87563cbde66d85d30e360c6e284d3f7e7cce948ff780633308",
+      "bytes": 80373
+    },
+    {
+      "nodeId": "war96-b1-review-20261118-rgb-reverse",
+      "filename": "reverse.png",
+      "kind": "rgb",
+      "sourceSha256": "816f7aad2ccd8be71b1108921f675246994a2610d8611f5672dfd1f012a60924",
+      "previewSha256": "6876a351afdc40b28d17ed3910e8e30b431ff154b81bf6be375eb0375ce9e6d2",
+      "bytes": 75562
+    },
+    {
+      "nodeId": "war96-b1-review-20261118-rgb-top",
+      "filename": "top.png",
+      "kind": "rgb",
+      "sourceSha256": "a6193dbf9d1f85c923703ab8d42049c6b26e52b54a1f97d4b2a6682d1638838d",
+      "previewSha256": "562b4560d3569bbb2b0940c9d2a473676fb0b177ae50c2931cf932c38e506eca",
+      "bytes": 60232
+    },
+    {
+      "nodeId": "war96-b1-review-20261118-semantic_color_mask-main",
+      "filename": "main-mask.png",
+      "kind": "semantic_color_mask",
+      "sourceSha256": "c2051f839788d36c3e11bc73612d18bdf635fbcc3882f2bbb0306f7baa235c29",
+      "previewSha256": "d6f3cc03165bf060cc0f623dcc4a7d73e8d66866f4d44c475177403825e76ff6",
+      "bytes": 9419
+    },
+    {
+      "nodeId": "war96-b1-review-20261118-semantic_color_mask-reverse",
+      "filename": "reverse-mask.png",
+      "kind": "semantic_color_mask",
+      "sourceSha256": "ca51df09f581aaacf16c27cb848bee35d2a4b3fd001ad41ebb6bf07c0ded8716",
+      "previewSha256": "069fffa242bd1ac0ddd370ec9b143c16fe831c72b149254f960016876b20661f",
+      "bytes": 8342
+    },
+    {
+      "nodeId": "war96-b1-review-20261118-semantic_color_mask-top",
+      "filename": "top-mask.png",
+      "kind": "semantic_color_mask",
+      "sourceSha256": "eb5d7fabef4a5348c26583a7d7862c0ad1b017f06f668589d92c2271bf0284ef",
+      "previewSha256": "bb5a03016dc673ecb608d348559a9a3e7cdbda7fe8fd3ccaabd60c968447c150",
+      "bytes": 5260
+    },
+    {
+      "nodeId": "war96-b1-review-20261118-outline-main",
+      "filename": "main-outline.png",
+      "kind": "outline",
+      "sourceSha256": "3873eaac4cc73062f6cda8933e2d51a14413010884e7d164af914f8d32f47e41",
+      "previewSha256": "5e855fc6b921e809d17b54a9c367b62d3c46b76ec4d25324fb3466ee9063061b",
+      "bytes": 14334
+    },
+    {
+      "nodeId": "war96-b1-review-20261118-outline-reverse",
+      "filename": "reverse-outline.png",
+      "kind": "outline",
+      "sourceSha256": "58536b825b950c8af30b337854a1cf54f230ade42f3937c5508ff36f1df4f706",
+      "previewSha256": "2fb8288343a256f8cd606e6151db1b48be45330b11f1a78b6fd6acebf6764441",
+      "bytes": 12076
+    },
+    {
+      "nodeId": "war96-b1-review-20261118-outline-top",
+      "filename": "top-outline.png",
+      "kind": "outline",
+      "sourceSha256": "6080f6d260b88b55b718296feeaf0949b4a144096510ec79f171cbc596ca2581",
+      "previewSha256": "3195569216ecf3a3e9363a1f55c78bb4720b747123a07c2cfe7eb22fa9a3bb5f",
+      "bytes": 8331
+    }
+  ],
+  "sceneBlendSha256": "4f1379486f678a5017a11ef0ca029f37ae6285f340a4830e14a575e626f72aa3",
+  "summaryNodeId": "war96-b1-review-20261118-summary",
+  "limitsNodeId": "war96-b1-review-20261118-limits",
+  "viewport": {
+    "x": -1400,
+    "y": -15,
+    "k": 0.55
+  },
+  "browserDisplayIndependentlyPixelVerified": false,
+  "notes": [
+    "Canvas Agent successfully accepted new native image and text node operations.",
+    "API get_state compacts image content; image bytes not independently recovered from UI.",
+    "Original .blend/PNGs are Eric-local; JPEG previews are stored in canvas nodes.",
+    "No formal approval, no generator or H3/ComfyUI calls, no mutation of existing nodes."
+  ]
+}

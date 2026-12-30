@@ -1,0 +1,37 @@
+{
+  "status": "X2_NATIVE_QWEN_RESULT_PUBLISHED",
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "beforeNodes": 37,
+  "afterNodes": 41,
+  "oldNodesPreserved": true,
+  "oldConnectionsPreserved": true,
+  "imageNodes": [
+    {
+      "id": "war96-x2-result-20261119-output",
+      "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/controlled-x2/native_run_01/output-00.png",
+      "pngSha256": "f1d7904f099b0d711d27d8c8566f04a61841a8e3bec07921c37e29087267e5f5",
+      "previewJpegSha256": "b3edafd5034a0f07249124414659b62bff4e208e3e34cc91dc6f0d95bf2b2229"
+    },
+    {
+      "id": "war96-x2-result-20261119-comparison",
+      "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/controlled-x2/comparison-a1-x2.png",
+      "pngSha256": "c84071c28c4283fd2dfcaa88ffc5d9023f18566a94b43350dc87b1d7dcc2619a",
+      "previewJpegSha256": "5645dcb13cc5108728ba4e6cda07fe4e09e272d0c3b51a92d6babf8558126dc9"
+    }
+  ],
+  "newNodeIds": [
+    "war96-x2-result-20261119-output",
+    "war96-x2-result-20261119-comparison",
+    "war96-x2-result-20261119-summary",
+    "war96-x2-result-20261119-method"
+  ],
+  "viewport": {
+    "x": -5150,
+    "y": -15,
+    "k": 0.42
+  },
+  "browserPixelReadbackVerified": false,
+  "userVisualApproval": false,
+  "resultSha256": "f1d7904f099b0d711d27d8c8566f04a61841a8e3bec07921c37e29087267e5f5",
+  "statusBoundary": "One Qwen image generated, visible relations checked; no validated 3D reconstruction or user director approval"
+}

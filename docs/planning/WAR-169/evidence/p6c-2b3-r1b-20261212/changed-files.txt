@@ -1,0 +1,8 @@
+M	comfyui-gateway/src/local-workflow-runtime.d.ts
+M	packages/server/src/models/real-local-workflows.ts
+M	packages/server/src/models/strata-lease-protocol.ts
+M	packages/server/src/models/strata-lifecycle.ts
+A	packages/server/src/models/strata-real-io.test.ts
+A	packages/server/src/models/strata-real-io.ts
+A	packages/server/src/models/strata-runtime-contract.ts
+M	packages/server/src/models/tela-lifecycle.ts

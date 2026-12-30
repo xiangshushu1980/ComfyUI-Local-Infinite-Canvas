@@ -1,0 +1,15 @@
+{
+  "status": "PASS_CANVAS_API",
+  "before": 59,
+  "after": 61,
+  "newNodeIds": [
+    "war96-008-da3-depth",
+    "war96-008-da3-confidence"
+  ],
+  "oldNodesPreserved": true,
+  "oldConnectionsPreserved": true,
+  "glbSha": "f816123897de0d481c6fe8e4d323b2d9b7d0c2a654d8f09e2e8e91272404aef7",
+  "browserPixelVerified": false,
+  "finishedAtUtc": "2026-11-19T08:32:46.986133+00:00",
+  "durationMs": 90
+}

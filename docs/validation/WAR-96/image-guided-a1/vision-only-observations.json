@@ -1,0 +1,155 @@
+{
+  "method": "single_image_visual_only",
+  "objects": [
+    {
+      "id": "door",
+      "category": "door",
+      "observed": "yes",
+      "confidence": "high",
+      "screen_region": "right",
+      "visible_evidence": "一扇浅灰色、带深色把手的关闭门，位于桌子右侧。",
+      "likely_support": "unknown",
+      "estimated_size_m": [0.85, 0.05, 2.05],
+      "size_basis": "door_anchor_assumption"
+    },
+    {
+      "id": "table",
+      "category": "table",
+      "observed": "yes",
+      "confidence": "high",
+      "screen_region": "center-left",
+      "visible_evidence": "浅木色长方形桌面，下面有深色桌腿，靠近后方墙面。",
+      "likely_support": "floor",
+      "estimated_size_m": [1.8, 0.65, 0.75],
+      "size_basis": "observed_ratio"
+    },
+    {
+      "id": "chair",
+      "category": "chair",
+      "observed": "yes",
+      "confidence": "high",
+      "screen_region": "lower-center",
+      "visible_evidence": "桌前有一把黑色椅子，可见靠背、座面和细腿。",
+      "likely_support": "floor",
+      "estimated_size_m": [0.5, 0.5, 0.85],
+      "size_basis": "observed_ratio"
+    },
+    {
+      "id": "cabinet",
+      "category": "cabinet",
+      "observed": "yes",
+      "confidence": "high",
+      "screen_region": "lower-left",
+      "visible_evidence": "画面左下有浅木色柜体，顶部为平面，正面可见柜门和深色把手。",
+      "likely_support": "floor",
+      "estimated_size_m": null,
+      "size_basis": "none"
+    },
+    {
+      "id": "shelf",
+      "category": "shelf",
+      "observed": "yes",
+      "confidence": "high",
+      "screen_region": "left",
+      "visible_evidence": "画面最左侧有多层浅色搁板，放有若干深浅色物品。",
+      "likely_support": "unknown",
+      "estimated_size_m": null,
+      "size_basis": "none"
+    },
+    {
+      "id": "documents",
+      "category": "documents",
+      "observed": "yes",
+      "confidence": "high",
+      "screen_region": "center",
+      "visible_evidence": "桌面左侧可见几叠白色纸张或薄文件。",
+      "likely_support": "table",
+      "estimated_size_m": null,
+      "size_basis": "none"
+    },
+    {
+      "id": "blue_folder",
+      "category": "folder",
+      "observed": "yes",
+      "confidence": "medium",
+      "screen_region": "center",
+      "visible_evidence": "桌面中间偏右有一件扁平的蓝色长方形物品，外观像文件夹。",
+      "likely_support": "table",
+      "estimated_size_m": null,
+      "size_basis": "none"
+    }
+  ],
+  "spatial_relations": [
+    {
+      "a": "door",
+      "relation": "right_of",
+      "b": "table",
+      "evidence": "门出现在桌子的画面右侧。"
+    },
+    {
+      "a": "table",
+      "relation": "in_front_of",
+      "b": "chair",
+      "evidence": "椅子位于桌子前方，部分伸入桌下。"
+    },
+    {
+      "a": "chair",
+      "relation": "left_of",
+      "b": "door",
+      "evidence": "椅子位于门的画面左侧。"
+    },
+    {
+      "a": "documents",
+      "relation": "on",
+      "b": "table",
+      "evidence": "白色纸张放在桌面上。"
+    },
+    {
+      "a": "blue_folder",
+      "relation": "on",
+      "b": "table",
+      "evidence": "蓝色扁平物品放在桌面上。"
+    },
+    {
+      "a": "cabinet",
+      "relation": "left_of",
+      "b": "table",
+      "evidence": "柜体出现在桌子的画面左侧。"
+    },
+    {
+      "a": "cabinet",
+      "relation": "near",
+      "b": "shelf",
+      "evidence": "柜体和搁板都位于画面左侧且彼此接近。"
+    },
+    {
+      "a": "table",
+      "relation": "against_wall",
+      "b": "unknown",
+      "evidence": "桌子靠近后方墙面，但画面不能确认是否实际接触墙面。"
+    }
+  ],
+  "visible_wall_openings": {
+    "door_count_visible": 1,
+    "door_wall_relative_to_desk": "same_visible_wall",
+    "evidence": "桌子和门前方可见同一片后墙；门位于该墙面右侧，墙角线索显示右侧侧墙向前延伸。",
+    "absolute_cardinal_orientation": "image_unknown"
+  },
+  "scale_anchor": {
+    "assumed_door_clear_height_m": 2.05,
+    "certainty": "inferred_not_observed",
+    "metric_confidence": "low"
+  },
+  "candidate_room_size_m": null,
+  "uncertainties": [
+    "门、桌椅和房间的精确尺寸无法由单张图确定。",
+    "房间的隐藏面、完整平面形状和实际深度不可见。",
+    "蓝色物品看起来像文件夹，但无法确认其用途。",
+    "左侧搁板的安装或支撑方式不可见。",
+    "桌子似乎靠近后墙，但是否与墙接触无法确认。",
+    "无法从图中辨认钥匙；桌面附近的小深色物品身份不确定。",
+    "无法从单张图推断任何实际罗盘方向。"
+  ],
+  "warning": "Any room dimensions and object metric positions are proposals, not measured facts.",
+  "overall_notes": "图中可见一间浅色墙面、灰色地面的房间。桌子靠后方墙面摆放，椅子在桌前；门在桌子画面右侧。没有足够证据推断罗盘方向或精确尺度。"
+}

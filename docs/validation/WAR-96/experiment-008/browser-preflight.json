@@ -1,0 +1,272 @@
+{
+  "url": "http://127.0.0.1:3000/canvas/kz7jb8pTLE4SlC6s3cMh4?mode=recent",
+  "title": "无界工作台",
+  "body": "画布\n资产\n自由卡片\n提示词库\n画布元素\n选择\n全部\n画布暂无节点\n无限画布 1\nCodex 未连接\n新手引导\n显存 0.8/24.0G\n·\n内存 3.3/52.9G\n中\n切换到浅色主题\nv0.24.3\nAgent\n100%\n连接本地 Agent\n按使用场景选择一种连接方式。\n方式一：在 Codex 中使用插件\n在 Codex app 安装 Infinite Canvas 插件后，通过插件启动画布，插件会自动启动本地 Agent 并带上连接信息。\nCodex 插件提醒\n只有安装 Codex 插件或手动添加 MCP 后，工具列表才会进入 Codex 上下文并增加 token 消耗；仅运行 npx -y @basketikun/canvas-agent@latest 启动本地 Agent 不会安装 MCP。\n移除插件\ncodex plugin remove infinite-canvas\n移除手动 MCP\ncodex mcp remove infinite-canvas\n方式二：直接运行 Agent\n不使用 Codex 插件时，在终端运行下面命令，再回到网页里连接或手动填入 Local URL 和 Connect token。\nnpx -y @basketikun/canvas-agent@latest\n网页连接\n未连接\n默认自动读取 Local URL 和 Connect token，失败时再手动填写。\n连接\n本地地址\nLocal URL\n连接 Token\nConnect token",
+  "buttons": [
+    {
+      "text": "画布",
+      "title": "",
+      "aria": null
+    },
+    {
+      "text": "资产",
+      "title": "",
+      "aria": null
+    },
+    {
+      "text": "自由卡片",
+      "title": "",
+      "aria": null
+    },
+    {
+      "text": "提示词库",
+      "title": "",
+      "aria": null
+    },
+    {
+      "text": "选择",
+      "title": "",
+      "aria": null
+    },
+    {
+      "text": "",
+      "title": "切换为缩略图",
+      "aria": "切换为缩略图"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": null
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "调整左侧面板宽度"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "收起面板"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "打开画布菜单"
+    },
+    {
+      "text": "无限画布 1",
+      "title": "双击标题修改画布名称，或点击铅笔按钮",
+      "aria": null
+    },
+    {
+      "text": "",
+      "title": "修改画布名称",
+      "aria": "修改画布名称"
+    },
+    {
+      "text": "Codex 未连接",
+      "title": "打开本地 Codex 面板",
+      "aria": null
+    },
+    {
+      "text": "新手引导",
+      "title": "新手引导",
+      "aria": null
+    },
+    {
+      "text": "显存 0.8/24.0G\n·\n内存 3.3/52.9G",
+      "title": "查看显存、内存与 ComfyUI 状态",
+      "aria": null
+    },
+    {
+      "text": "",
+      "title": "节点插件",
+      "aria": "节点插件"
+    },
+    {
+      "text": "",
+      "title": "配置",
+      "aria": "配置"
+    },
+    {
+      "text": "中",
+      "title": "",
+      "aria": "切换到 English"
+    },
+    {
+      "text": "切换到浅色主题",
+      "title": "切换到浅色主题",
+      "aria": "切换到浅色主题"
+    },
+    {
+      "text": "v0.24.3",
+      "title": "查看版本更新",
+      "aria": null
+    },
+    {
+      "text": "",
+      "title": "快捷键",
+      "aria": "快捷键"
+    },
+    {
+      "text": "Agent",
+      "title": "",
+      "aria": null
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "选择"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "撤销"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "重做"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "居中聚焦"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "文本"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "图片"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "PoseAtlas 参考图库"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "视频"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "音频"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "自由卡片"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "组"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "扩展节点"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "上传资产"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "画布外观"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "清空画布"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "打开小地图"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "重置视图"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "快捷键"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "调整右侧面板宽度"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "连接设置，当前未连接"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "对话"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "历史"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "技能"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "MCP"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "日志"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "新对话"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": "收起 Agent 面板"
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": null
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": null
+    },
+    {
+      "text": "",
+      "title": "",
+      "aria": null
+    },
+    {
+      "text": "连接",
+      "title": "",
+      "aria": null
+    }
+  ]
+}

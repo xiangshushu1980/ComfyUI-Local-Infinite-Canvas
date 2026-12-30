@@ -1,0 +1,28 @@
+{
+  "status": "MEASURED",
+  "source": "/mnt/i/BlenderAssets/Incoming/WAR116-camera-p0-20261122/p8-dolly-viewport-20261122/studio11_dolly_141f_camera.json",
+  "frames": 141,
+  "fps": 24,
+  "duration_seconds": 5.8333,
+  "path_length_m": 0.6882,
+  "start_end_distance_m": 0.6882,
+  "mean_speed_m_s": 0.118,
+  "peak_speed_m_s": 0.1769,
+  "distance_to_target_first_m": 2.6365,
+  "distance_to_target_last_m": 1.95,
+  "target_distance_change_fraction": 0.2604,
+  "camera_fov_deg": 78.58,
+  "criteria": {
+    "moves_at_all": true,
+    "clear_forward_push_distance_ratio": false,
+    "minimum_forward_speed_heuristic": false,
+    "no_frame_jump_heuristic": true,
+    "consistent_motion_direction": true
+  },
+  "assessment": "MOTION_EXISTS_BUT_VISUAL_SALIENCE_NOT_PROVEN",
+  "limitations": [
+    "No rendered image or viewport screenshot comparison",
+    "No real 3DGS mesh collision or occlusion check",
+    "Heuristic thresholds only, can be tuned by user feedback"
+  ]
+}

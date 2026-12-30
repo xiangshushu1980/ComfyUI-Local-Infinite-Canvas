@@ -1,0 +1,35 @@
+{
+  "status": "CPU_REFERENCE_IMAGES",
+  "source": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/consistency-x1/run3_cpu_fused_r2/reference-layout.json",
+  "source_sha256": "688183bb42361f3ed26a031f41c0b8a7a9c32e9eaf9651f01ba4070f4921b7aa",
+  "perspective_source_sha256": "189664ac13e28ef904a35de6126cf8f0d9cb8db016888f80e2b2a220c17f0ea7",
+  "room_dimensions_assumed_m": [
+    5,
+    4,
+    2.8
+  ],
+  "axes": "X east Y north Z up",
+  "model_input_order": [
+    "perspective-control.png",
+    "topdown-control.png"
+  ],
+  "caveat": "X1 script-fused estimated 3D boxes; references convey approximate layout only, not measured geometry or artistic appearance",
+  "files": {
+    "topdown-annotated-review.png": {
+      "sha256": "20b9b8619a7b94cabe9f7bcad209de4d9e0ab06ebf47eb09cec129ae569282fa",
+      "bytes": 15878
+    },
+    "perspective-annotated-review.png": {
+      "sha256": "b6f778f261b26be5ed1e6ac312a7c3c19d62a2cd655d3d5c7f80b5f7e4ec8587",
+      "bytes": 10159
+    },
+    "perspective-control.png": {
+      "sha256": "842a925d2b5d2797db6afdab5431db0c0954b8c9fb2945dbde94f9652ac919ea",
+      "bytes": 4857
+    },
+    "topdown-control.png": {
+      "sha256": "c7581d0423c3794abe947835528f4a0cf998446480c810e8aa3bda9cd5dc47d8",
+      "bytes": 3028
+    }
+  }
+}

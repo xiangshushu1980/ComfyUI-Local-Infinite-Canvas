@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "target": {
+    "projectId": "agT7vpK6byyrnTd4jI1ps",
+    "clientId": "1MPawSVxMGULy4utUnwhA"
+  },
+  "before": 32,
+  "after": 33,
+  "added": [
+    "war116-p7-video-follow"
+  ],
+  "paths": [
+    "/mnt/i/BlenderAssets/Incoming/WAR116-camera-p0-20261122/p7-full-video-20261122/follow/follow_reframed_canvas.mp4"
+  ]
+}

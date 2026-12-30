@@ -1,0 +1,176 @@
+{
+  "blend_sha256": "7d6d00a9451c62e7657584dcfc2877cbea844a2fc355fd1f3b2be9a5e311b33b",
+  "blender_version": "5.2.3 LTS",
+  "compiled_ids": [
+    "blue_folder",
+    "key_K",
+    "north_table",
+    "paper_stack"
+  ],
+  "compiled_sha256": "f9ce8cf9cb074098056736a4e7f166a94217454749d7c9f27fe7720f5815d748",
+  "images": [
+    {
+      "bytes": 15899,
+      "file": "main.png",
+      "sha256": "18b234574a1b30218a8d4b29a7854d2d426c9984fb20df2aa409d999ccefb409",
+      "type": "rgb",
+      "view": "main"
+    },
+    {
+      "bytes": 4842,
+      "file": "reverse.png",
+      "sha256": "6de66612f72e5faa8bfb966e9973805ad3d6e2cb451a51cdac9dfa3bb306c269",
+      "type": "rgb",
+      "view": "reverse"
+    },
+    {
+      "bytes": 62611,
+      "file": "top.png",
+      "sha256": "2435676675aae820c70eccf51cebedfe5a853567ed7f4d7dd4779d8bd69cd8d5",
+      "type": "rgb",
+      "view": "top"
+    },
+    {
+      "bytes": 134710,
+      "file": "main-mask.png",
+      "sha256": "c6dbec0b8fdcf70c586e9afc9afa3e29b52e4d3e9a3a7823b8d17d53626c2d24",
+      "type": "semantic_color_mask",
+      "view": "main"
+    },
+    {
+      "bytes": 152127,
+      "file": "reverse-mask.png",
+      "sha256": "1890e4a845e3bcfd879b04290d19d932b20162740666e1dc1cb9208d0bddda5e",
+      "type": "semantic_color_mask",
+      "view": "reverse"
+    },
+    {
+      "bytes": 144694,
+      "file": "top-mask.png",
+      "sha256": "7c7e6f01eb7e9980fe709c54a76c2a608b50c21c8e326acc146af55c00978253",
+      "type": "semantic_color_mask",
+      "view": "top"
+    }
+  ],
+  "limits": [
+    "Procedural proxy manifest is not 3D production ready manifest",
+    "Real mesh support uses explicit analytical checks, not full production geometry_checks.py",
+    "Semantic masks use emission color, not pixel-exact object-index pass",
+    "No human visual review or photographed image proposal",
+    "No candidate change diff performed"
+  ],
+  "mesh_objects": [
+    "blue_folder",
+    "east_door",
+    "key_K",
+    "north_table",
+    "paper_stack",
+    "room_shell:east",
+    "room_shell:floor",
+    "room_shell:north",
+    "room_shell:south",
+    "room_shell:west"
+  ],
+  "numeric": {
+    "bounds": {
+      "blue_folder": [
+        [
+          -0.03,
+          1.14,
+          0.75
+        ],
+        [
+          0.39,
+          1.44,
+          0.775
+        ]
+      ],
+      "key_K": [
+        [
+          0.44,
+          1.474,
+          0.75
+        ],
+        [
+          0.7,
+          1.566,
+          0.768
+        ]
+      ],
+      "north_table": [
+        [
+          -1.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.8,
+          0.75
+        ]
+      ],
+      "paper_stack": [
+        [
+          -0.7,
+          1.21,
+          0.75
+        ],
+        [
+          -0.356,
+          1.454,
+          0.783
+        ]
+      ]
+    },
+    "checks": {
+      "blue_folder_tabletop_contact": {
+        "gap_m": 0.0,
+        "inside_tabletop_xy": true,
+        "passed": true
+      },
+      "compiled_transforms": {
+        "passed": true
+      },
+      "east_opening_width": {
+        "passed": true,
+        "width_m": 0.9
+      },
+      "key_K_tabletop_contact": {
+        "gap_m": 0.0,
+        "inside_tabletop_xy": true,
+        "passed": true
+      },
+      "no_characters": {
+        "passed": true
+      },
+      "paper_stack_tabletop_contact": {
+        "gap_m": 0.0,
+        "inside_tabletop_xy": true,
+        "passed": true
+      },
+      "table_floor": {
+        "gap_m": 0.0,
+        "passed": true
+      },
+      "table_lane_clearance": {
+        "passed": true,
+        "y_gap_m": 0.1
+      }
+    }
+  },
+  "proposal_sha256": "c9fc07d58676b21cde3910dcb2bc510cbd607ff8a51de64ac5333587b5e8853f",
+  "render": {
+    "device": "CPU",
+    "engine": "CYCLES",
+    "resolution": [
+      640,
+      400
+    ],
+    "samples_mask": 1,
+    "samples_rgb": 5
+  },
+  "reopen_same_mcp_session": true,
+  "reopen_separate_process": false,
+  "scene_id": "D-missed-key-static",
+  "status": "BUILT_RENDERED_REOPENED"
+}

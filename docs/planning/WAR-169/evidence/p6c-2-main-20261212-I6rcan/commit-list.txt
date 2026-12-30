@@ -1,0 +1,11 @@
+7530039 fix(resource): settle proven unsent intents and guard Tela readiness
+edb62a1 fix(strata): preserve offline temp evidence and fence candidate cutover
+7adab9e fix(tela): bind launches and cleanup to owned service invocation
+370f2b1 fix(resources): settle proven unsent acquisition and prompt intents
+39308f7 fix(resources): enforce lease expiry and reconcile absent released leases
+647b2d5 feat(resources): preserve socket-activated PI and archive stopped Strata epochs
+d981db4 feat(resources): bind activated Strata adapters to a shared runtime contract
+8eca240 feat(resources): fence Strata loads before acknowledged FIFO handoff
+89581cf feat(resources): guard graphics compute with verified GPU service identity
+a8721ed feat(resources): integrate Strata lifecycle with durable lease protocol
+bf62057 feat(resources): add shared Strata lease identity and recovery protocol

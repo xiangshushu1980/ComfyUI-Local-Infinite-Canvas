@@ -1,0 +1,60 @@
+{
+  "tasks": [
+    {
+      "key": "T0",
+      "status": "succeeded",
+      "budget": {
+        "maxAttempts": 2,
+        "usedAttempts": 1,
+        "remainingAttempts": 1,
+        "maxStepsPerAttempt": 24
+      }
+    },
+    {
+      "key": "T1-1",
+      "status": "succeeded",
+      "budget": {
+        "maxAttempts": 2,
+        "usedAttempts": 1,
+        "remainingAttempts": 1,
+        "maxStepsPerAttempt": 24
+      }
+    },
+    {
+      "key": "T2",
+      "status": "succeeded",
+      "budget": {
+        "maxAttempts": 2,
+        "usedAttempts": 1,
+        "remainingAttempts": 1,
+        "maxStepsPerAttempt": 24
+      }
+    },
+    {
+      "key": "T4",
+      "status": "active",
+      "budget": {
+        "maxAttempts": 2,
+        "usedAttempts": 2,
+        "remainingAttempts": 0,
+        "maxStepsPerAttempt": 24
+      }
+    }
+  ],
+  "run": {
+    "status": "running",
+    "activity": "正在分析工具返回",
+    "runId": "a3da8c26-9d6a-47d6-be2b-78c63d156410",
+    "stageBudget": {
+      "maxSteps": 24,
+      "started": 14,
+      "completed": 13,
+      "batches": 6,
+      "knownInputTokens": 113401,
+      "knownOutputTokens": 2394,
+      "unknownUsageSteps": 0
+    }
+  },
+  "fault": null,
+  "elapsedMs": 336378
+}

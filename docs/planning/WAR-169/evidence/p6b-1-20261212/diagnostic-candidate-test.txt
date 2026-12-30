@@ -1,0 +1,14 @@
++test("WAR174 I9-R1a validation diagnostics contain structural fields not SDK values",async()=>{
++ const {safeValidationDiagnostic}=await import("./director-text.js");
++ const d=safeValidationDiagnostic({name:"AI_TypeValidationError",value:"secret payload",message:"secret error",context:{field:"response.output[2].type",entityName:"stage_submit",entityId:"secret id"},cause:{issues:[{path:["output",2,"type"],code:"invalid_type",message:"secret"},{path:["secret_key"],code:"custom"}]}});
++ assert.deepEqual(d,{field:"response.output.2.type",tool:"stage_submit",issues:[{path:"output.2.type",code:"invalid_type"},{path:"?",code:"custom"}]});
++ assert.ok(!JSON.stringify(d).includes("secret"));
++ const {TypeValidationError}=await import("ai");
++ const {z}=await import("zod");
++ const parsed=z.object({output:z.array(z.object({type:z.string()}))}).safeParse({output:[{type:123}]});
++ assert.equal(parsed.success,false);
++ if(parsed.success)throw Error("expected validation failure");
++ const actual=new TypeValidationError({value:{output:[{type:123}],secret:"never-persist"},cause:parsed.error,context:{field:"response.output[0].type",entityName:"stage_submit"}});
++ assert.deepEqual(safeValidationDiagnostic(actual),{field:"response.output.0.type",tool:"stage_submit",issues:[{path:"output.0.type",code:"invalid_type"}]});
++ assert.equal(safeValidationDiagnostic(new Error("secret")),undefined);
++});

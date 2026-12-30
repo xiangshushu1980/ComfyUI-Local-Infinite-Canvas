@@ -1,0 +1,123 @@
+{
+  "status": "FOUND",
+  "stale_sources": 0,
+  "generation": 1,
+  "generation_time": 1795601935.701824,
+  "scope": [
+    "docs"
+  ],
+  "coverage": [
+    "docs"
+  ],
+  "limit": 5,
+  "page": 0,
+  "offset": 0,
+  "total": 19,
+  "has_more": true,
+  "next_offset": 5,
+  "source_offset": 0,
+  "results": [
+    {
+      "doc_id": "1cf445453fbcf5bb",
+      "sha256": "1cf445453fbcf5bb17f1bc1febe462f6a10eb7b0acd5e2bc47144add8755b1b2",
+      "sources": [
+        {
+          "source_id": "8940c9d090af8161fb9f5c3b",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/planning/WAR-151/I2b-local-motion-mcp-20261125.md",
+          "line": 1
+        }
+      ],
+      "source_count": 1,
+      "line": 1,
+      "snippet": "# WAR-151 · I2b CPU局部路径参数化与 MCP 适配（2026-11-25）",
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "2a563de56cc2f02c",
+      "sha256": "2a563de56cc2f02ce87863ad3e138e140ae1ca333bf9d45f7084159f398a146f",
+      "sources": [
+        {
+          "source_id": "d45e46cba5c3fcafdb9cd5c8",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-151/I3-revision-live/README.md",
+          "line": 1
+        }
+      ],
+      "source_count": 1,
+      "line": 1,
+      "snippet": "# WAR-151 I3 · R1 实时 Blender 视口验收",
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "4934cf5aad889b3f",
+      "sha256": "4934cf5aad889b3fa40ebdf699460498cae8f51a0d796dd332a6c48a1513ca7e",
+      "sources": [
+        {
+          "source_id": "5bd19dba074a7f366235df9d",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/planning/WAR-151/I4-tool-skill-handoff-20261125.md",
+          "line": 1
+        },
+        {
+          "source_id": "5bd19dba074a7f366235df9d",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/planning/WAR-151/I4-tool-skill-handoff-20261125.md",
+          "line": 20
+        },
+        {
+          "source_id": "5bd19dba074a7f366235df9d",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/planning/WAR-151/I4-tool-skill-handoff-20261125.md",
+          "line": 25
+        }
+      ],
+      "source_count": 3,
+      "line": 1,
+      "snippet": "# WAR-151 I4 工具与 Skill 收敛及移交（审阅候选，2026-11-25）",
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "4a6158f348382bdd",
+      "sha256": "4a6158f348382bdd6d716bf35448f9d834f505b398ca5cf3943f68141d0cb4a3",
+      "sources": [
+        {
+          "source_id": "486a250b00a9e0011bddd601",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/R2b-cpu-semantic-retrieval-20261125.md",
+          "line": 9
+        }
+      ],
+      "source_count": 1,
+      "line": 9,
+      "snippet": "关键增益Q8“怎样把空间研究已有能力交接给后续工具开发任务”改写“Agent 工具整合”目标未入Top10，向量第1（863c7edae46118ed/validation/WAR-126/WAR-151-integration-transfer-20261124.md 行1），融合第2。Q5镜头路径目标改写/向量均第5、融合第2。向量也在Q6/Q7/精确ID上排名低于改写，故不替代lex。完整逐题结果和候选见comparison.json，语义结果vector-results.json。暖向量与冷CLI不可直接用耗时比证明加速，改写生成时间未计。",
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "4c82adaedac52e56",
+      "sha256": "4c82adaedac52e5636ec89b3827ea94b33aaf535e2ad8127015df5fae1ff1ab2",
+      "sources": [
+        {
+          "source_id": "693fc5c09c7719c24239376e",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/planning/WAR-151/I3-initial-canvas-trial-20261125.md",
+          "line": 1
+        }
+      ],
+      "source_count": 1,
+      "line": 1,
+      "snippet": "# WAR-151 · I3 首轮真实 Canvas 导演创作验证（2026-11-25）",
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    }
+  ]
+}

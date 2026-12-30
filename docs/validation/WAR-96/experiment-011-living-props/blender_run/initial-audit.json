@@ -1,0 +1,117 @@
+{
+  "stage": {
+    "experimentNo": 11,
+    "stageId": "S4_blender_initial",
+    "status": "SUCCESS",
+    "startedAtUtc": "2026-11-19T13:58:46.003957+00:00",
+    "endedAtUtc": "2026-11-19T13:58:47.287287+00:00",
+    "wallDurationMs": 1283,
+    "blendSha256": "0969176f2bd967972ce556013fbba4e733a2fa73a2ffcfe890b464addf7bdb7a",
+    "sourceImageSha256": "1ac48c010c6924cc863b2ec87d97235767dac6d138c8b70d840e6c17fa0ff045",
+    "sourceGlbSha256": "7b0ee40c8b0be1b003656f6d2938f419426ed1ce3b797fb0d4c82cbde0f2e411",
+    "sourceProposalSha256": "024e139d605f6c3f590178c77b43f35b93be9952d576feea58724dc8d19f0d5c",
+    "da3MetricRegistration": false,
+    "views": {
+      "main": "47768bafc252cb3816e34e2137d6c6fcd869a9785e792a9a8ffa27e4b428b74b",
+      "top": "df06f70fc6d8ee6706761a9442d3e938aa74d27c807363e81bae230cc30b8543",
+      "reverse": "c002da154d6839e840d57a80f6106a8777932dd18278113a38d620d4266331e9",
+      "detail": "0f824cb03d85248fd4e21c05a3b1900121ad899d828fd5215a95ee9d3282e28f"
+    }
+  },
+  "propMatrices": {
+    "tv_remote": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -0.22
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -0.08
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.49
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "magazine": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -0.23
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -0.1
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.468
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "bowl": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.38
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.2
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.515
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "roomAssumedMeters": [
+    5.6,
+    4.65,
+    2.78
+  ],
+  "objectSourceKinds": {
+    "tv_remote": "O+A",
+    "magazine": "O+A",
+    "bowl": "O+A"
+  },
+  "actualImportedDa3Meshes": 1,
+  "pixelObservationFailures": [
+    "remote/magazine occlusion order reversed: image shows remote ON magazine, prompt asked remote partly UNDER"
+  ],
+  "worldMatrixSignatureForAllNodes": "024e139d605f6c3f590178c77b43f35b93be9952d576feea58724dc8d19f0d5c",
+  "metricRecoveryClaim": false
+}

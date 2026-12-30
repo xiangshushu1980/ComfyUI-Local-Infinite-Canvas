@@ -1,0 +1,34 @@
+{
+  "status": "PASS_API_AWAITING_USER_INPUT_REVIEW",
+  "oldNodeCount": 61,
+  "newNodeCount": 63,
+  "addedNodeIds": [
+    "war96-008-lc1-c-anchor-layout",
+    "war96-008-lc1-d-view-scaffold"
+  ],
+  "newEdges": 3,
+  "oldNodesPreserved": true,
+  "oldConnectionsPreserved": true,
+  "browserPixelVerified": false,
+  "qwenRuns": 0,
+  "referenceImages": [
+    {
+      "path": "layout-control-lc1-v2/C-anchor-only-topdown.png",
+      "sha256": "91293a4b36a6dc49cef7831a3d63fbc5db6a2fa8e3cb2200113eae5673f0797f",
+      "bytes": 22387,
+      "width": 1024,
+      "height": 576
+    },
+    {
+      "path": "layout-control-lc1-v2/D-minimal-view-scaffold.png",
+      "sha256": "b9bb4c823d022873796733e9ab30f94984d67ce6353d6bf9f0b07368ca78d043",
+      "bytes": 18191,
+      "width": 1024,
+      "height": 576
+    }
+  ],
+  "startedAtUtc": "2026-11-19T09:45:49.522617+00:00",
+  "endedAtUtc": "2026-11-19T09:45:49.640153+00:00",
+  "publicationWallDurationMs": 118,
+  "registrySha256": "1caa84a1e131ac22d1e8401ba63f0f4ae266bf7d78d142d59747e555b3013be9"
+}

@@ -1,0 +1,5 @@
+{
+  "decision": "fail",
+  "reason": "Table shifted left and wall shadow removed, but chairs not clearly opposed; moved chair back intersects door and extends beyond fully opaque mask. No compositing; keep raw output as negative control.",
+  "output_sha256": "5ab591bb0ef3ba77ebc809096bb6c479cbab47c9ad38067f5e01b0c9a2d71fdd"
+}

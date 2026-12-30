@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "T0": "407be99f75fc18ece5e61defd6da9c31a928465a85b7c2d0c121230fdb8da4b4",
+    "T1": "7d62dd3484ef65aa863cc781f00d3ff64c3979b0bd2f57bfd9c40a6306b4aa7b",
+    "T2": "235a808a9ddfa97848240870f2c2e5f5a273402c22cff672e5f682c7eac1dfe5",
+    "T4": "5fa31ed4ac407420329dace136da53add37ccf6e9e2dcd41f836964f3ab656b4"
+  },
+  "baseConfigs": {
+    "T0": "1dc2e2238dc755a6b9022c7eb5e851a39551f0633e33731651ed78bfc0c255a8",
+    "T1": "b5377863aac9a05b3c5f38568ba1259a8eb8207955f7bf28ba82f43d2c2408eb",
+    "T2": "9875c9983125b943bfbd265762656e516840b29b2eafd40f82426d492fbe2f1f",
+    "T4": "f4e38ab1d93904a59f4a1222fcab8bc80d4eb71d4210a6aa456f44cb419bdfc2"
+  },
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "sourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+  "sourceLength": 245,
+  "work": "/tmp/war174-i5-real-yZNdWo"
+}

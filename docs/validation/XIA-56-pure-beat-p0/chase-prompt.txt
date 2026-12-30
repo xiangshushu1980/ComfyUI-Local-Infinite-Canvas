@@ -1,0 +1,23 @@
+subject_definitions:
+<Subject 1> is the woman in <Picture 1>, with short dark curly hair, a green cardigan, and a light-purple top.
+<Subject 2> is the man in <Picture 2>, with short dark hair, a navy overshirt, and a white T-shirt.
+
+summary:
+[reference generation] An eight-second daytime street scene follows <Subject 1> running ahead of <Subject 2>. After the distance between them initially grows, he accelerates and catches up. They slow side by side, then stop together when a brown dog runs out from the roadside and blocks their path. Their tension gives way to surprise.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her identity, short dark curly hair, green cardigan, and light-purple top remain consistent throughout.
+<Subject 2> (appears in [Shot 1]): fully_preserved - his identity, short dark hair, navy overshirt, and white T-shirt remain consistent throughout.
+
+detailed_description:
+The target video uses a realistic live-action style in natural daylight. One continuous tracking shot keeps the characters’ positions and movements clear throughout the eight-second sequence.
+
+[Shot 1] A wide moving shot looks along a street in daylight, with the roadside visible ahead. <Subject 1>, the woman with short dark curly hair, a green cardigan, and a light-purple top, runs forward in the foreground. <Subject 2>, the man with short dark hair, a navy overshirt, and a white T-shirt, runs in the same direction behind her. The camera tracks alongside and slightly ahead of them, keeping both in view. From 00:00.000 to 00:02.000, she pulls farther ahead as he struggles to close the growing gap; their footfalls are quick and uneven. From 00:02.000 to 00:04.000, he leans forward, accelerates, and catches up to her. Their strides align naturally as they draw level, and both begin to slow.
+
+From 00:04.000 to 00:05.500, they move side by side at a slower pace, breathing hard, with their attention still directed down the street. The camera eases its tracking speed with them and leaves space ahead in the frame. From 00:05.500 to 00:06.500, a brown dog suddenly runs out from the roadside into the space directly in front of them. Both react to the same movement, shorten their steps, and stop together before reaching the dog. From 00:06.500 to 00:08.000, the dog remains in their path while they look down toward it. Their initially tense expressions soften into surprise; they stay side by side as the shot ends. Their faces, hair, and clothing remain stable, and every change of speed and direction follows continuously from the previous movement. There is no dialogue.
+
+overall_soundscape:
+Daytime street ambience remains soft beneath running footsteps, clothing movement, and the two characters’ breath. Their footsteps slow and stop as the dog enters.
+
+non_diegetic_music:
+N/A

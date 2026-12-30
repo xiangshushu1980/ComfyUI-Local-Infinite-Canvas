@@ -1,0 +1,34 @@
+{
+  "startedUtc": "2026-11-22T10:53:53.928142+00:00",
+  "blender": "5.3.0",
+  "source": "I:\\BlenderAssets\\Incoming\\WAR116-camera-p0-20261122\\WAR116_Studio11_AutoCamOrbit75_141f.blend",
+  "status": "RENDER_PASS",
+  "frames": [
+    71,
+    80
+  ],
+  "samples": 32,
+  "output": "I:\\BlenderAssets\\Incoming\\WAR116-camera-p0-20261122\\cycles32-steady10-20261122",
+  "settings": {
+    "engine": "CYCLES",
+    "gpu": "GPU",
+    "computeDeviceType": "OPTIX",
+    "samples": 32,
+    "resolution": [
+      960,
+      540
+    ],
+    "frames": [
+      71,
+      80
+    ],
+    "denoise": true
+  },
+  "setupSeconds": 1.839,
+  "renderSeconds": 26.489,
+  "averageSecondsPerFrame": 2.6489,
+  "totalSeconds": 28.329,
+  "numFrames": 10,
+  "totalPngBytes": 6726049,
+  "finishedUtc": "2026-11-22T10:54:22.257486+00:00"
+}

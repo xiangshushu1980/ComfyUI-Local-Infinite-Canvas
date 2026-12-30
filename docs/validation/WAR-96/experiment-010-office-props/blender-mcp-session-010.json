@@ -1,0 +1,14 @@
+{
+  "task": "WAR-96-010",
+  "transport": "existing isolated Blender MCP pool",
+  "stage": "SUCCESS",
+  "errors": [],
+  "preflight": {
+    "isError": false,
+    "sample": "[TextContent(type='text', text=\"Scene 'Scene' | 1 camera, 1 light, 1 mesh | active Cube | selected Cube | mode OBJECT\\n\\nShowing 3 of 3 (name | type | location | size | hidden | children):\\nCube | mesh | at (0.0, 0.0, 0.0) | size 2.0x2.0x2.0\\nLight | light | at (4.08, 1.01, 5.9)\\nCamera | camera | at (7.36, -6.93, 4.96)\", annotations=None, meta=None)]"
+  },
+  "result": {
+    "isError": false,
+    "sample": "[TextContent(type='text', text='Code executed successfully: 21:25:27 | INFO: Data are loaded, start creating Blender stuff\\n21:25:27 | INFO: Blender create Mesh node 0\\n21:25:27 | INFO: glTF import finished in 0.10s\\nInfo: Saved as \"010_initial.blend\"\\n010_OFFICE_INITIAL 010_initial.blend 398b632f3183381e2dfe6b7cafb02873f503cb883ac7725399135a2495b431da 1005\\nInfo: Saved as \"010_smartphone_moved.blend\"\\n010_OFFICE_PHONE_MOVED 5a6150d43c3fb6b3fbfc6f1a57848816d0c800ff7d90dbf99b83ab34b95b430b 477\\n', annotations=None, meta=None)]"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "status": "FOUND",
+  "stale_sources": 0,
+  "generation": 1,
+  "generation_time": 1795601935.701824,
+  "scope": [
+    "docs"
+  ],
+  "coverage": [
+    "docs"
+  ],
+  "limit": 5,
+  "page": 0,
+  "offset": 0,
+  "total": 17,
+  "has_more": true,
+  "next_offset": 5,
+  "source_offset": 0,
+  "results": [
+    {
+      "doc_id": "0f5fc2131691abd2",
+      "sha256": "0f5fc2131691abd232b0f7c48d986590a75b37525fcc69f8b6152226d6116897",
+      "sources": [
+        {
+          "source_id": "cf9c56e5f46ac9e1334c47d4",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-153/R3-final-policy-20261125.md",
+          "line": 19
+        }
+      ],
+      "source_count": 1,
+      "line": 19,
+      "snippet": "- projects/canvas-lab/docs/knowledge-governance.md: e70a6912ca2faf082cd81a006ef5e54e25a7afe19df6498eaee0aff012fe02a2",
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "1b32af026df5bb7f",
+      "sha256": "1b32af026df5bb7f561ee5f5fe8159bd1248f639ef0b6220382adf357cb55a75",
+      "sources": [
+        {
+          "source_id": "4f0c47b5dfaee490301b9671",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/r2c-20261125-2RZ0M8/rg/answer.md",
+          "line": 7
+        }
+      ],
+      "source_count": 1,
+      "line": 7,
+      "snippet": "3. **存在同路径不同版本。** `docs/knowledge-governance.md` 的来源 ID **6** 第三行规定按需使用 `project-docs` 及 `linear-task-collab`，并提及 DCR 显式读取 Skill；ID **27** 第三行则只规定按需使用 `project-docs`，未提 `linear-task-collab` 或 DCR。来源记录显示 ID 6 来自 `war-35-schema-freeze-review-20261114` 分支且已修改；ID 27 来自多个工作树分支。仅凭文件名无法认定哪条是现行规则。",
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "1ff5d55e894c152b",
+      "sha256": "1ff5d55e894c152b30f7594d698f0c387f2f539d2c6f5231bba6d4a9cc4e63b2",
+      "sources": [
+        {
+          "source_id": "ae5b16360ef3a33c96333dc6",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-20261117",
+          "path": "docs/agent/README.md",
+          "line": 9
+        },
+        {
+          "source_id": "7c8083fdba3e1fea0fd903d1",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-rc2-20261117",
+          "path": "docs/agent/README.md",
+          "line": 9
+        },
+        {
+          "source_id": "461c0aa18cf415d04043162a",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-v0-freeze-preflight-20261117",
+          "path": "docs/agent/README.md",
+          "line": 9
+        }
+      ],
+      "source_count": 3,
+      "line": 9,
+      "snippet": "- [knowledge-governance.md](../knowledge-governance.md) — 知识归属、证据优先级",
+      "ambiguous_path_version": true,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "56c8dfd5bdc5e383",
+      "sha256": "56c8dfd5bdc5e383bc038cbd4663a84b122a63e7e93ba3ce8925e347bfe78423",
+      "sources": [
+        {
+          "source_id": "0a891982f449b0021b053054",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-154-i1-20261125-EBllqD/astra-high-recheck2-TaKpvj/review.md",
+          "line": 5
+        }
+      ],
+      "source_count": 1,
+      "line": 5,
+      "snippet": "| P1.1 · Frozen SHA and source eligibility | **PARTIAL** | The real symlink lookup returned `NOT_FOUND`, the nested-root scan yielded zero rows, and a wrong warm SHA returned `STALE`. But warm `locate` on `docs/knowledge-governance.md` with its exact `e70a6912…` SHA still returned `AMBIGUOUS` with b…",
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "6677d3b9d4df1e8a",
+      "sha256": "6677d3b9d4df1e8af638325c55ed23f535cdd26f4e98d46c226ec4ce20c9f585",
+      "sources": [
+        {
+          "source_id": "8e3a0614f266c953771960c0",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/planning/document-system-governance-discussion-20261125.md",
+          "line": 12
+        },
+        {
+          "source_id": "8e3a0614f266c953771960c0",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/planning/document-system-governance-discussion-20261125.md",
+          "line": 54
+        }
+      ],
+      "source_count": 2,
+      "line": 12,
+      "snippet": "- AGENTS.md 仍含早期裁剪重建目标；knowledge-governance.md 与 AGENTS.md 保留 Hindsight 表述，需核查实际环境后修订。ARCHITECTURE.md 已注明参考 fork 历史性质。",
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    }
+  ]
+}

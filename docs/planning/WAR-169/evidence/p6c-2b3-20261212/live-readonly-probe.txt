@@ -1,0 +1,3 @@
+Strata GPU processes match the verified current service invocation
+comfy denied while current Strata GPU process is present: hive_gpu_admission_unverified GPU service or execution state not verified
+tela denied while current Strata GPU process is present: hive_gpu_admission_unverified GPU service or execution state not verified

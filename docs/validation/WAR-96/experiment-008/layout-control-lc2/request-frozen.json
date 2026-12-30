@@ -1,0 +1,44 @@
+{
+  "experimentNo": 8,
+  "subExperiment": "008-LC2",
+  "createdAtUtc": "2026-11-19T12:08:12.358425+00:00",
+  "model": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+  "prompt": "A single photorealistic cinematic wide interior photograph of a compact, well-proportioned small meeting room, empty of people. Eye-level camera from a room corner, showing the back and right-hand walls so the room volume and one open doorway on the right-hand wall are clearly understandable. One meeting table is placed centrally. Exactly four separate chairs are arranged functionally around it, oriented toward the table. Keep enough open floor near the doorway and around the table for a person to enter, walk through, pull out a chair, stand, and for camera shot/reverse-shot positions without obstacles. Furniture must fit the room naturally with believable relative proportions, neither cramped nor oversized. Put exactly one red coffee mug and one pen on the tabletop. Coherent perspective and realistic architecture, quiet visually appealing office atmosphere. Allow free artistic choices of furniture design, shapes, materials, colors, lighting and understated decor. Prioritize spatial clarity, a walkable circulation path and plausible human/camera blocking over ornamental detail. No people, no other table, no second door, no additional mug or pen, no text or annotations, no floorplan inset, no diagrams, no white model, no dollhouse cutaway, no CGI mockup.",
+  "promptSha256": "d1d74c79dbf579ec8bb230898e6db303f4836fa3976fd2a0097a5dd7c97cebc5",
+  "width": 1024,
+  "height": 576,
+  "steps": 8,
+  "cfg": 1,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "seeds": [
+    96111921,
+    96111922,
+    96111923
+  ],
+  "groups": {
+    "P": [],
+    "C": [
+      0
+    ],
+    "D": [
+      0,
+      1
+    ]
+  },
+  "references": [
+    {
+      "role": "abstract_topdown_anchor",
+      "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-008/layout-control-lc1-v2/C-anchor-only-topdown.png",
+      "sha256": "91293a4b36a6dc49cef7831a3d63fbc5db6a2fa8e3cb2200113eae5673f0797f"
+    },
+    {
+      "role": "sparse_perspective_scaffold",
+      "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-008/layout-control-lc1-v2/D-minimal-view-scaffold.png",
+      "sha256": "b9bb4c823d022873796733e9ab30f94984d67ce6353d6bf9f0b07368ca78d043"
+    }
+  ],
+  "control": "same prompt and seed within each trio; only number and kind of image references changes",
+  "experimentGoal": "Is pure prompt sufficient for reasonable size, walkable space, camera and character blocking?",
+  "limitations": "No multi-view geometry; one scene prompt only; 3 seeds small sample; do not infer physical accessibility from images"
+}

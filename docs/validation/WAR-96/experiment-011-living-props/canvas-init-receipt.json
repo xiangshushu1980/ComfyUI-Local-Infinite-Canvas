@@ -1,0 +1,17 @@
+{
+  "status": "PASS_OFFICIAL_API_READBACK",
+  "experimentNo": 11,
+  "stage": "init",
+  "completedAtUtc": "2026-11-19T14:05:09.668188+00:00",
+  "wallDurationMs": 157,
+  "newNodeCount": 116,
+  "oldNodesUnchangedExceptOwnMain": true,
+  "oldConnectionsUnchanged": true,
+  "publishedNodeIds": [
+    "war96-011-main-markdown",
+    "war96-011-prompt",
+    "war96-011-qwen",
+    "war96-011-semantic"
+  ],
+  "browserPixelVerified": false
+}

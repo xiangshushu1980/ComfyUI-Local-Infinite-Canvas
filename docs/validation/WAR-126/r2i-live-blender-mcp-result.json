@@ -1,0 +1,15 @@
+{
+  "sceneBefore": [
+    "Scene 'Scene' | 1 camera, 1 light, 1 mesh | active Cube | selected Cube | mode OBJECT\n\nShowing 0 of 0 (name | type | location | size | hidden | children):"
+  ],
+  "mcpCallIsError": false,
+  "rawOutput": [
+    "Code executed successfully: {\"marker\": \"WAR126_R2I_LIVE_MCP_READONLY_PASS\", \"blenderVersion\": \"5.3.0\", \"sourceSha256\": \"e53edbd8559d0409b306b14640d914af5b286ad98f96d9513f358d3325d5b24e\", \"queryStatus\": \"TENTATIVE_CENTER_DISTANCE_ONLY\", \"nearestCandidateId\": \"war126-r2h-lantern-03\", \"nearestDistanceBU\": 0.6432, \"sceneObjectSnapshotBefore\": [[\"Camera\", \"CAMERA\"], [\"Cube\", \"MESH\"], [\"Light\", \"LIGHT\"]], \"sceneObjectSnapshotAfter\": [[\"Camera\", \"CAMERA\"], [\"Cube\", \"MESH\"], [\"Light\", \"LIGHT\"]], \"filePathBefore\": \"\", \"filePathAfter\": \"\", \"writesIssued\": false}\n"
+  ],
+  "sceneAfter": [
+    "Scene 'Scene' | 1 camera, 1 light, 1 mesh | active Cube | selected Cube | mode OBJECT\n\nShowing 0 of 0 (name | type | location | size | hidden | children):"
+  ],
+  "expectedInputSHA256": "e53edbd8559d0409b306b14640d914af5b286ad98f96d9513f358d3325d5b24e",
+  "durationSec": 9.197,
+  "blenderMcpToolCalled": true
+}

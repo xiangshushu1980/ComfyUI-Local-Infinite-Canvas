@@ -1,0 +1,25 @@
+{
+  "status": "FROZEN_INPUTS_NO_GPU",
+  "videoReference": {
+    "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_C3_video1_head_facing_141f_24fps.mp4",
+    "sha256": "87e9316c8cd81ee179fdeb39f36f7bffc2b575d5ed004fbf14d0340cb4a5f1ae",
+    "probe": {
+      "width": 960,
+      "height": 540,
+      "r_frame_rate": "24/1",
+      "duration": "5.875000",
+      "nb_frames": "141"
+    }
+  },
+  "fullPreview": {
+    "path": "/mnt/i/BlenderAssets/Incoming/WAR105-s6-c3-head-facing-20261121/WAR105_S6_C3_Blender_144f_6s_960x540.mp4",
+    "sha256": "5f028c8da6745eaf087f0168915a0567c5d3877e8768cc63dda0e668694d8ace"
+  },
+  "femaleHeightM": 1.62,
+  "maleHeightM": 1.76,
+  "femaleHeightBU": 0.729,
+  "maleHeightBU": 0.792,
+  "refImageIdentitiesPreserved": true,
+  "sceneRefPreserved": true,
+  "comparison": "C vs C3 multiple coordinated changes, not one-factor"
+}

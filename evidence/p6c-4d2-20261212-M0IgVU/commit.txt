@@ -1,0 +1,22 @@
+commit 727b0a2c31f06108bc066165bbbe5602d400670b
+Author:     shushu <xiangshushu@hotmail.com>
+AuthorDate: Sat Dec 12 21:51:50 2026 +0800
+Commit:     shushu <xiangshushu@hotmail.com>
+CommitDate: Sat Dec 12 21:51:50 2026 +0800
+
+    feat(routing): wire native model selection and scoped resource controls
+
+ .../workbench/src/components/agent/agent-chat.tsx  |  6 ++-
+ .../src/components/agent/node-talk-panel.tsx       | 10 ++--
+ .../components/agent/professional-model-select.tsx | 43 +++++++++++++++
+ .../canvas/canvas-local-workflow-status.tsx        |  2 +-
+ .../src/components/canvas/canvas-strata-status.tsx | 30 +++++++++++
+ .../src/components/canvas/canvas-top-bar.tsx       |  3 +-
+ .../src/lib/agent/professional-routing.ts          | 61 ++++++++++++++++++++++
+ .../src/stores/use-professional-agent-store.ts     | 18 +++----
+ .../workbench/tests/professional-routing.test.ts   | 46 ++++++++++++++++
+ plugins/canvas-lab-director/formal-models.test.ts  | 20 +++++++
+ plugins/canvas-lab-director/src/formal-models.ts   | 20 +++++++
+ plugins/canvas-lab-director/src/operator.tsx       | 13 ++---
+ plugins/canvas-lab-director/src/script-node.tsx    | 18 +++----
+ 13 files changed, 253 insertions(+), 37 deletions(-)

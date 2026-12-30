@@ -1,0 +1,62 @@
+{
+  "official-fox": {
+    "six_sections_in_order": true,
+    "only_supplied_picture1": false,
+    "shot_label_count": 4,
+    "timestamp_cut_count": 3,
+    "cut_timing_match": true,
+    "dialogue_all_exact": null,
+    "dialogue_d_tags": 0,
+    "length": 3818,
+    "references": [
+      "<Picture 1>",
+      "<Picture 2>"
+    ],
+    "cut_labels": [
+      "At 00:01.833",
+      "At 00:03.667",
+      "At 00:05.500"
+    ]
+  },
+  "official-dialogue": {
+    "six_sections_in_order": true,
+    "only_supplied_picture1": true,
+    "shot_label_count": 3,
+    "timestamp_cut_count": 2,
+    "cut_timing_match": true,
+    "dialogue_all_exact": true,
+    "dialogue_d_tags": 3,
+    "length": 4041,
+    "references": [
+      "<Picture 1>"
+    ],
+    "cut_labels": [
+      "At 00:02.333",
+      "At 00:05.208"
+    ]
+  },
+  "director-fox": {
+    "six_sections_in_order": false,
+    "only_supplied_picture1": false,
+    "shot_label_count": 0,
+    "timestamp_cut_count": 0,
+    "cut_timing_match": false,
+    "dialogue_all_exact": null,
+    "dialogue_d_tags": 0,
+    "length": 1987,
+    "references": [],
+    "cut_labels": []
+  },
+  "director-dialogue": {
+    "six_sections_in_order": false,
+    "only_supplied_picture1": false,
+    "shot_label_count": 0,
+    "timestamp_cut_count": 0,
+    "cut_timing_match": false,
+    "dialogue_all_exact": true,
+    "dialogue_d_tags": 0,
+    "length": 1978,
+    "references": [],
+    "cut_labels": []
+  }
+}

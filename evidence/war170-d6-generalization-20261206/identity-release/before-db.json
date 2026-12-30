@@ -1,0 +1,37 @@
+{
+  "/home/sean/projects/canvas-lab-worktrees/war-169-v1-isolation-20261202/human-acceptance-20261202/story/domain.sqlite": {
+    "sources": [],
+    "N": 0,
+    "check": "ok"
+  },
+  "/home/sean/projects/canvas-lab-worktrees/war-169-v1-isolation-20261202/human-acceptance-20261202/stories/canvas-2b106d54f783ffe206197082890f16b5d75cf8b0a78e02a5bb2858f8f18e86a9/domain.sqlite": {
+    "sources": [
+      [
+        "canvas-2b106d54f783ffe206197082890f16b5d75cf8b0a78e02a5bb2858f8f18e86a9",
+        "ee3802d099d37d4583a6e10f85806743c68427b9c76f9d9829873e8e340d21a7"
+      ]
+    ],
+    "N": 0,
+    "check": "ok"
+  },
+  "/home/sean/projects/canvas-lab-worktrees/war-169-v1-isolation-20261202/human-acceptance-20261202/stories/canvas-7652fb9b774f0a9fbc7421b3352a6ac5fc94e4c865d3ce7244f9109f841aa612/domain.sqlite": {
+    "sources": [
+      [
+        "canvas-7652fb9b774f0a9fbc7421b3352a6ac5fc94e4c865d3ce7244f9109f841aa612",
+        "bd64950eae81a166a9d210bd884637e6a73b5505e0186bf8bbdcb63961583afa"
+      ]
+    ],
+    "N": 1,
+    "check": "ok"
+  },
+  "/home/sean/projects/canvas-lab-worktrees/war-169-v1-isolation-20261202/human-acceptance-20261202/stories/war170-e1-story/domain.sqlite": {
+    "sources": [
+      [
+        "war170-e1-story",
+        "17d3cf19182393a1a827b6120c8264a49f4919912c44ee3cac56f62a9344a465"
+      ]
+    ],
+    "N": 7,
+    "check": "ok"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS_OFFICIAL_API_READBACK",
+  "stage": "corrected_moved",
+  "before": 95,
+  "after": 98,
+  "addIds": [
+    "war96-009-corrected_moved-main",
+    "war96-009-corrected_moved-top",
+    "war96-009-corrected_moved-reverse"
+  ],
+  "oldNodesUnchanged": true,
+  "oldConnectionsUnchanged": true,
+  "browserPixelVerified": false,
+  "finishedUtc": "2026-11-19T13:18:28.079988+00:00",
+  "wallDurationMs": 181
+}

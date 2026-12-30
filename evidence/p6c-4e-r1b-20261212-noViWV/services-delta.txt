@@ -1,0 +1,19 @@
+--- services-before.txt	2026-12-12 22:34:50.199823859 +0800
++++ services-after.txt	2026-12-12 22:42:44.299779880 +0800
+@@ -13,12 +13,12 @@
+ Id=strata-qwen4-512k.service
+ ActiveState=active
+ 
+-MainPID=0
++MainPID=290552
+ NRestarts=0
+ Id=strata-caller.service
+-ActiveState=inactive
++ActiveState=active
+ 
+-MainPID=275880
++MainPID=0
+ NRestarts=0
+ Id=comfyui.service
+-ActiveState=active
++ActiveState=inactive

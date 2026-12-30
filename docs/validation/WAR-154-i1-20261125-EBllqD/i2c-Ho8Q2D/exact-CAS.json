@@ -1,0 +1,173 @@
+{
+  "status": "FOUND",
+  "stale_sources": 0,
+  "generation": 1,
+  "generation_time": 1795601935.701824,
+  "scope": [
+    "docs"
+  ],
+  "coverage": [
+    "docs"
+  ],
+  "limit": 5,
+  "page": 0,
+  "offset": 0,
+  "total": 142,
+  "has_more": true,
+  "next_offset": 3,
+  "source_offset": 0,
+  "results": [
+    {
+      "doc_id": "022ca2bf01e08c4d",
+      "sha256": "022ca2bf01e08c4db5a8f8f786ffaaf6868858123ca30d4fe2243d0eb2bb90c3",
+      "sources": [
+        {
+          "source_id": "4f2449f9242672b608aee7f4",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/planning/WAR-90/native-compact-integration-20261116/README.md",
+          "line": 50
+        },
+        {
+          "source_id": "9f10ff7954a4a6ef78f9b5e8",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/planning/WAR-90/native-compact-integration-20261116/README.md",
+          "line": 50
+        },
+        {
+          "source_id": "6d2e4c9f38b17ab45cc778e0",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/planning/WAR-90/native-compact-integration-20261116/README.md",
+          "line": 50
+        },
+        {
+          "source_id": "2ffab36df31b0aebb7534f08",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "path": "docs/planning/WAR-90/native-compact-integration-20261116/README.md",
+          "line": 50
+        },
+        {
+          "source_id": "e8759cd2eadb784133687c8f",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "path": "docs/planning/WAR-90/native-compact-integration-20261116/README.md",
+          "line": 50
+        },
+        {
+          "source_id": "cd6c06d1066a762c00c2f6fe",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "path": "docs/planning/WAR-90/native-compact-integration-20261116/README.md",
+          "line": 50
+        },
+        {
+          "source_id": "05c0169a2babd20b304c8433",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "path": "docs/planning/WAR-90/native-compact-integration-20261116/README.md",
+          "line": 50
+        },
+        {
+          "source_id": "5172e9f09b2d34c3ea48f5cc",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "path": "docs/planning/WAR-90/native-compact-integration-20261116/README.md",
+          "line": 50
+        },
+        {
+          "source_id": "639e53e8fd9584e9f08fae48",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "path": "docs/planning/WAR-90/native-compact-integration-20261116/README.md",
+          "line": 50
+        }
+      ],
+      "source_count": 9,
+      "line": 50,
+      "snippet": "在本轮原生 Codex turn 忙碌时，Chat 的只读 preflight 使用真实私有浏览器读到的 health/state/selection 和已批准 B 的 review-shot，正确返回 BLOCK：Canvas Codex turn busy or unknown，can_write=false。结果 chat-real-browser-readonly-preflight.json。此项不等于拥有 Node→Shot 可信映射或原子 CAS。",
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "03f996aa50dcaa9e",
+      "sha256": "03f996aa50dcaa9e7c0fe42a43228c4971dfb269c781c619448e70d6b872a9d3",
+      "sources": [
+        {
+          "source_id": "89272738e49f395098686614",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-92/review-v4/director-visual-reviewer/prompt.md",
+          "line": 995
+        }
+      ],
+      "source_count": 1,
+      "line": 995,
+      "snippet": "      \"A camera pixel projection and eye ray cast do not prove character gaze, attention or human audience comprehension.\",",
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "056e7b49efb76040",
+      "sha256": "056e7b49efb760407f1e4661ab4c55d7172b211fc66f806672886c16818c9841",
+      "sources": [
+        {
+          "source_id": "4fd30edb5f11034f8b1113cf",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-91/review-v1/reviewer-coverage/result.md",
+          "line": 13
+        },
+        {
+          "source_id": "9e489a71830ecb8d45e3904c",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-91/review-v1/reviewer-coverage/result.md",
+          "line": 13
+        },
+        {
+          "source_id": "efaa3045c4f64a5647592540",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-91/review-v1/reviewer-coverage/result.md",
+          "line": 13
+        },
+        {
+          "source_id": "ecd403c3a213826e2ba90865",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "path": "docs/validation/WAR-91/review-v1/reviewer-coverage/result.md",
+          "line": 13
+        },
+        {
+          "source_id": "797a16fdae2e7231cdf317cf",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "path": "docs/validation/WAR-91/review-v1/reviewer-coverage/result.md",
+          "line": 13
+        },
+        {
+          "source_id": "88e1935dcf568bca669f7d37",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "path": "docs/validation/WAR-91/review-v1/reviewer-coverage/result.md",
+          "line": 13
+        },
+        {
+          "source_id": "39cb7dc9501995a3beea002e",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "path": "docs/validation/WAR-91/review-v1/reviewer-coverage/result.md",
+          "line": 13
+        },
+        {
+          "source_id": "08e2b2193d44e7e65ae40067",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "path": "docs/validation/WAR-91/review-v1/reviewer-coverage/result.md",
+          "line": 13
+        },
+        {
+          "source_id": "832e2f1a7b2a77451c52067b",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "path": "docs/validation/WAR-91/review-v1/reviewer-coverage/result.md",
+          "line": 13
+        }
+      ],
+      "source_count": 9,
+      "line": 13,
+      "snippet": "**代码与证据修订方向：** 冻结旧源文件哈希是可复核优点，但现有结果不足以单独复现完整测量：需连同脚本、Blender 版本、启动命令及结果/渲染校验信息归档。射线以每个网格独立 `ray_cast` 后取最近命中，依赖每个对象局部射线实现；应加入与场景级射线的交叉核对。`bounds()` 将物体局部 `bound_box` 变换后取世界轴 AABB，不能称为精确顶面支承；关键点投影也按原始网格顶点算框，不能当作渲染后可见轮廓。修订报告时应把“通过”写成限定条件的旧代理观测，并把新四镜实拍/渲染、接缝连续性与观众辨识列为待测。",
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    }
+  ],
+  "output_truncated": true,
+  "returned": 3
+}

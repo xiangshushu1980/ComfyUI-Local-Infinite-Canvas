@@ -1,0 +1,8 @@
+2026-11-26T01:23:06+08:00
+war-156/governance
+84a7879d8dc13e3eb080ecf68f8901647d89a280
+/home/sean/projects/project-docs-cli-worktrees/war-156-governance
+Final frozen worktree porcelain: 0 bytes
+568bb726075eab0b1af08d712dbccfbb0ebed2793b9896f9e08e798f24d379a3  /home/sean/projects/canvas-lab/docs/planning/WAR-156/G1-review-astra-5ATUcM/review.md
+3cae650d8308942aa2021e736f268126c4955c51d2f05a1d92c0ad20bb7a73ae  /home/sean/projects/canvas-lab/docs/planning/WAR-156/G1-review-astra-5ATUcM/independent-fixtures.py
+3f4fe177ec493fca3dc8eed58fbef93c9508b829b3d2040fe493f8f4ceae2c74  /home/sean/projects/canvas-lab/docs/planning/WAR-156/G1-review-astra-5ATUcM/independent-results.jsonl

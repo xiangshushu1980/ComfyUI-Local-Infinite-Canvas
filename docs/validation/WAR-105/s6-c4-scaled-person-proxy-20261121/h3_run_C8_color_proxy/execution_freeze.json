@@ -1,0 +1,29 @@
+{
+  "status": "READY",
+  "workflowSha256": "c3627e6687cc701a46686fcb1010e07894fb57b9bb4fcbc9eee6e3a48c3da433",
+  "promptSha256": "758db68afe9f85896631f0d7bae269a7dc32fa8b6103d94428ab8fe0e5e56669",
+  "refPaths": [
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_C5_clean_person_1.png",
+      "sha256": "7bf030690fdcb8b06cc15766a665c4f7afa7b8411369638e7c90e7634c6dfd7d"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_C5_clean_person_2.png",
+      "sha256": "4387f45f5c8f95cf83474258cb430b2388a2a3f55e7e53d966d81852fb4ddeff"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_C8_video1_green_woman_blue_man_141f_24fps.mp4",
+      "sha256": "371f30e30316725d39eebf9abb038816c67c5d73a7f69b8a35cfd8b3d072c0ff"
+    }
+  ],
+  "seed": 34001,
+  "steps": 8,
+  "frames": 141,
+  "fps": 24,
+  "resolution": [
+    1024,
+    576
+  ],
+  "picture3": "REMOVED",
+  "coloredProxies": "female=green,male=blue"
+}

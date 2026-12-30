@@ -1,0 +1,9 @@
+Implemented the optional QMD 2.9.0 lexical adapter on frozen base `2c16bab`. Exact `rg` remains the default. Lexical search requires `QMD_BIN` and an explicit refresh; each requested scope gets its own cached collection. Results map back to live SHA-verified sources, and QMD line numbers are marked approximate. Tree-filtered lexical search returns `INCOMPLETE`.
+
+**Verification:** all 26 tests passed, including the original 23 regressions and fixtures for lifecycle changes, scope isolation, worktree versions, stale or missing dependencies, and pagination. `py_compile` and `git diff --check` passed.
+
+**Measured limits:** across 21 live queries, lexical first/repeat medians were 345/345 ms, with two queries over 500 ms. Exact `rg` took 17 ms median. Six of seven known targets appeared in the first five results; full natural-language questions found zero of four expected targets. I recommend keeping lexical search as optional short-keyword discovery, not as a default or natural-language search path.
+
+Code and contract updates are in [pdocs.py](/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py), [README.md](/home/sean/projects/project-docs-cli-worktrees/war-154-i2/README.md), and [VALIDATION.md](/home/sean/projects/project-docs-cli-worktrees/war-154-i2/VALIDATION.md). Reproducible scripts, raw outputs, and the benchmark summary are in the [final evidence directory](/home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2a-kYGVFJ/i2a-validation/final-run/).
+
+No commit was made. Canvas Lab source, pre-existing evidence, Linear, and global QMD installation were left unchanged.

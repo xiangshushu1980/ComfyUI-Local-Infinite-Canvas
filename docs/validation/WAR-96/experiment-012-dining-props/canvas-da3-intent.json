@@ -1,0 +1,12 @@
+{
+  "experimentNo": 12,
+  "stage": "da3",
+  "startedAtUtc": "2026-11-19T14:05:40.943282+00:00",
+  "nodeIds": [
+    "war96-012-da3-depth",
+    "war96-012-da3-confidence"
+  ],
+  "oldNodeCount": 132,
+  "oldEdgeCount": 62,
+  "opsCount": 4
+}

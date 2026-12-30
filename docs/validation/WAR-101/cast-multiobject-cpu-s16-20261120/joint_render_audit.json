@@ -1,0 +1,99 @@
+{
+  "status": "S16_BLENDER_ISOLATED_AND_JOINT_CPU_MASK_AUDIT",
+  "input_images": [],
+  "palette": {
+    "chair_front_left": [
+      255,
+      101,
+      93
+    ],
+    "chair_front_right": [
+      63,
+      243,
+      89
+    ],
+    "chair_back_left": [
+      80,
+      115,
+      255
+    ],
+    "dining_table": [
+      244,
+      221,
+      26
+    ]
+  },
+  "per_object_metrics": {
+    "chair_front_left": {
+      "isolated_render_IoU_with_YOLO_full": 0.8470303459676467,
+      "joint_render_visible_IoU_with_YOLO_full": 0.8579177218976209,
+      "isolated_render_IoU_with_YOLO": 0.8647790527098447,
+      "joint_render_visible_IoU_with_YOLO": 0.868656475292312,
+      "proxy_mask_scoring_policy": "table_semantic_mask_excluded_for_chairs",
+      "hidden_proxy_pixels_inside_table_mask": 1051,
+      "isolate_pixels": 46627,
+      "joint_visible_pixels": 45941,
+      "lost_to_other_objects_pixels": 723,
+      "YOLO_mask_pixels": 47228,
+      "isolated_overlap_missed_area": 3586,
+      "projected_2D_proxy_IoU_previous": 0.867159858475394,
+      "note": "same-image YOLO pseudo-label; not independent GT"
+    },
+    "chair_front_right": {
+      "isolated_render_IoU_with_YOLO_full": 0.8496316245666171,
+      "joint_render_visible_IoU_with_YOLO_full": 0.8498474783605086,
+      "isolated_render_IoU_with_YOLO": 0.8850283761124725,
+      "joint_render_visible_IoU_with_YOLO": 0.8849260734267426,
+      "proxy_mask_scoring_policy": "table_semantic_mask_excluded_for_chairs",
+      "hidden_proxy_pixels_inside_table_mask": 2584,
+      "isolate_pixels": 59678,
+      "joint_visible_pixels": 59642,
+      "lost_to_other_objects_pixels": 36,
+      "YOLO_mask_pixels": 59823,
+      "isolated_overlap_missed_area": 4785,
+      "projected_2D_proxy_IoU_previous": 0.8946824152918935,
+      "note": "same-image YOLO pseudo-label; not independent GT"
+    },
+    "chair_back_left": {
+      "isolated_render_IoU_with_YOLO_full": 0.42814520139234213,
+      "joint_render_visible_IoU_with_YOLO_full": 0.7528018440505524,
+      "isolated_render_IoU_with_YOLO": 0.8545257648226694,
+      "joint_render_visible_IoU_with_YOLO": 0.8545257648226694,
+      "proxy_mask_scoring_policy": "table_semantic_mask_excluded_for_chairs",
+      "hidden_proxy_pixels_inside_table_mask": 11039,
+      "isolate_pixels": 21296,
+      "joint_visible_pixels": 11756,
+      "lost_to_other_objects_pixels": 9540,
+      "YOLO_mask_pixels": 10296,
+      "isolated_overlap_missed_area": 11825,
+      "projected_2D_proxy_IoU_previous": 0.8598341445826573,
+      "note": "same-image YOLO pseudo-label; not independent GT"
+    },
+    "dining_table": {
+      "isolated_render_IoU_with_YOLO_full": 0.7962454838787547,
+      "joint_render_visible_IoU_with_YOLO_full": 0.7879117286473233,
+      "isolated_render_IoU_with_YOLO": 0.7962454838787547,
+      "joint_render_visible_IoU_with_YOLO": 0.7879117286473233,
+      "proxy_mask_scoring_policy": "table_semantic_mask_excluded_for_chairs",
+      "hidden_proxy_pixels_inside_table_mask": 0,
+      "isolate_pixels": 115314,
+      "joint_visible_pixels": 110833,
+      "lost_to_other_objects_pixels": 4481,
+      "YOLO_mask_pixels": 107918,
+      "isolated_overlap_missed_area": 16359,
+      "projected_2D_proxy_IoU_previous": 0.7971887228173712,
+      "note": "same-image YOLO pseudo-label; not independent GT"
+    }
+  },
+  "independently_rendered_pixels_overlap": 14266,
+  "union_isolated_pixels": 228172,
+  "joint_visible_pixels": 228172,
+  "isolated_total_pixels": 242915,
+  "note": "Ground truth still unavailable: YOLO per-instance masks are generated pseudo-labels; this audit checks Blender inter-object visibility vs them, not physical accuracy",
+  "limitations": [
+    "Colors classified by nearest per-object dominant emission RGB; no object ID pass",
+    "All true depth layers of Qwen reference remain unknown",
+    "Unconstrained per-object fit can intersect in 3D; model primitives are hypothetical",
+    "Joint render uses shared DA3-estimated K, not independently calibrated camera"
+  ]
+}

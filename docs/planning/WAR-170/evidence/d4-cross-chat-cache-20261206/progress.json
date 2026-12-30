@@ -1,0 +1,51 @@
+{
+  "head": "ba6848603915601d3008013ab6050a922a264e4f",
+  "testOnly": true,
+  "cases": {},
+  "pageErrors": [],
+  "before": {
+    "sourceSha": "17d3cf19182393a1a827b6120c8264a49f4919912c44ee3cac56f62a9344a465",
+    "knowledge": "N@6",
+    "knowledgeSha": "620b40ea9a5ad9e89a4b3c12056a7897a7b99a266dfe84c408e0347bffef4686"
+  },
+  "model": "gpt-6-luna",
+  "comparisons": [
+    {
+      "label": "A_follow",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 3,
+      "oldItems": 3,
+      "newItems": 5
+    },
+    {
+      "label": "B_fresh",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 2,
+      "oldItems": 3,
+      "newItems": 3
+    },
+    {
+      "label": "C_fresh_same_prompt",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 3,
+      "oldItems": 3,
+      "newItems": 3
+    },
+    {
+      "label": "D_fresh",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 2,
+      "oldItems": 3,
+      "newItems": 3
+    }
+  ],
+  "businessUnchanged": true
+}

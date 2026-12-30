@@ -1,0 +1,19 @@
+{
+  "summaryOnly": true,
+  "related": true,
+  "deleteRejected": true,
+  "keyboardDeleteRejected": true,
+  "processDirect": true,
+  "processRequests": 1,
+  "autoRevision": true,
+  "autoDocument": true,
+  "layoutRetained": true,
+  "historySwitch": true,
+  "absentNodes": true,
+  "repeatOps": 0,
+  "reload": true,
+  "wrongProjectRejected": true,
+  "modelRequests": 0,
+  "knowledgeReads": 8,
+  "pageErrors": []
+}

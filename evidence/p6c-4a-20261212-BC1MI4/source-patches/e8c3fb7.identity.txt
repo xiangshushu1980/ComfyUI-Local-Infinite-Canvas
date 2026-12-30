@@ -1,0 +1,1 @@
+e8c3fb76eb73d3d250e8e6fa04e555873b0e35ca feat(war-179): freeze formal Simple task provider execution binding

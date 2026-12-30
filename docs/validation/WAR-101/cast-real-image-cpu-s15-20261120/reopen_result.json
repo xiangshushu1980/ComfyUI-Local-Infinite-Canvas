@@ -1,0 +1,38 @@
+{
+  "status": "REOPEN_PASS",
+  "blender": "5.2.3 LTS",
+  "source": "S15_4_candidate_poses_editable.blend",
+  "mesh_candidates": {
+    "S9_original_proxy": {
+      "mesh_count": 12,
+      "visible": 0,
+      "render_hidden": true,
+      "mesh_triangles": 144
+    },
+    "slats": {
+      "mesh_count": 12,
+      "visible": 12,
+      "render_hidden": false,
+      "mesh_triangles": 664
+    },
+    "panel": {
+      "mesh_count": 8,
+      "visible": 0,
+      "render_hidden": true,
+      "mesh_triangles": 448
+    },
+    "low": {
+      "mesh_count": 8,
+      "visible": 0,
+      "render_hidden": true,
+      "mesh_triangles": 448
+    }
+  },
+  "default_visible": "slats",
+  "camera_name": "CAM_DA3_estimated_source",
+  "fx_px": 718.2026909722222,
+  "K_status": "DA3-estimated not calibrated true camera",
+  "cycles_device": "CPU",
+  "elapsed_seconds": 0.038,
+  "source_image_packed": true
+}

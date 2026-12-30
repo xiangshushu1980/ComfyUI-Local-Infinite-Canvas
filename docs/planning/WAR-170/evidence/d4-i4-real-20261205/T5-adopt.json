@@ -1,0 +1,93 @@
+{
+  "prompt": "采用 @CP-4@2",
+  "runId": "f5a69212-16e5-4bb9-8029-98b730818150",
+  "status": "completed",
+  "usage": {
+    "inputTokens": 58675,
+    "outputTokens": 667,
+    "totalTokens": 59342,
+    "cacheReadTokens": 34176
+  },
+  "elapsedMs": 19151,
+  "items": [
+    {
+      "id": "1a47733b-1014-41a7-afb2-113341299a40",
+      "role": "assistant",
+      "text": "已采用 **CP-4@2**，形成当前剧本知识版本 **N@7**，生效决定为 **CD-1**。\n\nSC4（N 中对应 **SC8**）的场次分析已更新：纳入空椅、林雨收信与触碰椅背后露出克制微笑的改编方向，同时保留开放结尾。新增动作属于改编内容，并未改写成 **S@1** 的原文事实。",
+      "managedRunId": "f5a69212-16e5-4bb9-8029-98b730818150",
+      "usage": {
+        "inputTokens": 58675,
+        "outputTokens": 667,
+        "cacheReadTokens": 34176
+      }
+    }
+  ],
+  "snapshot": {
+    "latest": "N@7",
+    "entries": [
+      {
+        "ref": "S@1",
+        "kind": "source"
+      },
+      {
+        "ref": "N@5",
+        "kind": "script"
+      },
+      {
+        "ref": "N@6",
+        "kind": "script"
+      },
+      {
+        "ref": "N@7",
+        "kind": "script"
+      },
+      {
+        "ref": "CP-1@1",
+        "title": "SC4情感方案A｜以动作承接旧约",
+        "kind": "document"
+      },
+      {
+        "ref": "CP-2@1",
+        "title": "SC4情感方案B｜用日常习惯留下缺席",
+        "kind": "document"
+      },
+      {
+        "ref": "CP-3@1",
+        "title": "SC4情感方案C｜让微笑带一点迟疑",
+        "kind": "document"
+      },
+      {
+        "ref": "CP-4@1",
+        "title": "SC4情感方案D｜日常留位与迟疑微笑",
+        "kind": "document"
+      },
+      {
+        "ref": "CP-4@2",
+        "title": "SC4情感方案D｜日常留位与迟疑微笑（细化）",
+        "kind": "document"
+      },
+      {
+        "ref": "WK-1@1",
+        "title": "SC4情感方案比较",
+        "kind": "document"
+      }
+    ],
+    "decisions": [
+      {
+        "candidateRef": "CP-4@2",
+        "candidateSha": "601c43e1161ac7a89f805b7f86988b527b0da48f62fa8ecba12ba9f03e99351b",
+        "expectedKnowledge": "N@6",
+        "sourceSha": "17d3cf19182393a1a827b6120c8264a49f4919912c44ee3cac56f62a9344a465",
+        "target": "SC8",
+        "direction": "采用CP-4@2对原末场的细化改编方向，保留其开放式收束；将其作为当前场次创作方向，不倒写为S@1原文事实。",
+        "rationale": "用户明确采用该候选。它以日常空位和克制的动作节奏呈现林雨迟疑后的松动，同时不确认窗边对象、邀约者身份或是否到场。修订场次分析须明确区分原文与采用后的改编方案。",
+        "authorization": "采用 @CP-4@2",
+        "threadId": "fabe8217-b0cc-4bc5-8359-a97cc0ac39f1",
+        "runId": "f5a69212-16e5-4bb9-8029-98b730818150",
+        "ref": "CD-1",
+        "appliedKnowledge": "N@7",
+        "createdAt": 1796484992583
+      }
+    ]
+  }
+}

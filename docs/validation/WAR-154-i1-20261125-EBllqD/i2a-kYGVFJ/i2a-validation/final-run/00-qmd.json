@@ -1,0 +1,195 @@
+{
+  "status": "FOUND",
+  "generation": 1,
+  "scope": [
+    "docs"
+  ],
+  "limit": 5,
+  "page": 0,
+  "offset": 0,
+  "total": 15,
+  "candidate_limit": 100,
+  "candidate_results_truncated": false,
+  "has_more": true,
+  "next_offset": 3,
+  "source_offset": 0,
+  "results": [
+    {
+      "doc_id": "61069e9821ff1360",
+      "sha256": "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29",
+      "sources": [
+        {
+          "source_id": "0f87de6aa94f69ad9d449163",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "8fed386933b9a708104be9af",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "b85b30f72cd7e75768468d87",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "11f49bf6244c83d6568ab22c",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "405cf2f90091feeb8cc1b3a3",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "60034dc3acdac6f529113aba",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "d114809f7e74fff7bd76f9c8",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "7b3c46205c476e5965a76ba5",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "702f1772229a02503f59e0f6",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 9,
+      "line": 1,
+      "line_approximate": true,
+      "snippet": "1: @@ -1,3 @@ (0 before, 19 after)\n2: # WAR-108｜高斯近物/边缘“光斑”候选证据（R0-close；2026-11-22）\n3: \n4: **性质：离线只读定位/CPU 抽帧，不是一次新的 H3 视频生成，也不是最终缺陷标注。**",
+      "score": 0.89,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "b1d08560634c87c7",
+      "sha256": "b1d08560634c87c79d31ad4fef33cc4fced559e9f7f1482c40cbb96129f87bce",
+      "sources": [
+        {
+          "source_id": "d503a066ea1a584c7f7903ee",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "c9bbaeb730684841fd5a272a",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "7d1dde6e67352b2501d714a6",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "09d8aefc2d1df02e6fb6be0a",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "69e68451d1964c14d14af28c",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "8c87fe72ce119149526052f8",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "80872bf88ac4115c4aa29f47",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "bef37453dd056a9d09829176",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "3365101b8b89ff02f093ac4f",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 9,
+      "line": 1,
+      "line_approximate": true,
+      "snippet": "1: @@ -1,3 @@ (0 before, 54 after)\n2: # WAR-108｜V4 近物高斯光斑修复 A/B 对照（2026-11-22）\n3: \n4: ## 用户目标与实验设计",
+      "score": 0.89,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "75685d1e8319ec45",
+      "sha256": "75685d1e8319ec4557c4ef48310647be19982ced1f5de71d777e0584fa8f73fd",
+      "sources": [
+        {
+          "source_id": "05fafdd4bbd9f519e39fc83a",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/study/3dgs-native-artifact-repair-courtyard-20261122.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 1,
+      "line": 1,
+      "line_approximate": true,
+      "snippet": "1: @@ -1,3 @@ (0 before, 40 after)\n2: # 3DGS 庭院原生修复可行性研究｜白色光斑与模糊区域（2026-11-22）\n3: \n4: ## 范围与证据边界",
+      "score": 0.88,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    }
+  ],
+  "output_truncated": true,
+  "returned": 3
+}

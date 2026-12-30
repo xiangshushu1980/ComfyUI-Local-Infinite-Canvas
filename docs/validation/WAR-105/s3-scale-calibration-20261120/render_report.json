@@ -1,0 +1,264 @@
+{
+  "startUnix": 1795189317.2666237,
+  "status": "PASS_RENDER_ONLY_UNAPPROVED_SCALE",
+  "blender": "5.3.0",
+  "frames": [
+    {
+      "name": "left_A_scale_035",
+      "renderSeconds": 2.069,
+      "site": "left",
+      "camera": "A",
+      "unitsPerMeter": 0.35,
+      "actorHeightBU": 0.6055,
+      "footXYZ": [
+        -1.03,
+        0.65,
+        -0.71
+      ]
+    },
+    {
+      "name": "left_A_scale_045",
+      "renderSeconds": 0.503,
+      "site": "left",
+      "camera": "A",
+      "unitsPerMeter": 0.45,
+      "actorHeightBU": 0.7785,
+      "footXYZ": [
+        -1.03,
+        0.65,
+        -0.71
+      ]
+    },
+    {
+      "name": "left_A_scale_055",
+      "renderSeconds": 0.489,
+      "site": "left",
+      "camera": "A",
+      "unitsPerMeter": 0.55,
+      "actorHeightBU": 0.9515,
+      "footXYZ": [
+        -1.03,
+        0.65,
+        -0.71
+      ]
+    },
+    {
+      "name": "left_A_scale_100",
+      "renderSeconds": 0.498,
+      "site": "left",
+      "camera": "A",
+      "unitsPerMeter": 1.0,
+      "actorHeightBU": 1.73,
+      "footXYZ": [
+        -1.03,
+        0.65,
+        -0.71
+      ]
+    },
+    {
+      "name": "left_B_scale_035",
+      "renderSeconds": 0.51,
+      "site": "left",
+      "camera": "B",
+      "unitsPerMeter": 0.35,
+      "actorHeightBU": 0.6055,
+      "footXYZ": [
+        -1.03,
+        0.65,
+        -0.71
+      ]
+    },
+    {
+      "name": "left_B_scale_045",
+      "renderSeconds": 0.5,
+      "site": "left",
+      "camera": "B",
+      "unitsPerMeter": 0.45,
+      "actorHeightBU": 0.7785,
+      "footXYZ": [
+        -1.03,
+        0.65,
+        -0.71
+      ]
+    },
+    {
+      "name": "left_B_scale_055",
+      "renderSeconds": 0.497,
+      "site": "left",
+      "camera": "B",
+      "unitsPerMeter": 0.55,
+      "actorHeightBU": 0.9515,
+      "footXYZ": [
+        -1.03,
+        0.65,
+        -0.71
+      ]
+    },
+    {
+      "name": "left_B_scale_100",
+      "renderSeconds": 0.495,
+      "site": "left",
+      "camera": "B",
+      "unitsPerMeter": 1.0,
+      "actorHeightBU": 1.73,
+      "footXYZ": [
+        -1.03,
+        0.65,
+        -0.71
+      ]
+    },
+    {
+      "name": "right_A_scale_035",
+      "renderSeconds": 0.494,
+      "site": "right",
+      "camera": "A",
+      "unitsPerMeter": 0.35,
+      "actorHeightBU": 0.6055,
+      "footXYZ": [
+        -0.54,
+        0.8,
+        -0.68
+      ]
+    },
+    {
+      "name": "right_A_scale_045",
+      "renderSeconds": 0.495,
+      "site": "right",
+      "camera": "A",
+      "unitsPerMeter": 0.45,
+      "actorHeightBU": 0.7785,
+      "footXYZ": [
+        -0.54,
+        0.8,
+        -0.68
+      ]
+    },
+    {
+      "name": "right_A_scale_055",
+      "renderSeconds": 0.505,
+      "site": "right",
+      "camera": "A",
+      "unitsPerMeter": 0.55,
+      "actorHeightBU": 0.9515,
+      "footXYZ": [
+        -0.54,
+        0.8,
+        -0.68
+      ]
+    },
+    {
+      "name": "right_A_scale_100",
+      "renderSeconds": 0.494,
+      "site": "right",
+      "camera": "A",
+      "unitsPerMeter": 1.0,
+      "actorHeightBU": 1.73,
+      "footXYZ": [
+        -0.54,
+        0.8,
+        -0.68
+      ]
+    },
+    {
+      "name": "right_B_scale_035",
+      "renderSeconds": 0.512,
+      "site": "right",
+      "camera": "B",
+      "unitsPerMeter": 0.35,
+      "actorHeightBU": 0.6055,
+      "footXYZ": [
+        -0.54,
+        0.8,
+        -0.68
+      ]
+    },
+    {
+      "name": "right_B_scale_045",
+      "renderSeconds": 0.492,
+      "site": "right",
+      "camera": "B",
+      "unitsPerMeter": 0.45,
+      "actorHeightBU": 0.7785,
+      "footXYZ": [
+        -0.54,
+        0.8,
+        -0.68
+      ]
+    },
+    {
+      "name": "right_B_scale_055",
+      "renderSeconds": 0.491,
+      "site": "right",
+      "camera": "B",
+      "unitsPerMeter": 0.55,
+      "actorHeightBU": 0.9515,
+      "footXYZ": [
+        -0.54,
+        0.8,
+        -0.68
+      ]
+    },
+    {
+      "name": "right_B_scale_100",
+      "renderSeconds": 0.489,
+      "site": "right",
+      "camera": "B",
+      "unitsPerMeter": 1.0,
+      "actorHeightBU": 1.73,
+      "footXYZ": [
+        -0.54,
+        0.8,
+        -0.68
+      ]
+    }
+  ],
+  "unitsPerMeterCandidates": [
+    0.35,
+    0.45,
+    0.55,
+    1.0
+  ],
+  "legacy": 1.0,
+  "positions": {
+    "left": [
+      -1.03,
+      0.65,
+      -0.71
+    ],
+    "right": [
+      -0.54,
+      0.8,
+      -0.68
+    ]
+  },
+  "cameras": {
+    "A": {
+      "pos": [
+        2,
+        -2,
+        1.65
+      ],
+      "aim": [
+        -3,
+        1.5,
+        0
+      ],
+      "lens": 28
+    },
+    "B": {
+      "pos": [
+        2.5,
+        -2.8,
+        1.8
+      ],
+      "aim": [
+        -3,
+        1.5,
+        0
+      ],
+      "lens": 26
+    }
+  },
+  "blendPath": "I:\\BlenderAssets\\Incoming\\WAR105-s3-scale-calibration-20261120\\WAR105_S3_scale_0p45_UNAPPROVED.blend",
+  "totalElapsedSeconds": 9.784
+}

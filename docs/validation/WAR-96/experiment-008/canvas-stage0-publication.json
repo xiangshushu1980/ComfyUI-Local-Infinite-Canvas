@@ -1,0 +1,21 @@
+{
+  "status": "PASS_API_PUBLISH_VISUAL_UNKNOWN",
+  "startedAtUtc": "2026-11-19T08:10:23.351700+00:00",
+  "endedAtUtc": "2026-11-19T08:10:23.428436+00:00",
+  "beforeNodeCount": 54,
+  "afterNodeCount": 57,
+  "mainNodeId": "war96-008-main-markdown",
+  "inputNodeIds": [
+    "war96-008-frozen-raw-prompt",
+    "war96-008-ref-perspective",
+    "war96-008-ref-topdown"
+  ],
+  "oldNodesPreserved": true,
+  "oldConnectionsPreserved": true,
+  "requestSha": "e163e77f1d83522f9f95bd4e8cce5184e54e36a1eafe638c806bf887c4b01336",
+  "refShas": [
+    "ffb61cf8392b74d46f339145fc82a177074b6ed57e957d66de1b7d10084890c8",
+    "0c456cc43bbfc28e026d075b45096ed0f89fe4fe0d5bb8747c8453788e106f5f"
+  ],
+  "browserPixelVerified": false
+}

@@ -1,0 +1,203 @@
+{
+  "status": "AMBIGUOUS",
+  "path": "docs/knowledge-governance.md",
+  "sources": [
+    {
+      "source_id": "0831acd3ac4218ceb776cfc7",
+      "root": "/home/sean/projects/canvas-lab",
+      "path": "docs/knowledge-governance.md",
+      "scope": "docs",
+      "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+      "head": "78f16a627c9f4d63c6bfad59e8b10b1da915a823",
+      "status": "tracked_clean",
+      "staged": false,
+      "sha256": "e70a6912ca2faf082cd81a006ef5e54e25a7afe19df6498eaee0aff012fe02a2",
+      "bytes": 1334,
+      "lines": 10,
+      "scopes": [
+        "docs"
+      ]
+    },
+    {
+      "source_id": "c5c7d791f568af12cdfdbe90",
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+      "path": "docs/knowledge-governance.md",
+      "scope": "docs",
+      "branch": "refs/heads/codex/war-126-r2k2-isolated-20261124",
+      "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+      "status": "tracked_clean",
+      "staged": false,
+      "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f",
+      "bytes": 1199,
+      "lines": 10,
+      "scopes": [
+        "docs"
+      ]
+    },
+    {
+      "source_id": "1ccc92c533c0dea1c71800df",
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+      "path": "docs/knowledge-governance.md",
+      "scope": "docs",
+      "branch": "refs/heads/codex/war-151-i1-20261124",
+      "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+      "status": "tracked_clean",
+      "staged": false,
+      "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f",
+      "bytes": 1199,
+      "lines": 10,
+      "scopes": [
+        "docs"
+      ]
+    },
+    {
+      "source_id": "4636f6b5e0f4ee96460c2f61",
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-20261117",
+      "path": "docs/knowledge-governance.md",
+      "scope": "docs",
+      "branch": "refs/heads/war-35-stage-b-20261117",
+      "head": "d2ec0028a63084b54f3a09b173ac989765926177",
+      "status": "tracked_clean",
+      "staged": false,
+      "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f",
+      "bytes": 1199,
+      "lines": 10,
+      "scopes": [
+        "docs"
+      ]
+    },
+    {
+      "source_id": "8ddb8cc58510605771764156",
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-rc2-20261117",
+      "path": "docs/knowledge-governance.md",
+      "scope": "docs",
+      "branch": "refs/heads/war-35-stage-b-rc2-20261117",
+      "head": "baced88c1071ac235f4194331673a44ea60c4164",
+      "status": "tracked_clean",
+      "staged": false,
+      "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f",
+      "bytes": 1199,
+      "lines": 10,
+      "scopes": [
+        "docs"
+      ]
+    },
+    {
+      "source_id": "6cb50981834ce715be1db74b",
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-35-v0-freeze-preflight-20261117",
+      "path": "docs/knowledge-governance.md",
+      "scope": "docs",
+      "branch": "refs/heads/war-35-v0-freeze-preflight-20261117",
+      "head": "f00be854382259a3dc8f7aff4958570807b4a6fc",
+      "status": "tracked_clean",
+      "staged": false,
+      "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f",
+      "bytes": 1199,
+      "lines": 10,
+      "scopes": [
+        "docs"
+      ]
+    },
+    {
+      "source_id": "e688db806869dc6dd6268526",
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+      "path": "docs/knowledge-governance.md",
+      "scope": "docs",
+      "branch": "refs/heads/codex/war-36-38-42-interface-audit-20261123",
+      "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+      "status": "tracked_clean",
+      "staged": false,
+      "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f",
+      "bytes": 1199,
+      "lines": 10,
+      "scopes": [
+        "docs"
+      ]
+    },
+    {
+      "source_id": "cd5c8dab65969d10a7bfd182",
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+      "path": "docs/knowledge-governance.md",
+      "scope": "docs",
+      "branch": "refs/heads/codex/war-36-d1-astra-audit-20261124",
+      "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+      "status": "tracked_clean",
+      "staged": false,
+      "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f",
+      "bytes": 1199,
+      "lines": 10,
+      "scopes": [
+        "docs"
+      ]
+    },
+    {
+      "source_id": "261bce256bc04669e98b8054",
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+      "path": "docs/knowledge-governance.md",
+      "scope": "docs",
+      "branch": "refs/heads/codex/war-36-d1-offline-20261123",
+      "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+      "status": "tracked_clean",
+      "staged": false,
+      "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f",
+      "bytes": 1199,
+      "lines": 10,
+      "scopes": [
+        "docs"
+      ]
+    },
+    {
+      "source_id": "569eb391ac79fc2a6ec8829b",
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+      "path": "docs/knowledge-governance.md",
+      "scope": "docs",
+      "branch": "refs/heads/codex/war-36-d1-sol-repair-20261124",
+      "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+      "status": "tracked_clean",
+      "staged": false,
+      "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f",
+      "bytes": 1199,
+      "lines": 10,
+      "scopes": [
+        "docs"
+      ]
+    },
+    {
+      "source_id": "2d85096b7df416d37af49d2a",
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+      "path": "docs/knowledge-governance.md",
+      "scope": "docs",
+      "branch": "refs/heads/codex/war-38-empty-frame-fix-20261123",
+      "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+      "status": "tracked_clean",
+      "staged": false,
+      "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f",
+      "bytes": 1199,
+      "lines": 10,
+      "scopes": [
+        "docs"
+      ]
+    },
+    {
+      "source_id": "09c7dc69694dd0d533de7bda",
+      "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+      "path": "docs/knowledge-governance.md",
+      "scope": "docs",
+      "branch": "refs/heads/codex/war-38-h3-compiler",
+      "head": "7d016522258600e495283f7338b19e511fc33210",
+      "status": "tracked_clean",
+      "staged": false,
+      "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f",
+      "bytes": 1199,
+      "lines": 10,
+      "scopes": [
+        "docs"
+      ]
+    }
+  ],
+  "hashes": [
+    "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f",
+    "e70a6912ca2faf082cd81a006ef5e54e25a7afe19df6498eaee0aff012fe02a2"
+  ],
+  "generation": 1
+}

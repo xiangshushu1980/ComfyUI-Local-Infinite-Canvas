@@ -1,0 +1,18 @@
+[
+  {
+    "index": 0,
+    "name": "WAR96_X2_0_842a925d2b5d_160769ee.png",
+    "role": "Image 1: perspective-only SPATIAL LAYOUT reference from southwest to northeast. Use furniture, tabletop placements, door position relative to north wall. Do not imitate proxy colors, surfaces, shape or rendering style.",
+    "sha256": "842a925d2b5d2797db6afdab5431db0c0954b8c9fb2945dbde94f9652ac919ea",
+    "source": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/controlled-x2/references/perspective-control.png",
+    "subfolder": ""
+  },
+  {
+    "index": 1,
+    "name": "WAR96_X2_1_c7581d0423c3_45458361.png",
+    "role": "Image 2: NORTH-UP floor plan of same room. North is upper wall with long table, EAST is right-hand wall with a single door opening, and paper/blue folder/small key are all on tabletop. Preserve room topology and object relations ONLY. Do not reproduce overhead viewpoint, drawing, or appearance.",
+    "sha256": "c7581d0423c3794abe947835528f4a0cf998446480c810e8aa3bda9cd5dc47d8",
+    "source": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/controlled-x2/references/topdown-control.png",
+    "subfolder": ""
+  }
+]

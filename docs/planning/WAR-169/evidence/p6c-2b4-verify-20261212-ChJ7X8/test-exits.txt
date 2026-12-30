@@ -1,0 +1,5 @@
+server-baseline=0
+director-baseline=0
+server-resources=0
+gateway-resources=0
+pi-adapter=0

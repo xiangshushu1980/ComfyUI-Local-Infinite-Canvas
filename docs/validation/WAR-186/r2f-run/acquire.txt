@@ -1,0 +1,5 @@
+租约 fddf8758-8edd-4218-9140-e89add48caaa 已授予（canvas-lab-chatgpt-dcr-WAR-186-R2f）
+  资源: gpu:0 · ttl 900000ms
+  到期: 2026-12-12T13:33:43.035260585Z
+  心跳: hive-resource lease heartbeat fddf8758-8edd-4218-9140-e89add48caaa --ttl 900000
+  释放: hive-resource lease release fddf8758-8edd-4218-9140-e89add48caaa

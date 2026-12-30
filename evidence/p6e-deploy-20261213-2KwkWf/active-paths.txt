@@ -1,0 +1,2 @@
+runtime=/home/sean/.local/share/canvas-lab/runtime
+release=/home/sean/.local/share/canvas-lab/releases/unified-f10f254-war169

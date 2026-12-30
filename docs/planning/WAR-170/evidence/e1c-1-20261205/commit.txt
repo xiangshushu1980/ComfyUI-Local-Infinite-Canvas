@@ -1,0 +1,11 @@
+a1c7132 WAR-170 E1c-1: versioned work knowledge catalog and Markdown documents
+ .../src/director-domain/authorized-store.test.ts   |  2 +-
+ .../src/director-domain/business-recovery.ts       |  5 +-
+ .../src/director-domain/knowledge-documents.ts     | 37 +++++++++++
+ .../src/director-domain/script-knowledge.test.ts   | 47 ++++++++++++++
+ packages/ai-director/src/director-domain/store.ts  | 72 +++++++++++++++++++++-
+ .../src/director-service/operator-http.test.ts     | 16 +++++
+ .../src/director-service/operator-http.ts          |  5 ++
+ .../src/director-service/runtime.test.ts           | 53 ++++++++++++++++
+ .../ai-director/src/director-service/runtime.ts    |  5 ++
+ 9 files changed, 238 insertions(+), 4 deletions(-)

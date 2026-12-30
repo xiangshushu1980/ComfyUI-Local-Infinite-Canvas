@@ -1,0 +1,73 @@
+{
+  "prompt": "采用 @CP-1@2",
+  "runId": "ea62648f-1d02-4fda-9319-be4f760065e0",
+  "status": "completed",
+  "usage": {
+    "inputTokens": 37860,
+    "outputTokens": 578,
+    "totalTokens": 38438,
+    "cacheReadTokens": 20736
+  },
+  "elapsedMs": 21502,
+  "items": [
+    {
+      "id": "81d796a8-bf80-4207-865f-e90a5a09209f",
+      "role": "assistant",
+      "text": "已采用 **CP-1@2**，并提交为 **N@7**（创作决定 **CD-1**）。修订聚焦于林雨回到咖啡馆时的情绪表达；窗边所见仍保留为未知，未补定其对象。",
+      "managedRunId": "ea62648f-1d02-4fda-9319-be4f760065e0",
+      "usage": {
+        "inputTokens": 37860,
+        "outputTokens": 578,
+        "cacheReadTokens": 20736
+      }
+    }
+  ],
+  "snapshot": {
+    "latest": "N@7",
+    "entries": [
+      {
+        "ref": "S@1",
+        "kind": "source"
+      },
+      {
+        "ref": "N@5",
+        "kind": "script"
+      },
+      {
+        "ref": "N@6",
+        "kind": "script"
+      },
+      {
+        "ref": "N@7",
+        "kind": "script"
+      },
+      {
+        "ref": "CP-1@1",
+        "title": "验收回收候选",
+        "kind": "document"
+      },
+      {
+        "ref": "CP-1@2",
+        "title": "验收回收候选",
+        "kind": "document"
+      }
+    ],
+    "decisions": [
+      {
+        "candidateRef": "CP-1@2",
+        "candidateSha": "c3ba96b91635fd98b72c67a9e1da76e3cc999662c2841d56d959bfb7bb04a52a",
+        "expectedKnowledge": "N@6",
+        "sourceSha": "17d3cf19182393a1a827b6120c8264a49f4919912c44ee3cac56f62a9344a465",
+        "target": "overall",
+        "direction": "保留窗边所见未知，同时强化林雨回到咖啡馆时的情绪表达。",
+        "rationale": "该候选明确针对 N@6 overall；原文只写陈默望向窗边、林雨顺视线看过去并微笑，未说明窗边对象或所见。强化回返情绪不应补定其对象或改变原文事实。",
+        "authorization": "采用 @CP-1@2",
+        "threadId": "fabe8217-b0cc-4bc5-8359-a97cc0ac39f1",
+        "runId": "ea62648f-1d02-4fda-9319-be4f760065e0",
+        "ref": "CD-1",
+        "appliedKnowledge": "N@7",
+        "createdAt": 1796485449624
+      }
+    ]
+  }
+}

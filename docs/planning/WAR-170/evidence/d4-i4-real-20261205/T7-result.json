@@ -1,0 +1,9 @@
+{
+  "parallel": true,
+  "disconnected": true,
+  "staleParentRejected": true,
+  "idempotentRef": "CP-2@1",
+  "refined": "CP-2@2",
+  "stopped": "interrupted",
+  "error": "USER_STOPPED"
+}

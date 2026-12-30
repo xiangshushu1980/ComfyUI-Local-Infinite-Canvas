@@ -1,0 +1,840 @@
+{
+  "id": "eddd222b168c41d7aa6542667fc437d1",
+  "schemaVersion": 1,
+  "title": "WAR-186 · 360°全景编辑实验审阅",
+  "createdAt": "2026-12-11T16:55:55.114008+00:00",
+  "updatedAt": "2026-12-11T16:55:55.114008+00:00",
+  "nodes": [
+    {
+      "id": "087cc1744a82474eb8e6f91f57c19b98",
+      "type": "text",
+      "title": "WAR-186 · 360°场景编辑对照",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 1880,
+      "height": 160,
+      "metadata": {
+        "content": "R2e 实测：C0整图编辑改变其他方向；C1局部编辑删除第三把椅子并保持原光心。遮罩外像素完全一致；窗侧通道仍未达到要求。双击3D全景节点可交互观察（插件启用时）。以下全部为实验候选，不替换WAR-184。",
+        "status": "success",
+        "fontSize": 22,
+        "issueId": "WAR-186",
+        "studyOnly": true
+      }
+    },
+    {
+      "id": "1ec21e9b87864187a143912d2e4316f5",
+      "type": "image",
+      "title": "B0 · 原始室内全景",
+      "position": {
+        "x": 0,
+        "y": 200
+      },
+      "width": 610,
+      "height": 305,
+      "metadata": {
+        "storageKey": "image:8f97b9382f584228a017b48eae2ce2b5",
+        "content": "",
+        "status": "success",
+        "mediaKind": "image",
+        "naturalWidth": 2048,
+        "naturalHeight": 1024,
+        "bytes": 2401690,
+        "mimeType": "image/png",
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2d-run/B0/output-9-0.png",
+        "sha256": "c99e3261ca60e449c25ab25fcadf7ef59336422f0cd0e20f4c30b3cc189d0f61",
+        "issueId": "WAR-186",
+        "studyOnly": true
+      }
+    },
+    {
+      "id": "9444675b0e3344478bb165ba4a26197d",
+      "type": "image",
+      "title": "C0 · 整图编辑（负对照）",
+      "position": {
+        "x": 640,
+        "y": 200
+      },
+      "width": 610,
+      "height": 305,
+      "metadata": {
+        "storageKey": "image:a081bf459bc444dcbcbbb20f26083667",
+        "content": "",
+        "status": "success",
+        "mediaKind": "image",
+        "naturalWidth": 2048,
+        "naturalHeight": 1024,
+        "bytes": 2686127,
+        "mimeType": "image/png",
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2e-run/C0/output-9-0.png",
+        "sha256": "a2d6538459f571a1c39ab356d31a80612d1e8889875fed017d6c23f0856be2fc",
+        "issueId": "WAR-186",
+        "studyOnly": true
+      }
+    },
+    {
+      "id": "fe3ee51fe331405981b9cc65ae0783c0",
+      "type": "image",
+      "title": "C1 · 局部回贴后的全景",
+      "position": {
+        "x": 1280,
+        "y": 200
+      },
+      "width": 610,
+      "height": 305,
+      "metadata": {
+        "storageKey": "image:68776c55cee04ab19b62b9141dece64e",
+        "content": "",
+        "status": "success",
+        "mediaKind": "image",
+        "naturalWidth": 2048,
+        "naturalHeight": 1024,
+        "bytes": 1995620,
+        "mimeType": "image/png",
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2e-run/C1-patched/edited-erp.png",
+        "sha256": "dca279f96d061064086bbae2eea3818785569132e61aeab61bd232595baf9793",
+        "issueId": "WAR-186",
+        "studyOnly": true
+      }
+    },
+    {
+      "id": "0f3de02af5324524858615e19dbeba3f",
+      "type": "text",
+      "title": "R2e · 透视编辑前后",
+      "position": {
+        "x": 0,
+        "y": 550
+      },
+      "width": 1880,
+      "height": 125,
+      "metadata": {
+        "content": "C0耗时8.03秒，C1耗时6.02秒（已有缓存，非冷启动）。C1同一相机原图→编辑图→回贴图。新旧家具在编辑遮罩内；其他球面区域不变。",
+        "status": "success",
+        "fontSize": 22,
+        "issueId": "WAR-186",
+        "studyOnly": true
+      }
+    },
+    {
+      "id": "1d92ed3bb7f7440c9c9819b2edfa6b70",
+      "type": "image",
+      "title": "原始透视裁图",
+      "position": {
+        "x": 0,
+        "y": 705
+      },
+      "width": 610,
+      "height": 488,
+      "metadata": {
+        "storageKey": "image:b9c78d4bb80f4105a6d2583c7729e550",
+        "content": "",
+        "status": "success",
+        "mediaKind": "image",
+        "naturalWidth": 1200,
+        "naturalHeight": 960,
+        "bytes": 876145,
+        "mimeType": "image/png",
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2e-prep/cpu-check/cutout.png",
+        "sha256": "eaf1ada7c1abb476d94aad93df1923b242478e1897ada33e62500c1a1feec887",
+        "issueId": "WAR-186",
+        "studyOnly": true
+      }
+    },
+    {
+      "id": "24ba14a8fdf741119e092e11a9e357a2",
+      "type": "image",
+      "title": "C1 · Qwen编辑输出",
+      "position": {
+        "x": 640,
+        "y": 705
+      },
+      "width": 610,
+      "height": 488,
+      "metadata": {
+        "storageKey": "image:6a4bd36eb7d545dfb561566810383ddb",
+        "content": "",
+        "status": "success",
+        "mediaKind": "image",
+        "naturalWidth": 1200,
+        "naturalHeight": 960,
+        "bytes": 1511121,
+        "mimeType": "image/png",
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2e-run/C1/output-9-0.png",
+        "sha256": "bc60e760f9989daac7ef74c4cb4ed5857551a03f97146a3e4920a0f3cbf4f90d",
+        "issueId": "WAR-186",
+        "studyOnly": true
+      }
+    },
+    {
+      "id": "d9e7d21e92444f63bf268646f4fb11d0",
+      "type": "image",
+      "title": "C1 · 回贴再取景",
+      "position": {
+        "x": 1280,
+        "y": 705
+      },
+      "width": 610,
+      "height": 488,
+      "metadata": {
+        "storageKey": "image:bf0208c08fa34430a5d393a08b852f9a",
+        "content": "",
+        "status": "success",
+        "mediaKind": "image",
+        "naturalWidth": 1200,
+        "naturalHeight": 960,
+        "bytes": 894148,
+        "mimeType": "image/png",
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2e-run/C1-patched/edited-roundtrip.png",
+        "sha256": "0c4a0770a5011ad45b3157c0ccc3d9b3dd2dc830d864d81167a4a74eaf41ce15",
+        "issueId": "WAR-186",
+        "studyOnly": true
+      }
+    },
+    {
+      "id": "b3628104ebf341b6b7cfb5c519f7455c",
+      "type": "image",
+      "title": "多方向验证 · B0 / C0 / C1",
+      "position": {
+        "x": 0,
+        "y": 1240
+      },
+      "width": 1050,
+      "height": 919,
+      "metadata": {
+        "storageKey": "image:0851cd23046a4c2fb4e8cb84e96491f5",
+        "content": "",
+        "status": "success",
+        "mediaKind": "image",
+        "naturalWidth": 1200,
+        "naturalHeight": 1050,
+        "bytes": 126809,
+        "mimeType": "image/jpeg",
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2e-run/multi-angle-review.jpg",
+        "sha256": "79b79f663607c8c4292bae2b2e7490ffbc1219a96a60c418c309f90c85e7891a",
+        "issueId": "WAR-186",
+        "studyOnly": true
+      }
+    },
+    {
+      "id": "9c7702fc23404b16b19e95a59c25323c",
+      "type": "image",
+      "title": "C1 · 编辑范围",
+      "position": {
+        "x": 1090,
+        "y": 1240
+      },
+      "width": 760,
+      "height": 608,
+      "metadata": {
+        "storageKey": "image:134007677b0c45d09d458a5999c7ac1c",
+        "content": "",
+        "status": "success",
+        "mediaKind": "image",
+        "naturalWidth": 1200,
+        "naturalHeight": 960,
+        "bytes": 849556,
+        "mimeType": "image/png",
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2e-prep/cpu-check/mask-preview.png",
+        "sha256": "d70d97907f0c8795cf046dec79de98d01107287a105108b26c298da03624f5de",
+        "issueId": "WAR-186",
+        "studyOnly": true
+      }
+    },
+    {
+      "id": "c518fdae1f224dc0832ab7813f5a62e7",
+      "type": "text",
+      "title": "历史实验 · R2b/R2d",
+      "position": {
+        "x": 0,
+        "y": 2210
+      },
+      "width": 1880,
+      "height": 95,
+      "metadata": {
+        "content": "以下保留原始输入、历史失败补图、A0–A3、B0/B1以及各方向取景。",
+        "status": "success",
+        "fontSize": 22,
+        "issueId": "WAR-186",
+        "studyOnly": true
+      }
+    },
+    {
+      "id": "cd68ca3715884fba828fdab9bd435ff7",
+      "type": "text",
+      "title": "WAR-186 · 固定光心全景审阅",
+      "position": {
+        "x": 0,
+        "y": 2330
+      },
+      "width": 1960,
+      "height": 150,
+      "metadata": {
+        "content": "从左到右：R2b入口参考扩展 / R2d室内全景优先 / R2e局部编辑预验证。全部是实验候选，尚不替换 WAR-184。固定光心可任意旋转，不能平移。R2e目前仅CPU测试，未生成新家具图。",
+        "fontSize": 21,
+        "status": "success",
+        "issueId": "WAR-186",
+        "studyOnly": true
+      }
+    },
+    {
+      "id": "6e7852fbc10b4068aa98dfc858a42513",
+      "type": "text",
+      "title": "R2b · 入口图扩展",
+      "position": {
+        "x": 0,
+        "y": 2520
+      },
+      "width": 1960,
+      "height": 125,
+      "metadata": {
+        "content": "A0原生18.25s；A1投影46.07s；A2 LoRA 32.05s；A3循环36.05s。全景生成均成功，室内目标机位未满足。下方每图均为实际输出；A3接缝改善为单seed证据。",
+        "fontSize": 21,
+        "status": "success",
+        "issueId": "WAR-186",
+        "studyOnly": true
+      }
+    },
+    {
+      "id": "70587ce26c624d618d1e7143e7b70c5e",
+      "type": "image",
+      "title": "输入 · 原餐馆参考",
+      "position": {
+        "x": 0,
+        "y": 2675
+      },
+      "width": 460,
+      "height": 307,
+      "metadata": {
+        "storageKey": "image:5988cc201d4348f182878d93f8bf841c",
+        "status": "success",
+        "naturalWidth": 1536,
+        "naturalHeight": 1024,
+        "bytes": 2057625,
+        "mimeType": "image/png",
+        "issueId": "WAR-186",
+        "stageId": "R2b",
+        "studyOnly": true,
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2a/restaurant-v2.png",
+        "sha256": "566486317fa8a39e9ccea86dea9981f24cf6e3ed873ca6d071cb32f6892b5bf2",
+        "description": "",
+        "content": "",
+        "mediaKind": "image"
+      }
+    },
+    {
+      "id": "88a9f96dd3374fafa13bf8e96e670187",
+      "type": "image",
+      "title": "输入 · CPU球面投影",
+      "position": {
+        "x": 490,
+        "y": 2675
+      },
+      "width": 460,
+      "height": 230,
+      "metadata": {
+        "storageKey": "image:8427abb57c8f43eb890d2e1bc600dac1",
+        "status": "success",
+        "naturalWidth": 2048,
+        "naturalHeight": 1024,
+        "bytes": 194618,
+        "mimeType": "image/png",
+        "issueId": "WAR-186",
+        "stageId": "R2b",
+        "studyOnly": true,
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2a/A1-projection-candidate.png",
+        "sha256": "d60c860f7fbd49164727d0aa8ae26e5616e268ac5973e7e6ab534fce99e8e9e2",
+        "description": "",
+        "content": "",
+        "mediaKind": "image"
+      }
+    },
+    {
+      "id": "7187b8acebe84b83be12adfb15a27c07",
+      "type": "image",
+      "title": "历史负对照 · 未变机位",
+      "position": {
+        "x": 980,
+        "y": 2675
+      },
+      "width": 460,
+      "height": 307,
+      "metadata": {
+        "storageKey": "image:d9c5b8828144420e9648d474dae88812",
+        "status": "success",
+        "naturalWidth": 1536,
+        "naturalHeight": 1024,
+        "bytes": 2458979,
+        "mimeType": "image/png",
+        "issueId": "WAR-186",
+        "stageId": "R2b",
+        "studyOnly": true,
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2a/failed-angle01.png",
+        "sha256": "8e7eaf46c0cb7f99b8a755551eb36159c1b16178afe6061ad8561aed288f98d0",
+        "description": "",
+        "content": "",
+        "mediaKind": "image"
+      }
+    },
+    {
+      "id": "1911c07dfadc41d2a65afc62282b440f",
+      "type": "image",
+      "title": "A0 · 实际全景",
+      "position": {
+        "x": 0,
+        "y": 3040
+      },
+      "width": 460,
+      "height": 230,
+      "metadata": {
+        "storageKey": "image:2c2c4dec5f004d908ce9d796e5709a40",
+        "status": "success",
+        "naturalWidth": 2048,
+        "naturalHeight": 1024,
+        "bytes": 2744429,
+        "mimeType": "image/png",
+        "issueId": "WAR-186",
+        "stageId": "R2b",
+        "studyOnly": true,
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2b-first-batch/A0/output-9-0.png",
+        "sha256": "9f5322f06b15516878266756a21adbb244520aa3c5c62b693f4c8dc59e19323c",
+        "description": "",
+        "model": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+        "prompt": "Generate a single photorealistic full 360-degree by 180-degree equirectangular panorama (ERP, 2:1 aspect ratio) from the optical center of the supplied restaurant reference. Preserve the observed room layout and art direction: kitchen pass and dark wood counter on the left, central green back door, small cabinet to its left, window-side dining table and two opposing wooden chairs on the right, cream-gray walls, dark green trim and subdued naturalistic lighting. Extend the unseen directions into one coherent compact restaurant interior, preserving scale and plausible circulation. Include floor and ceiling, horizontally seamless wraparound, no people. The supplied view corresponds to yaw zero, looking level; unknown areas are plausible completion, not surveyed geometry.",
+        "elapsedSeconds": 18.253691657999298,
+        "content": "",
+        "mediaKind": "image"
+      }
+    },
+    {
+      "id": "6ed018d500214dd69117c3b21adf2222",
+      "type": "image",
+      "title": "A0 · 多方向取景",
+      "position": {
+        "x": 0,
+        "y": 3315
+      },
+      "width": 460,
+      "height": 390,
+      "metadata": {
+        "storageKey": "image:8c4393cf35b744688c363981ca835195",
+        "status": "success",
+        "naturalWidth": 900,
+        "naturalHeight": 764,
+        "bytes": 51072,
+        "mimeType": "image/jpeg",
+        "issueId": "WAR-186",
+        "stageId": "R2b",
+        "studyOnly": true,
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2b-first-batch/A0/views/contact.jpg",
+        "sha256": "6693003e54f4ebbb542ca58748917a3cd196f2beabf4e842e122df70be5c9fb9",
+        "description": "",
+        "content": "",
+        "mediaKind": "image"
+      }
+    },
+    {
+      "id": "aee253e5d1ab4c7296ad04d3a2e38718",
+      "type": "image",
+      "title": "A1 · 实际全景",
+      "position": {
+        "x": 490,
+        "y": 3040
+      },
+      "width": 460,
+      "height": 230,
+      "metadata": {
+        "storageKey": "image:3c01ef6479a64f37809f6357f54ad3f9",
+        "status": "success",
+        "naturalWidth": 2048,
+        "naturalHeight": 1024,
+        "bytes": 2906425,
+        "mimeType": "image/png",
+        "issueId": "WAR-186",
+        "stageId": "R2b",
+        "studyOnly": true,
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2b-first-batch/A1/output-9-0.png",
+        "sha256": "0e30483e6f7ef36a35ddab0bde8d626046ca1f92e997b2d701dda777a61f5202",
+        "description": "",
+        "model": "qwen_image_2.1_bf16.safetensors",
+        "prompt": "Fill the green areas to complete a seamless 360° equirectangular panorama. Preserve the visible restaurant and extend its plausible architecture, furniture and lighting into the unseen directions. No people.",
+        "elapsedSeconds": 46.06766118800442,
+        "content": "",
+        "mediaKind": "image"
+      }
+    },
+    {
+      "id": "e5cc9e8f18fa41278e087c89e43f9549",
+      "type": "image",
+      "title": "A1 · 多方向取景",
+      "position": {
+        "x": 490,
+        "y": 3315
+      },
+      "width": 460,
+      "height": 390,
+      "metadata": {
+        "storageKey": "image:1398a6def20143aab6a2c3dab2d18629",
+        "status": "success",
+        "naturalWidth": 900,
+        "naturalHeight": 764,
+        "bytes": 45421,
+        "mimeType": "image/jpeg",
+        "issueId": "WAR-186",
+        "stageId": "R2b",
+        "studyOnly": true,
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2b-first-batch/A1/views/contact.jpg",
+        "sha256": "f637e1842201c08e34d17be81fa91b9dc4b5fad94fa6de5400a6678d08df8afd",
+        "description": "",
+        "content": "",
+        "mediaKind": "image"
+      }
+    },
+    {
+      "id": "4a109f78cc014a05a16178cf74c93cbe",
+      "type": "image",
+      "title": "A2 · 实际全景",
+      "position": {
+        "x": 980,
+        "y": 3040
+      },
+      "width": 460,
+      "height": 230,
+      "metadata": {
+        "storageKey": "image:51c87cb4259e4736abab7dcf2f76b0c8",
+        "status": "success",
+        "naturalWidth": 2048,
+        "naturalHeight": 1024,
+        "bytes": 3358801,
+        "mimeType": "image/png",
+        "issueId": "WAR-186",
+        "stageId": "R2b",
+        "studyOnly": true,
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2b-first-batch/A2/output-9-0.png",
+        "sha256": "29a0bd77c3c19b5ec5a36efce70836860483b836be653ee135fe24a13d59b5b4",
+        "description": "",
+        "model": "qwen_image_2.1_bf16.safetensors",
+        "prompt": "Fill the green areas to complete a seamless 360° equirectangular panorama. Preserve the visible restaurant and extend its plausible architecture, furniture and lighting into the unseen directions. No people.",
+        "elapsedSeconds": 32.04966862099536,
+        "content": "",
+        "mediaKind": "image"
+      }
+    },
+    {
+      "id": "70f45f1172244f08af596328784c5344",
+      "type": "image",
+      "title": "A2 · 多方向取景",
+      "position": {
+        "x": 980,
+        "y": 3315
+      },
+      "width": 460,
+      "height": 390,
+      "metadata": {
+        "storageKey": "image:5d7bbd1f11af4e6ca41dcfd154793546",
+        "status": "success",
+        "naturalWidth": 900,
+        "naturalHeight": 764,
+        "bytes": 65210,
+        "mimeType": "image/jpeg",
+        "issueId": "WAR-186",
+        "stageId": "R2b",
+        "studyOnly": true,
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2b-first-batch/A2/views/contact.jpg",
+        "sha256": "97b93730ded5c0668f635b0ea7112ac1903ea101dd371e63a19f29eb734b33e5",
+        "description": "",
+        "content": "",
+        "mediaKind": "image"
+      }
+    },
+    {
+      "id": "5aaf686dd2714fd398dd780225fef97e",
+      "type": "image",
+      "title": "A3 · 实际全景",
+      "position": {
+        "x": 1470,
+        "y": 3040
+      },
+      "width": 460,
+      "height": 230,
+      "metadata": {
+        "storageKey": "image:9b5b8f2f135d411ea1d0bf5cf48af5cd",
+        "status": "success",
+        "naturalWidth": 2048,
+        "naturalHeight": 1024,
+        "bytes": 3314342,
+        "mimeType": "image/png",
+        "issueId": "WAR-186",
+        "stageId": "R2b",
+        "studyOnly": true,
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2b-first-batch/A3/output-9-0.png",
+        "sha256": "927fdc875143ac6dc3a6a256c1309a271ac99e5c48fa4372c4d4cdcf0fc5fb7b",
+        "description": "",
+        "model": "qwen_image_2.1_bf16.safetensors",
+        "prompt": "Fill the green areas to complete a seamless 360° equirectangular panorama. Preserve the visible restaurant and extend its plausible architecture, furniture and lighting into the unseen directions. No people.",
+        "elapsedSeconds": 36.053371977002826,
+        "content": "",
+        "mediaKind": "image"
+      }
+    },
+    {
+      "id": "463fb6caa0944755b85699cc6a4c8668",
+      "type": "image",
+      "title": "A3 · 多方向取景",
+      "position": {
+        "x": 1470,
+        "y": 3315
+      },
+      "width": 460,
+      "height": 390,
+      "metadata": {
+        "storageKey": "image:63f4254c744242c788fe141143a19e4b",
+        "status": "success",
+        "naturalWidth": 900,
+        "naturalHeight": 764,
+        "bytes": 62108,
+        "mimeType": "image/jpeg",
+        "issueId": "WAR-186",
+        "stageId": "R2b",
+        "studyOnly": true,
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2b-first-batch/A3/views/contact.jpg",
+        "sha256": "b231ec5080a4e523e0c381cd33c28847b91bce72565333c6fcc345f24dc40fff",
+        "description": "",
+        "content": "",
+        "mediaKind": "image"
+      }
+    },
+    {
+      "id": "6c49bfc421264533b980c8ae72a8944e",
+      "type": "text",
+      "title": "R2d · 室内全景优先",
+      "position": {
+        "x": 0,
+        "y": 3750
+      },
+      "width": 1960,
+      "height": 125,
+      "metadata": {
+        "content": "B0纯文本10.03s，室内光心成立，但三把椅子、窗侧通道不满足。B1参考图编辑6.03s，未通过新机位门槛，B2未执行。",
+        "fontSize": 21,
+        "status": "success",
+        "issueId": "WAR-186",
+        "studyOnly": true
+      }
+    },
+    {
+      "id": "f0a8d4a2ebf743748aa3768d8780689f",
+      "type": "image",
+      "title": "B0 · 室内全景原图",
+      "position": {
+        "x": 0,
+        "y": 3910
+      },
+      "width": 640,
+      "height": 320,
+      "metadata": {
+        "storageKey": "image:a1793ba7eb5148e1939cd4ae7d1eb960",
+        "status": "success",
+        "naturalWidth": 2048,
+        "naturalHeight": 1024,
+        "bytes": 2401690,
+        "mimeType": "image/png",
+        "issueId": "WAR-186",
+        "stageId": "R2d",
+        "studyOnly": true,
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2d-run/B0/output-9-0.png",
+        "sha256": "c99e3261ca60e449c25ab25fcadf7ef59336422f0cd0e20f4c30b3cc189d0f61",
+        "description": "",
+        "model": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+        "prompt": "A modest neighborhood noodle restaurant at night after closing, one coherent compact interior. Muted old teal-green door and window trim, cream-gray plaster, dark wood furniture, restrained terracotta, warm practical lights and cool kitchen fill, clean but slightly worn, grounded realistic live-action film art direction. North wall: one central green back door, small low cabinet to its left with stable adjacent support. West wall: open kitchen serving hatch and long dark counter; separate small work table near the south-west. East wall: one large dark window and warm wall lamp, one square dark wooden dining table with exactly two chairs facing each other across it, with the outer chair separated from the window wall by a clearly walkable floor aisle and room to pull it back. One small peacock-blue ceramic saucer on the empty table. South wall: entrance and entry ceiling lamp, distinct from window lamp. Maintain an open central aisle connecting work area, back door and table. Empty room, no people, no food. The room footprint of roughly 6 by 5 meters and clearances are design candidates, not measured facts. Create a single true full 360-degree by 180-degree equirectangular panorama, 2:1 ERP, not a perspective image. Camera optical center at standing eye height in the open central indoor aisle, slightly south-west of the dining table, physically inside the restaurant with the entrance behind it. No threshold or nearby doorway enclosing the view. Center yaw 0 faces the north/back-door wall; right quarter faces east/window-side table; left quarter faces west/kitchen; left and right image edges wrap continuously through the south entrance wall. Include continuous ceiling and floor, plausible perspective and one connected interior. Prioritize clearly visible dining table, both chairs, and the aisle along the window.",
+        "elapsedSeconds": 10.02589215500484,
+        "content": "",
+        "mediaKind": "image"
+      }
+    },
+    {
+      "id": "15d18473b1b64a688d2338aeb471af44",
+      "type": "image",
+      "title": "B0 · 各方向取景",
+      "position": {
+        "x": 670,
+        "y": 3910
+      },
+      "width": 540,
+      "height": 540,
+      "metadata": {
+        "storageKey": "image:e5e8a89bd2374acca685e4343bec5f1c",
+        "status": "success",
+        "naturalWidth": 960,
+        "naturalHeight": 960,
+        "bytes": 89107,
+        "mimeType": "image/jpeg",
+        "issueId": "WAR-186",
+        "stageId": "R2d",
+        "studyOnly": true,
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2d-run/B0/views/contact.jpg",
+        "sha256": "b625e635988651817accbd51cb220bf5e98e4485cd07cf41c9817da2a434ab27",
+        "description": "",
+        "content": "",
+        "mediaKind": "image"
+      }
+    },
+    {
+      "id": "7ffb26a405da495ea6486bd67caaa8ab",
+      "type": "image",
+      "title": "B1 · 机位转换负对照",
+      "position": {
+        "x": 1240,
+        "y": 3910
+      },
+      "width": 650,
+      "height": 433,
+      "metadata": {
+        "storageKey": "image:ba13711866ba483a8d1e0453a5f831b9",
+        "status": "success",
+        "naturalWidth": 1536,
+        "naturalHeight": 1024,
+        "bytes": 2465332,
+        "mimeType": "image/png",
+        "issueId": "WAR-186",
+        "stageId": "R2d",
+        "studyOnly": true,
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2d-run/B1/output-9-0.png",
+        "sha256": "c1b11fabb2babfbe43ba65a1ed08f9e5ee64fe0b0acdfbf345ee63356b9146c8",
+        "description": "",
+        "model": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+        "prompt": "A modest neighborhood noodle restaurant at night after closing, one coherent compact interior. Muted old teal-green door and window trim, cream-gray plaster, dark wood furniture, restrained terracotta, warm practical lights and cool kitchen fill, clean but slightly worn, grounded realistic live-action film art direction. North wall: one central green back door, small low cabinet to its left with stable adjacent support. West wall: open kitchen serving hatch and long dark counter; separate small work table near the south-west. East wall: one large dark window and warm wall lamp, one square dark wooden dining table with exactly two chairs facing each other across it, with the outer chair separated from the window wall by a clearly walkable floor aisle and room to pull it back. One small peacock-blue ceramic saucer on the empty table. South wall: entrance and entry ceiling lamp, distinct from window lamp. Maintain an open central aisle connecting work area, back door and table. Empty room, no people, no food. The room footprint of roughly 6 by 5 meters and clearances are design candidates, not measured facts. Use the supplied image as an art-direction and established landmark reference only, NOT its camera position or framing. This is a newly photographed view of the proposed same restaurant: physically move the camera several steps through the entrance, to standing eye height in the open interior aisle slightly south-west of the dining table. Face diagonally east-north-east toward the right window and dining table, looking along the window wall enough to reveal the floor gap behind the window-side chair. Rectilinear landscape wide view, approximately 75-degree horizontal field of view, level camera. Both chairs face each other; show both chair backs, chair legs, table legs, and the uninterrupted strip of empty floor between outer chair and window wall. Preserve the visible north/back door and west kitchen relationships wherever in the field of view. The entrance is behind the camera, no close entrance jambs or threshold frame in foreground. Do not merely crop, zoom or rotate the supplied doorway image.",
+        "elapsedSeconds": 6.025342078006361,
+        "content": "",
+        "mediaKind": "image"
+      }
+    },
+    {
+      "id": "096eb4b0251d442789da2190394af0ca",
+      "type": "image",
+      "title": "B0 · 桌椅局部问题",
+      "position": {
+        "x": 0,
+        "y": 4280
+      },
+      "width": 640,
+      "height": 427,
+      "metadata": {
+        "storageKey": "image:e0aff218d0d8410fadb77fca8a42e2d4",
+        "status": "success",
+        "naturalWidth": 1200,
+        "naturalHeight": 800,
+        "bytes": 686430,
+        "mimeType": "image/png",
+        "issueId": "WAR-186",
+        "stageId": "R2d",
+        "studyOnly": true,
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2d-run/B0/views/table-target.png",
+        "sha256": "9718415ad823716c0fe827bac464def0e0b24ffc49bc4f8f90d8bd0ea134dc2c",
+        "description": "",
+        "content": "",
+        "mediaKind": "image"
+      }
+    },
+    {
+      "id": "549d39c365724ba79e31c78730ef86cc",
+      "type": "text",
+      "title": "R2e · 局部编辑准备",
+      "position": {
+        "x": 0,
+        "y": 4770
+      },
+      "width": 1960,
+      "height": 150,
+      "metadata": {
+        "content": "CPU固定坐标取景及羽化回贴：无修改回贴、遮罩外像素完全一致；编辑支持范围占全景11.28%。绿区为候选遮罩，不是生成结果。下一步C0整图编辑与C1局部编辑回贴各一次，需新GPU授权。",
+        "fontSize": 21,
+        "status": "success",
+        "issueId": "WAR-186",
+        "studyOnly": true
+      }
+    },
+    {
+      "id": "947e404064b24b1da34197816c2ebe9e",
+      "type": "image",
+      "title": "C1 · 透视输入",
+      "position": {
+        "x": 0,
+        "y": 4950
+      },
+      "width": 600,
+      "height": 480,
+      "metadata": {
+        "storageKey": "image:e6221bce133c479fbc56b9463b2352a8",
+        "status": "success",
+        "naturalWidth": 1200,
+        "naturalHeight": 960,
+        "bytes": 876145,
+        "mimeType": "image/png",
+        "issueId": "WAR-186",
+        "stageId": "R2e",
+        "studyOnly": true,
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2e-prep/cpu-check/cutout.png",
+        "sha256": "eaf1ada7c1abb476d94aad93df1923b242478e1897ada33e62500c1a1feec887",
+        "description": "",
+        "content": "",
+        "mediaKind": "image"
+      }
+    },
+    {
+      "id": "10b3da9f1cb843d293e56026fc5ce5b5",
+      "type": "image",
+      "title": "C1 · 计划修改区（绿）",
+      "position": {
+        "x": 640,
+        "y": 4950
+      },
+      "width": 600,
+      "height": 480,
+      "metadata": {
+        "storageKey": "image:d7c10b33a5f74cdba0e7109104ea7136",
+        "status": "success",
+        "naturalWidth": 1200,
+        "naturalHeight": 960,
+        "bytes": 849556,
+        "mimeType": "image/png",
+        "issueId": "WAR-186",
+        "stageId": "R2e",
+        "studyOnly": true,
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2e-prep/cpu-check/mask-preview.png",
+        "sha256": "d70d97907f0c8795cf046dec79de98d01107287a105108b26c298da03624f5de",
+        "description": "",
+        "content": "",
+        "mediaKind": "image"
+      }
+    },
+    {
+      "id": "00636b55f19f457980352921931c5af4",
+      "type": "image",
+      "title": "C1 · 球面修改区",
+      "position": {
+        "x": 1280,
+        "y": 4950
+      },
+      "width": 600,
+      "height": 300,
+      "metadata": {
+        "storageKey": "image:3a8dd709a4644a178bd7023739ad0987",
+        "status": "success",
+        "naturalWidth": 2048,
+        "naturalHeight": 1024,
+        "bytes": 30498,
+        "mimeType": "image/png",
+        "issueId": "WAR-186",
+        "stageId": "R2e",
+        "studyOnly": true,
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2e-prep/cpu-check/erp-mask.png",
+        "sha256": "49090d864a3dde94e7266d5bc98580232c50c95aa0321deaa5adf1262ee08538",
+        "description": "",
+        "content": "",
+        "mediaKind": "image"
+      }
+    }
+  ],
+  "connections": []
+}

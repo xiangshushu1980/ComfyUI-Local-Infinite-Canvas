@@ -1,0 +1,5 @@
+M	comfyui-gateway/src/hive-execution-gate.js
+M	comfyui-gateway/test/hive-execution-gate.test.js
+M	packages/server/src/models/strata-lease-protocol.ts
+M	packages/server/src/models/strata-real-io.test.ts
+M	packages/server/src/models/strata-real-io.ts

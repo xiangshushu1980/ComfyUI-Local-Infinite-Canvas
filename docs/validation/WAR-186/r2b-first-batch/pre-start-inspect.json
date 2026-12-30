@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-11T11:40:44.407Z",
+  "serviceId": "comfyui",
+  "profileId": null,
+  "requirements": {
+    "resources": [
+      "gpu:0"
+    ]
+  },
+  "runtime": {
+    "status": "stopped",
+    "source": "systemd-user:comfyui.service",
+    "capturedAt": "2026-12-11T11:40:34Z",
+    "value": "inactive",
+    "error": null
+  },
+  "health": {
+    "status": "unknown",
+    "source": "http://127.0.0.1:8188/system_stats",
+    "capturedAt": "2026-12-11T11:40:44.406Z",
+    "value": null,
+    "error": "The operation was aborted due to timeout"
+  },
+  "workload": {
+    "status": "unknown",
+    "source": "http://127.0.0.1:8188/queue",
+    "capturedAt": "2026-12-11T11:40:44.407Z",
+    "value": null,
+    "error": "The operation was aborted due to timeout"
+  },
+  "hardware": {
+    "status": "known",
+    "source": "http://127.0.0.1:3190/api/resources",
+    "capturedAt": "2026-12-11T11:40:34.503316993Z",
+    "value": {
+      "cpu:Eric": {
+        "discovered": true,
+        "host": "Eric",
+        "id": "cpu:Eric",
+        "kind": "cpu",
+        "metrics": {
+          "cores": 32,
+          "load1": 0.08,
+          "loadPct": 0
+        },
+        "name": "wsl CPU",
+        "updatedAt": "2026-12-11T11:40:34.412539347Z"
+      },
+      "gpu:0": {
+        "discovered": true,
+        "host": "Eric",
+        "id": "gpu:0",
+        "kind": "gpu",
+        "metrics": {
+          "memoryTotalMb": 24564,
+          "memoryUsedMb": 0,
+          "temperatureC": 25.4,
+          "utilizationPct": 0
+        },
+        "name": "NVIDIA GeForce RTX 4090",
+        "updatedAt": "2026-12-11T11:40:34.503312795Z"
+      },
+      "memory:Eric": {
+        "discovered": true,
+        "host": "Eric",
+        "id": "memory:Eric",
+        "kind": "memory",
+        "metrics": {
+          "availableMb": 53804.796875,
+          "freeMb": 53802,
+          "maxSwapMiBpsSinceStart": 62.76964256405089,
+          "minAvailableMbSinceStart": 22778.9765625,
+          "psiFullAvg10": 0,
+          "psiSomeAvg10": 0,
+          "rateWindowSeconds": 2.000387318,
+          "reasons": [],
+          "sampledAt": "2026-12-11T11:40:34.358389339Z",
+          "status": "normal",
+          "swapInMiBps": 0,
+          "swapOutMiBps": 0,
+          "swapTotalMb": 14336,
+          "swapUsedMb": 143.2265625,
+          "totalMb": 56235.671875,
+          "usagePct": 4.3,
+          "usedMb": 2434
+        },
+        "name": "wsl 内存",
+        "updatedAt": "2026-12-11T11:40:34.412543555Z"
+      },
+      "service:comfyui": {
+        "host": "Eric",
+        "id": "service:comfyui",
+        "kind": "service",
+        "metrics": {},
+        "name": "ComfyUI shared instance",
+        "updatedAt": "2026-12-07T13:27:38.63487468Z"
+      },
+      "service:film-piweb": {
+        "host": "Eric",
+        "id": "service:film-piweb",
+        "kind": "service",
+        "metrics": {},
+        "name": "Sean Film PiWeb",
+        "updatedAt": "2026-10-05T08:38:34.162Z"
+      },
+      "service:sean-film-editor": {
+        "host": "Eric",
+        "id": "service:sean-film-editor",
+        "kind": "service",
+        "metrics": {},
+        "name": "[Sean] 短片编辑器",
+        "updatedAt": "2026-10-03T23:01:07.531Z"
+      },
+      "service:sean-reference-workspace": {
+        "host": "Eric",
+        "id": "service:sean-reference-workspace",
+        "kind": "service",
+        "metadata": {
+          "entry": "reference-workspace/server/index.mjs",
+          "owner": "Sean",
+          "port": 4188,
+          "project": "comfy-ops",
+          "url": "http://127.0.0.1:4188"
+        },
+        "metrics": {},
+        "name": "[Sean] Reference 工作台",
+        "updatedAt": "2026-10-02T15:48:13.583Z"
+      },
+      "service:strata-swift-iq3-xxs": {
+        "host": "Eric",
+        "id": "service:strata-swift-iq3-xxs",
+        "kind": "service",
+        "metadata": {
+          "gpu": "gpu:0",
+          "owner": "Sean",
+          "port": 8080,
+          "project": "lmstudio",
+          "unit": "strata-swift-iq3-xxs.service",
+          "url": "http://127.0.0.1:8080/v1/models"
+        },
+        "metrics": {},
+        "name": "Strata Swift 1.5 IQ3_XXS",
+        "updatedAt": "2026-10-11T14:55:18.700Z"
+      }
+    },
+    "error": null
+  },
+  "leases": {
+    "status": "known",
+    "source": "http://127.0.0.1:3190/api/resources/occupancy",
+    "capturedAt": "2026-12-11T11:40:34.515Z",
+    "value": {},
+    "error": null
+  },
+  "identity": null,
+  "execution": {
+    "status": "blocked",
+    "capturedAt": "2026-12-11T11:40:44.407Z",
+    "source": "readiness-policy-v1",
+    "error": null,
+    "reasons": [
+      "SERVICE_NOT_RUNNING",
+      "API_NOT_HEALTHY",
+      "WORKLOAD_UNKNOWN"
+    ],
+    "reservation": "snapshot-only"
+  }
+}

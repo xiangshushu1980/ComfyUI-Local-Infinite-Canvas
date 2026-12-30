@@ -1,0 +1,5 @@
+✔ R2a CPU proof heartbeat failure and cancellation cannot acknowledge unconfirmed custody (1376.055999ms)
+✔ R2a late cancellation during lost release ACK reconciliation preserves original memory pause (1285.430167ms)
+✔ R2a CPU proof cancellation after none heartbeat fault requires confirmed empty release (1079.266529ms)
+✔ R2a CPU proof cancellation after once heartbeat fault requires confirmed empty release (1510.983227ms)
+✔ R2a actual CPU proof success preserves exact receipt even after late cancellation (353.761876ms)

@@ -1,0 +1,9 @@
+MainPID=33466
+ControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/strata-caller.service
+KillMode=mixed
+TriggeredBy=strata-caller.socket
+LoadState=loaded
+ActiveState=active
+SubState=running
+NeedDaemonReload=no
+InvocationID=e93a2c74cd1d48c7ba366e152d6c9736

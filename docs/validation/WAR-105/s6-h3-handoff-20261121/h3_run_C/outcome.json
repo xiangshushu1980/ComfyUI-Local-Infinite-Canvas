@@ -1,0 +1,24 @@
+{
+  "status": "SUCCESS_HISTORY",
+  "promptId": "876a3a55-2d96-4aaa-ab73-47a58742d8e0",
+  "outputs": [
+    {
+      "node": "19",
+      "name": "WAR105_S6_20261121_video1_B_141f_24fps_h264.mp4",
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_video1_B_141f_24fps_h264.mp4",
+      "size": 4716523,
+      "SHA256": "578cc7cbfda5d173c0a8b533160eb33bf6400d98f26a1aefc378d8cb0fdf1db9"
+    },
+    {
+      "node": "15",
+      "name": "C_20261121_seed34001_00001_.mp4",
+      "path": "/home/sean/projects/ComfyUI/output/WAR-105/S6/C_20261121_seed34001_00001_.mp4",
+      "size": 4999724,
+      "SHA256": "f5166d63148e368baf1c76e8fedd4d9ff044c99eccb74a15a388f1961200b251"
+    }
+  ],
+  "elapsedSeconds": 253.5,
+  "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+  "seed": 34001,
+  "steps": 8
+}

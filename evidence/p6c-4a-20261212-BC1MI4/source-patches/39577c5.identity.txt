@@ -1,0 +1,1 @@
+39577c541179cadd9ff363d9923ea43c09006f74 feat(war-179): bind professional model sessions and centralize candidates

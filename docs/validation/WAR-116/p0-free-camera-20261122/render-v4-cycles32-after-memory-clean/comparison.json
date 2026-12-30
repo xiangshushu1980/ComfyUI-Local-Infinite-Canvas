@@ -1,0 +1,16 @@
+{
+  "initial": {
+    "seconds": 26.489,
+    "perFrame": 2.6489
+  },
+  "afterCleanup": {
+    "seconds": 26.319,
+    "perFrame": 2.6319
+  },
+  "deltaSeconds": -0.17,
+  "deltaPct": -0.642,
+  "cyclesToEeveePerFrameRatio": 5.003,
+  "estimated141FrameSeconds": 371.1,
+  "equivalentSettingsVerified": true,
+  "pngCountVerified": 10
+}

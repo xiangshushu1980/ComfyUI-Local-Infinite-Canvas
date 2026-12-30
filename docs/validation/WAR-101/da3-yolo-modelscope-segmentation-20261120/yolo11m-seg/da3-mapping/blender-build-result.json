@@ -1,0 +1,32 @@
+{
+  "status": "BLENDER_REOPEN_PENDING",
+  "sourceVertices": 132307,
+  "sourceTriangles": 257148,
+  "segmentedInstances": [
+    {
+      "name": "INSTANCE_01_CHAIR_YOLO_MASK",
+      "exactTriangles": 25358,
+      "simplifiedTriangles": 6338
+    },
+    {
+      "name": "INSTANCE_02_CHAIR_YOLO_MASK",
+      "exactTriangles": 18596,
+      "simplifiedTriangles": 4649
+    },
+    {
+      "name": "INSTANCE_03_TABLE_YOLO_MASK",
+      "exactTriangles": 49453,
+      "simplifiedTriangles": 12363
+    },
+    {
+      "name": "INSTANCE_04_CHAIR_YOLO_MASK",
+      "exactTriangles": 3455,
+      "simplifiedTriangles": 863
+    }
+  ],
+  "totalExactTriangles": 96862,
+  "totalSimplifiedTriangles": 24213,
+  "blendFile": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-101\\da3-yolo-modelscope-segmentation-20261120\\yolo11m-seg\\da3-mapping\\WAR101_YOLO11m_DA3_instances_visible_only.blend",
+  "blendSHA256": "0f5975b2aa15864981a306d6651f2358722baaef2efd8c7fb51a9b2e3c00cc24",
+  "elapsedSeconds": 2.72
+}

@@ -1,0 +1,250 @@
+{
+  "stage": "R2c",
+  "method": "text-grounded ROI + manually preselected S3 anchor seeded GrabCut",
+  "maskIsAutomaticOpenVocabSegmentation": false,
+  "modelTextGrounding": "Florence-2-base-ft CPU",
+  "modelIndependentTrue3DLabels": false,
+  "sourceSceneUnits": "courtyard BU not meters",
+  "results": [
+    {
+      "shot": "A_push",
+      "frame": 1,
+      "observationId": "A_push-f1-stone-lantern",
+      "label": "stone lantern",
+      "sourceType": "Florence-2 phrase grounding + prior S3 anchor selected box + OpenCV GrabCut",
+      "modelConfidence": null,
+      "maskScoreNotCalibrated": true,
+      "modelPrompt": "stone lantern",
+      "allCandidateBoxes": [
+        [
+          452.6400146484375,
+          332.3699951171875,
+          493.9200134277344,
+          403.1099853515625
+        ],
+        [
+          421.9200134277344,
+          384.75,
+          452.6400146484375,
+          436.5899963378906
+        ]
+      ],
+      "selectedBoundingBox": [
+        452.6400146484375,
+        332.3699951171875,
+        493.9200134277344,
+        403.1099853515625
+      ],
+      "anchorProjectionTopXY": [
+        460.947820983274,
+        334.485674646438
+      ],
+      "anchorProjectionBottomXY": [
+        465.8157581387846,
+        399.35966260749547
+      ],
+      "anchorProjectionMidXY": [
+        463.38178956102934,
+        366.9226686269667
+      ],
+      "bboxCenterResidualVsPriorAnchorPx": 9.932,
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0001.png",
+      "sourceImageSHA256": "8fc5de14bc01a56ccb57547bf3a7c01d825e2be8434762ec411cfef6789d769b",
+      "grabCutRectXYWH": [
+        444,
+        322,
+        57,
+        91
+      ],
+      "pixels": 1275,
+      "areaFractionWithinRect": 0.2458,
+      "status": "HEURISTIC_MASK",
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/A_push_f0001_stone-lantern-seeded.png",
+      "maskBinary": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/A_push_f0001_stone-lantern-seeded.bin",
+      "maskSHA256": "817709e3a51745b0f33ee2e53bb8581b72fe55b6c44974537de93d68a7cafa9c",
+      "timeSeconds": 0.809
+    },
+    {
+      "shot": "A_push",
+      "frame": 144,
+      "observationId": "A_push-f144-stone-lantern",
+      "label": "stone lantern",
+      "sourceType": "Florence-2 phrase grounding + prior S3 anchor selected box + OpenCV GrabCut",
+      "modelConfidence": null,
+      "maskScoreNotCalibrated": true,
+      "modelPrompt": "stone lantern",
+      "allCandidateBoxes": [
+        [
+          437.2799987792969,
+          335.07000732421875,
+          487.20001220703125,
+          417.69000244140625
+        ],
+        [
+          693.5999755859375,
+          360.989990234375,
+          752.1599731445312,
+          418.2300109863281
+        ],
+        [
+          405.6000061035156,
+          399.3299865722656,
+          441.1199951171875,
+          460.8900146484375
+        ]
+      ],
+      "selectedBoundingBox": [
+        437.2799987792969,
+        335.07000732421875,
+        487.20001220703125,
+        417.69000244140625
+      ],
+      "anchorProjectionTopXY": [
+        448.84414213352574,
+        338.3335065489155
+      ],
+      "anchorProjectionBottomXY": [
+        454.582504502225,
+        412.89642988127935
+      ],
+      "anchorProjectionMidXY": [
+        451.7133233178754,
+        375.6149682150974
+      ],
+      "bboxCenterResidualVsPriorAnchorPx": 10.554,
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0144.png",
+      "sourceImageSHA256": "575ba3274ad82834c9a90577631a4f59822ae02221f928449bdfcb52aa619ed0",
+      "grabCutRectXYWH": [
+        428,
+        323,
+        68,
+        106
+      ],
+      "pixels": 1352,
+      "areaFractionWithinRect": 0.1876,
+      "status": "HEURISTIC_MASK",
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/A_push_f0144_stone-lantern-seeded.png",
+      "maskBinary": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/A_push_f0144_stone-lantern-seeded.bin",
+      "maskSHA256": "29c1d288ad46e32a9985c040e524f6ae5d9952d96e1e85884159c6f77734e68f",
+      "timeSeconds": 0.74
+    },
+    {
+      "shot": "D_truck",
+      "frame": 1,
+      "observationId": "D_truck-f1-stone-lantern",
+      "label": "stone lantern",
+      "sourceType": "Florence-2 phrase grounding + prior S3 anchor selected box + OpenCV GrabCut",
+      "modelConfidence": null,
+      "maskScoreNotCalibrated": true,
+      "modelPrompt": "stone lantern",
+      "allCandidateBoxes": [
+        [
+          452.6400146484375,
+          327.510009765625,
+          484.32000732421875,
+          390.1499938964844
+        ],
+        [
+          425.760009765625,
+          379.8900146484375,
+          457.44000244140625,
+          432.80999755859375
+        ]
+      ],
+      "selectedBoundingBox": [
+        452.6400146484375,
+        327.510009765625,
+        484.32000732421875,
+        390.1499938964844
+      ],
+      "anchorProjectionTopXY": [
+        463.1081116377431,
+        328.5208742760518
+      ],
+      "anchorProjectionBottomXY": [
+        467.349024588686,
+        394.6187688603343
+      ],
+      "anchorProjectionMidXY": [
+        465.2285681132146,
+        361.56982156819305
+      ],
+      "bboxCenterResidualVsPriorAnchorPx": 4.252,
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0001.png",
+      "sourceImageSHA256": "ca04c30c15af74af583e2eb81c1136a69e5b9902805a0821d7b0ed4c746c8976",
+      "grabCutRectXYWH": [
+        444,
+        318,
+        48,
+        81
+      ],
+      "pixels": 1276,
+      "areaFractionWithinRect": 0.3282,
+      "status": "HEURISTIC_MASK",
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/D_truck_f0001_stone-lantern-seeded.png",
+      "maskBinary": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/D_truck_f0001_stone-lantern-seeded.bin",
+      "maskSHA256": "cede1ab717de545ee8710cea2258aa52e96dea2da1abb8e7a3009c37e3ddacf4",
+      "timeSeconds": 0.721
+    },
+    {
+      "shot": "D_truck",
+      "frame": 144,
+      "observationId": "D_truck-f144-stone-lantern",
+      "label": "stone lantern",
+      "sourceType": "Florence-2 phrase grounding + prior S3 anchor selected box + OpenCV GrabCut",
+      "modelConfidence": null,
+      "maskScoreNotCalibrated": true,
+      "modelPrompt": "stone lantern",
+      "allCandidateBoxes": [
+        [
+          436.32000732421875,
+          325.3500061035156,
+          474.7200012207031,
+          396.6300048828125
+        ],
+        [
+          400.79998779296875,
+          377.19000244140625,
+          431.5199890136719,
+          429.57000732421875
+        ]
+      ],
+      "selectedBoundingBox": [
+        436.32000732421875,
+        325.3500061035156,
+        474.7200012207031,
+        396.6300048828125
+      ],
+      "anchorProjectionTopXY": [
+        441.57896399337443,
+        327.15477354763993
+      ],
+      "anchorProjectionBottomXY": [
+        447.62145343955467,
+        393.0595623498573
+      ],
+      "anchorProjectionMidXY": [
+        444.6002087164645,
+        360.1071679487486
+      ],
+      "bboxCenterResidualVsPriorAnchorPx": 10.955,
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0144.png",
+      "sourceImageSHA256": "bbf7c984b49b142562a94bfc2a51b13a909bcc0c70f451ca70bad6f91e1e7034",
+      "grabCutRectXYWH": [
+        428,
+        315,
+        54,
+        91
+      ],
+      "pixels": 1316,
+      "areaFractionWithinRect": 0.2678,
+      "status": "HEURISTIC_MASK",
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/D_truck_f0144_stone-lantern-seeded.png",
+      "maskBinary": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/D_truck_f0144_stone-lantern-seeded.bin",
+      "maskSHA256": "f6710da3228b1701bade493b2893711a0e51bf31d61fb3beb9532d9826f32c55",
+      "timeSeconds": 0.724
+    }
+  ],
+  "overlay": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-overlay.jpg",
+  "totalSeconds": 3.301
+}

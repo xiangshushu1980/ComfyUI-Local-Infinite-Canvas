@@ -1,0 +1,12 @@
+{
+  "promptId": "aabfc84f-9439-41d7-9391-82c7fbf3bdd1",
+  "status": "SUBMITTED",
+  "clientId": "3fb6ca8f-457a-4e64-b326-92c4147db7f4",
+  "response": {
+    "prompt_id": "aabfc84f-9439-41d7-9391-82c7fbf3bdd1",
+    "number": 1,
+    "node_errors": {}
+  },
+  "time": 1795248910.3280723,
+  "workflowSHA256": "f45db3e7e05e87355bdc8edf79135e4255db282abbdb186ee6a63637e5e7c6da"
+}

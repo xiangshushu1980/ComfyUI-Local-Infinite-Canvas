@@ -1,0 +1,20 @@
+subject_definitions:
+<Subject 1> is the woman in <Picture 1>: short curly dark hair, green cardigan, muted purple top. She is 1.62 m tall, the SHORTER person, walking IN FRONT and FARTHER from the camera.
+<Subject 2> is the man in <Picture 2>: close cropped hair, navy overshirt, pale T-shirt. He is 1.76 m tall, the TALLER person, walking BEHIND and CLOSER to the camera.
+<Picture 3> is the actual courtyard environment with stepping-stone path, bridge, bamboo fencing, greenery and pink flowers.
+<Video 1> is an abstract motion-position diagram: each moving neutral head marker and facing wedge stands for ONE person at their respective head-height location. The leading marker is Subject 1, the following marker is Subject 2. The markers are NOT physical heads or people.
+
+summary:
+One uninterrupted 5.875-second photorealistic rear-following shot. The shorter woman continues to lead, the taller man continues to follow, both steadily WALK FORWARD along the stepping-stone path throughout the ENTIRE clip, including the final seconds. Their relative positions must not swap, overlap unnaturally or jump ahead.
+
+reference_guidance:
+Use Picture 1 and Picture 2 ONLY for the identities and full realistic human appearances. Use Picture 3 for the true courtyard structure and appearance. Use Video 1 to follow the TWO MOVING POSITION TRACKS, heading, relative head positions, distance, walking pace and gradual rearward camera follow as faithfully as possible. The video markers are intentionally ONLY a head-location indicator and facing direction; DO NOT create floating heads, spheres, arrows or puppets. Do not infer a frozen body, locked feet or in-place standing from this diagram. Invent relaxed, fluent natural walking with continuous alternating steps, natural weight shifts, arm swings and contact with the path. Motion must remain visible and progressive from start through the LAST frame: neither actor may stop or freeze in the second half. Do not replace the marked path with a newly imagined walking route in order to make the gait natural. Avoid abrupt teleporting, backwards walking, clipping, body crossings, sudden changes in scale or disappearing limbs.
+
+detailed_description:
+[Shot 1] Daylight outdoor Japanese garden courtyard, continuous cinematic shot from behind two people moving away across existing stepping stones. The woman in green, with short curly hair, stays in front and the man in navy stays a short steady distance behind and slightly offset. They walk continuously and naturally with human footfalls, unconstrained arms and fluid balance while remaining faithful to the forward path and turning direction shown by Video 1. The camera gently follows forward without a cut. Maintain the stone path, bridge, bamboo fence, flowering bushes, garden vegetation and their arrangement from Picture 3. No invented doors, buildings, interior, third person, Gaussian white holes or splat debris. No dialogue.
+
+overall_soundscape:
+Quiet garden environment with subtle footsteps.
+
+non_diegetic_music:
+N/A

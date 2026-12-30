@@ -1,0 +1,6 @@
+继续 WAR-96 A1 单图本地 Qwen 生成；此前两次严格终止，未有任何提交/lease/output。现在新证据：ChatGPT 经 DCR 在 Eric 主机成功执行完整预检（不是猜测）：
+pi-skill-run comfyui workflow.py run --check --endpoint http://127.0.0.1:8188 --request /home/sean/projects/canvas-lab/docs/validation/WAR-96/image-guided-a1/reference-request.json --output-dir /home/sean/projects/canvas-lab/docs/validation/WAR-96/image-guided-a1/check_localhost_01
+结果 status=checked，全部所需节点存在，ComfyUI 0.44，queue_running/pending 都是 0，Comfy 自报 cuda:0 可用 VRAM 24.06 GB。hive occupancy 无 lease。注意反向代理 comfy.localhost 偶发 RemoteDisconnected；执行必须显式使用 --endpoint http://127.0.0.1:8188。
+GPU 利用率 37% 不等于有其它生成任务；Hive 的 73 个 unknown WSL orphan 进程也不等于 73 个 GPU job。用户已批准仅一张 1024×576 8-step Qwen Image 2.1 的实验，显存足够时可运行。请用真实 CODEX_THREAD_ID 作为 owner conversation-id，在 Hive 无其他租约、Comfy queue 为空、可用 VRAM 大于 15 GB 时 acquire gpu:0 一份 lease，然后马上执行且只执行：
+pi-skill-run comfyui workflow.py run --execute --endpoint http://127.0.0.1:8188 --request /home/sean/projects/canvas-lab/docs/validation/WAR-96/image-guided-a1/reference-request.json --output-dir /home/sean/projects/canvas-lab/docs/validation/WAR-96/image-guided-a1/execution_01 --lease-id ACTUAL_LEASE_ID --keep-lease
+若实际存在竞争 GPU 任务或租约不可获得再 STOP；不要再做无法关联的全面 WSL 进程扫描。既有源 prompt/seed 不改，绝不重新提交一次、重启服务或修改生产代码。确认运行终态后释放自己的租约；结果报告实际 PNG 路径、sha、seed、状态。

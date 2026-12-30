@@ -1,0 +1,141 @@
+{
+  "beat1": {
+    "prompt_sha256": "53a89624dd1733bd6182ff40eebef48bb16e6eddf0b18f86f2fa34637f0522eb",
+    "sha256": "8ee8132bb4ae850360b04e004b06ae82769f37e75d52eff0b2d88bbe45e2fb54",
+    "planned_shots": [
+      1
+    ],
+    "planned_cut_times": [],
+    "observed_cut_frames_threshold_0_3": [],
+    "api": "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat1-api.json",
+    "video": "/home/sean/projects/ComfyUI/output/XIA-56/beat1-s34001-8step_00001_.mp4",
+    "duration": 8.0,
+    "video_streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "width": 1024,
+        "height": 576,
+        "nb_frames": "192",
+        "r_frame_rate": "24/1"
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null,
+        "nb_frames": "251",
+        "r_frame_rate": "0/0"
+      }
+    ]
+  },
+  "beat2": {
+    "prompt_sha256": "7148e45ef227b3e7a55dc5fd84389188ac0782185183803fdd7e53f9994d1d27",
+    "sha256": "1c8dcceca41b378e264144dc2cd8771152bbfcc56d662386f8dcfed7023a9ca3",
+    "planned_shots": [
+      1,
+      2
+    ],
+    "planned_cut_times": [
+      "00:03.600"
+    ],
+    "observed_cut_frames_threshold_0_3": [],
+    "api": "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat2-api.json",
+    "video": "/home/sean/projects/ComfyUI/output/XIA-56/beat2-s34001-8step_00001_.mp4",
+    "duration": 8.0,
+    "video_streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "width": 1024,
+        "height": 576,
+        "nb_frames": "192",
+        "r_frame_rate": "24/1"
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null,
+        "nb_frames": "251",
+        "r_frame_rate": "0/0"
+      }
+    ]
+  },
+  "beat3_coarse": {
+    "prompt_sha256": "a2e5987373e0a6b2baa5f523ed53db6300ea9861dfbbccc0056d374fb0cece45",
+    "sha256": "85e47d275908c2bd2c62eb34cbb271f48ba9afa3b50a07a1799dc41cadf4f74b",
+    "planned_shots": [
+      1,
+      2,
+      3
+    ],
+    "planned_cut_times": [
+      "00:02.700",
+      "00:03.800"
+    ],
+    "observed_cut_frames_threshold_0_3": [
+      65,
+      93
+    ],
+    "api": "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat3_coarse-api.json",
+    "video": "/home/sean/projects/ComfyUI/output/XIA-56/beat3_coarse-s34001-8step_00001_.mp4",
+    "duration": 8.0,
+    "video_streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "width": 1024,
+        "height": 576,
+        "nb_frames": "192",
+        "r_frame_rate": "24/1"
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null,
+        "nb_frames": "251",
+        "r_frame_rate": "0/0"
+      }
+    ]
+  },
+  "beat3_focused": {
+    "prompt_sha256": "4c60a3810acee672cd525b717faf271862dc537bbf8894d0fda0f62abf6b1023",
+    "sha256": "ba2a4cfcb729dce3a63859fd3d58d53fdeca7a801d6948ff6ed2e4cf07ff801a",
+    "planned_shots": [
+      1,
+      2,
+      3
+    ],
+    "planned_cut_times": [
+      "00:02.700",
+      "00:03.800"
+    ],
+    "observed_cut_frames_threshold_0_3": [
+      65,
+      93
+    ],
+    "api": "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat3_focused-api.json",
+    "video": "/home/sean/projects/ComfyUI/output/XIA-56/beat3_focused-s34001-8step_00001_.mp4",
+    "duration": 8.0,
+    "video_streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "width": 1024,
+        "height": 576,
+        "nb_frames": "192",
+        "r_frame_rate": "24/1"
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null,
+        "nb_frames": "251",
+        "r_frame_rate": "0/0"
+      }
+    ]
+  }
+}

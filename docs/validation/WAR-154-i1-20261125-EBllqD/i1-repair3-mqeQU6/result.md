@@ -1,0 +1,5 @@
+Implemented the six narrow repairs in [pdocs.py](/home/sean/projects/project-docs-cli-worktrees/war-154-i1-repair/pdocs.py), added six regressions in [test_pdocs.py](/home/sean/projects/project-docs-cli-worktrees/war-154-i1-repair/tests/test_pdocs.py), and recorded evidence in [VALIDATION.md](/home/sean/projects/project-docs-cli-worktrees/war-154-i1-repair/VALIDATION.md). The two previously closed findings remain covered.
+
+Validation passed: **23/23 tests**, `py_compile`, and `git diff --check`. Canvas Lab CLI checks confirmed both observed hashes select only their matching `knowledge-governance.md` version, a wrong hash returns `STALE`, two normalized narrow refreshes complete with zero second-run delta, and the normalized R3 search finds the expected document.
+
+No commit was created because `.git` is read-only. Independent multi-agent acceptance is not claimed.

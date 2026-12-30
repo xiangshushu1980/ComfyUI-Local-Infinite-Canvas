@@ -1,0 +1,214 @@
+{
+  "hash": "4135ecb4",
+  "configHash": "2633aebb",
+  "lockfileHash": "b93f361f",
+  "browserHash": "07fc232a",
+  "optimized": {
+    "react": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/react@19.2.5/node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "e5d48c2d",
+      "needsInterop": true
+    },
+    "react-dom": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/react-dom@19.2.5_react@19.2.5/node_modules/react-dom/index.js",
+      "file": "react-dom.js",
+      "fileHash": "e6532098",
+      "needsInterop": true
+    },
+    "react/jsx-dev-runtime": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/react@19.2.5/node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "b6cdb9e4",
+      "needsInterop": true
+    },
+    "react/jsx-runtime": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/react@19.2.5/node_modules/react/jsx-runtime.js",
+      "file": "react_jsx-runtime.js",
+      "fileHash": "ee65eac4",
+      "needsInterop": true
+    },
+    "@ai-sdk/anthropic": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/@ai-sdk+anthropic@4.0.90_zod@3.25.76/node_modules/@ai-sdk/anthropic/dist/index.js",
+      "file": "@ai-sdk_anthropic.js",
+      "fileHash": "3242bbdf",
+      "needsInterop": false
+    },
+    "@ai-sdk/google": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/@ai-sdk+google@4.0.107_zod@3.25.76/node_modules/@ai-sdk/google/dist/index.js",
+      "file": "@ai-sdk_google.js",
+      "fileHash": "6f98a13b",
+      "needsInterop": false
+    },
+    "@ai-sdk/openai": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/@ai-sdk+openai@4.0.104_zod@3.25.76/node_modules/@ai-sdk/openai/dist/index.js",
+      "file": "@ai-sdk_openai.js",
+      "fileHash": "f5ee5e9d",
+      "needsInterop": false
+    },
+    "@tanstack/react-query": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/@tanstack+react-query@5.104.1_react@19.2.5/node_modules/@tanstack/react-query/build/modern/index.js",
+      "file": "@tanstack_react-query.js",
+      "fileHash": "0172e504",
+      "needsInterop": false
+    },
+    "ai": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/ai@7.0.155_zod@3.25.76/node_modules/ai/dist/index.js",
+      "file": "ai.js",
+      "fileHash": "370471dd",
+      "needsInterop": false
+    },
+    "aws4fetch": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/aws4fetch@1.0.20/node_modules/aws4fetch/dist/aws4fetch.esm.mjs",
+      "file": "aws4fetch.js",
+      "fileHash": "d5f7676c",
+      "needsInterop": false
+    },
+    "axios": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/axios@1.20.0_debug@4.4.3_supports-color@7.2.0__supports-color@7.2.0/node_modules/axios/index.js",
+      "file": "axios.js",
+      "fileHash": "c9f0aff5",
+      "needsInterop": false
+    },
+    "eventsource-parser": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/eventsource-parser@3.1.1/node_modules/eventsource-parser/dist/index.js",
+      "file": "eventsource-parser.js",
+      "fileHash": "881abcc8",
+      "needsInterop": false
+    },
+    "fast-json-stable-stringify": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/fast-json-stable-stringify@2.1.0/node_modules/fast-json-stable-stringify/index.js",
+      "file": "fast-json-stable-stringify.js",
+      "fileHash": "730a6732",
+      "needsInterop": true
+    },
+    "fflate": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/fflate@0.8.3/node_modules/fflate/esm/browser.js",
+      "file": "fflate.js",
+      "fileHash": "a022a88e",
+      "needsInterop": false
+    },
+    "ipaddr.js": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/ipaddr.js@2.5.0/node_modules/ipaddr.js/lib/ipaddr.js",
+      "file": "ipaddr__js.js",
+      "fileHash": "6b7e4b33",
+      "needsInterop": true
+    },
+    "localforage": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/localforage@1.10.0/node_modules/localforage/dist/localforage.js",
+      "file": "localforage.js",
+      "fileHash": "4cedc5fb",
+      "needsInterop": true
+    },
+    "lucide-react": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/lucide-react@1.59.0_@types+react@19.1.12_react@19.2.5/node_modules/lucide-react/dist/esm/lucide-react.mjs",
+      "file": "lucide-react.js",
+      "fileHash": "04a78791",
+      "needsInterop": false
+    },
+    "marked": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/marked@18.1.0/node_modules/marked/lib/marked.esm.js",
+      "file": "marked.js",
+      "fileHash": "ae8feaee",
+      "needsInterop": false
+    },
+    "mime": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/mime@4.1.1/node_modules/mime/dist/src/index.js",
+      "file": "mime.js",
+      "fileHash": "e609e4aa",
+      "needsInterop": false
+    },
+    "mime/lite": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/mime@4.1.1/node_modules/mime/dist/src/index_lite.js",
+      "file": "mime_lite.js",
+      "fileHash": "9a934784",
+      "needsInterop": false
+    },
+    "modern-tar": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/modern-tar@0.8.6/node_modules/modern-tar/dist/web/index.js",
+      "file": "modern-tar.js",
+      "fileHash": "a90022a0",
+      "needsInterop": false
+    },
+    "nanoid": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/nanoid@5.1.16/node_modules/nanoid/index.browser.js",
+      "file": "nanoid.js",
+      "fileHash": "8e607a6b",
+      "needsInterop": false
+    },
+    "radix-ui": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/radix-ui@1.7.0_@types+react-dom@19.1.9_@types+react@19.1.12__@types+react@19.1.12_react_ed8a44ff67b599c69e12432f949b9444/node_modules/radix-ui/dist/index.mjs",
+      "file": "radix-ui.js",
+      "fileHash": "1ab63ab8",
+      "needsInterop": false
+    },
+    "react-dom/client": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/react-dom@19.2.5_react@19.2.5/node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "81bdd485",
+      "needsInterop": true
+    },
+    "react-is": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/react-is@19.3.0/node_modules/react-is/index.js",
+      "file": "react-is.js",
+      "fileHash": "4a6e71bc",
+      "needsInterop": true
+    },
+    "semver": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/semver@7.8.5/node_modules/semver/index.js",
+      "file": "semver.js",
+      "fileHash": "c1d20718",
+      "needsInterop": true
+    },
+    "sonner": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/sonner@2.0.8_@types+react@19.1.12_react-dom@19.2.5_react@19.2.5__react@19.2.5/node_modules/sonner/dist/index.mjs",
+      "file": "sonner.js",
+      "fileHash": "cf670b2c",
+      "needsInterop": false
+    },
+    "zod": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/zod@3.25.76/node_modules/zod/index.js",
+      "file": "zod.js",
+      "fileHash": "af99030a",
+      "needsInterop": false
+    },
+    "zustand": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/zustand@5.0.15_@types+react@19.1.12_react@19.2.5_use-sync-external-store@1.7.0_react@19.2.5_/node_modules/zustand/esm/index.mjs",
+      "file": "zustand.js",
+      "fileHash": "d8b8e38f",
+      "needsInterop": false
+    },
+    "zustand/middleware": {
+      "src": "../../../../../canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/zustand@5.0.15_@types+react@19.1.12_react@19.2.5_use-sync-external-store@1.7.0_react@19.2.5_/node_modules/zustand/esm/middleware.mjs",
+      "file": "zustand_middleware.js",
+      "fileHash": "1505c69d",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-GPNCYO6M": {
+      "file": "chunk-GPNCYO6M.js"
+    },
+    "chunk-L3HTREWV": {
+      "file": "chunk-L3HTREWV.js"
+    },
+    "chunk-4THOSO5V": {
+      "file": "chunk-4THOSO5V.js"
+    },
+    "chunk-7HWIGMK7": {
+      "file": "chunk-7HWIGMK7.js"
+    },
+    "chunk-6XLZIJK6": {
+      "file": "chunk-6XLZIJK6.js"
+    },
+    "chunk-OYUAFVJA": {
+      "file": "chunk-OYUAFVJA.js"
+    },
+    "chunk-FTWXUVUB": {
+      "file": "chunk-FTWXUVUB.js"
+    },
+    "chunk-NGNPUD5H": {
+      "file": "chunk-NGNPUD5H.js"
+    }
+  }
+}

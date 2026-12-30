@@ -1,0 +1,224 @@
+{
+  "candidate": {
+    "chapters": [
+      {
+        "ref": "C1",
+        "title": "玻璃房",
+        "function": "怀表来历、旧表同一性与陌生来电构成未解悬念。",
+        "scenes": [
+          "S1",
+          "S2",
+          "S3"
+        ]
+      }
+    ],
+    "scenes": [
+      {
+        "ref": "S1",
+        "chapter": "C1",
+        "title": "交表",
+        "location": "未明",
+        "evidence": [
+          {
+            "quote": "修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。",
+            "line": 2
+          }
+        ],
+        "details": {
+          "mentions": [],
+          "perspectives": []
+        }
+      },
+      {
+        "ref": "S2",
+        "chapter": "C1",
+        "title": "旧表回忆",
+        "location": "旧车站（记忆）",
+        "narrativeMode": "memory",
+        "evidence": [
+          {
+            "quote": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。",
+            "line": 3
+          }
+        ],
+        "details": {
+          "mentions": [],
+          "perspectives": []
+        }
+      },
+      {
+        "ref": "S3",
+        "chapter": "C1",
+        "title": "陌生来电",
+        "location": "车站",
+        "evidence": [
+          {
+            "quote": "如果玻璃房亮灯，别把表交给站长。",
+            "line": 4
+          }
+        ],
+        "details": {
+          "mentions": [],
+          "perspectives": []
+        }
+      }
+    ],
+    "events": [
+      {
+        "ref": "E1",
+        "kind": "fact",
+        "text": "江宁交表给江澄。",
+        "scene": "S1",
+        "causes": [],
+        "evidence": [
+          {
+            "quote": "修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。",
+            "line": 2
+          }
+        ]
+      },
+      {
+        "ref": "E2",
+        "kind": "fact",
+        "text": "江宁报告雨衣来客昨晚塞入怀表。",
+        "scene": "S1",
+        "causes": [],
+        "evidence": [
+          {
+            "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣。",
+            "line": 2
+          }
+        ]
+      },
+      {
+        "ref": "E3",
+        "kind": "fact",
+        "text": "江澄回忆父亲旧表，不能确认同一性。",
+        "scene": "S2",
+        "causes": [],
+        "evidence": [
+          {
+            "quote": "却不能确定眼前的是同一只。",
+            "line": 3
+          }
+        ]
+      },
+      {
+        "ref": "E4",
+        "kind": "fact",
+        "text": "广播通知末班车取消。",
+        "scene": "S3",
+        "causes": [],
+        "evidence": [
+          {
+            "quote": "车站广播通知末班车取消。",
+            "line": 4
+          }
+        ]
+      },
+      {
+        "ref": "E5",
+        "kind": "fact",
+        "text": "陌生女人电话发出条件警告。",
+        "scene": "S3",
+        "causes": [],
+        "evidence": [
+          {
+            "quote": "如果玻璃房亮灯，别把表交给站长。",
+            "line": 4
+          }
+        ]
+      },
+      {
+        "ref": "E6",
+        "kind": "fact",
+        "text": "玻璃房黑着。",
+        "scene": "S3",
+        "causes": [],
+        "evidence": [
+          {
+            "quote": "玻璃房里黑着。",
+            "line": 4
+          }
+        ]
+      }
+    ],
+    "gaps": [
+      {
+        "ref": "G1",
+        "kind": "unknown",
+        "text": "来客身份与报告行为未证实。",
+        "evidence": [
+          {
+            "quote": "江澄没看见那个人",
+            "line": 2
+          }
+        ],
+        "details": {
+          "type": "unknown",
+          "scope": [
+            {
+              "object": "S1"
+            }
+          ],
+          "impact": [
+            "N"
+          ],
+          "blocking": false,
+          "status": "open"
+        }
+      },
+      {
+        "ref": "G2",
+        "kind": "unknown",
+        "text": "两只怀表是否同一未知。",
+        "evidence": [
+          {
+            "quote": "却不能确定眼前的是同一只。",
+            "line": 3
+          }
+        ],
+        "details": {
+          "type": "ambiguity",
+          "scope": [
+            {
+              "object": "S1"
+            },
+            {
+              "object": "S2"
+            }
+          ],
+          "impact": [
+            "N"
+          ],
+          "blocking": false,
+          "status": "open"
+        }
+      },
+      {
+        "ref": "G3",
+        "kind": "unknown",
+        "text": "来电者身份未知。",
+        "evidence": [
+          {
+            "quote": "她没留下名字。",
+            "line": 4
+          }
+        ],
+        "details": {
+          "type": "unknown",
+          "scope": [
+            {
+              "object": "S3"
+            }
+          ],
+          "impact": [
+            "N"
+          ],
+          "blocking": false,
+          "status": "open"
+        }
+      }
+    ]
+  }
+}

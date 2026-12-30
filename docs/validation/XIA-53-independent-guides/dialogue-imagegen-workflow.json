@@ -1,0 +1,101 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "krea2_turbo_fp8.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+      "type": "krea2",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "A cohesive photographic FILM STORYBOARD CONTACT SHEET in a precise 2 by 2 grid of four equal cinematic 16:9 panels. All panels depict the SAME adult two friends in the SAME cafe at the SAME time, natural realistic skin. Woman A: early 30s white woman with short dark curly bob haircut, green cardigan over dusty mauve shirt, sitting left of a small round wooden table, holding exactly one white ceramic cup in her RIGHT hand. Man B: early 30s man with warm brown skin, very short close-cropped black hair and navy blue overshirt, sitting right across from her. Cafe has large rectangular-paned windows on back wall, soft cloudy daylight, wooden bentwood chairs, pale wood table. Top left: medium wide two-shot, both seated face to face with A screen-left and B screen-right. Top right: over-A-shoulder reverse angle focusing on man's speaking face, woman's curly-haired shoulder foreground camera left, cup partly visible. Bottom left: over-B-shoulder reverse angle focusing on the woman's smiling speaking face, the man's navy-shirt shoulder foreground camera right, she still holds white cup in her RIGHT hand. Bottom right: wider neutral master reestablishing both seated at same positions in cafe. All camera angles remain on same side of conversational 180 degree axis; clothing, faces, table, windows, positions, cup ownership do not change. Natural candid high fidelity cinematic photography. Four exactly aligned independent panels with thin separators; no captions, no text, no logos, no collages within each panel."
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "low quality, blurry, deformed, watermark, text, mosaic, low resolution"
+    }
+  },
+  "6": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1536,
+      "height": 896,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 53205,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "XIA-53/independent-dialogue-storyboard"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+A	comfyui-gateway/src/gpu-admission.d.ts
+A	comfyui-gateway/src/gpu-admission.js
+M	comfyui-gateway/src/hive-execution-gate.js
+M	comfyui-gateway/src/hive-service-provider.js
+M	comfyui-gateway/src/local-workflow-runtime.d.ts
+A	comfyui-gateway/test/gpu-admission.test.js
+M	comfyui-gateway/test/hive-execution-gate.test.js
+M	comfyui-gateway/test/hive-service-provider.test.js
+M	packages/server/src/models/tela-lifecycle.test.ts
+M	packages/server/src/models/tela-lifecycle.ts

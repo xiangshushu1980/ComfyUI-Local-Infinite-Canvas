@@ -1,0 +1,185 @@
+{
+  "one": {
+    "prompt_id": "9f01da14-8076-432c-a7f8-dfae0e216778",
+    "video": "/home/sean/projects/ComfyUI/output/XIA-55/1beat-s34001_00001_.mp4",
+    "sha256": "2a7c68913cf111e3989df9c4c240a1a573264ad505357bba5cf3aec64a8980fe",
+    "size_bytes": 6165720,
+    "duration": 8.0,
+    "streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "width": 1024,
+        "height": 576,
+        "nb_frames": "192",
+        "r_frame_rate": "24/1"
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null,
+        "nb_frames": "251",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "scene_gt_0_3_selected_frame_indexes": [],
+    "frames": [
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/one-t0.25.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/one-t1.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/one-t2.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/one-t3.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/one-t4.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/one-t5.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/one-t6.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/one-t7.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/one-t7.7.jpg"
+    ],
+    "elapsed_s": 6.8,
+    "human_review": {
+      "beat_observation": "left bank → wades right through shallow creek → on right-side mossy rock; crossed once",
+      "start_observed": true,
+      "movement_observed": true,
+      "right_side_reached": true,
+      "far_bank_ground_certainty": "ambiguous: right-side mossy rock, not unambiguously dry shore",
+      "stationary_final": "approximately stationary in last sampled frames",
+      "duplicate_crossing_observed": false,
+      "hard_cut_detected_gt_0_3": false,
+      "sampled_times_s": [
+        0.25,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        7.7,
+        7.95
+      ]
+    },
+    "review_type": "human visual review of sampled contact frames, NOT full playback"
+  },
+  "two": {
+    "prompt_id": "ee3d87b4-5a70-4089-947f-69d823ae3df8",
+    "video": "/home/sean/projects/ComfyUI/output/XIA-55/2beat-s34001_00001_.mp4",
+    "sha256": "df9ca9789d031f42c3ea07263a77d765d8fae9f826124c77bf04dcad820e5c8b",
+    "size_bytes": 6061551,
+    "duration": 8.0,
+    "streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "width": 1024,
+        "height": 576,
+        "nb_frames": "192",
+        "r_frame_rate": "24/1"
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null,
+        "nb_frames": "251",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "scene_gt_0_3_selected_frame_indexes": [],
+    "frames": [
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/two-t0.25.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/two-t1.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/two-t2.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/two-t3.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/two-t4.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/two-t5.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/two-t6.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/two-t7.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/two-t7.7.jpg"
+    ],
+    "elapsed_s": 81.5,
+    "human_review": {
+      "beat_observation": "pauses/lowers on near bank → one visible airborne jump near 5s → lands on right-side rock near 7s",
+      "start_observed": true,
+      "movement_observed": true,
+      "right_side_reached": true,
+      "far_bank_ground_certainty": "ambiguous: mossy ledge surrounded by visible water",
+      "stationary_final": "yes, approximately at 7.7–7.95s",
+      "duplicate_crossing_observed": false,
+      "hard_cut_detected_gt_0_3": false,
+      "sampled_times_s": [
+        0.25,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        7.7,
+        7.95
+      ]
+    },
+    "review_type": "human visual review of sampled contact frames, NOT full playback"
+  },
+  "three": {
+    "prompt_id": "c485547d-87c6-4c82-9441-586b15ec0c1a",
+    "video": "/home/sean/projects/ComfyUI/output/XIA-55/3beat-s34001_00001_.mp4",
+    "sha256": "bdce51cffed8d707c8dca8ff663287799408d2ec684586aeb1fc9b4cacca6baa",
+    "size_bytes": 6620772,
+    "duration": 8.0,
+    "streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "width": 1024,
+        "height": 576,
+        "nb_frames": "192",
+        "r_frame_rate": "24/1"
+      },
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "width": null,
+        "height": null,
+        "nb_frames": "251",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "scene_gt_0_3_selected_frame_indexes": [],
+    "frames": [
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/three-t0.25.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/three-t1.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/three-t2.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/three-t3.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/three-t4.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/three-t5.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/three-t6.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/three-t7.jpg",
+      "/home/sean/projects/canvas-lab/docs/validation/XIA-55-beat-baseline/three-t7.7.jpg"
+    ],
+    "elapsed_s": 81.5,
+    "human_review": {
+      "beat_observation": "approach on near bank → brief compression around 4–5s → single jump around 6s → right-side rocky landing; final still moving",
+      "start_observed": true,
+      "movement_observed": true,
+      "right_side_reached": true,
+      "far_bank_ground_certainty": "ambiguous: right mossy rock, dry far bank not proven",
+      "stationary_final": "not reliably: fox still steps forward at 7.95s",
+      "duplicate_crossing_observed": false,
+      "hard_cut_detected_gt_0_3": false,
+      "sampled_times_s": [
+        0.25,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        7.7,
+        7.95
+      ]
+    },
+    "review_type": "human visual review of sampled contact frames, NOT full playback"
+  }
+}

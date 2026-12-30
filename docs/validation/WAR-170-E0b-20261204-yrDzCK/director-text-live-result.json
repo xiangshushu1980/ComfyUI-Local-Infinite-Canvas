@@ -1,0 +1,78 @@
+{
+  "seed": {
+    "projectId": "c6hGX_2qeNf2YRsKGjoPG",
+    "threadId": "f54d99b0-abb6-40d2-a0e7-0cb1702cc4b1",
+    "runId": "1878e647-c495-42a8-906b-dbb81274cd7a",
+    "groupId": "canvas-lab-siwc-preview-group",
+    "model": "gpt-6-luna",
+    "role": "director",
+    "skillSha": "2eefb078fa6d12b15f9283032b8009869f362ce0ff1948793949e1cc6f771977",
+    "fingerprint": "35301688ad4c40e2ca842926f096225d0f5562258b7532a0119a8bd75295e916",
+    "status": "completed",
+    "startedAt": 1796385550080,
+    "finishedAt": 1796385555414,
+    "toolCalls": [
+      {
+        "file": "SKILL.md",
+        "sha256": "2eefb078fa6d12b15f9283032b8009869f362ce0ff1948793949e1cc6f771977"
+      }
+    ],
+    "usage": {
+      "inputTokens": 1336,
+      "outputTokens": 114,
+      "totalTokens": 1450,
+      "cacheReadTokens": 0
+    }
+  },
+  "main": {
+    "projectId": "c6hGX_2qeNf2YRsKGjoPG",
+    "threadId": "f54d99b0-abb6-40d2-a0e7-0cb1702cc4b1",
+    "runId": "a8deca29-092c-47dd-8115-85db9fa14ccf",
+    "groupId": "canvas-lab-siwc-preview-group",
+    "model": "gpt-6-luna",
+    "expectedRunId": "1878e647-c495-42a8-906b-dbb81274cd7a",
+    "role": "director",
+    "skillSha": "2eefb078fa6d12b15f9283032b8009869f362ce0ff1948793949e1cc6f771977",
+    "fingerprint": "007463bcde815efce462d8ed81129042f9d8034ee7a1ea65bcef20d6b304a67b",
+    "status": "completed",
+    "startedAt": 1796385557174,
+    "finishedAt": 1796385559334,
+    "toolCalls": [],
+    "usage": {
+      "inputTokens": 1331,
+      "outputTokens": 37,
+      "totalTokens": 1368,
+      "cacheReadTokens": 0
+    }
+  },
+  "side": {
+    "projectId": "c6hGX_2qeNf2YRsKGjoPG",
+    "threadId": "fd5b0e6b-b582-43fe-9915-1b619a5af2bb",
+    "runId": "a3ce1a80-2417-4040-87ee-76c6dc1e9634",
+    "groupId": "canvas-lab-siwc-preview-group",
+    "model": "gpt-6-luna",
+    "parentThreadId": "f54d99b0-abb6-40d2-a0e7-0cb1702cc4b1",
+    "role": "director",
+    "skillSha": "2eefb078fa6d12b15f9283032b8009869f362ce0ff1948793949e1cc6f771977",
+    "fingerprint": "30a3c1920c06ba1ea5b7e8a79953eceb40479ad4968a56b8ae4c947878e3190e",
+    "forkRevision": "707ba43ae6c5189b1f9695df2155193ce428d56b5bd3442a134c538609f1ce6e",
+    "status": "completed",
+    "startedAt": 1796385557195,
+    "finishedAt": 1796385560125,
+    "toolCalls": [],
+    "usage": {
+      "inputTokens": 1325,
+      "outputTokens": 50,
+      "totalTokens": 1375,
+      "cacheReadTokens": 0
+    }
+  },
+  "seedMessages": [
+    "user",
+    "assistant",
+    "tool",
+    "assistant"
+  ],
+  "mainText": "导演应把 Intent 视为统领整场戏观众体验与表达方式的整体政策，而不是某一个镜头的任务或画面。",
+  "sideText": "Beat 描述场景中观众认知或情绪的局部变化，Shot 则是呈现画面的镜头选择；一个 Beat 可以跨多个 Shot 表现，也可能与一个 Shot 重合。"
+}

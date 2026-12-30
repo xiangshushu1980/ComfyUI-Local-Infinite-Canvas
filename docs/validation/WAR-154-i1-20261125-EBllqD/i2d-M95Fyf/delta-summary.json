@@ -1,0 +1,46 @@
+{
+  "old_generation": 1,
+  "new_generation": 2,
+  "status": "COMPLETE",
+  "counts": {
+    "added": 4,
+    "removed": 0,
+    "updated": 0
+  },
+  "selected_new_candidates": [
+    {
+      "source_id": "ac6996e9e7a6786913d28aba",
+      "root": "/home/sean/projects/canvas-lab",
+      "path": "docs/validation/WAR-154-i1-20261125-EBllqD/I2b-closure-20261125.md",
+      "scope": "docs",
+      "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+      "head": "78f16a627c9f4d63c6bfad59e8b10b1da915a823",
+      "status": "untracked",
+      "staged": false,
+      "sha256": "86bbc94d8c045746a71ddd515a61b0c8b7166ae2c097e403eb00b22547ec843e",
+      "bytes": 795,
+      "lines": 4,
+      "scopes": [
+        "docs"
+      ]
+    },
+    {
+      "source_id": "c00a8648f7ca54d492520e03",
+      "root": "/home/sean/projects/canvas-lab",
+      "path": "docs/validation/WAR-154-i1-20261125-EBllqD/I2c-retrieval-comparison-20261125.md",
+      "scope": "docs",
+      "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+      "head": "78f16a627c9f4d63c6bfad59e8b10b1da915a823",
+      "status": "untracked",
+      "staged": false,
+      "sha256": "dd1272bf2ab46aae9bde4867dee95a6c45e60a3f04269e47774d0134ab8a1f53",
+      "bytes": 2991,
+      "lines": 8,
+      "scopes": [
+        "docs"
+      ]
+    }
+  ],
+  "unrelated_changes_not_reviewed": 2,
+  "limits": "Full refresh scans scope; delta is aggregate, detailed candidate diff via coordinator comparing derived snapshots, not public CLI incremental candidate API. Only two new WAR-154 reports reviewed; not entire governance."
+}

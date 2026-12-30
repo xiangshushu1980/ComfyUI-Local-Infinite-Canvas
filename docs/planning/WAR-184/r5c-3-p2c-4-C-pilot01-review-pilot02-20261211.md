@@ -1,0 +1,4 @@
+# P2c-4 C核心邀请首段媒体审核 / 局部二次试制
+2026-12-11 CST，用户报告WSL重启并要求进入下一检查点。C-pilot01实际01:40:55结束，driver exit=0，120.267秒render，DiT 83.146秒；H264 1024x576 243f/24fps/10.125s、AAC stereo 32kHz/10.125s；完整解码exit=0、输出SHA256 f96684b96e446afe355fe9671983988e23bf5735c7c3919ff2c5675f61bc7e55复核通过，租约正常释放、Tela正常退出。重启后GPU 0MiB/Hive空、Comfy/Tela/Strata inactive，既有输入SHA全过。
+实际14时间点抽帧与本地CPU faster-whisper-small int8（zh、有/无VAD）核验。身份/服装、美术、两碗/抹布及单镜连续大体成立；3秒小程碗有短距离移动/疑似抬起后放回，不端走；陈姨走向空椅但小程遮挡椅背/椅脚，无法确认拉椅动作/位移，蓝碟未见。双ASR均识别唯一“坐这儿吃”，4.34–5.28秒范围，与抽帧大致吻合；非连续观看或人工听审/口型同步验收。Conditional，不锁定C，不要求用户看未通过候选。
+P2c-4 C-pilot02在原三参考、seed421221、1024x576/243f/24fps/10.125s、audio generate、现行INT8/LightX2V8/direct/Auto配置不变的条件下，Chat按实际证据仅调整单镜提示词：可见完整椅脚/椅背和移动空间、小程让开、先拉后说、碗不离桌、蓝碟作为背景、动作余量；不改导演主张/原作或Skill。实际启动PID5479，原型evidence/p2c4-tela-C-pilot02/，使用同一原生部署生命周期和真实DCR租约，一次提交，结果待审。仍不达标则拆镜解决，不盲目重试。未改生产、不启Strata/WAR-185。

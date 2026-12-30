@@ -1,0 +1,17 @@
+{
+  "name": "cutout.png",
+  "subfolder": "WAR-186/r2f",
+  "type": "input",
+  "asset": {
+    "id": "d6ca0fb6-597c-493e-b156-aceaf114a6f8",
+    "name": "cutout.png",
+    "asset_hash": "blake3:fb39405a38e1d635eac1d26fa6fd2a9a2e2bfd1f55b0039ef99f7f96e254daaf",
+    "size": 639447,
+    "mime_type": "image/png",
+    "tags": [
+      "input",
+      "uploaded"
+    ],
+    "preview_url": "/api/view?type=input&filename=cutout.png&subfolder=WAR-186%2Fr2f"
+  }
+}

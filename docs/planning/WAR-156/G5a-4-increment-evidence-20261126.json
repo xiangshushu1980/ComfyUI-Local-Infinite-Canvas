@@ -1,0 +1,1513 @@
+{
+  "before": [
+    {
+      "status": "COMPLETE",
+      "tree": "/home/sean/projects/system-monitor-shushu",
+      "scopes": [
+        "docs",
+        "knowledge",
+        "reports",
+        "research/jev"
+      ],
+      "baseline": null,
+      "baseline_kind": "maintenance_checkpoint",
+      "comparison": "working_tree_bytes",
+      "counts": {
+        "added": 41,
+        "modified": 1,
+        "deleted": 0,
+        "unknown": 0,
+        "unchanged": 3,
+        "rename_candidates": 0
+      },
+      "repo_id": "/home/sean/projects/system-monitor-shushu/.git",
+      "head": "1dc7401ee5f1634755527ac1e3b3aa1d6703621f",
+      "checkpoint_revision": "0948065018c8c9457c3a019c5d6635cf976f56b705e96de672ddf69d7d10a33b",
+      "checkpoint_initialization": "empty_unreviewed",
+      "visible_scopes": [
+        "docs",
+        "knowledge",
+        "reports",
+        "research/jev"
+      ],
+      "changes": [
+        {
+          "path": "docs/01-scope-and-model.md",
+          "source_id": "bbdb4fb7628848be6db0ecf7",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "bf756e96d46916fe7c6a1ada4c78a15d57d4f644322cac4e4919d50b099db001",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/02-collection-contract.md",
+          "source_id": "743217cfdc65cdd2faa55604",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "24f824968a4883cf254c18b251fa36e80302ffe1631adf9d6339acecb5702dcd",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/03-snapshot-and-baseline.md",
+          "source_id": "1cf7b1121a99de9bccec9163",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "7b0d57e400fab9f9ec0aea83ff7f792e1fc7c55a2b70858ffc946bf919290cdb",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/04-analysis-and-knowledge.md",
+          "source_id": "5205c7dd587deb6f807361a8",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "950a710e44b7b32d2484f4f59a4c844a117580aa5fb7c08ce6215c46e004d03d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/knowledge/hindsight/provider-evaluation.md",
+          "source_id": "f7c611ee0b774834a4491e17",
+          "kind": "modified",
+          "old_sha256": "cf3e3d2358bb5dbc769e3ee9a2401a8f8829713ff7bdd8e9d53c763925df1edd",
+          "new_sha256": "cdf2d3c26f327dfffade490c84ae40f33d44864ae0f22d8e8fcdac48a433d20f",
+          "git_status": [
+            "??"
+          ],
+          "source_status": "untracked"
+        },
+        {
+          "path": "docs/research/jev/20260919-controlled-rollout-policy.md",
+          "source_id": "0c9e9e59743a65f1bbd0b1d4",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "004767d7a9fb5ea69cafd43a81726b2499b9d0077d21fd62555db4364e41419d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260919-jev-research-overview.md",
+          "source_id": "b0d6a7f14922ddb602edb8b6",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "6eb63d2032c9b700a52839291810d4b390b36478487a871bb39e8b73621d6093",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260919-jev-search-code-review-and-target-architecture.md",
+          "source_id": "b8eaba68ac715c7026d0d46a",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "bcb0369dea6c463fb60d52fd4f20e562b2e18cbed61c2cea67bc288544575a6e",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260919-memory-reranker-adoption-plan.md",
+          "source_id": "c7a64e1c33880800335754b9",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "ecee5fbe0b59d01d18c36773c2972e10c0a6e4643b171ea3de077607902ba4b7",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260919-memory-reranker-code-audit.md",
+          "source_id": "5bab159d62648fbdac70f294",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "75cff72e0db7fb238933b566f3cc6be015b394c5aa50029a2f306ac8c8440a23",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260919-memory-reranker-ecosystem.md",
+          "source_id": "8faca0e4db08e187f6d8503b",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "899b63931007f11a1b6a6b7b4f4308168bd0ecdc18791e15579cbc0d7183580c",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260919-source-lift-evaluation.md",
+          "source_id": "d10237b392392f7997bd3955",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "3d8b1de8247c3ced6dd0bc43bb986cb21d4c1a408146206a4962a419029e183e",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260927-adoption-assessment.md",
+          "source_id": "7a4d0236412aef1fdc6ce797",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "c113040ab849891fb882a481d4650e57416e354a33de1cf4944be9fb8c2381ef",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260927-mem0-voyage-rollout.md",
+          "source_id": "3e245915c9ad0602d5a6f1f3",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "2849ebc77358ef62f80d53aa5f271528d0fa401baad5344a9a942b73dab22ebb",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260927-usage-audit.md",
+          "source_id": "1adc8b814a4c7adc83e23fd7",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "4e532ddfcc57e22b0049e51686178380ef96d8167ad79c86bcd3b817e4d99fd8",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260927-voyage-model-selection.md",
+          "source_id": "66118849eadf8f570ac6d31c",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "58b49b8fe8ff1cf6a4b84d3ef3ac9703b63d69ea15c8723f87c71b68fe74db6f",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/README.md",
+          "source_id": "8b3161ca80e9248a85cfb5ff",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "fd4afdd0bd16ec0e9677d97ab2dcc168a11a87abd1a882eed80da731de3f1354",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/candidate-evidence-contract.md",
+          "source_id": "43f08872013e1c8cd83705e9",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "64d535334f06501b1b6865d72f7d16c1c652d53fcba845032226ae478c1e597f",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/decisions.md",
+          "source_id": "1ceb52eca7e6a8b61eebe398",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "232083f0244f18cf4b997c1cbde5b0f139f658b4c8a4c6d2047803b440ae1e8e",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/evidence-shadow-orchestrator-contract.md",
+          "source_id": "20850fe7b9c60f32a759983a",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "86849d581a4fa3e4ab84222b188b7d65790e75aca06df6dadb6de71fc2645433",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/experiments/20260919-memory-recall-cross-pool-report.md",
+          "source_id": "490e8b185ff9b07a5f502ace",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "e532ee8b0f5ae18f167890295afab955e80dbc6534d779e7d033160e81a4a482",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        }
+      ],
+      "excluded": [],
+      "diagnostics": [],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 43,
+      "returned": 21,
+      "next_offset": 21,
+      "has_more": true,
+      "changes_omitted": 21,
+      "excluded_omitted": 1,
+      "diagnostics_omitted": 0,
+      "output_truncated": true
+    },
+    {
+      "status": "COMPLETE",
+      "tree": "/home/sean/projects/system-monitor-shushu",
+      "scopes": [
+        "docs",
+        "knowledge",
+        "reports",
+        "research/jev"
+      ],
+      "baseline": null,
+      "baseline_kind": "maintenance_checkpoint",
+      "comparison": "working_tree_bytes",
+      "counts": {
+        "added": 41,
+        "modified": 1,
+        "deleted": 0,
+        "unknown": 0,
+        "unchanged": 3,
+        "rename_candidates": 0
+      },
+      "repo_id": "/home/sean/projects/system-monitor-shushu/.git",
+      "head": "1dc7401ee5f1634755527ac1e3b3aa1d6703621f",
+      "checkpoint_revision": "0948065018c8c9457c3a019c5d6635cf976f56b705e96de672ddf69d7d10a33b",
+      "checkpoint_initialization": "empty_unreviewed",
+      "visible_scopes": [
+        "docs",
+        "knowledge",
+        "reports",
+        "research/jev"
+      ],
+      "changes": [
+        {
+          "path": "docs/research/jev/experiments/20260919-memory-recall-llm-preaudit.md",
+          "source_id": "22026f2b6da310232151e161",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "54075a128e4d37e138adbf8254461af92a752cbfeca6453908b834321f5c9b0d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/experiments/20260919-memory-recall-real-batch-02-report.md",
+          "source_id": "0965f05207323fe329eb68eb",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "509978dd698a91750d92e50b8cc6fa5896b45003869a475668b21ddc570d0a0d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/experiments/20260919-memory-recall-real-batch-report.md",
+          "source_id": "d48593eda92ff2be0ff7b67e",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "c6fdc762cfe95f0fe09b68e600ed99f41fb32ff6eb32aeaa0a561e96c1c7ce1b",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/experiments/20260919-memory-recall-targeted-report.md",
+          "source_id": "253cec0dc91c4bb89fc18aef",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "bce6e872a61ad6ad84210d14cd10748983c0958db22c57911c755642e0d3b2ad",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/experiments/20260919-openrouter-sources-probe.md",
+          "source_id": "e8b5e2939bd9a38e6bb79f94",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "72fc0523ad18fc9dd754d3799a44c2cbc43a5fdafb5bd7952f8d329699f6552d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/experiments/20260919-sources-routing-v1-v2-report.md",
+          "source_id": "a7838c5659badbdfd957c894",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "50309e6292e1e92119358279fde236a1b3014230e91b56d7eda62e4469321eb7",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/integration-playbook.md",
+          "source_id": "17613135335636cc9cdcb4b0",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "b0692c003157d30d3d3ef4191794219ba249ea0287c0b9d424dc6d9e9e4ee712",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/memory-recall-shadow-contract.md",
+          "source_id": "bbe551c52bb118ba92925ba3",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "7f401da98c9a1310c17e0958df2020fa21c2db294aaeb205e5fdf92ddf9d0356",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/projects.md",
+          "source_id": "6fbe00ea867491f43a57bcfa",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "876b2a19b775bf71cd04c185fee4502e74c7da393974e3e0703dfb3d313e4540",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/sources.md",
+          "source_id": "94f1951472247c2594dfb491",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "d70c95c3ca1b4c80cb5ca8b6683774480593d94abe18802cdc412a232976fe32",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/templates/analysis-report.md",
+          "source_id": "927e1bffe74824a3a7f44f2b",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "63aec4e4330d3d2fcbda0e4e44e7c14f5a508e45d02d5391e7176a7c84deecc1",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/templates/jev-experiment.md",
+          "source_id": "f987cc1231b8eac8c888facb",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "4087387b98f616c82a000f1da10bc3953838350f2032e6bcd7f69aaa98708631",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "knowledge/decisions.md",
+          "source_id": "55639d68a04a4fb52c138cee",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "bd267af94f4c741fc3cec4ebdab1e5f2cd8cce2a75f759a753fcf428d588f8c5",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "knowledge/machines.md",
+          "source_id": "e80708c4ff76fcfdbd9283e3",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "e3501c7d5231eb14e3005e44acf6303a2518ffd8e7669645b683f607829910a3",
+          "git_status": [
+            " M"
+          ],
+          "source_status": "tracked_modified"
+        },
+        {
+          "path": "knowledge/observations.md",
+          "source_id": "5a35fc903452f668747e1c28",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "984662293d642d8d31ae1072422aa5f3630f5069b8fe6bd05df6f6cdfac25c44",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "knowledge/stable.md",
+          "source_id": "7770a8a38bde93a9aef46341",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "4a920f0e110bfacecbcf9d0dbf65689bbf29bfcf08b91ce91d4dcfa60afdf313",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "reports/2026/09/20260917-013751-eric-wsl.md",
+          "source_id": "f01b1173b2f43ee4521b41e1",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "45f7f209751a98f9a2ba208392807bb63c218650697512edaf916a3f463f57e7",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "reports/2026/09/20260917-034300-eric-windows-runtime.md",
+          "source_id": "248591f4696a5cf454c42a99",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "7d2383aac7e9a6587ffd7a86bd70b71b82e6c6c7054cf1db2c827229f58b38d3",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "reports/2026/10/20261024-openrgb-aura-validation-handoff.md",
+          "source_id": "2a8e19888fb3cb4f6ba23443",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "6b95591296f55b0d725acb91db693828884ca25f918c98eaf448258c0431535f",
+          "git_status": [
+            " M"
+          ],
+          "source_status": "tracked_modified"
+        },
+        {
+          "path": "reports/2026/11/20261125-war-155-hindsight-queue.md",
+          "source_id": "0006330c3f2d08acf8608ba5",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "0af0072d46703fb1844f3c01b28569954538785d75b0c381cef7450743a5c6c1",
+          "git_status": [
+            " M"
+          ],
+          "source_status": "tracked_modified"
+        },
+        {
+          "path": "research/jev/README.md",
+          "source_id": "6be131d176de8bac8debe146",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "27c8d29f9efbbdd0693116dde23b7f28f3d4d6b16ca4f36b433f9b64e8a9113c",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        }
+      ],
+      "excluded": [
+        {
+          "path": "/home/sean/projects/system-monitor-shushu/research/jev/vendor/jev-search",
+          "reason": "nested repository"
+        }
+      ],
+      "diagnostics": [],
+      "offset": 21,
+      "limit": 50,
+      "total_entries": 43,
+      "returned": 22,
+      "next_offset": null,
+      "has_more": false,
+      "changes_omitted": 0,
+      "excluded_omitted": 0,
+      "diagnostics_omitted": 0
+    }
+  ],
+  "confirm": {
+    "status": "COMPLETE",
+    "tree": "/home/sean/projects/system-monitor-shushu",
+    "scopes": [
+      "docs",
+      "knowledge",
+      "reports",
+      "research/jev"
+    ],
+    "checkpoint_revision": "572f088b1fb1f65a1e8769025652f7347461db2daae4203df55ef5417bd3c2b1",
+    "git_baseline": null,
+    "initialization": "empty_unreviewed",
+    "accepted_files": 4,
+    "advanced": true,
+    "prior_acceptance_unknown": false,
+    "git_baseline_known": false
+  },
+  "after": [
+    {
+      "status": "COMPLETE",
+      "tree": "/home/sean/projects/system-monitor-shushu",
+      "scopes": [
+        "docs",
+        "knowledge",
+        "reports",
+        "research/jev"
+      ],
+      "baseline": null,
+      "baseline_kind": "maintenance_checkpoint",
+      "comparison": "working_tree_bytes",
+      "counts": {
+        "added": 41,
+        "modified": 0,
+        "deleted": 0,
+        "unknown": 0,
+        "unchanged": 4,
+        "rename_candidates": 0
+      },
+      "repo_id": "/home/sean/projects/system-monitor-shushu/.git",
+      "head": "1dc7401ee5f1634755527ac1e3b3aa1d6703621f",
+      "checkpoint_revision": "572f088b1fb1f65a1e8769025652f7347461db2daae4203df55ef5417bd3c2b1",
+      "checkpoint_initialization": "empty_unreviewed",
+      "visible_scopes": [
+        "docs",
+        "knowledge",
+        "reports",
+        "research/jev"
+      ],
+      "changes": [
+        {
+          "path": "docs/01-scope-and-model.md",
+          "source_id": "bbdb4fb7628848be6db0ecf7",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "bf756e96d46916fe7c6a1ada4c78a15d57d4f644322cac4e4919d50b099db001",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/02-collection-contract.md",
+          "source_id": "743217cfdc65cdd2faa55604",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "24f824968a4883cf254c18b251fa36e80302ffe1631adf9d6339acecb5702dcd",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/03-snapshot-and-baseline.md",
+          "source_id": "1cf7b1121a99de9bccec9163",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "7b0d57e400fab9f9ec0aea83ff7f792e1fc7c55a2b70858ffc946bf919290cdb",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/04-analysis-and-knowledge.md",
+          "source_id": "5205c7dd587deb6f807361a8",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "950a710e44b7b32d2484f4f59a4c844a117580aa5fb7c08ce6215c46e004d03d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260919-controlled-rollout-policy.md",
+          "source_id": "0c9e9e59743a65f1bbd0b1d4",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "004767d7a9fb5ea69cafd43a81726b2499b9d0077d21fd62555db4364e41419d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260919-jev-research-overview.md",
+          "source_id": "b0d6a7f14922ddb602edb8b6",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "6eb63d2032c9b700a52839291810d4b390b36478487a871bb39e8b73621d6093",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260919-jev-search-code-review-and-target-architecture.md",
+          "source_id": "b8eaba68ac715c7026d0d46a",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "bcb0369dea6c463fb60d52fd4f20e562b2e18cbed61c2cea67bc288544575a6e",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260919-memory-reranker-adoption-plan.md",
+          "source_id": "c7a64e1c33880800335754b9",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "ecee5fbe0b59d01d18c36773c2972e10c0a6e4643b171ea3de077607902ba4b7",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260919-memory-reranker-code-audit.md",
+          "source_id": "5bab159d62648fbdac70f294",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "75cff72e0db7fb238933b566f3cc6be015b394c5aa50029a2f306ac8c8440a23",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260919-memory-reranker-ecosystem.md",
+          "source_id": "8faca0e4db08e187f6d8503b",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "899b63931007f11a1b6a6b7b4f4308168bd0ecdc18791e15579cbc0d7183580c",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260919-source-lift-evaluation.md",
+          "source_id": "d10237b392392f7997bd3955",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "3d8b1de8247c3ced6dd0bc43bb986cb21d4c1a408146206a4962a419029e183e",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260927-adoption-assessment.md",
+          "source_id": "7a4d0236412aef1fdc6ce797",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "c113040ab849891fb882a481d4650e57416e354a33de1cf4944be9fb8c2381ef",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260927-mem0-voyage-rollout.md",
+          "source_id": "3e245915c9ad0602d5a6f1f3",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "2849ebc77358ef62f80d53aa5f271528d0fa401baad5344a9a942b73dab22ebb",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260927-usage-audit.md",
+          "source_id": "1adc8b814a4c7adc83e23fd7",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "4e532ddfcc57e22b0049e51686178380ef96d8167ad79c86bcd3b817e4d99fd8",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260927-voyage-model-selection.md",
+          "source_id": "66118849eadf8f570ac6d31c",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "58b49b8fe8ff1cf6a4b84d3ef3ac9703b63d69ea15c8723f87c71b68fe74db6f",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/README.md",
+          "source_id": "8b3161ca80e9248a85cfb5ff",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "fd4afdd0bd16ec0e9677d97ab2dcc168a11a87abd1a882eed80da731de3f1354",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/candidate-evidence-contract.md",
+          "source_id": "43f08872013e1c8cd83705e9",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "64d535334f06501b1b6865d72f7d16c1c652d53fcba845032226ae478c1e597f",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/decisions.md",
+          "source_id": "1ceb52eca7e6a8b61eebe398",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "232083f0244f18cf4b997c1cbde5b0f139f658b4c8a4c6d2047803b440ae1e8e",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/evidence-shadow-orchestrator-contract.md",
+          "source_id": "20850fe7b9c60f32a759983a",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "86849d581a4fa3e4ab84222b188b7d65790e75aca06df6dadb6de71fc2645433",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/experiments/20260919-memory-recall-cross-pool-report.md",
+          "source_id": "490e8b185ff9b07a5f502ace",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "e532ee8b0f5ae18f167890295afab955e80dbc6534d779e7d033160e81a4a482",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/experiments/20260919-memory-recall-llm-preaudit.md",
+          "source_id": "22026f2b6da310232151e161",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "54075a128e4d37e138adbf8254461af92a752cbfeca6453908b834321f5c9b0d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        }
+      ],
+      "excluded": [],
+      "diagnostics": [],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 42,
+      "returned": 21,
+      "next_offset": 21,
+      "has_more": true,
+      "changes_omitted": 20,
+      "excluded_omitted": 1,
+      "diagnostics_omitted": 0,
+      "output_truncated": true
+    },
+    {
+      "status": "COMPLETE",
+      "tree": "/home/sean/projects/system-monitor-shushu",
+      "scopes": [
+        "docs",
+        "knowledge",
+        "reports",
+        "research/jev"
+      ],
+      "baseline": null,
+      "baseline_kind": "maintenance_checkpoint",
+      "comparison": "working_tree_bytes",
+      "counts": {
+        "added": 41,
+        "modified": 0,
+        "deleted": 0,
+        "unknown": 0,
+        "unchanged": 4,
+        "rename_candidates": 0
+      },
+      "repo_id": "/home/sean/projects/system-monitor-shushu/.git",
+      "head": "1dc7401ee5f1634755527ac1e3b3aa1d6703621f",
+      "checkpoint_revision": "572f088b1fb1f65a1e8769025652f7347461db2daae4203df55ef5417bd3c2b1",
+      "checkpoint_initialization": "empty_unreviewed",
+      "visible_scopes": [
+        "docs",
+        "knowledge",
+        "reports",
+        "research/jev"
+      ],
+      "changes": [
+        {
+          "path": "docs/research/jev/experiments/20260919-memory-recall-real-batch-02-report.md",
+          "source_id": "0965f05207323fe329eb68eb",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "509978dd698a91750d92e50b8cc6fa5896b45003869a475668b21ddc570d0a0d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/experiments/20260919-memory-recall-real-batch-report.md",
+          "source_id": "d48593eda92ff2be0ff7b67e",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "c6fdc762cfe95f0fe09b68e600ed99f41fb32ff6eb32aeaa0a561e96c1c7ce1b",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/experiments/20260919-memory-recall-targeted-report.md",
+          "source_id": "253cec0dc91c4bb89fc18aef",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "bce6e872a61ad6ad84210d14cd10748983c0958db22c57911c755642e0d3b2ad",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/experiments/20260919-openrouter-sources-probe.md",
+          "source_id": "e8b5e2939bd9a38e6bb79f94",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "72fc0523ad18fc9dd754d3799a44c2cbc43a5fdafb5bd7952f8d329699f6552d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/experiments/20260919-sources-routing-v1-v2-report.md",
+          "source_id": "a7838c5659badbdfd957c894",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "50309e6292e1e92119358279fde236a1b3014230e91b56d7eda62e4469321eb7",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/integration-playbook.md",
+          "source_id": "17613135335636cc9cdcb4b0",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "b0692c003157d30d3d3ef4191794219ba249ea0287c0b9d424dc6d9e9e4ee712",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/memory-recall-shadow-contract.md",
+          "source_id": "bbe551c52bb118ba92925ba3",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "7f401da98c9a1310c17e0958df2020fa21c2db294aaeb205e5fdf92ddf9d0356",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/projects.md",
+          "source_id": "6fbe00ea867491f43a57bcfa",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "876b2a19b775bf71cd04c185fee4502e74c7da393974e3e0703dfb3d313e4540",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/sources.md",
+          "source_id": "94f1951472247c2594dfb491",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "d70c95c3ca1b4c80cb5ca8b6683774480593d94abe18802cdc412a232976fe32",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/templates/analysis-report.md",
+          "source_id": "927e1bffe74824a3a7f44f2b",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "63aec4e4330d3d2fcbda0e4e44e7c14f5a508e45d02d5391e7176a7c84deecc1",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/templates/jev-experiment.md",
+          "source_id": "f987cc1231b8eac8c888facb",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "4087387b98f616c82a000f1da10bc3953838350f2032e6bcd7f69aaa98708631",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "knowledge/decisions.md",
+          "source_id": "55639d68a04a4fb52c138cee",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "bd267af94f4c741fc3cec4ebdab1e5f2cd8cce2a75f759a753fcf428d588f8c5",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "knowledge/machines.md",
+          "source_id": "e80708c4ff76fcfdbd9283e3",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "e3501c7d5231eb14e3005e44acf6303a2518ffd8e7669645b683f607829910a3",
+          "git_status": [
+            " M"
+          ],
+          "source_status": "tracked_modified"
+        },
+        {
+          "path": "knowledge/observations.md",
+          "source_id": "5a35fc903452f668747e1c28",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "984662293d642d8d31ae1072422aa5f3630f5069b8fe6bd05df6f6cdfac25c44",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "knowledge/stable.md",
+          "source_id": "7770a8a38bde93a9aef46341",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "4a920f0e110bfacecbcf9d0dbf65689bbf29bfcf08b91ce91d4dcfa60afdf313",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "reports/2026/09/20260917-013751-eric-wsl.md",
+          "source_id": "f01b1173b2f43ee4521b41e1",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "45f7f209751a98f9a2ba208392807bb63c218650697512edaf916a3f463f57e7",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "reports/2026/09/20260917-034300-eric-windows-runtime.md",
+          "source_id": "248591f4696a5cf454c42a99",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "7d2383aac7e9a6587ffd7a86bd70b71b82e6c6c7054cf1db2c827229f58b38d3",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "reports/2026/10/20261024-openrgb-aura-validation-handoff.md",
+          "source_id": "2a8e19888fb3cb4f6ba23443",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "6b95591296f55b0d725acb91db693828884ca25f918c98eaf448258c0431535f",
+          "git_status": [
+            " M"
+          ],
+          "source_status": "tracked_modified"
+        },
+        {
+          "path": "reports/2026/11/20261125-war-155-hindsight-queue.md",
+          "source_id": "0006330c3f2d08acf8608ba5",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "0af0072d46703fb1844f3c01b28569954538785d75b0c381cef7450743a5c6c1",
+          "git_status": [
+            " M"
+          ],
+          "source_status": "tracked_modified"
+        },
+        {
+          "path": "research/jev/README.md",
+          "source_id": "6be131d176de8bac8debe146",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "27c8d29f9efbbdd0693116dde23b7f28f3d4d6b16ca4f36b433f9b64e8a9113c",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        }
+      ],
+      "excluded": [
+        {
+          "path": "/home/sean/projects/system-monitor-shushu/research/jev/vendor/jev-search",
+          "reason": "nested repository"
+        }
+      ],
+      "diagnostics": [],
+      "offset": 21,
+      "limit": 50,
+      "total_entries": 42,
+      "returned": 21,
+      "next_offset": null,
+      "has_more": false,
+      "changes_omitted": 0,
+      "excluded_omitted": 0,
+      "diagnostics_omitted": 0
+    }
+  ],
+  "repeat": [
+    {
+      "status": "COMPLETE",
+      "tree": "/home/sean/projects/system-monitor-shushu",
+      "scopes": [
+        "docs",
+        "knowledge",
+        "reports",
+        "research/jev"
+      ],
+      "baseline": null,
+      "baseline_kind": "maintenance_checkpoint",
+      "comparison": "working_tree_bytes",
+      "counts": {
+        "added": 41,
+        "modified": 0,
+        "deleted": 0,
+        "unknown": 0,
+        "unchanged": 4,
+        "rename_candidates": 0
+      },
+      "repo_id": "/home/sean/projects/system-monitor-shushu/.git",
+      "head": "1dc7401ee5f1634755527ac1e3b3aa1d6703621f",
+      "checkpoint_revision": "572f088b1fb1f65a1e8769025652f7347461db2daae4203df55ef5417bd3c2b1",
+      "checkpoint_initialization": "empty_unreviewed",
+      "visible_scopes": [
+        "docs",
+        "knowledge",
+        "reports",
+        "research/jev"
+      ],
+      "changes": [
+        {
+          "path": "docs/01-scope-and-model.md",
+          "source_id": "bbdb4fb7628848be6db0ecf7",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "bf756e96d46916fe7c6a1ada4c78a15d57d4f644322cac4e4919d50b099db001",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/02-collection-contract.md",
+          "source_id": "743217cfdc65cdd2faa55604",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "24f824968a4883cf254c18b251fa36e80302ffe1631adf9d6339acecb5702dcd",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/03-snapshot-and-baseline.md",
+          "source_id": "1cf7b1121a99de9bccec9163",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "7b0d57e400fab9f9ec0aea83ff7f792e1fc7c55a2b70858ffc946bf919290cdb",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/04-analysis-and-knowledge.md",
+          "source_id": "5205c7dd587deb6f807361a8",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "950a710e44b7b32d2484f4f59a4c844a117580aa5fb7c08ce6215c46e004d03d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260919-controlled-rollout-policy.md",
+          "source_id": "0c9e9e59743a65f1bbd0b1d4",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "004767d7a9fb5ea69cafd43a81726b2499b9d0077d21fd62555db4364e41419d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260919-jev-research-overview.md",
+          "source_id": "b0d6a7f14922ddb602edb8b6",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "6eb63d2032c9b700a52839291810d4b390b36478487a871bb39e8b73621d6093",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260919-jev-search-code-review-and-target-architecture.md",
+          "source_id": "b8eaba68ac715c7026d0d46a",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "bcb0369dea6c463fb60d52fd4f20e562b2e18cbed61c2cea67bc288544575a6e",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260919-memory-reranker-adoption-plan.md",
+          "source_id": "c7a64e1c33880800335754b9",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "ecee5fbe0b59d01d18c36773c2972e10c0a6e4643b171ea3de077607902ba4b7",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260919-memory-reranker-code-audit.md",
+          "source_id": "5bab159d62648fbdac70f294",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "75cff72e0db7fb238933b566f3cc6be015b394c5aa50029a2f306ac8c8440a23",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260919-memory-reranker-ecosystem.md",
+          "source_id": "8faca0e4db08e187f6d8503b",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "899b63931007f11a1b6a6b7b4f4308168bd0ecdc18791e15579cbc0d7183580c",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260919-source-lift-evaluation.md",
+          "source_id": "d10237b392392f7997bd3955",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "3d8b1de8247c3ced6dd0bc43bb986cb21d4c1a408146206a4962a419029e183e",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260927-adoption-assessment.md",
+          "source_id": "7a4d0236412aef1fdc6ce797",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "c113040ab849891fb882a481d4650e57416e354a33de1cf4944be9fb8c2381ef",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260927-mem0-voyage-rollout.md",
+          "source_id": "3e245915c9ad0602d5a6f1f3",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "2849ebc77358ef62f80d53aa5f271528d0fa401baad5344a9a942b73dab22ebb",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260927-usage-audit.md",
+          "source_id": "1adc8b814a4c7adc83e23fd7",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "4e532ddfcc57e22b0049e51686178380ef96d8167ad79c86bcd3b817e4d99fd8",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/20260927-voyage-model-selection.md",
+          "source_id": "66118849eadf8f570ac6d31c",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "58b49b8fe8ff1cf6a4b84d3ef3ac9703b63d69ea15c8723f87c71b68fe74db6f",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/README.md",
+          "source_id": "8b3161ca80e9248a85cfb5ff",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "fd4afdd0bd16ec0e9677d97ab2dcc168a11a87abd1a882eed80da731de3f1354",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/candidate-evidence-contract.md",
+          "source_id": "43f08872013e1c8cd83705e9",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "64d535334f06501b1b6865d72f7d16c1c652d53fcba845032226ae478c1e597f",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/decisions.md",
+          "source_id": "1ceb52eca7e6a8b61eebe398",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "232083f0244f18cf4b997c1cbde5b0f139f658b4c8a4c6d2047803b440ae1e8e",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/evidence-shadow-orchestrator-contract.md",
+          "source_id": "20850fe7b9c60f32a759983a",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "86849d581a4fa3e4ab84222b188b7d65790e75aca06df6dadb6de71fc2645433",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/experiments/20260919-memory-recall-cross-pool-report.md",
+          "source_id": "490e8b185ff9b07a5f502ace",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "e532ee8b0f5ae18f167890295afab955e80dbc6534d779e7d033160e81a4a482",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/experiments/20260919-memory-recall-llm-preaudit.md",
+          "source_id": "22026f2b6da310232151e161",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "54075a128e4d37e138adbf8254461af92a752cbfeca6453908b834321f5c9b0d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        }
+      ],
+      "excluded": [],
+      "diagnostics": [],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 42,
+      "returned": 21,
+      "next_offset": 21,
+      "has_more": true,
+      "changes_omitted": 20,
+      "excluded_omitted": 1,
+      "diagnostics_omitted": 0,
+      "output_truncated": true
+    },
+    {
+      "status": "COMPLETE",
+      "tree": "/home/sean/projects/system-monitor-shushu",
+      "scopes": [
+        "docs",
+        "knowledge",
+        "reports",
+        "research/jev"
+      ],
+      "baseline": null,
+      "baseline_kind": "maintenance_checkpoint",
+      "comparison": "working_tree_bytes",
+      "counts": {
+        "added": 41,
+        "modified": 0,
+        "deleted": 0,
+        "unknown": 0,
+        "unchanged": 4,
+        "rename_candidates": 0
+      },
+      "repo_id": "/home/sean/projects/system-monitor-shushu/.git",
+      "head": "1dc7401ee5f1634755527ac1e3b3aa1d6703621f",
+      "checkpoint_revision": "572f088b1fb1f65a1e8769025652f7347461db2daae4203df55ef5417bd3c2b1",
+      "checkpoint_initialization": "empty_unreviewed",
+      "visible_scopes": [
+        "docs",
+        "knowledge",
+        "reports",
+        "research/jev"
+      ],
+      "changes": [
+        {
+          "path": "docs/research/jev/experiments/20260919-memory-recall-real-batch-02-report.md",
+          "source_id": "0965f05207323fe329eb68eb",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "509978dd698a91750d92e50b8cc6fa5896b45003869a475668b21ddc570d0a0d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/experiments/20260919-memory-recall-real-batch-report.md",
+          "source_id": "d48593eda92ff2be0ff7b67e",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "c6fdc762cfe95f0fe09b68e600ed99f41fb32ff6eb32aeaa0a561e96c1c7ce1b",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/experiments/20260919-memory-recall-targeted-report.md",
+          "source_id": "253cec0dc91c4bb89fc18aef",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "bce6e872a61ad6ad84210d14cd10748983c0958db22c57911c755642e0d3b2ad",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/experiments/20260919-openrouter-sources-probe.md",
+          "source_id": "e8b5e2939bd9a38e6bb79f94",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "72fc0523ad18fc9dd754d3799a44c2cbc43a5fdafb5bd7952f8d329699f6552d",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/experiments/20260919-sources-routing-v1-v2-report.md",
+          "source_id": "a7838c5659badbdfd957c894",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "50309e6292e1e92119358279fde236a1b3014230e91b56d7eda62e4469321eb7",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/integration-playbook.md",
+          "source_id": "17613135335636cc9cdcb4b0",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "b0692c003157d30d3d3ef4191794219ba249ea0287c0b9d424dc6d9e9e4ee712",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/memory-recall-shadow-contract.md",
+          "source_id": "bbe551c52bb118ba92925ba3",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "7f401da98c9a1310c17e0958df2020fa21c2db294aaeb205e5fdf92ddf9d0356",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/projects.md",
+          "source_id": "6fbe00ea867491f43a57bcfa",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "876b2a19b775bf71cd04c185fee4502e74c7da393974e3e0703dfb3d313e4540",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/research/jev/sources.md",
+          "source_id": "94f1951472247c2594dfb491",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "d70c95c3ca1b4c80cb5ca8b6683774480593d94abe18802cdc412a232976fe32",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/templates/analysis-report.md",
+          "source_id": "927e1bffe74824a3a7f44f2b",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "63aec4e4330d3d2fcbda0e4e44e7c14f5a508e45d02d5391e7176a7c84deecc1",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "docs/templates/jev-experiment.md",
+          "source_id": "f987cc1231b8eac8c888facb",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "4087387b98f616c82a000f1da10bc3953838350f2032e6bcd7f69aaa98708631",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "knowledge/decisions.md",
+          "source_id": "55639d68a04a4fb52c138cee",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "bd267af94f4c741fc3cec4ebdab1e5f2cd8cce2a75f759a753fcf428d588f8c5",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "knowledge/machines.md",
+          "source_id": "e80708c4ff76fcfdbd9283e3",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "e3501c7d5231eb14e3005e44acf6303a2518ffd8e7669645b683f607829910a3",
+          "git_status": [
+            " M"
+          ],
+          "source_status": "tracked_modified"
+        },
+        {
+          "path": "knowledge/observations.md",
+          "source_id": "5a35fc903452f668747e1c28",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "984662293d642d8d31ae1072422aa5f3630f5069b8fe6bd05df6f6cdfac25c44",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "knowledge/stable.md",
+          "source_id": "7770a8a38bde93a9aef46341",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "4a920f0e110bfacecbcf9d0dbf65689bbf29bfcf08b91ce91d4dcfa60afdf313",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "reports/2026/09/20260917-013751-eric-wsl.md",
+          "source_id": "f01b1173b2f43ee4521b41e1",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "45f7f209751a98f9a2ba208392807bb63c218650697512edaf916a3f463f57e7",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "reports/2026/09/20260917-034300-eric-windows-runtime.md",
+          "source_id": "248591f4696a5cf454c42a99",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "7d2383aac7e9a6587ffd7a86bd70b71b82e6c6c7054cf1db2c827229f58b38d3",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        },
+        {
+          "path": "reports/2026/10/20261024-openrgb-aura-validation-handoff.md",
+          "source_id": "2a8e19888fb3cb4f6ba23443",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "6b95591296f55b0d725acb91db693828884ca25f918c98eaf448258c0431535f",
+          "git_status": [
+            " M"
+          ],
+          "source_status": "tracked_modified"
+        },
+        {
+          "path": "reports/2026/11/20261125-war-155-hindsight-queue.md",
+          "source_id": "0006330c3f2d08acf8608ba5",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "0af0072d46703fb1844f3c01b28569954538785d75b0c381cef7450743a5c6c1",
+          "git_status": [
+            " M"
+          ],
+          "source_status": "tracked_modified"
+        },
+        {
+          "path": "research/jev/README.md",
+          "source_id": "6be131d176de8bac8debe146",
+          "kind": "added",
+          "old_sha256": null,
+          "new_sha256": "27c8d29f9efbbdd0693116dde23b7f28f3d4d6b16ca4f36b433f9b64e8a9113c",
+          "git_status": [],
+          "source_status": "tracked_clean"
+        }
+      ],
+      "excluded": [
+        {
+          "path": "/home/sean/projects/system-monitor-shushu/research/jev/vendor/jev-search",
+          "reason": "nested repository"
+        }
+      ],
+      "diagnostics": [],
+      "offset": 21,
+      "limit": 50,
+      "total_entries": 42,
+      "returned": 21,
+      "next_offset": null,
+      "has_more": false,
+      "changes_omitted": 0,
+      "excluded_omitted": 0,
+      "diagnostics_omitted": 0
+    }
+  ],
+  "hashes": {
+    "docs/knowledge/hindsight/provider-evaluation.md": "cdf2d3c26f327dfffade490c84ae40f33d44864ae0f22d8e8fcdac48a433d20f",
+    "docs/research/hindsight/20261123-25-egress-provider-evidence.md": "cbd37db9369a1d9fefc543a35d60f6b194eeeaab9ecfab5f801e5044f2d1d4f0",
+    "AGENTS.md": "c6af5a2f8c58e5c3e69e1080e47be8a3aa481d88a49191971d80b707d54c4aa5",
+    "docs/01-scope-and-model.md": "bf756e96d46916fe7c6a1ada4c78a15d57d4f644322cac4e4919d50b099db001",
+    "docs/02-collection-contract.md": "24f824968a4883cf254c18b251fa36e80302ffe1631adf9d6339acecb5702dcd",
+    "docs/03-snapshot-and-baseline.md": "7b0d57e400fab9f9ec0aea83ff7f792e1fc7c55a2b70858ffc946bf919290cdb",
+    "docs/04-analysis-and-knowledge.md": "950a710e44b7b32d2484f4f59a4c844a117580aa5fb7c08ce6215c46e004d03d",
+    "docs/INDEX.md": "2c7d6e4b712a18ad1aae726e2570b4a92e3768670b6da110af5ad6efc33f2753",
+    "docs/research/jev/20260919-controlled-rollout-policy.md": "004767d7a9fb5ea69cafd43a81726b2499b9d0077d21fd62555db4364e41419d",
+    "docs/research/jev/20260919-jev-research-overview.md": "6eb63d2032c9b700a52839291810d4b390b36478487a871bb39e8b73621d6093",
+    "docs/research/jev/20260919-jev-search-code-review-and-target-architecture.md": "bcb0369dea6c463fb60d52fd4f20e562b2e18cbed61c2cea67bc288544575a6e",
+    "docs/research/jev/20260919-memory-reranker-adoption-plan.md": "ecee5fbe0b59d01d18c36773c2972e10c0a6e4643b171ea3de077607902ba4b7",
+    "docs/research/jev/20260919-memory-reranker-code-audit.md": "75cff72e0db7fb238933b566f3cc6be015b394c5aa50029a2f306ac8c8440a23",
+    "docs/research/jev/20260919-memory-reranker-ecosystem.md": "899b63931007f11a1b6a6b7b4f4308168bd0ecdc18791e15579cbc0d7183580c",
+    "docs/research/jev/20260919-source-lift-evaluation.md": "3d8b1de8247c3ced6dd0bc43bb986cb21d4c1a408146206a4962a419029e183e",
+    "docs/research/jev/20260927-adoption-assessment.md": "c113040ab849891fb882a481d4650e57416e354a33de1cf4944be9fb8c2381ef",
+    "docs/research/jev/20260927-mem0-voyage-rollout.md": "2849ebc77358ef62f80d53aa5f271528d0fa401baad5344a9a942b73dab22ebb",
+    "docs/research/jev/20260927-usage-audit.md": "4e532ddfcc57e22b0049e51686178380ef96d8167ad79c86bcd3b817e4d99fd8",
+    "docs/research/jev/20260927-voyage-model-selection.md": "58b49b8fe8ff1cf6a4b84d3ef3ac9703b63d69ea15c8723f87c71b68fe74db6f",
+    "docs/research/jev/README.md": "fd4afdd0bd16ec0e9677d97ab2dcc168a11a87abd1a882eed80da731de3f1354",
+    "docs/research/jev/candidate-evidence-contract.md": "64d535334f06501b1b6865d72f7d16c1c652d53fcba845032226ae478c1e597f",
+    "docs/research/jev/decisions.md": "232083f0244f18cf4b997c1cbde5b0f139f658b4c8a4c6d2047803b440ae1e8e",
+    "docs/research/jev/evidence-shadow-orchestrator-contract.md": "86849d581a4fa3e4ab84222b188b7d65790e75aca06df6dadb6de71fc2645433",
+    "docs/research/jev/experiments/20260919-memory-recall-cross-pool-report.md": "e532ee8b0f5ae18f167890295afab955e80dbc6534d779e7d033160e81a4a482",
+    "docs/research/jev/experiments/20260919-memory-recall-llm-preaudit.md": "54075a128e4d37e138adbf8254461af92a752cbfeca6453908b834321f5c9b0d",
+    "docs/research/jev/experiments/20260919-memory-recall-real-batch-02-report.md": "509978dd698a91750d92e50b8cc6fa5896b45003869a475668b21ddc570d0a0d",
+    "docs/research/jev/experiments/20260919-memory-recall-real-batch-report.md": "c6fdc762cfe95f0fe09b68e600ed99f41fb32ff6eb32aeaa0a561e96c1c7ce1b",
+    "docs/research/jev/experiments/20260919-memory-recall-targeted-report.md": "bce6e872a61ad6ad84210d14cd10748983c0958db22c57911c755642e0d3b2ad",
+    "docs/research/jev/experiments/20260919-openrouter-sources-probe.md": "72fc0523ad18fc9dd754d3799a44c2cbc43a5fdafb5bd7952f8d329699f6552d",
+    "docs/research/jev/experiments/20260919-sources-routing-v1-v2-report.md": "50309e6292e1e92119358279fde236a1b3014230e91b56d7eda62e4469321eb7",
+    "docs/research/jev/integration-playbook.md": "b0692c003157d30d3d3ef4191794219ba249ea0287c0b9d424dc6d9e9e4ee712",
+    "docs/research/jev/memory-recall-shadow-contract.md": "7f401da98c9a1310c17e0958df2020fa21c2db294aaeb205e5fdf92ddf9d0356",
+    "docs/research/jev/projects.md": "876b2a19b775bf71cd04c185fee4502e74c7da393974e3e0703dfb3d313e4540",
+    "docs/research/jev/sources.md": "d70c95c3ca1b4c80cb5ca8b6683774480593d94abe18802cdc412a232976fe32",
+    "docs/templates/analysis-report.md": "63aec4e4330d3d2fcbda0e4e44e7c14f5a508e45d02d5391e7176a7c84deecc1",
+    "docs/templates/jev-experiment.md": "4087387b98f616c82a000f1da10bc3953838350f2032e6bcd7f69aaa98708631",
+    "knowledge/decisions.md": "bd267af94f4c741fc3cec4ebdab1e5f2cd8cce2a75f759a753fcf428d588f8c5",
+    "knowledge/machines.md": "e3501c7d5231eb14e3005e44acf6303a2518ffd8e7669645b683f607829910a3",
+    "knowledge/observations.md": "984662293d642d8d31ae1072422aa5f3630f5069b8fe6bd05df6f6cdfac25c44",
+    "knowledge/stable.md": "4a920f0e110bfacecbcf9d0dbf65689bbf29bfcf08b91ce91d4dcfa60afdf313",
+    "knowledge/terry-eric-egress.md": "bb9bbf467f16d984fe893c6f329354f4ad55b4842f29172f4ecd2c2ff4277eb0",
+    "reports/2026/09/20260917-013751-eric-wsl.md": "45f7f209751a98f9a2ba208392807bb63c218650697512edaf916a3f463f57e7",
+    "reports/2026/09/20260917-034300-eric-windows-runtime.md": "7d2383aac7e9a6587ffd7a86bd70b71b82e6c6c7054cf1db2c827229f58b38d3",
+    "reports/2026/10/20261024-openrgb-aura-validation-handoff.md": "6b95591296f55b0d725acb91db693828884ca25f918c98eaf448258c0431535f",
+    "reports/2026/11/20261125-war-155-hindsight-queue.md": "0af0072d46703fb1844f3c01b28569954538785d75b0c381cef7450743a5c6c1",
+    "research/jev/README.md": "27c8d29f9efbbdd0693116dde23b7f28f3d4d6b16ca4f36b433f9b64e8a9113c"
+  },
+  "cost": {
+    "before": {
+      "bytes": 15959,
+      "seconds": 0.27500592499927734,
+      "pages": 2
+    },
+    "after": {
+      "bytes": 15553,
+      "seconds": 0.2860675159972743,
+      "pages": 2
+    },
+    "repeat": {
+      "bytes": 15553,
+      "seconds": 0.28134842900180956,
+      "pages": 2
+    }
+  },
+  "audit_observation": {
+    "checked_files": 45,
+    "broken_count": 0,
+    "status": "COMPLETE"
+  }
+}

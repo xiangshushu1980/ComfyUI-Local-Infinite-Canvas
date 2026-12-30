@@ -1,0 +1,158 @@
+{
+  "acceptance": [
+    "Table grounded and keeps entrance lane clear",
+    "Three props have distinct support points on tabletop",
+    "No people or rig"
+  ],
+  "anchors": {
+    "room_center": {
+      "location": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "id": "WAR96-relations-B0",
+  "instances": [
+    {
+      "id": "north_table",
+      "relations": [
+        {
+          "anchor_tolerance": 0.002,
+          "child_anchor": "bottom",
+          "id": "table-ground",
+          "penetration_tolerance": 0.0,
+          "supporter": "ground",
+          "tolerance": 0.003,
+          "type": "support_on"
+        },
+        {
+          "anchor": "origin",
+          "anchor_id": "room_center",
+          "frame": "world",
+          "id": "table-world",
+          "offset": [
+            0,
+            1.4,
+            0
+          ],
+          "type": "relative_to"
+        },
+        {
+          "id": "table-clearance",
+          "lane": "door_to_table",
+          "type": "clearance_from"
+        }
+      ],
+      "requirement": "REQ-table",
+      "scale": 1.0
+    },
+    {
+      "id": "paper_stack",
+      "relations": [
+        {
+          "anchor_tolerance": 0.002,
+          "child_anchor": "bottom",
+          "id": "paper-on-table",
+          "support_anchor": "paper_slot",
+          "supporter": "north_table",
+          "tolerance": 0.003,
+          "type": "support_on"
+        }
+      ],
+      "requirement": "REQ-paper",
+      "scale": 1.0
+    },
+    {
+      "id": "blue_folder",
+      "relations": [
+        {
+          "anchor_tolerance": 0.002,
+          "child_anchor": "bottom",
+          "id": "folder-on-table",
+          "support_anchor": "folder_slot",
+          "supporter": "north_table",
+          "tolerance": 0.003,
+          "type": "support_on"
+        }
+      ],
+      "requirement": "REQ-folder",
+      "scale": 1.0
+    },
+    {
+      "id": "key_K",
+      "relations": [
+        {
+          "anchor_tolerance": 0.002,
+          "child_anchor": "bottom",
+          "id": "key-on-table",
+          "support_anchor": "key_slot",
+          "supporter": "north_table",
+          "tolerance": 0.003,
+          "type": "support_on"
+        }
+      ],
+      "requirement": "REQ-key",
+      "scale": 1.0
+    }
+  ],
+  "intent": "Single environment and props, north table, east door, key K",
+  "kind": "scene_layout",
+  "lanes": {
+    "door_to_table": {
+      "minimum_width": 1.0,
+      "polygon": [
+        [
+          0.55,
+          -1.05
+        ],
+        [
+          2.3,
+          -1.05
+        ],
+        [
+          2.3,
+          0.9
+        ],
+        [
+          0.55,
+          0.9
+        ],
+        [
+          0.55,
+          -1.05
+        ]
+      ],
+      "type": "continuous_polygon_xy"
+    }
+  },
+  "manifest": {
+    "path": "manifest.json",
+    "sha256": "5bfbd9dbb20be31e5b099f428dfb034d2b133965eb1ea336a85299c1c15d0c99"
+  },
+  "profiles": {
+    "REQ-folder": {
+      "asset_sha256": "b56c341655e7fecdc33dfa1095e5faaed7bed785bfa23c292869323bd185a61a",
+      "path": "profile-REQ-folder.json",
+      "sha256": "b00bb7ff9a4422e7d4f26dbb4edc61875dd3bec2502417ac60a9d88eb0e617df"
+    },
+    "REQ-key": {
+      "asset_sha256": "c7e82980ade25935349c98f93c3a182a0a7d85046e1e40b063963dd9aade1184",
+      "path": "profile-REQ-key.json",
+      "sha256": "0a9e92bf2c326facf02b3606254ae8fbee7d119e5c637085b05c5bdb1de7a838"
+    },
+    "REQ-paper": {
+      "asset_sha256": "9ce1d8b2dc7e1a09d6bee2884bf27a7490cb964d41976e8176e46b9bb0ce211a",
+      "path": "profile-REQ-paper.json",
+      "sha256": "679530bbba2fdd0c5e4efa9e97dca789d8192e5131d8b57c0f83e4fea1026709"
+    },
+    "REQ-table": {
+      "asset_sha256": "e710d27e38c18b5d78c461c77f1a19b55a931b0fc26ea1f353458e0f38655248",
+      "path": "profile-REQ-table.json",
+      "sha256": "31f31dab8e1921e6916824d272704dcf4f4272aebcbbbed13eec866bc2bbbe14"
+    }
+  },
+  "scene_spec_id": "WAR96-proxy-scene-B0",
+  "schema_version": 1
+}

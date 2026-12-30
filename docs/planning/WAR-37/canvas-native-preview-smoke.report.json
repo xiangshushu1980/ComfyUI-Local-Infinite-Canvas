@@ -1,0 +1,85 @@
+{
+  "task": "WAR-37",
+  "scope": "isolated canonical Canvas native plugin & Agent tools, no user's browser",
+  "status": "PASS",
+  "passed": 17,
+  "total": 17,
+  "checks": [
+    {
+      "name": "Agent not linked to another canvas (safe test precondition)",
+      "passed": true
+    },
+    {
+      "name": "private canonical Canvas connected to Agent",
+      "passed": true
+    },
+    {
+      "name": "private canvas starts empty",
+      "passed": true
+    },
+    {
+      "name": "plugin asset served by canonical Canvas",
+      "passed": true
+    },
+    {
+      "name": "real Canvas loads plugin runtime and registers three node types",
+      "passed": true
+    },
+    {
+      "name": "Agent creates bootstrap on private canvas",
+      "passed": true
+    },
+    {
+      "name": "native Beat plugin content renders inside actual Canvas",
+      "passed": true
+    },
+    {
+      "name": "native Beat plugin provides an interactive create action",
+      "passed": true
+    },
+    {
+      "name": "native Canvas contains 1 Beat + 4 Shot + 1 Story Basis",
+      "passed": true
+    },
+    {
+      "name": "four native typed plugin Shot cards have stable references",
+      "passed": true
+    },
+    {
+      "name": "no CanvasConnection created from narrative ordering",
+      "passed": true
+    },
+    {
+      "name": "all Shot metadata retains R2 pilot revision and SHA",
+      "passed": true
+    },
+    {
+      "name": "four professional cards rendered in the actual Canvas DOM",
+      "passed": true
+    },
+    {
+      "name": "real Canvas Agent selects Shot02 by exact native node ID",
+      "passed": true
+    },
+    {
+      "name": "real Canvas Agent can switch to Shot03",
+      "passed": true
+    },
+    {
+      "name": "Shot card exposes native custom Panel trigger",
+      "passed": true
+    },
+    {
+      "name": "professional Shot panel renders within the Canvas view",
+      "passed": true
+    }
+  ],
+  "error": null,
+  "constraints": [
+    "never edited user's actual Canvas",
+    "no Director WAR-35 Gate",
+    "no H3/media",
+    "native Agent selection only, no LLM turn",
+    "private Chromium profile deleted on exit"
+  ]
+}

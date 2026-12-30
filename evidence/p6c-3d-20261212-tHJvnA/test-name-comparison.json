@@ -1,0 +1,115 @@
+{
+  "server-base": {
+    "base": 51,
+    "candidate": 51,
+    "removed": {},
+    "added": {}
+  },
+  "h3-base": {
+    "base": 1,
+    "candidate": 1,
+    "removed": {},
+    "added": {}
+  },
+  "director-base": {
+    "base": 142,
+    "candidate": 142,
+    "removed": {},
+    "added": {}
+  },
+  "server-resource": {
+    "base": 115,
+    "candidate": 166,
+    "removed": {},
+    "added": {
+      "fresh normal retains Hive classification": 1,
+      "fresh warning retains Hive classification": 1,
+      "fresh critical retains Hive classification": 1,
+      "freshness boundaries inclusive, outside rejected": 1,
+      "unavailable malformed and unknown samples fail closed": 1,
+      "invalid required numeric availableMb rejects": 1,
+      "invalid required numeric swapInMiBps rejects": 1,
+      "invalid required numeric swapOutMiBps rejects": 1,
+      "invalid required numeric psiSomeAvg10 rejects": 1,
+      "invalid required numeric psiFullAvg10 rejects": 1,
+      "normal admits without waiting": 1,
+      "warning admits without waiting": 1,
+      "critical recovers on warning; unknown and read failure may recover": 1,
+      "persistent critical pauses within 20 seconds": 1,
+      "persistent unknown pauses within 20 seconds": 1,
+      "pre-cancel performs no read": 1,
+      "cancel during read rejects even if read returns valid": 1,
+      "cancel during wait never retries": 1,
+      "deadline regression: late good sample cannot authorize": 1,
+      "deadline regression: no read begins at deadline": 1,
+      "deadline regression: exactly deadline not authorized": 1,
+      "deadline regression: monotonic budget unaffected by backward wall step": 1,
+      "deadline regression: remaining request budget shrinks": 1,
+      "HTTP adapter uses GET memory-pressure, strict redirect and supplied fetch": 1,
+      "HTTP adapter cancellation during response body cannot authorize": 1,
+      "HTTP adapter timeout covers body, then fresh read can recover": 1,
+      "HTTP non-2xx cannot authorize even with valid body": 1,
+      "C3 Strata load memory denial does not block owned cleanup": 1,
+      "C3 Strata run memory denial does not block owned cleanup": 1,
+      "C3 Strata resident memory denial does not block owned cleanup": 1,
+      "C3 Strata after wait cancel cannot load": 1,
+      "C3 Strata after wait lease cannot load": 1,
+      "C3 Strata after wait gpu cannot load": 1,
+      "C3 real Strata adapter gates cold load and every new resident inference, never FIFO release": 1,
+      "C3 real Strata cancellation during memory sample prevents cold load and still drains": 1,
+      "C3 Comfy cold startup waits under lease then rechecks GPU and releases": 1,
+      "C3 Comfy startup memory wait critical prevents launch": 1,
+      "C3 Comfy startup memory wait unknown prevents launch": 1,
+      "C3 Comfy startup memory wait cancel prevents launch": 1,
+      "C3 Comfy startup memory wait lease prevents launch": 1,
+      "C3 Comfy startup memory wait instance prevents launch": 1,
+      "C3 Comfy startup memory wait gpu prevents launch": 1,
+      "C3 Comfy active service is not restarted or memory-gated until submit": 1,
+      "C3 Comfy cancellation after own startup uses stop and release without memory recheck": 1,
+      "C3 Tela memory denial at startup does not block owned cleanup": 1,
+      "C3 Tela memory denial at render does not block owned cleanup": 1,
+      "C3 Tela startup rechecks cancel after memory wait": 1,
+      "C3 Tela startup rechecks lease after memory wait": 1,
+      "C3 Tela startup rechecks gpu after memory wait": 1,
+      "C3 Tela startup rechecks instance after memory wait": 1,
+      "C3 Tela successful render checks memory twice, not during stop": 1
+    }
+  },
+  "gateway-final": {
+    "base": 79,
+    "candidate": 88,
+    "removed": {},
+    "added": {
+      "C3 memory denial sends no prompt; free and release bypass the admission hook": 1,
+      "C3 after memory wait rechecks expired before prompt": 1,
+      "C3 after memory wait rechecks wrongInstance before prompt": 1,
+      "C3 after memory wait rechecks gpu before prompt": 1,
+      "C3 after memory wait rechecks queue before prompt": 1,
+      "C3 after memory wait rechecks cancel before prompt": 1,
+      "C3 previous terminal receipt preserved when next memory admission pauses": 1,
+      "C3 lost receipt recovery never waits for memory or resubmits": 1,
+      "C3 receipt attestation is refreshed after memory wait before prompt": 1
+    }
+  },
+  "pi": {
+    "base": 3,
+    "candidate": 3,
+    "removed": {},
+    "added": {}
+  },
+  "native-extra": {
+    "base": 16,
+    "candidate": 18,
+    "removed": {},
+    "added": {
+      "C3 native memory denial pauses with detail and a released empty journal, restart never resubmits": 1,
+      "C3 native host shutdown aborts in-flight preparation without task or prompt": 1
+    }
+  },
+  "progress-extra": {
+    "base": 2,
+    "candidate": 2,
+    "removed": {},
+    "added": {}
+  }
+}

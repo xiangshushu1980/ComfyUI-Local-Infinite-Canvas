@@ -1,0 +1,40 @@
+{
+  "C2": {
+    "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s6-c3-head-facing-20261121/C2_12frame_temporal.jpg",
+    "sha256": "7c21eb39a2fd71ec47c812577c23185d1c1d03a18ff32e1f69ffcef8a54b5a0e",
+    "timestampsSeconds": [
+      0.12,
+      0.56,
+      1.04,
+      1.52,
+      2.0,
+      2.48,
+      2.96,
+      3.44,
+      3.92,
+      4.4,
+      4.88,
+      5.5
+    ],
+    "h3OriginSha256": "a1bac1fa17ebee660bfbe793898e754e60a403f4fb0f4cda28c2a306f3faacfc"
+  },
+  "C3": {
+    "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s6-c3-head-facing-20261121/C3_12frame_temporal.jpg",
+    "sha256": "41252cc6223d2a9b754e50f1817fc63d814f08adf2b2a03eda9b927393a3b539",
+    "timestampsSeconds": [
+      0.12,
+      0.56,
+      1.04,
+      1.52,
+      2.0,
+      2.48,
+      2.96,
+      3.44,
+      3.92,
+      4.4,
+      4.88,
+      5.5
+    ],
+    "h3OriginSha256": "daace7756f2d80a922b9c0c3414327b72ec4799a2159eef1d5ac3247d09b32f4"
+  }
+}

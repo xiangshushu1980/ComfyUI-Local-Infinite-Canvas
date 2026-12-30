@@ -1,0 +1,270 @@
+{
+  "status": "R3F_INDEPENDENT_CPU_QA_PASS_LIMITED",
+  "floor_support": {
+    "supported_columns": 1696,
+    "connected_components": [
+      1613,
+      73,
+      9,
+      1
+    ],
+    "route_frames": 169,
+    "route_supported_frames": 169,
+    "route_component_ids": [
+      1
+    ],
+    "support_plane_rmse_p95": 0.010366256423037642
+  },
+  "route_collision": {
+    "baseline": {
+      "samples": 337,
+      "colliding_samples": 337,
+      "free_samples": 0,
+      "collision_examples": [
+        {
+          "sample": 0,
+          "point_pc": [
+            -3.0,
+            0.85,
+            -0.800000011920929
+          ],
+          "voxel_xyz": [
+            42,
+            28,
+            33
+          ],
+          "voxel_center_pc": [
+            -3.2249999999999996,
+            0.07499999999999929,
+            -0.9750000000000005
+          ],
+          "distance_sq": 0.04939999761581455
+        },
+        {
+          "sample": 1,
+          "point_pc": [
+            -2.99015736579895,
+            0.85,
+            -0.800000011920929
+          ],
+          "voxel_xyz": [
+            42,
+            28,
+            33
+          ],
+          "voxel_center_pc": [
+            -3.2249999999999996,
+            0.07499999999999929,
+            -0.9750000000000005
+          ],
+          "distance_sq": 0.05244966532414516
+        },
+        {
+          "sample": 2,
+          "point_pc": [
+            -2.9803147315979004,
+            0.85,
+            -0.800000011920929
+          ],
+          "voxel_xyz": [
+            42,
+            28,
+            33
+          ],
+          "voxel_center_pc": [
+            -3.2249999999999996,
+            0.07499999999999929,
+            -0.9750000000000005
+          ],
+          "distance_sq": 0.05569308792850712
+        },
+        {
+          "sample": 3,
+          "point_pc": [
+            -2.9704720973968506,
+            0.85,
+            -0.800000011920929
+          ],
+          "voxel_xyz": [
+            42,
+            28,
+            33
+          ],
+          "voxel_center_pc": [
+            -3.2249999999999996,
+            0.07499999999999929,
+            -0.9750000000000005
+          ],
+          "distance_sq": 0.05913026542890044
+        },
+        {
+          "sample": 4,
+          "point_pc": [
+            -2.960629463195801,
+            0.85,
+            -0.800000011920929
+          ],
+          "voxel_xyz": [
+            42,
+            28,
+            33
+          ],
+          "voxel_center_pc": [
+            -3.2249999999999996,
+            0.07499999999999929,
+            -0.9750000000000005
+          ],
+          "distance_sq": 0.0627611978253251
+        },
+        {
+          "sample": 5,
+          "point_pc": [
+            -2.95078706741333,
+            0.85,
+            -0.800000011920929
+          ],
+          "voxel_xyz": [
+            42,
+            28,
+            33
+          ],
+          "voxel_center_pc": [
+            -3.2249999999999996,
+            0.07499999999999929,
+            -0.9750000000000005
+          ],
+          "distance_sq": 0.06658579012559562
+        },
+        {
+          "sample": 6,
+          "point_pc": [
+            -2.9409446716308594,
+            0.85,
+            -0.800000011920929
+          ],
+          "voxel_xyz": [
+            42,
+            28,
+            33
+          ],
+          "voxel_center_pc": [
+            -3.2249999999999996,
+            0.07499999999999929,
+            -0.9750000000000005
+          ],
+          "distance_sq": 0.07060412793534371
+        },
+        {
+          "sample": 7,
+          "point_pc": [
+            -2.9311020374298096,
+            0.85,
+            -0.800000011920929
+          ],
+          "voxel_xyz": [
+            42,
+            28,
+            33
+          ],
+          "voxel_center_pc": [
+            -3.2249999999999996,
+            0.07499999999999929,
+            -0.9750000000000005
+          ],
+          "distance_sq": 0.07481631563319499
+        }
+      ],
+      "occupied_voxel_tests": 54707
+    },
+    "local_floor_mask_band_m": 0.15,
+    "after_mask": {
+      "samples": 337,
+      "colliding_samples": 0,
+      "free_samples": 337,
+      "collision_examples": [],
+      "occupied_voxel_tests": 99613
+    }
+  },
+  "doorway_center_cross_section": {
+    "opening_width_m": 1.4499999999999948,
+    "capsule_center_usable_width_m": 0.8899999999999948,
+    "actor_center_height_m": 0.85,
+    "x_samples_across_wall": {
+      "-0.075": {
+        "sample_count": 36,
+        "free_count": 26,
+        "collision_count": 10,
+        "free_intervals": [
+          {
+            "z_min": -1.2199552760123111,
+            "z_max": -0.5949552760123133,
+            "width_m": 0.6499999999999978,
+            "samples": 26
+          }
+        ]
+      },
+      "0": {
+        "sample_count": 36,
+        "free_count": 26,
+        "collision_count": 10,
+        "free_intervals": [
+          {
+            "z_min": -1.2199552760123111,
+            "z_max": -0.5949552760123133,
+            "width_m": 0.6499999999999978,
+            "samples": 26
+          }
+        ]
+      },
+      "0.075": {
+        "sample_count": 36,
+        "free_count": 28,
+        "collision_count": 8,
+        "free_intervals": [
+          {
+            "z_min": -1.269955276012311,
+            "z_max": -0.5949552760123133,
+            "width_m": 0.6999999999999976,
+            "samples": 28
+          }
+        ]
+      }
+    }
+  },
+  "furniture_retention": {
+    "table_underbody_low": {
+      "before": 23,
+      "after": 23,
+      "retained": 1.0
+    },
+    "table_underbody_high": {
+      "before": 114,
+      "after": 114,
+      "retained": 1.0
+    },
+    "table_top": {
+      "before": 60,
+      "after": 60,
+      "retained": 1.0
+    },
+    "chair1_provisional_low": {
+      "before": 14,
+      "after": 2,
+      "retained": 0.14285714285714285
+    },
+    "chair1_provisional_high": {
+      "before": 35,
+      "after": 35,
+      "retained": 1.0
+    }
+  },
+  "synthetic_leg_guard": {
+    "floor_cell_removed": true,
+    "vertical_leg_cells_above_0p375_preserved": true
+  },
+  "limitations": [
+    "P4 chair collider and table support regions are provisional candidate volumes, not ground truth.",
+    "This validates the existing P3 route against a CPU voxel occupancy model, not physical Bullet simulation or GPU raw voxel parity.",
+    "Doorway centre section has local residual obstacles; the tested existing P3 route itself is collision-free, but the entire nominal opening is not certified clear."
+  ]
+}

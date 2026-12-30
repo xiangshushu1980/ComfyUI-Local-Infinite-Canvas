@@ -1,0 +1,17 @@
+/home/sean/projects/canvas-lab-worktrees/war-169-p6-main-20261212
+75300398d02c1ee1dfb4eace9eca22d85a8bd9d5
+d486ef2d72ca003f48aacf173f38083bdd41f4ee
+main
+/home/sean/projects/canvas-lab-worktrees/war-169-p6-c3-20261212
+75300398d02c1ee1dfb4eace9eca22d85a8bd9d5
+d486ef2d72ca003f48aacf173f38083bdd41f4ee
+war-169-p6-c3-20261212
+/home/sean/projects/canvas-lab-worktrees/war-179-r1-r2-20261208
+b8379da592766207eb793daf601f4116f7e0ad4f
+d08e056f3c33e82e9c3cfc0707460dd3be548c64
+war-179-r1-r2-20261208
+ M packages/server/src/models/local-workflows.ts
+ M packages/server/src/models/real-local-workflows.ts
+ M packages/server/src/models/strata-lifecycle.ts
+ M packages/server/src/models/tela-lifecycle.ts
+?? packages/server/src/models/hive-memory-admission.ts

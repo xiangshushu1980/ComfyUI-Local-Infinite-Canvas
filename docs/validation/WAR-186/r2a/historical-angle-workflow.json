@@ -1,0 +1,118 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "QwenImage21Cache",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "device": "auto",
+      "dtype": "default"
+    }
+  },
+  "5": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "prompt": "Create one photorealistic live-action reference view of the same compact neighborhood restaurant interior shown in the reference image, preserving its subdued, maintained older-room appearance, cream-gray walls, dark green trim, dark wood counter, central green back door, small cabinet just left of that door, kitchen pass and counter on the left, and dining area by the right-side window. Show the dining table from the window-side corner, looking diagonally back toward the room, so the table's orientation and both chairs are clearly visible. Keep two ordinary wooden chairs opposite one another across the same table. Pull the window-side chair out far enough to show a plausible seated position and a clear route around it; leave visible space between the chair and the window wall. Keep the table near the window and preserve the existing restaurant's overall layout and materials. One continuous realistic camera view, no people, no food, no action, no floor plan, no labels. Naturalistic practical interior lighting consistent with the reference, understated cinematic realism.\nReference roles in actual input order:\nThe reference image supplies: same-room-appearance-and-layout-reference",
+      "negative_prompt": "different restaurant, different architecture, extra chairs, more than two chairs, chair touching the wall, blocked aisle, table blocking the doorway, changed kitchen or back door, invented furniture clutter, people, bowls, food, text, arrows, floor plan, collage, multiple views, watermark, logo",
+      "resolution": 1024,
+      "vae": [
+        "3",
+        0
+      ],
+      "images.image_1": [
+        "ref_0",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1536,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "positive": [
+        "5",
+        0
+      ],
+      "negative": [
+        "5",
+        1
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 421121,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "workflow_71178dc553d6474db53f64db964587c2/preview"
+    }
+  },
+  "ref_0": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "workflow_71178dc553d6474db53f64db964587c2_0.png"
+    }
+  }
+}

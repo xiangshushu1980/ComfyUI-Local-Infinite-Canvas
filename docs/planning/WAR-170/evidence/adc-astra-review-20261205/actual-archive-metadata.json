@@ -1,0 +1,82 @@
+{
+  "snapshotUpdatedAt": "2026-12-05T10:36:19.192Z",
+  "archiveBytes": 91979,
+  "archiveSha256": "8ebdfaed68828fe29536f63fdd474064ae8425dfa593754867f681326bbbabc8",
+  "messages": 6,
+  "contextMessages": 6,
+  "identical": true,
+  "contextTokens": 17297,
+  "usage": [
+    {
+      "inputTokens": 14023,
+      "outputTokens": 3274,
+      "cacheReadTokens": 0
+    }
+  ],
+  "parts": [
+    {
+      "type": "tool-call",
+      "tool": "script_skill",
+      "serializedBytes": 260,
+      "providerOptionsNamespaces": [
+        "openai"
+      ]
+    },
+    {
+      "type": "tool-call",
+      "tool": "script_source",
+      "serializedBytes": 255,
+      "providerOptionsNamespaces": [
+        "openai"
+      ]
+    },
+    {
+      "type": "tool-result",
+      "tool": "script_skill",
+      "serializedBytes": 4868,
+      "providerOptionsNamespaces": [
+        "openai"
+      ]
+    },
+    {
+      "type": "tool-result",
+      "tool": "script_source",
+      "serializedBytes": 1975,
+      "providerOptionsNamespaces": [
+        "openai"
+      ]
+    },
+    {
+      "type": "reasoning",
+      "tool": null,
+      "serializedBytes": 4690,
+      "providerOptionsNamespaces": [
+        "openai"
+      ]
+    },
+    {
+      "type": "tool-call",
+      "tool": "script_candidate_stage",
+      "serializedBytes": 9981,
+      "providerOptionsNamespaces": [
+        "openai"
+      ]
+    },
+    {
+      "type": "tool-result",
+      "tool": "script_candidate_stage",
+      "serializedBytes": 582,
+      "providerOptionsNamespaces": [
+        "openai"
+      ]
+    },
+    {
+      "type": "text",
+      "tool": null,
+      "serializedBytes": 453,
+      "providerOptionsNamespaces": [
+        "openai"
+      ]
+    }
+  ]
+}

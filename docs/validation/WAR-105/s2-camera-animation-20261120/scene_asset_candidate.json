@@ -1,0 +1,31 @@
+{
+  "schema": "canvas-lab-scene-asset-candidate-v0",
+  "assetId": "GS-HUNYUAN-YARD-CANDIDATE-001",
+  "assetType": "native-3dgs-ply",
+  "source": {
+    "path": "/mnt/c/Users/xiang/Pictures/360/scene.ply",
+    "bytes": 100903963,
+    "sha256": "58a7d31de8557dbea2c38f43da9a14ce4359425712bc0c815b1c048d3a86ee58",
+    "publisherClaim": "User reports provided by Tencent Hunyuan official downloadable example; original URL unverified",
+    "license": "UNKNOWN (research only)"
+  },
+  "gaussianCount": 1801850,
+  "nativeBlenderVersion": "5.3.0",
+  "metricScaleKnown": false,
+  "sceneObjectSegmentation": false,
+  "collisionGeometry": "PROXY_ESTIMATED_WALKWAY, unverified visual guess, hidden in renders",
+  "cameraCoverage": "only small push from tested courtyard positions; no full 360 coverage proof",
+  "coordinateSystem": "PLY coordinates as loaded in Blender; exact meters/coordinate frame not independently calibrated",
+  "upstreamBlend": {
+    "path": "/mnt/i/BlenderAssets/Incoming/WAR105-gaussian-hybrid-yard-20261120/WAR105_S0_projection_selected_proxy.blend",
+    "sha256": "c3a7f69a0953cc17d34dbfe945070a26730a598ee9f125aac74be1c34ab43480"
+  },
+  "allowedUse": "Internal technical research pending verified source/license",
+  "openRisks": [
+    "No authoritative collision mesh",
+    "Incomplete sky/white holes",
+    "Background lighting not physically editable",
+    "Character-GS shadowing unknown",
+    "Original source license unverified"
+  ]
+}

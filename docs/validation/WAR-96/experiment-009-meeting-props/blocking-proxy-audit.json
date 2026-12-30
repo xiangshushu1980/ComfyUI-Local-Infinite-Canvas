@@ -1,0 +1,41 @@
+{
+  "experimentNo": 9,
+  "stageId": "05_blocking_proxy_recheck",
+  "checkedUtc": "2026-11-19T13:19:28.514117+00:00",
+  "status": "LIMITED_PROXY_PASS",
+  "personRadiusMetersAssumed": 0.28,
+  "doorWidthAssumedM": 0.94,
+  "doorWidthVsPersonDiameterPass": true,
+  "sampledRoute": [
+    [
+      2.73,
+      1.13
+    ],
+    [
+      2.28,
+      1.13
+    ],
+    [
+      2.28,
+      -1.38
+    ],
+    [
+      1.4,
+      -1.38
+    ]
+  ],
+  "sampleStepM": 0.03,
+  "routeHits": [],
+  "minCenterlineEastWallClearanceM": 0.02,
+  "chairsAfterCorrection": "two far + two near from visible source",
+  "propsOnAssumedTable": true,
+  "redMugMovedAndPenWorldMatrixUnchanged": true,
+  "unknowns": [
+    "Actual photo absolute measurements",
+    "chair meshes protrusion compared with simplified rectangles",
+    "full navmesh/rigid-body/full-mesh collision",
+    "different person/camera footprints",
+    "hidden wall/door topology",
+    "user multi-shot framing approval"
+  ]
+}

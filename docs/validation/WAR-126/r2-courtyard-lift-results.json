@@ -1,0 +1,3668 @@
+{
+  "stage": "WAR-126 R2 courtyard actual segment-3gs multiview mask lift",
+  "upstreamSha": "d5b6e67d7610473d532f4a866fe4009806732e43",
+  "scenario": "independent OldCourtyard",
+  "coordinateSystem": "Source Courtyard BU, Blender Z-up, NOT meters",
+  "sourceGaussianCount": 1801850,
+  "sampleGaussianCount": 180185,
+  "sampleStride": 10,
+  "gridCellSizeBU": 0.22,
+  "gridMs": 16.444,
+  "gridCells": 101250,
+  "model": "existing YOLO11m-seg COCO only, CPU",
+  "cameraPaths": "WAR-105 S4 A_push D_truck same source scene, different paths",
+  "observations": [
+    {
+      "observationId": "A_push-f1-i0",
+      "cameraKey": "A_push:1",
+      "frame": 1,
+      "shot": "A_push",
+      "label": "potted plant",
+      "confidence": 0.35595,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0001_potted-plant_i00.png",
+      "sourceMaskSHA256": "062ffd25bf5980521dd8d90e8d4e0e1523bf5113d1957203f0d3aa3483318df2",
+      "bbox": [
+        633.71,
+        445.38,
+        729.56,
+        514.2
+      ],
+      "maskPixels": 4160,
+      "byBand": {
+        "0.20": {
+          "count": 1090,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f1-i0-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -0.4598250504754005,
+            1.00535214516001,
+            -0.4710321246484004
+          ],
+          "aabbPC": {
+            "min": [
+              -0.6496534943580627,
+              -0.6699870228767395,
+              -1.3057149648666382
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.8229058980941772
+            ]
+          },
+          "elapsedMs": 11.93
+        },
+        "0.40": {
+          "count": 1360,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f1-i0-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -0.4938659729107338,
+            1.023432638189372,
+            -0.47066244487376774
+          ],
+          "aabbPC": {
+            "min": [
+              -0.7615697383880615,
+              -0.6853867173194885,
+              -1.4335819482803345
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.8229058980941772
+            ]
+          },
+          "elapsedMs": 7.491
+        },
+        "0.80": {
+          "count": 1399,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f1-i0-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -0.5019409422835254,
+            1.0298840676656018,
+            -0.47347723619694193
+          ],
+          "aabbPC": {
+            "min": [
+              -0.8771733045578003,
+              -0.6853867173194885,
+              -1.4335819482803345
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.8229058980941772
+            ]
+          },
+          "elapsedMs": 6.052
+        },
+        "1.60": {
+          "count": 1399,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f1-i0-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -0.5019409422835254,
+            1.0298840676656018,
+            -0.47347723619694193
+          ],
+          "aabbPC": {
+            "min": [
+              -0.8771733045578003,
+              -0.6853867173194885,
+              -1.4335819482803345
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.8229058980941772
+            ]
+          },
+          "elapsedMs": 5.779
+        }
+      }
+    },
+    {
+      "observationId": "A_push-f1-i1",
+      "cameraKey": "A_push:1",
+      "frame": 1,
+      "shot": "A_push",
+      "label": "potted plant",
+      "confidence": 0.35581,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0001_potted-plant_i01.png",
+      "sourceMaskSHA256": "5f1aafb92006eefe591beaca60877ba99884ea3141414a0b9a5f69fceab70d3d",
+      "bbox": [
+        653.54,
+        484.16,
+        775.82,
+        540
+      ],
+      "maskPixels": 5158,
+      "byBand": {
+        "0.20": {
+          "count": 1221,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f1-i1-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -0.037250592047615584,
+            0.8029556578051156,
+            -0.4189136268953922
+          ],
+          "aabbPC": {
+            "min": [
+              -0.22766995429992676,
+              -0.575993001461029,
+              -1.1066981554031372
+            ],
+            "max": [
+              0.20406565070152283,
+              -0.3327752351760864,
+              -0.6480791568756104
+            ]
+          },
+          "elapsedMs": 5.883
+        },
+        "0.40": {
+          "count": 1699,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f1-i1-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -0.0894072409554781,
+            0.8283947144205813,
+            -0.4322788541004053
+          ],
+          "aabbPC": {
+            "min": [
+              -0.385142982006073,
+              -0.6892626881599426,
+              -1.253442645072937
+            ],
+            "max": [
+              0.20406565070152283,
+              -0.3327752351760864,
+              -0.6480791568756104
+            ]
+          },
+          "elapsedMs": 5.791
+        },
+        "0.80": {
+          "count": 1763,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f1-i1-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -0.09787548998380276,
+            0.8342011805224405,
+            -0.4359454274583255
+          ],
+          "aabbPC": {
+            "min": [
+              -0.4059344232082367,
+              -0.6892626881599426,
+              -1.3467525243759155
+            ],
+            "max": [
+              0.20406565070152283,
+              -0.3327752351760864,
+              -0.6480791568756104
+            ]
+          },
+          "elapsedMs": 5.649
+        },
+        "1.60": {
+          "count": 1763,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f1-i1-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -0.09787548998380276,
+            0.8342011805224405,
+            -0.4359454274583255
+          ],
+          "aabbPC": {
+            "min": [
+              -0.4059344232082367,
+              -0.6892626881599426,
+              -1.3467525243759155
+            ],
+            "max": [
+              0.20406565070152283,
+              -0.3327752351760864,
+              -0.6480791568756104
+            ]
+          },
+          "elapsedMs": 5.538
+        }
+      }
+    },
+    {
+      "observationId": "A_push-f1-i2",
+      "cameraKey": "A_push:1",
+      "frame": 1,
+      "shot": "A_push",
+      "label": "potted plant",
+      "confidence": 0.25723,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0001_potted-plant_i02.png",
+      "sourceMaskSHA256": "1a66a76992ca6908e678c521dac6a9064f8bdbecb8a974e17c4accb3bdb2975a",
+      "bbox": [
+        523.89,
+        509.96,
+        599.96,
+        540
+      ],
+      "maskPixels": 1689,
+      "byBand": {
+        "0.20": {
+          "count": 495,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f1-i2-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -0.4858910806853362,
+            0.20245288875367906,
+            -0.4713488543876494
+          ],
+          "aabbPC": {
+            "min": [
+              -0.6326993107795715,
+              -0.5970231890678406,
+              -0.36787164211273193
+            ],
+            "max": [
+              -0.35628318786621094,
+              -0.43196940422058105,
+              -0.01773470640182495
+            ]
+          },
+          "elapsedMs": 5.486
+        },
+        "0.40": {
+          "count": 550,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f1-i2-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -0.49805551474744625,
+            0.21187325228344311,
+            -0.4813472483374856
+          ],
+          "aabbPC": {
+            "min": [
+              -0.766340970993042,
+              -0.72432941198349,
+              -0.48793280124664307
+            ],
+            "max": [
+              -0.35628318786621094,
+              -0.43196940422058105,
+              -0.01773470640182495
+            ]
+          },
+          "elapsedMs": 5.382
+        },
+        "0.80": {
+          "count": 730,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f1-i2-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -0.5691430327826983,
+            0.28057847047505313,
+            -0.541316303325026
+          ],
+          "aabbPC": {
+            "min": [
+              -0.943160891532898,
+              -0.7834014296531677,
+              -0.6075688600540161
+            ],
+            "max": [
+              -0.35628318786621094,
+              -0.43196940422058105,
+              -0.01773470640182495
+            ]
+          },
+          "elapsedMs": 5.447
+        },
+        "1.60": {
+          "count": 730,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f1-i2-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -0.5691430327826983,
+            0.28057847047505313,
+            -0.541316303325026
+          ],
+          "aabbPC": {
+            "min": [
+              -0.943160891532898,
+              -0.7834014296531677,
+              -0.6075688600540161
+            ],
+            "max": [
+              -0.35628318786621094,
+              -0.43196940422058105,
+              -0.01773470640182495
+            ]
+          },
+          "elapsedMs": 5.523
+        }
+      }
+    },
+    {
+      "observationId": "A_push-f1-i3",
+      "cameraKey": "A_push:1",
+      "frame": 1,
+      "shot": "A_push",
+      "label": "potted plant",
+      "confidence": 0.17069,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0001_potted-plant_i03.png",
+      "sourceMaskSHA256": "6a9f26754a438033c6a66cc480f23e6d40d348923275c75992583405c6398955",
+      "bbox": [
+        458.94,
+        414.29,
+        510.5,
+        467.37
+      ],
+      "maskPixels": 2234,
+      "byBand": {
+        "0.20": {
+          "count": 506,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f1-i3-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.578096230275075,
+            0.5152313586751462,
+            -0.5577333428171783
+          ],
+          "aabbPC": {
+            "min": [
+              -1.7948687076568604,
+              -0.7342159152030945,
+              -0.6889442205429077
+            ],
+            "max": [
+              -1.4500346183776855,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.476
+        },
+        "0.40": {
+          "count": 591,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f1-i3-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.608466086250473,
+            0.5290620389525257,
+            -0.551992520463043
+          ],
+          "aabbPC": {
+            "min": [
+              -1.9454162120819092,
+              -0.7342159152030945,
+              -0.7563023567199707
+            ],
+            "max": [
+              -1.4500346183776855,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.773
+        },
+        "0.80": {
+          "count": 595,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f1-i3-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.6107148993916873,
+            0.5299995614700959,
+            -0.5521624800537814
+          ],
+          "aabbPC": {
+            "min": [
+              -1.9821170568466187,
+              -0.7342159152030945,
+              -0.7572505474090576
+            ],
+            "max": [
+              -1.4500346183776855,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.365
+        },
+        "1.60": {
+          "count": 595,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f1-i3-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.6107148993916873,
+            0.5299995614700959,
+            -0.5521624800537814
+          ],
+          "aabbPC": {
+            "min": [
+              -1.9821170568466187,
+              -0.7342159152030945,
+              -0.7572505474090576
+            ],
+            "max": [
+              -1.4500346183776855,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.493
+        }
+      }
+    },
+    {
+      "observationId": "A_push-f1-i4",
+      "cameraKey": "A_push:1",
+      "frame": 1,
+      "shot": "A_push",
+      "label": "potted plant",
+      "confidence": 0.16675,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0001_potted-plant_i04.png",
+      "sourceMaskSHA256": "2bf30afc329863cdfd57e93720f9e8e9e46cf0bb12b9b70bff420fd601a8bdbc",
+      "bbox": [
+        347.31,
+        374.31,
+        401,
+        442.81
+      ],
+      "maskPixels": 2728,
+      "byBand": {
+        "0.20": {
+          "count": 250,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f1-i4-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.3404695262908937,
+            0.105072261095047,
+            -0.5382854115962982
+          ],
+          "aabbPC": {
+            "min": [
+              -2.5569422245025635,
+              -0.6989855170249939,
+              -0.29508471488952637
+            ],
+            "max": [
+              -2.123274564743042,
+              -0.3971945643424988,
+              0.14714765548706055
+            ]
+          },
+          "elapsedMs": 5.457
+        },
+        "0.40": {
+          "count": 429,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f1-i4-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.3899026392223117,
+            0.10182727216840624,
+            -0.5056501254613027
+          ],
+          "aabbPC": {
+            "min": [
+              -2.7518458366394043,
+              -0.71310955286026,
+              -0.382997989654541
+            ],
+            "max": [
+              -1.998796820640564,
+              -0.39135366678237915,
+              0.1661853790283203
+            ]
+          },
+          "elapsedMs": 5.464
+        },
+        "0.80": {
+          "count": 453,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f1-i4-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.4054639189448577,
+            0.11104983209774194,
+            -0.503177620322499
+          ],
+          "aabbPC": {
+            "min": [
+              -2.780012607574463,
+              -0.71310955286026,
+              -0.4223785400390625
+            ],
+            "max": [
+              -1.998796820640564,
+              -0.39135366678237915,
+              0.1661853790283203
+            ]
+          },
+          "elapsedMs": 5.492
+        },
+        "1.60": {
+          "count": 453,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f1-i4-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.4054639189448577,
+            0.11104983209774194,
+            -0.503177620322499
+          ],
+          "aabbPC": {
+            "min": [
+              -2.780012607574463,
+              -0.71310955286026,
+              -0.4223785400390625
+            ],
+            "max": [
+              -1.998796820640564,
+              -0.39135366678237915,
+              0.1661853790283203
+            ]
+          },
+          "elapsedMs": 5.446
+        }
+      }
+    },
+    {
+      "observationId": "A_push-f48-i0",
+      "cameraKey": "A_push:48",
+      "frame": 48,
+      "shot": "A_push",
+      "label": "potted plant",
+      "confidence": 0.18277,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0048_potted-plant_i00.png",
+      "sourceMaskSHA256": "bfdf9e98d530e3366819caab17f8fb4b2d74c9e38d7d0e93e104f4feec9fe6c2",
+      "bbox": [
+        637.92,
+        450.36,
+        744.14,
+        525.11
+      ],
+      "maskPixels": 5104,
+      "byBand": {
+        "0.20": {
+          "count": 1167,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f48-i0-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -0.4491843829424645,
+            1.0031339790234732,
+            -0.47147917819002705
+          ],
+          "aabbPC": {
+            "min": [
+              -0.6496534943580627,
+              -0.6831116080284119,
+              -1.3057149648666382
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.785149335861206
+            ]
+          },
+          "elapsedMs": 5.589
+        },
+        "0.40": {
+          "count": 1442,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f48-i0-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -0.484021336356909,
+            1.0201735593244206,
+            -0.47181657361752777
+          ],
+          "aabbPC": {
+            "min": [
+              -0.7891491651535034,
+              -0.6861280798912048,
+              -1.4335819482803345
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.7663800716400146
+            ]
+          },
+          "elapsedMs": 5.543
+        },
+        "0.80": {
+          "count": 1479,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f48-i0-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -0.49138635902730415,
+            1.0260902220047028,
+            -0.4742153200690532
+          ],
+          "aabbPC": {
+            "min": [
+              -0.8532490134239197,
+              -0.6861280798912048,
+              -1.4335819482803345
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.7663800716400146
+            ]
+          },
+          "elapsedMs": 5.495
+        },
+        "1.60": {
+          "count": 1479,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f48-i0-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -0.49138635902730415,
+            1.0260902220047028,
+            -0.4742153200690532
+          ],
+          "aabbPC": {
+            "min": [
+              -0.8532490134239197,
+              -0.6861280798912048,
+              -1.4335819482803345
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.7663800716400146
+            ]
+          },
+          "elapsedMs": 5.443
+        }
+      }
+    },
+    {
+      "observationId": "A_push-f48-i1",
+      "cameraKey": "A_push:48",
+      "frame": 48,
+      "shot": "A_push",
+      "label": "potted plant",
+      "confidence": 0.13961,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0048_potted-plant_i01.png",
+      "sourceMaskSHA256": "83e484ed270fbc92945812b03fd70eab015d80a667d6412c08291326c207965f",
+      "bbox": [
+        456.48,
+        416.98,
+        510.7,
+        472.02
+      ],
+      "maskPixels": 2459,
+      "byBand": {
+        "0.20": {
+          "count": 506,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f48-i1-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.5850715208430535,
+            0.5171137812580515,
+            -0.5536328814482029
+          ],
+          "aabbPC": {
+            "min": [
+              -1.8043891191482544,
+              -0.7342159152030945,
+              -0.6889442205429077
+            ],
+            "max": [
+              -1.4500346183776855,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.681
+        },
+        "0.40": {
+          "count": 576,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f48-i1-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.6115941308024857,
+            0.5287798432012399,
+            -0.5496687676964535
+          ],
+          "aabbPC": {
+            "min": [
+              -1.9454162120819092,
+              -0.7342159152030945,
+              -0.7494145631790161
+            ],
+            "max": [
+              -1.4500346183776855,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.49
+        },
+        "0.80": {
+          "count": 580,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f48-i1-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.6138795301832,
+            0.5297435581684112,
+            -0.5498591486749977
+          ],
+          "aabbPC": {
+            "min": [
+              -1.9821170568466187,
+              -0.7342159152030945,
+              -0.7572505474090576
+            ],
+            "max": [
+              -1.4500346183776855,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.645
+        },
+        "1.60": {
+          "count": 580,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f48-i1-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.6138795301832,
+            0.5297435581684112,
+            -0.5498591486749977
+          ],
+          "aabbPC": {
+            "min": [
+              -1.9821170568466187,
+              -0.7342159152030945,
+              -0.7572505474090576
+            ],
+            "max": [
+              -1.4500346183776855,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.745
+        }
+      }
+    },
+    {
+      "observationId": "A_push-f48-i2",
+      "cameraKey": "A_push:48",
+      "frame": 48,
+      "shot": "A_push",
+      "label": "potted plant",
+      "confidence": 0.13269,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0048_potted-plant_i02.png",
+      "sourceMaskSHA256": "f8fe5c5d7a0431470b0e09140ad7dd81b1632482816359184cfd97214b9ce459",
+      "bbox": [
+        661.87,
+        495.72,
+        790.03,
+        540
+      ],
+      "maskPixels": 4455,
+      "byBand": {
+        "0.20": {
+          "count": 1011,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f48-i2-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -0.07131925034387411,
+            0.8375465004427615,
+            -0.40592362359534623
+          ],
+          "aabbPC": {
+            "min": [
+              -0.2698526680469513,
+              -0.5652303099632263,
+              -1.1352843046188354
+            ],
+            "max": [
+              0.18382441997528076,
+              -0.3327752351760864,
+              -0.6905375719070435
+            ]
+          },
+          "elapsedMs": 5.943
+        },
+        "0.40": {
+          "count": 1373,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f48-i2-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -0.1222738619006557,
+            0.8624314806015059,
+            -0.42595814864130155
+          ],
+          "aabbPC": {
+            "min": [
+              -0.42177096009254456,
+              -0.6710246205329895,
+              -1.254978060722351
+            ],
+            "max": [
+              0.18382441997528076,
+              -0.3327752351760864,
+              -0.6905375719070435
+            ]
+          },
+          "elapsedMs": 6.162
+        },
+        "0.80": {
+          "count": 1388,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f48-i2-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -0.12531629884857093,
+            0.8636853510261613,
+            -0.4268046203968504
+          ],
+          "aabbPC": {
+            "min": [
+              -0.5010117292404175,
+              -0.6710246205329895,
+              -1.2916687726974487
+            ],
+            "max": [
+              0.18382441997528076,
+              -0.3327752351760864,
+              -0.6905375719070435
+            ]
+          },
+          "elapsedMs": 6.458
+        },
+        "1.60": {
+          "count": 1388,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f48-i2-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -0.12531629884857093,
+            0.8636853510261613,
+            -0.4268046203968504
+          ],
+          "aabbPC": {
+            "min": [
+              -0.5010117292404175,
+              -0.6710246205329895,
+              -1.2916687726974487
+            ],
+            "max": [
+              0.18382441997528076,
+              -0.3327752351760864,
+              -0.6905375719070435
+            ]
+          },
+          "elapsedMs": 6.087
+        }
+      }
+    },
+    {
+      "observationId": "A_push-f96-i0",
+      "cameraKey": "A_push:96",
+      "frame": 96,
+      "shot": "A_push",
+      "label": "potted plant",
+      "confidence": 0.40614,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0096_potted-plant_i00.png",
+      "sourceMaskSHA256": "cec3f66f115dfb51c04d7fb23245a9cc296837b4d2aa0766b356fff998e794cb",
+      "bbox": [
+        654.54,
+        463.41,
+        769.68,
+        539.38
+      ],
+      "maskPixels": 6117,
+      "byBand": {
+        "0.20": {
+          "count": 1211,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f96-i0-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -0.46559931661450693,
+            1.007807106542548,
+            -0.4710457319075366
+          ],
+          "aabbPC": {
+            "min": [
+              -0.6688876152038574,
+              -0.6831116080284119,
+              -1.3057149648666382
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.8158280849456787
+            ]
+          },
+          "elapsedMs": 5.958
+        },
+        "0.40": {
+          "count": 1427,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f96-i0-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -0.4849215457300749,
+            1.0187884844844795,
+            -0.47099284087350174
+          ],
+          "aabbPC": {
+            "min": [
+              -0.7615697383880615,
+              -0.6853867173194885,
+              -1.4335819482803345
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.7809101343154907
+            ]
+          },
+          "elapsedMs": 5.587
+        },
+        "0.80": {
+          "count": 1438,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f96-i0-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -0.48697897331771,
+            1.021024512979351,
+            -0.47154523057135156
+          ],
+          "aabbPC": {
+            "min": [
+              -0.8192180395126343,
+              -0.6853867173194885,
+              -1.4335819482803345
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.7809101343154907
+            ]
+          },
+          "elapsedMs": 5.684
+        },
+        "1.60": {
+          "count": 1438,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f96-i0-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -0.48697897331771,
+            1.021024512979351,
+            -0.47154523057135156
+          ],
+          "aabbPC": {
+            "min": [
+              -0.8192180395126343,
+              -0.6853867173194885,
+              -1.4335819482803345
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.7809101343154907
+            ]
+          },
+          "elapsedMs": 5.795
+        }
+      }
+    },
+    {
+      "observationId": "A_push-f96-i1",
+      "cameraKey": "A_push:96",
+      "frame": 96,
+      "shot": "A_push",
+      "label": "potted plant",
+      "confidence": 0.23344,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0096_potted-plant_i01.png",
+      "sourceMaskSHA256": "5a8d8226c06ce24dcb2d3c1826b129b5ac589f9493eb38301ffc8b14e0c11250",
+      "bbox": [
+        323.33,
+        379.9,
+        400.53,
+        462.86
+      ],
+      "maskPixels": 4659,
+      "byBand": {
+        "0.20": {
+          "count": 369,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f96-i1-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.3424827018727457,
+            0.1480444731104988,
+            -0.5281683820372998
+          ],
+          "aabbPC": {
+            "min": [
+              -2.579843759536743,
+              -0.7050793766975403,
+              -0.3568892478942871
+            ],
+            "max": [
+              -2.089700222015381,
+              -0.3971945643424988,
+              0.11684423685073853
+            ]
+          },
+          "elapsedMs": 6.079
+        },
+        "0.40": {
+          "count": 581,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f96-i1-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.3824554991599,
+            0.1503686862845429,
+            -0.5042528246438032
+          ],
+          "aabbPC": {
+            "min": [
+              -2.7751576900482178,
+              -0.71310955286026,
+              -0.40938448905944824
+            ],
+            "max": [
+              -1.944341778755188,
+              -0.39135366678237915,
+              0.1661853790283203
+            ]
+          },
+          "elapsedMs": 5.755
+        },
+        "0.80": {
+          "count": 603,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f96-i1-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.391314983763307,
+            0.15577716515036563,
+            -0.5030565657228182
+          ],
+          "aabbPC": {
+            "min": [
+              -2.780012607574463,
+              -0.71310955286026,
+              -0.47006142139434814
+            ],
+            "max": [
+              -1.8707988262176514,
+              -0.39135366678237915,
+              0.3495343327522278
+            ]
+          },
+          "elapsedMs": 5.975
+        },
+        "1.60": {
+          "count": 603,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f96-i1-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.391314983763307,
+            0.15577716515036563,
+            -0.5030565657228182
+          ],
+          "aabbPC": {
+            "min": [
+              -2.780012607574463,
+              -0.71310955286026,
+              -0.47006142139434814
+            ],
+            "max": [
+              -1.8707988262176514,
+              -0.39135366678237915,
+              0.3495343327522278
+            ]
+          },
+          "elapsedMs": 5.727
+        }
+      }
+    },
+    {
+      "observationId": "A_push-f96-i2",
+      "cameraKey": "A_push:96",
+      "frame": 96,
+      "shot": "A_push",
+      "label": "potted plant",
+      "confidence": 0.16029,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0096_potted-plant_i02.png",
+      "sourceMaskSHA256": "a767a36c62eb85035b3f964f2f6365c626b215a3274664264ce9c63a8f3d5c24",
+      "bbox": [
+        452.01,
+        426.68,
+        511.25,
+        488.26
+      ],
+      "maskPixels": 2936,
+      "byBand": {
+        "0.20": {
+          "count": 509,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f96-i2-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.585986069471288,
+            0.5158778272115412,
+            -0.5542077183255044
+          ],
+          "aabbPC": {
+            "min": [
+              -1.8132916688919067,
+              -0.7342159152030945,
+              -0.6889442205429077
+            ],
+            "max": [
+              -1.4564549922943115,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.689
+        },
+        "0.40": {
+          "count": 576,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f96-i2-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.6109292519589264,
+            0.5279156633963188,
+            -0.550488301138911
+          ],
+          "aabbPC": {
+            "min": [
+              -1.9454162120819092,
+              -0.7342159152030945,
+              -0.7494145631790161
+            ],
+            "max": [
+              -1.4564549922943115,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.603
+        },
+        "0.80": {
+          "count": 579,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f96-i2-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.6126251548065422,
+            0.5286688802567583,
+            -0.5506564740072261
+          ],
+          "aabbPC": {
+            "min": [
+              -1.9821170568466187,
+              -0.7342159152030945,
+              -0.7572505474090576
+            ],
+            "max": [
+              -1.4564549922943115,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.855
+        },
+        "1.60": {
+          "count": 579,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f96-i2-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.6126251548065422,
+            0.5286688802567583,
+            -0.5506564740072261
+          ],
+          "aabbPC": {
+            "min": [
+              -1.9821170568466187,
+              -0.7342159152030945,
+              -0.7572505474090576
+            ],
+            "max": [
+              -1.4564549922943115,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 8.218
+        }
+      }
+    },
+    {
+      "observationId": "A_push-f144-i0",
+      "cameraKey": "A_push:144",
+      "frame": 144,
+      "shot": "A_push",
+      "label": "potted plant",
+      "confidence": 0.50545,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0144_potted-plant_i00.png",
+      "sourceMaskSHA256": "0e5bd6167d6041c85cdb85c9e470c5cdfb0df2596d0a37adf8375908d7aef2a8",
+      "bbox": [
+        666,
+        471.63,
+        787.46,
+        540
+      ],
+      "maskPixels": 6118,
+      "byBand": {
+        "0.20": {
+          "count": 1098,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i0-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -0.47129764194805546,
+            1.0292320746541674,
+            -0.4571251628720261
+          ],
+          "aabbPC": {
+            "min": [
+              -0.681005597114563,
+              -0.6311618089675903,
+              -1.3467525243759155
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.8586212396621704
+            ]
+          },
+          "elapsedMs": 7.663
+        },
+        "0.40": {
+          "count": 1247,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i0-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -0.4921162994078091,
+            1.0415713517495702,
+            -0.458730641659872
+          ],
+          "aabbPC": {
+            "min": [
+              -0.7615697383880615,
+              -0.6528056263923645,
+              -1.4335819482803345
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.8586212396621704
+            ]
+          },
+          "elapsedMs": 6.213
+        },
+        "0.80": {
+          "count": 1258,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i0-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -0.4944052013001495,
+            1.04392810646794,
+            -0.4594692907670723
+          ],
+          "aabbPC": {
+            "min": [
+              -0.8192180395126343,
+              -0.6528056263923645,
+              -1.4335819482803345
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.8586212396621704
+            ]
+          },
+          "elapsedMs": 5.683
+        },
+        "1.60": {
+          "count": 1258,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i0-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -0.4944052013001495,
+            1.04392810646794,
+            -0.4594692907670723
+          ],
+          "aabbPC": {
+            "min": [
+              -0.8192180395126343,
+              -0.6528056263923645,
+              -1.4335819482803345
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.8586212396621704
+            ]
+          },
+          "elapsedMs": 5.64
+        }
+      }
+    },
+    {
+      "observationId": "A_push-f144-i1",
+      "cameraKey": "A_push:144",
+      "frame": 144,
+      "shot": "A_push",
+      "label": "potted plant",
+      "confidence": 0.37177,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0144_potted-plant_i01.png",
+      "sourceMaskSHA256": "e12f5010739c9f2be606f86b5ef1c0c57c8886d3cce86c31efc54bf92605e504",
+      "bbox": [
+        450.07,
+        432.94,
+        511.57,
+        497.6
+      ],
+      "maskPixels": 3242,
+      "byBand": {
+        "0.20": {
+          "count": 514,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i1-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.589780810510138,
+            0.5175975932221468,
+            -0.5524667931669881
+          ],
+          "aabbPC": {
+            "min": [
+              -1.8374956846237183,
+              -0.7342159152030945,
+              -0.6906602382659912
+            ],
+            "max": [
+              -1.4564549922943115,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.982
+        },
+        "0.40": {
+          "count": 572,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i1-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.6125620192997938,
+            0.5281293260884452,
+            -0.5497513892767313
+          ],
+          "aabbPC": {
+            "min": [
+              -1.9454162120819092,
+              -0.7342159152030945,
+              -0.7494145631790161
+            ],
+            "max": [
+              -1.4564549922943115,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.472
+        },
+        "0.80": {
+          "count": 574,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i1-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.6136973963381938,
+            0.5286490200703983,
+            -0.5499058635808034
+          ],
+          "aabbPC": {
+            "min": [
+              -1.9821170568466187,
+              -0.7342159152030945,
+              -0.7572505474090576
+            ],
+            "max": [
+              -1.4564549922943115,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.645
+        },
+        "1.60": {
+          "count": 574,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i1-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.6136973963381938,
+            0.5286490200703983,
+            -0.5499058635808034
+          ],
+          "aabbPC": {
+            "min": [
+              -1.9821170568466187,
+              -0.7342159152030945,
+              -0.7572505474090576
+            ],
+            "max": [
+              -1.4564549922943115,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.658
+        }
+      }
+    },
+    {
+      "observationId": "A_push-f144-i2",
+      "cameraKey": "A_push:144",
+      "frame": 144,
+      "shot": "A_push",
+      "label": "potted plant",
+      "confidence": 0.27969,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0144_potted-plant_i02.png",
+      "sourceMaskSHA256": "499987c6b66be7f0619edb910f58eb07151e30b07adcd84c3a097809d3a70eaa",
+      "bbox": [
+        484.36,
+        369.94,
+        623.92,
+        498.21
+      ],
+      "maskPixels": 13357,
+      "byBand": {
+        "0.20": {
+          "count": 1484,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i2-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.4256787216566964,
+            0.8913760302523076,
+            -0.48772121363412335
+          ],
+          "aabbPC": {
+            "min": [
+              -1.7878519296646118,
+              -0.7342159152030945,
+              -1.317416787147522
+            ],
+            "max": [
+              -1.1712470054626465,
+              -0.3580945134162903,
+              -0.4455115795135498
+            ]
+          },
+          "elapsedMs": 5.691
+        },
+        "0.40": {
+          "count": 2247,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i2-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.4564553977226118,
+            0.9417788391915437,
+            -0.47697619666085544
+          ],
+          "aabbPC": {
+            "min": [
+              -1.975032091140747,
+              -0.7342159152030945,
+              -1.5128122568130493
+            ],
+            "max": [
+              -1.1712470054626465,
+              -0.3269399404525757,
+              -0.4455115795135498
+            ]
+          },
+          "elapsedMs": 5.548
+        },
+        "0.80": {
+          "count": 2546,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i2-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.5072907616281173,
+            0.9763950561315922,
+            -0.4689979866931313
+          ],
+          "aabbPC": {
+            "min": [
+              -2.2296271324157715,
+              -0.7342159152030945,
+              -1.7231560945510864
+            ],
+            "max": [
+              -1.1712470054626465,
+              -0.3269399404525757,
+              -0.4455115795135498
+            ]
+          },
+          "elapsedMs": 5.592
+        },
+        "1.60": {
+          "count": 2549,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i2-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.508027114649294,
+            0.9769245886999095,
+            -0.4689536424139613
+          ],
+          "aabbPC": {
+            "min": [
+              -2.2296271324157715,
+              -0.7342159152030945,
+              -1.7231560945510864
+            ],
+            "max": [
+              -1.1712470054626465,
+              -0.3269399404525757,
+              -0.4455115795135498
+            ]
+          },
+          "elapsedMs": 5.821
+        }
+      }
+    },
+    {
+      "observationId": "A_push-f144-i3",
+      "cameraKey": "A_push:144",
+      "frame": 144,
+      "shot": "A_push",
+      "label": "potted plant",
+      "confidence": 0.27027,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0144_potted-plant_i03.png",
+      "sourceMaskSHA256": "233466fe506c8f73aabeaffea5132393d45c616d705a3ad866b5d0a767274020",
+      "bbox": [
+        314.23,
+        384.25,
+        394.51,
+        470.37
+      ],
+      "maskPixels": 4921,
+      "byBand": {
+        "0.20": {
+          "count": 369,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i3-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.348261495915855,
+            0.15069149099391327,
+            -0.5248007183152485
+          ],
+          "aabbPC": {
+            "min": [
+              -2.579843759536743,
+              -0.6989855170249939,
+              -0.36040985584259033
+            ],
+            "max": [
+              -2.123274564743042,
+              -0.3971945643424988,
+              0.11684423685073853
+            ]
+          },
+          "elapsedMs": 5.837
+        },
+        "0.40": {
+          "count": 562,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i3-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.390294921779972,
+            0.1570243336976211,
+            -0.5023982983042761
+          ],
+          "aabbPC": {
+            "min": [
+              -2.798948287963867,
+              -0.71310955286026,
+              -0.40938448905944824
+            ],
+            "max": [
+              -1.9909741878509521,
+              -0.39135366678237915,
+              0.1661853790283203
+            ]
+          },
+          "elapsedMs": 5.461
+        },
+        "0.80": {
+          "count": 578,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i3-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.3974008869547334,
+            0.16243531856569865,
+            -0.5020071147428664
+          ],
+          "aabbPC": {
+            "min": [
+              -2.798948287963867,
+              -0.71310955286026,
+              -0.47006142139434814
+            ],
+            "max": [
+              -1.9909741878509521,
+              -0.39135366678237915,
+              0.1661853790283203
+            ]
+          },
+          "elapsedMs": 5.438
+        },
+        "1.60": {
+          "count": 578,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i3-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.3974008869547334,
+            0.16243531856569865,
+            -0.5020071147428664
+          ],
+          "aabbPC": {
+            "min": [
+              -2.798948287963867,
+              -0.71310955286026,
+              -0.47006142139434814
+            ],
+            "max": [
+              -1.9909741878509521,
+              -0.39135366678237915,
+              0.1661853790283203
+            ]
+          },
+          "elapsedMs": 5.658
+        }
+      }
+    },
+    {
+      "observationId": "A_push-f144-i4",
+      "cameraKey": "A_push:144",
+      "frame": 144,
+      "shot": "A_push",
+      "label": "potted plant",
+      "confidence": 0.15207,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0144_potted-plant_i04.png",
+      "sourceMaskSHA256": "457299ccd2792c1e0eb0c812bbfab80533d3c39f5b5382cef84b402137d72df1",
+      "bbox": [
+        655.91,
+        295.97,
+        762.15,
+        375.91
+      ],
+      "maskPixels": 6149,
+      "byBand": {
+        "0.20": {
+          "count": 630,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i4-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.2351109915309482,
+            2.072726879611848,
+            -0.09091603221401336
+          ],
+          "aabbPC": {
+            "min": [
+              -1.448002815246582,
+              -0.3025147318840027,
+              -2.3645381927490234
+            ],
+            "max": [
+              -1.066829800605774,
+              0.07027614116668701,
+              -1.8971177339553833
+            ]
+          },
+          "elapsedMs": 5.615
+        },
+        "0.40": {
+          "count": 948,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i4-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.3051628007667477,
+            2.0739456488110344,
+            -0.11564537628164774
+          ],
+          "aabbPC": {
+            "min": [
+              -1.6219251155853271,
+              -0.4099183678627014,
+              -2.4922990798950195
+            ],
+            "max": [
+              -1.066829800605774,
+              0.07755613327026367,
+              -1.8823081254959106
+            ]
+          },
+          "elapsedMs": 5.64
+        },
+        "0.80": {
+          "count": 1155,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i4-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.3569505623408726,
+            2.1093882699033397,
+            -0.1484579433610429
+          ],
+          "aabbPC": {
+            "min": [
+              -1.7619982957839966,
+              -0.49887311458587646,
+              -2.5462722778320312
+            ],
+            "max": [
+              -1.066829800605774,
+              0.07755613327026367,
+              -1.8823081254959106
+            ]
+          },
+          "elapsedMs": 5.776
+        },
+        "1.60": {
+          "count": 1155,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i4-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.3569505623408726,
+            2.1093882699033397,
+            -0.1484579433610429
+          ],
+          "aabbPC": {
+            "min": [
+              -1.7619982957839966,
+              -0.49887311458587646,
+              -2.5462722778320312
+            ],
+            "max": [
+              -1.066829800605774,
+              0.07755613327026367,
+              -1.8823081254959106
+            ]
+          },
+          "elapsedMs": 5.635
+        }
+      }
+    },
+    {
+      "observationId": "A_push-f144-i5",
+      "cameraKey": "A_push:144",
+      "frame": 144,
+      "shot": "A_push",
+      "label": "potted plant",
+      "confidence": 0.13411,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0144_potted-plant_i05.png",
+      "sourceMaskSHA256": "ea23c0f013d5eda23a8368e76ec81bf4a821c3590642389d7c03c0e5d04769c3",
+      "bbox": [
+        641.07,
+        416.57,
+        788.93,
+        495.55
+      ],
+      "maskPixels": 7853,
+      "byBand": {
+        "0.20": {
+          "count": 1310,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i5-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -0.7800022100446788,
+            1.4033489418393783,
+            -0.4223056793667888
+          ],
+          "aabbPC": {
+            "min": [
+              -1.0493199825286865,
+              -0.6823026537895203,
+              -1.779558539390564
+            ],
+            "max": [
+              -0.442448228597641,
+              -0.31558912992477417,
+              -1.112481713294983
+            ]
+          },
+          "elapsedMs": 5.832
+        },
+        "0.40": {
+          "count": 1564,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i5-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -0.8181815808615112,
+            1.4047520320738673,
+            -0.4261845684493594
+          ],
+          "aabbPC": {
+            "min": [
+              -1.1656596660614014,
+              -0.6823026537895203,
+              -1.8939255475997925
+            ],
+            "max": [
+              -0.442448228597641,
+              -0.31558912992477417,
+              -1.112481713294983
+            ]
+          },
+          "elapsedMs": 5.479
+        },
+        "0.80": {
+          "count": 1601,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i5-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -0.8252641245918226,
+            1.410416010615976,
+            -0.4280265715999353
+          ],
+          "aabbPC": {
+            "min": [
+              -1.2558567523956299,
+              -0.6823026537895203,
+              -1.9327338933944702
+            ],
+            "max": [
+              -0.442448228597641,
+              -0.31558912992477417,
+              -1.112481713294983
+            ]
+          },
+          "elapsedMs": 5.618
+        },
+        "1.60": {
+          "count": 1601,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/A_push-f144-i5-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -0.8252641245918226,
+            1.410416010615976,
+            -0.4280265715999353
+          ],
+          "aabbPC": {
+            "min": [
+              -1.2558567523956299,
+              -0.6823026537895203,
+              -1.9327338933944702
+            ],
+            "max": [
+              -0.442448228597641,
+              -0.31558912992477417,
+              -1.112481713294983
+            ]
+          },
+          "elapsedMs": 5.711
+        }
+      }
+    },
+    {
+      "observationId": "D_truck-f1-i0",
+      "cameraKey": "D_truck:1",
+      "frame": 1,
+      "shot": "D_truck",
+      "label": "potted plant",
+      "confidence": 0.44703,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0001_potted-plant_i00.png",
+      "sourceMaskSHA256": "351e59e68e42ab9a994403ee5ec319fa582334d99ffd97484462042ab846c94d",
+      "bbox": [
+        674.19,
+        467.62,
+        802,
+        540
+      ],
+      "maskPixels": 7200,
+      "byBand": {
+        "0.20": {
+          "count": 1539,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f1-i0-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -0.015884251644213993,
+            0.7791934609025852,
+            -0.4385991611211156
+          ],
+          "aabbPC": {
+            "min": [
+              -0.22766995429992676,
+              -0.6433842778205872,
+              -1.1184121370315552
+            ],
+            "max": [
+              0.2311447262763977,
+              -0.3327752351760864,
+              -0.6298294067382812
+            ]
+          },
+          "elapsedMs": 5.588
+        },
+        "0.40": {
+          "count": 2076,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f1-i0-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -0.0677381562488961,
+            0.806047853017818,
+            -0.4466585098031858
+          ],
+          "aabbPC": {
+            "min": [
+              -0.3736666142940521,
+              -0.7143471837043762,
+              -1.2287794351577759
+            ],
+            "max": [
+              0.2311447262763977,
+              -0.3327752351760864,
+              -0.6298294067382812
+            ]
+          },
+          "elapsedMs": 5.656
+        },
+        "0.80": {
+          "count": 2192,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f1-i0-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -0.08174045824778885,
+            0.8178323439873048,
+            -0.44958911058458967
+          ],
+          "aabbPC": {
+            "min": [
+              -0.510053277015686,
+              -0.7143471837043762,
+              -1.4357067346572876
+            ],
+            "max": [
+              0.2311447262763977,
+              -0.3327752351760864,
+              -0.6298294067382812
+            ]
+          },
+          "elapsedMs": 5.468
+        },
+        "1.60": {
+          "count": 2192,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f1-i0-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -0.08174045824778885,
+            0.8178323439873048,
+            -0.44958911058458967
+          ],
+          "aabbPC": {
+            "min": [
+              -0.510053277015686,
+              -0.7143471837043762,
+              -1.4357067346572876
+            ],
+            "max": [
+              0.2311447262763977,
+              -0.3327752351760864,
+              -0.6298294067382812
+            ]
+          },
+          "elapsedMs": 5.229
+        }
+      }
+    },
+    {
+      "observationId": "D_truck-f1-i1",
+      "cameraKey": "D_truck:1",
+      "frame": 1,
+      "shot": "D_truck",
+      "label": "potted plant",
+      "confidence": 0.29279,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0001_potted-plant_i01.png",
+      "sourceMaskSHA256": "d46b8fd2728c820099860abebef210808a14ffe9887763c64d3c78cf0d9f5e49",
+      "bbox": [
+        648.24,
+        433.55,
+        743.22,
+        503.27
+      ],
+      "maskPixels": 4248,
+      "byBand": {
+        "0.20": {
+          "count": 1095,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f1-i1-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -0.4684908828778898,
+            1.0038140824940651,
+            -0.47248663189204315
+          ],
+          "aabbPC": {
+            "min": [
+              -0.657339334487915,
+              -0.664185106754303,
+              -1.3057149648666382
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.8229058980941772
+            ]
+          },
+          "elapsedMs": 5.414
+        },
+        "0.40": {
+          "count": 1333,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f1-i1-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -0.49733587498067466,
+            1.0226858945511734,
+            -0.47076023483491
+          ],
+          "aabbPC": {
+            "min": [
+              -0.7615697383880615,
+              -0.6841062903404236,
+              -1.4302247762680054
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.8229058980941772
+            ]
+          },
+          "elapsedMs": 5.254
+        },
+        "0.80": {
+          "count": 1365,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f1-i1-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -0.5030065715094626,
+            1.029425552825788,
+            -0.4725506603936136
+          ],
+          "aabbPC": {
+            "min": [
+              -0.846259355545044,
+              -0.6841062903404236,
+              -1.5852264165878296
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.8229058980941772
+            ]
+          },
+          "elapsedMs": 5.29
+        },
+        "1.60": {
+          "count": 1365,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f1-i1-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -0.5030065715094626,
+            1.029425552825788,
+            -0.4725506603936136
+          ],
+          "aabbPC": {
+            "min": [
+              -0.846259355545044,
+              -0.6841062903404236,
+              -1.5852264165878296
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.8229058980941772
+            ]
+          },
+          "elapsedMs": 5.41
+        }
+      }
+    },
+    {
+      "observationId": "D_truck-f1-i2",
+      "cameraKey": "D_truck:1",
+      "frame": 1,
+      "shot": "D_truck",
+      "label": "potted plant",
+      "confidence": 0.2362,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0001_potted-plant_i02.png",
+      "sourceMaskSHA256": "b4e05936e6152845b788f1427882dcee95c9feaf6449d5004cf0a2df5fce6cbd",
+      "bbox": [
+        465.2,
+        408.29,
+        518.17,
+        461.67
+      ],
+      "maskPixels": 2291,
+      "byBand": {
+        "0.20": {
+          "count": 492,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f1-i2-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.580807296968088,
+            0.5138009522503953,
+            -0.5559173987163761
+          ],
+          "aabbPC": {
+            "min": [
+              -1.7997539043426514,
+              -0.7342159152030945,
+              -0.679896354675293
+            ],
+            "max": [
+              -1.4500346183776855,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.471
+        },
+        "0.40": {
+          "count": 575,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f1-i2-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.6103520708498746,
+            0.5285955174072929,
+            -0.5502611632969069
+          ],
+          "aabbPC": {
+            "min": [
+              -1.9354082345962524,
+              -0.7342159152030945,
+              -0.7563023567199707
+            ],
+            "max": [
+              -1.4500346183776855,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.178
+        },
+        "0.80": {
+          "count": 580,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f1-i2-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.6130867292141091,
+            0.5300298762732538,
+            -0.550477973757119
+          ],
+          "aabbPC": {
+            "min": [
+              -1.9821170568466187,
+              -0.7342159152030945,
+              -0.80083167552948
+            ],
+            "max": [
+              -1.4500346183776855,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.205
+        },
+        "1.60": {
+          "count": 580,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f1-i2-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.6130867292141091,
+            0.5300298762732538,
+            -0.550477973757119
+          ],
+          "aabbPC": {
+            "min": [
+              -1.9821170568466187,
+              -0.7342159152030945,
+              -0.80083167552948
+            ],
+            "max": [
+              -1.4500346183776855,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.193
+        }
+      }
+    },
+    {
+      "observationId": "D_truck-f1-i3",
+      "cameraKey": "D_truck:1",
+      "frame": 1,
+      "shot": "D_truck",
+      "label": "potted plant",
+      "confidence": 0.1391,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0001_potted-plant_i03.png",
+      "sourceMaskSHA256": "ece276a6fdceab1835c55e0393a2abd15276145b172c98f265de480ae1262e40",
+      "bbox": [
+        493.18,
+        358.77,
+        613.96,
+        460.1
+      ],
+      "maskPixels": 9838,
+      "byBand": {
+        "0.20": {
+          "count": 1694,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f1-i3-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.4043996487485757,
+            0.8074103861237923,
+            -0.5124079845801717
+          ],
+          "aabbPC": {
+            "min": [
+              -1.7905741930007935,
+              -0.7342159152030945,
+              -1.228157639503479
+            ],
+            "max": [
+              -1.1712470054626465,
+              -0.3769988417625427,
+              -0.435735821723938
+            ]
+          },
+          "elapsedMs": 5.236
+        },
+        "0.40": {
+          "count": 2322,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f1-i3-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.4480304148154048,
+            0.8996585476100701,
+            -0.48921331065056345
+          ],
+          "aabbPC": {
+            "min": [
+              -1.8947134017944336,
+              -0.7342159152030945,
+              -1.4679378271102905
+            ],
+            "max": [
+              -1.1712470054626465,
+              -0.3269399404525757,
+              -0.435735821723938
+            ]
+          },
+          "elapsedMs": 5.596
+        },
+        "0.80": {
+          "count": 2749,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f1-i3-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.5064527365284515,
+            0.9518701237043323,
+            -0.4764988855389345
+          ],
+          "aabbPC": {
+            "min": [
+              -2.208465099334717,
+              -0.7342159152030945,
+              -1.7272175550460815
+            ],
+            "max": [
+              -1.1712470054626465,
+              -0.3269399404525757,
+              -0.435735821723938
+            ]
+          },
+          "elapsedMs": 5.464
+        },
+        "1.60": {
+          "count": 2778,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f1-i3-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.5122755244964314,
+            0.9571532726802785,
+            -0.4761166685643687
+          ],
+          "aabbPC": {
+            "min": [
+              -2.2296271324157715,
+              -0.7342159152030945,
+              -1.8697208166122437
+            ],
+            "max": [
+              -1.1712470054626465,
+              -0.3269399404525757,
+              -0.435735821723938
+            ]
+          },
+          "elapsedMs": 5.49
+        }
+      }
+    },
+    {
+      "observationId": "D_truck-f48-i0",
+      "cameraKey": "D_truck:48",
+      "frame": 48,
+      "shot": "D_truck",
+      "label": "potted plant",
+      "confidence": 0.27947,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0048_potted-plant_i00.png",
+      "sourceMaskSHA256": "877ad8065b3430a835f3bc02ead1fbef68ff1ead121a16f4d24626225e864673",
+      "bbox": [
+        660.83,
+        475.29,
+        787.27,
+        540
+      ],
+      "maskPixels": 6971,
+      "byBand": {
+        "0.20": {
+          "count": 1494,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f48-i0-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -0.026255421188361994,
+            0.7892388024004587,
+            -0.43146612865219475
+          ],
+          "aabbPC": {
+            "min": [
+              -0.2508048415184021,
+              -0.6303308010101318,
+              -1.1184121370315552
+            ],
+            "max": [
+              0.2311447262763977,
+              -0.3327752351760864,
+              -0.6298294067382812
+            ]
+          },
+          "elapsedMs": 5.602
+        },
+        "0.40": {
+          "count": 1982,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f48-i0-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -0.075861136042762,
+            0.8146740512698738,
+            -0.44243392979822055
+          ],
+          "aabbPC": {
+            "min": [
+              -0.385142982006073,
+              -0.7143471837043762,
+              -1.286154866218567
+            ],
+            "max": [
+              0.2311447262763977,
+              -0.3327752351760864,
+              -0.6298294067382812
+            ]
+          },
+          "elapsedMs": 5.217
+        },
+        "0.80": {
+          "count": 2170,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f48-i0-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -0.10117540096666681,
+            0.8282382851921468,
+            -0.4474774465582887
+          ],
+          "aabbPC": {
+            "min": [
+              -0.5075170993804932,
+              -0.7143471837043762,
+              -1.329459547996521
+            ],
+            "max": [
+              0.2311447262763977,
+              -0.3327752351760864,
+              -0.6298294067382812
+            ]
+          },
+          "elapsedMs": 5.238
+        },
+        "1.60": {
+          "count": 2170,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f48-i0-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -0.10117540096666681,
+            0.8282382851921468,
+            -0.4474774465582887
+          ],
+          "aabbPC": {
+            "min": [
+              -0.5075170993804932,
+              -0.7143471837043762,
+              -1.329459547996521
+            ],
+            "max": [
+              0.2311447262763977,
+              -0.3327752351760864,
+              -0.6298294067382812
+            ]
+          },
+          "elapsedMs": 5.423
+        }
+      }
+    },
+    {
+      "observationId": "D_truck-f48-i1",
+      "cameraKey": "D_truck:48",
+      "frame": 48,
+      "shot": "D_truck",
+      "label": "potted plant",
+      "confidence": 0.24595,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0048_potted-plant_i01.png",
+      "sourceMaskSHA256": "9480646a5c1fff558f0798a4e980d9ec930d408ebda10629b4ca5fb86fc7af10",
+      "bbox": [
+        457.17,
+        408.55,
+        510.79,
+        461.63
+      ],
+      "maskPixels": 2303,
+      "byBand": {
+        "0.20": {
+          "count": 494,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f48-i1-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.5813047526336392,
+            0.5145740255653134,
+            -0.5555073114541861
+          ],
+          "aabbPC": {
+            "min": [
+              -1.7997539043426514,
+              -0.7342159152030945,
+              -0.6889442205429077
+            ],
+            "max": [
+              -1.4500346183776855,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.106
+        },
+        "0.40": {
+          "count": 576,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f48-i1-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.6109620469311874,
+            0.5285454500052664,
+            -0.5500631159585383
+          ],
+          "aabbPC": {
+            "min": [
+              -1.9454162120819092,
+              -0.7342159152030945,
+              -0.7494145631790161
+            ],
+            "max": [
+              -1.4500346183776855,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.392
+        },
+        "0.80": {
+          "count": 581,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f48-i1-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.6136867491185358,
+            0.529977770967861,
+            -0.5502812576170838
+          ],
+          "aabbPC": {
+            "min": [
+              -1.9821170568466187,
+              -0.7342159152030945,
+              -0.80083167552948
+            ],
+            "max": [
+              -1.4500346183776855,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.272
+        },
+        "1.60": {
+          "count": 581,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f48-i1-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.6136867491185358,
+            0.529977770967861,
+            -0.5502812576170838
+          ],
+          "aabbPC": {
+            "min": [
+              -1.9821170568466187,
+              -0.7342159152030945,
+              -0.80083167552948
+            ],
+            "max": [
+              -1.4500346183776855,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.09
+        }
+      }
+    },
+    {
+      "observationId": "D_truck-f48-i2",
+      "cameraKey": "D_truck:48",
+      "frame": 48,
+      "shot": "D_truck",
+      "label": "potted plant",
+      "confidence": 0.22956,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0048_potted-plant_i02.png",
+      "sourceMaskSHA256": "074f4f92127f74cfd10d77ebda2016a3c37c1e6431e57ac737c36f06ddf138dc",
+      "bbox": [
+        638.19,
+        436.51,
+        738.08,
+        506.44
+      ],
+      "maskPixels": 4304,
+      "byBand": {
+        "0.20": {
+          "count": 1090,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f48-i2-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -0.4604610455692361,
+            1.0066954159955366,
+            -0.4713156618109537
+          ],
+          "aabbPC": {
+            "min": [
+              -0.6569993495941162,
+              -0.664185106754303,
+              -1.3057149648666382
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.8229058980941772
+            ]
+          },
+          "elapsedMs": 5.127
+        },
+        "0.40": {
+          "count": 1353,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f48-i2-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -0.4931981877670937,
+            1.0249475353484847,
+            -0.46998982493822783
+          ],
+          "aabbPC": {
+            "min": [
+              -0.7615697383880615,
+              -0.6841062903404236,
+              -1.4302247762680054
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.8229058980941772
+            ]
+          },
+          "elapsedMs": 5.28
+        },
+        "0.80": {
+          "count": 1389,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f48-i2-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -0.5002667914628124,
+            1.0311444757480772,
+            -0.47237632629080073
+          ],
+          "aabbPC": {
+            "min": [
+              -0.846259355545044,
+              -0.6841062903404236,
+              -1.4335819482803345
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.8229058980941772
+            ]
+          },
+          "elapsedMs": 5.257
+        },
+        "1.60": {
+          "count": 1389,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f48-i2-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -0.5002667914628124,
+            1.0311444757480772,
+            -0.47237632629080073
+          ],
+          "aabbPC": {
+            "min": [
+              -0.846259355545044,
+              -0.6841062903404236,
+              -1.4335819482803345
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.8229058980941772
+            ]
+          },
+          "elapsedMs": 5.307
+        }
+      }
+    },
+    {
+      "observationId": "D_truck-f96-i0",
+      "cameraKey": "D_truck:96",
+      "frame": 96,
+      "shot": "D_truck",
+      "label": "potted plant",
+      "confidence": 0.41254,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0096_potted-plant_i00.png",
+      "sourceMaskSHA256": "61029e3b2ecbd6072e8cb18d6707ef9840b3326678530f1e21199dac5e79dd32",
+      "bbox": [
+        616.53,
+        441.46,
+        717.96,
+        512.4
+      ],
+      "maskPixels": 4379,
+      "byBand": {
+        "0.20": {
+          "count": 1137,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f96-i0-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -0.45660215504827895,
+            1.0078443256301008,
+            -0.47017603792846463
+          ],
+          "aabbPC": {
+            "min": [
+              -0.6569993495941162,
+              -0.6699870228767395,
+              -1.3057149648666382
+            ],
+            "max": [
+              -0.15938188135623932,
+              -0.36690324544906616,
+              -0.8229058980941772
+            ]
+          },
+          "elapsedMs": 5.195
+        },
+        "0.40": {
+          "count": 1394,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f96-i0-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -0.4894731113930344,
+            1.0242194357185146,
+            -0.47067582607269287
+          ],
+          "aabbPC": {
+            "min": [
+              -0.7907668948173523,
+              -0.6853867173194885,
+              -1.4335819482803345
+            ],
+            "max": [
+              -0.15938188135623932,
+              -0.36690324544906616,
+              -0.785149335861206
+            ]
+          },
+          "elapsedMs": 5.04
+        },
+        "0.80": {
+          "count": 1448,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f96-i0-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -0.5011235131722623,
+            1.0320734703573733,
+            -0.4747875720180201
+          ],
+          "aabbPC": {
+            "min": [
+              -0.8771733045578003,
+              -0.6853867173194885,
+              -1.4335819482803345
+            ],
+            "max": [
+              -0.15938188135623932,
+              -0.36690324544906616,
+              -0.785149335861206
+            ]
+          },
+          "elapsedMs": 5.151
+        },
+        "1.60": {
+          "count": 1448,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f96-i0-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -0.5011235131722623,
+            1.0320734703573733,
+            -0.4747875720180201
+          ],
+          "aabbPC": {
+            "min": [
+              -0.8771733045578003,
+              -0.6853867173194885,
+              -1.4335819482803345
+            ],
+            "max": [
+              -0.15938188135623932,
+              -0.36690324544906616,
+              -0.785149335861206
+            ]
+          },
+          "elapsedMs": 5.245
+        }
+      }
+    },
+    {
+      "observationId": "D_truck-f96-i1",
+      "cameraKey": "D_truck:96",
+      "frame": 96,
+      "shot": "D_truck",
+      "label": "potted plant",
+      "confidence": 0.25788,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0096_potted-plant_i01.png",
+      "sourceMaskSHA256": "d1d84917fb94468d7c37f7f6d66684b876219d3033c4fa4ff81b3d8d761d39fe",
+      "bbox": [
+        632.93,
+        483.97,
+        757.67,
+        540
+      ],
+      "maskPixels": 5529,
+      "byBand": {
+        "0.20": {
+          "count": 1168,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f96-i1-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -0.023634227729491787,
+            0.7959748810693009,
+            -0.420968178047301
+          ],
+          "aabbPC": {
+            "min": [
+              -0.20299701392650604,
+              -0.588569164276123,
+              -1.0906561613082886
+            ],
+            "max": [
+              0.2311447262763977,
+              -0.3327752351760864,
+              -0.6345818042755127
+            ]
+          },
+          "elapsedMs": 5.226
+        },
+        "0.40": {
+          "count": 1725,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f96-i1-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -0.08303137737771739,
+            0.8209059264003367,
+            -0.43389358130054195
+          ],
+          "aabbPC": {
+            "min": [
+              -0.3662594258785248,
+              -0.6985679268836975,
+              -1.2287794351577759
+            ],
+            "max": [
+              0.2311447262763977,
+              -0.3327752351760864,
+              -0.6345818042755127
+            ]
+          },
+          "elapsedMs": 5.101
+        },
+        "0.80": {
+          "count": 1813,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f96-i1-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -0.0952376854712307,
+            0.8275883350330233,
+            -0.4388493833723347
+          ],
+          "aabbPC": {
+            "min": [
+              -0.5301012396812439,
+              -0.6985679268836975,
+              -1.2916687726974487
+            ],
+            "max": [
+              0.2311447262763977,
+              -0.3327752351760864,
+              -0.6345818042755127
+            ]
+          },
+          "elapsedMs": 5.136
+        },
+        "1.60": {
+          "count": 1813,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f96-i1-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -0.0952376854712307,
+            0.8275883350330233,
+            -0.4388493833723347
+          ],
+          "aabbPC": {
+            "min": [
+              -0.5301012396812439,
+              -0.6985679268836975,
+              -1.2916687726974487
+            ],
+            "max": [
+              0.2311447262763977,
+              -0.3327752351760864,
+              -0.6345818042755127
+            ]
+          },
+          "elapsedMs": 5.233
+        }
+      }
+    },
+    {
+      "observationId": "D_truck-f96-i2",
+      "cameraKey": "D_truck:96",
+      "frame": 96,
+      "shot": "D_truck",
+      "label": "potted plant",
+      "confidence": 0.23403,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0096_potted-plant_i02.png",
+      "sourceMaskSHA256": "da85d826f75c65af83b134d2c7add7e826bc6ac7333b5eb48d74d52096360c18",
+      "bbox": [
+        443.91,
+        498.33,
+        493.21,
+        538.52
+      ],
+      "maskPixels": 1752,
+      "byBand": {
+        "0.20": {
+          "count": 385,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f96-i2-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -0.9361653985915246,
+            0.09131866972167771,
+            -0.6463285523575621
+          ],
+          "aabbPC": {
+            "min": [
+              -1.094035267829895,
+              -0.7620669007301331,
+              -0.23706793785095215
+            ],
+            "max": [
+              -0.8269156813621521,
+              -0.5825167298316956,
+              0.0488739013671875
+            ]
+          },
+          "elapsedMs": 5.143
+        },
+        "0.40": {
+          "count": 438,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f96-i2-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -0.9554158518575642,
+            0.1040908200283573,
+            -0.652617771739829
+          ],
+          "aabbPC": {
+            "min": [
+              -1.2230198383331299,
+              -0.7620669007301331,
+              -0.31003665924072266
+            ],
+            "max": [
+              -0.8269156813621521,
+              -0.5825167298316956,
+              0.0488739013671875
+            ]
+          },
+          "elapsedMs": 5.175
+        },
+        "0.80": {
+          "count": 450,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f96-i2-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -0.9620969201458826,
+            0.10789620280265808,
+            -0.6550654627217187
+          ],
+          "aabbPC": {
+            "min": [
+              -1.2828929424285889,
+              -0.7775043845176697,
+              -0.31003665924072266
+            ],
+            "max": [
+              -0.8269156813621521,
+              -0.5825167298316956,
+              0.0488739013671875
+            ]
+          },
+          "elapsedMs": 5.253
+        },
+        "1.60": {
+          "count": 450,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f96-i2-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -0.9620969201458826,
+            0.10789620280265808,
+            -0.6550654627217187
+          ],
+          "aabbPC": {
+            "min": [
+              -1.2828929424285889,
+              -0.7775043845176697,
+              -0.31003665924072266
+            ],
+            "max": [
+              -0.8269156813621521,
+              -0.5825167298316956,
+              0.0488739013671875
+            ]
+          },
+          "elapsedMs": 5.236
+        }
+      }
+    },
+    {
+      "observationId": "D_truck-f96-i3",
+      "cameraKey": "D_truck:96",
+      "frame": 96,
+      "shot": "D_truck",
+      "label": "umbrella",
+      "confidence": 0.12448,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0096_umbrella_i03.png",
+      "sourceMaskSHA256": "ee41f283b50757b511acb9bd5c0368719e6db3efcf5e5ae15de23f5ee312d8e2",
+      "bbox": [
+        0.36,
+        109.64,
+        166.75,
+        313.51
+      ],
+      "maskPixels": 17122,
+      "byBand": {
+        "0.20": {
+          "count": 459,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f96-i3-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -3.317701619175265,
+            -1.5801986315671135,
+            0.5768606198509274
+          ],
+          "aabbPC": {
+            "min": [
+              -3.7365968227386475,
+              0.2768491506576538,
+              1.2421536445617676
+            ],
+            "max": [
+              -2.9649407863616943,
+              1.0050915479660034,
+              1.820473074913025
+            ]
+          },
+          "elapsedMs": 5.265
+        },
+        "0.40": {
+          "count": 992,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f96-i3-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -3.349223371234632,
+            -1.5809910851380518,
+            0.5777289672574449
+          ],
+          "aabbPC": {
+            "min": [
+              -4.059469223022461,
+              0.235405832529068,
+              1.1559613943099976
+            ],
+            "max": [
+              -2.77980899810791,
+              1.0712153911590576,
+              1.892425537109375
+            ]
+          },
+          "elapsedMs": 5.159
+        },
+        "0.80": {
+          "count": 1848,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f96-i3-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -3.4762122744605657,
+            -1.5331266554016056,
+            0.6059132435669502
+          ],
+          "aabbPC": {
+            "min": [
+              -4.55153226852417,
+              0.15405800938606262,
+              0.9441989660263062
+            ],
+            "max": [
+              -2.4150941371917725,
+              1.4369525909423828,
+              1.8991351127624512
+            ]
+          },
+          "elapsedMs": 5.166
+        },
+        "1.60": {
+          "count": 2646,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f96-i3-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -3.6774155622346782,
+            -1.4498326442319158,
+            0.5981076651577326
+          ],
+          "aabbPC": {
+            "min": [
+              -5.436964511871338,
+              0.09692907333374023,
+              0.6956377029418945
+            ],
+            "max": [
+              -2.0713961124420166,
+              1.4369525909423828,
+              1.8991351127624512
+            ]
+          },
+          "elapsedMs": 5.22
+        }
+      }
+    },
+    {
+      "observationId": "D_truck-f144-i0",
+      "cameraKey": "D_truck:144",
+      "frame": 144,
+      "shot": "D_truck",
+      "label": "potted plant",
+      "confidence": 0.56646,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0144_potted-plant_i00.png",
+      "sourceMaskSHA256": "c08da619667755cfa1d2ab26f3146da0319cfa20e7ca45817692d1736bccda23",
+      "bbox": [
+        604.1,
+        443.99,
+        704.01,
+        513.37
+      ],
+      "maskPixels": 4222,
+      "byBand": {
+        "0.20": {
+          "count": 1157,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i0-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -0.46130377164975056,
+            1.0096081913599395,
+            -0.46936497192704274
+          ],
+          "aabbPC": {
+            "min": [
+              -0.6569993495941162,
+              -0.6699870228767395,
+              -1.3057149648666382
+            ],
+            "max": [
+              -0.2109941840171814,
+              -0.36690324544906616,
+              -0.8229058980941772
+            ]
+          },
+          "elapsedMs": 5.126
+        },
+        "0.40": {
+          "count": 1391,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i0-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -0.49135084828398023,
+            1.0238713554818368,
+            -0.47106420856684256
+          ],
+          "aabbPC": {
+            "min": [
+              -0.7998803853988647,
+              -0.6853867173194885,
+              -1.4335819482803345
+            ],
+            "max": [
+              -0.20857080817222595,
+              -0.36690324544906616,
+              -0.785149335861206
+            ]
+          },
+          "elapsedMs": 4.988
+        },
+        "0.80": {
+          "count": 1451,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i0-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -0.5046139492978727,
+            1.0320141499491087,
+            -0.4759354660381209
+          ],
+          "aabbPC": {
+            "min": [
+              -0.8771733045578003,
+              -0.6853867173194885,
+              -1.4335819482803345
+            ],
+            "max": [
+              -0.20857080817222595,
+              -0.36690324544906616,
+              -0.785149335861206
+            ]
+          },
+          "elapsedMs": 5.097
+        },
+        "1.60": {
+          "count": 1451,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i0-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -0.5046139492978727,
+            1.0320141499491087,
+            -0.4759354660381209
+          ],
+          "aabbPC": {
+            "min": [
+              -0.8771733045578003,
+              -0.6853867173194885,
+              -1.4335819482803345
+            ],
+            "max": [
+              -0.20857080817222595,
+              -0.36690324544906616,
+              -0.785149335861206
+            ]
+          },
+          "elapsedMs": 5.129
+        }
+      }
+    },
+    {
+      "observationId": "D_truck-f144-i1",
+      "cameraKey": "D_truck:144",
+      "frame": 144,
+      "shot": "D_truck",
+      "label": "potted plant",
+      "confidence": 0.50808,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0144_potted-plant_i01.png",
+      "sourceMaskSHA256": "4454c954872bdd67456d2813b4b539d4a1c43ed5bd4287dffe7c340b87c22ca9",
+      "bbox": [
+        617.2,
+        484.31,
+        738.85,
+        540
+      ],
+      "maskPixels": 4877,
+      "byBand": {
+        "0.20": {
+          "count": 1166,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i1-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -0.04580706592783409,
+            0.8018313221007227,
+            -0.41899441568561113
+          ],
+          "aabbPC": {
+            "min": [
+              -0.22075554728507996,
+              -0.575993001461029,
+              -1.1121684312820435
+            ],
+            "max": [
+              0.2014421820640564,
+              -0.3327752351760864,
+              -0.6459647417068481
+            ]
+          },
+          "elapsedMs": 5.201
+        },
+        "0.40": {
+          "count": 1630,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i1-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -0.09674320003372029,
+            0.8250581053868393,
+            -0.43337323501066194
+          ],
+          "aabbPC": {
+            "min": [
+              -0.3736666142940521,
+              -0.6892626881599426,
+              -1.2287794351577759
+            ],
+            "max": [
+              0.2014421820640564,
+              -0.3327752351760864,
+              -0.6459647417068481
+            ]
+          },
+          "elapsedMs": 5.155
+        },
+        "0.80": {
+          "count": 1712,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i1-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -0.10946081993039523,
+            0.8310082847966211,
+            -0.43861456253679
+          ],
+          "aabbPC": {
+            "min": [
+              -0.5514201521873474,
+              -0.6892626881599426,
+              -1.2916687726974487
+            ],
+            "max": [
+              0.2014421820640564,
+              -0.3327752351760864,
+              -0.6459647417068481
+            ]
+          },
+          "elapsedMs": 5.103
+        },
+        "1.60": {
+          "count": 1712,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i1-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -0.10946081993039523,
+            0.8310082847966211,
+            -0.43861456253679
+          ],
+          "aabbPC": {
+            "min": [
+              -0.5514201521873474,
+              -0.6892626881599426,
+              -1.2916687726974487
+            ],
+            "max": [
+              0.2014421820640564,
+              -0.3327752351760864,
+              -0.6459647417068481
+            ]
+          },
+          "elapsedMs": 5.076
+        }
+      }
+    },
+    {
+      "observationId": "D_truck-f144-i2",
+      "cameraKey": "D_truck:144",
+      "frame": 144,
+      "shot": "D_truck",
+      "label": "potted plant",
+      "confidence": 0.2969,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0144_potted-plant_i02.png",
+      "sourceMaskSHA256": "f42655f049a9a3d4f99dff16209cc0749d5cef222bc9419818fd730a577c4c3f",
+      "bbox": [
+        430.33,
+        496.05,
+        478.02,
+        537.01
+      ],
+      "maskPixels": 1672,
+      "byBand": {
+        "0.20": {
+          "count": 382,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i2-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -0.9366347649334613,
+            0.09053215961805813,
+            -0.6458350278008047
+          ],
+          "aabbPC": {
+            "min": [
+              -1.094035267829895,
+              -0.7620669007301331,
+              -0.23528039455413818
+            ],
+            "max": [
+              -0.8269156813621521,
+              -0.5825167298316956,
+              0.03927576541900635
+            ]
+          },
+          "elapsedMs": 5.108
+        },
+        "0.40": {
+          "count": 435,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i2-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -0.9575526369029078,
+            0.10251052242585983,
+            -0.6518397764227856
+          ],
+          "aabbPC": {
+            "min": [
+              -1.2230198383331299,
+              -0.7620669007301331,
+              -0.2789527177810669
+            ],
+            "max": [
+              -0.8269156813621521,
+              -0.5825167298316956,
+              0.03927576541900635
+            ]
+          },
+          "elapsedMs": 4.968
+        },
+        "0.80": {
+          "count": 447,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i2-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -0.9645014318577129,
+            0.10623628874486458,
+            -0.6543326332531786
+          ],
+          "aabbPC": {
+            "min": [
+              -1.2828929424285889,
+              -0.7775043845176697,
+              -0.28315556049346924
+            ],
+            "max": [
+              -0.8269156813621521,
+              -0.5825167298316956,
+              0.03927576541900635
+            ]
+          },
+          "elapsedMs": 4.958
+        },
+        "1.60": {
+          "count": 447,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i2-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -0.9645014318577129,
+            0.10623628874486458,
+            -0.6543326332531786
+          ],
+          "aabbPC": {
+            "min": [
+              -1.2828929424285889,
+              -0.7775043845176697,
+              -0.28315556049346924
+            ],
+            "max": [
+              -0.8269156813621521,
+              -0.5825167298316956,
+              0.03927576541900635
+            ]
+          },
+          "elapsedMs": 5.138
+        }
+      }
+    },
+    {
+      "observationId": "D_truck-f144-i3",
+      "cameraKey": "D_truck:144",
+      "frame": 144,
+      "shot": "D_truck",
+      "label": "potted plant",
+      "confidence": 0.23008,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0144_potted-plant_i03.png",
+      "sourceMaskSHA256": "4028c93b5ad3462de21f91b4d52f92d7a40a751eb5097de3c563454033ac78e0",
+      "bbox": [
+        435.91,
+        407.75,
+        486.24,
+        460.92
+      ],
+      "maskPixels": 2254,
+      "byBand": {
+        "0.20": {
+          "count": 514,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i3-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.5840941015848389,
+            0.5183491961965301,
+            -0.5543245484161006
+          ],
+          "aabbPC": {
+            "min": [
+              -1.7997539043426514,
+              -0.7342159152030945,
+              -0.6906602382659912
+            ],
+            "max": [
+              -1.4500346183776855,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.007
+        },
+        "0.40": {
+          "count": 581,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i3-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.6099940638944328,
+            0.5286064822989774,
+            -0.5506083929395101
+          ],
+          "aabbPC": {
+            "min": [
+              -1.9454162120819092,
+              -0.7342159152030945,
+              -0.7494145631790161
+            ],
+            "max": [
+              -1.4500346183776855,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 6.064
+        },
+        "0.80": {
+          "count": 586,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i3-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.6130415691450595,
+            0.5297281294552539,
+            -0.5509164925321377
+          ],
+          "aabbPC": {
+            "min": [
+              -2.0639002323150635,
+              -0.7342159152030945,
+              -0.7572505474090576
+            ],
+            "max": [
+              -1.4500346183776855,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.019
+        },
+        "1.60": {
+          "count": 586,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i3-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.6130415691450595,
+            0.5297281294552539,
+            -0.5509164925321377
+          ],
+          "aabbPC": {
+            "min": [
+              -2.0639002323150635,
+              -0.7342159152030945,
+              -0.7572505474090576
+            ],
+            "max": [
+              -1.4500346183776855,
+              -0.45664727687835693,
+              -0.38655030727386475
+            ]
+          },
+          "elapsedMs": 5.316
+        }
+      }
+    },
+    {
+      "observationId": "D_truck-f144-i4",
+      "cameraKey": "D_truck:144",
+      "frame": 144,
+      "shot": "D_truck",
+      "label": "umbrella",
+      "confidence": 0.22562,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0144_umbrella_i04.png",
+      "sourceMaskSHA256": "24959193dae683569429e3c40b62a0fa71f231528eb53438bb073f58810d4c3f",
+      "bbox": [
+        0.31,
+        117.9,
+        171.55,
+        300.57
+      ],
+      "maskPixels": 16959,
+      "byBand": {
+        "0.20": {
+          "count": 471,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i4-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -3.400060005248732,
+            -1.563210110755483,
+            0.5916829843176904
+          ],
+          "aabbPC": {
+            "min": [
+              -3.918633460998535,
+              0.28114187717437744,
+              1.1959624290466309
+            ],
+            "max": [
+              -3.048180103302002,
+              1.1637418270111084,
+              1.8287556171417236
+            ]
+          },
+          "elapsedMs": 5.5
+        },
+        "0.40": {
+          "count": 995,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i4-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -3.414856557989839,
+            -1.558496762639913,
+            0.587171896887784
+          ],
+          "aabbPC": {
+            "min": [
+              -4.136777400970459,
+              0.2665943205356598,
+              1.1009628772735596
+            ],
+            "max": [
+              -2.8673200607299805,
+              1.1711430549621582,
+              1.892425537109375
+            ]
+          },
+          "elapsedMs": 5.491
+        },
+        "0.80": {
+          "count": 1865,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i4-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -3.5297226795881746,
+            -1.5151833609665366,
+            0.622089825518649
+          ],
+          "aabbPC": {
+            "min": [
+              -4.558673858642578,
+              0.23852401971817017,
+              0.8705856800079346
+            ],
+            "max": [
+              -2.481036424636841,
+              1.3780508041381836,
+              1.8939106464385986
+            ]
+          },
+          "elapsedMs": 5.322
+        },
+        "1.60": {
+          "count": 2594,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i4-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -3.7050029118426875,
+            -1.4393155071812587,
+            0.6058824423502387
+          ],
+          "aabbPC": {
+            "min": [
+              -5.436964511871338,
+              0.12261562049388885,
+              0.6956377029418945
+            ],
+            "max": [
+              -2.1100919246673584,
+              1.3780508041381836,
+              1.8939106464385986
+            ]
+          },
+          "elapsedMs": 5.528
+        }
+      }
+    },
+    {
+      "observationId": "D_truck-f144-i5",
+      "cameraKey": "D_truck:144",
+      "frame": 144,
+      "shot": "D_truck",
+      "label": "potted plant",
+      "confidence": 0.17219,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0144_potted-plant_i05.png",
+      "sourceMaskSHA256": "367f4998ac88c13533ede99a2b6ec203e85a44e4ff1ee2b83e1e7a2b4806b824",
+      "bbox": [
+        480.21,
+        504.99,
+        559.64,
+        540
+      ],
+      "maskPixels": 2075,
+      "byBand": {
+        "0.20": {
+          "count": 532,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i5-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -0.48152683518434825,
+            0.19879286741851865,
+            -0.47416034060761447
+          ],
+          "aabbPC": {
+            "min": [
+              -0.6326993107795715,
+              -0.5970231890678406,
+              -0.36787164211273193
+            ],
+            "max": [
+              -0.3508051633834839,
+              -0.43196940422058105,
+              0.0033856630325317383
+            ]
+          },
+          "elapsedMs": 5.106
+        },
+        "0.40": {
+          "count": 598,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i5-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -0.4955798014250886,
+            0.21127419288341814,
+            -0.4874227907147296
+          ],
+          "aabbPC": {
+            "min": [
+              -0.7955721616744995,
+              -0.7313717007637024,
+              -0.49126923084259033
+            ],
+            "max": [
+              -0.3508051633834839,
+              -0.43196940422058105,
+              0.0033856630325317383
+            ]
+          },
+          "elapsedMs": 5.206
+        },
+        "0.80": {
+          "count": 782,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i5-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -0.5722372685475727,
+            0.27043951533334637,
+            -0.5437089536348572
+          ],
+          "aabbPC": {
+            "min": [
+              -0.9702024459838867,
+              -0.7834014296531677,
+              -0.5936164855957031
+            ],
+            "max": [
+              -0.3508051633834839,
+              -0.43196940422058105,
+              0.0033856630325317383
+            ]
+          },
+          "elapsedMs": 5.005
+        },
+        "1.60": {
+          "count": 782,
+          "indicesPath": "/tmp/war126-r2-courtyard-lifts/D_truck-f144-i5-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -0.5722372685475727,
+            0.27043951533334637,
+            -0.5437089536348572
+          ],
+          "aabbPC": {
+            "min": [
+              -0.9702024459838867,
+              -0.7834014296531677,
+              -0.5936164855957031
+            ],
+            "max": [
+              -0.3508051633834839,
+              -0.43196940422058105,
+              0.0033856630325317383
+            ]
+          },
+          "elapsedMs": 5.028
+        }
+      }
+    }
+  ],
+  "totalMaskCount": 34,
+  "elapsedMs": 772.366,
+  "semanticObjectGroundTruthAvailable": false,
+  "semanticLabelsTrusted": false,
+  "sourceSemanticRisks": [
+    "Most masks classified as potted plant; could be trees/shrubs or shadows",
+    "Umbrella detections are weak and may be incorrect",
+    "Same label does not mean same instance",
+    "Image bbox/touch/occlusion does not certify physical extent"
+  ],
+  "colliderCertified": false,
+  "roomFloorPortalCertified": false,
+  "GPUUsed": false,
+  "originalDataModified": false
+}

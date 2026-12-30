@@ -1,0 +1,25 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_SUBMITTED",
+  "source": "C5 executed workflow",
+  "removed": [
+    "Picture 3 image input and loader node 18"
+  ],
+  "remaining": [
+    "Picture 1 clean woman",
+    "Picture 2 clean man",
+    "Video 1 Blender proxy scene and movement"
+  ],
+  "unchanged": [
+    "video path",
+    "141 frames",
+    "seed34001",
+    "8steps",
+    "1024x576",
+    "24fps",
+    "all Blender camera and positions"
+  ],
+  "prompt_change": "Video 1 is now sole courtyard reference and has one explicit shot_guidance section",
+  "important": "joint removal of Picture3 and prompt change; cannot isolate separate causes",
+  "workflowSha256": "80059eac548e6d65e30943a23e68faa6c35d23ce973fcdd449dc00a9156068d5",
+  "promptSha256": "5adbe9d33ba545cb3af5641a2ee32df0d9b7e1ee5968f63cf7ce10354b66059c"
+}

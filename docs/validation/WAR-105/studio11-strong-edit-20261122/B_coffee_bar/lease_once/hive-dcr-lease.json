@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-22T06:54:58.393596+00:00",
+  "comfyQueueAtAcquire": {
+    "pending": 0,
+    "running": 0
+  },
+  "hostIdentity": "ChatGPT→DCR (not CODEX_THREAD_ID or PI_SESSION_ID)",
+  "lease_id": "b8377dfa-e05a-486b-a8ab-5277df4f9686",
+  "owner": "canvas-lab-chatgpt-dcr-WAR105-STRONG-B_coffee_bar",
+  "readiness": "eligible",
+  "requiresFinalRelease": true,
+  "source": "hive-resource lease acquire, ChatGPT-DCR",
+  "task": "WAR105-STRONG-B_coffee_bar",
+  "ttl_ms": 3600000
+}

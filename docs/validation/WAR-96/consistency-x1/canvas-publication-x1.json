@@ -1,0 +1,44 @@
+{
+  "allExistingNodesPreserved": true,
+  "browserPixelReadbackVerified": false,
+  "existingConnectionsPreserved": true,
+  "newIDs": [
+    "war96-x1-consistency-20261118-image-comparison",
+    "war96-x1-consistency-20261118-fused-comparison",
+    "war96-x1-consistency-20261118-fused-top",
+    "war96-x1-consistency-20261118-fused-front-depth",
+    "war96-x1-consistency-20261118-notes"
+  ],
+  "newNodes": 31,
+  "oldNodes": 26,
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "publishedImages": [
+    {
+      "id": "war96-x1-consistency-20261118-image-comparison",
+      "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/consistency-x1/run2_cpu_image_r2/contact-sheet.png",
+      "sha256": "2b3719a66ef97cd0a7e65ea9e69886679248fb9e3cdf3c5452c41d9c73f5a3e1"
+    },
+    {
+      "id": "war96-x1-consistency-20261118-fused-comparison",
+      "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/consistency-x1/run3_cpu_fused_r2/contact-sheet.png",
+      "sha256": "d99665bc1c74e0dfbac73270361ff6d2a337f2c01f1f7746de0f093c01838c86"
+    },
+    {
+      "id": "war96-x1-consistency-20261118-fused-top",
+      "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/consistency-x1/run3_cpu_fused_r2/top-rgb.png",
+      "sha256": "51f353bbe5134d72fe2a8bc1db8931e68cea2b49e1a99d2b526735c02f948449"
+    },
+    {
+      "id": "war96-x1-consistency-20261118-fused-front-depth",
+      "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/consistency-x1/run3_cpu_fused_r2/front-depth.png",
+      "sha256": "fa9b488a7516eb9ab0b4bf27bd86c173c823794c817d574c752fe462999b084e"
+    }
+  ],
+  "status": "PUBLISHED_CPU_HEURISTIC_ONLY",
+  "truthfulness": "Proxy OBJ and NumPy rendered depth only; no DA3 model and no Blender verification",
+  "viewport": {
+    "k": 0.46,
+    "x": -2890,
+    "y": -20
+  }
+}

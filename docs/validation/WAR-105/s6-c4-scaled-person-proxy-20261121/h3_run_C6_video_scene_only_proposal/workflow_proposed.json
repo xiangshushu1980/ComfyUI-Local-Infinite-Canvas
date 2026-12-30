@@ -1,0 +1,214 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> The woman in <Picture 1>, wearing a green cardigan, is 1.62 meters tall.\n<Subject 2> The man in <Picture 2>, wearing a blue jacket, is 1.76 meters tall.\n<Video 1> The visual reference for the courtyard environment and the unfolding shot: the stone path, garden layout, the two moving person proxies, their relative size and positions, and the camera viewpoint and movement.\n\nsummary:\nA continuous photorealistic shot of the woman and man walking naturally through the courtyard shown in Video 1. The woman walks ahead and the man follows.\n\nshot_guidance:\n[Shot 1] A single uninterrupted rear tracking shot, following the camera movement and framing demonstrated by Video 1. Start from the same viewpoint and relative person placement as the opening of Video 1. As the camera moves forward, use the reference video's changing composition, perspective, visible garden features and subjects' on-screen positions to guide the shot. Preserve the woman-leading, man-following arrangement, the approximate size of each person relative to the path and garden, and their direction of progress. Finish with a viewpoint and relative framing corresponding to the final part of Video 1. The characters walk smoothly and naturally along the existing stone path, with relaxed footsteps and arm swing.\n\nreference_guidance:\nUse Pictures 1 and 2 for each person's appearance and clothing. Use Video 1 as the sole visual reference for the garden, spatial blocking, scene scale and camera progression; the abstract proxies indicate positions and orientation, while H3 completes realistic human movement and appearance.\n\noverall_soundscape:\nSoft garden ambience and light footsteps.",
+      "width": 1024,
+      "height": 576,
+      "length": 141,
+      "ref_image_size": "match",
+      "ref_images.ref_image_0": [
+        "16",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "17",
+        0
+      ],
+      "ref_videos.ref_video_0": [
+        "20",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "7": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "conditioning": [
+        "5",
+        0
+      ]
+    }
+  },
+  "8": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 34001
+    }
+  },
+  "9": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    }
+  },
+  "10": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 8,
+      "denoise": 1.0
+    }
+  },
+  "11": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "8",
+        0
+      ],
+      "guider": [
+        "7",
+        0
+      ],
+      "sampler": [
+        "9",
+        0
+      ],
+      "sigmas": [
+        "10",
+        0
+      ],
+      "latent_image": [
+        "5",
+        1
+      ]
+    }
+  },
+  "12": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "13": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    }
+  },
+  "14": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "12",
+        0
+      ],
+      "audio": [
+        "13",
+        0
+      ],
+      "fps": 24
+    }
+  },
+  "15": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "14",
+        0
+      ],
+      "filename_prefix": "WAR-105/S6-C6/C6_video_scene_shot_guidance_seed34001",
+      "format": "auto"
+    }
+  },
+  "16": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "WAR105_S6_C5_clean_person_1.png"
+    }
+  },
+  "17": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "WAR105_S6_C5_clean_person_2.png"
+    }
+  },
+  "19": {
+    "class_type": "LoadVideo",
+    "inputs": {
+      "file": "WAR105_S6_C4_video1_scaled_person_proxy_141f_24fps.mp4"
+    }
+  },
+  "20": {
+    "class_type": "GetVideoComponents",
+    "inputs": {
+      "video": [
+        "19",
+        0
+      ]
+    }
+  }
+}

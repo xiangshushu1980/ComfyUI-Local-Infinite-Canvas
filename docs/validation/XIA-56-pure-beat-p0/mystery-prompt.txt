@@ -1,0 +1,25 @@
+subject_definitions:
+<Subject 1> is the woman in <Picture 1>, with short dark curly hair and a green cardigan. Preserve her facial identity, hairstyle, and clothing throughout.
+<Subject 2> is the man in <Picture 2>, with short dark hair and a navy-blue jacket. Preserve his facial identity, hairstyle, and clothing throughout.
+
+summary:
+[reference generation] An eight-second nighttime scene follows <Subject 1> and <Subject 2> in the same quiet room. After reading a letter, <Subject 1> hides it behind her back. <Subject 2> notices her reaction, approaches and silently questions her, then takes the letter and is stunned by what he reads.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - retain the woman's identity from <Picture 1>, her short dark curly hair, and green cardigan as she reads and hides the letter.
+<Subject 2> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - retain the man's identity from <Picture 2>, his short dark hair, and navy-blue jacket as he approaches and reads the letter.
+
+detailed_description:
+A realistic, restrained nighttime interior is lit by a warm table lamp, with dim cool light at the window. The same room, lighting, characters, and clothing remain continuous across all three shots. There is no dialogue, narration, or visible legible text.
+
+[Shot 1] In a medium two-shot, <Subject 1>, the woman with short dark curly hair and a green cardigan, stands beside a table in the foreground. <Subject 2>, the man with short dark hair and a navy-blue jacket, is a few steps behind her in the same room. She tears open an envelope, pulls out a folded letter, and unfolds it. The paper rustles softly. Her eyes move quickly down the page; at the end of the letter, they widen and her face abruptly goes still. She draws the letter behind her back as <Subject 2> looks up and notices her reaction. The camera holds steady.
+
+[Shot 2] At 00:03.000, the shot cuts closer to the pair from the same side of the room. <Subject 1> keeps the letter in one hand behind her back, her shoulders tense and her gaze averted. <Subject 2> takes two quiet steps toward her, looking from her face toward the concealed letter. He lifts his eyebrows and tilts his head in a silent question. She does not answer or meet his eyes. A faint footstep and a small movement of fabric are audible. The camera makes a subtle, slow push toward them.
+
+[Shot 3] At 00:05.500, the shot cuts to a close two-shot showing both faces and their hands. <Subject 2> reaches toward the letter; <Subject 1> brings her hand forward and lets him take it. The paper gives a soft rustle as he raises it and reads. His eyes stop on the page, his expression freezes, and his hand holding the letter becomes still. <Subject 1> watches him in silence. Hold on their faces through 00:08.000.
+
+overall_soundscape:
+Quiet nighttime room tone continues throughout, with soft paper rustling, subdued footsteps, and slight clothing movement. No speech, vocalizations, or narration.
+
+non_diegetic_music:
+N/A

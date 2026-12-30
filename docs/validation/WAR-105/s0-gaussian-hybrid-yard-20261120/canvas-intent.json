@@ -1,0 +1,20 @@
+{
+  "status": "BEFORE",
+  "project": "coD6mFizSohl4Bl0sx_mm",
+  "count": 46,
+  "connections": 41,
+  "newIds": {
+    "title": "war105-s0-20261120-header",
+    "baseline": "war105-s0-20261120-yard-base",
+    "failed": "war105-s0-20261120-first-attempt",
+    "corrected": "war105-s0-20261120-projected-foot",
+    "best": "war105-s0-20261120-best-a",
+    "conclusion": "war105-s0-20261120-conclusion"
+  },
+  "sourceSHAs": {
+    "A_base.png": "eccade8f59c405610d88fa83d33294b11821479fd3e096b12e093e1d717de725",
+    "contact_A_B_C.jpg": "e7e2ac58cf6a76fc8b9d4db08730f181a75f928e54f556f21d7560725421841d",
+    "contact_foot_refinement.jpg": "5ed32e3a12590ba4b765ef3a3f5ea0237822bdd6a7aadca49e7f804bcd995e0d",
+    "A_path_left_GS.png": "58fa19a8de34052dec8016e359a231a89324bcdc5f33f058745f66b700f2e0e6"
+  }
+}

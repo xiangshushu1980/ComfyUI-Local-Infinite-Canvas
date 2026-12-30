@@ -1,0 +1,3 @@
+Reopened index: NOT_FOUND exact: FOUND active rows: 0
+Recovery: FOUND
+wall=3.40 exit=0

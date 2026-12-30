@@ -1,0 +1,234 @@
+[
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/shared/src/professional-model-route.ts",
+    "source_sha256": "e14c00302c2cdb3173dcf2fa560758fd1d1852e75c5b9c1cee4bdb159d4bb5e1",
+    "main_sha256": null,
+    "scope": "C4b registry; adapt existing role/model/profile constraints",
+    "snapshot": "source-blobs/4040b3f/packages/shared/src/professional-model-route.ts"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/server/src/models/professional-provider.ts",
+    "source_sha256": "0a8d60181b8c2ed9a6f50e3001cc257b3288209dd709413417d2f0d52a2dc458",
+    "main_sha256": null,
+    "scope": "C4b provider; SIWC headers unchanged",
+    "snapshot": "source-blobs/4040b3f/packages/server/src/models/professional-provider.ts"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/server/src/models/professional-candidates.ts",
+    "source_sha256": "ca7ba485b44a6f2873cf3aaaa2a9448a73964396e3118e805b57527c37763240",
+    "main_sha256": null,
+    "scope": "C4b candidates; health advisory only; no frozenStageModelBinding",
+    "snapshot": "source-blobs/4040b3f/packages/server/src/models/professional-candidates.ts"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/server/src/models/strata-responses.ts",
+    "source_sha256": "d3e1fcfd412032cccca1edd82486bc75af638a60a532e62fe171b1a4258a3378",
+    "main_sha256": null,
+    "scope": "C4b SSE terminal guard; pinned SDK tests",
+    "snapshot": "source-blobs/4040b3f/packages/server/src/models/strata-responses.ts"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/server/src/models/strata-failure.ts",
+    "source_sha256": "1a412db1c1013e41e69b6e4583ca0f2e4825197950cd42ac1452c90263594c6d",
+    "main_sha256": null,
+    "scope": "C4b failure classification",
+    "snapshot": "source-blobs/4040b3f/packages/server/src/models/strata-failure.ts"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/server/src/models/professional-provider.test.ts",
+    "source_sha256": "d9f3f7b04af6b5884d8bfa8f1cf3eb8b1eb2482242164fe1573473a7e10005a7",
+    "main_sha256": null,
+    "scope": "C4b source tests",
+    "snapshot": "source-blobs/4040b3f/packages/server/src/models/professional-provider.test.ts"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/server/src/models/professional-candidates.test.ts",
+    "source_sha256": "64581679b092840a56706291fa91cfeca4c24715a895fe73d66abc2c1c094e94",
+    "main_sha256": null,
+    "scope": "C4b source tests",
+    "snapshot": "source-blobs/4040b3f/packages/server/src/models/professional-candidates.test.ts"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/server/src/models/strata-responses.test.ts",
+    "source_sha256": "5bada59751482ef4e70a7152aadbbd89ed27c3cb3d9fc3dfa8dbdce22a021a8b",
+    "main_sha256": null,
+    "scope": "C4b source tests",
+    "snapshot": "source-blobs/4040b3f/packages/server/src/models/strata-responses.test.ts"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/server/src/models/strata-failure.test.ts",
+    "source_sha256": "cca7c0602ea9d8c239f3a22e4fcb5087f9975996cf641a1eaf2a3049a32039ba",
+    "main_sha256": null,
+    "scope": "C4b source tests",
+    "snapshot": "source-blobs/4040b3f/packages/server/src/models/strata-failure.test.ts"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/server/src/models/director-text.ts",
+    "source_sha256": "92ea3001ac7e5b03048b303a72e17e34d4ebe0df65b4e58c17da5e80a1239af4",
+    "main_sha256": "aa58d9b044c57eda3af63de74deab0991fda22139333c6036663b30b25263636",
+    "scope": "C4c hunks only; preserve current archive/branch/stage/stop/professional process",
+    "snapshot": "source-blobs/4040b3f/packages/server/src/models/director-text.ts"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/server/src/models/professional-session-model.test.ts",
+    "source_sha256": "a1e30dda3fb689fc2b2ded321e9ddddd44d3800b46835548702f9c542fce5400",
+    "main_sha256": null,
+    "scope": "C4c adapt historical tests to current host",
+    "snapshot": "source-blobs/4040b3f/packages/server/src/models/professional-session-model.test.ts"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/server/src/server/director-text.ts",
+    "source_sha256": "49c195e9ca188620d33d5d23aa70bd0feced7cac64f86580773536335dc66d2a",
+    "main_sha256": "6ab54392b095e02dab33e052fef04f9611785810a328c5ef4949032cc117debc",
+    "scope": "C4c candidate API; preserve current auth/routes",
+    "snapshot": "source-blobs/4040b3f/packages/server/src/server/director-text.ts"
+  },
+  {
+    "source_commit": "11ac830af39dd24c734949fb9f5f1afad9ec5a77",
+    "path": "packages/server/src/models/director-text.ts",
+    "source_sha256": "f7fbe76d4a6003629734eaf68bc71fd7b76f24982d351d949f21d1aea0bd7952",
+    "main_sha256": "aa58d9b044c57eda3af63de74deab0991fda22139333c6036663b30b25263636",
+    "scope": "C4c only bounded safeValidationDiagnostic helper; no stage code",
+    "snapshot": "source-blobs/11ac830/packages/server/src/models/director-text.ts"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/server/src/index.ts",
+    "source_sha256": "e8e6eedec99fce24cff8e55323d696daf8cfe4bdaf7ce72044bd7bc1a24ac447",
+    "main_sha256": "67696dcf8f0a21b79abc5ba3c04679da16ed36f3f1d3151e8a83166b4d3af48b",
+    "scope": "C4c host DI only; EXCLUDE old realStrataLifecycle activation/recovery",
+    "snapshot": "source-blobs/4040b3f/packages/server/src/index.ts"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/server/src/server/http.ts",
+    "source_sha256": "e3d253afa10a30f72d657daaca0eab8f26901aeaca9d60e038119b5a9f9e2a9e",
+    "main_sha256": "0c9ca95fe06f8850373726ad652bca2500e2ef4c052348e339fee13f983c261d",
+    "scope": "C4d status/release routes only",
+    "snapshot": "source-blobs/4040b3f/packages/server/src/server/http.ts"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/server/src/server/models.ts",
+    "source_sha256": "65df0a279f4e4c8ff38d46f85bb64296de649c8aef12c21cde3b61ef42eca3eb",
+    "main_sha256": "25f8af547a4d18161d21634bae28b0441f919ce13bb4719bc1d487bb5e14a9a7",
+    "scope": "C4d status/release routes; preserve C2/C3 semantics",
+    "snapshot": "source-blobs/4040b3f/packages/server/src/server/models.ts"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/shared/src/local-workflow.ts",
+    "source_sha256": "a8412d174f314cd83681f16b3e754b5d6c931fe73397b97d0f2feca3f76f8d7a",
+    "main_sha256": "fde30eff7b994516f612337ad0c86da5975310aa1256e5a7b86f6de5d90f798c",
+    "scope": "C4d DTO only",
+    "snapshot": "source-blobs/4040b3f/packages/shared/src/local-workflow.ts"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/workbench/src/stores/use-professional-agent-store.ts",
+    "source_sha256": "8aab7c0aeacaa978ee7b67a8d50c23efbd2e337f8267c9a40d75d7d73e989e10",
+    "main_sha256": "a3798980ed52b5f417125204d6360ad820e11fd0cdcb3c4c65a508de430020eb",
+    "scope": "C4d interaction selection/continuity only",
+    "snapshot": "source-blobs/4040b3f/packages/workbench/src/stores/use-professional-agent-store.ts"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/workbench/src/components/agent/agent-panel.tsx",
+    "source_sha256": "b2b6b5d471d3680c89e8f64aac7b36f1a53e1804dc891a1f76dccba7178e7e4f",
+    "main_sha256": "81640ff005dcfb270674ddba1c25fc7790013280b8c50ceb558a4a679063dc28",
+    "scope": "C4d selector",
+    "snapshot": "source-blobs/4040b3f/packages/workbench/src/components/agent/agent-panel.tsx"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/workbench/src/components/agent/professional-agent-layer.tsx",
+    "source_sha256": "798cbb78bd37efb6db2a09904b233cc818df629408da69f96201d4699d2f2316",
+    "main_sha256": "0f5ca440fed601c6a0ed08f0b34940ef3ea06e405c9697cbdec217c442c4474e",
+    "scope": "C4d selector",
+    "snapshot": "source-blobs/4040b3f/packages/workbench/src/components/agent/professional-agent-layer.tsx"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/workbench/src/components/agent/professional-model-select.tsx",
+    "source_sha256": "f6fc205a5a7d5a77687ce190b18e78ffc6e74512a6df15f667af655c66a4f5fe",
+    "main_sha256": null,
+    "scope": "C4d selector",
+    "snapshot": "source-blobs/4040b3f/packages/workbench/src/components/agent/professional-model-select.tsx"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/workbench/src/components/agent/agent-chat.tsx",
+    "source_sha256": "168917b949c8ff70ca7d219361a1610eba527dff407eb4fefda68aa2b6e730bf",
+    "main_sha256": "d1f1b9742e044c2ff9dbcfc4940deff8f7bca8c0ea57b12fe229a3ef6d299624",
+    "scope": "C4d sanitized errors",
+    "snapshot": "source-blobs/4040b3f/packages/workbench/src/components/agent/agent-chat.tsx"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/workbench/src/components/agent/node-talk-panel.tsx",
+    "source_sha256": "ae0bd70675ca1aaa2f8c247fc564d8b7e9e263a5b656b5639bdea4503331c42a",
+    "main_sha256": "ab7c909606c56334dbe1a7ea5244ad08e218fb1e85cec2b940fd137d11b0b50b",
+    "scope": "C4d sanitized errors",
+    "snapshot": "source-blobs/4040b3f/packages/workbench/src/components/agent/node-talk-panel.tsx"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/workbench/src/lib/agent/professional-error.ts",
+    "source_sha256": "31b47fd3d7ca680a5b3b44fe448ad746cae751b546f6a62890b390f08b654ba2",
+    "main_sha256": null,
+    "scope": "C4d sanitized errors",
+    "snapshot": "source-blobs/4040b3f/packages/workbench/src/lib/agent/professional-error.ts"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/workbench/src/components/canvas/canvas-local-workflow-status.tsx",
+    "source_sha256": "6a4a6aa456d2fc1a8934150955600ea6e587e995c604a5d9e38f53d50056be66",
+    "main_sha256": "a0b378e2f204d306564441a8fc489e3e1b6230067ce5aa39f2a45be11fc517f0",
+    "scope": "C4d status/release UI",
+    "snapshot": "source-blobs/4040b3f/packages/workbench/src/components/canvas/canvas-local-workflow-status.tsx"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/workbench/src/services/api/models/http.ts",
+    "source_sha256": "43076e189c20d5ff50612c2b31371e636b72e1423c82828a5d1ffaa2ddee55e2",
+    "main_sha256": "0e8fff46286ff0cc0231ddaf93c8c5ab07f4a4102851022db02eca42470a1fd8",
+    "scope": "C4d status/release API",
+    "snapshot": "source-blobs/4040b3f/packages/workbench/src/services/api/models/http.ts"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "packages/workbench/src/services/api/models/types.ts",
+    "source_sha256": "7601fc52d6633f5a673becaa6cea597aac7d0935c543b7376a4c50b9c8d11803",
+    "main_sha256": "cb9973e9cfab6bb6531367fd30b7849bc313b1b9e226c66b412b65b8674a7bf6",
+    "scope": "C4d status/release types",
+    "snapshot": "source-blobs/4040b3f/packages/workbench/src/services/api/models/types.ts"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "plugins/canvas-lab-director/src/operator.tsx",
+    "source_sha256": "977cb060785e97b3ad99e24974e9c48a572dd5df5e4ccaab70652ed955f43b69",
+    "main_sha256": "b35e36e473a3d49549470dbf008493bd7de0a1a2d21684f1618cbe0effbaf495",
+    "scope": "C4d remote-only formal selection; preserve process",
+    "snapshot": "source-blobs/4040b3f/plugins/canvas-lab-director/src/operator.tsx"
+  },
+  {
+    "source_commit": "4040b3f3c4de612ce8e47739cd89d6bb82dabb35",
+    "path": "plugins/canvas-lab-director/src/script-node.tsx",
+    "source_sha256": "0a1b3eb3026c97e63e98267c88309a2e20622956e975fb1752fbef4cc07ee800",
+    "main_sha256": "384b274265c41572f1d48a30427fadbbd5ca3718672c406ba5c7276412f45acc",
+    "scope": "C4d remote-only formal selection; preserve process",
+    "snapshot": "source-blobs/4040b3f/plugins/canvas-lab-director/src/script-node.tsx"
+  }
+]

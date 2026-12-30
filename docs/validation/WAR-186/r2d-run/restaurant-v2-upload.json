@@ -1,0 +1,17 @@
+{
+  "name": "restaurant-v2.png",
+  "subfolder": "WAR-186/r2b",
+  "type": "input",
+  "asset": {
+    "id": "647d76fa-552f-4642-afdc-fe46760d89c2",
+    "name": "restaurant-v2.png",
+    "asset_hash": "blake3:828c92645713e3f542dc3117d834fe12c4c34c4728393c8683bd51f50ac255a1",
+    "size": 2057625,
+    "mime_type": "image/png",
+    "tags": [
+      "input",
+      "uploaded"
+    ],
+    "preview_url": "/api/view?type=input&filename=restaurant-v2.png&subfolder=WAR-186%2Fr2b"
+  }
+}

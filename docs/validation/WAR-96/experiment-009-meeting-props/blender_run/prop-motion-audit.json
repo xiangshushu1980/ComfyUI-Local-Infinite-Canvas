@@ -1,0 +1,152 @@
+{
+  "after": {
+    "mugLocation": [
+      0.49000000953674316,
+      0.2199999988079071,
+      0.8650000095367432
+    ],
+    "pen": [
+      [
+        -4e-08,
+        -0.1888589,
+        0.98200423,
+        -0.44
+      ],
+      [
+        -1e-08,
+        0.98200423,
+        0.1888589,
+        -0.19
+      ],
+      [
+        -1.0,
+        0.0,
+        -4e-08,
+        0.80500001
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "red_mug": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.49000001
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.22
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.86500001
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "artifacts": [
+    "009_initial.blend",
+    "009_mug_moved.blend"
+  ],
+  "before": {
+    "mugLocation": [
+      -0.05000000074505806,
+      0.11999999731779099,
+      0.8650000095367432
+    ],
+    "pen": [
+      [
+        -4e-08,
+        -0.1888589,
+        0.98200423,
+        -0.44
+      ],
+      [
+        -1e-08,
+        0.98200423,
+        0.1888589,
+        -0.19
+      ],
+      [
+        -1.0,
+        0.0,
+        -4e-08,
+        0.80500001
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "red_mug": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -0.05
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.12
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.86500001
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "mugSource": "IMAGE_DIRECT_ID_PLUS_AGENT_POSITION",
+  "penSource": "IMAGE_DIRECT_ID_PLUS_AGENT_POSITION",
+  "stage": {
+    "blendSha256": "fa26d20240fb936783782dcaf53da7494837edc8cf8864a4b324a5484a90dcf2",
+    "endedAtUtc": "2026-11-19T13:14:30.784193+00:00",
+    "experimentNo": 9,
+    "limits": [
+      "No visual evidence from source for moved location",
+      "Source position and new position are Agent coordinate assumptions"
+    ],
+    "mugDeltaXY": [
+      0.54,
+      0.1
+    ],
+    "penSameWorldMatrix": true,
+    "priorRevisionId": "009-initial-v0",
+    "redMugMoved": true,
+    "renderSha256": {
+      "main": "7246559783f8ed25562402a1a3fbe6514bafbe0045c8bde0d5fe246397829bf9",
+      "reverse": "a519ea6bb446cd7048f6d707737286e65b114355cc78cec42edf5881dcc35ddf",
+      "top": "70472f358a9a60cb9815cd473d31de1e90f4dc0cf0dc3eb3e700309dc65665b5"
+    },
+    "revisionId": "009-revision-mug-01",
+    "stageId": "04_prop_move",
+    "startedAtUtc": "2026-11-19T13:14:30.412890+00:00",
+    "status": "SUCCESS",
+    "wallDurationMs": 371
+  }
+}

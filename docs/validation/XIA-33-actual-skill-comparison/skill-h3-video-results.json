@@ -1,0 +1,96 @@
+{
+  "official-fox": {
+    "prompt_id": "23000ae2-5032-4cca-b27a-062740d7e4a4",
+    "path": "/home/sean/projects/ComfyUI/output/XIA-33/official-fox-s34001_00001_.mp4",
+    "sha256": "ac3d81263feda356f34871964b102c586c203221ac207d9ac67f6a8c16407498",
+    "bytes": 5846659,
+    "execution_seconds": 86.44,
+    "cut_candidates": {
+      "0.1": [
+        45,
+        86,
+        126
+      ],
+      "0.2": [
+        45,
+        86,
+        126
+      ],
+      "0.3": [
+        45,
+        86,
+        126
+      ]
+    }
+  },
+  "official-dialogue": {
+    "prompt_id": "4c908407-393c-407a-8113-88ba7bc85c02",
+    "path": "/home/sean/projects/ComfyUI/output/XIA-33/official-dialogue-s34001_00001_.mp4",
+    "sha256": "46200b1fd8592478ae8a734e47989d949d41cb8588e30c145ec04f1984dbca06",
+    "bytes": 2057075,
+    "execution_seconds": 70.24,
+    "cut_candidates": {
+      "0.1": [
+        58,
+        117
+      ],
+      "0.2": [
+        58,
+        117
+      ],
+      "0.3": [
+        58,
+        117
+      ]
+    }
+  },
+  "director-fox": {
+    "prompt_id": "8c5e72e4-23e3-4d6c-91aa-c4c1e05876de",
+    "path": "/home/sean/projects/ComfyUI/output/XIA-33/director-fox-s34001_00001_.mp4",
+    "sha256": "6fab7bd088e240c103166a66c44c866ba5a95b908d7f865ffdb7fd86c31db6b3",
+    "bytes": 5914946,
+    "execution_seconds": 68.69,
+    "cut_candidates": {
+      "0.1": [
+        54,
+        94,
+        96,
+        97,
+        100,
+        135,
+        136
+      ],
+      "0.2": [
+        54,
+        97,
+        100,
+        135
+      ],
+      "0.3": [
+        54,
+        100
+      ]
+    }
+  },
+  "director-dialogue": {
+    "prompt_id": "472da542-8b02-4e4d-8cf9-97d5764a479f",
+    "path": "/home/sean/projects/ComfyUI/output/XIA-33/director-dialogue-s34001_00001_.mp4",
+    "sha256": "58a42f443906fad5561e4f3800fff0477fa171e24a173211a71595669cbc2e62",
+    "bytes": 2048449,
+    "execution_seconds": 68.06,
+    "cut_candidates": {
+      "0.1": [
+        46,
+        113
+      ],
+      "0.2": [
+        46,
+        113
+      ],
+      "0.3": [
+        46,
+        113
+      ]
+    }
+  }
+}

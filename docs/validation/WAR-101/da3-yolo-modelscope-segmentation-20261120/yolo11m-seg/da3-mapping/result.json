@@ -1,0 +1,55 @@
+{
+  "status": "UV_INSTANCE_SPLIT_CPU_DONE",
+  "inputModel": "yolo11m-seg",
+  "inputGLBSha256": "950970dc5e27f797bc253af55aff35be4140602fb1751a2e6eb98831eed280b0",
+  "coordinateBasis": "Blender XYZ = (DA3.x,-DA3.z,DA3.y), no individual object transforms",
+  "sourceTriangles": 257148,
+  "assignedTriangles": 96862,
+  "unassignedTriangles": 160286,
+  "triangleConflicts": 0,
+  "instances": [
+    {
+      "label": 0,
+      "sourceDetectionIndex": 0,
+      "className": "chair",
+      "confidence": 0.9667,
+      "maskPixels": 59823,
+      "originalTrianglesCoveredByMask": 25358,
+      "assignedTrianglesAfterPriority": 25358
+    },
+    {
+      "label": 1,
+      "sourceDetectionIndex": 1,
+      "className": "chair",
+      "confidence": 0.9583,
+      "maskPixels": 47228,
+      "originalTrianglesCoveredByMask": 18596,
+      "assignedTrianglesAfterPriority": 18596
+    },
+    {
+      "label": 2,
+      "sourceDetectionIndex": 2,
+      "className": "dining table",
+      "confidence": 0.9492,
+      "maskPixels": 107918,
+      "originalTrianglesCoveredByMask": 49453,
+      "assignedTrianglesAfterPriority": 49453
+    },
+    {
+      "label": 3,
+      "sourceDetectionIndex": 5,
+      "className": "chair",
+      "confidence": 0.8922,
+      "maskPixels": 10296,
+      "originalTrianglesCoveredByMask": 3455,
+      "assignedTrianglesAfterPriority": 3455
+    }
+  ],
+  "selectionRule": "chair/dining table confidence >= .60; overlapping triangle assigned to highest confidence",
+  "limitations": [
+    "2D instance boundary projection, not full 3D objects",
+    "DA3 visible surfaces only",
+    "no geometry completion or metric calibration",
+    "not ground truth"
+  ]
+}

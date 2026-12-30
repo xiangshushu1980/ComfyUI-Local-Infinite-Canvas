@@ -1,0 +1,6 @@
+# Shot Guidance（建议修订，未用于已生成 C5）
+[Shot 1] One continuous rear-follow tracking shot in the courtyard shown in Picture 3. The two characters walk along the existing stone path, woman in green leading and man in blue following. Video 1 supplies the shot's visual staging: begin from its starting camera view, follow the same forward-moving viewpoint and approximate framing through the middle of the shot, and end with the view shown near the end of Video 1. Use Video 1 to guide the subjects' screen positions, apparent height against the garden, relative spacing, walking directions and camera movement over time. Characters walk naturally with relaxed footsteps and arm movement; preserve the reference courtyard atmosphere.
+
+Reference roles: Pictures 1–2 = people; Picture 3 = environment; Video 1 = weak temporal blocking and camera guidance, not a frame-accurate constraint.
+
+Frozen source: 141 frames / 5.875s, 24fps; original Blender P0→P5 route, 0.20 BU/s, 36mm follow camera. This is a proposal for any future test, NOT the actual C5 execution prompt.

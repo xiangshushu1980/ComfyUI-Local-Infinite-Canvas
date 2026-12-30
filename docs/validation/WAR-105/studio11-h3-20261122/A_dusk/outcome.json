@@ -1,0 +1,11 @@
+{
+  "status": "H3_HISTORY_SUCCESS",
+  "at": "2026-11-22T12:45:20+0800",
+  "variant": "A_dusk",
+  "promptId": "7bda6b9e-bb73-49c9-94d2-7f49063ae18d",
+  "elapsedSeconds": 361.2,
+  "video": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/studio11-h3-20261122/A_dusk/A_dusk_H3.mp4",
+  "videoSHA256": "0087ec9a756899887d4159181c116fc291de8be149693860238bc8e30f466e80",
+  "comfyOriginal": "/home/sean/projects/ComfyUI/output/WAR-105/Studio11-A_dusk/Studio11_A_dusk_seed34001_00001_.mp4",
+  "sourceSHA256": "b179daea80b6a677567ba97703a3e998dba98a35493a513dd04253157db66c5d"
+}

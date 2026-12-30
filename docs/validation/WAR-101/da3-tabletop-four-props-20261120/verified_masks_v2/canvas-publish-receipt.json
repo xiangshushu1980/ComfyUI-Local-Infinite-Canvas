@@ -1,0 +1,17 @@
+{
+  "status": "PUBLISHED_AND_READ_BACK",
+  "projectId": "coD6mFizSohl4Bl0sx_mm",
+  "nodes": 37,
+  "connections": 33,
+  "ids": [
+    "war101-20261120-s10-annotated",
+    "war101-20261120-s10-AB-overlay",
+    "war101-20261120-s10-A-source",
+    "war101-20261120-s10-B-source",
+    "war101-20261120-s10-A-side",
+    "war101-20261120-s10-B-side",
+    "war101-20261120-s10-conclusion"
+  ],
+  "seconds": 0.394,
+  "utc": "2026-11-20T12:54:39.835885+00:00"
+}

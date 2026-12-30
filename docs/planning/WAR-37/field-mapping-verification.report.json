@@ -1,0 +1,157 @@
+{
+  "task": "WAR-37",
+  "scope": "standalone prototype and deterministic mapping only",
+  "inputFiles": {
+    "schema": {
+      "path": "docs/planning/WAR-35/director-plan.schema.v0-rc3.json",
+      "sha256": "a5c2eb2c3dbf1ba64afe8837fb3e2a4229b2ce7a8999f8bd977b1d6895f250e1"
+    },
+    "rc3Fixture": {
+      "path": "docs/planning/WAR-35/cross-shot-once.example.v0-rc3.json",
+      "sha256": "4b0b63811ad70e6c821f7aceb1016c7c1c37299d8e1863f62b32e58fdca03fe6"
+    },
+    "r2Pilot": {
+      "path": "docs/planning/WAR-90/canvas-real-model-feedback-20261117/evidence/approved-R2-four-shot-projection.json",
+      "sha256": "7e599caf682d8f7a88ce0d0b9a83740b44d061a1cb376de97e5f7d22455a6170"
+    },
+    "priorPilot": {
+      "path": "docs/planning/WAR-90/pilot-D-local-repair-v2/state.json",
+      "sha256": "23e78d5994ed18ea02d59c2c3eb588f36cc41d3b495b81009713ec7570d7e4b7"
+    },
+    "historicDiff": {
+      "path": "docs/planning/WAR-90/canvas-real-model-feedback-20261117/candidate-diff.json",
+      "sha256": "66f19acc0fb5c3cad7a28f3465c9f7e297df0c02afd7ed6ec027f5034478c053"
+    }
+  },
+  "checks": [
+    {
+      "name": "RC3 example validates against unmodified RC3 schema",
+      "passed": true
+    },
+    {
+      "name": "RC3 schema ID is explicitly RC, not v0 frozen",
+      "passed": true
+    },
+    {
+      "name": "typed Shot stable IDs unique",
+      "passed": true
+    },
+    {
+      "name": "typed action and StateDelta references resolve",
+      "passed": true
+    },
+    {
+      "name": "cross-shot action continuity derived from shared actionId and phases",
+      "passed": true
+    },
+    {
+      "name": "typed context uses source subject labels",
+      "passed": true
+    },
+    {
+      "name": "typed evidenceCriteria mapped with no invented media pass",
+      "passed": true
+    },
+    {
+      "name": "R2 pilot four-shot freeze and shot identity",
+      "passed": true
+    },
+    {
+      "name": "R2 Shot01 exact UTF-8 sha256",
+      "passed": true
+    },
+    {
+      "name": "R2 Shot02 exact UTF-8 sha256",
+      "passed": true
+    },
+    {
+      "name": "R2 Shot03 exact UTF-8 sha256",
+      "passed": true
+    },
+    {
+      "name": "R2 Shot04 exact UTF-8 sha256",
+      "passed": true
+    },
+    {
+      "name": "R2 remains pilot, neither identity nor WAR35 formal approval",
+      "passed": true
+    },
+    {
+      "name": "R2 pilot B matches frozen historical diff candidate",
+      "passed": true
+    },
+    {
+      "name": "R2 historical edit changes only Shot02",
+      "passed": true
+    },
+    {
+      "name": "previous pilot B source yields four original shots",
+      "passed": true
+    },
+    {
+      "name": "R2 Shot01 actual changed-vs-unchanged",
+      "passed": true
+    },
+    {
+      "name": "R2 Shot02 actual changed-vs-unchanged",
+      "passed": true
+    },
+    {
+      "name": "R2 Shot03 actual changed-vs-unchanged",
+      "passed": true
+    },
+    {
+      "name": "R2 Shot04 actual changed-vs-unchanged",
+      "passed": true
+    },
+    {
+      "name": "R2 text-only continuity note explicitly not typed",
+      "passed": true
+    },
+    {
+      "name": "prototype modes have no CanvasConnection or generator inputs",
+      "passed": true
+    },
+    {
+      "name": "node binding identity independent of canvasNodeId",
+      "passed": true
+    },
+    {
+      "name": "negative: duplicate stable shot ID fails mapping",
+      "passed": true
+    },
+    {
+      "name": "negative: unresolved actionRef fails mapping",
+      "passed": true
+    },
+    {
+      "name": "negative: reversed action phase fails mapping",
+      "passed": true
+    },
+    {
+      "name": "negative: missing boundary StateDelta fails mapping",
+      "passed": true
+    },
+    {
+      "name": "negative: missing required Shot purpose rejected by RC3 schema",
+      "passed": true
+    },
+    {
+      "name": "negative: edited pilot Shot02 bytes rejected by SHA",
+      "passed": true
+    },
+    {
+      "name": "historical diff awaiting review must not override later approved R2",
+      "passed": true
+    }
+  ],
+  "passed": 30,
+  "total": 30,
+  "status": "PASS",
+  "restrictions": [
+    "RC3 remains candidate, not frozen",
+    "pilot R2 approval is not WAR-35 formal Decision",
+    "no browser/UI integration, media, or persistence test performed",
+    "text-only R2 relations are not typed semantic validations"
+  ]
+}

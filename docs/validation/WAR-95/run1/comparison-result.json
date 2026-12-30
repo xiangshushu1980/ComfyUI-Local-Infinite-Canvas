@@ -1,0 +1,108 @@
+{
+  "task": "WAR-95",
+  "stage": "B isolated minimal run",
+  "status": "TECHNICAL_SCOPED_EDIT_PASS__CREATIVE_CAMERA_CANDIDATE_REJECT",
+  "testResults": {
+    "builtFromEmptySceneAccordingToBuilderRecord": true,
+    "isolatedMcpReadAndScopedPatch": true,
+    "bothReopenedAuditedCPU": true,
+    "sourceAndSceneIdentityMatch": true,
+    "sameObjectSetAndCount": true,
+    "onlyShot02CameraStateChanged": true,
+    "shot03NumericAuditUnchanged": true,
+    "shot03PixelsUnchanged": true,
+    "keyVisibilityImproved": false,
+    "keyProjectedWidthImproved": false,
+    "recoveredKeyFullyHiddenFromShot02": false
+  },
+  "changedIds": [
+    "camera:shot02"
+  ],
+  "sceneObjects": 45,
+  "cameraPatch": {
+    "commandId": "war95-shot02-left-001",
+    "status": "MCP_PATCH_SAVED",
+    "sourceCase": "WAR-65 D assisted v1 eight-shot / WAR-72 derived hypothesis, NOT WAR-90 four-shot",
+    "baseHash": "f65b0ceaa0779c5bf1856237835cdfcc13c04919bc950075ee8725d73dc8d4c3",
+    "candidate": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-95\\run1\\candidate.blend",
+    "allowedChangedId": "camera:shot02",
+    "deltaLocalCameraX": -0.22,
+    "deltaWorldXYZ": [
+      -0.1523571,
+      0.1587052,
+      0.0
+    ],
+    "oldPosition": [
+      -2.5,
+      -2.4000001,
+      1.7
+    ],
+    "newPosition": [
+      -2.6523571,
+      -2.2412949,
+      1.7
+    ],
+    "oldEuler": [
+      1.3714895,
+      -0.0,
+      -0.8058035
+    ],
+    "newEuler": [
+      1.3718796,
+      1e-07,
+      -0.8692006
+    ],
+    "otherCameraUnaffected": true,
+    "sceneSaved": true,
+    "notFormalApproval": true
+  },
+  "shot02T1": {
+    "baseline": {
+      "clearRaysOf9": 2,
+      "keyBox": {
+        "widthPx": 25.67,
+        "heightPx": 8.96,
+        "allVerticesInFrame": true
+      },
+      "linHeadInFrame": true,
+      "zhouHeadInFrame": true
+    },
+    "candidate": {
+      "clearRaysOf9": 1,
+      "keyBox": {
+        "widthPx": 24.92,
+        "heightPx": 9.25,
+        "allVerticesInFrame": true
+      },
+      "linHeadInFrame": true,
+      "zhouHeadInFrame": true
+    }
+  },
+  "shot02T0T1T2Clear": [
+    {
+      "frame": "covered",
+      "baseline": 0,
+      "candidate": 0
+    },
+    {
+      "frame": "revealed",
+      "baseline": 2,
+      "candidate": 1
+    },
+    {
+      "frame": "recovered",
+      "baseline": 2,
+      "candidate": 1
+    }
+  ],
+  "shot03T2PixelsIdentical": true,
+  "warnings": [
+    "MCP pool client exit reported cleanup warning; after closure port 9877 was found closed and no active pool client found, full shutdown mechanism robustness not proven",
+    "Proxy character actions are not physically accurate and not validated as natural human action",
+    "Shot02 candidate moves left but has fewer unobstructed rays and slightly smaller key width; do not approve it as a better shot",
+    "At T2 camera Shot02 retained 1/9 clear rays; model cannot certify full key coverage from this view",
+    "Current ray tests use finite samples; camera projection is not audience recognition",
+    "No formal DirectorPlan candidate was created or approved",
+    "No negative test invoking MCP with illegal target was conducted"
+  ]
+}

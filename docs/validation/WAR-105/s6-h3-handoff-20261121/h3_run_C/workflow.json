@@ -1,0 +1,224 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the woman in <Picture 1> with short curly dark hair, green cardigan, and muted purple top. She leads the walk. <Subject 2> is the man in <Picture 2> with close cropped dark hair and navy overshirt over a light T-shirt. He follows behind her. <Picture 3> is the daytime Japanese stone-path courtyard and defines the environment only.\n\nsummary:\n[one continuous shot] Two adults move steadily forward one behind the other along the stepping stones in the garden. The woman leads and the man follows a little behind, offset to one side. The camera slowly advances behind them, with both staying visible. No dialogue, no cut.\n\nretention_analysis:\n<Subject 1> (in [Shot 1]): preserve face, hair, outfit from <Picture 1>, not the seated pose or cafe props.\n<Subject 2> (in [Shot 1]): preserve face, hair, outfit from <Picture 2>, not the seated pose or indoor cafe.\n<Picture 3>: preserve the courtyard's recognizable bridge, bamboo fence, stepping stones, pink flowers, shrubs and soft daytime light; do not include reference-image humans or cafe furniture.\n\ndetailed_description:\n[Shot 1] One continuous naturalistic cinematic outdoor shot, about 5.9 seconds. The woman in the green cardigan walks on the irregular stone path ahead of the man in his navy overshirt. The man remains behind at a consistent short distance, slightly to one side so both are visually distinct. Walk at an unhurried believable pace, taking several small steps forward; natural balanced weight shifts and arms. The camera stays behind and moves gradually forward along the path, keeping both people in frame at approximately the same visual scale with a gentle cinematic follow. The path continues into the bamboo-lined garden. Keep the scene spatially coherent from beginning to end; do not add new subjects, a dog, coffee cup, buildings or a sudden cut. No talking.\n\noverall_soundscape:\nQuiet outdoor garden ambience, soft footsteps on stone and rustling bamboo. No dialogue.\n\nnon_diegetic_music:\nN/A\n\n\nmotion_reference:\n<Video 1> is a loose visual reference for the two actors' front-back order, walking direction, relative spacing, approximate human scale, pacing and gentle forward-following camera tendency. Follow its overall blocking, not the low-poly actor designs. Keep natural photographic motion.\n\n\nreference_role_separation:\n<Picture 1> = ONLY the leading woman's identity, hair and clothing. <Picture 2> = ONLY the following man's identity and clothing. <Picture 3> = courtyard style and background geometry. <Video 1> = approximate BLOCKING, pace, depth relationship, walking path, camera-follow tendency ONLY. Use the Video 1 figures as moving placeholders, never as final costumes, face, color or body shape. Any gray or cartoon-like proxy parts must become believable living humans in the picture-reference outfits. Do not reproduce blank white gaps, floating Gaussian noise, splat holes, incomplete roof or strange clipping from the previsualized video; treat them as capture artifacts, not real architecture. Restore plausible garden continuation, but preserve the distinctive stone path, bamboo fence, bridge and flowering bushes. Camera following is SOFT, not literal frame-by-frame tracking; allow a natural handheld-stabilized feel. The front woman is always from <Picture 1>, the following man is always from <Picture 2>; their order cannot swap. Do not copy seated cafe posture or cups from the historical reference photos.",
+      "width": 1024,
+      "height": 576,
+      "length": 141,
+      "ref_image_size": "match",
+      "ref_images.ref_image_0": [
+        "16",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "17",
+        0
+      ],
+      "ref_images.ref_image_2": [
+        "18",
+        0
+      ],
+      "ref_videos.ref_video_0": [
+        "20",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "7": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "conditioning": [
+        "5",
+        0
+      ]
+    }
+  },
+  "8": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 34001
+    }
+  },
+  "9": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    }
+  },
+  "10": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 8,
+      "denoise": 1.0
+    }
+  },
+  "11": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "8",
+        0
+      ],
+      "guider": [
+        "7",
+        0
+      ],
+      "sampler": [
+        "9",
+        0
+      ],
+      "sigmas": [
+        "10",
+        0
+      ],
+      "latent_image": [
+        "5",
+        1
+      ]
+    }
+  },
+  "12": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "13": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    }
+  },
+  "14": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "12",
+        0
+      ],
+      "audio": [
+        "13",
+        0
+      ],
+      "fps": 24
+    }
+  },
+  "15": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "14",
+        0
+      ],
+      "filename_prefix": "WAR-105/S6/C_20261121_seed34001",
+      "format": "auto"
+    }
+  },
+  "16": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "WAR105_S6_20261121_picture1_woman_lead.png"
+    }
+  },
+  "17": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "WAR105_S6_20261121_picture2_man_follow.png"
+    }
+  },
+  "18": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "WAR105_S6_20261121_picture3_courtyard_cleanplate.png"
+    }
+  },
+  "19": {
+    "class_type": "LoadVideo",
+    "inputs": {
+      "file": "WAR105_S6_20261121_video1_B_141f_24fps_h264.mp4"
+    }
+  },
+  "20": {
+    "class_type": "GetVideoComponents",
+    "inputs": {
+      "video": [
+        "19",
+        0
+      ]
+    }
+  }
+}

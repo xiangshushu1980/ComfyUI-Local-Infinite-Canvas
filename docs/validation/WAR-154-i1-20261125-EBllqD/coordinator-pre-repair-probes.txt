@@ -1,0 +1,8 @@
+cold unqualified (0, {'status': 'NOT_FOUND', 'reason': 'no snapshot; use --tree or refresh'})
+wrong SHA direct (0, {'status': 'FOUND', 'root': '/tmp/pdocs-it-xu_8oxyd/repo', 'path': 'docs/a.md', 'sha256': '192b8a5656d0de3711fdccf1d09734eaa042881af55a4379d8d282f7201f199f', 'bytes': 23, 'source_id': 'cf7382c6e7da4034a04284d3'})
+ignored direct (0, {'status': 'FOUND', 'root': '/tmp/pdocs-it-xu_8oxyd/repo', 'path': 'docs/ignored.md', 'sha256': '573c6abe12b36f00c410a1ca2e7cd0c8c32eee548131e205477cfffc96e2f87e', 'bytes': 15, 'source_id': 'eb91a32834705f7f0ccef5b3'})
+long-line 1:2 0 {'status': 'FOUND', 'path': '/tmp/pdocs-it-xu_8oxyd/repo/docs/long.md', 'sha256': 'f0cee97781c260d2aaf49bc7932602ab13c6edeb70579daa553eb3f110aaba94', 'line_start': 1, 'line_end': 0, 'next_line': 1, 'total_lines': 2, 'generation_bound': False, 'snapshot_generation': None} text length 0
+long-line 2:2 0 {'status': 'FOUND', 'path': '/tmp/pdocs-it-xu_8oxyd/repo/docs/long.md', 'sha256': 'f0cee97781c260d2aaf49bc7932602ab13c6edeb70579daa553eb3f110aaba94', 'line_start': 2, 'line_end': 2, 'next_line': None, 'total_lines': 2, 'generation_bound': False, 'snapshot_generation': None} text length 4
+no hit (0, {'status': 'FOUND', 'stale_sources': 0, 'generation': 1, 'scope': 'all indexed scopes', 'limit': 5, 'page': 0, 'total': 0, 'has_more': False, 'results': []})
+generation before simulated unavailable worktree 2 4
+generation after unavailable worktree COMPLETE 3 3 [('/tmp/pdocs-it-xu_8oxyd/repo', 'AVAILABLE'), ('/tmp/pdocs-it-xu_8oxyd/work', 'PRUNABLE')]

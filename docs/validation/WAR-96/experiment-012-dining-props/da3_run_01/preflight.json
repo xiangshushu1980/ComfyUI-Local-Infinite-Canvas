@@ -1,0 +1,13 @@
+{
+  "available_vram_bytes": 23659195744,
+  "comfyui_version": "0.44.0",
+  "input_source": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-012-dining-props/qwen_source.png",
+  "lease_id": "5e6d5152-b2cd-44b1-96b6-ca8b0effd689",
+  "mode": "mono",
+  "model": "depth_anything_3_base.safetensors",
+  "queue_pending": 0,
+  "queue_running": 0,
+  "resolution": 504,
+  "scope": "single_image_not_metric_not_multiview",
+  "source_sha": "88ebcc6388fd08253058fb8f31d772df36a14914857b39addc4fe55b11f6fb28"
+}

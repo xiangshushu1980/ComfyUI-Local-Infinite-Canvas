@@ -1,0 +1,14 @@
+{
+  "status": "about_to_submit",
+  "atUtc": "2026-11-19T08:32:46.959188+00:00",
+  "beforeCount": 59,
+  "plannedIds": [
+    "war96-008-da3-depth",
+    "war96-008-da3-confidence"
+  ],
+  "sha": [
+    "348d6c9c8963bbee61197362bc3d299d116c445aa722ca50af5730f3c3f6a951",
+    "d1b7bda06643cf128cf7f75868063568eca2e46363a4656efa72b10537b81fce"
+  ],
+  "glbSha": "f816123897de0d481c6fe8e4d323b2d9b7d0c2a654d8f09e2e8e91272404aef7"
+}

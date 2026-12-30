@@ -1,0 +1,7 @@
+All tests in isolated C4 candidate, env -i private HOME/TMPDIR/XDG, NODE_ENV=test LANG=C.UTF-8, timeout150. Actual HTTP host on random local fixture port and injected simulated Responses/Hive/Strata/GPU/runtime contract only. No real inference or production endpoints.
+Initial/extended: node --import tsx --test --test-concurrency=2 packages/server/src/models/{director-text,director-e1c,strata-lifecycle,strata-real-io,professional-sdk}.test.ts
+New tests: node --import tsx --test --test-name-pattern='C4c2' packages/server/src/models/{strata-real-io,strata-lifecycle}.test.ts
+Final: node --import tsx --test --test-concurrency=2 packages/server/src/models/{professional-provider,professional-candidates,strata-responses,strata-failure,professional-sdk,director-text,professional-chat-fork,professional-usage,professional-work-context,professional-activity,hive-memory-admission,strata-lifecycle,strata-lease-protocol,strata-drain-barrier,strata-real-io,director-e1c,project-deletion}.test.ts
+Formal (cwd packages/server): node --import tsx --test --test-concurrency=2 src/models/script-stage-host.test.ts
+Typecheck: node_modules/.bin/tsc -p packages/server/tsconfig.json --pretty false; cmp C4c1 tsc-final.log
+Build fixed SHA: scripts/strata-caller/build-gate.sh <candidate> 137ed79bc67c47cd565a8addb05d0941d853baf7 <package-a/b>; diff -r

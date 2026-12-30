@@ -1,0 +1,16 @@
+{
+  "task": "WAR-96",
+  "transport": "isolated MCP stdio existing Blender pool",
+  "changed_mcp_config": false,
+  "blender_executable_direct": false,
+  "stage": "TOOL_COMPLETED",
+  "errors": [],
+  "scene_preflight": {
+    "success": true,
+    "sample": "[TextContent(type='text', text=\"Scene 'Scene' | 1 camera, 1 light, 1 mesh | active Cube | selected Cube | mode OBJECT\\n\\nShowing 3 of 3 (name | type | location | size | hidden | children):\\nCube | mesh | at (0.0, 0.0, 0.0) | size 2.0x2.0x2.0\\nLight | light | at (4.08, 1.01, 5.9)\\nCamera | camera | at (7.36, -6.93, 4.96)\", annotations=None, meta=None)]"
+  },
+  "execute": {
+    "success": true,
+    "sample": "[TextContent(type='text', text='Code executed successfully: Info: Saved as \"scene.blend\"\\nWAR96_MCP_BUILT_RENDERED_REOPENED {\"view_count\": 6, \"checks\": [\"paper_stack_tabletop_contact\", \"blue_folder_tabletop_contact\", \"key_K_tabletop_contact\", \"table_floor\", \"table_lane_clearance\", \"east_opening_width\", \"no_characters\", \"compiled_transforms\"], \"scene_sha256\": \"7d6d00a9451c62e7657584dcfc2877cbea844a2fc355fd1f3b2be9a5e311b33b\"}\\n', annotations=None, meta=None)]"
+  }
+}

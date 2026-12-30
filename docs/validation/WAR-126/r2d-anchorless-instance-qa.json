@@ -1,0 +1,1182 @@
+{
+  "stage": "WAR-126 R2d 3DGS no-human-anchor instance association",
+  "scene": "OldCourtyard-HY",
+  "cameraPositions": "WAR-105 S4 A_push/D_truck existing 8 viewpoints",
+  "maskInputs": "Florence-2 GPU bbox + OpenCV center-only GrabCut (not SAM)",
+  "humanAnchorAccessInClustering": false,
+  "testedSources": [
+    "r2d-anchorless-mask-input.json",
+    "r2d-anchorless-lift-results.json"
+  ],
+  "sampleGaussianPoints": 180185,
+  "sourceUnits": "BU (uncalibrated, NOT meters)",
+  "sourceNumberOf2DCandidates": 44,
+  "accepted2DCandidates": 43,
+  "runs": [
+    {
+      "depthBandSourceBU": 0.2,
+      "observationCount": 43,
+      "clusterCount": 14,
+      "candidateCountsByPrompt": {
+        "bamboo fence": 5,
+        "small stone bridge": 1,
+        "stone lantern": 4,
+        "traditional tiled roof": 4
+      },
+      "multiviewClusterCount": 8,
+      "multiviewByPrompt": {
+        "bamboo fence": 2,
+        "small stone bridge": 1,
+        "stone lantern": 3,
+        "traditional tiled roof": 2
+      },
+      "singleViewCount": 6,
+      "sameCameraDuplicateViolations": 0,
+      "crossClassMergeViolations": 0,
+      "clusters": [
+        {
+          "clusterId": "R2d-0.20-candidate-00",
+          "promptLabel": "bamboo fence",
+          "sourceImages": 1,
+          "distinctViews": 1,
+          "memberObservationIds": [
+            "A_push_f0001_bamboo-fence_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -1.7938152464566581,
+            0.5443362724654918,
+            -0.3379642464572459
+          ],
+          "maxCenterDeviationBU": 0.0,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.20-candidate-01",
+          "promptLabel": "bamboo fence",
+          "sourceImages": 3,
+          "distinctViews": 3,
+          "memberObservationIds": [
+            "A_push_f0001_bamboo-fence_b01",
+            "D_truck_f0096_bamboo-fence_b00",
+            "D_truck_f0144_bamboo-fence_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -2.119098560746145,
+            0.9779506371622639,
+            -0.12588720133820713
+          ],
+          "maxCenterDeviationBU": 0.09825649503707609,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.20-candidate-02",
+          "promptLabel": "small stone bridge",
+          "sourceImages": 8,
+          "distinctViews": 8,
+          "memberObservationIds": [
+            "A_push_f0001_small-stone-bridge_b00",
+            "A_push_f0048_small-stone-bridge_b00",
+            "A_push_f0096_small-stone-bridge_b00",
+            "A_push_f0144_small-stone-bridge_b00",
+            "D_truck_f0001_small-stone-bridge_b00",
+            "D_truck_f0048_small-stone-bridge_b00",
+            "D_truck_f0096_small-stone-bridge_b00",
+            "D_truck_f0144_small-stone-bridge_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -1.8311554018370289,
+            -0.3559253440412786,
+            -0.6198263203745801
+          ],
+          "maxCenterDeviationBU": 0.10306072444279346,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.20-candidate-03",
+          "promptLabel": "stone lantern",
+          "sourceImages": 6,
+          "distinctViews": 6,
+          "memberObservationIds": [
+            "A_push_f0001_stone-lantern_b00",
+            "A_push_f0048_stone-lantern_b00",
+            "A_push_f0096_stone-lantern_b00",
+            "A_push_f0144_stone-lantern_b00",
+            "D_truck_f0048_stone-lantern_b00",
+            "D_truck_f0144_stone-lantern_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -2.2450234966588196,
+            0.8305188542917625,
+            -0.4064967672231068
+          ],
+          "maxCenterDeviationBU": 0.07523404075487762,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.20-candidate-04",
+          "promptLabel": "stone lantern",
+          "sourceImages": 8,
+          "distinctViews": 8,
+          "memberObservationIds": [
+            "A_push_f0001_stone-lantern_b01",
+            "A_push_f0048_stone-lantern_b01",
+            "A_push_f0096_stone-lantern_b01",
+            "A_push_f0144_stone-lantern_b02",
+            "D_truck_f0001_stone-lantern_b01",
+            "D_truck_f0048_stone-lantern_b01",
+            "D_truck_f0096_stone-lantern_b01",
+            "D_truck_f0144_stone-lantern_b01"
+          ],
+          "centroidMedianSourceBU": [
+            -1.9694480849861775,
+            0.36687879864302037,
+            -0.4047270720666772
+          ],
+          "maxCenterDeviationBU": 0.04737565025386149,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.20-candidate-05",
+          "promptLabel": "traditional tiled roof",
+          "sourceImages": 4,
+          "distinctViews": 4,
+          "memberObservationIds": [
+            "A_push_f0001_traditional-tiled-roof_b00",
+            "A_push_f0048_traditional-tiled-roof_b00",
+            "D_truck_f0001_traditional-tiled-roof_b00",
+            "D_truck_f0048_traditional-tiled-roof_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -3.342257063221178,
+            -1.5917010829004397,
+            0.5539835833105979
+          ],
+          "maxCenterDeviationBU": 0.06582336560136516,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.20-candidate-06",
+          "promptLabel": "bamboo fence",
+          "sourceImages": 4,
+          "distinctViews": 4,
+          "memberObservationIds": [
+            "A_push_f0048_bamboo-fence_b00",
+            "A_push_f0096_bamboo-fence_b00",
+            "A_push_f0144_bamboo-fence_b00",
+            "D_truck_f0048_bamboo-fence_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -2.7936238125184176,
+            1.0207009565613716,
+            -0.08791295721471923
+          ],
+          "maxCenterDeviationBU": 0.05401676092765716,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.20-candidate-07",
+          "promptLabel": "traditional tiled roof",
+          "sourceImages": 1,
+          "distinctViews": 1,
+          "memberObservationIds": [
+            "A_push_f0096_traditional-tiled-roof_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -3.667422141652808,
+            -1.3063019958448239,
+            0.6154783478133568
+          ],
+          "maxCenterDeviationBU": 0.0,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.20-candidate-08",
+          "promptLabel": "stone lantern",
+          "sourceImages": 1,
+          "distinctViews": 1,
+          "memberObservationIds": [
+            "A_push_f0144_stone-lantern_b01"
+          ],
+          "centroidMedianSourceBU": [
+            -1.1209283269793782,
+            1.9666845845860361,
+            -0.33139169670098667
+          ],
+          "maxCenterDeviationBU": 0.0,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.20-candidate-09",
+          "promptLabel": "traditional tiled roof",
+          "sourceImages": 1,
+          "distinctViews": 1,
+          "memberObservationIds": [
+            "A_push_f0144_traditional-tiled-roof_b01"
+          ],
+          "centroidMedianSourceBU": [
+            -2.558808293046408,
+            1.2504528351366875,
+            -0.02493671172149475
+          ],
+          "maxCenterDeviationBU": 0.0,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.20-candidate-10",
+          "promptLabel": "bamboo fence",
+          "sourceImages": 1,
+          "distinctViews": 1,
+          "memberObservationIds": [
+            "D_truck_f0001_bamboo-fence_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -1.9111407756120073,
+            0.8058067465321531,
+            -0.26042801735279225
+          ],
+          "maxCenterDeviationBU": 0.0,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.20-candidate-11",
+          "promptLabel": "bamboo fence",
+          "sourceImages": 1,
+          "distinctViews": 1,
+          "memberObservationIds": [
+            "D_truck_f0001_bamboo-fence_b01"
+          ],
+          "centroidMedianSourceBU": [
+            -2.242170497713756,
+            0.33816925243095114,
+            0.2090121118865386
+          ],
+          "maxCenterDeviationBU": 0.0,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.20-candidate-12",
+          "promptLabel": "stone lantern",
+          "sourceImages": 2,
+          "distinctViews": 2,
+          "memberObservationIds": [
+            "D_truck_f0001_stone-lantern_b00",
+            "D_truck_f0096_stone-lantern_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -2.323607774301708,
+            0.8451575921427819,
+            -0.301555966463519
+          ],
+          "maxCenterDeviationBU": 0.03591237244599211,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.20-candidate-13",
+          "promptLabel": "traditional tiled roof",
+          "sourceImages": 2,
+          "distinctViews": 2,
+          "memberObservationIds": [
+            "D_truck_f0096_traditional-tiled-roof_b00",
+            "D_truck_f0144_traditional-tiled-roof_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -3.4733342738429562,
+            -1.534847517387195,
+            0.5988903923601409
+          ],
+          "maxCenterDeviationBU": 0.010009738589227785,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        }
+      ]
+    },
+    {
+      "depthBandSourceBU": 0.4,
+      "observationCount": 43,
+      "clusterCount": 12,
+      "candidateCountsByPrompt": {
+        "bamboo fence": 4,
+        "small stone bridge": 1,
+        "stone lantern": 4,
+        "traditional tiled roof": 3
+      },
+      "multiviewClusterCount": 9,
+      "multiviewByPrompt": {
+        "bamboo fence": 4,
+        "small stone bridge": 1,
+        "stone lantern": 3,
+        "traditional tiled roof": 1
+      },
+      "singleViewCount": 3,
+      "sameCameraDuplicateViolations": 0,
+      "crossClassMergeViolations": 0,
+      "clusters": [
+        {
+          "clusterId": "R2d-0.40-candidate-00",
+          "promptLabel": "bamboo fence",
+          "sourceImages": 2,
+          "distinctViews": 2,
+          "memberObservationIds": [
+            "A_push_f0001_bamboo-fence_b00",
+            "D_truck_f0001_bamboo-fence_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -1.7936126358676598,
+            0.7153087809634813,
+            -0.3296236119780227
+          ],
+          "maxCenterDeviationBU": 0.12204819929718352,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.40-candidate-01",
+          "promptLabel": "bamboo fence",
+          "sourceImages": 2,
+          "distinctViews": 2,
+          "memberObservationIds": [
+            "A_push_f0001_bamboo-fence_b01",
+            "D_truck_f0096_bamboo-fence_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -2.138863069977771,
+            1.1560679598401606,
+            -0.08349107553730048
+          ],
+          "maxCenterDeviationBU": 0.027791584992238653,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.40-candidate-02",
+          "promptLabel": "small stone bridge",
+          "sourceImages": 8,
+          "distinctViews": 8,
+          "memberObservationIds": [
+            "A_push_f0001_small-stone-bridge_b00",
+            "A_push_f0048_small-stone-bridge_b00",
+            "A_push_f0096_small-stone-bridge_b00",
+            "A_push_f0144_small-stone-bridge_b00",
+            "D_truck_f0001_small-stone-bridge_b00",
+            "D_truck_f0048_small-stone-bridge_b00",
+            "D_truck_f0096_small-stone-bridge_b00",
+            "D_truck_f0144_small-stone-bridge_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -1.8838406381969328,
+            -0.2925318808543943,
+            -0.6093899661587399
+          ],
+          "maxCenterDeviationBU": 0.09662072528000733,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.40-candidate-03",
+          "promptLabel": "stone lantern",
+          "sourceImages": 6,
+          "distinctViews": 6,
+          "memberObservationIds": [
+            "A_push_f0001_stone-lantern_b00",
+            "A_push_f0048_stone-lantern_b00",
+            "A_push_f0096_stone-lantern_b00",
+            "A_push_f0144_stone-lantern_b00",
+            "D_truck_f0048_stone-lantern_b00",
+            "D_truck_f0144_stone-lantern_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -2.26121463097524,
+            0.8362385431537691,
+            -0.4076028245889374
+          ],
+          "maxCenterDeviationBU": 0.06809686703456745,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.40-candidate-04",
+          "promptLabel": "stone lantern",
+          "sourceImages": 8,
+          "distinctViews": 8,
+          "memberObservationIds": [
+            "A_push_f0001_stone-lantern_b01",
+            "A_push_f0048_stone-lantern_b01",
+            "A_push_f0096_stone-lantern_b01",
+            "A_push_f0144_stone-lantern_b02",
+            "D_truck_f0001_stone-lantern_b01",
+            "D_truck_f0048_stone-lantern_b01",
+            "D_truck_f0096_stone-lantern_b01",
+            "D_truck_f0144_stone-lantern_b01"
+          ],
+          "centroidMedianSourceBU": [
+            -1.9752989736016238,
+            0.37008284771591504,
+            -0.41026046299120145
+          ],
+          "maxCenterDeviationBU": 0.0456799040139098,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.40-candidate-05",
+          "promptLabel": "traditional tiled roof",
+          "sourceImages": 6,
+          "distinctViews": 6,
+          "memberObservationIds": [
+            "A_push_f0001_traditional-tiled-roof_b00",
+            "A_push_f0048_traditional-tiled-roof_b00",
+            "D_truck_f0001_traditional-tiled-roof_b00",
+            "D_truck_f0048_traditional-tiled-roof_b00",
+            "D_truck_f0096_traditional-tiled-roof_b00",
+            "D_truck_f0144_traditional-tiled-roof_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -3.3977022494450235,
+            -1.572090770132843,
+            0.5726859222326852
+          ],
+          "maxCenterDeviationBU": 0.11205892822000366,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.40-candidate-06",
+          "promptLabel": "bamboo fence",
+          "sourceImages": 4,
+          "distinctViews": 4,
+          "memberObservationIds": [
+            "A_push_f0048_bamboo-fence_b00",
+            "A_push_f0096_bamboo-fence_b00",
+            "A_push_f0144_bamboo-fence_b00",
+            "D_truck_f0048_bamboo-fence_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -2.8442921244807335,
+            0.9073765210747099,
+            -0.10285037739866915
+          ],
+          "maxCenterDeviationBU": 0.03410749521412131,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.40-candidate-07",
+          "promptLabel": "traditional tiled roof",
+          "sourceImages": 1,
+          "distinctViews": 1,
+          "memberObservationIds": [
+            "A_push_f0096_traditional-tiled-roof_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -3.7449233160004045,
+            -1.3141162613066795,
+            0.5895690969111581
+          ],
+          "maxCenterDeviationBU": 0.0,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.40-candidate-08",
+          "promptLabel": "stone lantern",
+          "sourceImages": 1,
+          "distinctViews": 1,
+          "memberObservationIds": [
+            "A_push_f0144_stone-lantern_b01"
+          ],
+          "centroidMedianSourceBU": [
+            -1.1277176149236332,
+            1.975716919269202,
+            -0.3348347840818969
+          ],
+          "maxCenterDeviationBU": 0.0,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.40-candidate-09",
+          "promptLabel": "traditional tiled roof",
+          "sourceImages": 1,
+          "distinctViews": 1,
+          "memberObservationIds": [
+            "A_push_f0144_traditional-tiled-roof_b01"
+          ],
+          "centroidMedianSourceBU": [
+            -2.711200385154048,
+            1.035290888367769,
+            -0.03457754633649881
+          ],
+          "maxCenterDeviationBU": 0.0,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.40-candidate-10",
+          "promptLabel": "bamboo fence",
+          "sourceImages": 2,
+          "distinctViews": 2,
+          "memberObservationIds": [
+            "D_truck_f0001_bamboo-fence_b01",
+            "D_truck_f0144_bamboo-fence_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -2.1557984688021588,
+            0.7834252811751902,
+            0.004090564710551643
+          ],
+          "maxCenterDeviationBU": 0.22656472901580307,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.40-candidate-11",
+          "promptLabel": "stone lantern",
+          "sourceImages": 2,
+          "distinctViews": 2,
+          "memberObservationIds": [
+            "D_truck_f0001_stone-lantern_b00",
+            "D_truck_f0096_stone-lantern_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -2.3303694460810656,
+            0.850490175231954,
+            -0.305100841525845
+          ],
+          "maxCenterDeviationBU": 0.035711544058889766,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        }
+      ]
+    },
+    {
+      "depthBandSourceBU": 0.8,
+      "observationCount": 43,
+      "clusterCount": 11,
+      "candidateCountsByPrompt": {
+        "bamboo fence": 3,
+        "small stone bridge": 1,
+        "stone lantern": 4,
+        "traditional tiled roof": 3
+      },
+      "multiviewClusterCount": 8,
+      "multiviewByPrompt": {
+        "bamboo fence": 3,
+        "small stone bridge": 1,
+        "stone lantern": 3,
+        "traditional tiled roof": 1
+      },
+      "singleViewCount": 3,
+      "sameCameraDuplicateViolations": 0,
+      "crossClassMergeViolations": 0,
+      "clusters": [
+        {
+          "clusterId": "R2d-0.80-candidate-00",
+          "promptLabel": "bamboo fence",
+          "sourceImages": 2,
+          "distinctViews": 2,
+          "memberObservationIds": [
+            "A_push_f0001_bamboo-fence_b00",
+            "D_truck_f0001_bamboo-fence_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -1.7618455428786421,
+            0.7749446225421982,
+            -0.33191829656868777
+          ],
+          "maxCenterDeviationBU": 0.1554220077737581,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.80-candidate-01",
+          "promptLabel": "bamboo fence",
+          "sourceImages": 4,
+          "distinctViews": 4,
+          "memberObservationIds": [
+            "A_push_f0001_bamboo-fence_b01",
+            "D_truck_f0001_bamboo-fence_b01",
+            "D_truck_f0096_bamboo-fence_b00",
+            "D_truck_f0144_bamboo-fence_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -2.469895817475583,
+            0.8919813561306817,
+            -0.09322496066011957
+          ],
+          "maxCenterDeviationBU": 0.28482251478814785,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.80-candidate-02",
+          "promptLabel": "small stone bridge",
+          "sourceImages": 8,
+          "distinctViews": 8,
+          "memberObservationIds": [
+            "A_push_f0001_small-stone-bridge_b00",
+            "A_push_f0048_small-stone-bridge_b00",
+            "A_push_f0096_small-stone-bridge_b00",
+            "A_push_f0144_small-stone-bridge_b00",
+            "D_truck_f0001_small-stone-bridge_b00",
+            "D_truck_f0048_small-stone-bridge_b00",
+            "D_truck_f0096_small-stone-bridge_b00",
+            "D_truck_f0144_small-stone-bridge_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -1.9541159683130669,
+            -0.25808427092218805,
+            -0.6143132007692773
+          ],
+          "maxCenterDeviationBU": 0.08416962915456053,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.80-candidate-03",
+          "promptLabel": "stone lantern",
+          "sourceImages": 6,
+          "distinctViews": 6,
+          "memberObservationIds": [
+            "A_push_f0001_stone-lantern_b00",
+            "A_push_f0048_stone-lantern_b00",
+            "A_push_f0096_stone-lantern_b00",
+            "A_push_f0144_stone-lantern_b00",
+            "D_truck_f0048_stone-lantern_b00",
+            "D_truck_f0144_stone-lantern_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -2.2785128849009686,
+            0.8445293708201033,
+            -0.4111213026070133
+          ],
+          "maxCenterDeviationBU": 0.07108307102010407,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.80-candidate-04",
+          "promptLabel": "stone lantern",
+          "sourceImages": 8,
+          "distinctViews": 8,
+          "memberObservationIds": [
+            "A_push_f0001_stone-lantern_b01",
+            "A_push_f0048_stone-lantern_b01",
+            "A_push_f0096_stone-lantern_b01",
+            "A_push_f0144_stone-lantern_b02",
+            "D_truck_f0001_stone-lantern_b01",
+            "D_truck_f0048_stone-lantern_b01",
+            "D_truck_f0096_stone-lantern_b01",
+            "D_truck_f0144_stone-lantern_b01"
+          ],
+          "centroidMedianSourceBU": [
+            -2.018628297585157,
+            0.39458094315062253,
+            -0.4278424174461004
+          ],
+          "maxCenterDeviationBU": 0.07052419928442792,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.80-candidate-05",
+          "promptLabel": "traditional tiled roof",
+          "sourceImages": 6,
+          "distinctViews": 6,
+          "memberObservationIds": [
+            "A_push_f0001_traditional-tiled-roof_b00",
+            "A_push_f0048_traditional-tiled-roof_b00",
+            "D_truck_f0001_traditional-tiled-roof_b00",
+            "D_truck_f0048_traditional-tiled-roof_b00",
+            "D_truck_f0096_traditional-tiled-roof_b00",
+            "D_truck_f0144_traditional-tiled-roof_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -3.504745844783165,
+            -1.5247011823546566,
+            0.5957025507878597
+          ],
+          "maxCenterDeviationBU": 0.10678000328237512,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.80-candidate-06",
+          "promptLabel": "bamboo fence",
+          "sourceImages": 4,
+          "distinctViews": 4,
+          "memberObservationIds": [
+            "A_push_f0048_bamboo-fence_b00",
+            "A_push_f0096_bamboo-fence_b00",
+            "A_push_f0144_bamboo-fence_b00",
+            "D_truck_f0048_bamboo-fence_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -2.771471855416455,
+            0.8515217771543999,
+            -0.10128035604889166
+          ],
+          "maxCenterDeviationBU": 0.04060011684784473,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.80-candidate-07",
+          "promptLabel": "traditional tiled roof",
+          "sourceImages": 1,
+          "distinctViews": 1,
+          "memberObservationIds": [
+            "A_push_f0096_traditional-tiled-roof_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -3.828421062736188,
+            -1.2874203468278302,
+            0.5816180125889131
+          ],
+          "maxCenterDeviationBU": 0.0,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.80-candidate-08",
+          "promptLabel": "stone lantern",
+          "sourceImages": 1,
+          "distinctViews": 1,
+          "memberObservationIds": [
+            "A_push_f0144_stone-lantern_b01"
+          ],
+          "centroidMedianSourceBU": [
+            -1.139885186791062,
+            1.9888696598935056,
+            -0.34138747110023154
+          ],
+          "maxCenterDeviationBU": 0.0,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.80-candidate-09",
+          "promptLabel": "traditional tiled roof",
+          "sourceImages": 1,
+          "distinctViews": 1,
+          "memberObservationIds": [
+            "A_push_f0144_traditional-tiled-roof_b01"
+          ],
+          "centroidMedianSourceBU": [
+            -2.572258305898156,
+            1.1391172326877868,
+            0.10193270482760551
+          ],
+          "maxCenterDeviationBU": 0.0,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-0.80-candidate-10",
+          "promptLabel": "stone lantern",
+          "sourceImages": 2,
+          "distinctViews": 2,
+          "memberObservationIds": [
+            "D_truck_f0001_stone-lantern_b00",
+            "D_truck_f0096_stone-lantern_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -2.3678330588897634,
+            0.8759180660904393,
+            -0.3180796000278883
+          ],
+          "maxCenterDeviationBU": 0.03985405750770087,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        }
+      ]
+    },
+    {
+      "depthBandSourceBU": 1.6,
+      "observationCount": 43,
+      "clusterCount": 10,
+      "candidateCountsByPrompt": {
+        "bamboo fence": 2,
+        "small stone bridge": 1,
+        "stone lantern": 4,
+        "traditional tiled roof": 3
+      },
+      "multiviewClusterCount": 7,
+      "multiviewByPrompt": {
+        "bamboo fence": 2,
+        "small stone bridge": 1,
+        "stone lantern": 3,
+        "traditional tiled roof": 1
+      },
+      "singleViewCount": 3,
+      "sameCameraDuplicateViolations": 0,
+      "crossClassMergeViolations": 0,
+      "clusters": [
+        {
+          "clusterId": "R2d-1.60-candidate-00",
+          "promptLabel": "bamboo fence",
+          "sourceImages": 2,
+          "distinctViews": 2,
+          "memberObservationIds": [
+            "A_push_f0001_bamboo-fence_b00",
+            "D_truck_f0001_bamboo-fence_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -1.6618246150788907,
+            0.6985027540464209,
+            -0.3144949102369809
+          ],
+          "maxCenterDeviationBU": 0.008542992944879845,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-1.60-candidate-01",
+          "promptLabel": "bamboo fence",
+          "sourceImages": 8,
+          "distinctViews": 8,
+          "memberObservationIds": [
+            "A_push_f0001_bamboo-fence_b01",
+            "A_push_f0048_bamboo-fence_b00",
+            "A_push_f0096_bamboo-fence_b00",
+            "A_push_f0144_bamboo-fence_b00",
+            "D_truck_f0001_bamboo-fence_b01",
+            "D_truck_f0048_bamboo-fence_b00",
+            "D_truck_f0096_bamboo-fence_b00",
+            "D_truck_f0144_bamboo-fence_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -2.7136814720557196,
+            0.7419535416130677,
+            -0.08312366960039455
+          ],
+          "maxCenterDeviationBU": 0.3047969420066413,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-1.60-candidate-02",
+          "promptLabel": "small stone bridge",
+          "sourceImages": 8,
+          "distinctViews": 8,
+          "memberObservationIds": [
+            "A_push_f0001_small-stone-bridge_b00",
+            "A_push_f0048_small-stone-bridge_b00",
+            "A_push_f0096_small-stone-bridge_b00",
+            "A_push_f0144_small-stone-bridge_b00",
+            "D_truck_f0001_small-stone-bridge_b00",
+            "D_truck_f0048_small-stone-bridge_b00",
+            "D_truck_f0096_small-stone-bridge_b00",
+            "D_truck_f0144_small-stone-bridge_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -1.9543459106413783,
+            -0.25780916593185743,
+            -0.6143481037531431
+          ],
+          "maxCenterDeviationBU": 0.08438969869786156,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-1.60-candidate-03",
+          "promptLabel": "stone lantern",
+          "sourceImages": 6,
+          "distinctViews": 6,
+          "memberObservationIds": [
+            "A_push_f0001_stone-lantern_b00",
+            "A_push_f0048_stone-lantern_b00",
+            "A_push_f0096_stone-lantern_b00",
+            "A_push_f0144_stone-lantern_b00",
+            "D_truck_f0048_stone-lantern_b00",
+            "D_truck_f0144_stone-lantern_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -2.2785128849009686,
+            0.8445293708201033,
+            -0.4111213026070133
+          ],
+          "maxCenterDeviationBU": 0.07108307102010407,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-1.60-candidate-04",
+          "promptLabel": "stone lantern",
+          "sourceImages": 8,
+          "distinctViews": 8,
+          "memberObservationIds": [
+            "A_push_f0001_stone-lantern_b01",
+            "A_push_f0048_stone-lantern_b01",
+            "A_push_f0096_stone-lantern_b01",
+            "A_push_f0144_stone-lantern_b02",
+            "D_truck_f0001_stone-lantern_b01",
+            "D_truck_f0048_stone-lantern_b01",
+            "D_truck_f0096_stone-lantern_b01",
+            "D_truck_f0144_stone-lantern_b01"
+          ],
+          "centroidMedianSourceBU": [
+            -2.018628297585157,
+            0.39458094315062253,
+            -0.4278424174461004
+          ],
+          "maxCenterDeviationBU": 0.07052419928442792,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-1.60-candidate-05",
+          "promptLabel": "traditional tiled roof",
+          "sourceImages": 6,
+          "distinctViews": 6,
+          "memberObservationIds": [
+            "A_push_f0001_traditional-tiled-roof_b00",
+            "A_push_f0048_traditional-tiled-roof_b00",
+            "D_truck_f0001_traditional-tiled-roof_b00",
+            "D_truck_f0048_traditional-tiled-roof_b00",
+            "D_truck_f0096_traditional-tiled-roof_b00",
+            "D_truck_f0144_traditional-tiled-roof_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -3.7415331855032417,
+            -1.4270807930085638,
+            0.5723881180282011
+          ],
+          "maxCenterDeviationBU": 0.16331114580245912,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-1.60-candidate-06",
+          "promptLabel": "traditional tiled roof",
+          "sourceImages": 1,
+          "distinctViews": 1,
+          "memberObservationIds": [
+            "A_push_f0096_traditional-tiled-roof_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -4.146909554885083,
+            -1.2057226761332098,
+            0.5290757043503044
+          ],
+          "maxCenterDeviationBU": 0.0,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-1.60-candidate-07",
+          "promptLabel": "stone lantern",
+          "sourceImages": 1,
+          "distinctViews": 1,
+          "memberObservationIds": [
+            "A_push_f0144_stone-lantern_b01"
+          ],
+          "centroidMedianSourceBU": [
+            -1.139885186791062,
+            1.9888696598935056,
+            -0.34138747110023154
+          ],
+          "maxCenterDeviationBU": 0.0,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-1.60-candidate-08",
+          "promptLabel": "traditional tiled roof",
+          "sourceImages": 1,
+          "distinctViews": 1,
+          "memberObservationIds": [
+            "A_push_f0144_traditional-tiled-roof_b01"
+          ],
+          "centroidMedianSourceBU": [
+            -2.233818617817089,
+            1.215689046037368,
+            0.18946864323886856
+          ],
+          "maxCenterDeviationBU": 0.0,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        },
+        {
+          "clusterId": "R2d-1.60-candidate-09",
+          "promptLabel": "stone lantern",
+          "sourceImages": 2,
+          "distinctViews": 2,
+          "memberObservationIds": [
+            "D_truck_f0001_stone-lantern_b00",
+            "D_truck_f0096_stone-lantern_b00"
+          ],
+          "centroidMedianSourceBU": [
+            -2.3678330588897634,
+            0.8759180660904393,
+            -0.3180796000278883
+          ],
+          "maxCenterDeviationBU": 0.03985405750770087,
+          "semanticStatus": "TEXT_PROMPT_ONLY_UNVERIFIED",
+          "maskStatus": "GRABCUT_UNVERIFIED",
+          "geometryStatus": "VISIBLE_GAUSSIAN_ONLY",
+          "collider": null,
+          "safeForNavigation": false
+        }
+      ]
+    }
+  ],
+  "runtimeSeconds": 0.279,
+  "semanticGroundTruth": null,
+  "independentInstanceGroundTruth": null,
+  "actualPixelMaskAccuracy": null,
+  "collidersCertified": 0,
+  "maskQualityCanContaminate3D": true,
+  "autoFullSemanticMapValidated": false,
+  "originalSourceFilesModified": false
+}

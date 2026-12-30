@@ -1,0 +1,75 @@
+{
+  "total": 6,
+  "unique": 6,
+  "successful": 3,
+  "unknown": 0,
+  "unsupported": 0,
+  "timeouts": 0,
+  "redirects": 0,
+  "remaps": 0,
+  "excludes": 1,
+  "errors": 2,
+  "cached": 0,
+  "success_map": {},
+  "error_map": {
+    "/tmp/war152-r1a-fx1VAC/fixture/source.md": [
+      {
+        "url": "file:///tmp/war152-r1a-fx1VAC/fixture/absent.md",
+        "status": {
+          "text": "File not found. Check if file exists and path is correct",
+          "details": "File not found. Check if file exists and path is correct"
+        },
+        "span": {
+          "line": 6,
+          "column": 1
+        },
+        "duration": {
+          "secs": 0,
+          "nanos": 13676
+        }
+      },
+      {
+        "url": "file:///tmp/war152-r1a-fx1VAC/fixture/target.md#not-a-section",
+        "status": {
+          "text": "Cannot find fragment",
+          "details": "Cannot find fragment"
+        },
+        "span": {
+          "line": 7,
+          "column": 1
+        },
+        "duration": {
+          "secs": 0,
+          "nanos": 100808
+        }
+      }
+    ]
+  },
+  "timeout_map": {},
+  "suggestion_map": {},
+  "redirect_map": {},
+  "excluded_map": {
+    "/tmp/war152-r1a-fx1VAC/fixture/source.md": [
+      {
+        "url": "https://example.com/not-checked",
+        "status": {
+          "text": "Excluded",
+          "details": "This is due to your 'exclude' values"
+        },
+        "span": {
+          "line": 8,
+          "column": 1
+        },
+        "duration": {
+          "secs": 0,
+          "nanos": 441
+        }
+      }
+    ]
+  },
+  "duration": {
+    "secs": 0,
+    "nanos": 1724410
+  },
+  "detailed_stats": false
+}

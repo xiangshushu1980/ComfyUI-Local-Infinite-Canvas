@@ -1,0 +1,10 @@
+{
+  "stage": "008-LC1-C-D",
+  "atUtc": "2026-11-19T09:45:49.565145+00:00",
+  "oldNodeCount": 61,
+  "plannedNodes": [
+    "war96-008-lc1-c-anchor-layout",
+    "war96-008-lc1-d-view-scaffold"
+  ],
+  "existingMarkdownSha": "f887460607c43d44becc497c6f90fb91e6812bb8fd0f333ffa4ccc7711e28782"
+}

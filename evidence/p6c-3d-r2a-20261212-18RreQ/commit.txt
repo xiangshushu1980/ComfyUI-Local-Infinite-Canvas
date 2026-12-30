@@ -1,0 +1,15 @@
+commit d7213856e2c629769d042c7d01cc6cd39e2137f4
+Author:     shushu <xiangshushu@hotmail.com>
+AuthorDate: Sat Dec 12 20:13:48 2026 +0800
+Commit:     shushu <xiangshushu@hotmail.com>
+CommitDate: Sat Dec 12 20:13:48 2026 +0800
+
+    fix(resource): reconcile CPU proof custody before confirming cancellation
+
+ .../src/models/fixtures/local-workflow-host.mts    |  19 ++--
+ packages/server/src/models/local-workflows.test.ts |  70 +++++++++++-
+ packages/server/src/models/local-workflows.ts      |  13 ++-
+ .../server/src/models/real-local-workflows.test.ts |  39 ++++++-
+ packages/server/src/models/real-local-workflows.ts | 120 +++++++++++++++------
+ packages/server/src/models/tasks.ts                |   4 +
+ 6 files changed, 217 insertions(+), 48 deletions(-)

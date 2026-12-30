@@ -1,0 +1,19 @@
+subject_definitions:
+<Subject 1> is the unoccupied photorealistic contemporary Studio 11 apartment seen in <Video 1>: white sofa and flower branches in the left foreground, large artwork and wall light on the left wall, a central wide opening into a dining nook with a rounded dark brown wooden dining table and upholstered dining chairs, sheer curtains, hanging lamps, and a potted plant.
+<Video 1> is the original Blender 5.3 native Gaussian Splatting render, one uninterrupted 5.875-second slow moving 24fps camera shot, 141 frames; this is the SOURCE VIDEO TO EDIT, not a new scene to invent. It defines all objects, their relative scale, perspective, positions, lighting cues and camera movement.
+
+summary:
+[video editing] The target video is an edited version of <Video 1>. Replace the brown wooden dining tabletop in Video 1 with white marble with soft gray veining. Retain the exact size, shape, position and supporting legs of the table, preserve all other original surfaces, furniture and camera motion.
+
+retention_analysis:
+<Subject 1> (throughout [Shot 1]): partially_preserved - Retain the same apartment geometry and all fixed landmarks, furnishings, occlusion relationships and composition, making only the explicit visual edit.
+<Video 1> ([Shot 1]): fully_preserved - Preserve the original continuous slow camera dolly, total duration, viewpoint progression, framing, geometry, object position and absence of actors. Use the source video's changing perspective rather than freezing on one still frame.
+
+detailed_description:
+[Shot 1] The same empty contemporary apartment is filmed in one uninterrupted moving shot with the same daylight and original camera motion. In the dining area visible through the wide central opening at the RIGHT of the frame, change ONLY the dark brown rounded walnut dining tabletop into a polished WHITE CALACATTA MARBLE tabletop with delicate neutral gray veining. Preserve the tabletop's exact size, rounded shape, height, position, and table legs. All upholstered dining chairs, white sofa at left foreground, wall painting, hanging lamps, potted plant, windows, curtains, wall panels and room openings remain in their original positions, scales, colors and materials. The edited marble surface stays visually consistent in perspective throughout the camera movement. No new objects or people.
+
+overall_soundscape:
+Subtle quiet modern apartment ambience; no voices.
+
+non_diegetic_music:
+N/A

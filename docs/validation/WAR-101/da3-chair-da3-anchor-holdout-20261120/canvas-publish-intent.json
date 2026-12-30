@@ -1,0 +1,12 @@
+{
+  "status": "BEFORE_WRITE",
+  "projectId": "coD6mFizSohl4Bl0sx_mm",
+  "nodesBefore": 37,
+  "connectionsBefore": 33,
+  "ids": [
+    "war101-20261120-s11-anchor-stability",
+    "war101-20261120-s11-conclusion"
+  ],
+  "imageSHA256": "9ce404207b093c7056dbe32355a495f65eb4b2dd8658400bde6db44422b3b79e",
+  "utc": "2026-11-20T13:22:19.692383+00:00"
+}

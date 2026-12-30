@@ -1,0 +1,2 @@
+89581cf5bf10b049c49c1fb69c0d8a9c24ffdaa8
+feat(resources): guard graphics compute with verified GPU service identity

@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "test": "15 actual Shot frames + page loaded",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "6 Beat navigation entries",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "4 Shot sections",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "First frame decodes",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "Sequential storyboard controls work",
+      "passed": true,
+      "observed": "Shot01 · 1 / 15 · f1 > Shot01 · 2 / 15 · f8"
+    },
+    {
+      "test": "Shot02 has four chronological real frames",
+      "passed": true,
+      "observed": "4"
+    },
+    {
+      "test": "Shot02 stills decode",
+      "passed": true,
+      "observed": "{'total': 4, 'ready': 4}"
+    },
+    {
+      "test": "Click frame opens full-size lightbox",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "Lightbox closes",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "Visual screenshot produced",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "Baseline comparison image 1 decodes after scroll",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "Baseline comparison image 2 decodes after scroll",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "Baseline comparison image 3 decodes after scroll",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "Baseline comparison image 4 decodes after scroll",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "Old-vs-new evidence images decode",
+      "passed": true,
+      "observed": "{'all': 4, 'loaded': 4}"
+    }
+  ],
+  "pageUrl": "http://127.0.0.1:3000/study/war42-four-shot-r2-v02/director-review.html",
+  "shots": 4,
+  "beatLabels": 6,
+  "frames": 15,
+  "browserScreenshot": "director-review-browser-shot02-b.png",
+  "screenshotSha256": "f1283c538b2191eb60a861873a1fd38f867bbeac6a37823fa47fa98f9c2fc210",
+  "canvasMutation": false,
+  "agentConnected": false,
+  "formalApproval": false
+}

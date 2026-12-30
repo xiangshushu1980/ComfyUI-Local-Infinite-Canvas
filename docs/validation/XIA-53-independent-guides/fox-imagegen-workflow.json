@@ -1,0 +1,101 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "krea2_turbo_fp8.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+      "type": "krea2",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "A clean cinematic FILM STORYBOARD CONTACT SHEET, 2 by 2 grid of FOUR equally sized photographic panels, each panel 16:9. Four consecutive instants of the SAME realistic small orange-red red fox, distinctive white chest, dark black feet, small notch in its left ear, at the SAME shallow mossy stream in a northern evergreen forest at sunrise. Coherent geography: water flows diagonally from back center toward foreground right, mossy springboard rock on near left bank and far shore on right. Consistent sunlight from upper right. Each scene is shot in a different camera angle while preserving the SAME fox, body proportions and creek landmarks. TOP LEFT: side view fox at the edge, approaching rock, still before leap. TOP RIGHT: low close view fox crouches, hind feet planted on mossy rock preparing to take off, body compressed. BOTTOM LEFT: mid wide side view fox fully airborne in one clean horizontal left-to-right jump OVER creek, whole four-legged body visible in air, no second fox. BOTTOM RIGHT: same fox now on far right bank, just landed with forepaws on mossy soil, preparing to look behind. Naturalistic wildlife documentary stills, photorealistic, coherent identity across four panels, same morning lighting and film color grading. Precisely aligned 2x2 grid with thin straight separators, absolutely no text, no labels, no typography, no watermark."
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "low quality, blurry, deformed, watermark, text, mosaic, low resolution"
+    }
+  },
+  "6": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1536,
+      "height": 896,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 53204,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "XIA-53/independent-fox-storyboard"
+    }
+  }
+}

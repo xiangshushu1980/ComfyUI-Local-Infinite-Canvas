@@ -1,0 +1,36 @@
+[
+  {
+    "name": "yard_cam_original",
+    "pos": [
+      2.0,
+      -2.0,
+      1.65
+    ],
+    "target": [
+      -3.0,
+      1.5,
+      0
+    ],
+    "lens": 28,
+    "render_sec": 1.074,
+    "output": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\blender53-gaussian-native-20261120\\yard_cam_original.png",
+    "bytes": 1150167
+  },
+  {
+    "name": "yard_cam_side",
+    "pos": [
+      2.5,
+      -2.8,
+      1.8
+    ],
+    "target": [
+      -3.0,
+      1.5,
+      0
+    ],
+    "lens": 26,
+    "render_sec": 0.457,
+    "output": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\blender53-gaussian-native-20261120\\yard_cam_side.png",
+    "bytes": 1105141
+  }
+]

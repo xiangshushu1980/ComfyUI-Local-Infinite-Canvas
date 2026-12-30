@@ -1,0 +1,133 @@
+{
+  "shotId": "WAR105_S2_SHOT01_YARD_PUSH",
+  "startUnix": 1795187995.1280553,
+  "version": "5.3.0",
+  "frames": 168,
+  "fps": 24,
+  "durationSeconds": 7.0,
+  "resolution": [
+    960,
+    540
+  ],
+  "cameraKeyframes": {
+    "1": [
+      2.05,
+      -2.05,
+      1.72
+    ],
+    "84": [
+      1.65,
+      -1.88,
+      1.68
+    ],
+    "168": [
+      1.25,
+      -1.73,
+      1.62
+    ]
+  },
+  "aimKeyframes": {
+    "1": [
+      -3.05,
+      1.45,
+      0.15
+    ],
+    "84": [
+      -2.95,
+      1.45,
+      0.11
+    ],
+    "168": [
+      -2.85,
+      1.45,
+      0.1
+    ]
+  },
+  "source": "I:\\BlenderAssets\\Incoming\\WAR105-gaussian-hybrid-yard-20261120\\WAR105_S0_projection_selected_proxy.blend",
+  "renderStatus": "PASS",
+  "referenceMeshesHidden": [
+    "PROXY_ESTIMATED_WALKWAY",
+    "ACTOR_Torso",
+    "ACTOR_Head",
+    "ACTOR_LLeg",
+    "ACTOR_RLeg",
+    "ACTOR_LArm",
+    "ACTOR_RArm"
+  ],
+  "gaussianCount": 1801850,
+  "interpolation": "Blender native default Bezier for layered action",
+  "trajPath": "\\\\wsl.localhost\\udev\\home\\sean\\projects\\canvas-lab\\docs\\validation\\WAR-105\\s2-camera-animation-20261120\\camera_trajectory.json",
+  "startCamera": {
+    "frame": 1,
+    "tSeconds": 0.0,
+    "xyz": [
+      2.05,
+      -2.05,
+      1.72
+    ],
+    "rotationQuaternionWXYZ": [
+      0.6984036,
+      0.54328048,
+      0.28607091,
+      0.36775288
+    ],
+    "lookAtXYZ": [
+      -3.05,
+      1.45,
+      0.15
+    ],
+    "lensMm": 28.0,
+    "sensorWidthMm": 36.0
+  },
+  "middleCamera": {
+    "frame": 85,
+    "tSeconds": 3.5,
+    "xyz": [
+      1.6428152,
+      -1.8771282,
+      1.6790998
+    ],
+    "rotationQuaternionWXYZ": [
+      0.7088955,
+      0.53932583,
+      0.27520955,
+      0.36173829
+    ],
+    "lookAtXYZ": [
+      -2.9482038,
+      1.45,
+      0.1096471
+    ],
+    "lensMm": 28.0,
+    "sensorWidthMm": 36.0
+  },
+  "endCamera": {
+    "frame": 168,
+    "tSeconds": 6.958333,
+    "xyz": [
+      1.25,
+      -1.73,
+      1.62
+    ],
+    "rotationQuaternionWXYZ": [
+      0.7187317,
+      0.53838748,
+      0.26376787,
+      0.3521224
+    ],
+    "lookAtXYZ": [
+      -2.8499999,
+      1.45,
+      0.1
+    ],
+    "lensMm": 28.0,
+    "sensorWidthMm": 36.0
+  },
+  "blendPath": "I:\\BlenderAssets\\Incoming\\WAR105-s2-camera-animation-20261120\\WAR105_S2_shot01_animated_camera.blend",
+  "blendBytes": 92312302,
+  "renderStartedUnix": 1795187995.2909486,
+  "renderEndedUnix": 1795188052.855871,
+  "renderFramesCount": 168,
+  "renderElapsedSec": 57.565,
+  "totalElapsedSec": 57.729
+}

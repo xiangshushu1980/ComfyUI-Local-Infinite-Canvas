@@ -1,0 +1,126 @@
+{
+  "prompt": [
+    1,
+    "2404476a-32db-4b47-95c9-737baddd503f",
+    {
+      "1": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "WAR-186/r2g/erp-padded.png"
+        }
+      },
+      "2": {
+        "class_type": "KandinskyImageSR2Loader",
+        "inputs": {
+          "model_name": "Kandinsky-ImageSR-2.0-INT8-ConvRot.safetensors",
+          "compute_dtype": "auto",
+          "fast_gelu_fusion": false,
+          "exact_mode": false
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "ae.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "KandinskyImageSR2Upscale",
+        "inputs": {
+          "model": [
+            "2",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "image": [
+            "1",
+            0
+          ],
+          "upscale_factor": "4",
+          "creativity": 3,
+          "overlap": 0.25,
+          "tile_batch_size": 2,
+          "one_step_t_override": "auto",
+          "vae_decode_mode": "fast_pixel_blend"
+        }
+      },
+      "11": {
+        "class_type": "SaveImage",
+        "inputs": {
+          "images": [
+            "4",
+            0
+          ],
+          "filename_prefix": "WAR-186/r2g/E4b"
+        }
+      }
+    },
+    {
+      "client_id": "84dea9aa-46e9-493e-8b13-3b1a024e4ec0",
+      "create_time": 1797085223115
+    },
+    [
+      "11"
+    ]
+  ],
+  "outputs": {
+    "11": {
+      "images": [
+        {
+          "filename": "E4b_00001_.png",
+          "subfolder": "WAR-186/r2g",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 9216,
+            "height": 4096
+          },
+          "id": "63c4e27b-f0f6-4683-a66e-2f66cde6e006"
+        }
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "2404476a-32db-4b47-95c9-737baddd503f",
+          "timestamp": 1797085223115
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2",
+            "3"
+          ],
+          "prompt_id": "2404476a-32db-4b47-95c9-737baddd503f",
+          "timestamp": 1797085223124
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "2404476a-32db-4b47-95c9-737baddd503f",
+          "timestamp": 1797085249732
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "11": {
+      "node_id": "11",
+      "display_node": "11",
+      "parent_node": null,
+      "real_node_id": "11"
+    }
+  }
+}

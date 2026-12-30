@@ -1,0 +1,13 @@
+# /home/sean/.config/systemd/user/canvas-lab-web.service
+[Unit]
+Description=Canvas Lab native Infinite Canvas (Web, Agent and local workflows)
+PartOf=canvas-lab.target
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/sean/projects/canvas-lab-worktrees/war-159-i4e-v1-20261204
+ExecStart=/bin/bash /home/sean/.config/canvas-lab/native/launch.sh
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30

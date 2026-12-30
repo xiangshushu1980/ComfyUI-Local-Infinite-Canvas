@@ -1,0 +1,22 @@
+subject_definitions:
+<Subject 1> is the orange fox, whose identity is defined by the close-up crop in <Picture 1>; <Picture 3> supplies its scale relative to the creek terrain and its initial position on the left bank.
+<Subject 2> is the sunrise evergreen forest creek setting defined by <Picture 2>; <Picture 3> supplies the creek geometry and left-to-right bank proportions.
+<Picture 3> is a spatial-planning reference for the target shot, establishing the fox's scale against the creek and the left-bank-to-right-bank layout; it is not a required first frame.
+
+summary:
+[reference generation] An 8-second continuous, naturalistic Ref2VA scene follows <Subject 1> walking from the mossy left near bank across the water exactly once to the far bank on the right within <Subject 2>. <Picture 1> defines fox identity, <Picture 2> defines the setting, and <Picture 3> guides scale and spatial layout without fixing the opening frame.
+
+retention_analysis:
+<Subject 1> (appears throughout [Shot 1]): fully_preserved - the fox's identity from <Picture 1> is retained, with its scale and left-bank starting position guided by <Picture 3>.
+<Subject 2> (appears throughout [Shot 1]): fully_preserved - the sunrise evergreen creek setting from <Picture 2> is retained, with creek geometry and bank proportions guided by <Picture 3>.
+<Picture 3> ([Shot 1] spatial-planning anchor): fully_preserved - its fox-to-terrain scale, creek geometry, and left-to-right layout guide the composition without requiring the target video to begin on the reference frame.
+
+detailed_description:
+A naturalistic wildlife-film style uses soft sunrise light, realistic animal motion, and a steady, readable view of the creek and both banks.
+[Shot 1] A single continuous wide view establishes <Subject 2>, a shallow forest stream running between a mossy near bank on the left and a far bank on the right beneath evergreen trees at sunrise. The composition follows the creek geometry, bank proportions, and fox-to-terrain scale guided by <Picture 3>; it does not reproduce that still as a required first frame. <Subject 1>, the same orange fox whose identity is defined by <Picture 1>, is visible on the left near bank. Keep the fox's orange coat, white chest, and black legs consistent and clearly readable at this scale. The fox begins fully on the mossy left bank, facing right toward the opposite bank. It walks forward and enters the shallow water, its paws making small ripples and slight splashes. The camera tracks gently to the right at a measured pace, maintaining a wide enough view to keep the fox, the intervening creek, and the destination bank spatially connected. The creek remains a continuous obstacle between the banks; the fox's movement is physically continuous and remains screen-left to screen-right. The fox wades through the water in one uninterrupted crossing, stepping carefully over the creek bed. It does not jump, cross a second time, teleport, reverse direction, or return to the left bank. As it reaches the right side, its front paws climb onto the far bank, followed by its hind paws. The fox completes the single crossing and comes to a stable stop fully on the right far bank, facing generally right. Hold the final visible state long enough to show the fox stationary and safely clear of the water. The shot ends with the fox still on the right bank; no further crossing action begins. No dialogue or vocalization is added.
+
+overall_soundscape:
+Soft evergreen-forest morning ambience continues throughout, with gentle creek water, subtle paw splashes during the crossing, and quiet paw contact with moss at the banks.
+
+non_diegetic_music:
+N/A

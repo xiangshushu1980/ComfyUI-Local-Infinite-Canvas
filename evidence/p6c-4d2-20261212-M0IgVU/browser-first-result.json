@@ -1,0 +1,10 @@
+{
+  "checks": [],
+  "pageErrors": [
+    "Cannot read properties of undefined (reading 'projects')"
+  ],
+  "requests": [],
+  "blocked": [],
+  "result": "FAIL",
+  "error": "locator.waitFor: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByRole('combobox', { name: '专业主会话模型' }) to be visible\n\n    at /home/sean/projects/canvas-lab-worktrees/war-169-p6-c4-20261212/packages/workbench/.c4d2-fixture-FwgUSC/run.mjs:50:15"
+}

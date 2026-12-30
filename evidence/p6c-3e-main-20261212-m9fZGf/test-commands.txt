@@ -1,0 +1,7 @@
+git branch backup/war-169-pre-c3-20261212 75300398d02c1ee1dfb4eace9eca22d85a8bd9d5
+git merge --ff-only d7213856e2c629769d042c7d01cc6cd39e2137f4
+git diff --exit-code d7213856e2c629769d042c7d01cc6cd39e2137f4 HEAD
+scripts/strata-caller/build-gate.sh <main> d7213856e2c629769d042c7d01cc6cd39e2137f4 <package-main>
+diff -r <R2a/package-a> <package-main>
+env -i PATH HOME TMPDIR XDG_CONFIG_HOME XDG_CACHE_HOME XDG_DATA_HOME XDG_STATE_HOME NODE_ENV=test LANG=C.UTF-8 timeout 120 node --import tsx --test --test-concurrency=2 packages/server/src/models/{hive-memory-admission,local-workflows,real-local-workflows,local-workflow-progress,local-workflow-status}.test.ts
+Private test HOME/TMPDIR/XDG directories, no real GPU/production endpoint.

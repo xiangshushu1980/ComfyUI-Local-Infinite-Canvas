@@ -1,0 +1,27 @@
+ comfyui-gateway/src/gpu-admission.d.ts             |   8 +
+ comfyui-gateway/src/gpu-admission.js               | 103 +++++
+ comfyui-gateway/src/hive-execution-gate.js         |   8 +
+ comfyui-gateway/src/hive-service-provider.js       |  14 +-
+ comfyui-gateway/src/local-workflow-runtime.d.ts    |   3 +-
+ comfyui-gateway/test/gpu-admission.test.js         |  89 +++++
+ comfyui-gateway/test/hive-execution-gate.test.js   |  22 ++
+ comfyui-gateway/test/hive-service-provider.test.js |  26 +-
+ packages/server/src/models/real-local-workflows.ts |   9 +-
+ .../server/src/models/strata-drain-barrier.test.ts |  40 ++
+ packages/server/src/models/strata-drain-barrier.ts |  41 ++
+ .../src/models/strata-lease-protocol.test.ts       | 342 +++++++++++++++++
+ .../server/src/models/strata-lease-protocol.ts     | 423 +++++++++++++++++++++
+ .../server/src/models/strata-lifecycle.test.ts     | 268 +++++++++++++
+ packages/server/src/models/strata-lifecycle.ts     | 267 +++++++++++++
+ packages/server/src/models/strata-real-io.test.ts  | 190 +++++++++
+ packages/server/src/models/strata-real-io.ts       | 124 ++++++
+ .../server/src/models/strata-runtime-contract.ts   | 153 ++++++++
+ packages/server/src/models/tela-lifecycle.test.ts  |  30 +-
+ packages/server/src/models/tela-lifecycle.ts       |  72 ++--
+ scripts/strata-before-load.mjs                     |  45 +++
+ scripts/strata-caller/README.md                    |  62 +++
+ scripts/strata-caller/build-gate.sh                |  36 ++
+ scripts/strata-caller/controller.mjs               |  61 +++
+ scripts/strata-caller/controller.test.mjs          |  28 ++
+ scripts/strata-caller/server.mjs                   | 141 +++++++
+ 26 files changed, 2571 insertions(+), 34 deletions(-)

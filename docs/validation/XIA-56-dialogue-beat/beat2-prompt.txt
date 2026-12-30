@@ -1,0 +1,23 @@
+subject_definitions:
+<Subject 1> is Female A, whose identity and appearance are defined by <Picture 1>: short dark curly hair, a green cardigan, and a mauve top.
+<Subject 2> is Male B, whose identity and appearance are defined by <Picture 2>: cropped dark hair, a navy shirt-jacket, and a white T-shirt.
+<Subject 3> is the café setting defined by <Picture 3>, including the round table, daylight window background, and the seated left-right arrangement with Female A on the left and Male B on the right. The white mug is near Female A.
+
+summary:
+[reference generation] An 8-second, single-scene café exchange between <Subject 1> (S1) and <Subject 2> (S2) in <Subject 3>. Two broad dramatic beats carry the question and hesitation, then B’s answer and A’s reaction, while preserving the reference identities and geography.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1], [Shot 2]): fully_preserved - Female A’s identity, short dark curly hair, green cardigan, and mauve top are retained.
+<Subject 2> (appears in [Shot 1], [Shot 2]): fully_preserved - Male B’s identity, cropped dark hair, navy shirt-jacket, and white T-shirt are retained.
+<Subject 3> (appears throughout): fully_preserved - the café setting, round table, daylight window, left-right seating arrangement, and mug near Female A are retained.
+
+detailed_description:
+The target video is a naturalistic, restrained café conversation in soft daylight, with realistic performances and continuous dialogue. Maintain the same café, wardrobe, identities, left-right seating, stable eyelines across the table, and white mug near Female A for the full eight seconds.
+[Shot 1] A medium two-shot frames <Subject 3> and the round table. Female A, <Subject 1> (S1), is seated on the LEFT in her green cardigan and mauve top; Male B, <Subject 2> (S2), is seated on the RIGHT in his navy shirt-jacket and white T-shirt. The white mug sits near A, and the daylight window stays behind them. A asks B directly, <d>[Chinese] 你昨晚为什么没来？</d> B briefly hesitates before responding, leaving a small natural pause in the same shared space. Preserve both sides of their eyeline and the conversational tension without adding gestures that alter their positions.
+[Shot 2] At 00:03.600, cut to a balanced over-the-table two-shot that still keeps A on the LEFT and B on the RIGHT, with the mug remaining beside A and the daylight window recognizable in the background. B answers in a hesitant, quiet voice, <d>[Chinese] 我来了。我在外面站了很久，但没敢进去。</d> His voice remains clearly associated with the man on the right. A listens without interrupting; after the answer, her gaze and expression shift subtly in reaction. Hold their shared space through the final moment, with no location change and no additional speech.
+
+overall_soundscape:
+Soft café room tone and very faint distant activity continue evenly. Dialogue is foregrounded; allow only quiet incidental clothing or table sounds, with no extra voices.
+
+non_diegetic_music:
+N/A

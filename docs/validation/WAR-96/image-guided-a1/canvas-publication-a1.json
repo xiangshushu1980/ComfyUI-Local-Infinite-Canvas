@@ -1,0 +1,23 @@
+{
+  "afterNodes": 26,
+  "beforeNodes": 23,
+  "browserPixelsIndependentlyVerified": false,
+  "canvasGetStateCompactsImageContent": true,
+  "comparisonSha256": "5410682c8dd9c36d3d09800c6630f36c404da31f24e177f4e94a4fe098bcc9f6",
+  "imageNodeId": "war96-a1-review-20261118-concept",
+  "imageSourceSha256": "ee02e80157f45940b6825a2c1ce89b3a13981095bc13ac9a47cf943e888846ca",
+  "jpegPreviewSha256": "8cea4ea9aab13de060b8b4815c6759aa36d23bea3ba79bcf83bcf28af4810562",
+  "observationNodeId": "war96-a1-review-20261118-observations",
+  "originalConnectionsPreserved": true,
+  "originalNodesPreserved": true,
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "reviewNodeId": "war96-a1-review-20261118-review",
+  "scope": "one true Qwen image + two explanatory text nodes, no production node mutation",
+  "status": "A1_PUBLISHED_IMAGE_AND_TEXT_NATIVE_NOT_ACCEPTED",
+  "viewport": {
+    "k": 0.55,
+    "x": -2470,
+    "y": 0
+  },
+  "visionSha256": "ad2a11835d42f7b3231e8032485e87a56ef7c14c637b6507e1ed0de22d1810eb"
+}

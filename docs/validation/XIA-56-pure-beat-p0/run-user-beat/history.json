@@ -1,0 +1,277 @@
+{
+  "prompt": [
+    0,
+    "a9c412a4-ecd6-4081-8d64-b84a37d02999",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "type": "minimax",
+          "device": "default"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "5": {
+        "class_type": "MiniMaxH3ReferenceToVideo",
+        "inputs": {
+          "clip": [
+            "2",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "audio_vae": [
+            "4",
+            0
+          ],
+          "prompt": "subject_definitions:\n<Subject 1> is the woman in <Picture 1>; retain her recognizable appearance and clothing.\n<Subject 2> is the man in <Picture 2>; retain his recognizable appearance and clothing.\n<Subject 3> is the house interior in <Picture 3>; retain its recognizable architecture, furnishings, and lighting.\n\nsummary:\n[reference generation] A 10-second suspense scene with <Subject 1> and <Subject 2> in <Subject 3>. Knocking draws the woman to the door; she opens it to find nobody outside, closes it, turns back, and suddenly finds the smiling man behind her. His smile fades and she reacts in terror.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1], [Shot 2], [Shot 3], [Shot 4]): fully_preserved - Preserve the woman's identity, appearance, and clothing while adapting her actions and expressions to the scene.\n<Subject 2> (appears in [Shot 4]): fully_preserved - Preserve the man's identity, appearance, and clothing as he suddenly appears behind the woman.\n<Subject 3> (appears in [Shot 1], [Shot 2], [Shot 3], [Shot 4]): fully_preserved - Use the referenced house interior as the continuous setting.\n\ndetailed_description:\nA grounded suspense scene with natural movement and restrained, progressively unsettling sound. Keep the house interior visually consistent with <Subject 3> throughout the 10-second sequence.\n[Shot 1] In a medium view inside <Subject 3>, <Subject 1>, the woman from <Picture 1>, hears a knock at the door. She lifts her head and looks toward it. Several more distinct knocks sound from the door while she keeps her attention fixed on it. The camera holds steady long enough to register her reaction.\n[Shot 2] At 00:02.200, the view follows <Subject 1> as she walks to the door in the same interior. She reaches for the handle and carefully opens the door. The handle moves with a soft click, followed by the quiet sound of the door opening.\n[Shot 3] At 00:04.500, frame the open doorway and the space immediately outside clearly: no one is there. <Subject 1> looks out, then her face tightens with confusion as she realizes the exterior is empty. She closes the door; the latch clicks shut. She turns back toward the room.\n[Shot 4] At 00:07.000, as her turn reveals the room behind her, <Subject 2>, the man from <Picture 2>, is suddenly standing behind her with a smile. Hold both in view so his unexpected presence and her reaction are legible. His smile slowly fades, leaving his face still and unsettling. <Subject 1> sees him; her eyes widen and her expression shifts to fear. Hold on her frightened face through 00:10.000.\n\noverall_soundscape:\nQuiet indoor room tone under the knocks, footsteps, handle, door, and latch. The ambience becomes conspicuously still after the door closes. No dialogue.\n\nnon_diegetic_music:\nA very low sustained ominous tone emerges as the woman turns back, subtly intensifies when the man appears, and holds through the end.\n",
+          "width": 1024,
+          "height": 576,
+          "length": 243,
+          "ref_image_size": "match",
+          "ref_images.ref_image_0": [
+            "16",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "17",
+            0
+          ],
+          "ref_images.ref_image_2": [
+            "18",
+            0
+          ]
+        }
+      },
+      "6": {
+        "class_type": "LoraLoaderModelOnly",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "lora_name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+          "strength_model": 1.0
+        }
+      },
+      "7": {
+        "class_type": "BasicGuider",
+        "inputs": {
+          "model": [
+            "6",
+            0
+          ],
+          "conditioning": [
+            "5",
+            0
+          ]
+        }
+      },
+      "8": {
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 34001
+        }
+      },
+      "9": {
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "res_multistep"
+        }
+      },
+      "10": {
+        "class_type": "BasicScheduler",
+        "inputs": {
+          "model": [
+            "6",
+            0
+          ],
+          "scheduler": "simple",
+          "steps": 8,
+          "denoise": 1.0
+        }
+      },
+      "11": {
+        "class_type": "SamplerCustomAdvanced",
+        "inputs": {
+          "noise": [
+            "8",
+            0
+          ],
+          "guider": [
+            "7",
+            0
+          ],
+          "sampler": [
+            "9",
+            0
+          ],
+          "sigmas": [
+            "10",
+            0
+          ],
+          "latent_image": [
+            "5",
+            1
+          ]
+        }
+      },
+      "12": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "11",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "13": {
+        "class_type": "VAEDecodeAudio",
+        "inputs": {
+          "samples": [
+            "11",
+            0
+          ],
+          "vae": [
+            "4",
+            0
+          ]
+        }
+      },
+      "14": {
+        "class_type": "CreateVideo",
+        "inputs": {
+          "images": [
+            "12",
+            0
+          ],
+          "audio": [
+            "13",
+            0
+          ],
+          "fps": 24.0
+        }
+      },
+      "15": {
+        "class_type": "SaveVideo",
+        "inputs": {
+          "video": [
+            "14",
+            0
+          ],
+          "filename_prefix": "XIA-56/user-beat-s34001-8step",
+          "format": "auto"
+        }
+      },
+      "16": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "XIA56_ref1_woman.png"
+        }
+      },
+      "17": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "XIA56_ref2_man.png"
+        }
+      },
+      "18": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "XIA56_user_room_1ac01a5f.png"
+        }
+      }
+    },
+    {
+      "client_id": "6cffe709-2773-4ba5-bb29-2af2952139ac",
+      "create_time": 1794028737691
+    },
+    [
+      "15"
+    ]
+  ],
+  "outputs": {
+    "15": {
+      "images": [
+        {
+          "filename": "user-beat-s34001-8step_00001_.mp4",
+          "subfolder": "XIA-56",
+          "type": "output",
+          "metadata": {
+            "kind": "video",
+            "width": 1024,
+            "height": 576,
+            "duration": 10.125,
+            "fps": 24.0,
+            "frame_count": 243
+          },
+          "id": "db14d54d-787f-4e3f-97dd-1005d55273d9"
+        }
+      ],
+      "animated": [
+        true
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "a9c412a4-ecd6-4081-8d64-b84a37d02999",
+          "timestamp": 1794028737692
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [],
+          "prompt_id": "a9c412a4-ecd6-4081-8d64-b84a37d02999",
+          "timestamp": 1794028737713
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "a9c412a4-ecd6-4081-8d64-b84a37d02999",
+          "timestamp": 1794028942617
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "15": {
+      "node_id": "15",
+      "display_node": "15",
+      "parent_node": null,
+      "real_node_id": "15"
+    }
+  }
+}

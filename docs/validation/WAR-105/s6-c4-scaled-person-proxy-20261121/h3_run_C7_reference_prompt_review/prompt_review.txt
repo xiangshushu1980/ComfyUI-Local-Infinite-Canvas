@@ -1,0 +1,23 @@
+subject_definitions:
+<Subject 1> is the woman in <Picture 1>, with short curly dark hair and a green cardigan. Her movement and location correspond to the leading grey full-height human proxy in <Video 1>.
+<Subject 2> is the man in <Picture 2>, with short dark hair and a navy jacket. His movement and location correspond to the following grey full-height human proxy in <Video 1>.
+<Video 1> shows one continuous camera shot of a garden courtyard, with a leading human proxy and a following human proxy moving along its stone path. It provides the scene, camera viewpoint and movement, changing composition, positions, relative scale, directions and timing of both proxies.
+
+summary:
+[reference generation] Generate one continuous naturalistic live-action scene based on <Video 1>: the woman from <Picture 1> walks where the leading proxy walks, and the man from <Picture 2> follows where the trailing proxy walks. The camera observes the same courtyard activity and progression as the reference video.
+
+retention_analysis:
+<Subject 1>: Use facial appearance, hairstyle and green cardigan from <Picture 1>. Use the leading proxy in <Video 1> for the woman's screen position, approximate apparent height, heading, walking route and timing.
+<Subject 2>: Use facial appearance, hairstyle and navy clothing from <Picture 2>. Use the following proxy in <Video 1> for the man's screen position, approximate apparent height, heading, walking route and timing.
+<Video 1> environment: Retain the visible courtyard layout, stone path, bamboo fence, bridge, garden plants and their spatial arrangement as scene references.
+<Video 1> cinematography: Retain the reference shot's opening viewpoint, perspective, camera progression, relative subject positions and ending framing as the intended cinematography.
+<Video 1> movement: The proxy figures provide blocking and scale; generate natural human body movement, alternating steps and arm motion.
+
+detailed_description:
+[Shot 1] A single uninterrupted approximately 5.9-second shot in the courtyard of <Video 1>. Begin from the elevated garden camera view shown at the start of the reference. Follow the camera's evolving perspective and composition through the reference video, keeping the same garden landmarks and the two walkers in their corresponding image positions. The green-cardigan woman is the front walker identified by the leading grey proxy; the navy-jacket man is the rear walker identified by the following grey proxy. Their feet move along the existing garden path, with the same front-back arrangement, relative scale against the surroundings, direction and pace suggested by the moving proxies. Both walk naturally with relaxed movement. Conclude using the camera viewpoint and garden/character composition near the end of <Video 1>.
+
+overall_soundscape:
+Quiet outdoor garden ambience and natural footsteps.
+
+non_diegetic_music:
+N/A

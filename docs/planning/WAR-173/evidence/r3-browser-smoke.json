@@ -1,0 +1,9 @@
+{
+  "case": "rainy-bar-comparison",
+  "filled": true,
+  "referenceCheck": "H3 引用检查 · 已连接 1 / 9\n<Picture 1>\n已连接 · 请核对内容\n<image 1>: Chris character reference\n实际输入：参考角色.png\n<Picture 2>\n缺少参考图\n<image 2>: location\n\n非本地标准引用：<image 2>、<image 1>。请明确对应图片编号并改为 Picture 标签。\n\n连接参考图\n\n编号按实际生成输入顺序；图片内容是否符合文字用途须人工确认。",
+  "sourceVideoLinks": 16,
+  "isolatedProject": true,
+  "interceptedWrites": 1,
+  "pageErrors": []
+}

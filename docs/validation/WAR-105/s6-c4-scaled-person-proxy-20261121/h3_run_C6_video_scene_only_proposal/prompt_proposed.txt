@@ -1,0 +1,16 @@
+subject_definitions:
+<Subject 1> The woman in <Picture 1>, wearing a green cardigan, is 1.62 meters tall.
+<Subject 2> The man in <Picture 2>, wearing a blue jacket, is 1.76 meters tall.
+<Video 1> The visual reference for the courtyard environment and the unfolding shot: the stone path, garden layout, the two moving person proxies, their relative size and positions, and the camera viewpoint and movement.
+
+summary:
+A continuous photorealistic shot of the woman and man walking naturally through the courtyard shown in Video 1. The woman walks ahead and the man follows.
+
+shot_guidance:
+[Shot 1] A single uninterrupted rear tracking shot, following the camera movement and framing demonstrated by Video 1. Start from the same viewpoint and relative person placement as the opening of Video 1. As the camera moves forward, use the reference video's changing composition, perspective, visible garden features and subjects' on-screen positions to guide the shot. Preserve the woman-leading, man-following arrangement, the approximate size of each person relative to the path and garden, and their direction of progress. Finish with a viewpoint and relative framing corresponding to the final part of Video 1. The characters walk smoothly and naturally along the existing stone path, with relaxed footsteps and arm swing.
+
+reference_guidance:
+Use Pictures 1 and 2 for each person's appearance and clothing. Use Video 1 as the sole visual reference for the garden, spatial blocking, scene scale and camera progression; the abstract proxies indicate positions and orientation, while H3 completes realistic human movement and appearance.
+
+overall_soundscape:
+Soft garden ambience and light footsteps.

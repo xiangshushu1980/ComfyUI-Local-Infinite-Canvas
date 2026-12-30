@@ -1,0 +1,68 @@
+{
+  "prompt": "结合 @CP-2@1 与 @CP-3@1，形成新候选 D，保留原候选。",
+  "runId": "27c91369-075b-4fcd-b202-5edd88ba9c20",
+  "status": "completed",
+  "usage": {
+    "inputTokens": 50714,
+    "outputTokens": 749,
+    "totalTokens": 51463,
+    "cacheReadTokens": 9344
+  },
+  "elapsedMs": 22174,
+  "items": [
+    {
+      "id": "b3ffdfbe-6d5f-4386-8760-5e39b39690cf",
+      "role": "assistant",
+      "text": "新候选 **D：日常留位与迟疑微笑** 已保存为 **CP-4@1**。原候选 **CP-2@1** 和 **CP-3@1** 均保留。\n\nD 结合了两者的做法：窗边留有一个空位，林雨进门后先停顿、收好信，再露出微笑；不揭示窗边是谁，也不暗示陈默知道约定。空位与轻触椅背都是改编新增的视觉细节，方案中将其处理为林雨的动作，而非原文已确立的共同习惯。",
+      "managedRunId": "27c91369-075b-4fcd-b202-5edd88ba9c20",
+      "usage": {
+        "inputTokens": 50714,
+        "outputTokens": 749,
+        "cacheReadTokens": 9344
+      }
+    }
+  ],
+  "snapshot": {
+    "latest": "N@6",
+    "entries": [
+      {
+        "ref": "S@1",
+        "kind": "source"
+      },
+      {
+        "ref": "N@5",
+        "kind": "script"
+      },
+      {
+        "ref": "N@6",
+        "kind": "script"
+      },
+      {
+        "ref": "CP-1@1",
+        "title": "SC4情感方案A｜以动作承接旧约",
+        "kind": "document"
+      },
+      {
+        "ref": "CP-2@1",
+        "title": "SC4情感方案B｜用日常习惯留下缺席",
+        "kind": "document"
+      },
+      {
+        "ref": "CP-3@1",
+        "title": "SC4情感方案C｜让微笑带一点迟疑",
+        "kind": "document"
+      },
+      {
+        "ref": "CP-4@1",
+        "title": "SC4情感方案D｜日常留位与迟疑微笑",
+        "kind": "document"
+      },
+      {
+        "ref": "WK-1@1",
+        "title": "SC4情感方案比较",
+        "kind": "document"
+      }
+    ],
+    "decisions": []
+  }
+}

@@ -1,0 +1,26 @@
+commit 9d8158646ee05d15a839e67b50d2a84884f56eeb
+Author:     shushu <xiangshushu@hotmail.com>
+AuthorDate: Sat Dec 12 19:19:37 2026 +0800
+Commit:     shushu <xiangshushu@hotmail.com>
+CommitDate: Sat Dec 12 19:19:37 2026 +0800
+
+    fix(resource): enforce memory permit freshness at compute dispatch
+
+ comfyui-gateway/src/comfy-client.js                | 10 +++--
+ comfyui-gateway/src/hive-execution-gate.js         | 13 +++++--
+ comfyui-gateway/src/local-workflow-runtime.d.ts    |  2 +-
+ comfyui-gateway/test/hive-execution-gate.test.js   | 43 ++++++++++++++++++++--
+ comfyui-gateway/test/preview-hub.test.js           |  1 +
+ .../src/models/hive-memory-admission.test.ts       | 20 ++++++++++
+ .../server/src/models/hive-memory-admission.ts     | 29 ++++++++++++---
+ packages/server/src/models/local-workflows.ts      |  2 +-
+ .../server/src/models/strata-lifecycle.test.ts     | 20 +++++++++-
+ packages/server/src/models/strata-lifecycle.ts     | 13 ++++---
+ packages/server/src/models/strata-real-io.test.ts  |  7 ++++
+ packages/server/src/models/strata-real-io.ts       |  4 +-
+ packages/server/src/models/tela-lifecycle.test.ts  | 30 +++++++++++++--
+ packages/server/src/models/tela-lifecycle.ts       | 30 ++++++++-------
+ packages/server/src/models/tela-protocol.test.ts   | 19 ++++++++++
+ packages/server/src/models/tela-protocol.ts        | 10 +++--
+ scripts/strata-caller/server.mjs                   | 19 ----------
+ 17 files changed, 206 insertions(+), 66 deletions(-)

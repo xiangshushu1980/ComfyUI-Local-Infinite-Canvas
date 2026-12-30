@@ -1,0 +1,13 @@
+{
+  "url": "http://canvas.localhost/canvas/war170-e1-last-letter",
+  "type": "multi-format-renderer:document",
+  "contentPreserved": true,
+  "positionPreserved": true,
+  "models": [
+    "选择模型",
+    "gpt-6.1-terra",
+    "gpt-6-luna"
+  ],
+  "ownerRequired": true,
+  "realCoordinatorSubmitted": false
+}

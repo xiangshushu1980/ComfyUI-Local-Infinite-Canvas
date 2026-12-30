@@ -1,0 +1,267 @@
+{
+  "kind": "war96_x1_image_guided_2d_to_box_reference",
+  "version": 1,
+  "status": "experimental_agent_inferred_not_metric_reconstruction",
+  "source_image": "../image-guided-a1/execution_01/output-00.png",
+  "source_image_sha256": "ee02e80157f45940b6825a2c1ce89b3a13981095bc13ac9a47cf943e888846ca",
+  "blind_observations": "../image-guided-a1/vision-only-observations.json",
+  "blind_observations_sha256": "ad2a11835d42f7b3231e8032485e87a56ef7c14c637b6507e1ed0de22d1810eb",
+  "image_dimensions": [
+    1024,
+    576
+  ],
+  "camera": "single perspective looking at desk/back wall; estimated; intrinsics/extrinsics unknown",
+  "coordinate_contract": {
+    "image_stage": "X=screen-right-inspired, Y=away-from-viewer, Z=up; world cardinal directions UNKNOWN",
+    "fusion_stage": "User-frozen script establishes NORTH=back, EAST=right; this is *script overlay*, not recovered from pixels",
+    "room_estimate_m": [
+      5,
+      4,
+      2.8
+    ],
+    "scale_anchor": "common office door height 2.05m (assumed, not measured)",
+    "source_class": "manual screen-space ROIs + independent VLM observation + explicit heuristics, no depth model yet"
+  },
+  "observed_rois_px": [
+    {
+      "id": "table",
+      "box": [
+        237,
+        321,
+        627,
+        541
+      ],
+      "center": [
+        432,
+        431
+      ],
+      "confidence": "high",
+      "role": "core",
+      "source": "visible perspective tabletop/legs"
+    },
+    {
+      "id": "door",
+      "box": [
+        650,
+        96,
+        771,
+        443
+      ],
+      "center": [
+        710,
+        269
+      ],
+      "confidence": "high",
+      "role": "core",
+      "source": "visible rear-wall opening"
+    },
+    {
+      "id": "chair",
+      "box": [
+        392,
+        360,
+        543,
+        536
+      ],
+      "center": [
+        467,
+        448
+      ],
+      "confidence": "high",
+      "role": "optional",
+      "source": "visible chair"
+    },
+    {
+      "id": "cabinet",
+      "box": [
+        0,
+        384,
+        157,
+        575
+      ],
+      "center": [
+        78,
+        480
+      ],
+      "confidence": "high",
+      "role": "optional",
+      "source": "partly cropped furniture"
+    },
+    {
+      "id": "shelf",
+      "box": [
+        0,
+        200,
+        92,
+        388
+      ],
+      "center": [
+        46,
+        294
+      ],
+      "confidence": "medium",
+      "role": "optional",
+      "source": "partly cropped shelving"
+    },
+    {
+      "id": "documents",
+      "box": [
+        282,
+        327,
+        412,
+        353
+      ],
+      "center": [
+        346,
+        340
+      ],
+      "confidence": "high",
+      "role": "core",
+      "source": "visible paper on tabletop"
+    },
+    {
+      "id": "blue_folder",
+      "box": [
+        423,
+        326,
+        498,
+        345
+      ],
+      "center": [
+        460,
+        335
+      ],
+      "confidence": "medium",
+      "role": "core",
+      "source": "flat blue rectangle"
+    },
+    {
+      "id": "key_K",
+      "box": null,
+      "center": null,
+      "confidence": "unobserved",
+      "role": "core",
+      "source": "not identifiable in A1; omit from image-only geometry"
+    }
+  ],
+  "image_guess_proxies": {
+    "table": {
+      "center_xyz_m": [
+        -0.48,
+        1.35,
+        0
+      ],
+      "size_xyz_m": [
+        2.1,
+        0.76,
+        0.75
+      ],
+      "basis": "door/table scale ratio + visible footprint, guessed"
+    },
+    "chair": {
+      "center_xyz_m": [
+        -0.28,
+        0.28,
+        0
+      ],
+      "size_xyz_m": [
+        0.58,
+        0.56,
+        0.85
+      ],
+      "basis": "chair in front of table, visual"
+    },
+    "cabinet": {
+      "center_xyz_m": [
+        -2.07,
+        -0.1,
+        0
+      ],
+      "size_xyz_m": [
+        0.78,
+        0.54,
+        0.83
+      ],
+      "basis": "left cropped floor cabinet, speculative"
+    },
+    "shelf": {
+      "center_xyz_m": [
+        -2.06,
+        1.2,
+        0
+      ],
+      "size_xyz_m": [
+        0.58,
+        0.35,
+        1.62
+      ],
+      "basis": "left side partially occluded shelf, speculative"
+    },
+    "documents": {
+      "support": "table",
+      "offset_local_xyz_m": [
+        -0.57,
+        -0.04,
+        0.75
+      ],
+      "size_xyz_m": [
+        0.46,
+        0.28,
+        0.035
+      ],
+      "basis": "white paper visible"
+    },
+    "blue_folder": {
+      "support": "table",
+      "offset_local_xyz_m": [
+        0.34,
+        0.03,
+        0.75
+      ],
+      "size_xyz_m": [
+        0.4,
+        0.29,
+        0.025
+      ],
+      "basis": "blue flat rectangle"
+    },
+    "door": {
+      "wall": "same_back_wall_as_table",
+      "center_axis_m": 1.67,
+      "width_m": 0.9,
+      "height_m": 2.05,
+      "basis": "blind visual observer said same rear wall; METRIC GUESSED"
+    },
+    "key_K": {
+      "status": "not_created_from_unobserved_image",
+      "required_in_fusion_stage": true
+    }
+  },
+  "fusion_only_constraints": {
+    "north_table": {
+      "basis": "WAR-65 D-assisted frozen user constraint",
+      "position_rule": "long table against north wall"
+    },
+    "east_door": {
+      "basis": "WAR-65 D-assisted frozen user constraint",
+      "position_rule": "door on EAST/right wall, not rear wall"
+    },
+    "key_K": {
+      "basis": "WAR-65 D-assisted frozen user constraint",
+      "position_rule": "only key K; fixed on table near blue folder, position guessed",
+      "size_xyz_m": [
+        0.15,
+        0.06,
+        0.015
+      ]
+    },
+    "no_people": true
+  },
+  "limitations": [
+    "Manual ROIs are coarse and not semantic pixel masks",
+    "Two inferred box scenes have coherent intrinsic geometry but do not prove monocular reconstruction",
+    "DA3 live depth/2.5D is independently blocked by limited GPU headroom at prior preflight",
+    "Arbitrary camera depth renders are exact for *these proxies* only, not hidden original photo geometry",
+    "Do not call this image-to-3D model output or a ready asset layout"
+  ]
+}

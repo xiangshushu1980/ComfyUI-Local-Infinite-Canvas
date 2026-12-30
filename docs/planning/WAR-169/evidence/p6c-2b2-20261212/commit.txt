@@ -1,0 +1,2 @@
+a8721edb09a4eec171215fe752fe48e515410474
+feat(resources): integrate Strata lifecycle with durable lease protocol

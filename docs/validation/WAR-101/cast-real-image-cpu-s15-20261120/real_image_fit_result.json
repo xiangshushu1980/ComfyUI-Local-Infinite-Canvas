@@ -1,0 +1,167 @@
+{
+  "status": "S15_FROZEN_QWEN_ONE_CHAIR_CPU_CANDIDATE_FIT",
+  "source_sha256": "88ebcc6388fd08253058fb8f31d772df36a14914857b39addc4fe55b11f6fb28",
+  "yolo_mask_sha256": "b6d55da44687c5b554e2258156f8c30f8b4445f33ebe50472c96c84b8ffcdb0c",
+  "selected_instance": {
+    "detection_index": 1,
+    "confidence": 0.9583,
+    "original_mask_px": 47228,
+    "table_overlap_px": 7,
+    "scaled_target_pixels": 2924,
+    "all_high_conf_chairs": 3
+  },
+  "camera_source": "S9 DA3 estimated self-camera, NOT calibrated photographic camera",
+  "K_px": {
+    "fx": 718.2027166604291,
+    "fy": 719.2975429562201,
+    "cx": 512.5009714787352,
+    "cy": 288.50174150443723
+  },
+  "ground_floor_frame": {
+    "normal": [
+      -0.0229632143955481,
+      0.8809756745704856,
+      0.4726040114088137
+    ],
+    "offset": 0.7588830619277479,
+    "origin": [
+      0.017426394452196882,
+      -0.6685575174019134,
+      -0.3586511792572568
+    ],
+    "frameBasis": [
+      [
+        0.9997363106262691,
+        0.020235369144241535,
+        0.010855369683810191
+      ],
+      [
+        0.0,
+        0.47272866493441484,
+        -0.8812080397666183
+      ],
+      [
+        -0.0229632143955481,
+        0.8809756745704856,
+        0.4726040114088137
+      ]
+    ]
+  },
+  "source_size": [
+    1024,
+    576
+  ],
+  "score_size": [
+    256,
+    144
+  ],
+  "same_initial_pose_scores": {
+    "slats": 0.7878973105134475,
+    "panel": 0.7801724137931034,
+    "low": 0.7493070526639976,
+    "S9_original_proxy": 0.8313473877176902
+  },
+  "old_frozen_S9_A_YOLO_IoU_reported_512x288": 0.8351985282845317,
+  "fixed_camera_mesh_candidate_results": {
+    "S9_original_proxy": {
+      "kind": "S9_original_proxy",
+      "fx_factor": 1.0,
+      "iou": 0.8357698289269051,
+      "params": [
+        -0.1696330215567128,
+        0.5424015334316181,
+        -0.8079088640793232,
+        0.4437443177758369
+      ],
+      "yaw_deg": -46.2897681429537,
+      "scale": 0.4437443177758369,
+      "seconds": 0.43,
+      "de_nfev": 1032,
+      "candidate_source": "DE"
+    },
+    "slats": {
+      "kind": "slats",
+      "fx_factor": 1.0,
+      "iou": 0.8777419354838709,
+      "params": [
+        -0.20242700727461999,
+        0.5608569941318267,
+        -0.8028466834470749,
+        0.4319692691663146
+      ],
+      "yaw_deg": -45.999726557593,
+      "scale": 0.4319692691663146,
+      "seconds": 0.47,
+      "de_nfev": 1032,
+      "candidate_source": "DE"
+    },
+    "panel": {
+      "kind": "panel",
+      "fx_factor": 1.0,
+      "iou": 0.8477157360406091,
+      "params": [
+        -0.17389028049443594,
+        0.5700228650858001,
+        -0.31888127367230623,
+        0.4612058466382029
+      ],
+      "yaw_deg": -18.270551147179322,
+      "scale": 0.4612058466382029,
+      "seconds": 0.34,
+      "de_nfev": 1032,
+      "candidate_source": "DE"
+    },
+    "low": {
+      "kind": "low",
+      "fx_factor": 1.0,
+      "iou": 0.8394044979410833,
+      "params": [
+        -0.1935048147675478,
+        0.5550950609035736,
+        -0.8449956818374713,
+        0.44677543842384354
+      ],
+      "yaw_deg": -48.41468627606642,
+      "scale": 0.44677543842384354,
+      "seconds": 0.34,
+      "de_nfev": 1032,
+      "candidate_source": "DE"
+    }
+  },
+  "ranked_candidates": [
+    "slats",
+    "panel",
+    "low",
+    "S9_original_proxy"
+  ],
+  "fixed_pose_fx_sensitivity": [
+    {
+      "fx_scale": 0.9,
+      "mask_iou": 0.6422714849681141
+    },
+    {
+      "fx_scale": 1.0,
+      "mask_iou": 0.8777419354838709
+    },
+    {
+      "fx_scale": 1.1,
+      "mask_iou": 0.6694560669456067
+    }
+  ],
+  "timing": {
+    "total_s": 2.67,
+    "scored_calls": 4403
+  },
+  "limitations": [
+    "Single known front-left chair only, no new chair count predicted; 3 YOLO chairs retained",
+    "YOLO mask is a model prediction, not manual reference image truth",
+    "DA3 intrinsic/self-camera and scale are estimates, no real photographic GT",
+    "All full chair candidates are pre-made geometry hypotheses, not inferred visible geometry",
+    "FOV not jointly optimized; different geometry may compensate incorrect K",
+    "Source table mask barely overlaps chair_01; cannot infer actual depth ordering from that semantic mask",
+    "Convex hull per independent Blender Mesh part approximates outline; no genuine scene z-buffer on Qwen photograph",
+    "Same image used for candidate fit and score; no held-out real-view ground truth",
+    "S9 prior uses same floor and K; difference in score or optimizer alone does not prove CAST generative benefit",
+    "No ObjectGen, AlignGen, DA3, YOLO inference, GPU, cloud or production integration"
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "api_or_gpu_usage": false,
+  "assumptions": {
+    "camera_roles": {
+      "main": "south-to-north",
+      "reverse": "north-to-south",
+      "top": "orthographic"
+    },
+    "corridor": {
+      "minimum_width": 1.0,
+      "polygon_xy": [
+        [
+          0.55,
+          -1.05
+        ],
+        [
+          2.3,
+          -1.05
+        ],
+        [
+          2.3,
+          0.9
+        ],
+        [
+          0.55,
+          0.9
+        ],
+        [
+          0.55,
+          -1.05
+        ]
+      ]
+    },
+    "east_opening": {
+      "center_y": -0.55,
+      "clear_height": 2.05,
+      "clear_width": 0.9,
+      "door_leaf": "not modeled",
+      "id": "east_door",
+      "sill_z": 0.0,
+      "wall": "east"
+    },
+    "north_table": {
+      "center_xy": [
+        0.0,
+        1.4
+      ],
+      "id": "north_table",
+      "size_xyz": [
+        2.0,
+        0.8,
+        0.75
+      ]
+    },
+    "room": {
+      "depth_y": 4.0,
+      "height_z": 2.8,
+      "wall_thickness": 0.12,
+      "width_x": 5.0
+    },
+    "status": "unverified_adaptation_choices_not_frozen_screenplay_fact"
+  },
+  "axes": {
+    "X": "east",
+    "Y": "north",
+    "Z": "up",
+    "origin": "room_center",
+    "unit": "meter"
+  },
+  "kind": "war96_scene_proposal",
+  "objects": {
+    "blue_folder": {
+      "shape": "flat_folder",
+      "size_m": [
+        0.42,
+        0.3,
+        0.025
+      ]
+    },
+    "key_K": {
+      "shape": "ring+shaft+two_teeth",
+      "size_m": [
+        0.26,
+        0.1,
+        0.018
+      ]
+    },
+    "north_table": {
+      "shape": "top+four_legs",
+      "size_m": [
+        2.0,
+        0.8,
+        0.75
+      ]
+    },
+    "paper_stack": {
+      "shape": "thin_sheets",
+      "size_m": [
+        0.34,
+        0.24,
+        0.033
+      ]
+    }
+  },
+  "review_gate": "User approved route and bounded B0 run, not these numeric assumptions as screenplay facts.",
+  "revision": "B0-provisional",
+  "scene_id": "D-missed-key-static",
+  "schema_version": 1,
+  "source_constraints": [
+    "Single room with north long table, east wall door/opening",
+    "Paper stack, blue folder and key K independently on table",
+    "No characters, proxies, rigging, camera-based object motion or generated images"
+  ],
+  "status": "agent_proposal_not_script_fact",
+  "top_support_slots_local_m": {
+    "folder_slot": [
+      0.18,
+      -0.11,
+      0.75
+    ],
+    "key_slot": [
+      0.57,
+      0.12,
+      0.75
+    ],
+    "paper_slot": [
+      -0.53,
+      -0.07,
+      0.75
+    ]
+  },
+  "visual_reference": null
+}

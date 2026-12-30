@@ -1,0 +1,10 @@
+M	packages/server/src/models/strata-lease-protocol.test.ts
+M	packages/server/src/models/strata-lease-protocol.ts
+M	packages/server/src/models/strata-real-io.test.ts
+M	packages/server/src/models/strata-real-io.ts
+M	packages/server/src/models/strata-runtime-contract.ts
+A	scripts/strata-caller/README.md
+A	scripts/strata-caller/build-gate.sh
+A	scripts/strata-caller/controller.mjs
+A	scripts/strata-caller/controller.test.mjs
+A	scripts/strata-caller/server.mjs

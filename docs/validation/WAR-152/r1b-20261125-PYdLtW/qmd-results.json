@@ -1,0 +1,921 @@
+{
+  "cases": [
+    {
+      "kind": "short",
+      "query": "光斑",
+      "target": "docs/validation/WAR-108/README.md",
+      "target_rank": 5,
+      "ms": 135.79,
+      "rss_kib": 75524,
+      "bytes": 3554,
+      "exit": 0,
+      "stderr": "__TIME__ 0.13 75524\n",
+      "hits": [
+        {
+          "docid": "#61069e",
+          "score": 0.89,
+          "file": "qmd://war152/61069e9821ff1360/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+          "line": 1,
+          "title": "WAR-108｜高斯近物/边缘“光斑”候选证据（R0-close；2026-11-22）",
+          "snippet": "1: @@ -1,3 @@ (0 before, 19 after)\n2: # WAR-108｜高斯近物/边缘“光斑”候选证据（R0-close；2026-11-22）\n3: \n4: **性质：离线只读定位/CPU 抽帧，不是一次新的 H3 视频生成，也不是最终缺陷标注。**",
+          "source_count": 9,
+          "sources": [
+            {
+              "root": "/home/sean/projects/canvas-lab",
+              "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+              "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+              "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+              "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+              "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+              "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+              "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+              "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+              "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+              "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+              "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+              "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+              "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+              "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+              "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+              "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+              "path": "docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+              "head": "7d016522258600e495283f7338b19e511fc33210",
+              "status": "tracked_clean"
+            }
+          ]
+        },
+        {
+          "docid": "#b1d085",
+          "score": 0.89,
+          "file": "qmd://war152/b1d08560634c87c7/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "line": 1,
+          "title": "WAR-108｜V4 近物高斯光斑修复 A/B 对照（2026-11-22）",
+          "snippet": "1: @@ -1,3 @@ (0 before, 54 after)\n2: # WAR-108｜V4 近物高斯光斑修复 A/B 对照（2026-11-22）\n3: \n4: ## 用户目标与实验设计",
+          "source_count": 9,
+          "sources": [
+            {
+              "root": "/home/sean/projects/canvas-lab",
+              "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+              "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+              "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+              "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+              "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+              "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+              "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+              "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+              "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+              "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+              "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+              "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+              "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+              "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+              "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+              "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+              "path": "docs/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+              "head": "7d016522258600e495283f7338b19e511fc33210",
+              "status": "tracked_clean"
+            }
+          ]
+        },
+        {
+          "docid": "#75685d",
+          "score": 0.89,
+          "file": "qmd://war152/75685d1e8319ec45/study/3dgs-native-artifact-repair-courtyard-20261122.md",
+          "line": 1,
+          "title": "3DGS 庭院原生修复可行性研究｜白色光斑与模糊区域（2026-11-22）",
+          "snippet": "1: @@ -1,3 @@ (0 before, 40 after)\n2: # 3DGS 庭院原生修复可行性研究｜白色光斑与模糊区域（2026-11-22）\n3: \n4: ## 范围与证据边界",
+          "source_count": 1,
+          "sources": [
+            {
+              "root": "/home/sean/projects/canvas-lab",
+              "path": "docs/study/3dgs-native-artifact-repair-courtyard-20261122.md",
+              "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+              "status": "untracked"
+            }
+          ]
+        },
+        {
+          "docid": "#a2c2a5",
+          "score": 0.87,
+          "file": "qmd://war152/a2c2a59736ff4444/validation/director-leave-a-light-review-20261123/lead-review.md",
+          "line": 15,
+          "title": "《留一盏灯》主审阅裁决",
+          "snippet": "1: @@ -14,4 @@ (13 before, 24 after)\n2: \n3: 采纳 Astra 对三个注意窗口的判断。镜 1 的音景写“等一下”后脚步停，表演正文允许边走边按开关，也允许按开关时已停稳。应明确按开关后到被叫住之间的步态，将音景随表演对齐。视线转换能否被读到属于媒体验证。镜 2 可让盆和叶在首帧入框，通过反差及注意转移延后明确辨认。小禾可以继续看叶子并淡笑，抬眼、具体头部动作、选择更紧构图均为导演备选。两处剪接分别要查第一步有没有重复或跳接，以及开灯有没有重演、右手和外套是否接得上、灯头和光斑是否稳定。成片还须核查两句中文对白的归属、两次开关音画的同步、无新增对白或配乐以及音底接缝。[Astra 镜头裁定](astra-review.md) · [...",
+          "source_count": 9,
+          "sources": [
+            {
+              "root": "/home/sean/projects/canvas-lab",
+              "path": "docs/validation/director-leave-a-light-review-20261123/lead-review.md",
+              "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+              "path": "docs/validation/director-leave-a-light-review-20261123/lead-review.md",
+              "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+              "path": "docs/validation/director-leave-a-light-review-20261123/lead-review.md",
+              "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+              "path": "docs/validation/director-leave-a-light-review-20261123/lead-review.md",
+              "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+              "path": "docs/validation/director-leave-a-light-review-20261123/lead-review.md",
+              "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+              "path": "docs/validation/director-leave-a-light-review-20261123/lead-review.md",
+              "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+              "path": "docs/validation/director-leave-a-light-review-20261123/lead-review.md",
+              "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+              "path": "docs/validation/director-leave-a-light-review-20261123/lead-review.md",
+              "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+              "path": "docs/validation/director-leave-a-light-review-20261123/lead-review.md",
+              "head": "7d016522258600e495283f7338b19e511fc33210",
+              "status": "tracked_clean"
+            }
+          ]
+        },
+        {
+          "docid": "#40cb43",
+          "score": 0.86,
+          "file": "qmd://war152/40cb43b80bb7ca4e/validation/WAR-108/README.md",
+          "line": 722,
+          "title": "WAR-108｜H3 Ref2VA × Blender 白模视频参考：证据索引与视频编辑验证 v1.3",
+          "snippet": "1: @@ -721,4 @@ (720 before, 103 after)\n2: \n3: - 用户审阅 V0–V3 后反馈：“**编辑都成功了**”，但“瑕疵和细节”可能无法确认。重点不是任意物体看起来粗糙，而是**相机靠近场景边缘或实体物体时，高斯渲染出现明显的光斑**。\n4: - 这一区分非常重要：V0–V3 的 V1 用的是经过 H3 再生成、从较远处俯视的 G1 成片。用户指明的“靠近物体/场景边缘才出现的光斑”在 V1 测试画面中未被明确标注并证明存在，所以 **V1 只能认定“抽象材质重绘未产生明显可见变化”，不能得出“H3 无法修复真正光斑瑕疵”的结论**。早先 §22 把 V1 的修复目标判 FAIL，是就当时的宽泛 Prompt 目标而言；针对用户新定义的缺陷，...",
+          "source_count": 9,
+          "sources": [
+            {
+              "root": "/home/sean/projects/canvas-lab",
+              "path": "docs/validation/WAR-108/README.md",
+              "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+              "path": "docs/validation/WAR-108/README.md",
+              "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+              "path": "docs/validation/WAR-108/README.md",
+              "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+              "path": "docs/validation/WAR-108/README.md",
+              "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+              "path": "docs/validation/WAR-108/README.md",
+              "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+              "path": "docs/validation/WAR-108/README.md",
+              "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+              "path": "docs/validation/WAR-108/README.md",
+              "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+              "path": "docs/validation/WAR-108/README.md",
+              "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+              "path": "docs/validation/WAR-108/README.md",
+              "head": "7d016522258600e495283f7338b19e511fc33210",
+              "status": "tracked_clean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "english",
+      "query": "Picture",
+      "target": "docs/validation/WAR-117/README.md",
+      "target_rank": 5,
+      "ms": 154.37,
+      "rss_kib": 80012,
+      "bytes": 2632,
+      "exit": 0,
+      "stderr": "__TIME__ 0.15 80012\n",
+      "hits": [
+        {
+          "docid": "#a89f36",
+          "score": 0.8,
+          "file": "qmd://war152/a89f362ec06d1ca5/validation/XIA-56-pure-beat-p0/sample-2.md",
+          "line": 5,
+          "title": "sample-2",
+          "snippet": "1: @@ -4,4 @@ (3 before, 125 after)\n2: subject_definitions:\n3: <Subject 1> is female A from <Picture 1>, with short dark curly hair, a green cardigan, and a pale-purple top.\n4: <Subject 2> is male B from <Picture 2>, with short dark hair, a navy overshirt, and a white T-shirt.\n5: <Subject 3> is the café environment in <Picture 3>, with a round...",
+          "source_count": 1,
+          "sources": [
+            {
+              "root": "/home/sean/projects/canvas-lab",
+              "path": "docs/validation/XIA-56-pure-beat-p0/sample-2.md",
+              "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+              "status": "untracked"
+            }
+          ]
+        },
+        {
+          "docid": "#067833",
+          "score": 0.8,
+          "file": "qmd://war152/067833e9626ed086/validation/XIA-56-pure-beat-p0/sample-3.md",
+          "line": 7,
+          "title": "sample-3",
+          "snippet": "1: @@ -6,4 @@ (5 before, 109 after)\n2: subject_definitions:\n3: <Subject 1> is female A from <Picture 1>, with short dark curly hair, a green cardigan, and a light-purple top.\n4: <Subject 2> is male B from <Picture 2>, with short dark hair, a navy overshirt, and a white T-shirt.\n5: <Subject 3> is the café environment from <Picture 3>, with a ro...",
+          "source_count": 1,
+          "sources": [
+            {
+              "root": "/home/sean/projects/canvas-lab",
+              "path": "docs/validation/XIA-56-pure-beat-p0/sample-3.md",
+              "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+              "status": "untracked"
+            }
+          ]
+        },
+        {
+          "docid": "#9f622a",
+          "score": 0.8,
+          "file": "qmd://war152/9f622a2e89ca0cb0/validation/XIA-56-pure-beat-p0/prompt-output.md",
+          "line": 5,
+          "title": "prompt-output",
+          "snippet": "1: @@ -4,4 @@ (3 before, 117 after)\n2: subject_definitions:\n3: <Subject 1> is woman A from <Picture 1>, with short dark curly hair, a green cardigan, and a pale-purple top.\n4: <Subject 2> is man B from <Picture 2>, with short dark hair, a navy overshirt, and a white T-shirt.\n5: <Subject 3> is the café environment from <Picture 3>, with a round...",
+          "source_count": 1,
+          "sources": [
+            {
+              "root": "/home/sean/projects/canvas-lab",
+              "path": "docs/validation/XIA-56-pure-beat-p0/prompt-output.md",
+              "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+              "status": "untracked"
+            }
+          ]
+        },
+        {
+          "docid": "#3f44b7",
+          "score": 0.8,
+          "file": "qmd://war152/3f44b7836f00be76/validation/XIA-56-pure-beat-p0/sample-4.md",
+          "line": 5,
+          "title": "sample-4",
+          "snippet": "1: @@ -4,4 @@ (3 before, 125 after)\n2: subject_definitions:\n3: <Subject 1> is female A from <Picture 1>, with short dark curly hair, a green cardigan, and a pale lavender top.\n4: <Subject 2> is male B from <Picture 2>, with short dark hair, a navy overshirt, and a white T-shirt.\n5: <Subject 3> is the café environment from <Picture 3>, with a r...",
+          "source_count": 1,
+          "sources": [
+            {
+              "root": "/home/sean/projects/canvas-lab",
+              "path": "docs/validation/XIA-56-pure-beat-p0/sample-4.md",
+              "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+              "status": "untracked"
+            }
+          ]
+        },
+        {
+          "docid": "#fc8a8e",
+          "score": 0.8,
+          "file": "qmd://war152/fc8a8eb36d86e0b9/validation/WAR-117/README.md",
+          "line": 1,
+          "title": "WAR-117｜Picture + Video 参考控制，Studio11 单图增量验证（2026-11-22）",
+          "snippet": "1: @@ -1,3 @@ (0 before, 110 after)\n2: # WAR-117｜Picture + Video 参考控制，Studio11 单图增量验证（2026-11-22）\n3: \n4: ## 研究目标与边界",
+          "source_count": 9,
+          "sources": [
+            {
+              "root": "/home/sean/projects/canvas-lab",
+              "path": "docs/validation/WAR-117/README.md",
+              "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+              "path": "docs/validation/WAR-117/README.md",
+              "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+              "path": "docs/validation/WAR-117/README.md",
+              "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+              "path": "docs/validation/WAR-117/README.md",
+              "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+              "path": "docs/validation/WAR-117/README.md",
+              "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+              "path": "docs/validation/WAR-117/README.md",
+              "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+              "path": "docs/validation/WAR-117/README.md",
+              "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+              "path": "docs/validation/WAR-117/README.md",
+              "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+              "path": "docs/validation/WAR-117/README.md",
+              "head": "7d016522258600e495283f7338b19e511fc33210",
+              "status": "tracked_clean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "mixed",
+      "query": "去背景 Picture",
+      "target": "docs/validation/WAR-117/README.md",
+      "target_rank": 1,
+      "ms": 129.11,
+      "rss_kib": 74292,
+      "bytes": 1933,
+      "exit": 0,
+      "stderr": "__TIME__ 0.12 74292\n",
+      "hits": [
+        {
+          "docid": "#fc8a8e",
+          "score": 0.93,
+          "file": "qmd://war152/fc8a8eb36d86e0b9/validation/WAR-117/README.md",
+          "line": 52,
+          "title": "WAR-117｜Picture + Video 参考控制，Studio11 单图增量验证（2026-11-22）",
+          "snippet": "1: @@ -51,4 @@ (50 before, 59 after)\n2: - **重要副作用**：新 B 原先偏白的后侧墙面明显变得更暖、偏橙棕色，菜单招牌更突出，与输入照片的橙色墙面/文字元素相呼应，属于**物件图片背景视觉泄漏**；Prompt 虽明确“只引用设备、不复制橙墙/菜单/品牌”，实际局部编辑仍非硬遮罩。没有逐像素复现参考咖啡机的型号/结构/尺寸，也未证真实按钮、品牌或双研磨机的功能准确性。\n3: - **限定结论**：Picture 可以让设备表达向图片特征靠近，但物件身份/外形控制**弱于准确的产品参考替换**；图像背景污染在此样本中可见，需在后续研究对照“干净透明物件图/去背景图”或遮罩辅助，不能宣称当前已经具备局部精确替换。与 A 一样，新增了...",
+          "source_count": 9,
+          "sources": [
+            {
+              "root": "/home/sean/projects/canvas-lab",
+              "path": "docs/validation/WAR-117/README.md",
+              "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+              "path": "docs/validation/WAR-117/README.md",
+              "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+              "path": "docs/validation/WAR-117/README.md",
+              "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+              "path": "docs/validation/WAR-117/README.md",
+              "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+              "path": "docs/validation/WAR-117/README.md",
+              "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+              "path": "docs/validation/WAR-117/README.md",
+              "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+              "path": "docs/validation/WAR-117/README.md",
+              "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+              "path": "docs/validation/WAR-117/README.md",
+              "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+              "path": "docs/validation/WAR-117/README.md",
+              "head": "7d016522258600e495283f7338b19e511fc33210",
+              "status": "tracked_clean"
+            }
+          ]
+        },
+        {
+          "docid": "#227dda",
+          "score": 0.91,
+          "file": "qmd://war152/227dda72dda2a452/study/h3-picture-video-editing-reference-control-20261122.md",
+          "line": 81,
+          "title": "WAR-117｜H3 Picture + Video 编辑参考控制（2026-11-22）",
+          "snippet": "1: @@ -80,4 @@ (79 before, 15 after)\n2: - **仍待收口**：Canvas Agent 当前目标客户端不是 Studio11，而是正在使用的 Unity 项目 `U9Eo7EWito0VsM0xKkhBR`，所以实验输出**已保存但尚未发布至 Studio11 画布**； `docs/validation/WAR-117/publish_canvas.py` 严格校验 Studio11 projectId `rfhwTAgLAH4xwzA71ryEU`，待该项目浏览器客户端实际连入后发布并回读。任务保持 In Progress，未因生成成功而标记 Done。\n3: - **建议后续最小消融**：B 的**同一物件照片**先去背景/做...",
+          "source_count": 9,
+          "sources": [
+            {
+              "root": "/home/sean/projects/canvas-lab",
+              "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+              "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+              "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+              "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+              "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+              "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+              "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+              "head": "dec67f87ba8d3e8805507422e1e7cfe63219de50",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+              "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+              "head": "9f30a5ec06bad87584679348ca252bb8f4a1ae43",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+              "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+              "head": "7378ae083bd9b484c90b0f7ce9f5e730c079b413",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+              "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+              "head": "01d2fe1afc8da03b79ebc375f8ebf9e7c0e9c00b",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+              "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+              "head": "0c5e3d669e83258cebdd53c7389b4eb1df94775b",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+              "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+              "head": "7d016522258600e495283f7338b19e511fc33210",
+              "status": "tracked_clean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "cn",
+      "query": "研究阶段收口",
+      "target": "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+      "target_rank": 1,
+      "ms": 123.15,
+      "rss_kib": 74212,
+      "bytes": 771,
+      "exit": 0,
+      "stderr": "__TIME__ 0.12 74212\n",
+      "hits": [
+        {
+          "docid": "#aa0c7c",
+          "score": 0.92,
+          "file": "qmd://war152/aa0c7c3dfd3b624c/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+          "line": 1,
+          "title": "WAR-126 · R3c-8 · 研究阶段收口与 Agent 工具整合交接",
+          "snippet": "1: @@ -1,3 @@ (0 before, 34 after)\n2: # WAR-126 · R3c-8 · 研究阶段收口与 Agent 工具整合交接\n3: 2026-11-24 Eric；隔离基线 3e6f295dee0cfc1e8343a09d1355a78737f845d9。\n4: **决策建议：核心研究路线限定PASS，结束R3扩展实验，进入产品化整合决策。不是完整地图、自动导演或生产部署验收。** 本轮ChatGPT基于原始证据做阶段评审，不是Astra独立代码审计；无新代码功能修改、GPU或重渲染。",
+          "source_count": 2,
+          "sources": [
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+              "path": "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+              "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+              "path": "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+              "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+              "status": "tracked_clean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "cn",
+      "query": "文档系统现状",
+      "target": "docs/planning/document-system-governance-discussion-20261125.md",
+      "target_rank": 1,
+      "ms": 130.76,
+      "rss_kib": 73016,
+      "bytes": 647,
+      "exit": 0,
+      "stderr": "__TIME__ 0.12 73016\n",
+      "hits": [
+        {
+          "docid": "#6677d3",
+          "score": 0.92,
+          "file": "qmd://war152/6677d3b9d4df1e8a/planning/document-system-governance-discussion-20261125.md",
+          "line": 1,
+          "title": "Canvas Lab 文档系统现状与治理讨论底稿",
+          "snippet": "1: @@ -1,3 @@ (0 before, 57 after)\n2: # Canvas Lab 文档系统现状与治理讨论底稿\n3: 日期：2026-11-25；状态：讨论候选，未批准实施。\n4: 范围：Eric 主仓库 /home/sean/projects/canvas-lab 及相关隔离工作树；Linear 的 Canvas Lab · AI Video Director、Canvas Lab Rebuild。此次只盘点，不调整代码、服务、任务状态或既有文档。",
+          "source_count": 1,
+          "sources": [
+            {
+              "root": "/home/sean/projects/canvas-lab",
+              "path": "docs/planning/document-system-governance-discussion-20261125.md",
+              "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+              "status": "untracked"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "mixed",
+      "query": "Agent 工具整合",
+      "target": "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+      "target_rank": 2,
+      "ms": 131.72,
+      "rss_kib": 73776,
+      "bytes": 1287,
+      "exit": 0,
+      "stderr": "__TIME__ 0.13 73776\n",
+      "hits": [
+        {
+          "docid": "#742a3e",
+          "score": 0.91,
+          "file": "qmd://war152/742a3eee9bba9a5f/planning/WAR-151/I0-tool-integration-design-20261124.md",
+          "line": 1,
+          "title": "WAR-151 · I0 工具整合架构决策",
+          "snippet": "1: @@ -1,3 @@ (0 before, 25 after)\n2: # WAR-151 · I0 工具整合架构决策\n3: \n4: 2026-11-24，用户明确确认方案 A：轻量专业工具 + 现有 Blender MCP/AutoCam + Director Skill。I0 设计收口，I1 待实施；本记录不是生产验收或 GPU 授权。",
+          "source_count": 2,
+          "sources": [
+            {
+              "root": "/home/sean/projects/canvas-lab",
+              "path": "docs/planning/WAR-151/I0-tool-integration-design-20261124.md",
+              "head": "bb5aca7e45731bd7b4f61a93b7dbe3af22ccb78a",
+              "status": "untracked"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+              "path": "docs/planning/WAR-151/I0-tool-integration-design-20261124.md",
+              "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+              "status": "tracked_clean"
+            }
+          ]
+        },
+        {
+          "docid": "#aa0c7c",
+          "score": 0.91,
+          "file": "qmd://war152/aa0c7c3dfd3b624c/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+          "line": 1,
+          "title": "WAR-126 · R3c-8 · 研究阶段收口与 Agent 工具整合交接",
+          "snippet": "1: @@ -1,3 @@ (0 before, 34 after)\n2: # WAR-126 · R3c-8 · 研究阶段收口与 Agent 工具整合交接\n3: 2026-11-24 Eric；隔离基线 3e6f295dee0cfc1e8343a09d1355a78737f845d9。\n4: **决策建议：核心研究路线限定PASS，结束R3扩展实验，进入产品化整合决策。不是完整地图、自动导演或生产部署验收。** 本轮ChatGPT基于原始证据做阶段评审，不是Astra独立代码审计；无新代码功能修改、GPU或重渲染。",
+          "source_count": 2,
+          "sources": [
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+              "path": "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+              "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+              "path": "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+              "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+              "status": "tracked_clean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "id",
+      "query": "WAR-151",
+      "target": "docs/validation/WAR-126/WAR-151-integration-transfer-20261124.md",
+      "target_rank": 2,
+      "ms": 131.92,
+      "rss_kib": 74516,
+      "bytes": 3104,
+      "exit": 0,
+      "stderr": "__TIME__ 0.13 74516\n",
+      "hits": [
+        {
+          "docid": "#e1d575",
+          "score": 0.89,
+          "file": "qmd://war152/e1d5757a3c3b1738/validation/WAR-151/I4/astra-review-a251c48.md",
+          "line": 5,
+          "title": "astra-review-a251c48",
+          "snippet": "1: @@ -4,4 @@ (3 before, 8 after)\n2: |---|---|---|\n3: | P2 | **错相机可以通过。** 将 I3 成功回包里的烘焙相机名改为同名前缀的 `.001` 相机，第 1、73 帧的回读和截图说明仍全部通过。两处都只查子串，截图说明也未要求 `Through camera`。 [候选校验 L71–73](/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124/infinite-canvas/canvas-agent/director-camera/live_mcp.py:71) · [I3 实际回包 L79–84](/home/sean/projec...",
+          "source_count": 1,
+          "sources": [
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+              "path": "docs/validation/WAR-151/I4/astra-review-a251c48.md",
+              "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+              "status": "tracked_clean"
+            }
+          ]
+        },
+        {
+          "docid": "#863c7e",
+          "score": 0.89,
+          "file": "qmd://war152/863c7edae46118ed/validation/WAR-126/WAR-151-integration-transfer-20261124.md",
+          "line": 1,
+          "title": "WAR-126 → WAR-151 · 研究收口与工具整合移交",
+          "snippet": "1: @@ -1,3 @@ (0 before, 4 after)\n2: # WAR-126 → WAR-151 · 研究收口与工具整合移交\n3: 2026-11-24，用户确认另建任务；独立新目标为可复用工具/Skill及真实使用验收，而非扩大研究样本。\n4: - 新任务：[WAR-151 · 产品整合](https://linear.app/xiangshushu/issue/WAR-151)，Canvas Lab · AI Video Director，Todo，I0设计讨论先行。关联WAR-126/116/121/35/42/94。",
+          "source_count": 2,
+          "sources": [
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+              "path": "docs/validation/WAR-126/WAR-151-integration-transfer-20261124.md",
+              "head": "c5cc09bc6138f0dd81e3567d04f786014b0e86f4",
+              "status": "tracked_clean"
+            },
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+              "path": "docs/validation/WAR-126/WAR-151-integration-transfer-20261124.md",
+              "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+              "status": "tracked_clean"
+            }
+          ]
+        },
+        {
+          "docid": "#873fb3",
+          "score": 0.89,
+          "file": "qmd://war152/873fb3cdbc66daa5/validation/WAR-151/I3-acceptance.md",
+          "line": 1,
+          "title": "WAR-151 I3 · R1 用户验收",
+          "snippet": "1: @@ -1,3 @@ (0 before, 7 after)\n2: # WAR-151 I3 · R1 用户验收\n3: \n4: I3 于 2026-11-25 完成。向用户展示 R1 新采集的第 1 帧和第 73 帧后，请其确认向左跟移、向右摇的幅度和终点构图。用户答复：",
+          "source_count": 1,
+          "sources": [
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+              "path": "docs/validation/WAR-151/I3-acceptance.md",
+              "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+              "status": "tracked_clean"
+            }
+          ]
+        },
+        {
+          "docid": "#c53fdc",
+          "score": 0.89,
+          "file": "qmd://war152/c53fdc09fb65363c/planning/WAR-151/I2a-camera-review-plan-20261124.md",
+          "line": 1,
+          "title": "WAR-151 · I2a 统一摄影机计划与 CPU 实际执行（2026-11-24）",
+          "snippet": "1: @@ -1,3 @@ (0 before, 12 after)\n2: # WAR-151 · I2a 统一摄影机计划与 CPU 实际执行（2026-11-24）\n3: \n4: 判定：I2a 限定 PASS；I2 未完全收口。I2b 仍须验证共用执行器经真实 Blender MCP 安全绑定独立实例、实际视觉预览，并将局部移动从单一历史 profile 扩展为按证据选择/修订的可复用入口。没有 GPU 授权，不启动新 live viewport 或渲染。I3 用户 Canvas 尚未进入。",
+          "source_count": 1,
+          "sources": [
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+              "path": "docs/planning/WAR-151/I2a-camera-review-plan-20261124.md",
+              "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+              "status": "tracked_clean"
+            }
+          ]
+        },
+        {
+          "docid": "#dfb3f2",
+          "score": 0.89,
+          "file": "qmd://war152/dfb3f28929f519b6/planning/WAR-151/I1-scenemap-integration-20261124.md",
+          "line": 1,
+          "title": "WAR-151 · I1 SceneMap 统一工具化验收（2026-11-24）",
+          "snippet": "1: @@ -1,3 @@ (0 before, 20 after)\n2: # WAR-151 · I1 SceneMap 统一工具化验收（2026-11-24）\n3: \n4: 结论：I1 隔离实现及功能回归 PASS；不是生产部署、真实用户 Canvas 或完整自动地图验收。进入 I2 前保留 I0 方案 A 边界。",
+          "source_count": 1,
+          "sources": [
+            {
+              "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+              "path": "docs/planning/WAR-151/I1-scenemap-integration-20261124.md",
+              "head": "3189ccbcb1993e29aebc317720d8e6541abf10bd",
+              "status": "tracked_clean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "natural",
+      "query": "如何让高斯场景中摄影机避开障碍物",
+      "target": "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+      "target_rank": null,
+      "ms": 130.29,
+      "rss_kib": 74632,
+      "bytes": 3,
+      "exit": 0,
+      "stderr": "__TIME__ 0.12 74632\n",
+      "hits": []
+    },
+    {
+      "kind": "natural",
+      "query": "输入视频的白色瑕疵如何修复",
+      "target": "docs/validation/WAR-108/README.md",
+      "target_rank": null,
+      "ms": 134.72,
+      "rss_kib": 73532,
+      "bytes": 3,
+      "exit": 0,
+      "stderr": "__TIME__ 0.13 73532\n",
+      "hits": []
+    },
+    {
+      "kind": "natural",
+      "query": "移除图片背景后是否更容易控制设备外观",
+      "target": "docs/validation/WAR-117/README.md",
+      "target_rank": null,
+      "ms": 138.04,
+      "rss_kib": 74092,
+      "bytes": 3,
+      "exit": 0,
+      "stderr": "__TIME__ 0.13 74092\n",
+      "hits": []
+    },
+    {
+      "kind": "natural",
+      "query": "多个浏览器窗口修改同一个画布如何防止覆盖",
+      "target": "docs/README.md",
+      "target_rank": null,
+      "ms": 126.91,
+      "rss_kib": 74224,
+      "bytes": 3,
+      "exit": 0,
+      "stderr": "__TIME__ 0.12 74224\n",
+      "hits": []
+    }
+  ],
+  "incremental": [
+    {
+      "label": "add",
+      "update_exit": 0,
+      "update_ms": 504.08,
+      "rss_kib": 106588,
+      "update_output": "Updating 1 collection(s)...\n\n[1/1] war152 (**/*.md)\nCollection: /tmp/war152-r1b-BABeYx/corpus (**/*.md)\n\nIndexed: 1 new, 0 updated, 698 unchanged, 0 removed\n\n✓ All collections updated.\n\nRun 'qmd embed' to update embeddings (699 unique hashes need vectors)\n__TIME__ 0.50 106588\n",
+      "query": "WAR152LEXPROBEALPHA",
+      "search_exit": 0,
+      "search_ms": 132.31,
+      "hits": [
+        {
+          "docid": "#45efc6",
+          "score": 0.93,
+          "file": "qmd://war152/war152-incremental-probe.md",
+          "line": 1,
+          "title": "WAR152LEXPROBEALPHA",
+          "snippet": "@@ -1,3 @@ (0 before, 1 after)\n# WAR152LEXPROBEALPHA\n\n隔离测试"
+        }
+      ]
+    },
+    {
+      "label": "edit",
+      "update_exit": 0,
+      "update_ms": 359.03,
+      "rss_kib": 88740,
+      "update_output": "Updating 1 collection(s)...\n\n[1/1] war152 (**/*.md)\nCollection: /tmp/war152-r1b-BABeYx/corpus (**/*.md)\n\nIndexed: 0 new, 1 updated, 698 unchanged, 0 removed\nCleaned up 1 orphaned content hash(es)\n\n✓ All collections updated.\n\nRun 'qmd embed' to update embeddings (699 unique hashes need vectors)\n__TIME__ 0.35 88740\n",
+      "query": "WAR152LEXPROBEBETA",
+      "search_exit": 0,
+      "search_ms": 137.73,
+      "hits": [
+        {
+          "docid": "#21db11",
+          "score": 0.93,
+          "file": "qmd://war152/war152-incremental-probe.md",
+          "line": 1,
+          "title": "WAR152LEXPROBEBETA",
+          "snippet": "@@ -1,3 @@ (0 before, 1 after)\n# WAR152LEXPROBEBETA\n\n隔离测试"
+        }
+      ]
+    },
+    {
+      "label": "old_marker_after_edit",
+      "exit": 0,
+      "ms": 123.6,
+      "output": "[]\n"
+    },
+    {
+      "label": "delete",
+      "update_exit": 0,
+      "update_ms": 346.72,
+      "rss_kib": 89564,
+      "update_output": "Updating 1 collection(s)...\n\n[1/1] war152 (**/*.md)\nCollection: /tmp/war152-r1b-BABeYx/corpus (**/*.md)\n\nIndexed: 0 new, 0 updated, 698 unchanged, 1 removed\n\n✓ All collections updated.\n\nRun 'qmd embed' to update embeddings (698 unique hashes need vectors)\n__TIME__ 0.34 89564\n",
+      "query": "WAR152LEXPROBEBETA",
+      "search_exit": 0,
+      "search_ms": 123.17,
+      "hits": []
+    }
+  ],
+  "final_status": "QMD Status\n\nIndex: /tmp/war152-r1b-BABeYx/cache/qmd/index.sqlite\nSize:  23.9 MB\n\nDocuments\n  Total:    698 files indexed\n  Vectors:  0 embedded\n  Pending:  698 need embedding (run 'qmd embed')\n  Updated:  20s ago\n\nAST Chunking\n  Status:   active\n  Languages: typescript, tsx, javascript, python, go, rust\n\nCollections\n  war152 (qmd://war152/)\n    Pattern:  **/*.md\n    Files:    698 (updated 1s ago)\n\nExamples\n  # List files in a collection\n  qmd ls war152\n  # Get a document\n  qmd get qmd://war152/path/to/file.md\n  # Search within a collection\n  qmd search \"query\" -c war152\n\nModels\n  Embedding:   https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF\n  Reranking:   https://huggingface.co/ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF\n  Generation:  https://huggingface.co/tobil/qmd-query-expansion-1.7B-gguf\n\nTips\n  Add context to collections for better search results: war152\n    qmd context add qmd://<name>/ \"What this collection contains\"\n    qmd context add qmd://<name>/meeting-notes \"Weekly team meeting notes\"\n",
+  "index_size": 25010176
+}

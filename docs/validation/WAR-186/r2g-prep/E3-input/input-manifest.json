@@ -1,0 +1,21 @@
+{
+  "source": "r2e-run/review-cpu/direct-blend-erp.png",
+  "source_sha": "cd25f7c00947ca1d0c436934f8b8be5c1b3c823a0d16a592c0c2ef4d46723870",
+  "padded_sha": "e7e78c0fe1142faa7208effc5c83aae5b78053fd54cd358e46f63bb9b859b580",
+  "horizontal_padding_source_px": 128,
+  "output_padded": [
+    4608,
+    2048
+  ],
+  "crop": [
+    256,
+    0,
+    4352,
+    2048
+  ],
+  "final": [
+    4096,
+    2048
+  ],
+  "note": "official 1-step graph adapted for panorama; VAE tiled, lab color correction; no exact official benchmark"
+}

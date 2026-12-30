@@ -6,10 +6,15 @@
 
 - **代码定位、画布与 Gateway**：[当前代码地图](current-code-map.md) → [架构与工作流](architecture/README.md)
 - **Canvas Agent、MCP 与 Skill**：[Agent 与上下文](agent/README.md)
+- **Eric/Terry 机器职责：** [项目主机、研究环境与证据位置](agent/machine-roles.md)。
+- **WAR-169 版本整合专项：** [上游 Infinite Canvas、插件、Agent 与 3D 导演台研究](study/WAR-169-version-integration-research-20261202.md)；[Gateway 独立化研究](study/WAR-169-gateway-independence-20261202.md)；[内部版本审计](study/WAR-169-internal-version-audit-20261202.md)；[v1.0 迁移可行性](study/WAR-169-P4a-upstream-v1-feasibility-20261202.md)；[整合实施与验收计划](study/WAR-169-P4b-integration-plan-20261202.md)；[P5a-0 隔离基线验收](validation/WAR-169/P5a-0-upstream-isolated-baseline-20261202.md)；[P5a-1 官方构建与测试](validation/WAR-169/P5a-1-upstream-build-test-20261202.md)；[P5a-1R 测试整改与回归](validation/WAR-169/P5a-1R-upstream-test-repair-20261202.md)；[P5a-2 原生运行验收](validation/WAR-169/P5a-2-upstream-runtime-20261202.md)；[P5b-0 Gateway 独立基线](validation/WAR-169/P5b-0-gateway-isolated-baseline-20261202.md)；[P5b-1a 真实工作流模拟目录](validation/WAR-169/P5b-1a-real-workflow-mock-20261202.md)；[P5b-1b 插件配置接入检查点](validation/WAR-169/P5b-1b-gateway-plugin-checkpoint-20261202.md)；[P5b-1b 配置验收收口](validation/WAR-169/P5b-1b-gateway-plugin-config-acceptance-20261202.md)；[P5b-2a 请求与媒体映射](validation/WAR-169/P5b-2a-request-media-mapping-20261202.md)；[P5b-2b 画布执行与归属](validation/WAR-169/P5b-2b-canvas-execution-ownership-20261202.md)；[P5b-2c1 任务生命周期](validation/WAR-169/P5b-2c1-task-lifecycle-20261202.md)；[P5b-2c2 归属与预览](validation/WAR-169/P5b-2c2-ownership-preview-20261202.md)；[P5b-2d1 自由工作流执行](validation/WAR-169/P5b-2d1-free-workflow-execution-20261202.md)；[P5b-2d2 专用模式与多媒体](validation/WAR-169/P5b-2d2-special-mode-multimedia-20261202.md)；[P5b-2d3a 下游素材与结果](validation/WAR-169/P5b-2d3a-downstream-results-20261202.md)；[P5b-2d3b Gateway 回归](validation/WAR-169/P5b-2d3b-gateway-regression-20261202.md)；[P5b-3a 维护缺口复现](validation/WAR-169/P5b-3a-preflight-maintenance-gap-20261202.md)。
 - **H3 提示词、模型与生成工作流**：[工作流接入审查](workflow-integration-audit.md) → [Gateway H3 Skill](../comfyui-gateway/prompts/skills/h3-prompt-writing/SKILL.md) → [本地 H3 LoRA 说明](../comfyui-gateway/prompts/h3-lora/README.md)
 - **WSL 部署与排障**：[运行边界](runtime-boundary.md) → [验证与操作](validation/README.md)
 - **需求取舍与实施计划**：[规划与决策](planning/README.md)
 - **旧方案、来源和历史研究**：[历史研究](history/README.md)
+
+
+- **所有 H3 Ref2VA 生成前必读：** [参考图职责与预检门禁 v0.1](planning/h3-ref2va-reference-preflight-v0.1.md)。
 
 ## 分类目录
 

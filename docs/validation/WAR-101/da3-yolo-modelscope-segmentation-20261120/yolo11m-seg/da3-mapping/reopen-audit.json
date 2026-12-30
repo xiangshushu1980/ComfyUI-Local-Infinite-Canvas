@@ -1,0 +1,13 @@
+{
+  "status": "REOPEN_PASS",
+  "meshObjects": 10,
+  "sourceVertices": 132307,
+  "sourceTriangles": 257148,
+  "instanceExactTriangles": 96862,
+  "instanceSimplifiedTriangles": 24213,
+  "cameras": [
+    "CAM_DA3_ORIGINAL_VIEW",
+    "CAM_SIDE_GEOMETRY_AUDIT"
+  ],
+  "sha256": "0f5975b2aa15864981a306d6651f2358722baaef2efd8c7fb51a9b2e3c00cc24"
+}

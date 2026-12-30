@@ -1,0 +1,23 @@
+subject_definitions:
+<Subject 1> is the woman in <Picture 1>, with short curly dark hair and a green cardigan. She corresponds to the green human proxy in <Video 1>.
+<Subject 2> is the man in <Picture 2>, with short dark hair and a navy jacket. He corresponds to the blue human proxy in <Video 1>.
+<Video 1> shows the garden courtyard with two colored human proxies. The green proxy represents Subject 1 and the blue proxy represents Subject 2.
+
+summary:
+[reference generation] Generate a naturalistic live-action shot of Subject 1 and Subject 2 walking through the garden shown in <Video 1>.
+
+retention_analysis:
+<Subject 1>: Use the woman's appearance and clothing from <Picture 1>. Use the green proxy's displacement and facing direction from <Video 1>.
+<Subject 2>: Use the man's appearance and clothing from <Picture 2>. Use the blue proxy's displacement and facing direction from <Video 1>.
+<Video 1> environment: Use the garden environment shown in the reference video.
+<Video 1> cinematography: Use the camera shot in <Video 1> as a weak reference.
+<Video 1> motion: Use the displacement and facing direction of each corresponding colored proxy; generate natural human walking movement.
+
+detailed_description:
+[Shot 1] One continuous scene in the garden from <Video 1>. The woman from <Picture 1> follows the green proxy's displacement and facing direction. The man from <Picture 2> follows the blue proxy's displacement and facing direction. Both walk naturally. Use the camera shot in <Video 1> as a weak reference.
+
+overall_soundscape:
+Natural garden ambience and footsteps.
+
+non_diegetic_music:
+N/A

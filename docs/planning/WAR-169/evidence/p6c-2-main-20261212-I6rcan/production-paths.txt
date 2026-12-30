@@ -1,0 +1,8 @@
+WorkingDirectory=/home/sean/.local/share/canvas-lab/releases/unified-0d7064a-war187
+Id=canvas-lab-web.service
+
+WorkingDirectory=/home/sean/projects/canvas-lab-worktrees/war-159-i4e-v1-20261204/scripts/canvas-siwc
+Id=canvas-lab-siwc.service
+
+WorkingDirectory=/home/sean/.pi/worker
+Id=strata-caller.service

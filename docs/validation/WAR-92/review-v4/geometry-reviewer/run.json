@@ -1,0 +1,10 @@
+{
+  "label": "geometry-reviewer",
+  "model": "gpt-6-astra",
+  "effort": "medium",
+  "exit": 0,
+  "images": false,
+  "elapsed_sec": 157.7,
+  "prompt_sha256": "8849d9c5f6a390261a8fd48d97120095b0fd3ab6320fa3253e1b1ecfb9fcd775",
+  "result_sha256": "99474592b5efeed4d26dc6a485d8555f92c1b261dd651af00706a9eb922405f6"
+}

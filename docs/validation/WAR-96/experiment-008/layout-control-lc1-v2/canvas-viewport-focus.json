@@ -1,0 +1,15 @@
+{
+  "atUtc": "2026-11-19T09:46:35.528690+00:00",
+  "before": {
+    "x": -2286.8293012714084,
+    "y": 225.62191379764568,
+    "k": 0.15312556862194
+  },
+  "requested": {
+    "x": -14810.856,
+    "y": 142.0,
+    "k": 0.7
+  },
+  "reason": "User requested view new LC1 references; center two 900px cards in current canvas",
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3"
+}

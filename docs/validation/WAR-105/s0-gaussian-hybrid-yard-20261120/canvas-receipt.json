@@ -1,0 +1,20 @@
+{
+  "status": "PUBLISHED_AND_READ_BACK",
+  "canvas": "coD6mFizSohl4Bl0sx_mm",
+  "nodes": 52,
+  "connections": 46,
+  "viewport": {
+    "x": -22500,
+    "y": 20,
+    "k": 0.5
+  },
+  "ids": {
+    "title": "war105-s0-20261120-header",
+    "baseline": "war105-s0-20261120-yard-base",
+    "failed": "war105-s0-20261120-first-attempt",
+    "corrected": "war105-s0-20261120-projected-foot",
+    "best": "war105-s0-20261120-best-a",
+    "conclusion": "war105-s0-20261120-conclusion"
+  },
+  "elapsedSeconds": 1.546
+}

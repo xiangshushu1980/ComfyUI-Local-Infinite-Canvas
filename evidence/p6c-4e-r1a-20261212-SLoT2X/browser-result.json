@@ -1,0 +1,177 @@
+{
+  "checks": [
+    "default remote, disabled local, idle status hidden",
+    "busy local remains disabled",
+    "cancelled switch leaves bound model untouched",
+    "confirmed switch updates bound model exactly once",
+    "Side is read-only binding",
+    "Node is read-only binding",
+    "History is read-only binding",
+    "busy and failed replacement do not change binding",
+    "configuration drift is visible; no automatic rebind",
+    "busy resource cannot be released",
+    "cancel release does not send request",
+    "stale status cannot release",
+    "release conflict visible; no automatic retry",
+    "exact newly displayed lease release succeeds; idle hides",
+    "faulted custody is visible",
+    "local auth error and completed-answer resource warning",
+    "actual store preserves visible run through flush; already stale rejects; edit CAS retained",
+    "actual store transmits selected execution identity with replace"
+  ],
+  "pageErrors": [],
+  "requests": [
+    {
+      "path": "/api/models/professional-candidates?role=entity&purpose=interactive",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/strata/status",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/professional-candidates?role=entity&purpose=interactive",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/strata/status",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/professional-candidates?role=entity&purpose=interactive",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/strata/status",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/professional-candidates?role=entity&purpose=interactive",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/professional-candidates?role=entity&purpose=interactive",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/professional-candidates?role=entity&purpose=interactive",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/strata/status",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/professional-candidates?role=entity&purpose=interactive",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/strata/status",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/professional-candidates?role=entity&purpose=interactive",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/strata/status",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/professional-candidates?role=entity&purpose=interactive",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/strata/status",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/professional-candidates?role=entity&purpose=interactive",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/strata/status",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/professional-candidates?role=entity&purpose=interactive",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/strata/release",
+      "method": "POST",
+      "body": "{\"expectedLeaseId\":\"owned\"}"
+    },
+    {
+      "path": "/api/models/strata/status",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/strata/status",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/professional-candidates?role=entity&purpose=interactive",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/strata/release",
+      "method": "POST",
+      "body": "{\"expectedLeaseId\":\"next-owned\"}"
+    },
+    {
+      "path": "/api/models/strata/status",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/strata/status",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/professional-candidates?role=entity&purpose=interactive",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/director-agents/chat",
+      "method": "POST",
+      "body": "{\"projectId\":\"fixture\",\"threadId\":\"main\",\"prompt\":\"draft\",\"allowCanvas\":true,\"expectedRunId\":\"visible-old\"}"
+    },
+    {
+      "path": "/api/models/director-agents/chat",
+      "method": "POST",
+      "body": "{\"projectId\":\"fixture\",\"threadId\":\"main\",\"prompt\":\"edit\",\"allowCanvas\":true,\"expectedRunId\":\"visible-old\",\"edit\":{\"itemId\":\"item\",\"updatedAt\":\"2026-12-12T00:00:00Z\"}}"
+    },
+    {
+      "path": "/api/models/director-agents/manage",
+      "method": "POST",
+      "body": "{\"projectId\":\"fixture\",\"threadId\":\"main\",\"expectedRunId\":\"visible-old\",\"action\":\"replace\",\"selection\":{\"groupId\":\"s\",\"model\":\"qwen4-35b-a3b-ud-iq4_xs\",\"expectedExecutionIdentity\":\"b\"}}"
+    }
+  ],
+  "blocked": [],
+  "result": "PASS"
+}

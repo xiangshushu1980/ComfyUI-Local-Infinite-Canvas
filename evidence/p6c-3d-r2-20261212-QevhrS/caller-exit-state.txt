@@ -1,0 +1,8 @@
+Result=success
+NRestarts=0
+ExecMainExitTimestamp=Sat 2026-12-12 19:54:02 CST
+ExecMainCode=1
+ExecMainStatus=0
+Id=strata-caller.service
+ActiveState=inactive
+SubState=dead

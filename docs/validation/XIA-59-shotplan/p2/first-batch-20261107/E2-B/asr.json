@@ -1,0 +1,53 @@
+{
+  "language": "zh",
+  "segments": [
+    {
+      "start": 2.999999999999999,
+      "end": 4.62,
+      "text": "我以为你会留下来",
+      "words": [
+        {
+          "start": 2.999999999999999,
+          "end": 3.34,
+          "word": "我"
+        },
+        {
+          "start": 3.34,
+          "end": 3.48,
+          "word": "以"
+        },
+        {
+          "start": 3.48,
+          "end": 3.62,
+          "word": "为"
+        },
+        {
+          "start": 3.62,
+          "end": 3.92,
+          "word": "你"
+        },
+        {
+          "start": 3.92,
+          "end": 4.06,
+          "word": "会"
+        },
+        {
+          "start": 4.06,
+          "end": 4.2,
+          "word": "留"
+        },
+        {
+          "start": 4.2,
+          "end": 4.4,
+          "word": "下"
+        },
+        {
+          "start": 4.4,
+          "end": 4.62,
+          "word": "来"
+        }
+      ]
+    }
+  ],
+  "method": "faster-whisper-small cpu; ASR estimate not human listening"
+}

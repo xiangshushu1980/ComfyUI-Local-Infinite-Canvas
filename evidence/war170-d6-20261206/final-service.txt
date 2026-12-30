@@ -1,0 +1,4 @@
+MainPID=131085
+NRestarts=0
+WorkingDirectory=/home/sean/.local/share/canvas-lab/releases/unified-99d35ae-d6-recovery
+ActiveState=active

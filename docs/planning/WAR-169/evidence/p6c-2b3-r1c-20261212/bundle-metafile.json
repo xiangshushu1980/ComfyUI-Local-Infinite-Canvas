@@ -1,0 +1,508 @@
+{
+  "inputs": {
+    "node_modules/zod/v3/helpers/util.js": {
+      "bytes": 4055,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/zod/v3/ZodError.js": {
+      "bytes": 4349,
+      "imports": [
+        {
+          "path": "node_modules/zod/v3/helpers/util.js",
+          "kind": "import-statement",
+          "original": "./helpers/util.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/zod/v3/locales/en.js": {
+      "bytes": 5602,
+      "imports": [
+        {
+          "path": "node_modules/zod/v3/ZodError.js",
+          "kind": "import-statement",
+          "original": "../ZodError.js"
+        },
+        {
+          "path": "node_modules/zod/v3/helpers/util.js",
+          "kind": "import-statement",
+          "original": "../helpers/util.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/zod/v3/errors.js": {
+      "bytes": 243,
+      "imports": [
+        {
+          "path": "node_modules/zod/v3/locales/en.js",
+          "kind": "import-statement",
+          "original": "./locales/en.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/zod/v3/helpers/parseUtil.js": {
+      "bytes": 3601,
+      "imports": [
+        {
+          "path": "node_modules/zod/v3/errors.js",
+          "kind": "import-statement",
+          "original": "../errors.js"
+        },
+        {
+          "path": "node_modules/zod/v3/locales/en.js",
+          "kind": "import-statement",
+          "original": "../locales/en.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/zod/v3/helpers/typeAliases.js": {
+      "bytes": 11,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/zod/v3/helpers/errorUtil.js": {
+      "bytes": 300,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/zod/v3/types.js": {
+      "bytes": 131212,
+      "imports": [
+        {
+          "path": "node_modules/zod/v3/ZodError.js",
+          "kind": "import-statement",
+          "original": "./ZodError.js"
+        },
+        {
+          "path": "node_modules/zod/v3/errors.js",
+          "kind": "import-statement",
+          "original": "./errors.js"
+        },
+        {
+          "path": "node_modules/zod/v3/helpers/errorUtil.js",
+          "kind": "import-statement",
+          "original": "./helpers/errorUtil.js"
+        },
+        {
+          "path": "node_modules/zod/v3/helpers/parseUtil.js",
+          "kind": "import-statement",
+          "original": "./helpers/parseUtil.js"
+        },
+        {
+          "path": "node_modules/zod/v3/helpers/util.js",
+          "kind": "import-statement",
+          "original": "./helpers/util.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/zod/v3/external.js": {
+      "bytes": 205,
+      "imports": [
+        {
+          "path": "node_modules/zod/v3/errors.js",
+          "kind": "import-statement",
+          "original": "./errors.js"
+        },
+        {
+          "path": "node_modules/zod/v3/helpers/parseUtil.js",
+          "kind": "import-statement",
+          "original": "./helpers/parseUtil.js"
+        },
+        {
+          "path": "node_modules/zod/v3/helpers/typeAliases.js",
+          "kind": "import-statement",
+          "original": "./helpers/typeAliases.js"
+        },
+        {
+          "path": "node_modules/zod/v3/helpers/util.js",
+          "kind": "import-statement",
+          "original": "./helpers/util.js"
+        },
+        {
+          "path": "node_modules/zod/v3/types.js",
+          "kind": "import-statement",
+          "original": "./types.js"
+        },
+        {
+          "path": "node_modules/zod/v3/ZodError.js",
+          "kind": "import-statement",
+          "original": "./ZodError.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/zod/index.js": {
+      "bytes": 105,
+      "imports": [
+        {
+          "path": "node_modules/zod/v3/external.js",
+          "kind": "import-statement",
+          "original": "./v3/external.js"
+        },
+        {
+          "path": "node_modules/zod/v3/external.js",
+          "kind": "import-statement",
+          "original": "./v3/external.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@infinite-canvas/shared/src/model-http.ts": {
+      "bytes": 11746,
+      "imports": [
+        {
+          "path": "node_modules/zod/index.js",
+          "kind": "import-statement",
+          "original": "zod"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/server/src/models/strata-lease-protocol.ts": {
+      "bytes": 25399,
+      "imports": [
+        {
+          "path": "node:child_process",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:fs",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:path",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:crypto",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:timers/promises",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node_modules/@infinite-canvas/shared/src/model-http.ts",
+          "kind": "import-statement",
+          "original": "@infinite-canvas/shared/model-http"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/server/src/models/strata-lifecycle.ts": {
+      "bytes": 14898,
+      "imports": [
+        {
+          "path": "node:crypto",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:fs/promises",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node_modules/@infinite-canvas/shared/src/model-http.ts",
+          "kind": "import-statement",
+          "original": "@infinite-canvas/shared/model-http"
+        },
+        {
+          "path": "packages/server/src/models/strata-lease-protocol.ts",
+          "kind": "import-statement",
+          "original": "./strata-lease-protocol.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "comfyui-gateway/src/gpu-admission.js": {
+      "bytes": 6729,
+      "imports": [
+        {
+          "path": "node:child_process",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:util",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:fs/promises",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/server/src/models/strata-runtime-contract.ts": {
+      "bytes": 7022,
+      "imports": [
+        {
+          "path": "node:crypto",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:child_process",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:util",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:fs/promises",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:path",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node_modules/@infinite-canvas/shared/src/model-http.ts",
+          "kind": "import-statement",
+          "original": "@infinite-canvas/shared/model-http"
+        },
+        {
+          "path": "packages/server/src/models/strata-lifecycle.ts",
+          "kind": "import-statement",
+          "original": "./strata-lifecycle.js"
+        },
+        {
+          "path": "comfyui-gateway/src/gpu-admission.js",
+          "kind": "import-statement",
+          "original": "../../../../comfyui-gateway/src/gpu-admission.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/server/src/models/strata-drain-barrier.ts": {
+      "bytes": 2908,
+      "imports": [
+        {
+          "path": "node_modules/@infinite-canvas/shared/src/model-http.ts",
+          "kind": "import-statement",
+          "original": "@infinite-canvas/shared/model-http"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/server/src/models/strata-real-io.ts": {
+      "bytes": 7774,
+      "imports": [
+        {
+          "path": "node_modules/@infinite-canvas/shared/src/model-http.ts",
+          "kind": "import-statement",
+          "original": "@infinite-canvas/shared/model-http"
+        },
+        {
+          "path": "comfyui-gateway/src/gpu-admission.js",
+          "kind": "import-statement",
+          "original": "../../../../comfyui-gateway/src/gpu-admission.js"
+        },
+        {
+          "path": "packages/server/src/models/strata-lifecycle.ts",
+          "kind": "import-statement",
+          "original": "./strata-lifecycle.js"
+        },
+        {
+          "path": "packages/server/src/models/strata-lease-protocol.ts",
+          "kind": "import-statement",
+          "original": "./strata-lease-protocol.js"
+        },
+        {
+          "path": "packages/server/src/models/strata-drain-barrier.ts",
+          "kind": "import-statement",
+          "original": "./strata-drain-barrier.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "entry.ts": {
+      "bytes": 208,
+      "imports": [
+        {
+          "path": "packages/server/src/models/strata-runtime-contract.ts",
+          "kind": "import-statement",
+          "original": "./packages/server/src/models/strata-runtime-contract.ts"
+        },
+        {
+          "path": "packages/server/src/models/strata-real-io.ts",
+          "kind": "import-statement",
+          "original": "./packages/server/src/models/strata-real-io.ts"
+        },
+        {
+          "path": "packages/server/src/models/strata-lease-protocol.ts",
+          "kind": "import-statement",
+          "original": "./packages/server/src/models/strata-lease-protocol.ts"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "../../../home/sean/projects/canvas-lab/docs/planning/WAR-169/evidence/p6c-2b3-r1c-20261212/gate-candidate.mjs": {
+      "imports": [
+        {
+          "path": "node:crypto",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:child_process",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:util",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:fs/promises",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:path",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:crypto",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:fs/promises",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:child_process",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:fs",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:path",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:crypto",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:timers/promises",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:child_process",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:util",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:fs/promises",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "exports": [
+        "createActivatedStrataResources",
+        "createStrataLeaseProtocol",
+        "createStrataRuntimeContract",
+        "createStrataTransitionVerifier",
+        "establishInitialStrataHandoff",
+        "initializeActivatedStrataHandoff",
+        "readLeaseIdentity",
+        "realStrataRuntimeIO",
+        "sameLeaseIdentity",
+        "verifyStrataGraphicsHandoff",
+        "withStrataLeaseLock"
+      ],
+      "entryPoint": "entry.ts",
+      "inputs": {
+        "packages/server/src/models/strata-runtime-contract.ts": {
+          "bytesInOutput": 5827
+        },
+        "node_modules/zod/v3/external.js": {
+          "bytesInOutput": 3282
+        },
+        "node_modules/zod/v3/helpers/util.js": {
+          "bytesInOutput": 3422
+        },
+        "node_modules/zod/v3/ZodError.js": {
+          "bytesInOutput": 3150
+        },
+        "node_modules/zod/v3/locales/en.js": {
+          "bytesInOutput": 4803
+        },
+        "node_modules/zod/v3/errors.js": {
+          "bytesInOutput": 145
+        },
+        "node_modules/zod/v3/helpers/parseUtil.js": {
+          "bytesInOutput": 3016
+        },
+        "node_modules/zod/v3/helpers/errorUtil.js": {
+          "bytesInOutput": 265
+        },
+        "node_modules/zod/v3/types.js": {
+          "bytesInOutput": 102742
+        },
+        "node_modules/zod/index.js": {
+          "bytesInOutput": 0
+        },
+        "node_modules/@infinite-canvas/shared/src/model-http.ts": {
+          "bytesInOutput": 11536
+        },
+        "packages/server/src/models/strata-lifecycle.ts": {
+          "bytesInOutput": 12281
+        },
+        "packages/server/src/models/strata-lease-protocol.ts": {
+          "bytesInOutput": 22860
+        },
+        "comfyui-gateway/src/gpu-admission.js": {
+          "bytesInOutput": 7345
+        },
+        "entry.ts": {
+          "bytesInOutput": 0
+        },
+        "packages/server/src/models/strata-drain-barrier.ts": {
+          "bytesInOutput": 2278
+        },
+        "packages/server/src/models/strata-real-io.ts": {
+          "bytesInOutput": 5891
+        }
+      },
+      "bytes": 190122
+    }
+  }
+}

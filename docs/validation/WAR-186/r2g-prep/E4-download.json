@@ -1,0 +1,9 @@
+{
+  "label": "E4",
+  "repo": "kandinskylab/Kandinsky-ImageSR-2.0-INT8-ConvRot",
+  "revision": "ac2ac3ea087bce5895ea433528cbf0f6e8f8af67",
+  "path": "/home/sean/projects/models/comfy/diffusion_models/Kandinsky-ImageSR-2.0-INT8-ConvRot.safetensors",
+  "size": 4002479920,
+  "sha256": "0235bdb16fa3c6c1169975b247f70f52127ceecae76b58399955a2172ddaf084",
+  "elapsed": 211.30810882600053
+}

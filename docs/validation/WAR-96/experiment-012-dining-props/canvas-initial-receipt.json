@@ -1,0 +1,18 @@
+{
+  "status": "PASS_OFFICIAL_API_READBACK",
+  "experimentNo": 12,
+  "stage": "initial",
+  "completedAtUtc": "2026-11-19T14:05:41.398978+00:00",
+  "wallDurationMs": 134,
+  "newNodeCount": 139,
+  "oldNodesUnchangedExceptOwnMain": true,
+  "oldConnectionsUnchanged": true,
+  "publishedNodeIds": [
+    "war96-012-scene-proposal",
+    "war96-012-initial-main",
+    "war96-012-initial-top",
+    "war96-012-initial-reverse",
+    "war96-012-initial-detail"
+  ],
+  "browserPixelVerified": false
+}

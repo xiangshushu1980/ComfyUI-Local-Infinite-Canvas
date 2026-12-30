@@ -1,0 +1,306 @@
+{
+  "cases": {
+    "fox-A": {
+      "prompt_id": "d215a94c-8388-468c-a0a2-9f852bb9b032",
+      "status": "success",
+      "file": "/home/sean/projects/ComfyUI/output/XIA-53/fox-A-nativeturbo-8s_00001_.mp4",
+      "size_bytes": 8355165,
+      "sha256": "f6ce997b2390a8d93950ce2649c0d19449acdb2ef95ff7ff87648ccc3654e5f7",
+      "duration_sec": 100.75,
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1024,
+            "height": 576,
+            "r_frame_rate": "24/1",
+            "nb_frames": "192"
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "r_frame_rate": "0/0",
+            "nb_frames": "251"
+          }
+        ],
+        "format": {
+          "duration": "8.000000"
+        }
+      }
+    },
+    "fox-B": {
+      "prompt_id": "a4b79fd7-b6ad-4ea1-8b3d-586fc8fbee57",
+      "status": "success",
+      "file": "/home/sean/projects/ComfyUI/output/XIA-53/fox-B-ref-nativeturbo-8s_00001_.mp4",
+      "size_bytes": 6416378,
+      "sha256": "a6351f081c61fa20f1d0a82929425a2c4518db291fddcadc05f4e949a0f5a525",
+      "duration_sec": 74.08,
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1024,
+            "height": 576,
+            "r_frame_rate": "24/1",
+            "nb_frames": "192"
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "r_frame_rate": "0/0",
+            "nb_frames": "251"
+          }
+        ],
+        "format": {
+          "duration": "8.000000"
+        }
+      }
+    },
+    "fox-C": {
+      "prompt_id": "b69da4e7-fccc-4c70-aafa-1758003a7ae8",
+      "status": "success",
+      "file": "/home/sean/projects/ComfyUI/output/XIA-53/fox-C-addguide-nativeturbo-8s_00001_.mp4",
+      "size_bytes": 6229935,
+      "sha256": "15ce58294160d6d677426ae6b07d4158d9f90ae48933572829c55cf4adee6c68",
+      "duration_sec": 72.86,
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1024,
+            "height": 576,
+            "r_frame_rate": "24/1",
+            "nb_frames": "192"
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "r_frame_rate": "0/0",
+            "nb_frames": "251"
+          }
+        ],
+        "format": {
+          "duration": "8.000000"
+        }
+      }
+    },
+    "dialogue-A": {
+      "prompt_id": "7deea2ce-5418-441a-802a-c58669fb006d",
+      "status": "success",
+      "file": "/home/sean/projects/ComfyUI/output/XIA-53/dialogue-A-nativeturbo-8s_00001_.mp4",
+      "size_bytes": 2350394,
+      "sha256": "ea5be379a983c48df2865695b1b9d8658c2cf7f2719342ee1199eb88352724f6",
+      "duration_sec": 65.24,
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1024,
+            "height": 576,
+            "r_frame_rate": "24/1",
+            "nb_frames": "192"
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "r_frame_rate": "0/0",
+            "nb_frames": "251"
+          }
+        ],
+        "format": {
+          "duration": "8.000000"
+        }
+      }
+    },
+    "dialogue-B": {
+      "prompt_id": "84db543c-2901-4bf6-be35-414d22fefb1f",
+      "status": "success",
+      "file": "/home/sean/projects/ComfyUI/output/XIA-53/dialogue-B-ref-nativeturbo-8s_00001_.mp4",
+      "size_bytes": 2335051,
+      "sha256": "fd47ae3d639674d26e4c01b746df3a0f94219b9d0a9a32a5a209671f58e6ac36",
+      "duration_sec": 70.51,
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1024,
+            "height": 576,
+            "r_frame_rate": "24/1",
+            "nb_frames": "192"
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "r_frame_rate": "0/0",
+            "nb_frames": "251"
+          }
+        ],
+        "format": {
+          "duration": "8.000000"
+        }
+      }
+    },
+    "dialogue-C": {
+      "prompt_id": "c077011b-75a9-4465-963e-62289e49670f",
+      "status": "success",
+      "file": "/home/sean/projects/ComfyUI/output/XIA-53/dialogue-C-addguide-nativeturbo-8s_00001_.mp4",
+      "size_bytes": 1850743,
+      "sha256": "09d206bf4d491b088393547088dbb8b9b146eddf553ca751948309d00cf78e0a",
+      "duration_sec": 68.77,
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1024,
+            "height": 576,
+            "r_frame_rate": "24/1",
+            "nb_frames": "192"
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "r_frame_rate": "0/0",
+            "nb_frames": "251"
+          }
+        ],
+        "format": {
+          "duration": "8.000000"
+        }
+      }
+    }
+  },
+  "comparison_to_A_derived_guides": {
+    "fox-A": [
+      {
+        "frame": 65,
+        "guide_image": "XIA53_fox-guide-crouch.png",
+        "mae_0_to_255": 0.0
+      },
+      {
+        "frame": 110,
+        "guide_image": "XIA53_fox-guide-air.png",
+        "mae_0_to_255": 0.0
+      },
+      {
+        "frame": 132,
+        "guide_image": "XIA53_fox-guide-land.png",
+        "mae_0_to_255": 0.0
+      }
+    ],
+    "fox-B": [
+      {
+        "frame": 65,
+        "guide_image": "XIA53_fox-guide-crouch.png",
+        "mae_0_to_255": 49.905
+      },
+      {
+        "frame": 110,
+        "guide_image": "XIA53_fox-guide-air.png",
+        "mae_0_to_255": 57.019
+      },
+      {
+        "frame": 132,
+        "guide_image": "XIA53_fox-guide-land.png",
+        "mae_0_to_255": 44.771
+      }
+    ],
+    "fox-C": [
+      {
+        "frame": 65,
+        "guide_image": "XIA53_fox-guide-crouch.png",
+        "mae_0_to_255": 3.826
+      },
+      {
+        "frame": 110,
+        "guide_image": "XIA53_fox-guide-air.png",
+        "mae_0_to_255": 3.822
+      },
+      {
+        "frame": 132,
+        "guide_image": "XIA53_fox-guide-land.png",
+        "mae_0_to_255": 5.235
+      }
+    ],
+    "dialogue-A": [
+      {
+        "frame": 75,
+        "guide_image": "XIA53_dialogue-guide-B.png",
+        "mae_0_to_255": 0.0
+      },
+      {
+        "frame": 140,
+        "guide_image": "XIA53_dialogue-guide-A.png",
+        "mae_0_to_255": 0.0
+      }
+    ],
+    "dialogue-B": [
+      {
+        "frame": 75,
+        "guide_image": "XIA53_dialogue-guide-B.png",
+        "mae_0_to_255": 34.715
+      },
+      {
+        "frame": 140,
+        "guide_image": "XIA53_dialogue-guide-A.png",
+        "mae_0_to_255": 41.427
+      }
+    ],
+    "dialogue-C": [
+      {
+        "frame": 75,
+        "guide_image": "XIA53_dialogue-guide-B.png",
+        "mae_0_to_255": 3.622
+      },
+      {
+        "frame": 140,
+        "guide_image": "XIA53_dialogue-guide-A.png",
+        "mae_0_to_255": 2.924
+      }
+    ]
+  },
+  "source_note": "All reference/guide images for B and C were extracted from the corresponding A output; exploratory self-derived reference, not independent storyboard generalization",
+  "automated_scene_cuts_threshold_0_3": {
+    "fox-A": [
+      46,
+      88
+    ],
+    "fox-B": [
+      46,
+      88
+    ],
+    "fox-C": [
+      46,
+      89
+    ],
+    "dialogue-A": [
+      58,
+      121
+    ],
+    "dialogue-B": [
+      56,
+      117
+    ],
+    "dialogue-C": [
+      55,
+      118
+    ]
+  }
+}

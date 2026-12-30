@@ -1,0 +1,14 @@
+{
+  "automaticProjection": true,
+  "cards": 7,
+  "groups": 2,
+  "closedProcess": true,
+  "offlinePending": true,
+  "deleteRetained": true,
+  "explicitRestore": true,
+  "repeatOps": 0,
+  "wrongProjectRejected": true,
+  "modelRequests": 0,
+  "knowledgeReads": 3,
+  "pageErrors": []
+}

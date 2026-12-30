@@ -1,0 +1,237 @@
+{
+  "date": "2026-11-30",
+  "scope": "R5c preflight only; read-only inspection, no Agent turn or data mutation",
+  "dcr": {
+    "account": "kshell@live.cn",
+    "device": "Eric",
+    "online": true
+  },
+  "runtime": {
+    "preview_agent_port": 17475,
+    "preview_agent_health_http": 200,
+    "preview_codex_busy": false,
+    "preview_conversation_status": "ready",
+    "preview_clients": 1,
+    "preview_mcp_statuses": {
+      "infinite-canvas": {
+        "status": "ready"
+      },
+      "codex_apps": {
+        "status": "ready"
+      }
+    },
+    "active_remote_terminal_sessions": 0,
+    "production_ports_listening": [
+      3000,
+      17373,
+      8190
+    ]
+  },
+  "r5b_correction": {
+    "report": "docs/validation/WAR-164/R5b-real-agent-readonly-20261130.md",
+    "report_sha256": "a4307b1740c8245dafd37777dbc2965695a209e878e08d87a253850b13718ce1",
+    "evidence": "docs/validation/WAR-164/R5b-agent-evidence/r5b-agent-turn-evidence.json",
+    "evidence_sha256": "b40e06d042fdd038d1026da039b3600d7a19c81c565c9667633dfd257a1f287b",
+    "canvas_storage_revision": 23,
+    "director_object_count": 3,
+    "director_objects": [
+      {
+        "ref": "SC1",
+        "version_ref": "V1",
+        "kind": "scene"
+      },
+      {
+        "ref": "S1",
+        "version_ref": "V2",
+        "kind": "shot"
+      },
+      {
+        "ref": "S2",
+        "version_ref": "V3",
+        "kind": "shot"
+      }
+    ]
+  },
+  "original_i4c": {
+    "root": "/home/sean/.local/share/canvas-lab-validation/WAR-159/I4c/story",
+    "project_id": "WAR44-WAIT",
+    "database": {
+      "sha256": "4922d6deed0636a13381ebcebc110bc2ccfc4d8d9a8d2f0425c2cecd0e33917d",
+      "bytes": 405504,
+      "objects": 6,
+      "versions": 5,
+      "attempts": 4,
+      "tasks": 4,
+      "processes": 4,
+      "take_choices": 1,
+      "plan_reviews": 1,
+      "plan_decisions": 2,
+      "generation_batches": 1,
+      "resource_grants": 1
+    },
+    "objects": 6,
+    "versions": 5,
+    "attempts": 4,
+    "tasks": 4,
+    "processes": 4,
+    "take_choices": 1,
+    "current_take_choices": 1,
+    "selected_real_take": {
+      "project_id": "WAR44-WAIT",
+      "take_id": "take-83ab7dbe0e46852adf70ed443d872210",
+      "take_version_id": "2f226876-9fa1-412d-b15e-a7220957e86c",
+      "segment_id": "segment-main",
+      "attempt_id": "4fe1e6e6-1423-4ab3-93a5-3906756423b1",
+      "choice_command_id": "WAR44-I3E-OWNER-A-CHOICE-20261127",
+      "choice_command_digest": "bb822c7ed6a2922d07872bf5ef0ec98e58861a25d85b12ffcbd92048bcb0bedd",
+      "choice_verdict": "selected",
+      "choice_actor": "local-owner",
+      "current_choice_command_id": "WAR44-I3E-OWNER-A-CHOICE-20261127",
+      "attempt_executor": "h3-native",
+      "attempt_state": "success",
+      "attempt_result_sha": "36e5e2aaf0dc354715013c6d0a7fb19c544b79884d650971446514e0ea7f50eb",
+      "media_sha256": "36e5e2aaf0dc354715013c6d0a7fb19c544b79884d650971446514e0ea7f50eb",
+      "media_bytes": 1454132,
+      "assessments": [
+        {
+          "kind": "technical",
+          "media_sha": "36e5e2aaf0dc354715013c6d0a7fb19c544b79884d650971446514e0ea7f50eb",
+          "actor": "ffprobe-ffmpeg",
+          "verdict": "pass"
+        },
+        {
+          "kind": "director",
+          "media_sha": "36e5e2aaf0dc354715013c6d0a7fb19c544b79884d650971446514e0ea7f50eb",
+          "actor": "manual-director-review",
+          "verdict": "pass"
+        }
+      ]
+    },
+    "plan_sha256": "d8b8159b212f39d7bbcbe7c37cb18492923f625202eecb81f3923051eb134698"
+  },
+  "n5a_integer_reconstruction": {
+    "root": "/home/sean/.local/share/canvas-lab-validation/WAR-164/N5a/workspace-r2",
+    "namespace": "ws-4252a25c-f1ca-4b9e-a86d-45d4356a72de",
+    "reconstruction_sha256": "128cbb49196ff7df3e18992af9897e29954142d5245a9021c33fcb5dda9b7cd2",
+    "frozen_authority_root": "/home/sean/.local/share/canvas-lab-validation/WAR-164/N5a/frozen-authority/workspace-r2",
+    "frozen_domain_database": {
+      "sha256": "bcded296d3d83fc2214c74da2460a19e52e87f148cc0dc701d152c41d84005f3",
+      "bytes": 479232,
+      "objects": 7,
+      "versions": 6,
+      "attempts": 0,
+      "tasks": 0,
+      "processes": 0,
+      "take_choices": 0,
+      "plan_reviews": 0,
+      "plan_decisions": 0,
+      "generation_batches": 0,
+      "resource_grants": 0
+    },
+    "frozen_object_refs": [
+      "E1/V1",
+      "E2/V2",
+      "E3/V3",
+      "SC1/V4",
+      "S1/V5",
+      "S2/V6",
+      "SEG1 (no version)"
+    ],
+    "live_workspace_domain_database": {
+      "sha256": "f5ad6c87dcd8f0165f496d7bd78f6aa4c6aed6f46b2af032f076b1cf876a96de",
+      "bytes": 491520,
+      "objects": 8,
+      "versions": 8,
+      "attempts": 4,
+      "tasks": 4,
+      "processes": 4,
+      "take_choices": 1,
+      "plan_reviews": 1,
+      "plan_decisions": 2,
+      "generation_batches": 1,
+      "resource_grants": 1
+    }
+  },
+  "n5b2_controlled_take_not_user_selection": {
+    "take_object": {
+      "story_id": 1,
+      "kind": "take",
+      "id": 1,
+      "parent_kind": "segment",
+      "parent_id": 1,
+      "current_version": 8
+    },
+    "take_version": {
+      "id": 8,
+      "story_id": 1,
+      "kind": "take",
+      "object_id": 1,
+      "parent_id": null,
+      "ordinal": 1,
+      "sha256": "36e5e2aaf0dc354715013c6d0a7fb19c544b79884d650971446514e0ea7f50eb"
+    },
+    "choice": {
+      "seq": 1,
+      "command_id": 26,
+      "story_id": 1,
+      "segment_kind": "segment",
+      "segment_id": 1,
+      "segment_version_id": 7,
+      "take_kind": "take",
+      "take_id": 1,
+      "take_version_id": 8,
+      "attempt_id": 4,
+      "media_sha": "36e5e2aaf0dc354715013c6d0a7fb19c544b79884d650971446514e0ea7f50eb",
+      "previous_command_id": null,
+      "verdict": "rejected",
+      "actor": "N5b2-controlled-test-not-user-approval"
+    },
+    "meaning": "N5b2 controlled loopback test candidate; rejected by test actor, not the real I4c selected Take"
+  },
+  "configuration": {
+    "current_r5b_preview_original_integer_config": "/home/sean/.local/share/canvas-lab-validation/WAR-164/R4b/user-preview-20261130/original-integer.json",
+    "current_r5b_preview_professional_bindings": 0,
+    "current_preview_namespace": "ws-f10700ec-af62-4426-810e-23d187fc887c",
+    "n5a_product_professional_bindings": 1,
+    "n5a_source_root": "/home/sean/.local/share/canvas-lab-validation/WAR-159/I4c/story",
+    "n5a_handoff_root": "/home/sean/.local/share/canvas-lab-validation/WAR-164/N2c-2c2/test-tmp/compiler-copy/ws/stories/ST1",
+    "handoff_directory_count": 3,
+    "handoff_directory_names": [
+      "af10637be687f3435e158584f8cab0b635254703241aa678ae8325d240303fe2",
+      "f8ff36a4e87a64c7756a80a3656c6b740db07ec52871652d672defde6ad6e00b",
+      "fcb816c5940d723d226c8c16f39a195c205dbd60d822f09ad85828d33ee439ab"
+    ],
+    "n5a_product_json_sha256": "5bdad152ca4b43b6884892f6be5f4567870d4a26868deda30e3135ccca3b4595"
+  },
+  "diagnostic_errors": [
+    {
+      "error": "FileNotFoundError when probing frozen-authority/.../ST1/handoffs",
+      "cause": "handoffs is not nested under the story root; configured handoffRoot is the external N2c-2c2 compiler-copy path in N5a product.json.",
+      "impact": "Read-only inspection path mistake only; no source data changed."
+    },
+    {
+      "error": "SQLite query attempted versions.kind on the legacy I4c DB",
+      "cause": "Legacy versions schema uses object_id/id/sha256; it has no kind column.",
+      "impact": "Diagnostic query error only; corrected with PRAGMA table_info and valid read-only queries."
+    },
+    {
+      "error": "First R5c probe treated take_choices.digest as media SHA",
+      "cause": "In legacy I4c schema this digest is the choice-command digest; actual media SHA is the selected Take version SHA and attempt result SHA.",
+      "impact": "Read-only probe assertion failed; corrected by resolving take_version.sha256 and matching attempts.result_sha/take_assessments.media_sha."
+    }
+  ],
+  "next_step": [
+    "Do not use the live N5a workspace-r2 database as the real I4c history: it contains N5b2 controlled-test Take id 1/V8 and a rejected choice by N5b2-controlled-test-not-user-approval.",
+    "Use a disposable copy of N5a frozen-authority/workspace-r2 for any R5c runtime binding; preserve frozen authority and original I4c root unchanged.",
+    "Derive the professional binding from N5a product.json only after validating the exact source bundle, Plan/Shot versions and configured handoffRoot compatibility. The current R5b preview original-integer.json has professional=[] and is bound to its own preview workspace, not the N5a Wait story.",
+    "Continue through the existing Canvas Agent built-in chat path; do not build a second Agent architecture or alter the active R5b preview/production services. R5c remains read-only; no approval, dispatch, generation, GPU/H3, or UI changes."
+  ],
+  "non_actions": [
+    "No source code changes",
+    "No original I4c or N5a DB writes",
+    "No preview/production config changes",
+    "No service restarts or shutdowns",
+    "No GPU/H3/Codex inference in R5c preflight",
+    "No Git commit"
+  ]
+}

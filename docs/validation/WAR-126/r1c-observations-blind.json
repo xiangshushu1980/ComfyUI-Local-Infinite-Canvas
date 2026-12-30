@@ -1,0 +1,484 @@
+{
+  "schema": "WAR126-R1c-blind-observations-v1",
+  "source": "WAR-121 frozen masks; no new inference",
+  "width": 960,
+  "height": 540,
+  "observations": [
+    {
+      "frame": 1,
+      "label": "chair",
+      "score": 0.81441,
+      "maskPixels": 7742,
+      "bbox": [
+        472,
+        362,
+        573,
+        524
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/P4_Chair_Cluster_01-f0001.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0001_i01.png",
+      "maskSha256": "cb042853e36a1a8b4caf586ba8e645e762e7738914ad79b0120a13531f0abeac",
+      "observationId": "f0001-chair-00",
+      "edgeCropped": false
+    },
+    {
+      "frame": 1,
+      "label": "chair",
+      "score": 0.38958,
+      "maskPixels": 1095,
+      "bbox": [
+        543,
+        351,
+        592,
+        418
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/P4_Chair_Cluster_04-f0001.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0001_i06.png",
+      "maskSha256": "34a69170a876f5d7974272358c27f11ca8b987adb2091d0089b3ad1484ba5ebc",
+      "observationId": "f0001-chair-01",
+      "edgeCropped": false
+    },
+    {
+      "frame": 1,
+      "label": "chair",
+      "score": 0.83908,
+      "maskPixels": 11322,
+      "bbox": [
+        620,
+        408,
+        763,
+        540
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/P4_Chair_Cluster_02-f0001.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0001_i00.png",
+      "maskSha256": "19eb0ec712d7965098833408c0b4dc04a838b76e64d4aa76116969f5a32617af",
+      "observationId": "f0001-chair-02",
+      "edgeCropped": true
+    },
+    {
+      "frame": 1,
+      "label": "couch",
+      "score": 0.81416,
+      "maskPixels": 33003,
+      "bbox": [
+        2,
+        426,
+        415,
+        535
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/P4_Couch_Cluster_03-f0001.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_couch_f0001_i02.png",
+      "maskSha256": "0f33abda09d41c140301982df8fab9bfd06c55cca9f2c64db5305e809204f018",
+      "observationId": "f0001-couch-00",
+      "edgeCropped": true
+    },
+    {
+      "frame": 1,
+      "label": "dining table",
+      "score": 0.77743,
+      "maskPixels": 14031,
+      "bbox": [
+        531,
+        343,
+        766,
+        519
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/table-f0001.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-second-round-20261123/yolo_table_0001_inst03.png",
+      "maskSha256": "8709244994ac635af7f68848b770f01423f6eb22ef0a7f66abe135534971d928",
+      "observationId": "f0001-dining-table-00",
+      "edgeCropped": false
+    },
+    {
+      "frame": 24,
+      "label": "chair",
+      "score": 0.82921,
+      "maskPixels": 8094,
+      "bbox": [
+        458,
+        357,
+        569,
+        522
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/P4_Chair_Cluster_01-f0024.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0024_i01.png",
+      "maskSha256": "44e1f82f5cff7635153af2fa99b01ced4a51f52657f5b1d04eefa033753608b2",
+      "observationId": "f0024-chair-00",
+      "edgeCropped": false
+    },
+    {
+      "frame": 24,
+      "label": "chair",
+      "score": 0.3647,
+      "maskPixels": 1223,
+      "bbox": [
+        525,
+        350,
+        575,
+        417
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/P4_Chair_Cluster_04-f0024.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0024_i08.png",
+      "maskSha256": "bc6b00a67f9a0dbe8dc54e36d53bd00aa55af34087d72380ea51dd7c94228bc2",
+      "observationId": "f0024-chair-01",
+      "edgeCropped": false
+    },
+    {
+      "frame": 24,
+      "label": "chair",
+      "score": 0.84613,
+      "maskPixels": 10092,
+      "bbox": [
+        611,
+        405,
+        753,
+        540
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/P4_Chair_Cluster_02-f0024.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0024_i00.png",
+      "maskSha256": "26d181c0fe3fd0094cc86d76ffdae76a898a5335598a91d0d3d562751afcb8c4",
+      "observationId": "f0024-chair-02",
+      "edgeCropped": true
+    },
+    {
+      "frame": 24,
+      "label": "couch",
+      "score": 0.80377,
+      "maskPixels": 30701,
+      "bbox": [
+        1,
+        430,
+        412,
+        536
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/P4_Couch_Cluster_03-f0024.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_couch_f0024_i02.png",
+      "maskSha256": "ca56a98b99ee39dc51969714692d123b8df95565cb453868e73d59aa798d4fb4",
+      "observationId": "f0024-couch-00",
+      "edgeCropped": true
+    },
+    {
+      "frame": 24,
+      "label": "dining table",
+      "score": 0.77341,
+      "maskPixels": 13521,
+      "bbox": [
+        520,
+        343,
+        756,
+        519
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/table-f0024.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-second-round-20261123/yolo_table_0024_inst03.png",
+      "maskSha256": "fe475523763264350ee8eb37c1900ac79aeed7899265a92c4eb097be0a53a627",
+      "observationId": "f0024-dining-table-00",
+      "edgeCropped": false
+    },
+    {
+      "frame": 48,
+      "label": "chair",
+      "score": 0.86483,
+      "maskPixels": 7649,
+      "bbox": [
+        432,
+        356,
+        530,
+        519
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/P4_Chair_Cluster_01-f0048.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0048_i00.png",
+      "maskSha256": "b0f66a8dfc28d0d8d25410871332f83a702441a7db12007e40c5311110563b02",
+      "observationId": "f0048-chair-00",
+      "edgeCropped": false
+    },
+    {
+      "frame": 48,
+      "label": "chair",
+      "score": 0.33844,
+      "maskPixels": 1407,
+      "bbox": [
+        488,
+        349,
+        532,
+        415
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/P4_Chair_Cluster_04-f0048.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0048_i09.png",
+      "maskSha256": "654efee241cbfeb60cb08b666e4cb823f1d6c959875923a85e2c8f5d20300223",
+      "observationId": "f0048-chair-01",
+      "edgeCropped": false
+    },
+    {
+      "frame": 48,
+      "label": "chair",
+      "score": 0.74603,
+      "maskPixels": 8365,
+      "bbox": [
+        584,
+        390,
+        721,
+        539
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/P4_Chair_Cluster_02-f0048.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0048_i02.png",
+      "maskSha256": "adae155f67ec96926da1ad5fecc07e8c9babb86645f67c4f593cdf1e403d4e05",
+      "observationId": "f0048-chair-02",
+      "edgeCropped": true
+    },
+    {
+      "frame": 48,
+      "label": "couch",
+      "score": 0.78291,
+      "maskPixels": 27461,
+      "bbox": [
+        2,
+        440,
+        402,
+        538
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/P4_Couch_Cluster_03-f0048.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_couch_f0048_i01.png",
+      "maskSha256": "53595c00786b1ae0cbd272be409360e4e2cfd864ab81691cec6b03fc92bd17e5",
+      "observationId": "f0048-couch-00",
+      "edgeCropped": true
+    },
+    {
+      "frame": 48,
+      "label": "dining table",
+      "score": 0.73694,
+      "maskPixels": 13378,
+      "bbox": [
+        488,
+        347,
+        703,
+        526
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/table-f0048.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-second-round-20261123/yolo_table_0048_inst03.png",
+      "maskSha256": "aff92df2775c1207af05d1d851c0f8e7f41a190f8b5cbf56387669713a6223e9",
+      "observationId": "f0048-dining-table-00",
+      "edgeCropped": false
+    },
+    {
+      "frame": 71,
+      "label": "chair",
+      "score": 0.75564,
+      "maskPixels": 3080,
+      "bbox": [
+        415,
+        413,
+        489,
+        517
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/P4_Chair_Cluster_01-f0071.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0071_i02.png",
+      "maskSha256": "4af262ef0043dd743c00c6caf341c2be6ad438385b01861345a5e6f32dd79986",
+      "observationId": "f0071-chair-00",
+      "edgeCropped": false
+    },
+    {
+      "frame": 71,
+      "label": "chair",
+      "score": 0.50846,
+      "maskPixels": 1327,
+      "bbox": [
+        441,
+        349,
+        483,
+        415
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/P4_Chair_Cluster_04-f0071.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0071_i04.png",
+      "maskSha256": "40fa727cb208486a3b0478b40b7b091e374bf2d055dfd0af80980ba14a79cdf4",
+      "observationId": "f0071-chair-01",
+      "edgeCropped": false
+    },
+    {
+      "frame": 71,
+      "label": "chair",
+      "score": 0.79276,
+      "maskPixels": 8952,
+      "bbox": [
+        555,
+        365,
+        691,
+        539
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/P4_Chair_Cluster_02-f0071.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0071_i01.png",
+      "maskSha256": "4ac77c0c66bcc32e62adac3ef1ce84ca1f64e0d7bb2cf1a5a722c4bfb4a007a7",
+      "observationId": "f0071-chair-02",
+      "edgeCropped": true
+    },
+    {
+      "frame": 71,
+      "label": "couch",
+      "score": 0.34688,
+      "maskPixels": 16563,
+      "bbox": [
+        3,
+        475,
+        393,
+        537
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/P4_Couch_Cluster_03-f0071.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_couch_f0071_i08.png",
+      "maskSha256": "04c8c7e665871d40b6677f77caa76adc56e528a5c53bbac338d903159fc69747",
+      "observationId": "f0071-couch-00",
+      "edgeCropped": false
+    },
+    {
+      "frame": 71,
+      "label": "dining table",
+      "score": 0.81563,
+      "maskPixels": 13730,
+      "bbox": [
+        450,
+        336,
+        643,
+        523
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/table-f0071.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-second-round-20261123/yolo_table_0071_inst00.png",
+      "maskSha256": "55be238dda2ede01937ccd8cd6ce890d89553e92fbb12563df4d98593d046c75",
+      "observationId": "f0071-dining-table-00",
+      "edgeCropped": false
+    },
+    {
+      "frame": 94,
+      "label": "chair",
+      "score": 0.50628,
+      "maskPixels": 2029,
+      "bbox": [
+        398,
+        414,
+        448,
+        509
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/P4_Chair_Cluster_01-f0094.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0094_i03.png",
+      "maskSha256": "564e86c4f9092852c9ca5142308e1b5413562fc23f66b921771c09298aad593f",
+      "observationId": "f0094-chair-00",
+      "edgeCropped": false
+    },
+    {
+      "frame": 94,
+      "label": "chair",
+      "score": 0.70547,
+      "maskPixels": 7977,
+      "bbox": [
+        522,
+        353,
+        639,
+        536
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/P4_Chair_Cluster_02-f0094.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0094_i01.png",
+      "maskSha256": "d7e1616df04aeb3059d2ae38d333ba1604ec6817b8759f7eb7a9d7ff36c96861",
+      "observationId": "f0094-chair-01",
+      "edgeCropped": false
+    },
+    {
+      "frame": 94,
+      "label": "dining table",
+      "score": 0.83545,
+      "maskPixels": 12320,
+      "bbox": [
+        407,
+        339,
+        587,
+        518
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/table-f0094.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-second-round-20261123/yolo_table_0094_inst00.png",
+      "maskSha256": "bf2d220cdd0bd3c0842ccb8ec92145a6c9b2623e4dde91e2ec1b5c464b4c3b26",
+      "observationId": "f0094-dining-table-00",
+      "edgeCropped": false
+    },
+    {
+      "frame": 118,
+      "label": "chair",
+      "score": 0.39182,
+      "maskPixels": 1809,
+      "bbox": [
+        386,
+        418,
+        418,
+        525
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/P4_Chair_Cluster_01-f0118.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0118_i01.png",
+      "maskSha256": "a6c1b2ce549cab0541ae4dbef2dccf90f047b4096f90fd93943f21c8927480d8",
+      "observationId": "f0118-chair-00",
+      "edgeCropped": false
+    },
+    {
+      "frame": 118,
+      "label": "dining table",
+      "score": 0.17672,
+      "maskPixels": 10631,
+      "bbox": [
+        386,
+        332,
+        541,
+        511
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/table-f0118.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-second-round-20261123/yolo_table_0118_inst02.png",
+      "maskSha256": "edc7a75789f61883129aeef337a6a088f77e6983e4646167e29d1501c29a49c2",
+      "observationId": "f0118-dining-table-00",
+      "edgeCropped": false
+    },
+    {
+      "frame": 141,
+      "label": "chair",
+      "score": 0.41367,
+      "maskPixels": 1527,
+      "bbox": [
+        383,
+        419,
+        408,
+        525
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/P4_Chair_Cluster_01-f0141.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0141_i01.png",
+      "maskSha256": "42282ad008589e4c6380176e6e98733728404e821a11f0ec84f561b35a2cba0e",
+      "observationId": "f0141-chair-00",
+      "edgeCropped": false
+    },
+    {
+      "frame": 141,
+      "label": "chair",
+      "score": 0.3402,
+      "maskPixels": 10302,
+      "bbox": [
+        478,
+        348,
+        589,
+        533
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/P4_Chair_Cluster_02-f0141.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0141_i03.png",
+      "maskSha256": "6abf65397b9af5165b5557bff73897a43612eee19f2675bddf44dc804c36b0da",
+      "observationId": "f0141-chair-01",
+      "edgeCropped": false
+    },
+    {
+      "frame": 141,
+      "label": "dining table",
+      "score": 0.62685,
+      "maskPixels": 11891,
+      "bbox": [
+        383,
+        339,
+        526,
+        518
+      ],
+      "binaryPath": "/tmp/war126-r1b-masks/table-f0141.bin",
+      "maskFile": "/mnt/i/BlenderAssets/Incoming/WAR121-second-round-20261123/yolo_table_0141_inst00.png",
+      "maskSha256": "49dc46d0520ecc5ccd9742cdf0a5fbda74039bd346c19d8e014426a79829bb62",
+      "observationId": "f0141-dining-table-00",
+      "edgeCropped": false
+    }
+  ]
+}

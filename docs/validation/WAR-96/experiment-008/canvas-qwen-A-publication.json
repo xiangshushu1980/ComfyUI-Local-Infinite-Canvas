@@ -1,0 +1,15 @@
+{
+  "status": "PUBLISHED_API_ONLY",
+  "variant": "A",
+  "nodeId": "war96-008-qwen-a",
+  "priorCount": 57,
+  "afterCount": 58,
+  "oldNodesPreserved": true,
+  "oldConnectionsPreserved": true,
+  "newConnections": 1,
+  "imageSha": "da0017d3e5346ad71571821f6377027510ab797f38069a19b76449e20620ff37",
+  "browserPixelsVerified": false,
+  "startedAtUtc": "2026-11-19T08:27:33.937575+00:00",
+  "endedAtUtc": "2026-11-19T08:27:33.997243+00:00",
+  "durationMs": 60
+}

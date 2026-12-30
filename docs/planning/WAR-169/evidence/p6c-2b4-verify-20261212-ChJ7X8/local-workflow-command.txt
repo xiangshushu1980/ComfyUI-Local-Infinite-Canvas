@@ -1,0 +1,1 @@
+node --import tsx --test --test-concurrency=2 src/models/{local-workflows,real-local-workflows}.test.ts

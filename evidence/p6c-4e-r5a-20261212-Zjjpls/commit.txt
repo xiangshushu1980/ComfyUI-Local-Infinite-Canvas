@@ -1,0 +1,15 @@
+commit e018f719a0d51d59459d39aff8e1bd52c26b53f9
+Author:     shushu <xiangshushu@hotmail.com>
+AuthorDate: Sat Dec 12 23:54:10 2026 +0800
+Commit:     shushu <xiangshushu@hotmail.com>
+CommitDate: Sat Dec 12 23:54:10 2026 +0800
+
+    fix(canvas): seal replacement recovery and revoke stale load custody
+
+ .../src/models/professional-replacement.test.ts    | 47 ++++++++++++
+ packages/server/src/models/strata-lifecycle.ts     | 14 +++-
+ packages/server/src/models/strata-real-io.test.ts  | 46 +++++++++++-
+ packages/server/src/models/strata-real-io.ts       |  5 +-
+ packages/server/src/storage/fs-storage.ts          | 13 +++-
+ .../server/src/storage/professional-replacement.ts | 86 +++++++++++++++++++---
+ 6 files changed, 189 insertions(+), 22 deletions(-)

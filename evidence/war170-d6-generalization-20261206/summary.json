@@ -1,0 +1,15 @@
+{
+  "ref": "N@1",
+  "sha": "c3da6521465c38c7967c934664e28ba42b2e610c643d27c1348c1136a781ace2",
+  "objects": 30,
+  "anchors": 36,
+  "counts": {
+    "chapters": 1,
+    "scenes": 5,
+    "events": 12,
+    "reveal": 2,
+    "gaps": 6,
+    "analysis": 3
+  },
+  "nodes": 1
+}

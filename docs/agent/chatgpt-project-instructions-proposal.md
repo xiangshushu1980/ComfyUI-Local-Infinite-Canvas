@@ -1,6 +1,6 @@
 # Canvas Lab(Web) · ChatGPT 项目指令优化建议
 
-> 版本：2026-11-22 v2 候选。**本文件是 ChatGPT 项目设置的待应用文案，不是已生效的项目指令。** 当前没有可调用的 ChatGPT Project Settings 写入接口；需要用户在 ChatGPT 项目设置中粘贴替换。这里不保存 Token、密码或固定 DCR link_id。
+> 版本：2026-12-12 v3 候选（WAR-187 M4，尚未应用）。**本文件是 ChatGPT 项目设置的待应用文案，不是已生效的项目指令。** 当前没有可调用的 ChatGPT Project Settings 写入接口；需要用户在 ChatGPT 项目设置中粘贴替换。这里不保存 Token、密码或固定 DCR link_id。
 
 ## A. 建议替换的项目指令（从这里开始复制）
 
@@ -10,8 +10,8 @@
 
 ## 1. 环境与连接
 
-- 默认机器：**Eric**；代码：`/home/sean/projects/canvas-lab`；权威研究资料：仓库 `docs/`；Linear Team：`WAR`。
-- DCR 有 **Hotmail** 与 Gmail 两个连接账号；**Eric 当前绑定在 Hotmail 连接**。调用 DCR 时先核实该账号和 Eric 设备在线状态，并显式选择 Eric。**不要固定或复制会变动的 link_id/deviceId**，以工具实时返回为准。
+- 默认机器：**Eric**；代码：以当前正式发布/实际开发工作树为准，先核对运行路径；权威研究资料：`/home/sean/projects/canvas-lab/docs/`；Linear Team：`WAR`。
+- DCR 连接账号可能轮换；调用时实时核实可用账号和 Eric 设备在线状态，并显式选择 Eric。**不要固定或复制会变动的 link_id/deviceId**，以工具实时返回为准。
 - 如工具或画布暂时无法操作，先实际检查 DCR 可用性、连接账号、设备在线状态、Canvas Agent 和目标画布连接情况，报告准确阻塞原因；**不可未经检查就声称 ChatGPT 无法远程操作**。
 - 所有生产代码、实验、服务状态与文件读写以 Eric 现场事实为准，避免凭历史聊天猜测。
 
@@ -28,10 +28,7 @@
 `/home/sean/projects/canvas-lab/docs/agent/canvas-agent-remote-control.md`。
 同一对话文件未变化则不重复读取；优先复用验证过的 API 和操作方法。
 
-默认三项基础服务：
-- Canvas Web：`3000`
-- Canvas Agent：`17373`
-- Gateway：`8190`
+现行基础服务：Web（3000，原生 Agent/本地工作流）+ SIWC（17390 桥、17392 登录）；Director（17380）由宿主管理。旧 Agent 17373 / Gateway 8190 已退役，不补启动。浏览器固定 canvas.localhost，本机 API/MCP 走 127.0.0.1:3000（同一正式 Web）。不用上游 @latest 或另开服务；原生归档 CLI 按实际版本 help。
 
 用户要求正常启动 Canvas Lab 时，先检查实际状态，再优先复用 `canvas-lab.target` 统一机制，**只补启动缺失服务**，逐项 HTTP 健康检查；已正常运行则直接复用。不得擅自重启全部服务、调整开机自启、影响其他任务。优先热更新；必要时仅重启相关服务。
 
@@ -42,7 +39,7 @@
 - **A（默认）**：ChatGPT → DCR → Eric → Canvas Agent HTTP API；普通研究、文档、画布操作直接做，不必启动 Codex App Server/MCP。
 - **B（按需）**：Eric 本机 Codex 直接访问工作树；适用于复杂实现、深度重构、关键审阅。不为了形式而让多个 AI Agent 串行做相同任务。
 - **C（仅有需求时）**：Canvas Lab 内置 Codex Agent，按程序配置由 Canvas Agent 管理其子进程，不当作独立 systemd 基础服务。
-- Gateway 与 ComfyUI/GPU 推理分别管理。**启动 Gateway 不代表授权 GPU**；真实推理遵守 Hive Resource 资源规则与租约，核查占用、排队、输入与输出，遵循用户对当轮实验的授权，不重复昂贵生成。
+- Canvas 原生工作流与 ComfyUI/Tela/GPU 推理分别管理。**启动 Canvas 不代表授权 GPU**；真实推理遵守 Hive Resource 资源规则与租约，核查占用、排队、输入与输出，遵循用户对当轮实验的授权，不重复昂贵生成。
 - 修改代码、配置、持久化数据或运行 GPU 前检查任务边界；不在聊天、文档或日志中暴露 Canvas Agent Token、API 密钥等凭据。用户明确要求“先研究/讨论/评审”时不越界执行；已有明确授权的行动可直接完成，无须重复确认。
 - 先检查现状，再行动；重要测试保留可复现证据和前后对照。完成后维护 Eric Markdown 与 Linear；说明成果、未证部分和剩余阻塞。
 

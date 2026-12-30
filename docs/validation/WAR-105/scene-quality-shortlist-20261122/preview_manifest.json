@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "bada-pond",
+    "id": "2761f458",
+    "page": "https://superspl.at/scene/2761f458",
+    "preview": "https://s3-eu-west-1.amazonaws.com/images.playcanvas.com/splat/2761f458/v1/xl.webp",
+    "localPreview": "bada-pond.webp",
+    "bytes": 197582
+  },
+  {
+    "slug": "reading-room",
+    "id": "9d370db9",
+    "page": "https://superspl.at/scene/9d370db9",
+    "preview": "https://s3-eu-west-1.amazonaws.com/images.playcanvas.com/splat/9d370db9/v1/xl.webp",
+    "localPreview": "reading-room.webp",
+    "bytes": 72480
+  },
+  {
+    "slug": "studio-11",
+    "id": "c37cb759",
+    "page": "https://superspl.at/scene/c37cb759",
+    "preview": "https://s3-eu-west-1.amazonaws.com/images.playcanvas.com/splat/c37cb759/v1/xl.webp",
+    "localPreview": "studio-11.webp",
+    "bytes": 195644
+  },
+  {
+    "slug": "capitoline-courtyard",
+    "id": "5ab604fa",
+    "page": "https://superspl.at/scene/5ab604fa",
+    "preview": "https://s3-eu-west-1.amazonaws.com/images.playcanvas.com/splat/5ab604fa/v1/xl.webp",
+    "localPreview": "capitoline-courtyard.webp",
+    "bytes": 200856
+  },
+  {
+    "slug": "botanical-america",
+    "id": "e2b36b69",
+    "page": "https://superspl.at/scene/e2b36b69",
+    "preview": "https://s3-eu-west-1.amazonaws.com/images.playcanvas.com/splat/e2b36b69/v1/xl.webp",
+    "localPreview": "botanical-america.webp",
+    "bytes": 251630
+  },
+  {
+    "slug": "pantheon-interior",
+    "id": "dac6e508",
+    "page": "https://superspl.at/scene/dac6e508",
+    "preview": "https://s3-eu-west-1.amazonaws.com/images.playcanvas.com/splat/dac6e508/v1/xl.webp",
+    "localPreview": "pantheon-interior.webp",
+    "bytes": 255360
+  },
+  {
+    "slug": "english-garden",
+    "id": "99a16e0b",
+    "page": "https://superspl.at/scene/99a16e0b",
+    "preview": "https://s3-eu-west-1.amazonaws.com/images.playcanvas.com/splat/99a16e0b/v1/xl.webp",
+    "localPreview": "english-garden.webp",
+    "bytes": 326606
+  }
+]

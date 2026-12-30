@@ -1,0 +1,7 @@
+All tests use isolated candidate, env -i private HOME/TMPDIR/XDG, NODE_ENV=test LANG=C.UTF-8, timeouts; mock Responses or local test hosts, no live inference.
+Initial repro: node --import tsx --test --test-name-pattern='C4c1 explicit invalid' packages/server/src/models/director-text.test.ts
+Initial combined: node --import tsx --test --test-concurrency=2 packages/server/src/models/{director-text,director-e1c,professional-chat-fork,project-deletion,script-stage-host}.test.ts (incorrect cwd for stage tests, preserved failure)
+Correct stage cwd packages/server: node --import tsx --test --test-concurrency=2 src/models/script-stage-host.test.ts
+Extended: node --import tsx --test --test-name-pattern='C4c1' packages/server/src/models/director-text.test.ts
+Final: node --import tsx --test --test-concurrency=2 packages/server/src/models/{professional-provider,professional-candidates,strata-responses,strata-failure,professional-sdk,director-text,professional-chat-fork,professional-usage,professional-work-context,professional-activity,hive-memory-admission,strata-lifecycle,strata-lease-protocol,strata-drain-barrier,strata-real-io,director-e1c,project-deletion}.test.ts
+Typecheck: node_modules/.bin/tsc -p packages/server/tsconfig.json --pretty false (same three prior diagnostics).

@@ -1,0 +1,90 @@
+{
+  "blender_verified": false,
+  "contact_sheet_sha256": "46ff230b7f977967cfdd5dabfaa08410165b8873a3d35ec56e61b43a42d18abb",
+  "depth_not_metric_from_photo": true,
+  "fused_script": true,
+  "images": [
+    {
+      "camera_eye": [
+        0,
+        -5.25,
+        2.75
+      ],
+      "camera_target": [
+        0,
+        0.65,
+        1
+      ],
+      "depth16_sha256": "85ded600460fedd3a68531358d63e9a60379c171cf1b4b6c4483327d5b291db4",
+      "depth8_sha256": "fa9b488a7516eb9ab0b4bf27bd86c173c823794c817d574c752fe462999b084e",
+      "hit_pixel_fraction": 0.932,
+      "rgb_sha256": "189664ac13e28ef904a35de6126cf8f0d9cb8db016888f80e2b2a220c17f0ea7",
+      "view": "front"
+    },
+    {
+      "camera_eye": [
+        0.1,
+        4.8,
+        2.7
+      ],
+      "camera_target": [
+        0,
+        0.45,
+        0.75
+      ],
+      "depth16_sha256": "16a2e885b48735ccfa068e74aeee42aba39cfd8915079809004fdbc3c24aad01",
+      "depth8_sha256": "19bc4aca5bd847c69e2f7dbe658cbabe6f50124db54c4144402f225c54e9f9f6",
+      "hit_pixel_fraction": 0.7268,
+      "rgb_sha256": "1f517e48707d4f6676ec2d2ea99168d9a94249e361b92685007a43387d443ed6",
+      "view": "reverse"
+    },
+    {
+      "camera_eye": [
+        0.01,
+        0,
+        7.5
+      ],
+      "camera_target": [
+        0,
+        0,
+        0
+      ],
+      "depth16_sha256": "2de6ee1bd2c9dd5f1829b3d7190eef18898c1fd3649ff0a97199d47c7c680c2f",
+      "depth8_sha256": "12daabef4eaacbb3ea5c14d7c99977a21bf6e8dcaa17c302534e8f7b3922dd4d",
+      "hit_pixel_fraction": 0.6168,
+      "rgb_sha256": "580a510a8bf3c57b21b60f6d71032ea19fe16ebafd8e42be416154bf1a07cadc",
+      "view": "top"
+    },
+    {
+      "camera_eye": [
+        4.7,
+        -1.0,
+        3.0
+      ],
+      "camera_target": [
+        -0.1,
+        0.55,
+        0.9
+      ],
+      "depth16_sha256": "c31fb793247d340be5cea1d375f4569e6aa2c111cffd26d71721f47df6c57930",
+      "depth8_sha256": "a893ef875025d15cf40cb216a130fb66ca6d4b642575f58b3daeaf306a2b88ec",
+      "hit_pixel_fraction": 0.9967,
+      "rgb_sha256": "93df13968372828d768587cf27191f6fe778b8185ac7692040de9f497f47d419",
+      "view": "side"
+    }
+  ],
+  "limitations": [
+    "Not DA3 model",
+    "All hidden surfaces are inferred boxes",
+    "Not a Blender native Z pass",
+    "Image-to-world scale/coordinates estimated by Agent; cannot claim ground truth",
+    "Reverse view is back-wall cutaway diagnostic, not the actual wall occlusion"
+  ],
+  "max_depth_units": 12,
+  "model_sha256": "949a3d5304b7abc54f92937f3d68c095610e131ea3a2d64bc64afdcf4a845b36",
+  "reference_glb_verified": false,
+  "source_image_sha256": "ee02e80157f45940b6825a2c1ce89b3a13981095bc13ac9a47cf943e888846ca",
+  "source_of_render": "deterministic NumPy AABB ray caster",
+  "status": "CPU_HEURISTIC_PROXY_RENDERED",
+  "variant": "run3_cpu_fused"
+}

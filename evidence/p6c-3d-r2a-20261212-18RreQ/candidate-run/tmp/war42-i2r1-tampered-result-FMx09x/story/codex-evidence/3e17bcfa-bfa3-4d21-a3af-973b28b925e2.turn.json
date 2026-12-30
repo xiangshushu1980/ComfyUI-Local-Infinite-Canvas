@@ -1,0 +1,12 @@
+{
+  "attempt": {
+    "projectId": "review-tampered-result",
+    "attemptId": "3e17bcfa-bfa3-4d21-a3af-973b28b925e2",
+    "executor": "codex-compiler",
+    "requestId": "5a4b045c-2452-4948-bc88-4086f9b6ec24",
+    "requestSha": "3a4694f68eb3ae38e625db222ba3ddcbb25152896162e9d3153ef2e526ff993b"
+  },
+  "threadId": "test-thread-tampered-result",
+  "turnId": "test-turn-tampered-result",
+  "at": 1797077705066
+}

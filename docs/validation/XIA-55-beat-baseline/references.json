@@ -1,0 +1,17 @@
+[
+  {
+    "picture": 1,
+    "path": "/home/sean/projects/ComfyUI/input/XIA55_ref1_fox-identity.png",
+    "sha256": "7f9d1b4b2d217c30383773ab56c67e456d49e91f3c6185539313de796d3eed48"
+  },
+  {
+    "picture": 2,
+    "path": "/home/sean/projects/ComfyUI/input/XIA55_ref2_creek-scene.png",
+    "sha256": "bf1460cd78bd7230368ba3911093247a2a967ba065fbd29430af46eeecc78269"
+  },
+  {
+    "picture": 3,
+    "path": "/home/sean/projects/ComfyUI/input/XIA55_ref3_fox-creek-spatial.png",
+    "sha256": "23d8a4fe56a3a249c1d81fa6d54dd70632c9820b63b7620b9fa82da46a21bffa"
+  }
+]

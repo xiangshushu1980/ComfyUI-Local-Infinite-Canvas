@@ -1,0 +1,9 @@
+{
+  "label": "E3",
+  "repo": "Comfy-Org/SeedVR2",
+  "revision": "e8c35f26a326859854fd8da533cde462f3d4b65d",
+  "path": "/home/sean/projects/models/comfy/diffusion_models/seedvr2_7b_int8_convrot.safetensors",
+  "size": 8334897976,
+  "sha256": "5aa0d25fc9d35e449b659d0c9a5dcb22e2a4fa04032101b95a39da42b32c1be6",
+  "elapsed": 408.8244726990015
+}

@@ -1,0 +1,142 @@
+{
+  "head": "ba6848603915601d3008013ab6050a922a264e4f",
+  "testOnly": true,
+  "cases": {},
+  "pageErrors": [],
+  "before": {
+    "sourceSha": "17d3cf19182393a1a827b6120c8264a49f4919912c44ee3cac56f62a9344a465",
+    "knowledge": "N@6",
+    "knowledgeSha": "620b40ea9a5ad9e89a4b3c12056a7897a7b99a266dfe84c408e0347bffef4686"
+  },
+  "model": "gpt-6-luna",
+  "wire": [
+    {
+      "label": "main-init",
+      "mode": "ws",
+      "affinityEnabled": true,
+      "affinitySha": "2091fb13623c93ded58d4d8ac79d47fd487dc6b18f861b10c30e48d4e6069c80",
+      "localSha": "389fcae49c86cc3c06c6e5690097ecd669d0ddd6f6ba84c082e1a40df6390765",
+      "inputItems": 3,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "cacheKey": false
+    },
+    {
+      "label": "side-init",
+      "mode": "ws",
+      "affinityEnabled": true,
+      "affinitySha": "2091fb13623c93ded58d4d8ac79d47fd487dc6b18f861b10c30e48d4e6069c80",
+      "localSha": "f78f2c0f85c1c89f36cf96493c34d19b8637ac746e233f94472d753fe47c9432",
+      "inputItems": 6,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "cacheKey": false
+    },
+    {
+      "label": "main-recall",
+      "mode": "ws",
+      "affinityEnabled": true,
+      "affinitySha": "2091fb13623c93ded58d4d8ac79d47fd487dc6b18f861b10c30e48d4e6069c80",
+      "localSha": "389fcae49c86cc3c06c6e5690097ecd669d0ddd6f6ba84c082e1a40df6390765",
+      "inputItems": 5,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "cacheKey": false
+    },
+    {
+      "label": "side-recall",
+      "mode": "ws",
+      "affinityEnabled": true,
+      "affinitySha": "2091fb13623c93ded58d4d8ac79d47fd487dc6b18f861b10c30e48d4e6069c80",
+      "localSha": "f78f2c0f85c1c89f36cf96493c34d19b8637ac746e233f94472d753fe47c9432",
+      "inputItems": 8,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "cacheKey": false
+    },
+    {
+      "label": "main-new",
+      "mode": "ws",
+      "affinityEnabled": true,
+      "affinitySha": "2091fb13623c93ded58d4d8ac79d47fd487dc6b18f861b10c30e48d4e6069c80",
+      "localSha": "389fcae49c86cc3c06c6e5690097ecd669d0ddd6f6ba84c082e1a40df6390765",
+      "inputItems": 3,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "cacheKey": false
+    },
+    {
+      "label": "http-affinity",
+      "mode": "http",
+      "affinityEnabled": true,
+      "affinitySha": "2091fb13623c93ded58d4d8ac79d47fd487dc6b18f861b10c30e48d4e6069c80",
+      "localSha": "389fcae49c86cc3c06c6e5690097ecd669d0ddd6f6ba84c082e1a40df6390765",
+      "inputItems": 5,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "cacheKey": false
+    },
+    {
+      "label": "http-optout",
+      "mode": "http",
+      "affinityEnabled": false,
+      "affinitySha": "2091fb13623c93ded58d4d8ac79d47fd487dc6b18f861b10c30e48d4e6069c80",
+      "localSha": "389fcae49c86cc3c06c6e5690097ecd669d0ddd6f6ba84c082e1a40df6390765",
+      "inputItems": 7,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "cacheKey": false
+    }
+  ],
+  "isolatedChat": true,
+  "comparisons": [
+    {
+      "label": "side-init",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 3,
+      "oldItems": 3,
+      "newItems": 6
+    },
+    {
+      "label": "main-recall",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 3,
+      "oldItems": 3,
+      "newItems": 5
+    },
+    {
+      "label": "side-recall",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 3,
+      "oldItems": 3,
+      "newItems": 8
+    },
+    {
+      "label": "main-new",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 2,
+      "oldItems": 3,
+      "newItems": 3
+    },
+    {
+      "label": "http-affinity",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 2,
+      "oldItems": 3,
+      "newItems": 5
+    },
+    {
+      "label": "http-optout",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 2,
+      "oldItems": 3,
+      "newItems": 7
+    }
+  ],
+  "businessUnchanged": true
+}

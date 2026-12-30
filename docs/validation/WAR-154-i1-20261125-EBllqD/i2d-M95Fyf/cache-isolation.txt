@@ -1,0 +1,1 @@
+Derived I2c cache relocated from docs to /home/sean/.cache/pdocs-war154-evidence/i2c-Ho8Q2D-cache; raw evidence unchanged. Archive only, not reused because QMD may contain absolute paths.

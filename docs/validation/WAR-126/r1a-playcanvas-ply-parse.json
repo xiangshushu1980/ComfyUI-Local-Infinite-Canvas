@@ -1,0 +1,62 @@
+{
+  "step": "R1a",
+  "checker": "real PlayCanvas PlyParser.load intercepted before GSplatResource GPU creation",
+  "upstream": "https://github.com/risenW/segment-3gs",
+  "originalPly": "/mnt/i/BlenderAssets/Incoming/WAR116-camera-p0-20261122/p10-gaussian-collision-20261123/Studio11_500k_sample_world_gaussian.ply",
+  "byteLength": 34000527,
+  "sha256": "397256399e87946e5d438406f80c94b2b72ad2910e1a6e345380f2a8a5d502ba",
+  "numSplats": 500000,
+  "fieldLengths": {
+    "x": 500000,
+    "y": 500000,
+    "z": 500000,
+    "f_dc_0": 500000,
+    "f_dc_1": 500000,
+    "f_dc_2": 500000,
+    "opacity": 500000,
+    "scale_0": 500000,
+    "scale_1": 500000,
+    "scale_2": 500000,
+    "rot_0": 500000,
+    "rot_1": 500000,
+    "rot_2": 500000,
+    "rot_3": 500000
+  },
+  "allRequiredFieldsPresent": true,
+  "centersFloatCount": 1500000,
+  "nonFiniteCenters": 0,
+  "boundsXYZ": [
+    -4.351125717163086,
+    -3.0652003288269043,
+    -0.6844085454940796,
+    6.699885845184326,
+    3.1949503421783447,
+    2.9249727725982666
+  ],
+  "examples": [
+    {
+      "i": 0,
+      "x": -3.865877628326416,
+      "y": -2.922076463699341,
+      "z": 2.3978981971740723
+    },
+    {
+      "i": 250000,
+      "x": 1.3890388011932373,
+      "y": -1.3521740436553955,
+      "z": 0.8198097348213196
+    },
+    {
+      "i": 499999,
+      "x": 5.5490031242370605,
+      "y": 3.1150758266448975,
+      "z": 0.050276294350624084
+    }
+  ],
+  "runtimeMs": 69.4,
+  "renderVerified": false,
+  "scene3gsLoadedInBrowser": false,
+  "segmentationVerified": false,
+  "gpuUsed": false,
+  "note": "This validates PlayCanvas parser acceptance of frozen PLY, not actual render or semantic 3D segmentation."
+}

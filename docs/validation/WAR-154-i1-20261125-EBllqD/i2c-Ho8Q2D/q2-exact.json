@@ -1,0 +1,69 @@
+{
+  "status": "FOUND",
+  "stale_sources": 0,
+  "generation": 1,
+  "generation_time": 1795601935.701824,
+  "scope": [
+    "docs/validation/WAR-126"
+  ],
+  "coverage": [
+    "docs"
+  ],
+  "limit": 5,
+  "page": 0,
+  "offset": 0,
+  "total": 2,
+  "has_more": false,
+  "next_offset": null,
+  "source_offset": 0,
+  "results": [
+    {
+      "doc_id": "863c7edae46118ed",
+      "sha256": "863c7edae46118edc7c6dfcf21ef14810f49eaaac3b6c60a2e53d5f04c467fc3",
+      "sources": [
+        {
+          "source_id": "e4f16639b054302437c5ab4e",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/WAR-151-integration-transfer-20261124.md",
+          "line": 1
+        },
+        {
+          "source_id": "5aa1ad2c7ab925c455793c4e",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/WAR-151-integration-transfer-20261124.md",
+          "line": 1
+        }
+      ],
+      "source_count": 2,
+      "line": 1,
+      "snippet": "# WAR-126 → WAR-151 · 研究收口与工具整合移交",
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "aa0c7c3dfd3b624c",
+      "sha256": "aa0c7c3dfd3b624c026abae2203cd1aff15005c1ef77bb6a933312553bfb782a",
+      "sources": [
+        {
+          "source_id": "6323e1a8d896692363143d56",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+          "line": 1
+        },
+        {
+          "source_id": "bca0cbb27207d0205b7f1d34",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+          "line": 1
+        }
+      ],
+      "source_count": 2,
+      "line": 1,
+      "snippet": "# WAR-126 · R3c-8 · 研究阶段收口与 Agent 工具整合交接",
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    }
+  ]
+}

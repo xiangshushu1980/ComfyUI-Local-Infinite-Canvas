@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-22T04:39:08.581790+00:00",
+  "leaseAbsentAfterRelease": true,
+  "lease_id": "39ed820f-a46c-4b72-af65-c6824a5dee0f",
+  "owner": "canvas-lab-chatgpt-dcr-WAR105-Studio11-B_marble_table",
+  "queue": {
+    "pending": 0,
+    "running": 0
+  },
+  "releaseOutput": "租约 39ed820f-a46c-4b72-af65-c6824a5dee0f 已释放（2026-11-22T04:39:08.459381268Z）\n"
+}

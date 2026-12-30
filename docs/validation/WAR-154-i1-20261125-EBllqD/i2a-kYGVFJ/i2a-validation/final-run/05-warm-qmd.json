@@ -1,0 +1,137 @@
+{
+  "status": "FOUND",
+  "generation": 1,
+  "scope": [
+    "docs"
+  ],
+  "limit": 5,
+  "page": 0,
+  "offset": 0,
+  "total": 7,
+  "candidate_limit": 100,
+  "candidate_results_truncated": false,
+  "has_more": true,
+  "next_offset": 5,
+  "source_offset": 0,
+  "results": [
+    {
+      "doc_id": "742a3eee9bba9a5f",
+      "sha256": "742a3eee9bba9a5ff9b9b62ce439211649e4b181d3c90a142b7abc3a1e89253a",
+      "sources": [
+        {
+          "source_id": "d047a28279f241691520fc9a",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/planning/WAR-151/I0-tool-integration-design-20261124.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "f05f92876e0af4c5279b36f8",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/planning/WAR-151/I0-tool-integration-design-20261124.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 2,
+      "line": 1,
+      "line_approximate": true,
+      "snippet": "1: @@ -1,3 @@ (0 before, 25 after)\n2: # WAR-151 · I0 工具整合架构决策\n3: \n4: 2026-11-24，用户明确确认方案 A：轻量专业工具 + 现有 Blender MCP/AutoCam + Director Skill。I0 设计收口，I1 待实施；本记录不是生产验收或 GPU 授权。",
+      "score": 0.9,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "aa0c7c3dfd3b624c",
+      "sha256": "aa0c7c3dfd3b624c026abae2203cd1aff15005c1ef77bb6a933312553bfb782a",
+      "sources": [
+        {
+          "source_id": "6323e1a8d896692363143d56",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "bca0cbb27207d0205b7f1d34",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 2,
+      "line": 1,
+      "line_approximate": true,
+      "snippet": "1: @@ -1,3 @@ (0 before, 34 after)\n2: # WAR-126 · R3c-8 · 研究阶段收口与 Agent 工具整合交接\n3: 2026-11-24 Eric；隔离基线 3e6f295dee0cfc1e8343a09d1355a78737f845d9。\n4: **决策建议：核心研究路线限定PASS，结束R3扩展实验，进入产品化整合决策。不是完整地图、自动导演或生产部署验收。** 本轮ChatGPT基于原始证据做阶段评审，不是Astra独立代码审计；无新代码功能修改、GPU或重渲染。",
+      "score": 0.89,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "c3883f9aebc5c9c0",
+      "sha256": "c3883f9aebc5c9c0b40a9e7bf7bd76c6730f9bb9bda1d27eb358709afddf8e20",
+      "sources": [
+        {
+          "source_id": "cec77b6c14bea4fa3eef8954",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/r2c-20261125-2RZ0M8/hybrid/answer.md",
+          "line": 3,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 1,
+      "line": 3,
+      "line_approximate": true,
+      "snippet": "1: @@ -2,4 @@ (1 before, 0 after)\n2: \n3: 2. **进入工具整合，不继续扩样本。** 承接任务是 WAR-151 产品整合，先做 I0 设计讨论；冻结基线为 `fd2e30c…`，研究按三个场景的限定证据收口。未认证完整地图、自动采集、任意通行、替代框架运行 A/B、生产集成；第三场景无真实 Canvas Agent 绑定，局部净距也不等于完整碰撞证明。`docs/validation/WAR-126/WAR-151-integration-transfer-20261124.md` 行1–6，来源 **23**；细节见 `docs/validation",
+      "score": 0.87,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "9bf5c0485470f67c",
+      "sha256": "9bf5c0485470f67cb442153f02fb64f3b6bb8b11900ee31e2f125b823c814bdf",
+      "sources": [
+        {
+          "source_id": "f17d7edcfd7e66318e9e0128",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/r2c-20261125-2RZ0M8/lexical/answer.md",
+          "line": 3,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 1,
+      "line": 3,
+      "line_approximate": true,
+      "snippet": "1: @@ -2,4 @@ (1 before, 0 after)\n2: \n3: 2. **研究收口后进入工具整合，不继续扩样本。**承接是 WAR-151 产品整合（I0 设计讨论先行），R3c8 建议统一场景注册、查询、计划、执行与回执入口，再用真实画布走通闭环。已冻结并复核的证据包括27项 Web 检查、5份 MCP 收据、9项 planner 测试，以及镜头文件、画布包和导入回执核对。尚未认证：完整地图/自动导演/生产部署；第三场景没有真实 Canvas Agent 绑定，平移与碰撞、遮挡等仍有边界。`docs/validation/WAR-126/R3c8-research-clos",
+      "score": 0.87,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "4a6158f348382bdd",
+      "sha256": "4a6158f348382bdd6d716bf35448f9d834f505b398ca5cf3943f68141d0cb4a3",
+      "sources": [
+        {
+          "source_id": "486a250b00a9e0011bddd601",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/R2b-cpu-semantic-retrieval-20261125.md",
+          "line": 9,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 1,
+      "line": 9,
+      "line_approximate": true,
+      "snippet": "1: @@ -8,4 @@ (7 before, 4 after)\n2: 全11题：原文lex Top1 2/11 Top5 2/11 MRR@10 .1818 median126.03ms；人工改写lex 9/11、10/11、.8364、130.67ms；vector 7/11、11/11、.7758、2.22ms；改写lex+vector RRF 9/11、11/11、.9091、133.69ms（相加，不含改写模型延迟）。自然语言9题：原文0/9；改写Top1 7/9 Top5 8/9 MRR .8；vector 6/9、9/9、.7815；融合7/9、9/9、.8889。两精确关键词",
+      "score": 0.86,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    }
+  ]
+}

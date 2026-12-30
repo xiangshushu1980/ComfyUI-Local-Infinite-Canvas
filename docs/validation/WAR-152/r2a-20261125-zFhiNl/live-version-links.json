@@ -1,0 +1,5649 @@
+[
+  {
+    "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+    "files": [
+      "docs/README.md",
+      "docs/agent/README.md",
+      "docs/agent/canvas-agent-remote-control.md",
+      "docs/knowledge-governance.md",
+      "docs/planning/README.md",
+      "docs/planning/WAR-35/director-plan-contract-proposal-v0.md",
+      "docs/study/rodin-worldgen-cast-scene-reconstruction.md",
+      "docs/validation/README.md",
+      "docs/validation/XIA-59-shotplan/README.md"
+    ],
+    "elapsed_ms": 32.94,
+    "exit": 2,
+    "report": {
+      "total": 89,
+      "unique": 66,
+      "successful": 54,
+      "unknown": 0,
+      "unsupported": 0,
+      "timeouts": 0,
+      "redirects": 0,
+      "remaps": 0,
+      "excludes": 33,
+      "errors": 2,
+      "cached": 0,
+      "success_map": {},
+      "error_map": {
+        "docs/agent/README.md": [
+          {
+            "url": "file:///home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124/docs/agent/machine-roles.md",
+            "status": {
+              "text": "File not found. Check if file exists and path is correct",
+              "details": "File not found. Check if file exists and path is correct"
+            },
+            "span": {
+              "line": 10,
+              "column": 3
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 9357
+            }
+          }
+        ],
+        "docs/agent/canvas-agent-remote-control.md": [
+          {
+            "url": "file:///home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124/docs/agent/canvas-agent-remote-control-20261112.md",
+            "status": {
+              "text": "File not found. Check if file exists and path is correct",
+              "details": "File not found. Check if file exists and path is correct"
+            },
+            "span": {
+              "line": 3,
+              "column": 85
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 18444
+            }
+          }
+        ]
+      },
+      "timeout_map": {},
+      "suggestion_map": {},
+      "redirect_map": {},
+      "excluded_map": {
+        "docs/validation/XIA-59-shotplan/README.md": [
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-57",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 105
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 110
+            }
+          },
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-59",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 38
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 140
+            }
+          }
+        ],
+        "docs/study/rodin-worldgen-cast-scene-reconstruction.md": [
+          {
+            "url": "https://www.prnewswire.com/news-releases/hyper3d-launches-worldgen-to-turn-single-images-into-editable-3d-scenes-302873750.html",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 186,
+              "column": 23
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 130
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/how-much-do-hyper3d-plans-cost",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 42
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/how-much-do-hyper3d-plans-cost",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 187,
+              "column": 9
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 103,
+              "column": 18
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/changelog/type/feature",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 185,
+              "column": 9
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 481
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 75,
+              "column": 207
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xnn9a3/an_entire_3d_scene_from_just_one_image/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 120,
+              "column": 136
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 194,
+              "column": 18
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/create-editable-scenes-with-hyper3d-worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 76,
+              "column": 98
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xfz665/3d_worldgen_changed_how_i_think_about_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 121,
+              "column": 72
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/pricing",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 107
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://arxiv.org/abs/2502.12894",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 190,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/TopologyAI/comments/1xiq8m7/single_image_agentic_mode_a_fully_meshed_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 122,
+              "column": 110
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 70
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 4
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://linear.app/xiangshushu/issue/WAR-101",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 4,
+              "column": 8
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 131
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1wkagl0/turning_a_2d_concept_into_a_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 123,
+              "column": 80
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/changelog/type/feature",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 74,
+              "column": 176
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/create-editable-scenes-with-hyper3d-worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 184,
+              "column": 36
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 188,
+              "column": 35
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xnn9a3/an_entire_3d_scene_from_just_one_image/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 195,
+              "column": 15
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.alphaxiv.org/abs/2502.12894v2",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 193,
+              "column": 21
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 79,
+              "column": 184
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 116,
+              "column": 7
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 78,
+              "column": 195
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 135
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://arxiv.org/abs/2502.12894",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 103,
+              "column": 84
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/TopologyAI/comments/1xiq8m7/single_image_agentic_mode_a_fully_meshed_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 197,
+              "column": 26
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 189,
+              "column": 35
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 183,
+              "column": 30
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xfz665/3d_worldgen_changed_how_i_think_about_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 196,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          }
+        ],
+        "docs/knowledge-governance.md": [
+          {
+            "url": "https://linear.app/xiangshushu/project/canvas-lab-rebuild-2c1209612cd5",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 9,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 882
+            }
+          }
+        ]
+      },
+      "duration": {
+        "secs": 0,
+        "nanos": 5509283
+      },
+      "detailed_stats": false
+    },
+    "stderr": ""
+  },
+  {
+    "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+    "files": [
+      "docs/README.md",
+      "docs/agent/README.md",
+      "docs/agent/canvas-agent-remote-control.md",
+      "docs/knowledge-governance.md",
+      "docs/planning/README.md",
+      "docs/planning/WAR-35/director-plan-contract-proposal-v0.md",
+      "docs/study/rodin-worldgen-cast-scene-reconstruction.md",
+      "docs/validation/README.md",
+      "docs/validation/XIA-59-shotplan/README.md"
+    ],
+    "elapsed_ms": 31.53,
+    "exit": 2,
+    "report": {
+      "total": 89,
+      "unique": 66,
+      "successful": 54,
+      "unknown": 0,
+      "unsupported": 0,
+      "timeouts": 0,
+      "redirects": 0,
+      "remaps": 0,
+      "excludes": 33,
+      "errors": 2,
+      "cached": 0,
+      "success_map": {},
+      "error_map": {
+        "docs/agent/canvas-agent-remote-control.md": [
+          {
+            "url": "file:///home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124/docs/agent/canvas-agent-remote-control-20261112.md",
+            "status": {
+              "text": "File not found. Check if file exists and path is correct",
+              "details": "File not found. Check if file exists and path is correct"
+            },
+            "span": {
+              "line": 3,
+              "column": 85
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 11301
+            }
+          }
+        ],
+        "docs/agent/README.md": [
+          {
+            "url": "file:///home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124/docs/agent/machine-roles.md",
+            "status": {
+              "text": "File not found. Check if file exists and path is correct",
+              "details": "File not found. Check if file exists and path is correct"
+            },
+            "span": {
+              "line": 10,
+              "column": 3
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 8586
+            }
+          }
+        ]
+      },
+      "timeout_map": {},
+      "suggestion_map": {},
+      "redirect_map": {},
+      "excluded_map": {
+        "docs/knowledge-governance.md": [
+          {
+            "url": "https://linear.app/xiangshushu/project/canvas-lab-rebuild-2c1209612cd5",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 9,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 821
+            }
+          }
+        ],
+        "docs/validation/XIA-59-shotplan/README.md": [
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-57",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 105
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 100
+            }
+          },
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-59",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 38
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 140
+            }
+          }
+        ],
+        "docs/study/rodin-worldgen-cast-scene-reconstruction.md": [
+          {
+            "url": "https://hyper3d.ai/help/articles/how-much-do-hyper3d-plans-cost",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 42
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 70
+            }
+          },
+          {
+            "url": "https://www.alphaxiv.org/abs/2502.12894v2",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 193,
+              "column": 21
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/TopologyAI/comments/1xiq8m7/single_image_agentic_mode_a_fully_meshed_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 197,
+              "column": 26
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xnn9a3/an_entire_3d_scene_from_just_one_image/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 120,
+              "column": 136
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 71
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/TopologyAI/comments/1xiq8m7/single_image_agentic_mode_a_fully_meshed_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 122,
+              "column": 110
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 189,
+              "column": 35
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xnn9a3/an_entire_3d_scene_from_just_one_image/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 195,
+              "column": 15
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 71
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 4
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 116,
+              "column": 7
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1wkagl0/turning_a_2d_concept_into_a_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 123,
+              "column": 80
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 194,
+              "column": 18
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://linear.app/xiangshushu/issue/WAR-101",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 4,
+              "column": 8
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 160
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 75,
+              "column": 207
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 103,
+              "column": 18
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/create-editable-scenes-with-hyper3d-worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 184,
+              "column": 36
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 120
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xfz665/3d_worldgen_changed_how_i_think_about_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 196,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/create-editable-scenes-with-hyper3d-worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 76,
+              "column": 98
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/changelog/type/feature",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 185,
+              "column": 9
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/pricing",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 107
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/changelog/type/feature",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 74,
+              "column": 176
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 101
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 79,
+              "column": 184
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://arxiv.org/abs/2502.12894",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 190,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 70
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 78,
+              "column": 195
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/how-much-do-hyper3d-plans-cost",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 187,
+              "column": 9
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 188,
+              "column": 35
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://arxiv.org/abs/2502.12894",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 103,
+              "column": 84
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 70
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xfz665/3d_worldgen_changed_how_i_think_about_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 121,
+              "column": 72
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 183,
+              "column": 30
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 531
+            }
+          },
+          {
+            "url": "https://www.prnewswire.com/news-releases/hyper3d-launches-worldgen-to-turn-single-images-into-editable-3d-scenes-302873750.html",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 186,
+              "column": 23
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 135
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 71
+            }
+          }
+        ]
+      },
+      "duration": {
+        "secs": 0,
+        "nanos": 5360119
+      },
+      "detailed_stats": false
+    },
+    "stderr": ""
+  },
+  {
+    "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-20261117",
+    "files": [
+      "docs/README.md",
+      "docs/agent/README.md",
+      "docs/knowledge-governance.md",
+      "docs/planning/README.md",
+      "docs/planning/WAR-35/director-plan-contract-proposal-v0.md",
+      "docs/validation/README.md",
+      "docs/validation/XIA-59-shotplan/README.md"
+    ],
+    "elapsed_ms": 30.53,
+    "exit": 0,
+    "report": {
+      "total": 54,
+      "unique": 46,
+      "successful": 51,
+      "unknown": 0,
+      "unsupported": 0,
+      "timeouts": 0,
+      "redirects": 0,
+      "remaps": 0,
+      "excludes": 3,
+      "errors": 0,
+      "cached": 0,
+      "success_map": {},
+      "error_map": {},
+      "timeout_map": {},
+      "suggestion_map": {},
+      "redirect_map": {},
+      "excluded_map": {
+        "docs/validation/XIA-59-shotplan/README.md": [
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-57",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 105
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 110
+            }
+          },
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-59",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 38
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 140
+            }
+          }
+        ],
+        "docs/knowledge-governance.md": [
+          {
+            "url": "https://linear.app/xiangshushu/project/canvas-lab-rebuild-2c1209612cd5",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 9,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 421
+            }
+          }
+        ]
+      },
+      "duration": {
+        "secs": 0,
+        "nanos": 4277414
+      },
+      "detailed_stats": false
+    },
+    "stderr": ""
+  },
+  {
+    "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-rc2-20261117",
+    "files": [
+      "docs/README.md",
+      "docs/agent/README.md",
+      "docs/knowledge-governance.md",
+      "docs/planning/README.md",
+      "docs/planning/WAR-35/director-plan-contract-proposal-v0.md",
+      "docs/validation/README.md",
+      "docs/validation/XIA-59-shotplan/README.md"
+    ],
+    "elapsed_ms": 33.09,
+    "exit": 0,
+    "report": {
+      "total": 54,
+      "unique": 46,
+      "successful": 51,
+      "unknown": 0,
+      "unsupported": 0,
+      "timeouts": 0,
+      "redirects": 0,
+      "remaps": 0,
+      "excludes": 3,
+      "errors": 0,
+      "cached": 0,
+      "success_map": {},
+      "error_map": {},
+      "timeout_map": {},
+      "suggestion_map": {},
+      "redirect_map": {},
+      "excluded_map": {
+        "docs/validation/XIA-59-shotplan/README.md": [
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-59",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 38
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 250
+            }
+          },
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-57",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 105
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 160
+            }
+          }
+        ],
+        "docs/knowledge-governance.md": [
+          {
+            "url": "https://linear.app/xiangshushu/project/canvas-lab-rebuild-2c1209612cd5",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 9,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 1783
+            }
+          }
+        ]
+      },
+      "duration": {
+        "secs": 0,
+        "nanos": 5008934
+      },
+      "detailed_stats": false
+    },
+    "stderr": ""
+  },
+  {
+    "root": "/home/sean/projects/canvas-lab-worktrees/war-35-v0-freeze-preflight-20261117",
+    "files": [
+      "docs/README.md",
+      "docs/agent/README.md",
+      "docs/knowledge-governance.md",
+      "docs/planning/README.md",
+      "docs/planning/WAR-35/director-plan-contract-proposal-v0.md",
+      "docs/validation/README.md",
+      "docs/validation/XIA-59-shotplan/README.md"
+    ],
+    "elapsed_ms": 31.79,
+    "exit": 0,
+    "report": {
+      "total": 54,
+      "unique": 46,
+      "successful": 51,
+      "unknown": 0,
+      "unsupported": 0,
+      "timeouts": 0,
+      "redirects": 0,
+      "remaps": 0,
+      "excludes": 3,
+      "errors": 0,
+      "cached": 0,
+      "success_map": {},
+      "error_map": {},
+      "timeout_map": {},
+      "suggestion_map": {},
+      "redirect_map": {},
+      "excluded_map": {
+        "docs/knowledge-governance.md": [
+          {
+            "url": "https://linear.app/xiangshushu/project/canvas-lab-rebuild-2c1209612cd5",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 9,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 141
+            }
+          }
+        ],
+        "docs/validation/XIA-59-shotplan/README.md": [
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-57",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 105
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 111
+            }
+          },
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-59",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 38
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 371
+            }
+          }
+        ]
+      },
+      "duration": {
+        "secs": 0,
+        "nanos": 4470174
+      },
+      "detailed_stats": false
+    },
+    "stderr": ""
+  },
+  {
+    "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+    "files": [
+      "docs/README.md",
+      "docs/agent/README.md",
+      "docs/agent/canvas-agent-remote-control.md",
+      "docs/knowledge-governance.md",
+      "docs/planning/README.md",
+      "docs/planning/WAR-35/director-plan-contract-proposal-v0.md",
+      "docs/study/rodin-worldgen-cast-scene-reconstruction.md",
+      "docs/validation/README.md",
+      "docs/validation/XIA-59-shotplan/README.md"
+    ],
+    "elapsed_ms": 34.55,
+    "exit": 2,
+    "report": {
+      "total": 89,
+      "unique": 66,
+      "successful": 54,
+      "unknown": 0,
+      "unsupported": 0,
+      "timeouts": 0,
+      "redirects": 0,
+      "remaps": 0,
+      "excludes": 33,
+      "errors": 2,
+      "cached": 0,
+      "success_map": {},
+      "error_map": {
+        "docs/agent/canvas-agent-remote-control.md": [
+          {
+            "url": "file:///home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123/docs/agent/canvas-agent-remote-control-20261112.md",
+            "status": {
+              "text": "File not found. Check if file exists and path is correct",
+              "details": "File not found. Check if file exists and path is correct"
+            },
+            "span": {
+              "line": 3,
+              "column": 85
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 2456214
+            }
+          }
+        ],
+        "docs/agent/README.md": [
+          {
+            "url": "file:///home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123/docs/agent/machine-roles.md",
+            "status": {
+              "text": "File not found. Check if file exists and path is correct",
+              "details": "File not found. Check if file exists and path is correct"
+            },
+            "span": {
+              "line": 10,
+              "column": 3
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 9418
+            }
+          }
+        ]
+      },
+      "timeout_map": {},
+      "suggestion_map": {},
+      "redirect_map": {},
+      "excluded_map": {
+        "docs/knowledge-governance.md": [
+          {
+            "url": "https://linear.app/xiangshushu/project/canvas-lab-rebuild-2c1209612cd5",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 9,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 140
+            }
+          }
+        ],
+        "docs/validation/XIA-59-shotplan/README.md": [
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-57",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 105
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-59",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 38
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 120
+            }
+          }
+        ],
+        "docs/study/rodin-worldgen-cast-scene-reconstruction.md": [
+          {
+            "url": "https://hyper3d.ai/help/articles/create-editable-scenes-with-hyper3d-worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 76,
+              "column": 98
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1wkagl0/turning_a_2d_concept_into_a_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 123,
+              "column": 80
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 78,
+              "column": 195
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/changelog/type/feature",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 74,
+              "column": 176
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 120
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/pricing",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 107
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 70
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 4
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 116,
+              "column": 7
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://linear.app/xiangshushu/issue/WAR-101",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 4,
+              "column": 8
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 140
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/how-much-do-hyper3d-plans-cost",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 187,
+              "column": 9
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 70
+            }
+          },
+          {
+            "url": "https://www.alphaxiv.org/abs/2502.12894v2",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 193,
+              "column": 21
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 103,
+              "column": 18
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 381
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 183,
+              "column": 30
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://arxiv.org/abs/2502.12894",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 190,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 91
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 188,
+              "column": 35
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 75,
+              "column": 207
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 70
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xnn9a3/an_entire_3d_scene_from_just_one_image/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 120,
+              "column": 136
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://arxiv.org/abs/2502.12894",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 103,
+              "column": 84
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.prnewswire.com/news-releases/hyper3d-launches-worldgen-to-turn-single-images-into-editable-3d-scenes-302873750.html",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 186,
+              "column": 23
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/how-much-do-hyper3d-plans-cost",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 42
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 70
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 79,
+              "column": 184
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 135
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 189,
+              "column": 35
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xfz665/3d_worldgen_changed_how_i_think_about_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 121,
+              "column": 72
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xfz665/3d_worldgen_changed_how_i_think_about_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 196,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/TopologyAI/comments/1xiq8m7/single_image_agentic_mode_a_fully_meshed_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 197,
+              "column": 26
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 461
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/TopologyAI/comments/1xiq8m7/single_image_agentic_mode_a_fully_meshed_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 122,
+              "column": 110
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xnn9a3/an_entire_3d_scene_from_just_one_image/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 195,
+              "column": 15
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/create-editable-scenes-with-hyper3d-worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 184,
+              "column": 36
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 194,
+              "column": 18
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/changelog/type/feature",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 185,
+              "column": 9
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          }
+        ]
+      },
+      "duration": {
+        "secs": 0,
+        "nanos": 5703700
+      },
+      "detailed_stats": false
+    },
+    "stderr": ""
+  },
+  {
+    "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+    "files": [
+      "docs/README.md",
+      "docs/agent/README.md",
+      "docs/agent/canvas-agent-remote-control.md",
+      "docs/knowledge-governance.md",
+      "docs/planning/README.md",
+      "docs/planning/WAR-35/director-plan-contract-proposal-v0.md",
+      "docs/planning/WAR-36/d1-offline/README.md",
+      "docs/study/rodin-worldgen-cast-scene-reconstruction.md",
+      "docs/validation/README.md",
+      "docs/validation/XIA-59-shotplan/README.md"
+    ],
+    "elapsed_ms": 33.13,
+    "exit": 2,
+    "report": {
+      "total": 99,
+      "unique": 76,
+      "successful": 64,
+      "unknown": 0,
+      "unsupported": 0,
+      "timeouts": 0,
+      "redirects": 0,
+      "remaps": 0,
+      "excludes": 33,
+      "errors": 2,
+      "cached": 0,
+      "success_map": {},
+      "error_map": {
+        "docs/agent/canvas-agent-remote-control.md": [
+          {
+            "url": "file:///home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124/docs/agent/canvas-agent-remote-control-20261112.md",
+            "status": {
+              "text": "File not found. Check if file exists and path is correct",
+              "details": "File not found. Check if file exists and path is correct"
+            },
+            "span": {
+              "line": 3,
+              "column": 85
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 9427
+            }
+          }
+        ],
+        "docs/agent/README.md": [
+          {
+            "url": "file:///home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124/docs/agent/machine-roles.md",
+            "status": {
+              "text": "File not found. Check if file exists and path is correct",
+              "details": "File not found. Check if file exists and path is correct"
+            },
+            "span": {
+              "line": 10,
+              "column": 3
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 146309
+            }
+          }
+        ]
+      },
+      "timeout_map": {},
+      "suggestion_map": {},
+      "redirect_map": {},
+      "excluded_map": {
+        "docs/validation/XIA-59-shotplan/README.md": [
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-59",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 38
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 130
+            }
+          },
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-57",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 105
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 110
+            }
+          }
+        ],
+        "docs/study/rodin-worldgen-cast-scene-reconstruction.md": [
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xfz665/3d_worldgen_changed_how_i_think_about_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 196,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 194,
+              "column": 18
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://linear.app/xiangshushu/issue/WAR-101",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 4,
+              "column": 8
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 110
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xfz665/3d_worldgen_changed_how_i_think_about_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 121,
+              "column": 72
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 4
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 103,
+              "column": 18
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/changelog/type/feature",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 185,
+              "column": 9
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/how-much-do-hyper3d-plans-cost",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 187,
+              "column": 9
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/TopologyAI/comments/1xiq8m7/single_image_agentic_mode_a_fully_meshed_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 122,
+              "column": 110
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 561
+            }
+          },
+          {
+            "url": "https://www.prnewswire.com/news-releases/hyper3d-launches-worldgen-to-turn-single-images-into-editable-3d-scenes-302873750.html",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 186,
+              "column": 23
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/TopologyAI/comments/1xiq8m7/single_image_agentic_mode_a_fully_meshed_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 197,
+              "column": 26
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.alphaxiv.org/abs/2502.12894v2",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 193,
+              "column": 21
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 116,
+              "column": 7
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/create-editable-scenes-with-hyper3d-worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 76,
+              "column": 98
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xnn9a3/an_entire_3d_scene_from_just_one_image/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 120,
+              "column": 136
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 183,
+              "column": 30
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/create-editable-scenes-with-hyper3d-worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 184,
+              "column": 36
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 75,
+              "column": 207
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/how-much-do-hyper3d-plans-cost",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 42
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 70
+            }
+          },
+          {
+            "url": "https://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 189,
+              "column": 35
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/pricing",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 107
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1wkagl0/turning_a_2d_concept_into_a_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 123,
+              "column": 80
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 110
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 78,
+              "column": 195
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://arxiv.org/abs/2502.12894",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 103,
+              "column": 84
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 135
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://arxiv.org/abs/2502.12894",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 190,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xnn9a3/an_entire_3d_scene_from_just_one_image/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 195,
+              "column": 15
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 79,
+              "column": 184
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 188,
+              "column": 35
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/changelog/type/feature",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 74,
+              "column": 176
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          }
+        ],
+        "docs/knowledge-governance.md": [
+          {
+            "url": "https://linear.app/xiangshushu/project/canvas-lab-rebuild-2c1209612cd5",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 9,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 201
+            }
+          }
+        ]
+      },
+      "duration": {
+        "secs": 0,
+        "nanos": 5677467
+      },
+      "detailed_stats": false
+    },
+    "stderr": ""
+  },
+  {
+    "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+    "files": [
+      "docs/README.md",
+      "docs/agent/README.md",
+      "docs/agent/canvas-agent-remote-control.md",
+      "docs/knowledge-governance.md",
+      "docs/planning/README.md",
+      "docs/planning/WAR-35/director-plan-contract-proposal-v0.md",
+      "docs/planning/WAR-36/d1-offline/README.md",
+      "docs/study/rodin-worldgen-cast-scene-reconstruction.md",
+      "docs/validation/README.md",
+      "docs/validation/XIA-59-shotplan/README.md"
+    ],
+    "elapsed_ms": 33.65,
+    "exit": 2,
+    "report": {
+      "total": 99,
+      "unique": 76,
+      "successful": 64,
+      "unknown": 0,
+      "unsupported": 0,
+      "timeouts": 0,
+      "redirects": 0,
+      "remaps": 0,
+      "excludes": 33,
+      "errors": 2,
+      "cached": 0,
+      "success_map": {},
+      "error_map": {
+        "docs/agent/canvas-agent-remote-control.md": [
+          {
+            "url": "file:///home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123/docs/agent/canvas-agent-remote-control-20261112.md",
+            "status": {
+              "text": "File not found. Check if file exists and path is correct",
+              "details": "File not found. Check if file exists and path is correct"
+            },
+            "span": {
+              "line": 3,
+              "column": 85
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 2872306
+            }
+          }
+        ],
+        "docs/agent/README.md": [
+          {
+            "url": "file:///home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123/docs/agent/machine-roles.md",
+            "status": {
+              "text": "File not found. Check if file exists and path is correct",
+              "details": "File not found. Check if file exists and path is correct"
+            },
+            "span": {
+              "line": 10,
+              "column": 3
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 13936
+            }
+          }
+        ]
+      },
+      "timeout_map": {},
+      "suggestion_map": {},
+      "redirect_map": {},
+      "excluded_map": {
+        "docs/study/rodin-worldgen-cast-scene-reconstruction.md": [
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 135
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://arxiv.org/abs/2502.12894",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 103,
+              "column": 84
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 78,
+              "column": 195
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 189,
+              "column": 35
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 183,
+              "column": 30
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xfz665/3d_worldgen_changed_how_i_think_about_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 196,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 551
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 75,
+              "column": 207
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1wkagl0/turning_a_2d_concept_into_a_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 123,
+              "column": 80
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/how-much-do-hyper3d-plans-cost",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 187,
+              "column": 9
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/changelog/type/feature",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 74,
+              "column": 176
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 110
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/TopologyAI/comments/1xiq8m7/single_image_agentic_mode_a_fully_meshed_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 197,
+              "column": 26
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 140
+            }
+          },
+          {
+            "url": "https://www.alphaxiv.org/abs/2502.12894v2",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 193,
+              "column": 21
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 70
+            }
+          },
+          {
+            "url": "https://linear.app/xiangshushu/issue/WAR-101",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 4,
+              "column": 8
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 140
+            }
+          },
+          {
+            "url": "https://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 103,
+              "column": 18
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 188,
+              "column": 35
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 70
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 116,
+              "column": 7
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/TopologyAI/comments/1xiq8m7/single_image_agentic_mode_a_fully_meshed_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 122,
+              "column": 110
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://www.prnewswire.com/news-releases/hyper3d-launches-worldgen-to-turn-single-images-into-editable-3d-scenes-302873750.html",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 186,
+              "column": 23
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/how-much-do-hyper3d-plans-cost",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 42
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 361
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/create-editable-scenes-with-hyper3d-worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 184,
+              "column": 36
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 4
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xnn9a3/an_entire_3d_scene_from_just_one_image/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 120,
+              "column": 136
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 194,
+              "column": 18
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xfz665/3d_worldgen_changed_how_i_think_about_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 121,
+              "column": 72
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/create-editable-scenes-with-hyper3d-worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 76,
+              "column": 98
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/pricing",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 107
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 91
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xnn9a3/an_entire_3d_scene_from_just_one_image/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 195,
+              "column": 15
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 91
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/changelog/type/feature",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 185,
+              "column": 9
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 79,
+              "column": 184
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://arxiv.org/abs/2502.12894",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 190,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          }
+        ],
+        "docs/knowledge-governance.md": [
+          {
+            "url": "https://linear.app/xiangshushu/project/canvas-lab-rebuild-2c1209612cd5",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 9,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 391
+            }
+          }
+        ],
+        "docs/validation/XIA-59-shotplan/README.md": [
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-57",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 105
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 120
+            }
+          },
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-59",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 38
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 131
+            }
+          }
+        ]
+      },
+      "duration": {
+        "secs": 0,
+        "nanos": 6515085
+      },
+      "detailed_stats": false
+    },
+    "stderr": ""
+  },
+  {
+    "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+    "files": [
+      "docs/README.md",
+      "docs/agent/README.md",
+      "docs/agent/canvas-agent-remote-control.md",
+      "docs/knowledge-governance.md",
+      "docs/planning/README.md",
+      "docs/planning/WAR-35/director-plan-contract-proposal-v0.md",
+      "docs/planning/WAR-36/d1-offline/README.md",
+      "docs/study/rodin-worldgen-cast-scene-reconstruction.md",
+      "docs/validation/README.md",
+      "docs/validation/XIA-59-shotplan/README.md"
+    ],
+    "elapsed_ms": 33.73,
+    "exit": 2,
+    "report": {
+      "total": 100,
+      "unique": 77,
+      "successful": 65,
+      "unknown": 0,
+      "unsupported": 0,
+      "timeouts": 0,
+      "redirects": 0,
+      "remaps": 0,
+      "excludes": 33,
+      "errors": 2,
+      "cached": 0,
+      "success_map": {},
+      "error_map": {
+        "docs/agent/canvas-agent-remote-control.md": [
+          {
+            "url": "file:///home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124/docs/agent/canvas-agent-remote-control-20261112.md",
+            "status": {
+              "text": "File not found. Check if file exists and path is correct",
+              "details": "File not found. Check if file exists and path is correct"
+            },
+            "span": {
+              "line": 3,
+              "column": 85
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 8286
+            }
+          }
+        ],
+        "docs/agent/README.md": [
+          {
+            "url": "file:///home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124/docs/agent/machine-roles.md",
+            "status": {
+              "text": "File not found. Check if file exists and path is correct",
+              "details": "File not found. Check if file exists and path is correct"
+            },
+            "span": {
+              "line": 10,
+              "column": 3
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 11061
+            }
+          }
+        ]
+      },
+      "timeout_map": {},
+      "suggestion_map": {},
+      "redirect_map": {},
+      "excluded_map": {
+        "docs/study/rodin-worldgen-cast-scene-reconstruction.md": [
+          {
+            "url": "https://hyper3d.ai/help/articles/how-much-do-hyper3d-plans-cost",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 42
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 75,
+              "column": 207
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 79,
+              "column": 184
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 70
+            }
+          },
+          {
+            "url": "https://linear.app/xiangshushu/issue/WAR-101",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 4,
+              "column": 8
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 411
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xfz665/3d_worldgen_changed_how_i_think_about_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 196,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 621
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 183,
+              "column": 30
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xnn9a3/an_entire_3d_scene_from_just_one_image/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 195,
+              "column": 15
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/how-much-do-hyper3d-plans-cost",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 187,
+              "column": 9
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/TopologyAI/comments/1xiq8m7/single_image_agentic_mode_a_fully_meshed_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 197,
+              "column": 26
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 131
+            }
+          },
+          {
+            "url": "https://arxiv.org/abs/2502.12894",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 190,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.prnewswire.com/news-releases/hyper3d-launches-worldgen-to-turn-single-images-into-editable-3d-scenes-302873750.html",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 186,
+              "column": 23
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/changelog/type/feature",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 74,
+              "column": 176
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 111
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 135
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/create-editable-scenes-with-hyper3d-worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 76,
+              "column": 98
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 4
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 194,
+              "column": 18
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 116,
+              "column": 7
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/create-editable-scenes-with-hyper3d-worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 184,
+              "column": 36
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 189,
+              "column": 35
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 103,
+              "column": 18
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.alphaxiv.org/abs/2502.12894v2",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 193,
+              "column": 21
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xfz665/3d_worldgen_changed_how_i_think_about_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 121,
+              "column": 72
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1wkagl0/turning_a_2d_concept_into_a_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 123,
+              "column": 80
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xnn9a3/an_entire_3d_scene_from_just_one_image/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 120,
+              "column": 136
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 78,
+              "column": 195
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/TopologyAI/comments/1xiq8m7/single_image_agentic_mode_a_fully_meshed_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 122,
+              "column": 110
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/pricing",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 107
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://arxiv.org/abs/2502.12894",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 103,
+              "column": 84
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 188,
+              "column": 35
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/changelog/type/feature",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 185,
+              "column": 9
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          }
+        ],
+        "docs/knowledge-governance.md": [
+          {
+            "url": "https://linear.app/xiangshushu/project/canvas-lab-rebuild-2c1209612cd5",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 9,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 130
+            }
+          }
+        ],
+        "docs/validation/XIA-59-shotplan/README.md": [
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-57",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 105
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 110
+            }
+          },
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-59",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 38
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 131
+            }
+          }
+        ]
+      },
+      "duration": {
+        "secs": 0,
+        "nanos": 6593321
+      },
+      "detailed_stats": false
+    },
+    "stderr": ""
+  },
+  {
+    "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+    "files": [
+      "docs/README.md",
+      "docs/agent/README.md",
+      "docs/agent/canvas-agent-remote-control.md",
+      "docs/knowledge-governance.md",
+      "docs/planning/README.md",
+      "docs/planning/WAR-35/director-plan-contract-proposal-v0.md",
+      "docs/study/rodin-worldgen-cast-scene-reconstruction.md",
+      "docs/validation/README.md",
+      "docs/validation/XIA-59-shotplan/README.md"
+    ],
+    "elapsed_ms": 33.45,
+    "exit": 2,
+    "report": {
+      "total": 89,
+      "unique": 66,
+      "successful": 54,
+      "unknown": 0,
+      "unsupported": 0,
+      "timeouts": 0,
+      "redirects": 0,
+      "remaps": 0,
+      "excludes": 33,
+      "errors": 2,
+      "cached": 0,
+      "success_map": {},
+      "error_map": {
+        "docs/agent/README.md": [
+          {
+            "url": "file:///home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123/docs/agent/machine-roles.md",
+            "status": {
+              "text": "File not found. Check if file exists and path is correct",
+              "details": "File not found. Check if file exists and path is correct"
+            },
+            "span": {
+              "line": 10,
+              "column": 3
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 13395
+            }
+          }
+        ],
+        "docs/agent/canvas-agent-remote-control.md": [
+          {
+            "url": "file:///home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123/docs/agent/canvas-agent-remote-control-20261112.md",
+            "status": {
+              "text": "File not found. Check if file exists and path is correct",
+              "details": "File not found. Check if file exists and path is correct"
+            },
+            "span": {
+              "line": 3,
+              "column": 85
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 9347
+            }
+          }
+        ]
+      },
+      "timeout_map": {},
+      "suggestion_map": {},
+      "redirect_map": {},
+      "excluded_map": {
+        "docs/knowledge-governance.md": [
+          {
+            "url": "https://linear.app/xiangshushu/project/canvas-lab-rebuild-2c1209612cd5",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 9,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 130
+            }
+          }
+        ],
+        "docs/study/rodin-worldgen-cast-scene-reconstruction.md": [
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 183,
+              "column": 30
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/create-editable-scenes-with-hyper3d-worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 76,
+              "column": 98
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 70
+            }
+          },
+          {
+            "url": "https://www.alphaxiv.org/abs/2502.12894v2",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 193,
+              "column": 21
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://www.prnewswire.com/news-releases/hyper3d-launches-worldgen-to-turn-single-images-into-editable-3d-scenes-302873750.html",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 186,
+              "column": 23
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://arxiv.org/abs/2502.12894",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 190,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/how-much-do-hyper3d-plans-cost",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 42
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 70
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1wkagl0/turning_a_2d_concept_into_a_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 123,
+              "column": 80
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xfz665/3d_worldgen_changed_how_i_think_about_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 121,
+              "column": 72
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/changelog/type/feature",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 74,
+              "column": 176
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 121
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/create-editable-scenes-with-hyper3d-worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 184,
+              "column": 36
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 471
+            }
+          },
+          {
+            "url": "https://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 189,
+              "column": 35
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 79,
+              "column": 184
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/changelog/type/feature",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 185,
+              "column": 9
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 140
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/TopologyAI/comments/1xiq8m7/single_image_agentic_mode_a_fully_meshed_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 197,
+              "column": 26
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 75,
+              "column": 207
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 78,
+              "column": 195
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/pricing",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 107
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/how-much-do-hyper3d-plans-cost",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 187,
+              "column": 9
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 103,
+              "column": 18
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://linear.app/xiangshushu/issue/WAR-101",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 4,
+              "column": 8
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 150
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xfz665/3d_worldgen_changed_how_i_think_about_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 196,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 135
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 4
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xnn9a3/an_entire_3d_scene_from_just_one_image/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 120,
+              "column": 136
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 70
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xnn9a3/an_entire_3d_scene_from_just_one_image/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 195,
+              "column": 15
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://arxiv.org/abs/2502.12894",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 103,
+              "column": 84
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 194,
+              "column": 18
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/TopologyAI/comments/1xiq8m7/single_image_agentic_mode_a_fully_meshed_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 122,
+              "column": 110
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 188,
+              "column": 35
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 116,
+              "column": 7
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          }
+        ],
+        "docs/validation/XIA-59-shotplan/README.md": [
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-57",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 105
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 381
+            }
+          },
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-59",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 38
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 461
+            }
+          }
+        ]
+      },
+      "duration": {
+        "secs": 0,
+        "nanos": 6144714
+      },
+      "detailed_stats": false
+    },
+    "stderr": ""
+  },
+  {
+    "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+    "files": [
+      "docs/README.md",
+      "docs/agent/README.md",
+      "docs/agent/canvas-agent-remote-control.md",
+      "docs/knowledge-governance.md",
+      "docs/planning/README.md",
+      "docs/planning/WAR-35/director-plan-contract-proposal-v0.md",
+      "docs/study/rodin-worldgen-cast-scene-reconstruction.md",
+      "docs/validation/README.md",
+      "docs/validation/XIA-59-shotplan/README.md"
+    ],
+    "elapsed_ms": 32.23,
+    "exit": 2,
+    "report": {
+      "total": 89,
+      "unique": 66,
+      "successful": 54,
+      "unknown": 0,
+      "unsupported": 0,
+      "timeouts": 0,
+      "redirects": 0,
+      "remaps": 0,
+      "excludes": 33,
+      "errors": 2,
+      "cached": 0,
+      "success_map": {},
+      "error_map": {
+        "docs/agent/README.md": [
+          {
+            "url": "file:///home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler/docs/agent/machine-roles.md",
+            "status": {
+              "text": "File not found. Check if file exists and path is correct",
+              "details": "File not found. Check if file exists and path is correct"
+            },
+            "span": {
+              "line": 10,
+              "column": 3
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 13214
+            }
+          }
+        ],
+        "docs/agent/canvas-agent-remote-control.md": [
+          {
+            "url": "file:///home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler/docs/agent/canvas-agent-remote-control-20261112.md",
+            "status": {
+              "text": "File not found. Check if file exists and path is correct",
+              "details": "File not found. Check if file exists and path is correct"
+            },
+            "span": {
+              "line": 3,
+              "column": 85
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 9297
+            }
+          }
+        ]
+      },
+      "timeout_map": {},
+      "suggestion_map": {},
+      "redirect_map": {},
+      "excluded_map": {
+        "docs/study/rodin-worldgen-cast-scene-reconstruction.md": [
+          {
+            "url": "https://www.reddit.com/r/TopologyAI/comments/1xiq8m7/single_image_agentic_mode_a_fully_meshed_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 197,
+              "column": 26
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/create-editable-scenes-with-hyper3d-worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 76,
+              "column": 98
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://arxiv.org/abs/2502.12894",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 103,
+              "column": 84
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 390
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 183,
+              "column": 30
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://linear.app/xiangshushu/issue/WAR-101",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 4,
+              "column": 8
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 100
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/create-editable-scenes-with-hyper3d-worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 184,
+              "column": 36
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xfz665/3d_worldgen_changed_how_i_think_about_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 196,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xnn9a3/an_entire_3d_scene_from_just_one_image/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 195,
+              "column": 15
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 440
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 78,
+              "column": 195
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/how-much-do-hyper3d-plans-cost",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 187,
+              "column": 9
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 135
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.alphaxiv.org/abs/2502.12894v2",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 193,
+              "column": 21
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 103,
+              "column": 18
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 4
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xnn9a3/an_entire_3d_scene_from_just_one_image/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 120,
+              "column": 136
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/pricing",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 107
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 116,
+              "column": 7
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 130
+            }
+          },
+          {
+            "url": "https://www.prnewswire.com/news-releases/hyper3d-launches-worldgen-to-turn-single-images-into-editable-3d-scenes-302873750.html",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 186,
+              "column": 23
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 188,
+              "column": 35
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xfz665/3d_worldgen_changed_how_i_think_about_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 121,
+              "column": 72
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 189,
+              "column": 35
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 75,
+              "column": 207
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/changelog/type/feature",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 74,
+              "column": 176
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/changelog/type/feature",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 185,
+              "column": 9
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/how-much-do-hyper3d-plans-cost",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 99,
+              "column": 42
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 194,
+              "column": 18
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 79,
+              "column": 184
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://arxiv.org/abs/2502.12894",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 190,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/TopologyAI/comments/1xiq8m7/single_image_agentic_mode_a_fully_meshed_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 122,
+              "column": 110
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1wkagl0/turning_a_2d_concept_into_a_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 123,
+              "column": 80
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          }
+        ],
+        "docs/knowledge-governance.md": [
+          {
+            "url": "https://linear.app/xiangshushu/project/canvas-lab-rebuild-2c1209612cd5",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 9,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 131
+            }
+          }
+        ],
+        "docs/validation/XIA-59-shotplan/README.md": [
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-57",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 105
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-59",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 14,
+              "column": 38
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 130
+            }
+          }
+        ]
+      },
+      "duration": {
+        "secs": 0,
+        "nanos": 5816038
+      },
+      "detailed_stats": false
+    },
+    "stderr": ""
+  },
+  {
+    "root": "/home/sean/projects/canvas-lab",
+    "files": [
+      "docs/README.md",
+      "docs/agent/README.md",
+      "docs/agent/canvas-agent-remote-control.md",
+      "docs/knowledge-governance.md",
+      "docs/planning/README.md",
+      "docs/planning/WAR-35/director-plan-contract-proposal-v0.md",
+      "docs/study/rodin-worldgen-cast-scene-reconstruction.md",
+      "docs/validation/README.md",
+      "docs/validation/XIA-59-shotplan/README.md"
+    ],
+    "elapsed_ms": 32.18,
+    "exit": 0,
+    "report": {
+      "total": 115,
+      "unique": 79,
+      "successful": 68,
+      "unknown": 0,
+      "unsupported": 0,
+      "timeouts": 0,
+      "redirects": 0,
+      "remaps": 0,
+      "excludes": 47,
+      "errors": 0,
+      "cached": 0,
+      "success_map": {},
+      "error_map": {},
+      "timeout_map": {},
+      "suggestion_map": {},
+      "redirect_map": {},
+      "excluded_map": {
+        "docs/study/rodin-worldgen-cast-scene-reconstruction.md": [
+          {
+            "url": "https://www.reddit.com/r/TopologyAI/comments/1xiq8m7/single_image_agentic_mode_a_fully_meshed_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 131,
+              "column": 110
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 108,
+              "column": 4
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/changelog/type/feature",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 83,
+              "column": 176
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 100
+            }
+          },
+          {
+            "url": "https://www.alphaxiv.org/abs/2502.12894v2",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 202,
+              "column": 21
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 88,
+              "column": 184
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 70
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/pricing",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 108,
+              "column": 107
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 125,
+              "column": 7
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://arxiv.org/abs/2502.12894",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 223,
+              "column": 46
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xfz665/3d_worldgen_changed_how_i_think_about_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 130,
+              "column": 72
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 203,
+              "column": 18
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://arxiv.org/abs/2502.12894%EF%BC%9Bhttps://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 250,
+              "column": 15
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 322,
+              "column": 9
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 351,
+              "column": 9
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://github.com/microsoft/MoGe",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 352,
+              "column": 14
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/changelog/type/feature",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 194,
+              "column": 9
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 87,
+              "column": 195
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 197,
+              "column": 35
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 91
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 84,
+              "column": 207
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/create-editable-scenes-with-hyper3d-worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 193,
+              "column": 36
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1wkagl0/turning_a_2d_concept_into_a_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 132,
+              "column": 80
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://arxiv.org/html/2502.12894v2",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 350,
+              "column": 37
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://arxiv.org/abs/2502.12894",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 350,
+              "column": 145
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 70
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/create-editable-scenes-with-hyper3d-worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 85,
+              "column": 98
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xnn9a3/an_entire_3d_scene_from_just_one_image/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 129,
+              "column": 136
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://arxiv.org/abs/2502.12894",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 112,
+              "column": 84
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 198,
+              "column": 35
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xnn9a3/an_entire_3d_scene_from_just_one_image/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 204,
+              "column": 15
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/TopologyAI/comments/1xiq8m7/single_image_agentic_mode_a_fully_meshed_3d_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 206,
+              "column": 26
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 81
+            }
+          },
+          {
+            "url": "https://www.alphaxiv.org/abs/2502.12894",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 251,
+              "column": 35
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/how-much-do-hyper3d-plans-cost",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 108,
+              "column": 42
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 223,
+              "column": 6
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 70
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/help/articles/how-much-do-hyper3d-plans-cost",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 196,
+              "column": 9
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 112,
+              "column": 18
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.reddit.com/r/hyper3d_rodin/comments/1xfz665/3d_worldgen_changed_how_i_think_about_scene/",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 205,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 235,
+              "column": 1
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://www.prnewswire.com/news-releases/hyper3d-launches-worldgen-to-turn-single-images-into-editable-3d-scenes-302873750.html",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 195,
+              "column": 23
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://sites.google.com/view/cast4",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 318,
+              "column": 18
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://linear.app/xiangshushu/issue/WAR-101",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 4,
+              "column": 8
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 160
+            }
+          },
+          {
+            "url": "https://docs.hyper3d.ai/en/api-specification/rodin-agentic",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 108,
+              "column": 135
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 252,
+              "column": 18
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://github.com/microsoft/MoGe",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 320,
+              "column": 24
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 71
+            }
+          },
+          {
+            "url": "https://github.com/FishWoWater/CAST/tree/45cefa44bc2742b14173f45faf00e0534e26dbef/cast",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 353,
+              "column": 20
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://hyper3d.ai/features/worldgen",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 192,
+              "column": 30
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 80
+            }
+          },
+          {
+            "url": "https://arxiv.org/abs/2502.12894",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 199,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 90
+            }
+          }
+        ],
+        "docs/validation/XIA-59-shotplan/README.md": [
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-59",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 18,
+              "column": 38
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 170
+            }
+          },
+          {
+            "url": "https://linear.app/xiangshushu/issue/XIA-57",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 18,
+              "column": 105
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 120
+            }
+          }
+        ],
+        "docs/knowledge-governance.md": [
+          {
+            "url": "https://linear.app/xiangshushu/project/canvas-lab-rebuild-2c1209612cd5",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 9,
+              "column": 13
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 701
+            }
+          }
+        ]
+      },
+      "duration": {
+        "secs": 0,
+        "nanos": 5694875
+      },
+      "detailed_stats": false
+    },
+    "stderr": ""
+  }
+]

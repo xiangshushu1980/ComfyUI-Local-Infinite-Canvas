@@ -1,0 +1,25 @@
+{
+  "when": 1795263625.2087893,
+  "lease": "e090c98f-a8fc-4e03-a835-a63739ff3c33",
+  "workflowSHA256": "255988e4f27508c823c2ff5f22fb0bf25572d6bd4ed8a0a7cd4aedeb98aa725d",
+  "refs": [
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture1_woman_lead.png",
+      "sha256": "0db06fb77dee17283b43addd4b1a22da179560be096d1711e2970995d3ad5957"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture2_man_follow.png",
+      "sha256": "d9ea2cfa7691f3c0352555e5635c8963e49031271a7bfa6787a4efb0d151d6e8"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture3_courtyard_cleanplate.png",
+      "sha256": "71c80efaf9737115dfea9af6572d2b1b78c0d5ac7ce717b8867ddbe6fca195c6"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_C8_video1_green_woman_blue_man_141f_24fps.mp4",
+      "sha256": "371f30e30316725d39eebf9abb038816c67c5d73a7f69b8a35cfd8b3d072c0ff"
+    }
+  ],
+  "seed": 34001,
+  "intent": "ONE SUBMISSION ONLY"
+}

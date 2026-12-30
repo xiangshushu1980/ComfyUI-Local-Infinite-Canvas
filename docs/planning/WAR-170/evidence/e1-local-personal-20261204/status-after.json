@@ -1,0 +1,75 @@
+{
+  "profile": "professional",
+  "initialized": true,
+  "observation": {
+    "epoch": "ed5cf109-c2ce-4d4b-a718-00ab1f358330",
+    "sequence": 6
+  },
+  "storyShortId": "ST02",
+  "sceneShortId": "SC01",
+  "revision": null,
+  "objects": [
+    {
+      "id": "SC-SCRIPT",
+      "kind": "scene",
+      "parentId": null,
+      "versionId": null,
+      "available": false,
+      "shortId": "SC01",
+      "shotId": null
+    },
+    {
+      "id": "segment-main",
+      "kind": "segment",
+      "parentId": "SC-SCRIPT",
+      "versionId": null,
+      "available": false,
+      "shortId": "SEG01",
+      "shotId": null
+    },
+    {
+      "id": "take-main",
+      "kind": "take",
+      "parentId": "segment-main",
+      "versionId": null,
+      "available": false,
+      "shotId": null
+    }
+  ],
+  "processes": [
+    {
+      "id": "cb53a165-2921-4607-838d-a0c8a5c091fc",
+      "commandId": "bd12edbe-76e1-4bc8-9ef1-1ac4e7c56c5e",
+      "paused": false,
+      "workflowApproved": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "1eb9d577-df18-4fd3-acc9-956d00740232",
+      "shortId": "T01",
+      "processId": "cb53a165-2921-4607-838d-a0c8a5c091fc",
+      "key": "script",
+      "role": "script",
+      "instanceId": "instance-613f374f0255f7d4cf5bb61eaeb25547",
+      "targetId": "SC-SCRIPT",
+      "status": "failed",
+      "reason": "native_text_failed",
+      "policy": "local",
+      "resultKind": "receipt",
+      "executor": "native-professional-text",
+      "expectedParent": null
+    }
+  ],
+  "attempts": [
+    {
+      "id": "e6a5a758-2708-4374-9c9c-e450a584299a",
+      "shortId": "T01.A1",
+      "taskId": "1eb9d577-df18-4fd3-acc9-956d00740232",
+      "state": "failed",
+      "disputed": false,
+      "cancelRequested": false
+    }
+  ],
+  "takes": []
+}

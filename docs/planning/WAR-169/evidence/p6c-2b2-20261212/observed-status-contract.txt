@@ -1,0 +1,3 @@
+Read-only GET /status, earlier in this checkpoint: keys busy, generated, max_tokens, phase, prompt_tokens, queued, reasoning_recoveries, thinking_budget. busy=false, queued=0, phase=answering.
+GET /health: status=ok, service=strata, loaded=true, model=qwen4-35b-a3b-ud-iq4_xs, max_context=524288, images=true.
+Observation does not attest a transition-free backend; phase may reflect prior work. Do not implement production assertBackendIdle merely as busy=false and queued=0 after ambiguous load/unload.

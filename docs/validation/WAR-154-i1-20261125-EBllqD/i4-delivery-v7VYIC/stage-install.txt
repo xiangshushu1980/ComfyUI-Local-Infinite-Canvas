@@ -1,0 +1,4 @@
+ripgrep 15.2.0 (rev e89fff89ac)
+lychee 0.24.2
+qmd 2.9.0 (aa247d0)
+RELEASE=/home/sean/.local/share/project-docs-cli/releases/c6b025c2b6a25fe994a8f3300131c91ff0040781

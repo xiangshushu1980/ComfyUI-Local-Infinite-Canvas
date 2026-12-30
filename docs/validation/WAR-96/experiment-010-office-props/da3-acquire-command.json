@@ -1,0 +1,6 @@
+{
+  "stdout": "{\"status\": \"LEASE_HELD\", \"lease_id\": \"ffb68584-ce3e-4d39-ad11-361faf4a5652\", \"owner\": \"canvas-lab-chatgpt-dcr-WAR96-010-DA3-OFFICE\", \"run_dir\": \"/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-010-office-props/da3-lease\", \"next\": \"submit at most once, heartbeat, reconcile history, release\"}\n",
+  "stderr": "",
+  "exitCode": 0,
+  "atUtc": "2026-11-19T13:22:17.906063+00:00"
+}

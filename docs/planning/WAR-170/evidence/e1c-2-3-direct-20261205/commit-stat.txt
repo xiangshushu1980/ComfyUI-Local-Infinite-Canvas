@@ -1,0 +1,22 @@
+4319e0a WAR-170 E1c: stage professional knowledge and restore native canvas
+ .../src/director-domain/script-knowledge.ts        |  21 +--
+ packages/ai-director/src/director-domain/store.ts  |  11 +-
+ .../ai-director/src/director-domain/task-store.ts  |   1 +
+ .../src/director-service/operator-http.ts          |   4 +-
+ .../src/director-service/professional-text.test.ts |  23 +++-
+ .../src/director-service/professional-text.ts      |  25 +++-
+ .../src/director-service/runtime.test.ts           |  45 ++++---
+ .../ai-director/src/director-service/runtime.ts    |  44 ++++++-
+ packages/server/src/canvas/session.ts              |   8 ++
+ packages/server/src/models/director-e1c.test.ts    | 126 ++++++++++++++++++
+ packages/server/src/models/director-text.test.ts   |  17 +--
+ packages/server/src/models/director-text.ts        | 142 ++++++++++++++++++---
+ .../workbench/src/components/agent/agent-chat.tsx  |   7 +-
+ .../canvas-lab-director/script-projection.test.ts  |  41 ++++++
+ .../skills/script-skill/AGENTS.md                  |   4 +
+ .../skills/script-skill/SKILL.md                   |   2 +-
+ plugins/canvas-lab-director/src/operator.tsx       |  34 ++++-
+ plugins/canvas-lab-director/src/script-node.tsx    |  18 +--
+ .../canvas-lab-director/src/script-projection.ts   |  21 +--
+ plugins/canvas-lab-director/src/tools.ts           |  13 +-
+ 20 files changed, 498 insertions(+), 109 deletions(-)

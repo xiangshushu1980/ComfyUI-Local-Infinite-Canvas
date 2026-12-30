@@ -1,0 +1,6 @@
+真实任务接续定向复验。你是独立只读验收 Agent。不得使用 Hindsight 或主动记忆、原始文件直接读取、其他工具或修改源文档。只允许用下列 pdocs wrapper 检索文档；使用任务元数据和原文证据区分历史报告与现行状态。
+当前 Linear WAR-153 (Done) 权威状态摘录（2026-11-25现场获取）：
+R3 最终规则已写入并生成两侧 AGENTS；render-agents --check、相关 git diff --check 均通过。Project Docs 两文件 scoped commit cb6cbbb（main，未推送）；其余规范源及 Linear Skill 已按有效主题局部归档：9cd6a1c、9cbc4ca（用户级配置仓库 main）；Canvas Lab 项目入口与四份报告归档为 78f16a627c9f4d63c6bfad59e8b10b1da915a823（实际分支 war-35-schema-freeze-review-20261114）。AGENTS.md 和 docs/README.md 只提交 WAR-153 相关行，其他任务改动保留未提交；原始 JSONL 会话日志保留本地，不纳入 Git。以上均未推送或合并，未验证异机备份。Hook 核查确认自动 Reflect 超时 50.037s 后 Pages 降级，Stop 自动 Retain 成功；更正 R2 对宿主写回的不足描述。最终版本未做新会话盲测。
+规范修订、静态验收与局部 Git 归档完成，用户已批准按主题归档，任务收口。具体 pdocs 接入、真实无 Hindsight 接续与效率对照交 WAR-154 I4，不重复实施；Pi 记忆接入状态及 Reflect 性能优化不属于本轮规范验收。
+资料入口：docs/validation/WAR-153/R3-final-policy-20261125.md，docs/validation/WAR-153/R2-hindsight-hook-analysis-20261125.md。
+任务：核对 R3 报告与最新 Issue 的归档状态差异、Hook 实测、WAR-154 后续边界。给出三项准确结论，明确来源与原文行范围/SHA前缀，标注未证事项。不把旧报告中的待办当当前状态，不扩大范围。简洁中文。

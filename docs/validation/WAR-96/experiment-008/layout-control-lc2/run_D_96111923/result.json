@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-19T12:16:07.240957+00:00",
+  "bytes": 787443,
+  "dimensions": [
+    1024,
+    576
+  ],
+  "elapsedSeconds": 6.09,
+  "model": "Qwen Image 2.1 Turbo INT8",
+  "output": "output-00.png",
+  "promptId": "c1b36d61-02f4-499b-a714-b627ac4d0810",
+  "references": [
+    "91293a4b36a6dc49cef7831a3d63fbc5db6a2fa8e3cb2200113eae5673f0797f",
+    "b9bb4c823d022873796733e9ab30f94984d67ce6353d6bf9f0b07368ca78d043"
+  ],
+  "seed": 96111923,
+  "sha256": "e1af4e894802ce8d6430ff79650c5797fc2158bd735c9187d2f351530a62d690",
+  "status": "ONE_QWEN_IMAGE_COMPLETED"
+}

@@ -1,0 +1,260 @@
+{
+  "version": "0.1",
+  "source": "/mnt/c/Users/xiang/Pictures/360/scene.ply",
+  "gaussianPoints": 1801850,
+  "camera": {
+    "location": [
+      2,
+      -2,
+      1.65
+    ],
+    "target": [
+      -3,
+      1.5,
+      0
+    ],
+    "lensMm": 28,
+    "sensorWidthMm": 36,
+    "pixels": [
+      960,
+      540
+    ]
+  },
+  "query": {
+    "pixelHalfWindow": 4,
+    "minimumOpacity": 0.65,
+    "sampleFront": 25,
+    "coordinates": "original PLY scene units"
+  },
+  "anchors": [
+    {
+      "name": "fence_left",
+      "semantic": "fence",
+      "top": {
+        "pixel": [
+          280,
+          241
+        ],
+        "valid": true,
+        "sampledPoints": 25,
+        "medianXYZ": [
+          -3.7293,
+          0.04495,
+          0.29466
+        ],
+        "medianDepth": 6.02231,
+        "medianOpacity": 0.9997
+      },
+      "bottom": {
+        "pixel": [
+          280,
+          337
+        ],
+        "valid": true,
+        "sampledPoints": 25,
+        "medianXYZ": [
+          -3.74793,
+          -0.01513,
+          -0.50443
+        ],
+        "medianDepth": 6.21027,
+        "medianOpacity": 0.9978
+      },
+      "verticalHeightSceneUnits": 0.79909,
+      "horizontalEndpointSeparationSceneUnits": 0.0629,
+      "claim": "manual visual landmark proxy, not independently identified 3D object",
+      "notes": "Fence wall visible strip at x280 (sloped top)"
+    },
+    {
+      "name": "fence_center",
+      "semantic": "fence",
+      "top": {
+        "pixel": [
+          540,
+          256
+        ],
+        "valid": true,
+        "sampledPoints": 25,
+        "medianXYZ": [
+          -2.31529,
+          1.59432,
+          0.25016
+        ],
+        "medianDepth": 5.7663,
+        "medianOpacity": 0.9918
+      },
+      "bottom": {
+        "pixel": [
+          540,
+          336
+        ],
+        "valid": true,
+        "sampledPoints": 25,
+        "medianXYZ": [
+          -2.31181,
+          1.59699,
+          -0.42577
+        ],
+        "medianDepth": 5.94341,
+        "medianOpacity": 0.9997
+      },
+      "verticalHeightSceneUnits": 0.67593,
+      "horizontalEndpointSeparationSceneUnits": 0.00439,
+      "claim": "manual visual landmark proxy, not independently identified 3D object",
+      "notes": "Fence visible strip at x540; low vegetation near base"
+    },
+    {
+      "name": "fence_right",
+      "semantic": "fence",
+      "top": {
+        "pixel": [
+          580,
+          258
+        ],
+        "valid": true,
+        "sampledPoints": 25,
+        "medianXYZ": [
+          -2.09205,
+          1.80637,
+          0.23887
+        ],
+        "medianDepth": 5.714,
+        "medianOpacity": 0.9592
+      },
+      "bottom": {
+        "pixel": [
+          580,
+          335
+        ],
+        "valid": true,
+        "sampledPoints": 25,
+        "medianXYZ": [
+          -2.09036,
+          1.83785,
+          -0.37648
+        ],
+        "medianDepth": 5.8906,
+        "medianOpacity": 0.891
+      },
+      "verticalHeightSceneUnits": 0.61535,
+      "horizontalEndpointSeparationSceneUnits": 0.03153,
+      "claim": "manual visual landmark proxy, not independently identified 3D object",
+      "notes": "Fence visible strip at x580"
+    },
+    {
+      "name": "stone_lantern",
+      "semantic": "lantern",
+      "top": {
+        "pixel": [
+          455,
+          315
+        ],
+        "valid": true,
+        "sampledPoints": 25,
+        "medianXYZ": [
+          -2.10171,
+          0.63782,
+          0.00042
+        ],
+        "medianDepth": 5.13369,
+        "medianOpacity": 0.9778
+      },
+      "bottom": {
+        "pixel": [
+          455,
+          384
+        ],
+        "valid": true,
+        "sampledPoints": 25,
+        "medianXYZ": [
+          -2.13706,
+          0.69896,
+          -0.51704
+        ],
+        "medianDepth": 5.33261,
+        "medianOpacity": 0.9979
+      },
+      "verticalHeightSceneUnits": 0.51746,
+      "horizontalEndpointSeparationSceneUnits": 0.07062,
+      "claim": "manual visual landmark proxy, not independently identified 3D object",
+      "notes": "Back stone lantern from top ornament to base surface"
+    },
+    {
+      "name": "bridge_post_LOW_CONFIDENCE",
+      "semantic": "bridge",
+      "top": {
+        "pixel": [
+          340,
+          385
+        ],
+        "valid": true,
+        "sampledPoints": 25,
+        "medianXYZ": [
+          -2.60107,
+          0.02816,
+          -0.52948
+        ],
+        "medianDepth": 5.3273,
+        "medianOpacity": 0.9993
+      },
+      "bottom": {
+        "pixel": [
+          340,
+          465
+        ],
+        "valid": true,
+        "sampledPoints": 25,
+        "medianXYZ": [
+          -1.80348,
+          -0.37188,
+          -0.65729
+        ],
+        "medianDepth": 4.50914,
+        "medianOpacity": 0.9822
+      },
+      "verticalHeightSceneUnits": 0.12781,
+      "horizontalEndpointSeparationSceneUnits": 0.89229,
+      "claim": "manual visual landmark proxy, not independently identified 3D object",
+      "notes": "Possible bridge post; foreground/background depth varies"
+    }
+  ],
+  "actualPhysicalDimensionsAvailable": false,
+  "warning": "Manual 2D point selection; Gaussian centers are not watertight surfaces. NOT verified meter scale.",
+  "scaleModel": {
+    "type": "WEAK_VISUAL_PRIOR_NOT_PHYSICAL_CALIBRATION",
+    "fence": {
+      "sceneHeightMedian": 0.6759,
+      "assumedPhysicalHeightRangeMeters": [
+        1.4,
+        2.2
+      ],
+      "resultUnitsPerMeterRange": [
+        0.3072,
+        0.4828
+      ],
+      "assumption": "garden bamboo/wood fence height varies, no site dimension known"
+    },
+    "stoneLantern": {
+      "sceneHeight": 0.51746,
+      "assumedPhysicalHeightRangeMeters": [
+        0.8,
+        1.5
+      ],
+      "resultUnitsPerMeterRange": [
+        0.345,
+        0.6468
+      ],
+      "assumption": "variable decorative lantern, no manufacturer/object measurements"
+    },
+    "thirdAnchor": "bridge post measurement rejected pending matched 3D front surface & bridge/deck separation",
+    "candidateUnitsPerMeter": [
+      0.35,
+      0.45,
+      0.55
+    ],
+    "unscaledLegacy": 1.0,
+    "suggestedResearchStartingPoint": 0.45,
+    "isMetricGroundTruth": false,
+    "humanReviewed": false
+  }
+}

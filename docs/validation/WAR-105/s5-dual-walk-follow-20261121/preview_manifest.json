@@ -1,0 +1,92 @@
+{
+  "phase": "S5_SPEED_CHOICES_UNAPPROVED",
+  "date": "2026-11-21",
+  "status": "PASS_PREVIEW_NOT_H3",
+  "shots": {
+    "slow": {
+      "speedBUPerS": 0.16,
+      "file": "/mnt/i/BlenderAssets/Incoming/WAR105-s5-walk-follow-20261121/slow/S5_slow_preview_6s_640x360.mp4",
+      "bytes": 1879121,
+      "sha256": "b2d1e56426cabe73f4d26748dfb6c30275360274b5d9a07721968c07a2ae8cdb",
+      "canvasVideo": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s5-dual-walk-follow-20261121/S5_slow_canvas_6s_640x360.mp4",
+      "canvasBytes": 263634,
+      "canvasSHA": "ba6ec6074db737fc266ba941392d0eb15d745707086250bed5035184ad29e762",
+      "editableBlend": "/mnt/i/BlenderAssets/Incoming/WAR105-s5-walk-follow-20261121/slow/S5_slow_DRAFT.blend",
+      "blendSHA": "8fb27eb7403b8e321927114215f8da305cef129e06e1717b19d7bc8a17e6e0a8",
+      "filmstrip": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s5-dual-walk-follow-20261121/S5_slow_filmstrip.jpg",
+      "filmstripSHA": "78d4a39e0ee4d090a81748d7f61fc66ddaeb089b05015a6ffa5b61cd977823b3",
+      "frames": 144,
+      "resolution": [
+        640,
+        360
+      ],
+      "fps": 24,
+      "seconds": 6,
+      "fullVideoProbe": {
+        "width": 640,
+        "height": 360,
+        "r_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_frames": "144"
+      }
+    },
+    "normal": {
+      "speedBUPerS": 0.2,
+      "file": "/mnt/i/BlenderAssets/Incoming/WAR105-s5-walk-follow-20261121/normal/S5_normal_preview_6s_640x360.mp4",
+      "bytes": 1898031,
+      "sha256": "96194344344e102d0e1a2c84898e8970382682101f25337e81382a96739fef68",
+      "canvasVideo": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s5-dual-walk-follow-20261121/S5_normal_canvas_6s_640x360.mp4",
+      "canvasBytes": 269117,
+      "canvasSHA": "f802190500ae8a39f16c48d81e8f38bdcd4c95b47231e365d89ad378042f2eae",
+      "editableBlend": "/mnt/i/BlenderAssets/Incoming/WAR105-s5-walk-follow-20261121/normal/S5_normal_DRAFT.blend",
+      "blendSHA": "8522a530118bc4e496ea82bfa076ada204aa326a5b2a3c35cb09fb7e1786c0c3",
+      "filmstrip": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s5-dual-walk-follow-20261121/S5_normal_filmstrip.jpg",
+      "filmstripSHA": "b0a9d819d376fe8ef40ae6a1a5482500433576caf1bd4ab07fc95f47cf633e3b",
+      "frames": 144,
+      "resolution": [
+        640,
+        360
+      ],
+      "fps": 24,
+      "seconds": 6,
+      "fullVideoProbe": {
+        "width": 640,
+        "height": 360,
+        "r_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_frames": "144"
+      }
+    },
+    "brisk": {
+      "speedBUPerS": 0.24,
+      "file": "/mnt/i/BlenderAssets/Incoming/WAR105-s5-walk-follow-20261121/brisk/S5_brisk_preview_6s_640x360.mp4",
+      "bytes": 1919845,
+      "sha256": "23c4ec19c1b4f322ca30012eb6a46b6a65695f7f63ce6e38c1b276ae99d9d6e4",
+      "canvasVideo": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s5-dual-walk-follow-20261121/S5_brisk_canvas_6s_640x360.mp4",
+      "canvasBytes": 272462,
+      "canvasSHA": "b58743bbe626af8c52f970a4bc527140d0f6863f571c984dc4d39b329e534892",
+      "editableBlend": "/mnt/i/BlenderAssets/Incoming/WAR105-s5-walk-follow-20261121/brisk/S5_brisk_DRAFT.blend",
+      "blendSHA": "d65ce9ca06c0c4adb14fb1f36e2ed08da0b5bb07a8a1579b73ad1f85e1997249",
+      "filmstrip": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s5-dual-walk-follow-20261121/S5_brisk_filmstrip.jpg",
+      "filmstripSHA": "b246d12539445aecfbbd1a9ca942929d143c01d8255468712034b68dcbaee7a0",
+      "frames": 144,
+      "resolution": [
+        640,
+        360
+      ],
+      "fps": 24,
+      "seconds": 6,
+      "fullVideoProbe": {
+        "width": 640,
+        "height": 360,
+        "r_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_frames": "144"
+      }
+    }
+  },
+  "sourceGS": "C:/Users/xiang/Pictures/360/scene.ply",
+  "sourceGSCalibration": "UNKNOWN; visual 0.45 BU/m unapproved",
+  "pathStatus": "PROJECTED_FROM_GAUSSIAN_SURFACES_NOT_COLLISION_PROVEN",
+  "approval": "AWAITING_USER_REVIEW"
+}

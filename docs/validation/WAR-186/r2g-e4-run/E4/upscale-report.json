@@ -1,0 +1,13 @@
+{
+  "output_dimensions": [
+    4096,
+    2048
+  ],
+  "output_sha256": "ae144337a66e4ba18be11204fb51627245678f692587855bd90afda4a134a142",
+  "edge_rgb_mae_source": 5.83203125,
+  "edge_rgb_mae_lanczos": 5.814453125,
+  "edge_rgb_mae_kandinsky": 5.73583984375,
+  "source_padding": 128,
+  "final_crop": 256,
+  "visual_review": "pending"
+}

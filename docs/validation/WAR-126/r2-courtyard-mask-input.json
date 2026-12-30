@@ -1,0 +1,657 @@
+{
+  "resolution": [
+    960,
+    540
+  ],
+  "maskEncoding": "uint8 255 foreground",
+  "sourceModelSha256": "cae284928de8047016bb8aa2b37197a1125e1a5eff05cc5b6af78f55e70aa179",
+  "classScoresAreCOCOUncalibrated": true,
+  "instances": [
+    {
+      "shot": "A_push",
+      "frame": 1,
+      "instance": 0,
+      "label": "potted plant",
+      "confidence": 0.35595,
+      "boxXYXY": [
+        633.71,
+        445.38,
+        729.56,
+        514.2
+      ],
+      "maskPixelCount": 4160,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0001_potted-plant_i00.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0001.png",
+      "sourceImageSHA256": "8fc5de14bc01a56ccb57547bf3a7c01d825e2be8434762ec411cfef6789d769b",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/A_push_f0001_potted-plant_i00.bin",
+      "sourceMaskSHA256": "062ffd25bf5980521dd8d90e8d4e0e1523bf5113d1957203f0d3aa3483318df2"
+    },
+    {
+      "shot": "A_push",
+      "frame": 1,
+      "instance": 1,
+      "label": "potted plant",
+      "confidence": 0.35581,
+      "boxXYXY": [
+        653.54,
+        484.16,
+        775.82,
+        540.0
+      ],
+      "maskPixelCount": 5158,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0001_potted-plant_i01.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0001.png",
+      "sourceImageSHA256": "8fc5de14bc01a56ccb57547bf3a7c01d825e2be8434762ec411cfef6789d769b",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/A_push_f0001_potted-plant_i01.bin",
+      "sourceMaskSHA256": "5f1aafb92006eefe591beaca60877ba99884ea3141414a0b9a5f69fceab70d3d"
+    },
+    {
+      "shot": "A_push",
+      "frame": 1,
+      "instance": 2,
+      "label": "potted plant",
+      "confidence": 0.25723,
+      "boxXYXY": [
+        523.89,
+        509.96,
+        599.96,
+        540.0
+      ],
+      "maskPixelCount": 1689,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0001_potted-plant_i02.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0001.png",
+      "sourceImageSHA256": "8fc5de14bc01a56ccb57547bf3a7c01d825e2be8434762ec411cfef6789d769b",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/A_push_f0001_potted-plant_i02.bin",
+      "sourceMaskSHA256": "1a66a76992ca6908e678c521dac6a9064f8bdbecb8a974e17c4accb3bdb2975a"
+    },
+    {
+      "shot": "A_push",
+      "frame": 1,
+      "instance": 3,
+      "label": "potted plant",
+      "confidence": 0.17069,
+      "boxXYXY": [
+        458.94,
+        414.29,
+        510.5,
+        467.37
+      ],
+      "maskPixelCount": 2234,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0001_potted-plant_i03.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0001.png",
+      "sourceImageSHA256": "8fc5de14bc01a56ccb57547bf3a7c01d825e2be8434762ec411cfef6789d769b",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/A_push_f0001_potted-plant_i03.bin",
+      "sourceMaskSHA256": "6a9f26754a438033c6a66cc480f23e6d40d348923275c75992583405c6398955"
+    },
+    {
+      "shot": "A_push",
+      "frame": 1,
+      "instance": 4,
+      "label": "potted plant",
+      "confidence": 0.16675,
+      "boxXYXY": [
+        347.31,
+        374.31,
+        401.0,
+        442.81
+      ],
+      "maskPixelCount": 2728,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0001_potted-plant_i04.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0001.png",
+      "sourceImageSHA256": "8fc5de14bc01a56ccb57547bf3a7c01d825e2be8434762ec411cfef6789d769b",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/A_push_f0001_potted-plant_i04.bin",
+      "sourceMaskSHA256": "2bf30afc329863cdfd57e93720f9e8e9e46cf0bb12b9b70bff420fd601a8bdbc"
+    },
+    {
+      "shot": "A_push",
+      "frame": 48,
+      "instance": 0,
+      "label": "potted plant",
+      "confidence": 0.18277,
+      "boxXYXY": [
+        637.92,
+        450.36,
+        744.14,
+        525.11
+      ],
+      "maskPixelCount": 5104,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0048_potted-plant_i00.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0048.png",
+      "sourceImageSHA256": "674a12340050dd4bc4fc9005cb2485c15e4590844e13b6b99f0cb8dda73a31d9",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/A_push_f0048_potted-plant_i00.bin",
+      "sourceMaskSHA256": "bfdf9e98d530e3366819caab17f8fb4b2d74c9e38d7d0e93e104f4feec9fe6c2"
+    },
+    {
+      "shot": "A_push",
+      "frame": 48,
+      "instance": 1,
+      "label": "potted plant",
+      "confidence": 0.13961,
+      "boxXYXY": [
+        456.48,
+        416.98,
+        510.7,
+        472.02
+      ],
+      "maskPixelCount": 2459,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0048_potted-plant_i01.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0048.png",
+      "sourceImageSHA256": "674a12340050dd4bc4fc9005cb2485c15e4590844e13b6b99f0cb8dda73a31d9",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/A_push_f0048_potted-plant_i01.bin",
+      "sourceMaskSHA256": "83e484ed270fbc92945812b03fd70eab015d80a667d6412c08291326c207965f"
+    },
+    {
+      "shot": "A_push",
+      "frame": 48,
+      "instance": 2,
+      "label": "potted plant",
+      "confidence": 0.13269,
+      "boxXYXY": [
+        661.87,
+        495.72,
+        790.03,
+        540.0
+      ],
+      "maskPixelCount": 4455,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0048_potted-plant_i02.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0048.png",
+      "sourceImageSHA256": "674a12340050dd4bc4fc9005cb2485c15e4590844e13b6b99f0cb8dda73a31d9",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/A_push_f0048_potted-plant_i02.bin",
+      "sourceMaskSHA256": "f8fe5c5d7a0431470b0e09140ad7dd81b1632482816359184cfd97214b9ce459"
+    },
+    {
+      "shot": "A_push",
+      "frame": 96,
+      "instance": 0,
+      "label": "potted plant",
+      "confidence": 0.40614,
+      "boxXYXY": [
+        654.54,
+        463.41,
+        769.68,
+        539.38
+      ],
+      "maskPixelCount": 6117,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0096_potted-plant_i00.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0096.png",
+      "sourceImageSHA256": "f33c31853268e0e084dc0eb7067bd86dce0bfde13dfd64385912ba064cd4cd80",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/A_push_f0096_potted-plant_i00.bin",
+      "sourceMaskSHA256": "cec3f66f115dfb51c04d7fb23245a9cc296837b4d2aa0766b356fff998e794cb"
+    },
+    {
+      "shot": "A_push",
+      "frame": 96,
+      "instance": 1,
+      "label": "potted plant",
+      "confidence": 0.23344,
+      "boxXYXY": [
+        323.33,
+        379.9,
+        400.53,
+        462.86
+      ],
+      "maskPixelCount": 4659,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0096_potted-plant_i01.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0096.png",
+      "sourceImageSHA256": "f33c31853268e0e084dc0eb7067bd86dce0bfde13dfd64385912ba064cd4cd80",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/A_push_f0096_potted-plant_i01.bin",
+      "sourceMaskSHA256": "5a8d8226c06ce24dcb2d3c1826b129b5ac589f9493eb38301ffc8b14e0c11250"
+    },
+    {
+      "shot": "A_push",
+      "frame": 96,
+      "instance": 2,
+      "label": "potted plant",
+      "confidence": 0.16029,
+      "boxXYXY": [
+        452.01,
+        426.68,
+        511.25,
+        488.26
+      ],
+      "maskPixelCount": 2936,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0096_potted-plant_i02.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0096.png",
+      "sourceImageSHA256": "f33c31853268e0e084dc0eb7067bd86dce0bfde13dfd64385912ba064cd4cd80",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/A_push_f0096_potted-plant_i02.bin",
+      "sourceMaskSHA256": "a767a36c62eb85035b3f964f2f6365c626b215a3274664264ce9c63a8f3d5c24"
+    },
+    {
+      "shot": "A_push",
+      "frame": 144,
+      "instance": 0,
+      "label": "potted plant",
+      "confidence": 0.50545,
+      "boxXYXY": [
+        666.0,
+        471.63,
+        787.46,
+        540.0
+      ],
+      "maskPixelCount": 6118,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0144_potted-plant_i00.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0144.png",
+      "sourceImageSHA256": "575ba3274ad82834c9a90577631a4f59822ae02221f928449bdfcb52aa619ed0",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/A_push_f0144_potted-plant_i00.bin",
+      "sourceMaskSHA256": "0e5bd6167d6041c85cdb85c9e470c5cdfb0df2596d0a37adf8375908d7aef2a8"
+    },
+    {
+      "shot": "A_push",
+      "frame": 144,
+      "instance": 1,
+      "label": "potted plant",
+      "confidence": 0.37177,
+      "boxXYXY": [
+        450.07,
+        432.94,
+        511.57,
+        497.6
+      ],
+      "maskPixelCount": 3242,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0144_potted-plant_i01.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0144.png",
+      "sourceImageSHA256": "575ba3274ad82834c9a90577631a4f59822ae02221f928449bdfcb52aa619ed0",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/A_push_f0144_potted-plant_i01.bin",
+      "sourceMaskSHA256": "e12f5010739c9f2be606f86b5ef1c0c57c8886d3cce86c31efc54bf92605e504"
+    },
+    {
+      "shot": "A_push",
+      "frame": 144,
+      "instance": 2,
+      "label": "potted plant",
+      "confidence": 0.27969,
+      "boxXYXY": [
+        484.36,
+        369.94,
+        623.92,
+        498.21
+      ],
+      "maskPixelCount": 13357,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0144_potted-plant_i02.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0144.png",
+      "sourceImageSHA256": "575ba3274ad82834c9a90577631a4f59822ae02221f928449bdfcb52aa619ed0",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/A_push_f0144_potted-plant_i02.bin",
+      "sourceMaskSHA256": "499987c6b66be7f0619edb910f58eb07151e30b07adcd84c3a097809d3a70eaa"
+    },
+    {
+      "shot": "A_push",
+      "frame": 144,
+      "instance": 3,
+      "label": "potted plant",
+      "confidence": 0.27027,
+      "boxXYXY": [
+        314.23,
+        384.25,
+        394.51,
+        470.37
+      ],
+      "maskPixelCount": 4921,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0144_potted-plant_i03.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0144.png",
+      "sourceImageSHA256": "575ba3274ad82834c9a90577631a4f59822ae02221f928449bdfcb52aa619ed0",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/A_push_f0144_potted-plant_i03.bin",
+      "sourceMaskSHA256": "233466fe506c8f73aabeaffea5132393d45c616d705a3ad866b5d0a767274020"
+    },
+    {
+      "shot": "A_push",
+      "frame": 144,
+      "instance": 4,
+      "label": "potted plant",
+      "confidence": 0.15207,
+      "boxXYXY": [
+        655.91,
+        295.97,
+        762.15,
+        375.91
+      ],
+      "maskPixelCount": 6149,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0144_potted-plant_i04.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0144.png",
+      "sourceImageSHA256": "575ba3274ad82834c9a90577631a4f59822ae02221f928449bdfcb52aa619ed0",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/A_push_f0144_potted-plant_i04.bin",
+      "sourceMaskSHA256": "457299ccd2792c1e0eb0c812bbfab80533d3c39f5b5382cef84b402137d72df1"
+    },
+    {
+      "shot": "A_push",
+      "frame": 144,
+      "instance": 5,
+      "label": "potted plant",
+      "confidence": 0.13411,
+      "boxXYXY": [
+        641.07,
+        416.57,
+        788.93,
+        495.55
+      ],
+      "maskPixelCount": 7853,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/A_push_f0144_potted-plant_i05.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0144.png",
+      "sourceImageSHA256": "575ba3274ad82834c9a90577631a4f59822ae02221f928449bdfcb52aa619ed0",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/A_push_f0144_potted-plant_i05.bin",
+      "sourceMaskSHA256": "ea23c0f013d5eda23a8368e76ec81bf4a821c3590642389d7c03c0e5d04769c3"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 1,
+      "instance": 0,
+      "label": "potted plant",
+      "confidence": 0.44703,
+      "boxXYXY": [
+        674.19,
+        467.62,
+        802.0,
+        540.0
+      ],
+      "maskPixelCount": 7200,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0001_potted-plant_i00.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0001.png",
+      "sourceImageSHA256": "ca04c30c15af74af583e2eb81c1136a69e5b9902805a0821d7b0ed4c746c8976",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/D_truck_f0001_potted-plant_i00.bin",
+      "sourceMaskSHA256": "351e59e68e42ab9a994403ee5ec319fa582334d99ffd97484462042ab846c94d"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 1,
+      "instance": 1,
+      "label": "potted plant",
+      "confidence": 0.29279,
+      "boxXYXY": [
+        648.24,
+        433.55,
+        743.22,
+        503.27
+      ],
+      "maskPixelCount": 4248,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0001_potted-plant_i01.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0001.png",
+      "sourceImageSHA256": "ca04c30c15af74af583e2eb81c1136a69e5b9902805a0821d7b0ed4c746c8976",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/D_truck_f0001_potted-plant_i01.bin",
+      "sourceMaskSHA256": "d46b8fd2728c820099860abebef210808a14ffe9887763c64d3c78cf0d9f5e49"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 1,
+      "instance": 2,
+      "label": "potted plant",
+      "confidence": 0.2362,
+      "boxXYXY": [
+        465.2,
+        408.29,
+        518.17,
+        461.67
+      ],
+      "maskPixelCount": 2291,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0001_potted-plant_i02.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0001.png",
+      "sourceImageSHA256": "ca04c30c15af74af583e2eb81c1136a69e5b9902805a0821d7b0ed4c746c8976",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/D_truck_f0001_potted-plant_i02.bin",
+      "sourceMaskSHA256": "b4e05936e6152845b788f1427882dcee95c9feaf6449d5004cf0a2df5fce6cbd"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 1,
+      "instance": 3,
+      "label": "potted plant",
+      "confidence": 0.1391,
+      "boxXYXY": [
+        493.18,
+        358.77,
+        613.96,
+        460.1
+      ],
+      "maskPixelCount": 9838,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0001_potted-plant_i03.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0001.png",
+      "sourceImageSHA256": "ca04c30c15af74af583e2eb81c1136a69e5b9902805a0821d7b0ed4c746c8976",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/D_truck_f0001_potted-plant_i03.bin",
+      "sourceMaskSHA256": "ece276a6fdceab1835c55e0393a2abd15276145b172c98f265de480ae1262e40"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 48,
+      "instance": 0,
+      "label": "potted plant",
+      "confidence": 0.27947,
+      "boxXYXY": [
+        660.83,
+        475.29,
+        787.27,
+        540.0
+      ],
+      "maskPixelCount": 6971,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0048_potted-plant_i00.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0048.png",
+      "sourceImageSHA256": "1c9bac5f1347d47569855f1eeafda66e5f4ae00a1e9546c340f3ccdb88b498a7",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/D_truck_f0048_potted-plant_i00.bin",
+      "sourceMaskSHA256": "877ad8065b3430a835f3bc02ead1fbef68ff1ead121a16f4d24626225e864673"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 48,
+      "instance": 1,
+      "label": "potted plant",
+      "confidence": 0.24595,
+      "boxXYXY": [
+        457.17,
+        408.55,
+        510.79,
+        461.63
+      ],
+      "maskPixelCount": 2303,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0048_potted-plant_i01.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0048.png",
+      "sourceImageSHA256": "1c9bac5f1347d47569855f1eeafda66e5f4ae00a1e9546c340f3ccdb88b498a7",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/D_truck_f0048_potted-plant_i01.bin",
+      "sourceMaskSHA256": "9480646a5c1fff558f0798a4e980d9ec930d408ebda10629b4ca5fb86fc7af10"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 48,
+      "instance": 2,
+      "label": "potted plant",
+      "confidence": 0.22956,
+      "boxXYXY": [
+        638.19,
+        436.51,
+        738.08,
+        506.44
+      ],
+      "maskPixelCount": 4304,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0048_potted-plant_i02.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0048.png",
+      "sourceImageSHA256": "1c9bac5f1347d47569855f1eeafda66e5f4ae00a1e9546c340f3ccdb88b498a7",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/D_truck_f0048_potted-plant_i02.bin",
+      "sourceMaskSHA256": "074f4f92127f74cfd10d77ebda2016a3c37c1e6431e57ac737c36f06ddf138dc"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 96,
+      "instance": 0,
+      "label": "potted plant",
+      "confidence": 0.41254,
+      "boxXYXY": [
+        616.53,
+        441.46,
+        717.96,
+        512.4
+      ],
+      "maskPixelCount": 4379,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0096_potted-plant_i00.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0096.png",
+      "sourceImageSHA256": "e6a75fdd6d076ca503687c51bac224d28f2240d24578f98ad0aa0a41edc67a57",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/D_truck_f0096_potted-plant_i00.bin",
+      "sourceMaskSHA256": "61029e3b2ecbd6072e8cb18d6707ef9840b3326678530f1e21199dac5e79dd32"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 96,
+      "instance": 1,
+      "label": "potted plant",
+      "confidence": 0.25788,
+      "boxXYXY": [
+        632.93,
+        483.97,
+        757.67,
+        540.0
+      ],
+      "maskPixelCount": 5529,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0096_potted-plant_i01.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0096.png",
+      "sourceImageSHA256": "e6a75fdd6d076ca503687c51bac224d28f2240d24578f98ad0aa0a41edc67a57",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/D_truck_f0096_potted-plant_i01.bin",
+      "sourceMaskSHA256": "d1d84917fb94468d7c37f7f6d66684b876219d3033c4fa4ff81b3d8d761d39fe"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 96,
+      "instance": 2,
+      "label": "potted plant",
+      "confidence": 0.23403,
+      "boxXYXY": [
+        443.91,
+        498.33,
+        493.21,
+        538.52
+      ],
+      "maskPixelCount": 1752,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0096_potted-plant_i02.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0096.png",
+      "sourceImageSHA256": "e6a75fdd6d076ca503687c51bac224d28f2240d24578f98ad0aa0a41edc67a57",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/D_truck_f0096_potted-plant_i02.bin",
+      "sourceMaskSHA256": "da85d826f75c65af83b134d2c7add7e826bc6ac7333b5eb48d74d52096360c18"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 96,
+      "instance": 3,
+      "label": "umbrella",
+      "confidence": 0.12448,
+      "boxXYXY": [
+        0.36,
+        109.64,
+        166.75,
+        313.51
+      ],
+      "maskPixelCount": 17122,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0096_umbrella_i03.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0096.png",
+      "sourceImageSHA256": "e6a75fdd6d076ca503687c51bac224d28f2240d24578f98ad0aa0a41edc67a57",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/D_truck_f0096_umbrella_i03.bin",
+      "sourceMaskSHA256": "ee41f283b50757b511acb9bd5c0368719e6db3efcf5e5ae15de23f5ee312d8e2"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 144,
+      "instance": 0,
+      "label": "potted plant",
+      "confidence": 0.56646,
+      "boxXYXY": [
+        604.1,
+        443.99,
+        704.01,
+        513.37
+      ],
+      "maskPixelCount": 4222,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0144_potted-plant_i00.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0144.png",
+      "sourceImageSHA256": "bbf7c984b49b142562a94bfc2a51b13a909bcc0c70f451ca70bad6f91e1e7034",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/D_truck_f0144_potted-plant_i00.bin",
+      "sourceMaskSHA256": "c08da619667755cfa1d2ab26f3146da0319cfa20e7ca45817692d1736bccda23"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 144,
+      "instance": 1,
+      "label": "potted plant",
+      "confidence": 0.50808,
+      "boxXYXY": [
+        617.2,
+        484.31,
+        738.85,
+        540.0
+      ],
+      "maskPixelCount": 4877,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0144_potted-plant_i01.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0144.png",
+      "sourceImageSHA256": "bbf7c984b49b142562a94bfc2a51b13a909bcc0c70f451ca70bad6f91e1e7034",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/D_truck_f0144_potted-plant_i01.bin",
+      "sourceMaskSHA256": "4454c954872bdd67456d2813b4b539d4a1c43ed5bd4287dffe7c340b87c22ca9"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 144,
+      "instance": 2,
+      "label": "potted plant",
+      "confidence": 0.2969,
+      "boxXYXY": [
+        430.33,
+        496.05,
+        478.02,
+        537.01
+      ],
+      "maskPixelCount": 1672,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0144_potted-plant_i02.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0144.png",
+      "sourceImageSHA256": "bbf7c984b49b142562a94bfc2a51b13a909bcc0c70f451ca70bad6f91e1e7034",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/D_truck_f0144_potted-plant_i02.bin",
+      "sourceMaskSHA256": "f42655f049a9a3d4f99dff16209cc0749d5cef222bc9419818fd730a577c4c3f"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 144,
+      "instance": 3,
+      "label": "potted plant",
+      "confidence": 0.23008,
+      "boxXYXY": [
+        435.91,
+        407.75,
+        486.24,
+        460.92
+      ],
+      "maskPixelCount": 2254,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0144_potted-plant_i03.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0144.png",
+      "sourceImageSHA256": "bbf7c984b49b142562a94bfc2a51b13a909bcc0c70f451ca70bad6f91e1e7034",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/D_truck_f0144_potted-plant_i03.bin",
+      "sourceMaskSHA256": "4028c93b5ad3462de21f91b4d52f92d7a40a751eb5097de3c563454033ac78e0"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 144,
+      "instance": 4,
+      "label": "umbrella",
+      "confidence": 0.22562,
+      "boxXYXY": [
+        0.31,
+        117.9,
+        171.55,
+        300.57
+      ],
+      "maskPixelCount": 16959,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0144_umbrella_i04.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0144.png",
+      "sourceImageSHA256": "bbf7c984b49b142562a94bfc2a51b13a909bcc0c70f451ca70bad6f91e1e7034",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/D_truck_f0144_umbrella_i04.bin",
+      "sourceMaskSHA256": "24959193dae683569429e3c40b62a0fa71f231528eb53438bb073f58810d4c3f"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 144,
+      "instance": 5,
+      "label": "potted plant",
+      "confidence": 0.17219,
+      "boxXYXY": [
+        480.21,
+        504.99,
+        559.64,
+        540.0
+      ],
+      "maskPixelCount": 2075,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2-courtyard-yolo-masks/D_truck_f0144_potted-plant_i05.png",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0144.png",
+      "sourceImageSHA256": "bbf7c984b49b142562a94bfc2a51b13a909bcc0c70f451ca70bad6f91e1e7034",
+      "maskBinary": "/tmp/war126-r2-courtyard-masks/D_truck_f0144_potted-plant_i05.bin",
+      "sourceMaskSHA256": "367f4998ac88c13533ede99a2b6ec203e85a44e4ff1ee2b83e1e7a2b4806b824"
+    }
+  ]
+}

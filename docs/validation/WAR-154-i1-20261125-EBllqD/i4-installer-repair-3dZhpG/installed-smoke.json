@@ -1,0 +1,196 @@
+{
+  "canvas-locate": {
+    "argv": [
+      "/home/sean/.local/share/project-docs-cli/releases/22e87b149e7b9035e496f66313292dd0f12c2fdf/bin/pdocs",
+      "--root",
+      "/home/sean/projects/canvas-lab",
+      "locate",
+      "--path",
+      "docs/validation/WAR-154-i1-20261125-EBllqD/I2-governance-priority-decision-20261125.md",
+      "--tree",
+      "/home/sean/projects/canvas-lab",
+      "--sha256",
+      "3114801c615811addea49e494132325adf868b3e776b0ba6e8763af414285b21"
+    ],
+    "qmd": false,
+    "rc": 0,
+    "ms": 102.9,
+    "stdout_bytes": 528,
+    "stdout": "{\n  \"status\": \"FOUND\",\n  \"root\": \"/home/sean/projects/canvas-lab\",\n  \"path\": \"docs/validation/WAR-154-i1-20261125-EBllqD/I2-governance-priority-decision-20261125.md\",\n  \"sha256\": \"3114801c615811addea49e494132325adf868b3e776b0ba6e8763af414285b21\",\n  \"bytes\": 4278,\n  \"source_id\": \"94e002e13ad0ed4da05eb363\",\n  \"scope\": \"docs\",\n  \"branch\": \"refs/heads/war-35-schema-freeze-review-20261114\",\n  \"head\": \"d6b6731e44b21260885160bd9e6825a7ed274143\",\n  \"source_status\": \"untracked\",\n  \"generation\": null,\n  \"snapshot_state\": \"DIRECT\"\n}\n",
+    "stderr": ""
+  },
+  "canvas-read": {
+    "argv": [
+      "/home/sean/.local/share/project-docs-cli/releases/22e87b149e7b9035e496f66313292dd0f12c2fdf/bin/pdocs",
+      "--root",
+      "/home/sean/projects/canvas-lab",
+      "read",
+      "--tree",
+      "/home/sean/projects/canvas-lab",
+      "--path",
+      "docs/validation/WAR-154-i1-20261125-EBllqD/I2-governance-priority-decision-20261125.md",
+      "--sha256",
+      "3114801c615811addea49e494132325adf868b3e776b0ba6e8763af414285b21",
+      "--lines",
+      "6:11"
+    ],
+    "qmd": false,
+    "rc": 0,
+    "ms": 77.87,
+    "stdout_bytes": 1664,
+    "stdout": "{\n  \"status\": \"FOUND\",\n  \"path\": \"/home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/I2-governance-priority-decision-20261125.md\",\n  \"sha256\": \"3114801c615811addea49e494132325adf868b3e776b0ba6e8763af414285b21\",\n  \"line_start\": 6,\n  \"line_end\": 11,\n  \"text\": \"## 1. 目标及知识边界\\n主目标是有序、去重、权威、容易检索且能够例行增量维护的项目文档系统，而非更强大的RAG。既有主目录索引、任务上下文、Hindsight 关联输入保留；Project Docs CLI 提供按需、可重复的本地召回及只读治理检查。\\n- 主目录组织正式知识和重要显式跨领域引用；Linear 提供任务状态及权威路径；Markdown/Git/现场事实是证据。\\n- Hindsight Reflection 形成跨知识逻辑，保留其价值；不尝试控制其内部推理、替代或复制它。现行 hook 行为以 WAR-153 现场核查为准；不把每条召回强制采信，当前事实/参数/决策回原文验证。\\n- rg 默认精确定位；QMD lexical 可选短关键词相关性排序，显式刷新、范围及来源校验，不能替代权威性判断；不依赖Hindsight也应能完成核心任务。\\n- 物理内容去重与知识结论去重分开；保留原始实验、历史版本和来源，稳定结论集中维护，其他文档引用，不自动删除或合并。\\n\",\n  \"next_line\": 12,\n  \"total_lines\": 31,\n  \"generation_bound\": true,\n  \"snapshot_generation\": null,\n  \"source_id\": \"94e002e13ad0ed4da05eb363\",\n  \"scope\": \"docs\",\n  \"branch\": \"refs/heads/war-35-schema-freeze-review-20261114\",\n  \"head\": \"d6b6731e44b21260885160bd9e6825a7ed274143\",\n  \"source_status\": \"untracked\"\n}\n",
+    "stderr": ""
+  },
+  "unity-refresh-exact": {
+    "argv": [
+      "/home/sean/.local/share/project-docs-cli/releases/22e87b149e7b9035e496f66313292dd0f12c2fdf/bin/pdocs",
+      "--root",
+      "/home/sean/projects/unity-agent-knowledge",
+      "--scope",
+      "docs/architecture",
+      "refresh"
+    ],
+    "qmd": false,
+    "rc": 0,
+    "ms": 79.05,
+    "stdout_bytes": 711,
+    "stdout": "{\n  \"status\": \"COMPLETE\",\n  \"generation\": 1,\n  \"created\": 1795610964.85088,\n  \"last_complete\": 1795610964.85088,\n  \"attempt\": null,\n  \"changes\": {\n    \"added\": 2,\n    \"removed\": 0,\n    \"updated\": 0\n  },\n  \"counts\": {\n    \"tracked_clean\": 2,\n    \"tracked_modified\": 0,\n    \"untracked\": 0,\n    \"ignored\": 0,\n    \"UNREADABLE\": 0,\n    \"symlink\": 0\n  },\n  \"roots\": [\n    {\n      \"root\": \"/home/sean/projects/unity-agent-knowledge\",\n      \"head\": \"0ed0698c3c4c84d683b368608de91978222ea2a0\",\n      \"branch\": \"refs/heads/main\",\n      \"state\": \"AVAILABLE\"\n    }\n  ],\n  \"errors\": [],\n  \"error\": null,\n  \"unavailable_trees\": [],\n  \"nested_repositories\": [],\n  \"symlinks\": [],\n  \"lexical\": {\n    \"status\": \"DISABLED\"\n  }\n}\n",
+    "stderr": ""
+  },
+  "unity-exact": {
+    "argv": [
+      "/home/sean/.local/share/project-docs-cli/releases/22e87b149e7b9035e496f66313292dd0f12c2fdf/bin/pdocs",
+      "--root",
+      "/home/sean/projects/unity-agent-knowledge",
+      "--scope",
+      "docs/architecture",
+      "search",
+      "--query",
+      "官方支持自定义命令"
+    ],
+    "qmd": false,
+    "rc": 0,
+    "ms": 72.96,
+    "stdout_bytes": 1162,
+    "stdout": "{\n  \"status\": \"FOUND\",\n  \"stale_sources\": 0,\n  \"generation\": 1,\n  \"generation_time\": 1795610964.85088,\n  \"scope\": [\n    \"docs/architecture\"\n  ],\n  \"coverage\": [\n    \"docs/architecture\"\n  ],\n  \"limit\": 5,\n  \"page\": 0,\n  \"offset\": 0,\n  \"total\": 1,\n  \"has_more\": false,\n  \"next_offset\": null,\n  \"source_offset\": 0,\n  \"results\": [\n    {\n      \"doc_id\": \"3500d9366bef2451\",\n      \"sha256\": \"3500d9366bef245186deda1d10e8265ee8f3203a16a293c151a1a18fca967d05\",\n      \"sources\": [\n        {\n          \"source_id\": \"7ca711d2635c5287c690b252\",\n          \"root\": \"/home/sean/projects/unity-agent-knowledge\",\n          \"path\": \"docs/architecture/unity-specialized-cli-extension.md\",\n          \"line\": 10\n        }\n      ],\n      \"source_count\": 1,\n      \"line\": 10,\n      \"snippet\": \"**官方支持自定义命令**：在项目中声明带 `[CliCommand]` 的静态 C# 方法（`Unity.Pipeline.Commands` 命名空间）；Editor 编译后可由 `unity command` 发现及调用，参数可用 `[CliArg]` 描述；不需要修改 CLI 源码或另启 MCP server。\",\n      \"ambiguous_path_version\": false,\n      \"sources_omitted\": 0,\n      \"source_next_offset\": null\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  "unity-locate": {
+    "argv": [
+      "/home/sean/.local/share/project-docs-cli/releases/22e87b149e7b9035e496f66313292dd0f12c2fdf/bin/pdocs",
+      "--root",
+      "/home/sean/projects/unity-agent-knowledge",
+      "locate",
+      "--path",
+      "docs/architecture/unity-specialized-cli-extension.md",
+      "--tree",
+      "/home/sean/projects/unity-agent-knowledge",
+      "--sha256",
+      "3500d9366bef245186deda1d10e8265ee8f3203a16a293c151a1a18fca967d05"
+    ],
+    "qmd": false,
+    "rc": 0,
+    "ms": 67.38,
+    "stdout_bytes": 478,
+    "stdout": "{\n  \"status\": \"FOUND\",\n  \"root\": \"/home/sean/projects/unity-agent-knowledge\",\n  \"path\": \"docs/architecture/unity-specialized-cli-extension.md\",\n  \"sha256\": \"3500d9366bef245186deda1d10e8265ee8f3203a16a293c151a1a18fca967d05\",\n  \"bytes\": 14684,\n  \"source_id\": \"7ca711d2635c5287c690b252\",\n  \"scope\": \"docs\",\n  \"branch\": \"refs/heads/main\",\n  \"head\": \"0ed0698c3c4c84d683b368608de91978222ea2a0\",\n  \"source_status\": \"tracked_clean\",\n  \"generation\": null,\n  \"snapshot_state\": \"DIRECT\"\n}\n",
+    "stderr": ""
+  },
+  "unity-read": {
+    "argv": [
+      "/home/sean/.local/share/project-docs-cli/releases/22e87b149e7b9035e496f66313292dd0f12c2fdf/bin/pdocs",
+      "--root",
+      "/home/sean/projects/unity-agent-knowledge",
+      "read",
+      "--tree",
+      "/home/sean/projects/unity-agent-knowledge",
+      "--path",
+      "docs/architecture/unity-specialized-cli-extension.md",
+      "--sha256",
+      "3500d9366bef245186deda1d10e8265ee8f3203a16a293c151a1a18fca967d05",
+      "--lines",
+      "7:10"
+    ],
+    "qmd": false,
+    "rc": 0,
+    "ms": 68.77,
+    "stdout_bytes": 1206,
+    "stdout": "{\n  \"status\": \"FOUND\",\n  \"path\": \"/home/sean/projects/unity-agent-knowledge/docs/architecture/unity-specialized-cli-extension.md\",\n  \"sha256\": \"3500d9366bef245186deda1d10e8265ee8f3203a16a293c151a1a18fca967d05\",\n  \"line_start\": 7,\n  \"line_end\": 10,\n  \"text\": \"\\n当前 Eric 已拥有 Unity 官方 Codex Plugin → Windows Unity CLI 1.0.0 → `com.unity.pipeline` 1.0.1 → Unity 6000.6.10f1 Editor 的稳定命令通道。本机已发现 CLI 内建的 Scene、Prefab、Component、Screenshot、Batch、PlayMode 输入等命令。社区通用 MCP 多为能力重叠，优先补专业操作能力，而非再搭建一套通用 Editor RPC。\\n\\n**官方支持自定义命令**：在项目中声明带 `[CliCommand]` 的静态 C# 方法（`Unity.Pipeline.Commands` 命名空间）；Editor 编译后可由 `unity command` 发现及调用，参数可用 `[CliArg]` 描述；不需要修改 CLI 源码或另启 MCP server。\\n\",\n  \"next_line\": 11,\n  \"total_lines\": 146,\n  \"generation_bound\": true,\n  \"snapshot_generation\": null,\n  \"source_id\": \"7ca711d2635c5287c690b252\",\n  \"scope\": \"docs\",\n  \"branch\": \"refs/heads/main\",\n  \"head\": \"0ed0698c3c4c84d683b368608de91978222ea2a0\",\n  \"source_status\": \"tracked_clean\"\n}\n",
+    "stderr": ""
+  },
+  "unity-qmd-refresh": {
+    "argv": [
+      "/home/sean/.local/share/project-docs-cli/releases/22e87b149e7b9035e496f66313292dd0f12c2fdf/bin/pdocs",
+      "--root",
+      "/home/sean/projects/unity-agent-knowledge",
+      "--scope",
+      "docs/architecture",
+      "refresh"
+    ],
+    "qmd": true,
+    "rc": 0,
+    "ms": 506.91,
+    "stdout_bytes": 843,
+    "stdout": "{\n  \"status\": \"COMPLETE\",\n  \"generation\": 2,\n  \"created\": 1795610965.136326,\n  \"last_complete\": 1795610965.136326,\n  \"attempt\": null,\n  \"changes\": {\n    \"added\": 0,\n    \"removed\": 0,\n    \"updated\": 0\n  },\n  \"counts\": {\n    \"tracked_clean\": 2,\n    \"tracked_modified\": 0,\n    \"untracked\": 0,\n    \"ignored\": 0,\n    \"UNREADABLE\": 0,\n    \"symlink\": 0\n  },\n  \"roots\": [\n    {\n      \"root\": \"/home/sean/projects/unity-agent-knowledge\",\n      \"head\": \"0ed0698c3c4c84d683b368608de91978222ea2a0\",\n      \"branch\": \"refs/heads/main\",\n      \"state\": \"AVAILABLE\"\n    }\n  ],\n  \"errors\": [],\n  \"error\": null,\n  \"unavailable_trees\": [],\n  \"nested_repositories\": [],\n  \"symlinks\": [],\n  \"lexical\": {\n    \"status\": \"COMPLETE\",\n    \"documents\": 2,\n    \"stale_sources\": 0,\n    \"collection\": \"pdocs_856ba4cc1f9cdb59\",\n    \"qmd_version\": \"qmd 2.9.0 (aa247d0)\"\n  }\n}\n",
+    "stderr": ""
+  },
+  "unity-qmd-search": {
+    "argv": [
+      "/home/sean/.local/share/project-docs-cli/releases/22e87b149e7b9035e496f66313292dd0f12c2fdf/bin/pdocs",
+      "--root",
+      "/home/sean/projects/unity-agent-knowledge",
+      "--scope",
+      "docs/architecture",
+      "search",
+      "--mode",
+      "lexical",
+      "--query",
+      "GSpawn"
+    ],
+    "qmd": true,
+    "rc": 0,
+    "ms": 309.51,
+    "stdout_bytes": 2251,
+    "stdout": "{\n  \"status\": \"FOUND\",\n  \"generation\": 2,\n  \"scope\": [\n    \"docs/architecture\"\n  ],\n  \"limit\": 5,\n  \"page\": 0,\n  \"offset\": 0,\n  \"total\": 2,\n  \"stale_sources\": 0,\n  \"candidate_limit\": 100,\n  \"candidate_results_truncated\": false,\n  \"has_more\": false,\n  \"next_offset\": null,\n  \"source_offset\": 0,\n  \"results\": [\n    {\n      \"doc_id\": \"3500d9366bef2451\",\n      \"sha256\": \"3500d9366bef245186deda1d10e8265ee8f3203a16a293c151a1a18fca967d05\",\n      \"sources\": [\n        {\n          \"source_id\": \"7ca711d2635c5287c690b252\",\n          \"root\": \"/home/sean/projects/unity-agent-knowledge\",\n          \"path\": \"docs/architecture/unity-specialized-cli-extension.md\",\n          \"line\": 1,\n          \"line_approximate\": true\n        }\n      ],\n      \"source_count\": 1,\n      \"line\": 1,\n      \"line_approximate\": true,\n      \"snippet\": \"1: @@ -1,3 @@ (0 before, 144 after)\\n2: # Unity Agent 专业 CLI 扩展：GSpawn 路线（2026-11-21）\\n3: \\n4: > 状态：**M0/M1/M2/M3 均已在 test 项目内实现并完成阶段实测；共享 UPM 包尚未实现**。下文保留原始设计，实际结果以文末更新和 test 的验收文档为准。\",\n      \"score\": 0,\n      \"ambiguous_path_version\": false,\n      \"sources_omitted\": 0,\n      \"source_next_offset\": null\n    },\n    {\n      \"doc_id\": \"0215d3f2cdb1b164\",\n      \"sha256\": \"0215d3f2cdb1b1649fb785925048d08179cb3007dd48c5978bb79395f7e5f3d8\",\n      \"sources\": [\n        {\n          \"source_id\": \"b19c6e6ffdf8b8bab47ca43c\",\n          \"root\": \"/home/sean/projects/unity-agent-knowledge\",\n          \"path\": \"docs/architecture/codex-unity-editor-bridges.md\",\n          \"line\": 4,\n          \"line_approximate\": true\n        }\n      ],\n      \"source_count\": 1,\n      \"line\": 4,\n      \"line_approximate\": true,\n      \"snippet\": \"1: @@ -3,4 @@ (2 before, 135 after)\\n2: > 定位：研究记录，不是安装步骤。以 Eric 当前测试项目为准；区分【本机已验证】、【已有项目记录】和【待验证/社区文档】。\\n3: > 本文只介绍工具关系和下一步验证，不改变现有 Unity/GSpawn 实验的操作规则。\\n4: \\n5: ## 1. 当前已确认环境\",\n      \"score\": 0,\n      \"ambiguous_path_version\": false,\n      \"sources_omitted\": 0,\n      \"source_next_offset\": null\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  "unity-qmd-miss": {
+    "argv": [
+      "/home/sean/.local/share/project-docs-cli/releases/22e87b149e7b9035e496f66313292dd0f12c2fdf/bin/pdocs",
+      "--root",
+      "/home/sean/projects/unity-agent-knowledge",
+      "--scope",
+      "docs/architecture",
+      "search",
+      "--mode",
+      "lexical",
+      "--query",
+      "zzqmdtestnonexistentword"
+    ],
+    "qmd": true,
+    "rc": 0,
+    "ms": 423.56,
+    "stdout_bytes": 316,
+    "stdout": "{\n  \"status\": \"NOT_FOUND\",\n  \"generation\": 2,\n  \"scope\": [\n    \"docs/architecture\"\n  ],\n  \"limit\": 5,\n  \"page\": 0,\n  \"offset\": 0,\n  \"total\": 0,\n  \"stale_sources\": 0,\n  \"candidate_limit\": 100,\n  \"candidate_results_truncated\": false,\n  \"has_more\": false,\n  \"next_offset\": null,\n  \"source_offset\": 0,\n  \"results\": []\n}\n",
+    "stderr": ""
+  },
+  "unity-audit": {
+    "argv": [
+      "/home/sean/.local/share/project-docs-cli/releases/22e87b149e7b9035e496f66313292dd0f12c2fdf/bin/pdocs",
+      "--root",
+      "/home/sean/projects/unity-agent-knowledge",
+      "--scope",
+      "docs/architecture",
+      "audit",
+      "--links",
+      "--limit",
+      "10"
+    ],
+    "qmd": false,
+    "rc": 0,
+    "ms": 153.91,
+    "stdout_bytes": 5299,
+    "stdout": "{\n  \"status\": \"COMPLETE\",\n  \"scope\": [\n    \"docs/architecture\"\n  ],\n  \"checker\": \"Lychee\",\n  \"version\": \"lychee 0.24.2\",\n  \"offline\": true,\n  \"anchor_mode\": \"anchor-only\",\n  \"read_only\": true,\n  \"eligible_files\": 2,\n  \"submitted_files\": 2,\n  \"checked_files\": 2,\n  \"broken_count\": 0,\n  \"timeout_count\": 0,\n  \"skipped_external_count\": 24,\n  \"skipped_other_count\": 0,\n  \"diagnostic_counts\": {\n    \"scope_gaps\": 0,\n    \"scan_errors\": 0,\n    \"tree_errors\": 0,\n    \"checker_errors\": 0\n  },\n  \"findings\": [],\n  \"skipped_external\": [\n    {\n      \"kind\": \"skipped_external\",\n      \"root\": \"/home/sean/projects/unity-agent-knowledge\",\n      \"path\": \"docs/architecture/codex-unity-editor-bridges.md\",\n      \"source_id\": \"b19c6e6ffdf8b8bab47ca43c\",\n      \"source_sha256\": \"0215d3f2cdb1b1649fb785925048d08179cb3007dd48c5978bb79395f7e5f3d8\",\n      \"url\": \"https://github.com/Unity-Technologies/unity-agent-plugin\",\n      \"line\": 55,\n      \"column\": 3,\n      \"reason\": \"Excluded\"\n    },\n    {\n      \"kind\": \"skipped_external\",\n      \"root\": \"/home/sean/projects/unity-agent-knowledge\",\n      \"path\": \"docs/architecture/codex-unity-editor-bridges.md\",\n      \"source_id\": \"b19c6e6ffdf8b8bab47ca43c\",\n      \"source_sha256\": \"0215d3f2cdb1b1649fb785925048d08179cb3007dd48c5978bb79395f7e5f3d8\",\n      \"url\": \"https://github.com/CoplayDev/unity-mcp\",\n      \"line\": 56,\n      \"column\": 3,\n      \"reason\": \"Excluded\"\n    },\n    {\n      \"kind\": \"skipped_external\",\n      \"root\": \"/home/sean/projects/unity-agent-knowledge\",\n      \"path\": \"docs/architecture/codex-unity-editor-bridges.md\",\n      \"source_id\": \"b19c6e6ffdf8b8bab47ca43c\",\n      \"source_sha256\": \"0215d3f2cdb1b1649fb785925048d08179cb3007dd48c5978bb79395f7e5f3d8\",\n      \"url\": \"https://github.com/IvanMurzak/Unity-MCP\",\n      \"line\": 57,\n      \"column\": 3,\n      \"reason\": \"Excluded\"\n    },\n    {\n      \"kind\": \"skipped_external\",\n      \"root\": \"/home/sean/projects/unity-agent-knowledge\",\n      \"path\": \"docs/architecture/codex-unity-editor-bridges.md\",\n      \"source_id\": \"b19c6e6ffdf8b8bab47ca43c\",\n      \"source_sha256\": \"0215d3f2cdb1b1649fb785925048d08179cb3007dd48c5978bb79395f7e5f3d8\",\n      \"url\": \"https://github.com/Besty0728/Unity-Skills\",\n      \"line\": 58,\n      \"column\": 3,\n      \"reason\": \"Excluded\"\n    },\n    {\n      \"kind\": \"skipped_external\",\n      \"root\": \"/home/sean/projects/unity-agent-knowledge\",\n      \"path\": \"docs/architecture/codex-unity-editor-bridges.md\",\n      \"source_id\": \"b19c6e6ffdf8b8bab47ca43c\",\n      \"source_sha256\": \"0215d3f2cdb1b1649fb785925048d08179cb3007dd48c5978bb79395f7e5f3d8\",\n      \"url\": \"https://github.com/CoderGamester/mcp-unity\",\n      \"line\": 59,\n      \"column\": 3,\n      \"reason\": \"Excluded\"\n    },\n    {\n      \"kind\": \"skipped_external\",\n      \"root\": \"/home/sean/projects/unity-agent-knowledge\",\n      \"path\": \"docs/architecture/codex-unity-editor-bridges.md\",\n      \"source_id\": \"b19c6e6ffdf8b8bab47ca43c\",\n      \"source_sha256\": \"0215d3f2cdb1b1649fb785925048d08179cb3007dd48c5978bb79395f7e5f3d8\",\n      \"url\": \"https://github.com/FunplayAI/funplay-unity-mcp\",\n      \"line\": 60,\n      \"column\": 3,\n      \"reason\": \"Excluded\"\n    },\n    {\n      \"kind\": \"skipped_external\",\n      \"root\": \"/home/sean/projects/unity-agent-knowledge\",\n      \"path\": \"docs/architecture/codex-unity-editor-bridges.md\",\n      \"source_id\": \"b19c6e6ffdf8b8bab47ca43c\",\n      \"source_sha256\": \"0215d3f2cdb1b1649fb785925048d08179cb3007dd48c5978bb79395f7e5f3d8\",\n      \"url\": \"https://github.com/Unity-Technologies/unity-agent-plugin\",\n      \"line\": 103,\n      \"column\": 3,\n      \"reason\": \"Excluded\"\n    },\n    {\n      \"kind\": \"skipped_external\",\n      \"root\": \"/home/sean/projects/unity-agent-knowledge\",\n      \"path\": \"docs/architecture/codex-unity-editor-bridges.md\",\n      \"source_id\": \"b19c6e6ffdf8b8bab47ca43c\",\n      \"source_sha256\": \"0215d3f2cdb1b1649fb785925048d08179cb3007dd48c5978bb79395f7e5f3d8\",\n      \"url\": \"https://unity.com/the-unity-cli-1.0-is-here\",\n      \"line\": 104,\n      \"column\": 3,\n      \"reason\": \"Excluded\"\n    },\n    {\n      \"kind\": \"skipped_external\",\n      \"root\": \"/home/sean/projects/unity-agent-knowledge\",\n      \"path\": \"docs/architecture/codex-unity-editor-bridges.md\",\n      \"source_id\": \"b19c6e6ffdf8b8bab47ca43c\",\n      \"source_sha256\": \"0215d3f2cdb1b1649fb785925048d08179cb3007dd48c5978bb79395f7e5f3d8\",\n      \"url\": \"https://unity.com/blog/unity-plugin-codex\",\n      \"line\": 105,\n      \"column\": 3,\n      \"reason\": \"Excluded\"\n    },\n    {\n      \"kind\": \"skipped_external\",\n      \"root\": \"/home/sean/projects/unity-agent-knowledge\",\n      \"path\": \"docs/architecture/codex-unity-editor-bridges.md\",\n      \"source_id\": \"b19c6e6ffdf8b8bab47ca43c\",\n      \"source_sha256\": \"0215d3f2cdb1b1649fb785925048d08179cb3007dd48c5978bb79395f7e5f3d8\",\n      \"url\": \"https://coplaydev.github.io/unity-mcp/\",\n      \"line\": 106,\n      \"column\": 3,\n      \"reason\": \"Excluded\"\n    }\n  ],\n  \"skipped_other\": [],\n  \"scope_gaps\": [],\n  \"scan_errors\": [],\n  \"tree_errors\": [],\n  \"checker_errors\": [],\n  \"offset\": 0,\n  \"limit\": 10,\n  \"total_entries\": 24,\n  \"returned\": 10,\n  \"next_offset\": 10,\n  \"has_more\": true,\n  \"findings_omitted\": 0,\n  \"skipped_external_omitted\": 14,\n  \"skipped_other_omitted\": 0,\n  \"scope_gaps_omitted\": 0,\n  \"scan_errors_omitted\": 0,\n  \"tree_errors_omitted\": 0,\n  \"checker_errors_omitted\": 0\n}\n",
+    "stderr": ""
+  },
+  "unity-originals_unchanged": true
+}

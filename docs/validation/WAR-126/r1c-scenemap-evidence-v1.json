@@ -1,0 +1,569 @@
+{
+  "schema": "WAR-126/SceneMap-Evidence-v0.1",
+  "project": "Canvas Lab",
+  "sceneId": "Studio11",
+  "coordinateSystem": "Blender RH Z-up, meters",
+  "sourceSample": "500k splat world PLY",
+  "status": "research_candidate_no_agent_contract",
+  "rooms": [],
+  "floors": [],
+  "portals": [],
+  "objects": [
+    {
+      "id": "candidate-chair-01",
+      "label": "chair",
+      "objectKind": "semantic-instance-candidate",
+      "temporaryId": true,
+      "roomId": null,
+      "positionBlenderXYZM": [
+        0.8558242321014404,
+        -2.429687976837158,
+        0.6880744099617004
+      ],
+      "positionBasis": "Gaussian vote evidence",
+      "visibleSplatBoundsBlenderXYZM": {
+        "minXYZ": [
+          0.42657336592674255,
+          -2.765892744064331,
+          0.20156437158584595
+        ],
+        "maxXYZ": [
+          1.5787478685379028,
+          -1.9881137609481812,
+          0.8326302170753479
+        ]
+      },
+      "orientation": null,
+      "classAndFrameObservations": [
+        {
+          "frame": 71,
+          "maskScore": 0.50846,
+          "maskSource": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0071_i04.png",
+          "cropped": false,
+          "observationId": "f0071-chair-01"
+        }
+      ],
+      "splatEvidence": {
+        "visibleCount": 434,
+        "multiViewVotedCount": 0,
+        "depthBandM": 0.75,
+        "gaussianSampling": 500000,
+        "occlusionAware": false
+      },
+      "confidence": {
+        "semantic": {
+          "state": "single-frame-unconfirmed",
+          "mean2DMaskScore": 0.50846,
+          "evidenceViews": 1,
+          "independentHumanLabelValidation": false
+        },
+        "position": {
+          "state": "insufficient-evidence",
+          "source": "3D Gaussian visible-center votes, not occupancy ground truth",
+          "centerObservationRmsM": 0.0,
+          "maskBboxTouchesImageEdgeCount": 0,
+          "allMasksTouchImageEdge": false,
+          "occlusionByOtherObjects": "UNVERIFIED",
+          "fullShapeVisibilityVerified": false
+        },
+        "geometry": {
+          "state": "not-verified",
+          "visibleBoundsOnly": true,
+          "objectDimensionsVerified": false,
+          "hiddenSurfaceRecovered": false
+        },
+        "collider": {
+          "state": "none",
+          "physicsCertified": false,
+          "safeForNavigation": false
+        }
+      },
+      "collider": null,
+      "mayUseForAgentSelection": false,
+      "mayUseForNavigation": false,
+      "mayUseAsKnownPhysicalGeometry": false
+    },
+    {
+      "id": "candidate-chair-02",
+      "label": "chair",
+      "objectKind": "semantic-instance-candidate",
+      "temporaryId": true,
+      "roomId": null,
+      "positionBlenderXYZM": [
+        1.3066670894622803,
+        -1.0239077806472778,
+        0.5054275989532471
+      ],
+      "positionBasis": "Gaussian vote evidence",
+      "visibleSplatBoundsBlenderXYZM": {
+        "minXYZ": [
+          0.6729722619056702,
+          -1.638770580291748,
+          0.003615156514570117
+        ],
+        "maxXYZ": [
+          1.7058948278427124,
+          -0.7843937873840332,
+          0.8332517743110657
+        ]
+      },
+      "orientation": null,
+      "classAndFrameObservations": [
+        {
+          "frame": 1,
+          "maskScore": 0.83908,
+          "maskSource": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0001_i00.png",
+          "cropped": true,
+          "observationId": "f0001-chair-02"
+        },
+        {
+          "frame": 24,
+          "maskScore": 0.84613,
+          "maskSource": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0024_i00.png",
+          "cropped": true,
+          "observationId": "f0024-chair-02"
+        },
+        {
+          "frame": 48,
+          "maskScore": 0.74603,
+          "maskSource": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0048_i02.png",
+          "cropped": true,
+          "observationId": "f0048-chair-02"
+        },
+        {
+          "frame": 71,
+          "maskScore": 0.79276,
+          "maskSource": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0071_i01.png",
+          "cropped": true,
+          "observationId": "f0071-chair-02"
+        },
+        {
+          "frame": 94,
+          "maskScore": 0.70547,
+          "maskSource": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0094_i01.png",
+          "cropped": false,
+          "observationId": "f0094-chair-01"
+        }
+      ],
+      "splatEvidence": {
+        "visibleCount": 2191,
+        "multiViewVotedCount": 1679,
+        "depthBandM": 0.75,
+        "gaussianSampling": 500000,
+        "occlusionAware": false
+      },
+      "confidence": {
+        "semantic": {
+          "state": "multi-view-identified",
+          "mean2DMaskScore": 0.78589,
+          "evidenceViews": 5,
+          "independentHumanLabelValidation": false
+        },
+        "position": {
+          "state": "multiview-position-candidate",
+          "source": "3D Gaussian visible-center votes, not occupancy ground truth",
+          "centerObservationRmsM": 0.0778,
+          "maskBboxTouchesImageEdgeCount": 4,
+          "allMasksTouchImageEdge": false,
+          "occlusionByOtherObjects": "UNVERIFIED",
+          "fullShapeVisibilityVerified": false
+        },
+        "geometry": {
+          "state": "not-verified",
+          "visibleBoundsOnly": true,
+          "objectDimensionsVerified": false,
+          "hiddenSurfaceRecovered": false
+        },
+        "collider": {
+          "state": "none",
+          "physicsCertified": false,
+          "safeForNavigation": false
+        }
+      },
+      "collider": null,
+      "mayUseForAgentSelection": true,
+      "mayUseForNavigation": false,
+      "mayUseAsKnownPhysicalGeometry": false
+    },
+    {
+      "id": "candidate-chair-03",
+      "label": "chair",
+      "objectKind": "semantic-instance-candidate",
+      "temporaryId": true,
+      "roomId": null,
+      "positionBlenderXYZM": [
+        1.4126386642456055,
+        -2.344835042953491,
+        0.5202546119689941
+      ],
+      "positionBasis": "Gaussian vote evidence",
+      "visibleSplatBoundsBlenderXYZM": {
+        "minXYZ": [
+          0.8376070857048035,
+          -2.765892744064331,
+          -0.03824210539460182
+        ],
+        "maxXYZ": [
+          1.8218783140182495,
+          -1.8327614068984985,
+          0.8319466710090637
+        ]
+      },
+      "orientation": null,
+      "classAndFrameObservations": [
+        {
+          "frame": 1,
+          "maskScore": 0.81441,
+          "maskSource": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0001_i01.png",
+          "cropped": false,
+          "observationId": "f0001-chair-00"
+        },
+        {
+          "frame": 24,
+          "maskScore": 0.82921,
+          "maskSource": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0024_i01.png",
+          "cropped": false,
+          "observationId": "f0024-chair-00"
+        },
+        {
+          "frame": 48,
+          "maskScore": 0.86483,
+          "maskSource": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0048_i00.png",
+          "cropped": false,
+          "observationId": "f0048-chair-00"
+        },
+        {
+          "frame": 71,
+          "maskScore": 0.75564,
+          "maskSource": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0071_i02.png",
+          "cropped": false,
+          "observationId": "f0071-chair-00"
+        },
+        {
+          "frame": 94,
+          "maskScore": 0.50628,
+          "maskSource": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0094_i03.png",
+          "cropped": false,
+          "observationId": "f0094-chair-00"
+        }
+      ],
+      "splatEvidence": {
+        "visibleCount": 1250,
+        "multiViewVotedCount": 1063,
+        "depthBandM": 0.75,
+        "gaussianSampling": 500000,
+        "occlusionAware": false
+      },
+      "confidence": {
+        "semantic": {
+          "state": "multi-view-identified",
+          "mean2DMaskScore": 0.75407,
+          "evidenceViews": 5,
+          "independentHumanLabelValidation": false
+        },
+        "position": {
+          "state": "multiview-position-candidate",
+          "source": "3D Gaussian visible-center votes, not occupancy ground truth",
+          "centerObservationRmsM": 0.2164,
+          "maskBboxTouchesImageEdgeCount": 0,
+          "allMasksTouchImageEdge": false,
+          "occlusionByOtherObjects": "UNVERIFIED",
+          "fullShapeVisibilityVerified": false
+        },
+        "geometry": {
+          "state": "not-verified",
+          "visibleBoundsOnly": true,
+          "objectDimensionsVerified": false,
+          "hiddenSurfaceRecovered": false
+        },
+        "collider": {
+          "state": "none",
+          "physicsCertified": false,
+          "safeForNavigation": false
+        }
+      },
+      "collider": null,
+      "mayUseForAgentSelection": true,
+      "mayUseForNavigation": false,
+      "mayUseAsKnownPhysicalGeometry": false
+    },
+    {
+      "id": "candidate-couch-01",
+      "label": "couch",
+      "objectKind": "semantic-instance-candidate",
+      "temporaryId": true,
+      "roomId": null,
+      "positionBlenderXYZM": [
+        3.217258930206299,
+        -2.2193081378936768,
+        0.5552688837051392
+      ],
+      "positionBasis": "Gaussian vote evidence",
+      "visibleSplatBoundsBlenderXYZM": {
+        "minXYZ": [
+          2.428955078125,
+          -2.773437976837158,
+          0.14173588156700134
+        ],
+        "maxXYZ": [
+          3.927429676055908,
+          -1.6364378929138184,
+          0.7343071699142456
+        ]
+      },
+      "orientation": null,
+      "classAndFrameObservations": [
+        {
+          "frame": 1,
+          "maskScore": 0.81416,
+          "maskSource": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_couch_f0001_i02.png",
+          "cropped": true,
+          "observationId": "f0001-couch-00"
+        },
+        {
+          "frame": 24,
+          "maskScore": 0.80377,
+          "maskSource": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_couch_f0024_i02.png",
+          "cropped": true,
+          "observationId": "f0024-couch-00"
+        },
+        {
+          "frame": 48,
+          "maskScore": 0.78291,
+          "maskSource": "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_couch_f0048_i01.png",
+          "cropped": true,
+          "observationId": "f0048-couch-00"
+        }
+      ],
+      "splatEvidence": {
+        "visibleCount": 2993,
+        "multiViewVotedCount": 2678,
+        "depthBandM": 0.75,
+        "gaussianSampling": 500000,
+        "occlusionAware": false
+      },
+      "confidence": {
+        "semantic": {
+          "state": "multi-view-identified",
+          "mean2DMaskScore": 0.80028,
+          "evidenceViews": 3,
+          "independentHumanLabelValidation": false
+        },
+        "position": {
+          "state": "multiview-position-candidate",
+          "source": "3D Gaussian visible-center votes, not occupancy ground truth",
+          "centerObservationRmsM": 0.0436,
+          "maskBboxTouchesImageEdgeCount": 3,
+          "allMasksTouchImageEdge": true,
+          "occlusionByOtherObjects": "UNVERIFIED",
+          "fullShapeVisibilityVerified": false
+        },
+        "geometry": {
+          "state": "not-verified",
+          "visibleBoundsOnly": true,
+          "objectDimensionsVerified": false,
+          "hiddenSurfaceRecovered": false
+        },
+        "collider": {
+          "state": "none",
+          "physicsCertified": false,
+          "safeForNavigation": false
+        }
+      },
+      "collider": null,
+      "mayUseForAgentSelection": true,
+      "mayUseForNavigation": false,
+      "mayUseAsKnownPhysicalGeometry": false
+    },
+    {
+      "id": "candidate-dining-table-01",
+      "label": "dining table",
+      "objectKind": "semantic-instance-candidate",
+      "temporaryId": true,
+      "roomId": null,
+      "positionBlenderXYZM": [
+        1.2052280902862549,
+        -1.58645761013031,
+        0.7459916472434998
+      ],
+      "positionBasis": "Gaussian vote evidence",
+      "visibleSplatBoundsBlenderXYZM": {
+        "minXYZ": [
+          0.4026159644126892,
+          -2.124086856842041,
+          -0.00822705402970314
+        ],
+        "maxXYZ": [
+          1.7419308423995972,
+          -1.1670554876327515,
+          0.9046769738197327
+        ]
+      },
+      "orientation": null,
+      "classAndFrameObservations": [
+        {
+          "frame": 1,
+          "maskScore": 0.77743,
+          "maskSource": "/mnt/i/BlenderAssets/Incoming/WAR121-second-round-20261123/yolo_table_0001_inst03.png",
+          "cropped": false,
+          "observationId": "f0001-dining-table-00"
+        },
+        {
+          "frame": 24,
+          "maskScore": 0.77341,
+          "maskSource": "/mnt/i/BlenderAssets/Incoming/WAR121-second-round-20261123/yolo_table_0024_inst03.png",
+          "cropped": false,
+          "observationId": "f0024-dining-table-00"
+        },
+        {
+          "frame": 48,
+          "maskScore": 0.73694,
+          "maskSource": "/mnt/i/BlenderAssets/Incoming/WAR121-second-round-20261123/yolo_table_0048_inst03.png",
+          "cropped": false,
+          "observationId": "f0048-dining-table-00"
+        },
+        {
+          "frame": 71,
+          "maskScore": 0.81563,
+          "maskSource": "/mnt/i/BlenderAssets/Incoming/WAR121-second-round-20261123/yolo_table_0071_inst00.png",
+          "cropped": false,
+          "observationId": "f0071-dining-table-00"
+        },
+        {
+          "frame": 94,
+          "maskScore": 0.83545,
+          "maskSource": "/mnt/i/BlenderAssets/Incoming/WAR121-second-round-20261123/yolo_table_0094_inst00.png",
+          "cropped": false,
+          "observationId": "f0094-dining-table-00"
+        },
+        {
+          "frame": 141,
+          "maskScore": 0.62685,
+          "maskSource": "/mnt/i/BlenderAssets/Incoming/WAR121-second-round-20261123/yolo_table_0141_inst00.png",
+          "cropped": false,
+          "observationId": "f0141-dining-table-00"
+        }
+      ],
+      "splatEvidence": {
+        "visibleCount": 3834,
+        "multiViewVotedCount": 3256,
+        "depthBandM": 0.75,
+        "gaussianSampling": 500000,
+        "occlusionAware": false
+      },
+      "confidence": {
+        "semantic": {
+          "state": "multi-view-identified",
+          "mean2DMaskScore": 0.76095,
+          "evidenceViews": 6,
+          "independentHumanLabelValidation": false
+        },
+        "position": {
+          "state": "multiview-position-candidate",
+          "source": "3D Gaussian visible-center votes, not occupancy ground truth",
+          "centerObservationRmsM": 0.0851,
+          "maskBboxTouchesImageEdgeCount": 0,
+          "allMasksTouchImageEdge": false,
+          "occlusionByOtherObjects": "UNVERIFIED",
+          "fullShapeVisibilityVerified": false
+        },
+        "geometry": {
+          "state": "not-verified",
+          "visibleBoundsOnly": true,
+          "objectDimensionsVerified": false,
+          "hiddenSurfaceRecovered": false
+        },
+        "collider": {
+          "state": "none",
+          "physicsCertified": false,
+          "safeForNavigation": false
+        }
+      },
+      "collider": null,
+      "mayUseForAgentSelection": true,
+      "mayUseForNavigation": false,
+      "mayUseAsKnownPhysicalGeometry": false
+    }
+  ],
+  "relations": [
+    {
+      "a": "candidate-chair-01",
+      "b": "candidate-chair-02",
+      "observedCenterXYDistanceM": 1.4763,
+      "relationConfidence": "derived-from-tentative-centers",
+      "freePathVerified": false
+    },
+    {
+      "a": "candidate-chair-01",
+      "b": "candidate-chair-03",
+      "observedCenterXYDistanceM": 0.5632,
+      "relationConfidence": "derived-from-tentative-centers",
+      "freePathVerified": false
+    },
+    {
+      "a": "candidate-chair-01",
+      "b": "candidate-couch-01",
+      "observedCenterXYDistanceM": 2.3708,
+      "relationConfidence": "derived-from-tentative-centers",
+      "freePathVerified": false
+    },
+    {
+      "a": "candidate-chair-01",
+      "b": "candidate-dining-table-01",
+      "observedCenterXYDistanceM": 0.9128,
+      "relationConfidence": "derived-from-tentative-centers",
+      "freePathVerified": false
+    },
+    {
+      "a": "candidate-chair-02",
+      "b": "candidate-chair-03",
+      "observedCenterXYDistanceM": 1.3252,
+      "relationConfidence": "derived-from-tentative-centers",
+      "freePathVerified": false
+    },
+    {
+      "a": "candidate-chair-02",
+      "b": "candidate-couch-01",
+      "observedCenterXYDistanceM": 2.2537,
+      "relationConfidence": "derived-from-tentative-centers",
+      "freePathVerified": false
+    },
+    {
+      "a": "candidate-chair-02",
+      "b": "candidate-dining-table-01",
+      "observedCenterXYDistanceM": 0.5716,
+      "relationConfidence": "derived-from-tentative-centers",
+      "freePathVerified": false
+    },
+    {
+      "a": "candidate-chair-03",
+      "b": "candidate-couch-01",
+      "observedCenterXYDistanceM": 1.809,
+      "relationConfidence": "derived-from-tentative-centers",
+      "freePathVerified": false
+    },
+    {
+      "a": "candidate-chair-03",
+      "b": "candidate-dining-table-01",
+      "observedCenterXYDistanceM": 0.7862,
+      "relationConfidence": "derived-from-tentative-centers",
+      "freePathVerified": false
+    },
+    {
+      "a": "candidate-couch-01",
+      "b": "candidate-dining-table-01",
+      "observedCenterXYDistanceM": 2.1092,
+      "relationConfidence": "derived-from-tentative-centers",
+      "freePathVerified": false
+    }
+  ],
+  "confidenceSemantics": [
+    "semantic identification and 2D model score",
+    "spatial center tentative/occluded",
+    "geometry physical size unverified",
+    "collider forbidden until separately certified"
+  ],
+  "notAnAutomatedCompleteSemanticMap": true,
+  "notForProduction": true,
+  "noGpuInference": true
+}

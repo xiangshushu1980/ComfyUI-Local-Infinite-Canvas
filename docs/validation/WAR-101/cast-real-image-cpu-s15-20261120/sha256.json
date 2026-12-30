@@ -1,0 +1,234 @@
+{
+  ".gitattributes": {
+    "sha256": "7079ed30186585f4b549398b4f3919d375af51bcebbb4085e1dd7c07c6625651",
+    "size": 126
+  },
+  "README.md": {
+    "sha256": "32eb4cfa87033b3d04088ba99b0bb412061b8cd9e7562f7d0cd2ab9b8fea947a",
+    "size": 12213
+  },
+  "S15_4_candidate_poses_editable.blend": {
+    "sha256": "35cc71423fe5b348f9060ecb95ef29d3043b8e221fcb44b13eb1e25f696bbc2c",
+    "size": 968971
+  },
+  "audit_blender_render_s15.py": {
+    "sha256": "63abf545942f574ed2172bbdb082b4ad5ebb47aa783820347fa3bf525ffb0b11",
+    "size": 3844
+  },
+  "audit_native_s15.py": {
+    "sha256": "ca94d20b066e34406ab1ef25428740d9558b48712616e06afc03aee39af3900f",
+    "size": 1860
+  },
+  "blender-fit.log": {
+    "sha256": "e09865c9642cc339436dbed02d639218d429e4eba9f0bde8aae4b39d19747548",
+    "size": 1700
+  },
+  "blender_fit_manifest.json": {
+    "sha256": "bf20d7baf2bc79c930560bc4c7fb9011eefd397e3d0299d56b1577288c751524",
+    "size": 5510
+  },
+  "blender_real_source_overlay_S9_original_proxy.png": {
+    "sha256": "d09a49e7b58000cfb17da38432ef74e50eb114c1b4ba3ef61ccb6e726e58f122",
+    "size": 706272
+  },
+  "blender_real_source_overlay_low.png": {
+    "sha256": "fe9ba9d00ffb907e99be8453547ceaf16cef0cfa8a3771d3c97fa13a221e734c",
+    "size": 708298
+  },
+  "blender_real_source_overlay_panel.png": {
+    "sha256": "4ea72628525b6c874727037ecf4e4072bed15bf07080275b5fadc8b592a033cb",
+    "size": 699341
+  },
+  "blender_real_source_overlay_slats.png": {
+    "sha256": "fee2d0da12563e486dab3756e595af8e603b6c5c5bb5a7bbaeb55ccd3825b597",
+    "size": 707384
+  },
+  "blender_render_comparison.json": {
+    "sha256": "5990fdb04a1537edf13a1af61d7194da3b0dbe85966cf721693a4948338563c0",
+    "size": 1716
+  },
+  "blender_side_slats.png": {
+    "sha256": "fac759799f10e84df82d070841a38f09bc33c499ccd283d5157674fa9cb1236e",
+    "size": 333513
+  },
+  "blender_source_S9_original_proxy.png": {
+    "sha256": "ce5bafbcd28b9243addc8fd23795448b9ad6f7d9ba7d2bcb4384b473fd535f06",
+    "size": 300766
+  },
+  "blender_source_low.png": {
+    "sha256": "eaf5b79a07ab6a71e64ef041baa1960e9c0fc22bd729adc19d25e74db79a72b2",
+    "size": 326317
+  },
+  "blender_source_panel.png": {
+    "sha256": "b19859d5bb3a770a3ce8a7cfbaf384bfba1f52ad5c775d45f7c0580516bf93ce",
+    "size": 330301
+  },
+  "blender_source_slats.png": {
+    "sha256": "7d9b7901ae186664608417478e15393ad557b1d1e652a9f179abbccb8d4cc847",
+    "size": 324417
+  },
+  "build_blender_fit_s15.py": {
+    "sha256": "5d73dbbfd9d135a21610c18ed774181009e3e75abc0f860d429bfa09a4d2f938",
+    "size": 8936
+  },
+  "canvas-intent.json": {
+    "sha256": "889e6c603f3ea22ee0e581cc20dbe71008e46919ec4ade94a7e3fdc91aa6ced3",
+    "size": 326
+  },
+  "error_mask_S9_original_proxy.png": {
+    "sha256": "93206327ec351645c34b8b1f4b1270ffd65d64af189e007c51be4bb37166cd03",
+    "size": 4150
+  },
+  "error_mask_low.png": {
+    "sha256": "b508ba8b5d28f6d61d86844eefde9f5d6e91c708d7d161ec5a4af08388d7409e",
+    "size": 4131
+  },
+  "error_mask_panel.png": {
+    "sha256": "fc35d72b381ac343ab67562d1d709cee2f92f5889b8129fd0d0cd01c97576153",
+    "size": 4038
+  },
+  "error_mask_slats.png": {
+    "sha256": "773e08419b75b3030bd40a99fc43694283f64af48a26d34499372d99fc9e68a3",
+    "size": 4086
+  },
+  "export.log": {
+    "sha256": "ae5877f67e8c391d872784edb5b670ab83476287a6eea5d3981a3b35349568b2",
+    "size": 547
+  },
+  "export_table_s15.py": {
+    "sha256": "9287a567ff7d403dd44814420c27839e20bd071159fb8975270bbcb0d1691313",
+    "size": 1187
+  },
+  "fit_qwen_s15.py": {
+    "sha256": "08cdba5c3e2532676e6b091e1bb5019e1b832d8114ff1920e3cf711832a395d5",
+    "size": 8897
+  },
+  "frozen_qwen_S9_original_proxy.png": {
+    "sha256": "48f42b53d4baa0a59cf67474ffb92eb9f2c36034bc886b2ef7d2a0395ce104c5",
+    "size": 704690
+  },
+  "frozen_qwen_low.png": {
+    "sha256": "d53984b3fb41d0adfe61435041463b239afd8c8135707e9bfacc33d737d7872a",
+    "size": 704907
+  },
+  "frozen_qwen_panel.png": {
+    "sha256": "ea014a6b11b44661f98d0b52678bff23cd3a53c642253f3e74fabf56e111a073",
+    "size": 703219
+  },
+  "frozen_qwen_slats.png": {
+    "sha256": "ecd7db4bb0e6da514c3c01490a8fde7c286f1f7d5434230730c59e285fc63031",
+    "size": 704933
+  },
+  "native_resolution_audit.json": {
+    "sha256": "05c6b79388f3c8b1552a949a9e58a61727effc2b858a105adcd0767d83c3204f",
+    "size": 1671
+  },
+  "native_source_overlay_S9_original_proxy.png": {
+    "sha256": "dd62867b7acc8cb08d46a52f65a13a17c28f49f958bb0304a0c38ec914b12dfd",
+    "size": 706067
+  },
+  "native_source_overlay_low.png": {
+    "sha256": "bff8f83587a4da4de57918b0bf8a14aebdc8dcd426261a9124f6a02ae05a262d",
+    "size": 707493
+  },
+  "native_source_overlay_panel.png": {
+    "sha256": "9a14856c7268b3f07cfd207cac651115ebb73a291d8797ecc42ae72b5b497a27",
+    "size": 704355
+  },
+  "native_source_overlay_slats.png": {
+    "sha256": "9edd21cb7814dfda0a6674fbb03c8f3b9dcf0ba7583b93656e33a1bcb925f2e5",
+    "size": 706696
+  },
+  "pilot_stale_camera_projection/blender-fit.log": {
+    "sha256": "4ab0cf7eda95be2bd3c73c3340b8477e92c19e85f8de902eaa7d64c2f05a2325",
+    "size": 1694
+  },
+  "pilot_stale_camera_projection/blender_fit_manifest.json": {
+    "sha256": "b2e72d4c47310a7df24620c7513fad58ae058f5f275ef85e795d62c99a854fd6",
+    "size": 5508
+  },
+  "pilot_stale_camera_projection/first_attempt_camera_audit_bad.blend": {
+    "sha256": "dbf02002f35839d675127d897ee0ed0a27ff692a7494a0b91800f07461471611",
+    "size": 968975
+  },
+  "publish.log": {
+    "sha256": "8b6c2de0f21a53f093db8c3b987021a2711fae95c2604e89219df3f26ee82289",
+    "size": 869
+  },
+  "publish_canvas_s15.py": {
+    "sha256": "2d93d866c25f5b4ce575273999ecb6a7e1174947975b414434caf2b8428e1fc8",
+    "size": 7254
+  },
+  "real_fit.log": {
+    "sha256": "cecf811cf045c4c90e038b8d18826fd7df302c7073885c09e69dbebb8469871c",
+    "size": 1621
+  },
+  "real_image_fit_result.json": {
+    "sha256": "7ccbf9c2d16e6bbe514b7430374aa08110eded756a5be06e0c504272c673860e",
+    "size": 4597
+  },
+  "render-audit.log": {
+    "sha256": "735867ddec109a9a37699f32e5db19379970bc72d5dc2cf18d6eac8547ff7b18",
+    "size": 1092
+  },
+  "reopen.log": {
+    "sha256": "d8bab47323ddaa2d7b175a140dbeedd8eda70323bb53bd640d8979ffa4142515",
+    "size": 1005
+  },
+  "reopen_result.json": {
+    "sha256": "bdb9ece5e12223766b29fe9cc6fa6ff335c4946a515392843e373ad123af58ff",
+    "size": 923
+  },
+  "reopen_s15.py": {
+    "sha256": "0ac9b63e5ee5271b0f89bf5bdc877cec6c809b8764e7576783b557a00c6554e5",
+    "size": 1747
+  },
+  "review_real_qwen_blender_candidates.png": {
+    "sha256": "7236d61c1502869590c365fc49013477e24294d647c3ac70943370764bbda25b",
+    "size": 652972
+  },
+  "review_real_source_target_mesh_side.png": {
+    "sha256": "68928a6cecf503dbc65c1a9761b6f301334b21f5833503c7a80ae233df9ce7e1",
+    "size": 607930
+  },
+  "review_zbuffer_blender_five_cases.png": {
+    "sha256": "45a2a67886d4642630d048fa574ce54164c9d4b83edb6807edbc5bcbcd5d3356",
+    "size": 27376
+  },
+  "table_occluder_mesh.json": {
+    "sha256": "930d4df5043aa9930e33b9afa7f3402df26a5ad1b64876604d99c30832f69e2c",
+    "size": 17902
+  },
+  "zbuf_ref_clear_blender_cycles_cpu.png": {
+    "sha256": "2bd04903a8cc90c17aee95dd0b1b68b03804c8f7936dba79b76a542f92c07e77",
+    "size": 2768
+  },
+  "zbuf_ref_negative_yaw_blender_cycles_cpu.png": {
+    "sha256": "7d3111a2019aa553fb378c825b4a7b5f377a04292f94a45fee5db51cd6cdde07",
+    "size": 2743
+  },
+  "zbuf_ref_occluded_blender_cycles_cpu.png": {
+    "sha256": "8aff1ab3679c94506ffaf695d701f5ee8672ef61c40081a1c63711f2a2ae7d66",
+    "size": 2692
+  },
+  "zbuf_ref_panel_gt_blender_cycles_cpu.png": {
+    "sha256": "b0748aa980f3208e76b10712413f0d8616560bfc435d86842b95da295673b4c7",
+    "size": 2471
+  },
+  "zbuf_ref_side_blender_cycles_cpu.png": {
+    "sha256": "3ed239fa971686371d74020dce5830a2d191425ea9983e4ca65f7be693306920",
+    "size": 2407
+  },
+  "zbuffer.log": {
+    "sha256": "a7871acc8a0bef67ac3ceb71ffa4743fa1d9d78c4222ab46e1e4c08e671c3183",
+    "size": 1743
+  },
+  "zbuffer_cpu_s15.py": {
+    "sha256": "62f43bccff614e96eb007c613447c63e6b71ccdcd1625b0e7b549dee04b0ac2f",
+    "size": 4907
+  },
+  "zbuffer_result.json": {
+    "sha256": "d9444e83575468f6b8d5df1531cc989669305834d25001831bfe1d6df00c0c42",
+    "size": 2240
+  }
+}

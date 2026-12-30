@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "test": "15 actual Shot frames + page loaded",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "6 Beat navigation entries",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "4 Shot sections",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "Four Shot dialogue/action summaries are visible",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "First frame decodes",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "Sequential storyboard controls work",
+      "passed": true,
+      "observed": "Shot01 · 1 / 15 · f1 > Shot01 · 2 / 15 · f8"
+    },
+    {
+      "test": "13 sourced key projection overlays + player marker",
+      "passed": true,
+      "observed": "{'count': 13, 'player': 1, 'legend': True}"
+    },
+    {
+      "test": "Optional key-marker toggle works",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "Markers can be restored",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "Shot02 has four chronological real frames",
+      "passed": true,
+      "observed": "4"
+    },
+    {
+      "test": "Shot02 stills decode",
+      "passed": true,
+      "observed": "{'total': 4, 'ready': 4}"
+    },
+    {
+      "test": "Click frame opens full-size lightbox",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "Lightbox closes",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "Visual screenshot produced",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "Baseline comparison image 1 decodes after scroll",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "Baseline comparison image 2 decodes after scroll",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "Baseline comparison image 3 decodes after scroll",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "Baseline comparison image 4 decodes after scroll",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "test": "Old-vs-new evidence images decode",
+      "passed": true,
+      "observed": "{'all': 4, 'loaded': 4}"
+    }
+  ],
+  "pageUrl": "http://127.0.0.1:3000/study/war42-four-shot-r2-v02/director-review-final.html",
+  "shots": 4,
+  "beatLabels": 6,
+  "frames": 15,
+  "browserScreenshot": "director-review-browser-shot02-final.png",
+  "screenshotSha256": "aa6748986336bd51c8f287060f9571662b2b2a224cfcf7781676c0ed64f0dfb2",
+  "canvasMutation": false,
+  "agentConnected": false,
+  "formalApproval": false
+}

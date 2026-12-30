@@ -1,0 +1,271 @@
+{
+  "stage": "WAR-126 R2k isolated HTTP binding A/B negative-control experiment",
+  "realCanvasAgentWired": false,
+  "realBrowserClients": 0,
+  "productionServerModified": false,
+  "BlenderMcpExecuted": false,
+  "allTestsPassed": true,
+  "checks": 43,
+  "dispatchCount": 22,
+  "syntheticProjectB": true,
+  "cases": [
+    {
+      "case": "A_bound_real_frozen_source",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    {
+      "case": "B_distinct_synthetic_source",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "NO_MATCH"
+    },
+    {
+      "case": "cross_project_A_target_B",
+      "pass": true,
+      "httpStatus": 409,
+      "resultStatus": "TARGET_EPOCH_PROJECT_MISMATCH"
+    },
+    {
+      "case": "cross_client_swap_token",
+      "pass": true,
+      "httpStatus": 401,
+      "resultStatus": "UNAUTHORIZED"
+    },
+    {
+      "case": "cross_scene_A_requests_B",
+      "pass": true,
+      "httpStatus": 409,
+      "resultStatus": "SCENE_VERSION_MISMATCH"
+    },
+    {
+      "case": "no_client_id",
+      "pass": true,
+      "httpStatus": 400,
+      "resultStatus": "EXPLICIT_TARGET_REQUIRED"
+    },
+    {
+      "case": "no_target",
+      "pass": true,
+      "httpStatus": 400,
+      "resultStatus": "INVALID_REQUEST_FIELDS"
+    },
+    {
+      "case": "missing_authority",
+      "pass": true,
+      "httpStatus": 401,
+      "resultStatus": "UNAUTHORIZED"
+    },
+    {
+      "case": "old_scene_revision",
+      "pass": true,
+      "httpStatus": 409,
+      "resultStatus": "SCENE_VERSION_MISMATCH"
+    },
+    {
+      "case": "mcp_python_action",
+      "pass": true,
+      "httpStatus": 400,
+      "resultStatus": "QUERY_ACTION_NOT_ALLOWED"
+    },
+    {
+      "case": "reject_output_path",
+      "pass": true,
+      "httpStatus": 400,
+      "resultStatus": "INVALID_REQUEST_FIELDS"
+    },
+    {
+      "case": "replay_old_request",
+      "pass": true,
+      "httpStatus": 409,
+      "resultStatus": "DUPLICATE_OR_REPLAY_REQUEST"
+    },
+    {
+      "case": "duplicate_json_fields",
+      "pass": true,
+      "httpStatus": 400,
+      "resultStatus": "DUPLICATE_JSON_FIELD"
+    },
+    {
+      "case": "nan_json_rejected",
+      "pass": true,
+      "httpStatus": 400,
+      "resultStatus": "INVALID_JSON_CONSTANT"
+    },
+    {
+      "case": "same_project_second_client",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    {
+      "case": "ambiguous_same_project_omitted_client",
+      "pass": true,
+      "httpStatus": 400,
+      "resultStatus": "EXPLICIT_TARGET_REQUIRED"
+    },
+    {
+      "case": "AB_concurrent_0",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    {
+      "case": "AB_concurrent_1",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "NO_MATCH"
+    },
+    {
+      "case": "AB_concurrent_2",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    {
+      "case": "AB_concurrent_3",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "NO_MATCH"
+    },
+    {
+      "case": "AB_concurrent_4",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    {
+      "case": "AB_concurrent_5",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "NO_MATCH"
+    },
+    {
+      "case": "AB_concurrent_6",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    {
+      "case": "AB_concurrent_7",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "NO_MATCH"
+    },
+    {
+      "case": "AB_concurrent_8",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    {
+      "case": "AB_concurrent_9",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "NO_MATCH"
+    },
+    {
+      "case": "AB_concurrent_10",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    {
+      "case": "AB_concurrent_11",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "NO_MATCH"
+    },
+    {
+      "case": "AB_concurrent_12",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    {
+      "case": "AB_concurrent_13",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "NO_MATCH"
+    },
+    {
+      "case": "AB_concurrent_14",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    {
+      "case": "AB_concurrent_15",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "NO_MATCH"
+    },
+    {
+      "case": "disconnected_A_rejected",
+      "pass": true,
+      "httpStatus": 409,
+      "resultStatus": "CLIENT_NOT_CONNECTED"
+    },
+    {
+      "case": "stale_epoch_rejected",
+      "pass": true,
+      "httpStatus": 409,
+      "resultStatus": "TARGET_EPOCH_PROJECT_MISMATCH"
+    },
+    {
+      "case": "old_token_after_reconnect",
+      "pass": true,
+      "httpStatus": 401,
+      "resultStatus": "UNAUTHORIZED"
+    },
+    {
+      "case": "new_epoch_pass",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    {
+      "case": "reply_target_is_explicit",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    {
+      "case": "unbound_project_rejected",
+      "pass": true,
+      "httpStatus": 409,
+      "resultStatus": "CLIENT_NOT_CONNECTED"
+    },
+    {
+      "case": "unexpired_short_capability",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    {
+      "case": "expired_capability_rejected",
+      "pass": true,
+      "httpStatus": 401,
+      "resultStatus": "CLIENT_TOKEN_EXPIRED"
+    },
+    {
+      "case": "rebinding_revokes_all_old_clients",
+      "pass": true,
+      "httpStatus": 409,
+      "resultStatus": "CLIENT_NOT_CONNECTED"
+    },
+    {
+      "case": "fresh_capability_matches_revised_source",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "CANDIDATES_REQUIRE_REVIEW"
+    },
+    {
+      "case": "no_blender_calls",
+      "pass": true,
+      "httpStatus": 200,
+      "resultStatus": "22"
+    }
+  ]
+}

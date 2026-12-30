@@ -1,0 +1,12 @@
+MainPID=426
+NRestarts=0
+WorkingDirectory=/home/sean/.local/share/canvas-lab/releases/unified-90ae2b8-war174-i7r1
+Id=canvas-lab-web.service
+ActiveState=active
+
+MainPID=427
+NRestarts=0
+WorkingDirectory=/home/sean/projects/canvas-lab-worktrees/war-159-i4e-v1-20261204/scripts/canvas-siwc
+Id=canvas-lab-siwc.service
+ActiveState=active
+{"ok":true,"protocolVersion":12,"clients":0,"hasCanvas":false}

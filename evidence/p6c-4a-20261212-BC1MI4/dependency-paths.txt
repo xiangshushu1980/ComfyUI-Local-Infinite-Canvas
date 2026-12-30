@@ -1,0 +1,2 @@
+tsx /home/sean/projects/canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/loader.mjs
+typescript /home/sean/projects/canvas-lab-worktrees/war-169-p6-c4-20261212/node_modules/.pnpm/typescript@6.0.3/node_modules/typescript/lib/typescript.js

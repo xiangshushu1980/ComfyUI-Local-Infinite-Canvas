@@ -1,0 +1,22 @@
+{
+  "head": "0d7064ab85b449fd67469b034720afe71e950379",
+  "branch": "main",
+  "clean": true,
+  "tracked_release_mismatches_after_tests": [],
+  "exact_case_match": {
+    "server": {
+      "prior_cases": 52,
+      "matched": 52,
+      "passed": 52,
+      "failed": 0
+    },
+    "director": {
+      "prior_cases": 52,
+      "matched": 52,
+      "passed": 52,
+      "failed": 0
+    }
+  },
+  "prior_refs_unchanged": true,
+  "services": "MainPID=19456\nNRestarts=0\nWorkingDirectory=/home/sean/.local/share/canvas-lab/releases/unified-0d7064a-war187\nId=canvas-lab-web.service\nActiveState=active\n\nMainPID=427\nNRestarts=0\nWorkingDirectory=/home/sean/projects/canvas-lab-worktrees/war-159-i4e-v1-20261204/scripts/canvas-siwc\nId=canvas-lab-siwc.service\nActiveState=active\n{\"ok\":true,\"protocolVersion\":12,\"clients\":1,\"hasCanvas\":true}\n"
+}

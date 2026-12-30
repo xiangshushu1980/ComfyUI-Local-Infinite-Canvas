@@ -1,0 +1,172 @@
+{
+  "status": "SINGLE_CHAIR_MASK_VS_MASK_PLUS_DA3_FIT",
+  "source": "WAR-96 012 Qwen source / DA3 GLB / WAR-101 S7 YOLO11m / S3 frozen local anchors",
+  "inputSHA256": {
+    "QwenSource": "88ebcc6388fd08253058fb8f31d772df36a14914857b39addc4fe55b11f6fb28",
+    "DA3GLB": "950970dc5e27f797bc253af55aff35be4140602fb1751a2e6eb98831eed280b0",
+    "YOLOmask": "b6d55da44687c5b554e2258156f8c30f8b4445f33ebe50472c96c84b8ffcdb0c"
+  },
+  "chairSelected": "front-left YOLO chair_01 confidence 0.9583",
+  "frozenProxyDimsMetersAssumed": {
+    "width": 0.53,
+    "depth": 0.52,
+    "height": 1.045
+  },
+  "floorPlaneDA3": {
+    "normal": [
+      -0.0229632143955481,
+      0.8809756745704856,
+      0.4726040114088137
+    ],
+    "offset": 0.7588830619277479,
+    "origin": [
+      0.017426394452196882,
+      -0.6685575174019134,
+      -0.3586511792572568
+    ],
+    "frameBasis": [
+      [
+        0.9997363106262691,
+        0.020235369144241535,
+        0.010855369683810191
+      ],
+      [
+        0.0,
+        0.47272866493441484,
+        -0.8812080397666183
+      ],
+      [
+        -0.0229632143955481,
+        0.8809756745704856,
+        0.4726040114088137
+      ]
+    ]
+  },
+  "cameraDA3": {
+    "fx": 718.2027166604291,
+    "fy": 719.2975429562201,
+    "cx": 512.5009714787352,
+    "cy": 288.50174150443723
+  },
+  "occlusionHandling": "YOLO dining_table mask excluded from silhouette scoring; source image crop",
+  "DA3Anchors": {
+    "names": [
+      "near_rail",
+      "near_post_left",
+      "near_post_right"
+    ],
+    "groundFrameXYZ": [
+      [
+        -0.2695479266231354,
+        0.5245481544744676,
+        0.43216421267851757
+      ],
+      [
+        -0.3444304150446378,
+        0.5714239683180061,
+        0.30936064859091494
+      ],
+      [
+        -0.22327983356683995,
+        0.4868811206339378,
+        0.34425604028318424
+      ]
+    ],
+    "modelLocalProxyPoints": [
+      [
+        0.0,
+        -0.258,
+        1.01
+      ],
+      [
+        -0.225,
+        -0.257,
+        0.755
+      ],
+      [
+        0.225,
+        -0.257,
+        0.755
+      ]
+    ],
+    "warning": "manual local sampled DA3 anchors, not true object keypoint GT"
+  },
+  "fits": {
+    "A_mask_only": {
+      "pose": {
+        "floorFrameXYZRelative": [
+          -0.17366034897390945,
+          0.5465496249473885,
+          0.0
+        ],
+        "yawDeg": -45.90431353735315,
+        "proxyScaleRelativeUnitsPerAssumedMeter": 0.44648838372062466,
+        "chairDimensionsAssumed": [
+          0.23663884337193108,
+          0.23217395953472483,
+          0.4665803609880527
+        ]
+      },
+      "YOLOVisibleMaskIoU": 0.8351985282845317,
+      "silhouetteLoss": 0.17278691652741007,
+      "DA3AnchorRMSERelativeUnits": 0.07310433822826647,
+      "DA3AnchorDistancesRelativeUnits": [
+        0.06251738250914936,
+        0.046594727372438215,
+        0.09976593140281512
+      ],
+      "objective": 0.17278691652741007,
+      "optimizer": {
+        "differentialEvoNfev": 1708
+      },
+      "params": [
+        -0.17366034897390945,
+        0.5465496249473885,
+        -0.8011814120946175,
+        0.44648838372062466
+      ]
+    },
+    "B_mask_plus_DA3": {
+      "pose": {
+        "floorFrameXYZRelative": [
+          -0.19915496180236184,
+          0.5765248042978555,
+          0.0
+        ],
+        "yawDeg": -44.457907791334726,
+        "proxyScaleRelativeUnitsPerAssumedMeter": 0.4161784062636529,
+        "chairDimensionsAssumed": [
+          0.22057455531973605,
+          0.2164127712570995,
+          0.43490643454551725
+        ]
+      },
+      "YOLOVisibleMaskIoU": 0.814251968503937,
+      "silhouetteLoss": 0.19241680956050689,
+      "DA3AnchorRMSERelativeUnits": 0.03971927139803239,
+      "DA3AnchorDistancesRelativeUnits": [
+        0.02777082375023028,
+        0.008246818681998976,
+        0.062398981490337964
+      ],
+      "objective": 0.2534718338161591,
+      "optimizer": {
+        "differentialEvoNfev": 1512
+      },
+      "params": [
+        -0.19915496180236184,
+        0.5765248042978555,
+        -0.7759368695068312,
+        0.4161784062636529
+      ]
+    }
+  },
+  "wallTimeSec": 5.02,
+  "disclaimer": [
+    "2D mask silhouette match does not validate true pose or 3D metric size",
+    "one rendered viewpoint, no 3D GT, unknown full chair occlusion",
+    "A uses mask geometry but floor/camera from DA3 for consistent common coordinates",
+    "B uses same mask plus frozen DA3 3D local anchors; improvement in anchor error is not independent GT",
+    "low polygon proxy shape is designed manually, not inferred from true 3D"
+  ]
+}

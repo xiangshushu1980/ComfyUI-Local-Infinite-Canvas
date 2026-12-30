@@ -1,0 +1,4 @@
+15e0d8aab487835793428c6cbfb5f7b69f7308d2b2c52cf290c6cdbbb981bb9c  /home/sean/.pi/worker/caller/server.mjs
+663df541274bc4d008a79ac95c5ddf010fbce59b7d30138b646b255403087e81  /home/sean/.pi/worker/caller/controller.mjs
+2641ecf0c30d4c30407e4e28be370cdf449c1d1267a18b142eae68af0b98ab06  /home/sean/.pi/worker/caller/.build/gate.mjs
+fbe0a9dfcf84098c494645fd935fda53098b9f26be3f75f61f9d467d47832d2b  /home/sean/.local/libexec/canvas-lab/strata-before-load.mjs

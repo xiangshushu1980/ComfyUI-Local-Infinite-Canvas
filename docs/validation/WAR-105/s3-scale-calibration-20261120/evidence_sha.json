@@ -1,0 +1,43 @@
+{
+  "anchor_measurements.json": {
+    "bytes": 6175,
+    "sha256": "0efdf632eba2faa5f209c6bb8b125a1c6f68a6c7ae821bf63b820c4074ece13c"
+  },
+  "landmark_annotated.png": {
+    "bytes": 922121,
+    "sha256": "d28edac7d6d1db65d9890134a08378a3dd3bb9f503503006617a1c94b37b617d"
+  },
+  "scale_contact_16.jpg": {
+    "bytes": 684648,
+    "sha256": "6ee5b2a08c77862b80088dd9f62c79474b64d4e80be0d6bbdb624b41ad401e95"
+  },
+  "compare_left_A_B.jpg": {
+    "bytes": 388357,
+    "sha256": "01de2d38abec99b204df5c5a3af5f31e5289e4892848e585a68cd22d41b77700"
+  },
+  "compare_right_A_B.jpg": {
+    "bytes": 386069,
+    "sha256": "0aec2e5d88cb6ad4cad965d4f0316d56258c5a78a9e84fd7d2f26bbf2349622e"
+  },
+  "old_vs_candidate_left.jpg": {
+    "bytes": 343782,
+    "sha256": "370e25bec6ca957d217f763cf3e5dede0bfd416ccdd5ac263f191559f6565842"
+  },
+  "canvas-receipt.json": {
+    "bytes": 572,
+    "sha256": "e6967d569feb2f3faabcbed646633711cf2307a56741223f26d1f26d0ce0daec"
+  },
+  "render_report.json": {
+    "bytes": 5095,
+    "sha256": "7d5a7e07396339bcbb17eb28abf477a6b86c73c852ac4b91e67537bb7b166016"
+  },
+  "scale_candidate_UNAPPROVED.json": {
+    "bytes": 1174,
+    "sha256": "0535b8f3318271218932be000c873131883ddae788050112524c19527dbbc35c"
+  },
+  "independent_blend": {
+    "bytes": 92316474,
+    "sha256": "3e4da781ff3e84fe91c959f907f7b7aa9b4499023b7d82f190882c4b98d88eba",
+    "path": "/mnt/i/BlenderAssets/Incoming/WAR105-s3-scale-calibration-20261120/WAR105_S3_scale_0p45_UNAPPROVED.blend"
+  }
+}

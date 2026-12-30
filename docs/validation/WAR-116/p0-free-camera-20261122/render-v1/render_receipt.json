@@ -1,0 +1,23 @@
+{
+  "startedAt": "2026-11-22T09:46:08.257263+00:00",
+  "input": "I:\\BlenderAssets\\Incoming\\WAR116-camera-p0-20261122\\WAR116_Studio11_AutoCamOrbit75_141f.blend",
+  "outDir": "I:\\BlenderAssets\\Incoming\\WAR116-camera-p0-20261122\\render-orbit75-20261122",
+  "engine": "BLENDER_EEVEE",
+  "frameStart": 1,
+  "frameEnd": 141,
+  "fps": 24,
+  "resolution": [
+    960,
+    540
+  ],
+  "status": "RENDER_PASS",
+  "blenderVersion": "5.3.0",
+  "camera": "AutoCam_Rig01_Camera_Baked",
+  "renderThreads": 6,
+  "frames": 141,
+  "firstFrame": "frame_0001.png",
+  "lastFrame": "frame_0141.png",
+  "elapsedSeconds": 74.18,
+  "finishedAt": "2026-11-22T09:47:22.436911+00:00",
+  "partialFrames": 141
+}

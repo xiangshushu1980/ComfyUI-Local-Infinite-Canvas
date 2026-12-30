@@ -1,0 +1,31 @@
+{
+  "model": "gpt-6.1-terra",
+  "reasoning": "high",
+  "method": "text replay from SHA verified rules, only model changed",
+  "files": {
+    "director-input.txt": {
+      "sha256": "a59dc727c63be684b7cfa333e2079ac390c1842e9fd801fdf463d9b3362b6eae",
+      "bytes": 8542
+    },
+    "storyboard-output.txt": {
+      "sha256": "acfa8f4b4fff8a64f72ee084da51e9d8b66a99fd4b5e75a4ef74f79590803317",
+      "bytes": 10730
+    },
+    "director-output.txt": {
+      "sha256": "6e484e79f90cecde50639823782c28bc66126136e16dbbc1f3a218e8f394fa83",
+      "bytes": 3100
+    },
+    "storyboard-input.txt": {
+      "sha256": "2b4fbda3b4f86119b1a594e2e46fdb4c921a79f6a21f31c9a96e0684b25dc786",
+      "bytes": 27429
+    },
+    "director-log.txt": {
+      "sha256": "d018b3b0f2a801e732f285f6638e10e12cc25e1d2ee9216e15271ad8969b22ea",
+      "bytes": 15132
+    },
+    "storyboard-log.txt": {
+      "sha256": "0f088fab86a98026bb9664d14a95dd9f9f54696e83747c18827662ac3473f0be",
+      "bytes": 49280
+    }
+  }
+}

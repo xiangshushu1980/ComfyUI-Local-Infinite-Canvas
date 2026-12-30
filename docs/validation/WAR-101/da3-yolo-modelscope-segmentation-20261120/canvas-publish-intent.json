@@ -1,0 +1,15 @@
+{
+  "project": "coD6mFizSohl4Bl0sx_mm",
+  "beforeNodes": 15,
+  "beforeConnections": 11,
+  "newIDs": [
+    "war101-20261120-yolo-n",
+    "war101-20261120-yolo-m",
+    "war101-20261120-yolo-exact",
+    "war101-20261120-yolo-side",
+    "war101-20261120-yolo-note"
+  ],
+  "blendSha": "0f5975b2aa15864981a306d6651f2358722baaef2efd8c7fb51a9b2e3c00cc24",
+  "noteSha": "6e8ed3d7668efd425d98e66ca57c38d39a13a21190885b93d600cd402631e854",
+  "utc": "2026-11-20T11:57:47.705477+00:00"
+}

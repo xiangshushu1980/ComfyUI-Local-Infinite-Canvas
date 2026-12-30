@@ -1,0 +1,289 @@
+{
+  "prompt": [
+    16,
+    "03e6923f-d5eb-4e56-a68c-a342585b04ae",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "type": "minimax",
+          "device": "default"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "5": {
+        "class_type": "MiniMaxH3ReferenceToVideo",
+        "inputs": {
+          "clip": [
+            "2",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "audio_vae": [
+            "4",
+            0
+          ],
+          "prompt": "subject_definitions:\n<Subject 1> is the woman in <Picture 1>, with short dark curly hair, a green cardigan, and a pale purple top.\n<Subject 2> is the man in <Picture 2>, with short dark hair, a navy overshirt, and a white T-shirt.\n<Subject 3> is the caf\u00e9 setting in <Picture 3>, including the round table, the white cup near the woman, and the daylight windows in the background.\n<Picture 3> is the composition reference for [Shot 1], establishing the woman seated on the left and the man seated on the right at the round table.\n\nsummary:\n[reference generation] An eight-second caf\u00e9 scene uses <Subject 1> and <Subject 2> as the two characters and <Picture 3> as the composition reference. While the man speaks hesitantly, the woman listens and begins sliding the white cup toward him before his line ends. He notices and receives it; she smiles gently.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - her identity, short dark curly hair, green cardigan, and pale purple top remain consistent.\n<Subject 2> (appears in [Shot 1]): fully_preserved - his identity, short dark hair, navy overshirt, and white T-shirt remain consistent.\n<Subject 3> (appears in [Shot 1]): fully_preserved - the caf\u00e9, round table, white cup, and daylight windows remain consistent.\n<Picture 3> ([Shot 1] composition reference): fully_preserved - the woman stays seated on the left and the man on the right, with the cup initially near the woman.\n\ndetailed_description:\nThe target video is a naturalistic, intimate caf\u00e9 scene lit by daylight from the windows. The camera holds a steady two-person composition throughout the eight seconds.\n\n[Shot 1] In the caf\u00e9 environment of <Subject 3>, <Subject 1>, the woman with short dark curly hair, a green cardigan, and a pale purple top, sits on the left side of the round table. <Subject 2>, the man with short dark hair, a navy overshirt, and a white T-shirt, sits on the right. Their positions and the daylight windows behind them follow <Picture 3>. A white cup rests on the tabletop in front of the woman. Both remain seated and visible.\n\nFrom the opening, <Subject 2> (S1) speaks quietly and hesitantly, briefly looking away before returning his attention toward the woman: <d>[Chinese] \u6211\u6765\u4e86\u3002\u6211\u5728\u5916\u9762\u7ad9\u4e86\u5f88\u4e45\uff0c\u4f46\u6ca1\u6562\u8fdb\u53bb\u3002</d> His mouth moves in sync with the words. As he continues speaking, <Subject 1> listens without speaking; the tension in her expression gradually eases. Before his final words are finished, she reaches for the white cup and begins sliding it along the tabletop toward him.\n\nAs the line ends, the man notices the approaching cup, reaches out, and receives it, bringing it to a stop on the table in front of him. The woman lets go and gives him a gentle smile. The cup remains in front of the man through the final frame. There is no other dialogue.\n\noverall_soundscape:\nQuiet caf\u00e9 room tone continues beneath the man's low voice, with a soft sound as the cup slides across the table and comes to rest.\n\nnon_diegetic_music:\nN/A",
+          "width": 1024,
+          "height": 576,
+          "length": 192,
+          "ref_image_size": "match",
+          "ref_images.ref_image_0": [
+            "16",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "17",
+            0
+          ],
+          "ref_images.ref_image_2": [
+            "18",
+            0
+          ]
+        }
+      },
+      "6": {
+        "class_type": "LoraLoaderModelOnly",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "lora_name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+          "strength_model": 1.0
+        }
+      },
+      "7": {
+        "class_type": "BasicGuider",
+        "inputs": {
+          "model": [
+            "6",
+            0
+          ],
+          "conditioning": [
+            "5",
+            0
+          ]
+        }
+      },
+      "8": {
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 34001
+        }
+      },
+      "9": {
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "res_multistep"
+        }
+      },
+      "10": {
+        "class_type": "BasicScheduler",
+        "inputs": {
+          "model": [
+            "6",
+            0
+          ],
+          "scheduler": "simple",
+          "steps": 8,
+          "denoise": 1.0
+        }
+      },
+      "11": {
+        "class_type": "SamplerCustomAdvanced",
+        "inputs": {
+          "noise": [
+            "8",
+            0
+          ],
+          "guider": [
+            "7",
+            0
+          ],
+          "sampler": [
+            "9",
+            0
+          ],
+          "sigmas": [
+            "10",
+            0
+          ],
+          "latent_image": [
+            "5",
+            1
+          ]
+        }
+      },
+      "12": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "11",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "13": {
+        "class_type": "VAEDecodeAudio",
+        "inputs": {
+          "samples": [
+            "11",
+            0
+          ],
+          "vae": [
+            "4",
+            0
+          ]
+        }
+      },
+      "14": {
+        "class_type": "CreateVideo",
+        "inputs": {
+          "images": [
+            "12",
+            0
+          ],
+          "audio": [
+            "13",
+            0
+          ],
+          "fps": 24.0
+        }
+      },
+      "15": {
+        "class_type": "SaveVideo",
+        "inputs": {
+          "video": [
+            "14",
+            0
+          ],
+          "filename_prefix": "XIA-56/overlap-cup-s34001-8step",
+          "format": "auto"
+        }
+      },
+      "16": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "XIA56_ref1_woman.png"
+        }
+      },
+      "17": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "XIA56_ref2_man.png"
+        }
+      },
+      "18": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "XIA56_ref3_cafe-two-shot.png"
+        }
+      }
+    },
+    {
+      "client_id": "85f78290-7fb2-4377-84db-50235a0b1c99",
+      "create_time": 1793971481045
+    },
+    [
+      "15"
+    ]
+  ],
+  "outputs": {
+    "15": {
+      "images": [
+        {
+          "filename": "overlap-cup-s34001-8step_00001_.mp4",
+          "subfolder": "XIA-56",
+          "type": "output",
+          "metadata": {
+            "kind": "video",
+            "width": 1024,
+            "height": 576,
+            "duration": 8.0,
+            "fps": 24.0,
+            "frame_count": 192
+          },
+          "id": "c6a40226-de6b-4e72-8368-7fb3a633ebaa"
+        }
+      ],
+      "animated": [
+        true
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "03e6923f-d5eb-4e56-a68c-a342585b04ae",
+          "timestamp": 1793971481308
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6",
+            "8",
+            "9",
+            "10",
+            "16",
+            "17",
+            "18"
+          ],
+          "prompt_id": "03e6923f-d5eb-4e56-a68c-a342585b04ae",
+          "timestamp": 1793971481428
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "03e6923f-d5eb-4e56-a68c-a342585b04ae",
+          "timestamp": 1793971707085
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "15": {
+      "node_id": "15",
+      "display_node": "15",
+      "parent_node": null,
+      "real_node_id": "15"
+    }
+  }
+}

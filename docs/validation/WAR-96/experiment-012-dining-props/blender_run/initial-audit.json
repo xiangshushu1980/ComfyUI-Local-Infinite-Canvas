@@ -1,0 +1,144 @@
+{
+  "stage": {
+    "experimentNo": 12,
+    "stageId": "S4_blender_initial",
+    "status": "SUCCESS",
+    "startedAtUtc": "2026-11-19T13:59:08.336631+00:00",
+    "endedAtUtc": "2026-11-19T13:59:09.390141+00:00",
+    "wallDurationMs": 1054,
+    "blendSha256": "c504138c45c78d2371461668c6d80533f3eb7308567536758473fcca3f403dad",
+    "sourceImageSha256": "88ebcc6388fd08253058fb8f31d772df36a14914857b39addc4fe55b11f6fb28",
+    "sourceGlbSha256": "950970dc5e27f797bc253af55aff35be4140602fb1751a2e6eb98831eed280b0",
+    "sourceProposalSha256": "3855a6e0a382ea034d7c4b6ec17fd015ab15e3269c2f0f718954f2bde4e7368c",
+    "da3MetricRegistration": false,
+    "views": {
+      "main": "11f014d983a216350bdce1fa9af2ed016e906f7c1b4bb266d301170af79f282b",
+      "top": "a2af2b94edeab3fb1e06db5cf96df60846b7d876958215dd5e9d5d68f0fab988",
+      "reverse": "eccd6cbd0bdcc519682958158f30b24a52ee299a9ed8c88fa789965dc3a853f6",
+      "detail": "ccaafe8ae2b5d3cf2cf16b5868ee75e6d69161317008afb8eead5f6a03c354c1"
+    }
+  },
+  "propMatrices": {
+    "napkin": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -0.46
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.12
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.759
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "plate": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.12
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -0.02
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.7625
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "glass": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.37
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.32
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.845
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "fork": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -0.16
+      ],
+      [
+        0.0,
+        -0.0,
+        -1.0,
+        -0.27
+      ],
+      [
+        0.0,
+        1.0,
+        -0.0,
+        0.76
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "roomAssumedMeters": [
+    5.3,
+    4.6,
+    2.78
+  ],
+  "objectSourceKinds": {
+    "napkin": "O+A",
+    "plate": "O+A",
+    "glass": "O+A",
+    "fork": "O+A"
+  },
+  "actualImportedDa3Meshes": 1,
+  "pixelObservationFailures": [
+    "exactly four chairs not independently supported by pixels: three visible; one possibly off-frame/occluded"
+  ],
+  "worldMatrixSignatureForAllNodes": "3855a6e0a382ea034d7c4b6ec17fd015ab15e3269c2f0f718954f2bde4e7368c",
+  "metricRecoveryClaim": false
+}

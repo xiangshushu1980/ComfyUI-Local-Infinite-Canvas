@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-22T07:04:08.518590+00:00",
+  "leaseAbsentAfterRelease": true,
+  "lease_id": "d058657e-8a22-4714-913a-d7a8e68ccf81",
+  "owner": "canvas-lab-chatgpt-dcr-WAR105-STRONG-C_cyberpunk",
+  "queue": {
+    "pending": 0,
+    "running": 0
+  },
+  "releaseOutput": "租约 d058657e-8a22-4714-913a-d7a8e68ccf81 已释放（2026-11-22T07:04:08.428980112Z）\n"
+}

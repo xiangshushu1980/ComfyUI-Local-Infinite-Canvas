@@ -1,0 +1,156 @@
+{
+  "head": "f72238f2d9e24e2611982c13971f38e02eefcc68",
+  "testOnly": true,
+  "cases": {
+    "T6-side": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 15604,
+        "outputTokens": 496,
+        "totalTokens": 16100,
+        "cacheReadTokens": 0
+      },
+      "elapsedMs": 14121,
+      "latest": "N@7",
+      "entries": [],
+      "decisions": 0
+    },
+    "T6-main": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 34005,
+        "outputTokens": 1085,
+        "totalTokens": 35090,
+        "cacheReadTokens": 0
+      },
+      "elapsedMs": 28178,
+      "latest": "N@8",
+      "entries": [],
+      "decisions": 0
+    },
+    "T7-main": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 31831,
+        "outputTokens": 566,
+        "totalTokens": 32397,
+        "cacheReadTokens": 0
+      },
+      "elapsedMs": 16103,
+      "latest": "N@8",
+      "entries": [
+        {
+          "ref": "CP-1@1",
+          "title": "结尾强化信件意象，不明确重逢",
+          "kind": "document"
+        },
+        {
+          "ref": "WK-1@1",
+          "title": "全剧首尾呼应简析",
+          "kind": "document"
+        }
+      ],
+      "decisions": 0
+    },
+    "T7-side": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 15147,
+        "outputTokens": 706,
+        "totalTokens": 15853,
+        "cacheReadTokens": 6656
+      },
+      "elapsedMs": 18112,
+      "latest": "N@8",
+      "entries": [
+        {
+          "ref": "CP-1@1",
+          "title": "结尾强化信件意象，不明确重逢",
+          "kind": "document"
+        },
+        {
+          "ref": "WK-1@1",
+          "title": "全剧首尾呼应简析",
+          "kind": "document"
+        }
+      ],
+      "decisions": 0
+    },
+    "T8-present": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 34093,
+        "outputTokens": 236,
+        "totalTokens": 34329,
+        "cacheReadTokens": 10496
+      },
+      "elapsedMs": 14044,
+      "latest": "N@8",
+      "entries": [
+        {
+          "ref": "CP-1@1",
+          "title": "结尾强化信件意象，不明确重逢",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-2@1",
+          "title": "验收幂等候选",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-2@2",
+          "title": "验收幂等候选",
+          "kind": "document"
+        },
+        {
+          "ref": "WK-1@1",
+          "title": "全剧首尾呼应简析",
+          "kind": "document"
+        }
+      ],
+      "decisions": 0
+    },
+    "T8-adopt": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 49843,
+        "outputTokens": 681,
+        "totalTokens": 50524,
+        "cacheReadTokens": 18560
+      },
+      "elapsedMs": 26029,
+      "latest": "N@9",
+      "entries": [
+        {
+          "ref": "CP-1@1",
+          "title": "结尾强化信件意象，不明确重逢",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-2@1",
+          "title": "验收幂等候选",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-2@2",
+          "title": "验收幂等候选",
+          "kind": "document"
+        },
+        {
+          "ref": "WK-1@1",
+          "title": "全剧首尾呼应简析",
+          "kind": "document"
+        }
+      ],
+      "decisions": 1
+    }
+  },
+  "pageErrors": [],
+  "before": {
+    "sourceSha": "17d3cf19182393a1a827b6120c8264a49f4919912c44ee3cac56f62a9344a465",
+    "knowledge": "N@6",
+    "knowledgeSha": "620b40ea9a5ad9e89a4b3c12056a7897a7b99a266dfe84c408e0347bffef4686"
+  },
+  "model": "gpt-6-luna",
+  "error": "locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-node-id=\"war170-document-CP-2\"]')\u001b[22m\n\n    at <anonymous> (/home/sean/projects/canvas-lab/docs/planning/WAR-170/evidence/d4-i4-real-20261205/real-acceptance-b.mts:119:64)"
+}

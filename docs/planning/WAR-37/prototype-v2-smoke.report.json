@@ -1,0 +1,83 @@
+{
+  "task": "WAR-37",
+  "scope": "v2 actual Chromium local file, offline and isolated",
+  "status": "PASS",
+  "passed": 18,
+  "total": 18,
+  "html": "shot-panel-prototype-v2.html",
+  "checks": [
+    {
+      "name": "actual Chromium page loaded v2 and JS API",
+      "passed": true
+    },
+    {
+      "name": "initial four Shot cards and three provisional Beats",
+      "passed": true
+    },
+    {
+      "name": "default selected R2 Shot02",
+      "passed": true
+    },
+    {
+      "name": "R2 Beat groups are display only, 2+1+1",
+      "passed": true
+    },
+    {
+      "name": "shot card selection synchronizes detail",
+      "passed": true
+    },
+    {
+      "name": "Agent focus Shot02 and right detail",
+      "passed": true
+    },
+    {
+      "name": "Agent focus Shot03",
+      "passed": true
+    },
+    {
+      "name": "expired revision rejects without changing selection",
+      "passed": true
+    },
+    {
+      "name": "stale node binding rejects without selecting incorrect Shot",
+      "passed": true
+    },
+    {
+      "name": "different project rejected",
+      "passed": true
+    },
+    {
+      "name": "wrong source SHA rejected",
+      "passed": true
+    },
+    {
+      "name": "unknown Shot rejected",
+      "passed": true
+    },
+    {
+      "name": "Story Basis drawer opens with entities",
+      "passed": true
+    },
+    {
+      "name": "Story Basis closes",
+      "passed": true
+    },
+    {
+      "name": "Review is not a fake formal approval UI",
+      "passed": true
+    },
+    {
+      "name": "No-change does not claim new revision",
+      "passed": true
+    },
+    {
+      "name": "source/identity visibly marks demo node mapping",
+      "passed": true
+    },
+    {
+      "name": "does not contain real media or preview iframe",
+      "passed": true
+    }
+  ],
+  "note": "No real Canvas Agent, WAR-35 Gate, localStorage, Playwright account or media tested"
+}

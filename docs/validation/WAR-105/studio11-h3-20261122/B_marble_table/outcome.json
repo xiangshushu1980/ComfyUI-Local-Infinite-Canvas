@@ -1,0 +1,12 @@
+{
+  "status": "H3_HISTORY_SUCCESS_RECOVERED_AFTER_HTTP_TIMEOUT",
+  "at": "2026-11-22T12:39:08+0800",
+  "variant": "B_marble_table",
+  "promptId": "6c03c6af-ffd7-4ec0-9b6c-0dcd759f48c8",
+  "video": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/studio11-h3-20261122/B_marble_table/B_marble_table_H3.mp4",
+  "videoSHA256": "886fdf1a314d1751663d171b7a444f428c30db64761fdc99b815ea0ab7e3de9e",
+  "comfyOriginal": "/home/sean/projects/ComfyUI/output/WAR-105/Studio11-B_marble_table/Studio11_B_marble_table_seed34001_00001_.mp4",
+  "sourceSHA256": "b179daea80b6a677567ba97703a3e998dba98a35493a513dd04253157db66c5d",
+  "recovery": "ComfyUI executed successfully according to History; observer script timed out fetching History; no retry or second POST",
+  "elapsedSeconds": 283.127
+}

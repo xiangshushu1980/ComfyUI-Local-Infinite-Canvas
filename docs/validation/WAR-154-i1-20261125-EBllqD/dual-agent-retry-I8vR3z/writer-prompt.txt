@@ -1,0 +1,1 @@
+Execute exactly python3 /tmp/pdocs-war154-dual-retry-oyz826/role.py writer using your terminal tool. This is independent WAR-154 dual-Agent acceptance; do not edit scripts, production, source code, or other files. Report actual outcome and any failure. No other action.

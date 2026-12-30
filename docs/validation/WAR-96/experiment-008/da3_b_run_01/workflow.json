@@ -1,0 +1,99 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "WAR96_008_B_reference_7117f519f709.png"
+    }
+  },
+  "10": {
+    "class_type": "DA3Render",
+    "inputs": {
+      "da3_geometry": [
+        "7",
+        0
+      ],
+      "output": "confidence",
+      "output.colored": false
+    }
+  },
+  "11": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "war96/008_da3_qwen_b_single_image_20261119/confidence",
+      "images": [
+        "10",
+        0
+      ]
+    }
+  },
+  "20": {
+    "class_type": "DA3GeometryToMesh",
+    "inputs": {
+      "batch_index": 0,
+      "confidence_threshold": 0.1,
+      "da3_geometry": [
+        "7",
+        0
+      ],
+      "decimation": 2,
+      "discontinuity_threshold": 0.04,
+      "texture": true,
+      "use_sky_mask": false
+    }
+  },
+  "30": {
+    "class_type": "SaveGLB",
+    "inputs": {
+      "filename_prefix": "war96/008_da3_qwen_b_single_image_20261119/surface",
+      "mesh": [
+        "20",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "LoadDA3Model",
+    "inputs": {
+      "model_name": "depth_anything_3_base.safetensors",
+      "weight_dtype": "fp16"
+    }
+  },
+  "7": {
+    "class_type": "DA3Inference",
+    "inputs": {
+      "da3_model": [
+        "6",
+        0
+      ],
+      "image": [
+        "1",
+        0
+      ],
+      "mode": "mono",
+      "resize_method": "upper_bound_resize",
+      "resolution": 504
+    }
+  },
+  "8": {
+    "class_type": "DA3Render",
+    "inputs": {
+      "da3_geometry": [
+        "7",
+        0
+      ],
+      "output": "depth",
+      "output.apply_sky_clip": false,
+      "output.normalization": "v2_style"
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "war96/008_da3_qwen_b_single_image_20261119/depth",
+      "images": [
+        "8",
+        0
+      ]
+    }
+  }
+}

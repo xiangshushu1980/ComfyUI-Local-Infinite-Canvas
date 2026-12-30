@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-22T14:50:01+0800",
+  "check": {
+    "backend": "comfyui",
+    "at": "2026-11-22T06:50:01.568283+00:00",
+    "readiness": "eligible",
+    "reasons": [],
+    "service": "running",
+    "queue": "idle",
+    "hiveLeases": "known",
+    "queueCounts": {
+      "running": 0,
+      "pending": 0
+    },
+    "note": "read-only; eligibility is not model inference success"
+  },
+  "sourceSha256": "b440f6d74a4c19251bb2c24fa09feb7af89037bff44a15a26ee05599d081e6f2",
+  "intent": "exactly one H3 post"
+}

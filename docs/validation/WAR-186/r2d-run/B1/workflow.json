@@ -1,0 +1,118 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "QwenImage21Cache",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "device": "auto",
+      "dtype": "default"
+    }
+  },
+  "5": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "prompt": "A modest neighborhood noodle restaurant at night after closing, one coherent compact interior. Muted old teal-green door and window trim, cream-gray plaster, dark wood furniture, restrained terracotta, warm practical lights and cool kitchen fill, clean but slightly worn, grounded realistic live-action film art direction. North wall: one central green back door, small low cabinet to its left with stable adjacent support. West wall: open kitchen serving hatch and long dark counter; separate small work table near the south-west. East wall: one large dark window and warm wall lamp, one square dark wooden dining table with exactly two chairs facing each other across it, with the outer chair separated from the window wall by a clearly walkable floor aisle and room to pull it back. One small peacock-blue ceramic saucer on the empty table. South wall: entrance and entry ceiling lamp, distinct from window lamp. Maintain an open central aisle connecting work area, back door and table. Empty room, no people, no food. The room footprint of roughly 6 by 5 meters and clearances are design candidates, not measured facts. Use the supplied image as an art-direction and established landmark reference only, NOT its camera position or framing. This is a newly photographed view of the proposed same restaurant: physically move the camera several steps through the entrance, to standing eye height in the open interior aisle slightly south-west of the dining table. Face diagonally east-north-east toward the right window and dining table, looking along the window wall enough to reveal the floor gap behind the window-side chair. Rectilinear landscape wide view, approximately 75-degree horizontal field of view, level camera. Both chairs face each other; show both chair backs, chair legs, table legs, and the uninterrupted strip of empty floor between outer chair and window wall. Preserve the visible north/back door and west kitchen relationships wherever in the field of view. The entrance is behind the camera, no close entrance jambs or threshold frame in foreground. Do not merely crop, zoom or rotate the supplied doorway image.",
+      "negative_prompt": "doorframe immediately in front of camera, camera outside restaurant, exterior street, multiple unrelated rooms, split panels, collage, floor plan, duplicated furniture, extra chairs, blocked aisle, chair touching window wall, people, food, watermark, text, identical original doorway view, zoomed original view, panorama",
+      "resolution": 1024,
+      "vae": [
+        "3",
+        0
+      ],
+      "images.image_1": [
+        "ref_0",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1536,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "positive": [
+        "5",
+        0
+      ],
+      "negative": [
+        "5",
+        1
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 421124,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "WAR-186/r2d/B1"
+    }
+  },
+  "ref_0": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "WAR-186/r2b/restaurant-v2.png"
+    }
+  }
+}

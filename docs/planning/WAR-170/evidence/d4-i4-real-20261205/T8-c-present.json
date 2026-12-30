@@ -1,0 +1,53 @@
+{
+  "prompt": "先调用 script_skill 加载专业 Skill，再把 @CP-1@2 呈现在画布上。",
+  "runId": "37735b21-41e7-4778-b15b-cb0f852ed123",
+  "status": "completed",
+  "usage": {
+    "inputTokens": 20940,
+    "outputTokens": 89,
+    "totalTokens": 21029,
+    "cacheReadTokens": 7936
+  },
+  "elapsedMs": 7988,
+  "items": [
+    {
+      "id": "dd1095c5-f447-4d0f-9e83-1e7cedd993c3",
+      "role": "assistant",
+      "text": "已加载剧本 Skill，并将 **CP-1@2** 请求呈现在画布上。工具返回 `ops: 0`，表示没有新增或更新画布节点。",
+      "managedRunId": "37735b21-41e7-4778-b15b-cb0f852ed123",
+      "usage": {
+        "inputTokens": 20940,
+        "outputTokens": 89,
+        "cacheReadTokens": 7936
+      }
+    }
+  ],
+  "snapshot": {
+    "latest": "N@6",
+    "entries": [
+      {
+        "ref": "S@1",
+        "kind": "source"
+      },
+      {
+        "ref": "N@5",
+        "kind": "script"
+      },
+      {
+        "ref": "N@6",
+        "kind": "script"
+      },
+      {
+        "ref": "CP-1@1",
+        "title": "验收回收候选",
+        "kind": "document"
+      },
+      {
+        "ref": "CP-1@2",
+        "title": "验收回收候选",
+        "kind": "document"
+      }
+    ],
+    "decisions": []
+  }
+}

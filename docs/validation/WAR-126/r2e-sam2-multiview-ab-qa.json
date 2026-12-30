@@ -1,0 +1,3022 @@
+{
+  "stage": "WAR126 R2e actual SAM2.1 fine masks 3D fusion compared to R2d GrabCut",
+  "sourceScene": "OldCourtyard-HY",
+  "sceneUnits": "Blender BU uncalibrated, NOT meters",
+  "SAM2SourceSnapshot": "Meta source 2b90b9f5ceec907a1c18123530e92e794ad901a4",
+  "SAM2CheckpointSHA256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "pixelGroundTruth": null,
+  "objectIdentityGroundTruth": null,
+  "SAM2ViewInput": 8,
+  "SAM2Masks": 44,
+  "R2dMasks": 43,
+  "thresholdsReusedWithoutTuning": {
+    "maxXYBU": 0.45,
+    "minSplatCoverage": 0.55
+  },
+  "SAM2MaskPredIoUIsNotIndependentGT": true,
+  "humanS3AnchorUsedInPrediction": false,
+  "sourceMasksDifferOnlyInSegmentation": "SAM2 bbox masks vs R2d GrabCut bbox masks; Florence bbox input from same images/prompts",
+  "perBand": [
+    {
+      "depthBandBU": 0.2,
+      "sam44": {
+        "nClusters": 15,
+        "nMultiViewClusters": 7,
+        "byLabel": {
+          "bamboo fence": 7,
+          "small stone bridge": 1,
+          "stone lantern": 3,
+          "traditional tiled roof": 4
+        },
+        "bridgeViews": [
+          8
+        ],
+        "lanternViews": [
+          8,
+          8,
+          1
+        ],
+        "bridgeRegionCentersBU": [
+          [
+            -1.8468641596521738,
+            -0.3013483505153366,
+            -0.5935763405423633
+          ]
+        ],
+        "lanternClusters": [
+          {
+            "id": "candidate-03",
+            "views": 8,
+            "members": [
+              "A_push_f0001_stone-lantern_b00",
+              "A_push_f0048_stone-lantern_b00",
+              "A_push_f0096_stone-lantern_b00",
+              "A_push_f0144_stone-lantern_b00",
+              "D_truck_f0001_stone-lantern_b00",
+              "D_truck_f0048_stone-lantern_b00",
+              "D_truck_f0096_stone-lantern_b00",
+              "D_truck_f0144_stone-lantern_b00"
+            ],
+            "centroidXYZ_Bu": [
+              -2.2605400398831783,
+              0.8349602081850926,
+              -0.3672139397217359
+            ]
+          },
+          {
+            "id": "candidate-04",
+            "views": 8,
+            "members": [
+              "A_push_f0001_stone-lantern_b01",
+              "A_push_f0048_stone-lantern_b01",
+              "A_push_f0096_stone-lantern_b01",
+              "A_push_f0144_stone-lantern_b02",
+              "D_truck_f0001_stone-lantern_b01",
+              "D_truck_f0048_stone-lantern_b01",
+              "D_truck_f0096_stone-lantern_b01",
+              "D_truck_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -1.9656739077365903,
+              0.3643084970116615,
+              -0.42558781910418275
+            ]
+          },
+          {
+            "id": "candidate-09",
+            "views": 1,
+            "members": [
+              "A_push_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -1.1126645853872386,
+              1.9537336167251955,
+              -0.3479543711843808
+            ]
+          }
+        ]
+      },
+      "sam43Common": {
+        "nClusters": 14,
+        "nMultiViewClusters": 7,
+        "byLabel": {
+          "bamboo fence": 7,
+          "small stone bridge": 1,
+          "stone lantern": 3,
+          "traditional tiled roof": 3
+        },
+        "bridgeViews": [
+          8
+        ],
+        "lanternViews": [
+          8,
+          8,
+          1
+        ],
+        "bridgeRegionCentersBU": [
+          [
+            -1.8468641596521738,
+            -0.3013483505153366,
+            -0.5935763405423633
+          ]
+        ],
+        "lanternClusters": [
+          {
+            "id": "candidate-03",
+            "views": 8,
+            "members": [
+              "A_push_f0001_stone-lantern_b00",
+              "A_push_f0048_stone-lantern_b00",
+              "A_push_f0096_stone-lantern_b00",
+              "A_push_f0144_stone-lantern_b00",
+              "D_truck_f0001_stone-lantern_b00",
+              "D_truck_f0048_stone-lantern_b00",
+              "D_truck_f0096_stone-lantern_b00",
+              "D_truck_f0144_stone-lantern_b00"
+            ],
+            "centroidXYZ_Bu": [
+              -2.2605400398831783,
+              0.8349602081850926,
+              -0.3672139397217359
+            ]
+          },
+          {
+            "id": "candidate-04",
+            "views": 8,
+            "members": [
+              "A_push_f0001_stone-lantern_b01",
+              "A_push_f0048_stone-lantern_b01",
+              "A_push_f0096_stone-lantern_b01",
+              "A_push_f0144_stone-lantern_b02",
+              "D_truck_f0001_stone-lantern_b01",
+              "D_truck_f0048_stone-lantern_b01",
+              "D_truck_f0096_stone-lantern_b01",
+              "D_truck_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -1.9656739077365903,
+              0.3643084970116615,
+              -0.42558781910418275
+            ]
+          },
+          {
+            "id": "candidate-09",
+            "views": 1,
+            "members": [
+              "A_push_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -1.1126645853872386,
+              1.9537336167251955,
+              -0.3479543711843808
+            ]
+          }
+        ]
+      },
+      "grabcut43Baseline": {
+        "nClusters": 14,
+        "nMultiViewClusters": 8,
+        "byLabel": {
+          "bamboo fence": 5,
+          "small stone bridge": 1,
+          "stone lantern": 4,
+          "traditional tiled roof": 4
+        },
+        "bridgeViews": [
+          8
+        ],
+        "lanternViews": [
+          8,
+          6,
+          2,
+          1
+        ],
+        "bridgeRegionCentersBU": [
+          [
+            -1.8311554018370289,
+            -0.3559253440412786,
+            -0.6198263203745801
+          ]
+        ],
+        "lanternClusters": [
+          {
+            "id": "candidate-03",
+            "views": 6,
+            "members": [
+              "A_push_f0001_stone-lantern_b00",
+              "A_push_f0048_stone-lantern_b00",
+              "A_push_f0096_stone-lantern_b00",
+              "A_push_f0144_stone-lantern_b00",
+              "D_truck_f0048_stone-lantern_b00",
+              "D_truck_f0144_stone-lantern_b00"
+            ],
+            "centroidXYZ_Bu": [
+              -2.2450234966588196,
+              0.8305188542917625,
+              -0.4064967672231068
+            ]
+          },
+          {
+            "id": "candidate-04",
+            "views": 8,
+            "members": [
+              "A_push_f0001_stone-lantern_b01",
+              "A_push_f0048_stone-lantern_b01",
+              "A_push_f0096_stone-lantern_b01",
+              "A_push_f0144_stone-lantern_b02",
+              "D_truck_f0001_stone-lantern_b01",
+              "D_truck_f0048_stone-lantern_b01",
+              "D_truck_f0096_stone-lantern_b01",
+              "D_truck_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -1.9694480849861775,
+              0.36687879864302037,
+              -0.4047270720666772
+            ]
+          },
+          {
+            "id": "candidate-08",
+            "views": 1,
+            "members": [
+              "A_push_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -1.1209283269793782,
+              1.9666845845860361,
+              -0.33139169670098667
+            ]
+          },
+          {
+            "id": "candidate-12",
+            "views": 2,
+            "members": [
+              "D_truck_f0001_stone-lantern_b00",
+              "D_truck_f0096_stone-lantern_b00"
+            ],
+            "centroidXYZ_Bu": [
+              -2.323607774301708,
+              0.8451575921427819,
+              -0.301555966463519
+            ]
+          }
+        ]
+      },
+      "pairAgreementForSame43Observations": {
+        "sameGroupByBoth": 76,
+        "samTogetherGrabApart": 21,
+        "grabTogetherSamApart": 12,
+        "separateByBoth": 794,
+        "pairwiseF1VsR2d": 0.8216
+      },
+      "sam44Clusters": [
+        {
+          "clusterId": "candidate-00",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "A_push_f0001_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.4720092128600752,
+            1.4273232559614544,
+            -0.053807424955101456
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-01",
+          "labelPrompt": "bamboo fence",
+          "views": 3,
+          "members": [
+            "A_push_f0001_bamboo-fence_b01",
+            "A_push_f0096_bamboo-fence_b00",
+            "A_push_f0144_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.1691408157348633,
+            -1.310741901397705,
+            0.5633864402770996
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-02",
+          "labelPrompt": "small stone bridge",
+          "views": 8,
+          "members": [
+            "A_push_f0001_small-stone-bridge_b00",
+            "A_push_f0048_small-stone-bridge_b00",
+            "A_push_f0096_small-stone-bridge_b00",
+            "A_push_f0144_small-stone-bridge_b00",
+            "D_truck_f0001_small-stone-bridge_b00",
+            "D_truck_f0048_small-stone-bridge_b00",
+            "D_truck_f0096_small-stone-bridge_b00",
+            "D_truck_f0144_small-stone-bridge_b00"
+          ],
+          "medianXYZ_Bu": [
+            -1.8468641596521738,
+            -0.3013483505153366,
+            -0.5935763405423633
+          ],
+          "maxViewCenterDispersionBU": 0.0671,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-03",
+          "labelPrompt": "stone lantern",
+          "views": 8,
+          "members": [
+            "A_push_f0001_stone-lantern_b00",
+            "A_push_f0048_stone-lantern_b00",
+            "A_push_f0096_stone-lantern_b00",
+            "A_push_f0144_stone-lantern_b00",
+            "D_truck_f0001_stone-lantern_b00",
+            "D_truck_f0048_stone-lantern_b00",
+            "D_truck_f0096_stone-lantern_b00",
+            "D_truck_f0144_stone-lantern_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.2605400398831783,
+            0.8349602081850926,
+            -0.3672139397217359
+          ],
+          "maxViewCenterDispersionBU": 0.0623,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-04",
+          "labelPrompt": "stone lantern",
+          "views": 8,
+          "members": [
+            "A_push_f0001_stone-lantern_b01",
+            "A_push_f0048_stone-lantern_b01",
+            "A_push_f0096_stone-lantern_b01",
+            "A_push_f0144_stone-lantern_b02",
+            "D_truck_f0001_stone-lantern_b01",
+            "D_truck_f0048_stone-lantern_b01",
+            "D_truck_f0096_stone-lantern_b01",
+            "D_truck_f0144_stone-lantern_b01"
+          ],
+          "medianXYZ_Bu": [
+            -1.9656739077365903,
+            0.3643084970116615,
+            -0.42558781910418275
+          ],
+          "maxViewCenterDispersionBU": 0.0007,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-05",
+          "labelPrompt": "traditional tiled roof",
+          "views": 3,
+          "members": [
+            "A_push_f0001_traditional-tiled-roof_b00",
+            "A_push_f0144_traditional-tiled-roof_b01",
+            "D_truck_f0001_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.10579903297175,
+            -1.6532184707118933,
+            0.5812619805335999
+          ],
+          "maxViewCenterDispersionBU": 0.2492,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-06",
+          "labelPrompt": "bamboo fence",
+          "views": 2,
+          "members": [
+            "A_push_f0048_bamboo-fence_b00",
+            "D_truck_f0096_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.1348039507865906,
+            0.5605688520840236,
+            0.19330083046640667
+          ],
+          "maxViewCenterDispersionBU": 0.0194,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-07",
+          "labelPrompt": "traditional tiled roof",
+          "views": 4,
+          "members": [
+            "A_push_f0048_traditional-tiled-roof_b00",
+            "D_truck_f0048_traditional-tiled-roof_b00",
+            "D_truck_f0096_traditional-tiled-roof_b00",
+            "D_truck_f0144_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.336610208664359,
+            -1.5818049008880624,
+            0.5728503042937203
+          ],
+          "maxViewCenterDispersionBU": 0.0741,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-08",
+          "labelPrompt": "traditional tiled roof",
+          "views": 1,
+          "members": [
+            "A_push_f0096_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.6555924852252444,
+            -1.310004180604285,
+            0.6186961974307295
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-09",
+          "labelPrompt": "stone lantern",
+          "views": 1,
+          "members": [
+            "A_push_f0144_stone-lantern_b01"
+          ],
+          "medianXYZ_Bu": [
+            -1.1126645853872386,
+            1.9537336167251955,
+            -0.3479543711843808
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-10",
+          "labelPrompt": "traditional tiled roof",
+          "views": 1,
+          "members": [
+            "A_push_f0144_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -0.10866839438676834,
+            1.2902134656906128,
+            -0.49036312103271484
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-11",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0001_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            0.6779561713337898,
+            1.4656229785510473,
+            -0.2523263714143208
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-12",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0001_bamboo-fence_b01"
+          ],
+          "medianXYZ_Bu": [
+            -2.7648308277130127,
+            -1.5103951692581177,
+            0.5415399074554443
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-13",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0048_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.002073049545288,
+            -1.4249367713928223,
+            0.5472138524055481
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-14",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0144_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -1.8291820883750916,
+            0.9263911962509155,
+            0.1353455066680908
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        }
+      ],
+      "sam43Clusters": [
+        {
+          "clusterId": "candidate-00",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "A_push_f0001_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.4720092128600752,
+            1.4273232559614544,
+            -0.053807424955101456
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-01",
+          "labelPrompt": "bamboo fence",
+          "views": 3,
+          "members": [
+            "A_push_f0001_bamboo-fence_b01",
+            "A_push_f0096_bamboo-fence_b00",
+            "A_push_f0144_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.1691408157348633,
+            -1.310741901397705,
+            0.5633864402770996
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-02",
+          "labelPrompt": "small stone bridge",
+          "views": 8,
+          "members": [
+            "A_push_f0001_small-stone-bridge_b00",
+            "A_push_f0048_small-stone-bridge_b00",
+            "A_push_f0096_small-stone-bridge_b00",
+            "A_push_f0144_small-stone-bridge_b00",
+            "D_truck_f0001_small-stone-bridge_b00",
+            "D_truck_f0048_small-stone-bridge_b00",
+            "D_truck_f0096_small-stone-bridge_b00",
+            "D_truck_f0144_small-stone-bridge_b00"
+          ],
+          "medianXYZ_Bu": [
+            -1.8468641596521738,
+            -0.3013483505153366,
+            -0.5935763405423633
+          ],
+          "maxViewCenterDispersionBU": 0.0671,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-03",
+          "labelPrompt": "stone lantern",
+          "views": 8,
+          "members": [
+            "A_push_f0001_stone-lantern_b00",
+            "A_push_f0048_stone-lantern_b00",
+            "A_push_f0096_stone-lantern_b00",
+            "A_push_f0144_stone-lantern_b00",
+            "D_truck_f0001_stone-lantern_b00",
+            "D_truck_f0048_stone-lantern_b00",
+            "D_truck_f0096_stone-lantern_b00",
+            "D_truck_f0144_stone-lantern_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.2605400398831783,
+            0.8349602081850926,
+            -0.3672139397217359
+          ],
+          "maxViewCenterDispersionBU": 0.0623,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-04",
+          "labelPrompt": "stone lantern",
+          "views": 8,
+          "members": [
+            "A_push_f0001_stone-lantern_b01",
+            "A_push_f0048_stone-lantern_b01",
+            "A_push_f0096_stone-lantern_b01",
+            "A_push_f0144_stone-lantern_b02",
+            "D_truck_f0001_stone-lantern_b01",
+            "D_truck_f0048_stone-lantern_b01",
+            "D_truck_f0096_stone-lantern_b01",
+            "D_truck_f0144_stone-lantern_b01"
+          ],
+          "medianXYZ_Bu": [
+            -1.9656739077365903,
+            0.3643084970116615,
+            -0.42558781910418275
+          ],
+          "maxViewCenterDispersionBU": 0.0007,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-05",
+          "labelPrompt": "traditional tiled roof",
+          "views": 3,
+          "members": [
+            "A_push_f0001_traditional-tiled-roof_b00",
+            "A_push_f0144_traditional-tiled-roof_b01",
+            "D_truck_f0001_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.10579903297175,
+            -1.6532184707118933,
+            0.5812619805335999
+          ],
+          "maxViewCenterDispersionBU": 0.2492,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-06",
+          "labelPrompt": "bamboo fence",
+          "views": 2,
+          "members": [
+            "A_push_f0048_bamboo-fence_b00",
+            "D_truck_f0096_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.1348039507865906,
+            0.5605688520840236,
+            0.19330083046640667
+          ],
+          "maxViewCenterDispersionBU": 0.0194,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-07",
+          "labelPrompt": "traditional tiled roof",
+          "views": 4,
+          "members": [
+            "A_push_f0048_traditional-tiled-roof_b00",
+            "D_truck_f0048_traditional-tiled-roof_b00",
+            "D_truck_f0096_traditional-tiled-roof_b00",
+            "D_truck_f0144_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.336610208664359,
+            -1.5818049008880624,
+            0.5728503042937203
+          ],
+          "maxViewCenterDispersionBU": 0.0741,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-08",
+          "labelPrompt": "traditional tiled roof",
+          "views": 1,
+          "members": [
+            "A_push_f0096_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.6555924852252444,
+            -1.310004180604285,
+            0.6186961974307295
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-09",
+          "labelPrompt": "stone lantern",
+          "views": 1,
+          "members": [
+            "A_push_f0144_stone-lantern_b01"
+          ],
+          "medianXYZ_Bu": [
+            -1.1126645853872386,
+            1.9537336167251955,
+            -0.3479543711843808
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-10",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0001_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            0.6779561713337898,
+            1.4656229785510473,
+            -0.2523263714143208
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-11",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0001_bamboo-fence_b01"
+          ],
+          "medianXYZ_Bu": [
+            -2.7648308277130127,
+            -1.5103951692581177,
+            0.5415399074554443
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-12",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0048_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.002073049545288,
+            -1.4249367713928223,
+            0.5472138524055481
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-13",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0144_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -1.8291820883750916,
+            0.9263911962509155,
+            0.1353455066680908
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        }
+      ]
+    },
+    {
+      "depthBandBU": 0.4,
+      "sam44": {
+        "nClusters": 15,
+        "nMultiViewClusters": 5,
+        "byLabel": {
+          "bamboo fence": 8,
+          "small stone bridge": 1,
+          "stone lantern": 3,
+          "traditional tiled roof": 3
+        },
+        "bridgeViews": [
+          8
+        ],
+        "lanternViews": [
+          8,
+          8,
+          1
+        ],
+        "bridgeRegionCentersBU": [
+          [
+            -1.8917463328102606,
+            -0.22975451219703155,
+            -0.5862585099496964
+          ]
+        ],
+        "lanternClusters": [
+          {
+            "id": "candidate-03",
+            "views": 8,
+            "members": [
+              "A_push_f0001_stone-lantern_b00",
+              "A_push_f0048_stone-lantern_b00",
+              "A_push_f0096_stone-lantern_b00",
+              "A_push_f0144_stone-lantern_b00",
+              "D_truck_f0001_stone-lantern_b00",
+              "D_truck_f0048_stone-lantern_b00",
+              "D_truck_f0096_stone-lantern_b00",
+              "D_truck_f0144_stone-lantern_b00"
+            ],
+            "centroidXYZ_Bu": [
+              -2.2671771548549726,
+              0.8375802096943304,
+              -0.36620772089610004
+            ]
+          },
+          {
+            "id": "candidate-04",
+            "views": 8,
+            "members": [
+              "A_push_f0001_stone-lantern_b01",
+              "A_push_f0048_stone-lantern_b01",
+              "A_push_f0096_stone-lantern_b01",
+              "A_push_f0144_stone-lantern_b02",
+              "D_truck_f0001_stone-lantern_b01",
+              "D_truck_f0048_stone-lantern_b01",
+              "D_truck_f0096_stone-lantern_b01",
+              "D_truck_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -1.9726165636920574,
+              0.36862812865353,
+              -0.4314603650455566
+            ]
+          },
+          {
+            "id": "candidate-10",
+            "views": 1,
+            "members": [
+              "A_push_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -1.1262745729742203,
+              1.9713830890502522,
+              -0.34843797670966165
+            ]
+          }
+        ]
+      },
+      "sam43Common": {
+        "nClusters": 14,
+        "nMultiViewClusters": 5,
+        "byLabel": {
+          "bamboo fence": 8,
+          "small stone bridge": 1,
+          "stone lantern": 3,
+          "traditional tiled roof": 2
+        },
+        "bridgeViews": [
+          8
+        ],
+        "lanternViews": [
+          8,
+          8,
+          1
+        ],
+        "bridgeRegionCentersBU": [
+          [
+            -1.8917463328102606,
+            -0.22975451219703155,
+            -0.5862585099496964
+          ]
+        ],
+        "lanternClusters": [
+          {
+            "id": "candidate-03",
+            "views": 8,
+            "members": [
+              "A_push_f0001_stone-lantern_b00",
+              "A_push_f0048_stone-lantern_b00",
+              "A_push_f0096_stone-lantern_b00",
+              "A_push_f0144_stone-lantern_b00",
+              "D_truck_f0001_stone-lantern_b00",
+              "D_truck_f0048_stone-lantern_b00",
+              "D_truck_f0096_stone-lantern_b00",
+              "D_truck_f0144_stone-lantern_b00"
+            ],
+            "centroidXYZ_Bu": [
+              -2.2671771548549726,
+              0.8375802096943304,
+              -0.36620772089610004
+            ]
+          },
+          {
+            "id": "candidate-04",
+            "views": 8,
+            "members": [
+              "A_push_f0001_stone-lantern_b01",
+              "A_push_f0048_stone-lantern_b01",
+              "A_push_f0096_stone-lantern_b01",
+              "A_push_f0144_stone-lantern_b02",
+              "D_truck_f0001_stone-lantern_b01",
+              "D_truck_f0048_stone-lantern_b01",
+              "D_truck_f0096_stone-lantern_b01",
+              "D_truck_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -1.9726165636920574,
+              0.36862812865353,
+              -0.4314603650455566
+            ]
+          },
+          {
+            "id": "candidate-10",
+            "views": 1,
+            "members": [
+              "A_push_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -1.1262745729742203,
+              1.9713830890502522,
+              -0.34843797670966165
+            ]
+          }
+        ]
+      },
+      "grabcut43Baseline": {
+        "nClusters": 12,
+        "nMultiViewClusters": 9,
+        "byLabel": {
+          "bamboo fence": 4,
+          "small stone bridge": 1,
+          "stone lantern": 4,
+          "traditional tiled roof": 3
+        },
+        "bridgeViews": [
+          8
+        ],
+        "lanternViews": [
+          8,
+          6,
+          2,
+          1
+        ],
+        "bridgeRegionCentersBU": [
+          [
+            -1.8838406381969328,
+            -0.2925318808543943,
+            -0.6093899661587399
+          ]
+        ],
+        "lanternClusters": [
+          {
+            "id": "candidate-03",
+            "views": 6,
+            "members": [
+              "A_push_f0001_stone-lantern_b00",
+              "A_push_f0048_stone-lantern_b00",
+              "A_push_f0096_stone-lantern_b00",
+              "A_push_f0144_stone-lantern_b00",
+              "D_truck_f0048_stone-lantern_b00",
+              "D_truck_f0144_stone-lantern_b00"
+            ],
+            "centroidXYZ_Bu": [
+              -2.26121463097524,
+              0.8362385431537691,
+              -0.4076028245889374
+            ]
+          },
+          {
+            "id": "candidate-04",
+            "views": 8,
+            "members": [
+              "A_push_f0001_stone-lantern_b01",
+              "A_push_f0048_stone-lantern_b01",
+              "A_push_f0096_stone-lantern_b01",
+              "A_push_f0144_stone-lantern_b02",
+              "D_truck_f0001_stone-lantern_b01",
+              "D_truck_f0048_stone-lantern_b01",
+              "D_truck_f0096_stone-lantern_b01",
+              "D_truck_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -1.9752989736016238,
+              0.37008284771591504,
+              -0.41026046299120145
+            ]
+          },
+          {
+            "id": "candidate-08",
+            "views": 1,
+            "members": [
+              "A_push_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -1.1277176149236332,
+              1.975716919269202,
+              -0.3348347840818969
+            ]
+          },
+          {
+            "id": "candidate-11",
+            "views": 2,
+            "members": [
+              "D_truck_f0001_stone-lantern_b00",
+              "D_truck_f0096_stone-lantern_b00"
+            ],
+            "centroidXYZ_Bu": [
+              -2.3303694460810656,
+              0.850490175231954,
+              -0.305100841525845
+            ]
+          }
+        ]
+      },
+      "pairAgreementForSame43Observations": {
+        "sameGroupByBoth": 87,
+        "samTogetherGrabApart": 21,
+        "grabTogetherSamApart": 9,
+        "separateByBoth": 786,
+        "pairwiseF1VsR2d": 0.8529
+      },
+      "sam44Clusters": [
+        {
+          "clusterId": "candidate-00",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "A_push_f0001_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.5977480339060834,
+            1.2821178400044944,
+            -0.031670233173000044
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-01",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "A_push_f0001_bamboo-fence_b01"
+          ],
+          "medianXYZ_Bu": [
+            -2.499835741519928,
+            0.07381247878074645,
+            0.33696835935115815
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-02",
+          "labelPrompt": "small stone bridge",
+          "views": 8,
+          "members": [
+            "A_push_f0001_small-stone-bridge_b00",
+            "A_push_f0048_small-stone-bridge_b00",
+            "A_push_f0096_small-stone-bridge_b00",
+            "A_push_f0144_small-stone-bridge_b00",
+            "D_truck_f0001_small-stone-bridge_b00",
+            "D_truck_f0048_small-stone-bridge_b00",
+            "D_truck_f0096_small-stone-bridge_b00",
+            "D_truck_f0144_small-stone-bridge_b00"
+          ],
+          "medianXYZ_Bu": [
+            -1.8917463328102606,
+            -0.22975451219703155,
+            -0.5862585099496964
+          ],
+          "maxViewCenterDispersionBU": 0.0429,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-03",
+          "labelPrompt": "stone lantern",
+          "views": 8,
+          "members": [
+            "A_push_f0001_stone-lantern_b00",
+            "A_push_f0048_stone-lantern_b00",
+            "A_push_f0096_stone-lantern_b00",
+            "A_push_f0144_stone-lantern_b00",
+            "D_truck_f0001_stone-lantern_b00",
+            "D_truck_f0048_stone-lantern_b00",
+            "D_truck_f0096_stone-lantern_b00",
+            "D_truck_f0144_stone-lantern_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.2671771548549726,
+            0.8375802096943304,
+            -0.36620772089610004
+          ],
+          "maxViewCenterDispersionBU": 0.0584,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-04",
+          "labelPrompt": "stone lantern",
+          "views": 8,
+          "members": [
+            "A_push_f0001_stone-lantern_b01",
+            "A_push_f0048_stone-lantern_b01",
+            "A_push_f0096_stone-lantern_b01",
+            "A_push_f0144_stone-lantern_b02",
+            "D_truck_f0001_stone-lantern_b01",
+            "D_truck_f0048_stone-lantern_b01",
+            "D_truck_f0096_stone-lantern_b01",
+            "D_truck_f0144_stone-lantern_b01"
+          ],
+          "medianXYZ_Bu": [
+            -1.9726165636920574,
+            0.36862812865353,
+            -0.4314603650455566
+          ],
+          "maxViewCenterDispersionBU": 0.0012,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-05",
+          "labelPrompt": "traditional tiled roof",
+          "views": 7,
+          "members": [
+            "A_push_f0001_traditional-tiled-roof_b00",
+            "A_push_f0048_traditional-tiled-roof_b00",
+            "A_push_f0144_traditional-tiled-roof_b01",
+            "D_truck_f0001_traditional-tiled-roof_b00",
+            "D_truck_f0048_traditional-tiled-roof_b00",
+            "D_truck_f0096_traditional-tiled-roof_b00",
+            "D_truck_f0144_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.335953001294817,
+            -1.5790566322335786,
+            0.5874644752478295
+          ],
+          "maxViewCenterDispersionBU": 0.2618,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-06",
+          "labelPrompt": "bamboo fence",
+          "views": 3,
+          "members": [
+            "A_push_f0048_bamboo-fence_b00",
+            "D_truck_f0096_bamboo-fence_b00",
+            "D_truck_f0144_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.0693159032435644,
+            0.9610310438133421,
+            0.10900269306841351
+          ],
+          "maxViewCenterDispersionBU": 0.3003,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-07",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "A_push_f0096_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.7705615043640135,
+            -0.3976704478263855,
+            0.3694515824317932
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-08",
+          "labelPrompt": "traditional tiled roof",
+          "views": 1,
+          "members": [
+            "A_push_f0096_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.7266020690648554,
+            -1.317491853313691,
+            0.5903074498352614
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-09",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "A_push_f0144_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.1951760053634644,
+            -1.231896996498108,
+            0.39557018876075745
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-10",
+          "labelPrompt": "stone lantern",
+          "views": 1,
+          "members": [
+            "A_push_f0144_stone-lantern_b01"
+          ],
+          "medianXYZ_Bu": [
+            -1.1262745729742203,
+            1.9713830890502522,
+            -0.34843797670966165
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-11",
+          "labelPrompt": "traditional tiled roof",
+          "views": 1,
+          "members": [
+            "A_push_f0144_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -1.2071953910318287,
+            0.4911889813163064,
+            -0.42462610656564886
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-12",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0001_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            0.6564251411528814,
+            1.4805571786941043,
+            -0.25288584686460946
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-13",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0001_bamboo-fence_b01"
+          ],
+          "medianXYZ_Bu": [
+            -2.7648308277130127,
+            -1.5103951692581177,
+            0.5415399074554443
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-14",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0048_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.100597381591797,
+            -1.345470130443573,
+            0.3617580533027649
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        }
+      ],
+      "sam43Clusters": [
+        {
+          "clusterId": "candidate-00",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "A_push_f0001_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.5977480339060834,
+            1.2821178400044944,
+            -0.031670233173000044
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-01",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "A_push_f0001_bamboo-fence_b01"
+          ],
+          "medianXYZ_Bu": [
+            -2.499835741519928,
+            0.07381247878074645,
+            0.33696835935115815
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-02",
+          "labelPrompt": "small stone bridge",
+          "views": 8,
+          "members": [
+            "A_push_f0001_small-stone-bridge_b00",
+            "A_push_f0048_small-stone-bridge_b00",
+            "A_push_f0096_small-stone-bridge_b00",
+            "A_push_f0144_small-stone-bridge_b00",
+            "D_truck_f0001_small-stone-bridge_b00",
+            "D_truck_f0048_small-stone-bridge_b00",
+            "D_truck_f0096_small-stone-bridge_b00",
+            "D_truck_f0144_small-stone-bridge_b00"
+          ],
+          "medianXYZ_Bu": [
+            -1.8917463328102606,
+            -0.22975451219703155,
+            -0.5862585099496964
+          ],
+          "maxViewCenterDispersionBU": 0.0429,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-03",
+          "labelPrompt": "stone lantern",
+          "views": 8,
+          "members": [
+            "A_push_f0001_stone-lantern_b00",
+            "A_push_f0048_stone-lantern_b00",
+            "A_push_f0096_stone-lantern_b00",
+            "A_push_f0144_stone-lantern_b00",
+            "D_truck_f0001_stone-lantern_b00",
+            "D_truck_f0048_stone-lantern_b00",
+            "D_truck_f0096_stone-lantern_b00",
+            "D_truck_f0144_stone-lantern_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.2671771548549726,
+            0.8375802096943304,
+            -0.36620772089610004
+          ],
+          "maxViewCenterDispersionBU": 0.0584,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-04",
+          "labelPrompt": "stone lantern",
+          "views": 8,
+          "members": [
+            "A_push_f0001_stone-lantern_b01",
+            "A_push_f0048_stone-lantern_b01",
+            "A_push_f0096_stone-lantern_b01",
+            "A_push_f0144_stone-lantern_b02",
+            "D_truck_f0001_stone-lantern_b01",
+            "D_truck_f0048_stone-lantern_b01",
+            "D_truck_f0096_stone-lantern_b01",
+            "D_truck_f0144_stone-lantern_b01"
+          ],
+          "medianXYZ_Bu": [
+            -1.9726165636920574,
+            0.36862812865353,
+            -0.4314603650455566
+          ],
+          "maxViewCenterDispersionBU": 0.0012,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-05",
+          "labelPrompt": "traditional tiled roof",
+          "views": 7,
+          "members": [
+            "A_push_f0001_traditional-tiled-roof_b00",
+            "A_push_f0048_traditional-tiled-roof_b00",
+            "A_push_f0144_traditional-tiled-roof_b01",
+            "D_truck_f0001_traditional-tiled-roof_b00",
+            "D_truck_f0048_traditional-tiled-roof_b00",
+            "D_truck_f0096_traditional-tiled-roof_b00",
+            "D_truck_f0144_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.335953001294817,
+            -1.5790566322335786,
+            0.5874644752478295
+          ],
+          "maxViewCenterDispersionBU": 0.2618,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-06",
+          "labelPrompt": "bamboo fence",
+          "views": 3,
+          "members": [
+            "A_push_f0048_bamboo-fence_b00",
+            "D_truck_f0096_bamboo-fence_b00",
+            "D_truck_f0144_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.0693159032435644,
+            0.9610310438133421,
+            0.10900269306841351
+          ],
+          "maxViewCenterDispersionBU": 0.3003,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-07",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "A_push_f0096_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.7705615043640135,
+            -0.3976704478263855,
+            0.3694515824317932
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-08",
+          "labelPrompt": "traditional tiled roof",
+          "views": 1,
+          "members": [
+            "A_push_f0096_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.7266020690648554,
+            -1.317491853313691,
+            0.5903074498352614
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-09",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "A_push_f0144_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.1951760053634644,
+            -1.231896996498108,
+            0.39557018876075745
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-10",
+          "labelPrompt": "stone lantern",
+          "views": 1,
+          "members": [
+            "A_push_f0144_stone-lantern_b01"
+          ],
+          "medianXYZ_Bu": [
+            -1.1262745729742203,
+            1.9713830890502522,
+            -0.34843797670966165
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-11",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0001_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            0.6564251411528814,
+            1.4805571786941043,
+            -0.25288584686460946
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-12",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0001_bamboo-fence_b01"
+          ],
+          "medianXYZ_Bu": [
+            -2.7648308277130127,
+            -1.5103951692581177,
+            0.5415399074554443
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-13",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0048_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.100597381591797,
+            -1.345470130443573,
+            0.3617580533027649
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        }
+      ]
+    },
+    {
+      "depthBandBU": 0.8,
+      "sam44": {
+        "nClusters": 14,
+        "nMultiViewClusters": 6,
+        "byLabel": {
+          "bamboo fence": 6,
+          "small stone bridge": 1,
+          "stone lantern": 3,
+          "traditional tiled roof": 4
+        },
+        "bridgeViews": [
+          8
+        ],
+        "lanternViews": [
+          8,
+          8,
+          1
+        ],
+        "bridgeRegionCentersBU": [
+          [
+            -1.947466132507936,
+            -0.2121359705011978,
+            -0.5915881564607651
+          ]
+        ],
+        "lanternClusters": [
+          {
+            "id": "candidate-03",
+            "views": 8,
+            "members": [
+              "A_push_f0001_stone-lantern_b00",
+              "A_push_f0048_stone-lantern_b00",
+              "A_push_f0096_stone-lantern_b00",
+              "A_push_f0144_stone-lantern_b00",
+              "D_truck_f0001_stone-lantern_b00",
+              "D_truck_f0048_stone-lantern_b00",
+              "D_truck_f0096_stone-lantern_b00",
+              "D_truck_f0144_stone-lantern_b00"
+            ],
+            "centroidXYZ_Bu": [
+              -2.3064798116605143,
+              0.8616461972882881,
+              -0.37016884585164467
+            ]
+          },
+          {
+            "id": "candidate-04",
+            "views": 8,
+            "members": [
+              "A_push_f0001_stone-lantern_b01",
+              "A_push_f0048_stone-lantern_b01",
+              "A_push_f0096_stone-lantern_b01",
+              "A_push_f0144_stone-lantern_b02",
+              "D_truck_f0001_stone-lantern_b01",
+              "D_truck_f0048_stone-lantern_b01",
+              "D_truck_f0096_stone-lantern_b01",
+              "D_truck_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -2.018011719941023,
+              0.39092116108881936,
+              -0.4457880182949082
+            ]
+          },
+          {
+            "id": "candidate-09",
+            "views": 1,
+            "members": [
+              "A_push_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -1.1435122017872363,
+              1.9886975617038278,
+              -0.35652227793122293
+            ]
+          }
+        ]
+      },
+      "sam43Common": {
+        "nClusters": 13,
+        "nMultiViewClusters": 6,
+        "byLabel": {
+          "bamboo fence": 6,
+          "small stone bridge": 1,
+          "stone lantern": 3,
+          "traditional tiled roof": 3
+        },
+        "bridgeViews": [
+          8
+        ],
+        "lanternViews": [
+          8,
+          8,
+          1
+        ],
+        "bridgeRegionCentersBU": [
+          [
+            -1.947466132507936,
+            -0.2121359705011978,
+            -0.5915881564607651
+          ]
+        ],
+        "lanternClusters": [
+          {
+            "id": "candidate-03",
+            "views": 8,
+            "members": [
+              "A_push_f0001_stone-lantern_b00",
+              "A_push_f0048_stone-lantern_b00",
+              "A_push_f0096_stone-lantern_b00",
+              "A_push_f0144_stone-lantern_b00",
+              "D_truck_f0001_stone-lantern_b00",
+              "D_truck_f0048_stone-lantern_b00",
+              "D_truck_f0096_stone-lantern_b00",
+              "D_truck_f0144_stone-lantern_b00"
+            ],
+            "centroidXYZ_Bu": [
+              -2.3064798116605143,
+              0.8616461972882881,
+              -0.37016884585164467
+            ]
+          },
+          {
+            "id": "candidate-04",
+            "views": 8,
+            "members": [
+              "A_push_f0001_stone-lantern_b01",
+              "A_push_f0048_stone-lantern_b01",
+              "A_push_f0096_stone-lantern_b01",
+              "A_push_f0144_stone-lantern_b02",
+              "D_truck_f0001_stone-lantern_b01",
+              "D_truck_f0048_stone-lantern_b01",
+              "D_truck_f0096_stone-lantern_b01",
+              "D_truck_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -2.018011719941023,
+              0.39092116108881936,
+              -0.4457880182949082
+            ]
+          },
+          {
+            "id": "candidate-09",
+            "views": 1,
+            "members": [
+              "A_push_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -1.1435122017872363,
+              1.9886975617038278,
+              -0.35652227793122293
+            ]
+          }
+        ]
+      },
+      "grabcut43Baseline": {
+        "nClusters": 11,
+        "nMultiViewClusters": 8,
+        "byLabel": {
+          "bamboo fence": 3,
+          "small stone bridge": 1,
+          "stone lantern": 4,
+          "traditional tiled roof": 3
+        },
+        "bridgeViews": [
+          8
+        ],
+        "lanternViews": [
+          8,
+          6,
+          2,
+          1
+        ],
+        "bridgeRegionCentersBU": [
+          [
+            -1.9541159683130669,
+            -0.25808427092218805,
+            -0.6143132007692773
+          ]
+        ],
+        "lanternClusters": [
+          {
+            "id": "candidate-03",
+            "views": 6,
+            "members": [
+              "A_push_f0001_stone-lantern_b00",
+              "A_push_f0048_stone-lantern_b00",
+              "A_push_f0096_stone-lantern_b00",
+              "A_push_f0144_stone-lantern_b00",
+              "D_truck_f0048_stone-lantern_b00",
+              "D_truck_f0144_stone-lantern_b00"
+            ],
+            "centroidXYZ_Bu": [
+              -2.2785128849009686,
+              0.8445293708201033,
+              -0.4111213026070133
+            ]
+          },
+          {
+            "id": "candidate-04",
+            "views": 8,
+            "members": [
+              "A_push_f0001_stone-lantern_b01",
+              "A_push_f0048_stone-lantern_b01",
+              "A_push_f0096_stone-lantern_b01",
+              "A_push_f0144_stone-lantern_b02",
+              "D_truck_f0001_stone-lantern_b01",
+              "D_truck_f0048_stone-lantern_b01",
+              "D_truck_f0096_stone-lantern_b01",
+              "D_truck_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -2.018628297585157,
+              0.39458094315062253,
+              -0.4278424174461004
+            ]
+          },
+          {
+            "id": "candidate-08",
+            "views": 1,
+            "members": [
+              "A_push_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -1.139885186791062,
+              1.9888696598935056,
+              -0.34138747110023154
+            ]
+          },
+          {
+            "id": "candidate-10",
+            "views": 2,
+            "members": [
+              "D_truck_f0001_stone-lantern_b00",
+              "D_truck_f0096_stone-lantern_b00"
+            ],
+            "centroidXYZ_Bu": [
+              -2.3678330588897634,
+              0.8759180660904393,
+              -0.3180796000278883
+            ]
+          }
+        ]
+      },
+      "pairAgreementForSame43Observations": {
+        "sameGroupByBoth": 91,
+        "samTogetherGrabApart": 15,
+        "grabTogetherSamApart": 9,
+        "separateByBoth": 788,
+        "pairwiseF1VsR2d": 0.8835
+      },
+      "sam44Clusters": [
+        {
+          "clusterId": "candidate-00",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "A_push_f0001_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.6247565961996693,
+            1.2458526568486514,
+            -0.032759912673090266
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-01",
+          "labelPrompt": "bamboo fence",
+          "views": 4,
+          "members": [
+            "A_push_f0001_bamboo-fence_b01",
+            "A_push_f0048_bamboo-fence_b00",
+            "D_truck_f0096_bamboo-fence_b00",
+            "D_truck_f0144_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -1.8073393859893025,
+            2.028579973649222,
+            0.030273062528705964
+          ],
+          "maxViewCenterDispersionBU": 0.2411,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-02",
+          "labelPrompt": "small stone bridge",
+          "views": 8,
+          "members": [
+            "A_push_f0001_small-stone-bridge_b00",
+            "A_push_f0048_small-stone-bridge_b00",
+            "A_push_f0096_small-stone-bridge_b00",
+            "A_push_f0144_small-stone-bridge_b00",
+            "D_truck_f0001_small-stone-bridge_b00",
+            "D_truck_f0048_small-stone-bridge_b00",
+            "D_truck_f0096_small-stone-bridge_b00",
+            "D_truck_f0144_small-stone-bridge_b00"
+          ],
+          "medianXYZ_Bu": [
+            -1.947466132507936,
+            -0.2121359705011978,
+            -0.5915881564607651
+          ],
+          "maxViewCenterDispersionBU": 0.0504,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-03",
+          "labelPrompt": "stone lantern",
+          "views": 8,
+          "members": [
+            "A_push_f0001_stone-lantern_b00",
+            "A_push_f0048_stone-lantern_b00",
+            "A_push_f0096_stone-lantern_b00",
+            "A_push_f0144_stone-lantern_b00",
+            "D_truck_f0001_stone-lantern_b00",
+            "D_truck_f0048_stone-lantern_b00",
+            "D_truck_f0096_stone-lantern_b00",
+            "D_truck_f0144_stone-lantern_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.3064798116605143,
+            0.8616461972882881,
+            -0.37016884585164467
+          ],
+          "maxViewCenterDispersionBU": 0.0652,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-04",
+          "labelPrompt": "stone lantern",
+          "views": 8,
+          "members": [
+            "A_push_f0001_stone-lantern_b01",
+            "A_push_f0048_stone-lantern_b01",
+            "A_push_f0096_stone-lantern_b01",
+            "A_push_f0144_stone-lantern_b02",
+            "D_truck_f0001_stone-lantern_b01",
+            "D_truck_f0048_stone-lantern_b01",
+            "D_truck_f0096_stone-lantern_b01",
+            "D_truck_f0144_stone-lantern_b01"
+          ],
+          "medianXYZ_Bu": [
+            -2.018011719941023,
+            0.39092116108881936,
+            -0.4457880182949082
+          ],
+          "maxViewCenterDispersionBU": 0.0188,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-05",
+          "labelPrompt": "traditional tiled roof",
+          "views": 6,
+          "members": [
+            "A_push_f0001_traditional-tiled-roof_b00",
+            "A_push_f0048_traditional-tiled-roof_b00",
+            "D_truck_f0001_traditional-tiled-roof_b00",
+            "D_truck_f0048_traditional-tiled-roof_b00",
+            "D_truck_f0096_traditional-tiled-roof_b00",
+            "D_truck_f0144_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.4568476074679317,
+            -1.5407020638459268,
+            0.5889993855433379
+          ],
+          "maxViewCenterDispersionBU": 0.1877,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-06",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "A_push_f0096_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -1.9738591670989991,
+            1.0272012257575989,
+            0.07124792873859405
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-07",
+          "labelPrompt": "traditional tiled roof",
+          "views": 1,
+          "members": [
+            "A_push_f0096_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.8117982632127303,
+            -1.2896957238686495,
+            0.5864595925371194
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-08",
+          "labelPrompt": "bamboo fence",
+          "views": 2,
+          "members": [
+            "A_push_f0144_bamboo-fence_b00",
+            "D_truck_f0048_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.1543818185294885,
+            0.7384773639665134,
+            0.14207195296235708
+          ],
+          "maxViewCenterDispersionBU": 0.0586,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-09",
+          "labelPrompt": "stone lantern",
+          "views": 1,
+          "members": [
+            "A_push_f0144_stone-lantern_b01"
+          ],
+          "medianXYZ_Bu": [
+            -1.1435122017872363,
+            1.9886975617038278,
+            -0.35652227793122293
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-10",
+          "labelPrompt": "traditional tiled roof",
+          "views": 1,
+          "members": [
+            "A_push_f0144_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -1.7934330035791253,
+            0.043980226372227524,
+            -0.18198935010216452
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-11",
+          "labelPrompt": "traditional tiled roof",
+          "views": 1,
+          "members": [
+            "A_push_f0144_traditional-tiled-roof_b01"
+          ],
+          "medianXYZ_Bu": [
+            -3.125379618476419,
+            -0.8149824801613302,
+            0.5186159898253048
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-12",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0001_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            0.5164508495216418,
+            1.580052502227552,
+            -0.2788371467831159
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-13",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0001_bamboo-fence_b01"
+          ],
+          "medianXYZ_Bu": [
+            -2.823047399520874,
+            -0.8888549208641052,
+            0.4536091387271881
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        }
+      ],
+      "sam43Clusters": [
+        {
+          "clusterId": "candidate-00",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "A_push_f0001_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.6247565961996693,
+            1.2458526568486514,
+            -0.032759912673090266
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-01",
+          "labelPrompt": "bamboo fence",
+          "views": 4,
+          "members": [
+            "A_push_f0001_bamboo-fence_b01",
+            "A_push_f0048_bamboo-fence_b00",
+            "D_truck_f0096_bamboo-fence_b00",
+            "D_truck_f0144_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -1.8073393859893025,
+            2.028579973649222,
+            0.030273062528705964
+          ],
+          "maxViewCenterDispersionBU": 0.2411,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-02",
+          "labelPrompt": "small stone bridge",
+          "views": 8,
+          "members": [
+            "A_push_f0001_small-stone-bridge_b00",
+            "A_push_f0048_small-stone-bridge_b00",
+            "A_push_f0096_small-stone-bridge_b00",
+            "A_push_f0144_small-stone-bridge_b00",
+            "D_truck_f0001_small-stone-bridge_b00",
+            "D_truck_f0048_small-stone-bridge_b00",
+            "D_truck_f0096_small-stone-bridge_b00",
+            "D_truck_f0144_small-stone-bridge_b00"
+          ],
+          "medianXYZ_Bu": [
+            -1.947466132507936,
+            -0.2121359705011978,
+            -0.5915881564607651
+          ],
+          "maxViewCenterDispersionBU": 0.0504,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-03",
+          "labelPrompt": "stone lantern",
+          "views": 8,
+          "members": [
+            "A_push_f0001_stone-lantern_b00",
+            "A_push_f0048_stone-lantern_b00",
+            "A_push_f0096_stone-lantern_b00",
+            "A_push_f0144_stone-lantern_b00",
+            "D_truck_f0001_stone-lantern_b00",
+            "D_truck_f0048_stone-lantern_b00",
+            "D_truck_f0096_stone-lantern_b00",
+            "D_truck_f0144_stone-lantern_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.3064798116605143,
+            0.8616461972882881,
+            -0.37016884585164467
+          ],
+          "maxViewCenterDispersionBU": 0.0652,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-04",
+          "labelPrompt": "stone lantern",
+          "views": 8,
+          "members": [
+            "A_push_f0001_stone-lantern_b01",
+            "A_push_f0048_stone-lantern_b01",
+            "A_push_f0096_stone-lantern_b01",
+            "A_push_f0144_stone-lantern_b02",
+            "D_truck_f0001_stone-lantern_b01",
+            "D_truck_f0048_stone-lantern_b01",
+            "D_truck_f0096_stone-lantern_b01",
+            "D_truck_f0144_stone-lantern_b01"
+          ],
+          "medianXYZ_Bu": [
+            -2.018011719941023,
+            0.39092116108881936,
+            -0.4457880182949082
+          ],
+          "maxViewCenterDispersionBU": 0.0188,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-05",
+          "labelPrompt": "traditional tiled roof",
+          "views": 6,
+          "members": [
+            "A_push_f0001_traditional-tiled-roof_b00",
+            "A_push_f0048_traditional-tiled-roof_b00",
+            "D_truck_f0001_traditional-tiled-roof_b00",
+            "D_truck_f0048_traditional-tiled-roof_b00",
+            "D_truck_f0096_traditional-tiled-roof_b00",
+            "D_truck_f0144_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.4568476074679317,
+            -1.5407020638459268,
+            0.5889993855433379
+          ],
+          "maxViewCenterDispersionBU": 0.1877,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-06",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "A_push_f0096_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -1.9738591670989991,
+            1.0272012257575989,
+            0.07124792873859405
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-07",
+          "labelPrompt": "traditional tiled roof",
+          "views": 1,
+          "members": [
+            "A_push_f0096_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.8117982632127303,
+            -1.2896957238686495,
+            0.5864595925371194
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-08",
+          "labelPrompt": "bamboo fence",
+          "views": 2,
+          "members": [
+            "A_push_f0144_bamboo-fence_b00",
+            "D_truck_f0048_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.1543818185294885,
+            0.7384773639665134,
+            0.14207195296235708
+          ],
+          "maxViewCenterDispersionBU": 0.0586,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-09",
+          "labelPrompt": "stone lantern",
+          "views": 1,
+          "members": [
+            "A_push_f0144_stone-lantern_b01"
+          ],
+          "medianXYZ_Bu": [
+            -1.1435122017872363,
+            1.9886975617038278,
+            -0.35652227793122293
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-10",
+          "labelPrompt": "traditional tiled roof",
+          "views": 1,
+          "members": [
+            "A_push_f0144_traditional-tiled-roof_b01"
+          ],
+          "medianXYZ_Bu": [
+            -3.125379618476419,
+            -0.8149824801613302,
+            0.5186159898253048
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-11",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0001_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            0.5164508495216418,
+            1.580052502227552,
+            -0.2788371467831159
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-12",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0001_bamboo-fence_b01"
+          ],
+          "medianXYZ_Bu": [
+            -2.823047399520874,
+            -0.8888549208641052,
+            0.4536091387271881
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        }
+      ]
+    },
+    {
+      "depthBandBU": 1.6,
+      "sam44": {
+        "nClusters": 12,
+        "nMultiViewClusters": 6,
+        "byLabel": {
+          "bamboo fence": 4,
+          "small stone bridge": 1,
+          "stone lantern": 3,
+          "traditional tiled roof": 4
+        },
+        "bridgeViews": [
+          8
+        ],
+        "lanternViews": [
+          8,
+          8,
+          1
+        ],
+        "bridgeRegionCentersBU": [
+          [
+            -1.947469185306257,
+            -0.21190335783056402,
+            -0.59167794369304
+          ]
+        ],
+        "lanternClusters": [
+          {
+            "id": "candidate-03",
+            "views": 8,
+            "members": [
+              "A_push_f0001_stone-lantern_b00",
+              "A_push_f0048_stone-lantern_b00",
+              "A_push_f0096_stone-lantern_b00",
+              "A_push_f0144_stone-lantern_b00",
+              "D_truck_f0001_stone-lantern_b00",
+              "D_truck_f0048_stone-lantern_b00",
+              "D_truck_f0096_stone-lantern_b00",
+              "D_truck_f0144_stone-lantern_b00"
+            ],
+            "centroidXYZ_Bu": [
+              -2.3064798116605143,
+              0.8616461972882881,
+              -0.37016884585164467
+            ]
+          },
+          {
+            "id": "candidate-04",
+            "views": 8,
+            "members": [
+              "A_push_f0001_stone-lantern_b01",
+              "A_push_f0048_stone-lantern_b01",
+              "A_push_f0096_stone-lantern_b01",
+              "A_push_f0144_stone-lantern_b02",
+              "D_truck_f0001_stone-lantern_b01",
+              "D_truck_f0048_stone-lantern_b01",
+              "D_truck_f0096_stone-lantern_b01",
+              "D_truck_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -2.018011719941023,
+              0.39092116108881936,
+              -0.4457880182949082
+            ]
+          },
+          {
+            "id": "candidate-07",
+            "views": 1,
+            "members": [
+              "A_push_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -1.1435122017872363,
+              1.9886975617038278,
+              -0.35652227793122293
+            ]
+          }
+        ]
+      },
+      "sam43Common": {
+        "nClusters": 11,
+        "nMultiViewClusters": 6,
+        "byLabel": {
+          "bamboo fence": 4,
+          "small stone bridge": 1,
+          "stone lantern": 3,
+          "traditional tiled roof": 3
+        },
+        "bridgeViews": [
+          8
+        ],
+        "lanternViews": [
+          8,
+          8,
+          1
+        ],
+        "bridgeRegionCentersBU": [
+          [
+            -1.947469185306257,
+            -0.21190335783056402,
+            -0.59167794369304
+          ]
+        ],
+        "lanternClusters": [
+          {
+            "id": "candidate-03",
+            "views": 8,
+            "members": [
+              "A_push_f0001_stone-lantern_b00",
+              "A_push_f0048_stone-lantern_b00",
+              "A_push_f0096_stone-lantern_b00",
+              "A_push_f0144_stone-lantern_b00",
+              "D_truck_f0001_stone-lantern_b00",
+              "D_truck_f0048_stone-lantern_b00",
+              "D_truck_f0096_stone-lantern_b00",
+              "D_truck_f0144_stone-lantern_b00"
+            ],
+            "centroidXYZ_Bu": [
+              -2.3064798116605143,
+              0.8616461972882881,
+              -0.37016884585164467
+            ]
+          },
+          {
+            "id": "candidate-04",
+            "views": 8,
+            "members": [
+              "A_push_f0001_stone-lantern_b01",
+              "A_push_f0048_stone-lantern_b01",
+              "A_push_f0096_stone-lantern_b01",
+              "A_push_f0144_stone-lantern_b02",
+              "D_truck_f0001_stone-lantern_b01",
+              "D_truck_f0048_stone-lantern_b01",
+              "D_truck_f0096_stone-lantern_b01",
+              "D_truck_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -2.018011719941023,
+              0.39092116108881936,
+              -0.4457880182949082
+            ]
+          },
+          {
+            "id": "candidate-07",
+            "views": 1,
+            "members": [
+              "A_push_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -1.1435122017872363,
+              1.9886975617038278,
+              -0.35652227793122293
+            ]
+          }
+        ]
+      },
+      "grabcut43Baseline": {
+        "nClusters": 10,
+        "nMultiViewClusters": 7,
+        "byLabel": {
+          "bamboo fence": 2,
+          "small stone bridge": 1,
+          "stone lantern": 4,
+          "traditional tiled roof": 3
+        },
+        "bridgeViews": [
+          8
+        ],
+        "lanternViews": [
+          8,
+          6,
+          2,
+          1
+        ],
+        "bridgeRegionCentersBU": [
+          [
+            -1.9543459106413783,
+            -0.25780916593185743,
+            -0.6143481037531431
+          ]
+        ],
+        "lanternClusters": [
+          {
+            "id": "candidate-03",
+            "views": 6,
+            "members": [
+              "A_push_f0001_stone-lantern_b00",
+              "A_push_f0048_stone-lantern_b00",
+              "A_push_f0096_stone-lantern_b00",
+              "A_push_f0144_stone-lantern_b00",
+              "D_truck_f0048_stone-lantern_b00",
+              "D_truck_f0144_stone-lantern_b00"
+            ],
+            "centroidXYZ_Bu": [
+              -2.2785128849009686,
+              0.8445293708201033,
+              -0.4111213026070133
+            ]
+          },
+          {
+            "id": "candidate-04",
+            "views": 8,
+            "members": [
+              "A_push_f0001_stone-lantern_b01",
+              "A_push_f0048_stone-lantern_b01",
+              "A_push_f0096_stone-lantern_b01",
+              "A_push_f0144_stone-lantern_b02",
+              "D_truck_f0001_stone-lantern_b01",
+              "D_truck_f0048_stone-lantern_b01",
+              "D_truck_f0096_stone-lantern_b01",
+              "D_truck_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -2.018628297585157,
+              0.39458094315062253,
+              -0.4278424174461004
+            ]
+          },
+          {
+            "id": "candidate-07",
+            "views": 1,
+            "members": [
+              "A_push_f0144_stone-lantern_b01"
+            ],
+            "centroidXYZ_Bu": [
+              -1.139885186791062,
+              1.9888696598935056,
+              -0.34138747110023154
+            ]
+          },
+          {
+            "id": "candidate-09",
+            "views": 2,
+            "members": [
+              "D_truck_f0001_stone-lantern_b00",
+              "D_truck_f0096_stone-lantern_b00"
+            ],
+            "centroidXYZ_Bu": [
+              -2.3678330588897634,
+              0.8759180660904393,
+              -0.3180796000278883
+            ]
+          }
+        ]
+      },
+      "pairAgreementForSame43Observations": {
+        "sameGroupByBoth": 96,
+        "samTogetherGrabApart": 15,
+        "grabTogetherSamApart": 20,
+        "separateByBoth": 772,
+        "pairwiseF1VsR2d": 0.8458
+      },
+      "sam44Clusters": [
+        {
+          "clusterId": "candidate-00",
+          "labelPrompt": "bamboo fence",
+          "views": 4,
+          "members": [
+            "A_push_f0001_bamboo-fence_b00",
+            "A_push_f0048_bamboo-fence_b00",
+            "A_push_f0096_bamboo-fence_b00",
+            "A_push_f0144_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.5919216700482144,
+            1.2696348901929082,
+            -0.06033829552655006
+          ],
+          "maxViewCenterDispersionBU": 0.052,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-01",
+          "labelPrompt": "bamboo fence",
+          "views": 4,
+          "members": [
+            "A_push_f0001_bamboo-fence_b01",
+            "D_truck_f0048_bamboo-fence_b00",
+            "D_truck_f0096_bamboo-fence_b00",
+            "D_truck_f0144_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.616558643094124,
+            1.2482246806928257,
+            -0.046397236407507716
+          ],
+          "maxViewCenterDispersionBU": 0.2722,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-02",
+          "labelPrompt": "small stone bridge",
+          "views": 8,
+          "members": [
+            "A_push_f0001_small-stone-bridge_b00",
+            "A_push_f0048_small-stone-bridge_b00",
+            "A_push_f0096_small-stone-bridge_b00",
+            "A_push_f0144_small-stone-bridge_b00",
+            "D_truck_f0001_small-stone-bridge_b00",
+            "D_truck_f0048_small-stone-bridge_b00",
+            "D_truck_f0096_small-stone-bridge_b00",
+            "D_truck_f0144_small-stone-bridge_b00"
+          ],
+          "medianXYZ_Bu": [
+            -1.947469185306257,
+            -0.21190335783056402,
+            -0.59167794369304
+          ],
+          "maxViewCenterDispersionBU": 0.0503,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-03",
+          "labelPrompt": "stone lantern",
+          "views": 8,
+          "members": [
+            "A_push_f0001_stone-lantern_b00",
+            "A_push_f0048_stone-lantern_b00",
+            "A_push_f0096_stone-lantern_b00",
+            "A_push_f0144_stone-lantern_b00",
+            "D_truck_f0001_stone-lantern_b00",
+            "D_truck_f0048_stone-lantern_b00",
+            "D_truck_f0096_stone-lantern_b00",
+            "D_truck_f0144_stone-lantern_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.3064798116605143,
+            0.8616461972882881,
+            -0.37016884585164467
+          ],
+          "maxViewCenterDispersionBU": 0.0652,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-04",
+          "labelPrompt": "stone lantern",
+          "views": 8,
+          "members": [
+            "A_push_f0001_stone-lantern_b01",
+            "A_push_f0048_stone-lantern_b01",
+            "A_push_f0096_stone-lantern_b01",
+            "A_push_f0144_stone-lantern_b02",
+            "D_truck_f0001_stone-lantern_b01",
+            "D_truck_f0048_stone-lantern_b01",
+            "D_truck_f0096_stone-lantern_b01",
+            "D_truck_f0144_stone-lantern_b01"
+          ],
+          "medianXYZ_Bu": [
+            -2.018011719941023,
+            0.39092116108881936,
+            -0.4457880182949082
+          ],
+          "maxViewCenterDispersionBU": 0.0188,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-05",
+          "labelPrompt": "traditional tiled roof",
+          "views": 6,
+          "members": [
+            "A_push_f0001_traditional-tiled-roof_b00",
+            "A_push_f0048_traditional-tiled-roof_b00",
+            "D_truck_f0001_traditional-tiled-roof_b00",
+            "D_truck_f0048_traditional-tiled-roof_b00",
+            "D_truck_f0096_traditional-tiled-roof_b00",
+            "D_truck_f0144_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.6617886681225267,
+            -1.459909430027063,
+            0.5891528527474652
+          ],
+          "maxViewCenterDispersionBU": 0.1512,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-06",
+          "labelPrompt": "traditional tiled roof",
+          "views": 1,
+          "members": [
+            "A_push_f0096_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -4.0727004640310716,
+            -1.2320184763701796,
+            0.5573286171731295
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-07",
+          "labelPrompt": "stone lantern",
+          "views": 1,
+          "members": [
+            "A_push_f0144_stone-lantern_b01"
+          ],
+          "medianXYZ_Bu": [
+            -1.1435122017872363,
+            1.9886975617038278,
+            -0.35652227793122293
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-08",
+          "labelPrompt": "traditional tiled roof",
+          "views": 1,
+          "members": [
+            "A_push_f0144_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -1.7467613628364922,
+            1.9698916273063354,
+            0.10591009522185606
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-09",
+          "labelPrompt": "traditional tiled roof",
+          "views": 1,
+          "members": [
+            "A_push_f0144_traditional-tiled-roof_b01"
+          ],
+          "medianXYZ_Bu": [
+            -2.3256249780413625,
+            1.5338280243949252,
+            -0.004501112181162957
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-10",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0001_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            0.18931641372581642,
+            1.5679630800600974,
+            -0.24826906405148969
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-11",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0001_bamboo-fence_b01"
+          ],
+          "medianXYZ_Bu": [
+            -1.822544482931759,
+            2.0046608421600856,
+            0.11133892295467902
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        }
+      ],
+      "sam43Clusters": [
+        {
+          "clusterId": "candidate-00",
+          "labelPrompt": "bamboo fence",
+          "views": 4,
+          "members": [
+            "A_push_f0001_bamboo-fence_b00",
+            "A_push_f0048_bamboo-fence_b00",
+            "A_push_f0096_bamboo-fence_b00",
+            "A_push_f0144_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.5919216700482144,
+            1.2696348901929082,
+            -0.06033829552655006
+          ],
+          "maxViewCenterDispersionBU": 0.052,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-01",
+          "labelPrompt": "bamboo fence",
+          "views": 4,
+          "members": [
+            "A_push_f0001_bamboo-fence_b01",
+            "D_truck_f0048_bamboo-fence_b00",
+            "D_truck_f0096_bamboo-fence_b00",
+            "D_truck_f0144_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.616558643094124,
+            1.2482246806928257,
+            -0.046397236407507716
+          ],
+          "maxViewCenterDispersionBU": 0.2722,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-02",
+          "labelPrompt": "small stone bridge",
+          "views": 8,
+          "members": [
+            "A_push_f0001_small-stone-bridge_b00",
+            "A_push_f0048_small-stone-bridge_b00",
+            "A_push_f0096_small-stone-bridge_b00",
+            "A_push_f0144_small-stone-bridge_b00",
+            "D_truck_f0001_small-stone-bridge_b00",
+            "D_truck_f0048_small-stone-bridge_b00",
+            "D_truck_f0096_small-stone-bridge_b00",
+            "D_truck_f0144_small-stone-bridge_b00"
+          ],
+          "medianXYZ_Bu": [
+            -1.947469185306257,
+            -0.21190335783056402,
+            -0.59167794369304
+          ],
+          "maxViewCenterDispersionBU": 0.0503,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-03",
+          "labelPrompt": "stone lantern",
+          "views": 8,
+          "members": [
+            "A_push_f0001_stone-lantern_b00",
+            "A_push_f0048_stone-lantern_b00",
+            "A_push_f0096_stone-lantern_b00",
+            "A_push_f0144_stone-lantern_b00",
+            "D_truck_f0001_stone-lantern_b00",
+            "D_truck_f0048_stone-lantern_b00",
+            "D_truck_f0096_stone-lantern_b00",
+            "D_truck_f0144_stone-lantern_b00"
+          ],
+          "medianXYZ_Bu": [
+            -2.3064798116605143,
+            0.8616461972882881,
+            -0.37016884585164467
+          ],
+          "maxViewCenterDispersionBU": 0.0652,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-04",
+          "labelPrompt": "stone lantern",
+          "views": 8,
+          "members": [
+            "A_push_f0001_stone-lantern_b01",
+            "A_push_f0048_stone-lantern_b01",
+            "A_push_f0096_stone-lantern_b01",
+            "A_push_f0144_stone-lantern_b02",
+            "D_truck_f0001_stone-lantern_b01",
+            "D_truck_f0048_stone-lantern_b01",
+            "D_truck_f0096_stone-lantern_b01",
+            "D_truck_f0144_stone-lantern_b01"
+          ],
+          "medianXYZ_Bu": [
+            -2.018011719941023,
+            0.39092116108881936,
+            -0.4457880182949082
+          ],
+          "maxViewCenterDispersionBU": 0.0188,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-05",
+          "labelPrompt": "traditional tiled roof",
+          "views": 6,
+          "members": [
+            "A_push_f0001_traditional-tiled-roof_b00",
+            "A_push_f0048_traditional-tiled-roof_b00",
+            "D_truck_f0001_traditional-tiled-roof_b00",
+            "D_truck_f0048_traditional-tiled-roof_b00",
+            "D_truck_f0096_traditional-tiled-roof_b00",
+            "D_truck_f0144_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -3.6617886681225267,
+            -1.459909430027063,
+            0.5891528527474652
+          ],
+          "maxViewCenterDispersionBU": 0.1512,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-06",
+          "labelPrompt": "traditional tiled roof",
+          "views": 1,
+          "members": [
+            "A_push_f0096_traditional-tiled-roof_b00"
+          ],
+          "medianXYZ_Bu": [
+            -4.0727004640310716,
+            -1.2320184763701796,
+            0.5573286171731295
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-07",
+          "labelPrompt": "stone lantern",
+          "views": 1,
+          "members": [
+            "A_push_f0144_stone-lantern_b01"
+          ],
+          "medianXYZ_Bu": [
+            -1.1435122017872363,
+            1.9886975617038278,
+            -0.35652227793122293
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-08",
+          "labelPrompt": "traditional tiled roof",
+          "views": 1,
+          "members": [
+            "A_push_f0144_traditional-tiled-roof_b01"
+          ],
+          "medianXYZ_Bu": [
+            -2.3256249780413625,
+            1.5338280243949252,
+            -0.004501112181162957
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-09",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0001_bamboo-fence_b00"
+          ],
+          "medianXYZ_Bu": [
+            0.18931641372581642,
+            1.5679630800600974,
+            -0.24826906405148969
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        },
+        {
+          "clusterId": "candidate-10",
+          "labelPrompt": "bamboo fence",
+          "views": 1,
+          "members": [
+            "D_truck_f0001_bamboo-fence_b01"
+          ],
+          "medianXYZ_Bu": [
+            -1.822544482931759,
+            2.0046608421600856,
+            0.11133892295467902
+          ],
+          "maxViewCenterDispersionBU": 0.0,
+          "objectPhysicalDimensionsVerified": false,
+          "collider": null
+        }
+      ]
+    }
+  ],
+  "groupingSeconds": 0.497,
+  "safeForNavigation": false,
+  "collidersCertified": 0,
+  "actualSemanticObjectAccuracyVerified": false,
+  "sam2CandidatesNotProductionObjects": true
+}

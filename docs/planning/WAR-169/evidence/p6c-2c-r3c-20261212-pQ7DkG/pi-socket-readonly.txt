@@ -1,0 +1,5 @@
+Triggers=strata-caller.service
+LoadState=loaded
+ActiveState=active
+SubState=running
+NeedDaemonReload=no

@@ -1,0 +1,46 @@
+{
+  "status": "BLENDER_NATIVE_RENDER_ALPHA_COMPARED_TO_FROZEN_YOLO_MASK",
+  "blenders_exported_camera": "S9 DA3 self camera (estimated, NOT GT)",
+  "source_size": [
+    1024,
+    576
+  ],
+  "results": {
+    "S9_original_proxy": {
+      "blender_render_native_iou": 0.8307650506540387,
+      "target_pixels": 47221,
+      "predicted_pixels": 47111,
+      "pred_inside_table_mask_px": 4395,
+      "mask_rgb_source": "S7 frozen YOLO11m near-left chair_01; not manual GT"
+    },
+    "slats": {
+      "blender_render_native_iou": 0.8649533837003697,
+      "target_pixels": 47221,
+      "predicted_pixels": 45594,
+      "pred_inside_table_mask_px": 1055,
+      "mask_rgb_source": "S7 frozen YOLO11m near-left chair_01; not manual GT"
+    },
+    "panel": {
+      "blender_render_native_iou": 0.8434421497607032,
+      "target_pixels": 47221,
+      "predicted_pixels": 51770,
+      "pred_inside_table_mask_px": 15551,
+      "mask_rgb_source": "S7 frozen YOLO11m near-left chair_01; not manual GT"
+    },
+    "low": {
+      "blender_render_native_iou": 0.8245482076760159,
+      "target_pixels": 47221,
+      "predicted_pixels": 44957,
+      "pred_inside_table_mask_px": 2269,
+      "mask_rgb_source": "S7 frozen YOLO11m near-left chair_01; not manual GT"
+    }
+  },
+  "best_shape": "slats",
+  "render_alpha_threshold": 127,
+  "limitations": [
+    "Same frozen YOLO mask used for selecting candidate and for final metric; no held-out real GT",
+    "Blender Cycles CPU emission alpha is an actual 3D mesh silhouette, not convex hull proxy",
+    "No independent photographic K or 3D truth; score does not prove metric dimensions",
+    "Camera center mismatch below ~1pixel by Blender audit; real image is Qwen generated"
+  ]
+}

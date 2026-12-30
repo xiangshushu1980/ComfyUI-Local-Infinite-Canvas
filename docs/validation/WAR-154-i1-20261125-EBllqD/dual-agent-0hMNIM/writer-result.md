@@ -1,0 +1,1 @@
+The command is still running; it produced no output during the initial 30-second wait. I can’t report its final outcome yet.

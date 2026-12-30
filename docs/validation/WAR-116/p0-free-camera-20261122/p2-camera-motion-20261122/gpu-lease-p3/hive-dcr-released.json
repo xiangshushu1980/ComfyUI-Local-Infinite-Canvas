@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-22T13:02:49.862749+00:00",
+  "leaseAbsentAfterRelease": true,
+  "lease_id": "27058b81-451f-45ea-9e27-f85eb8e2506b",
+  "owner": "canvas-lab-chatgpt-dcr-WAR-116-P3-SHIFTAIM",
+  "queue": {
+    "pending": 0,
+    "running": 0
+  },
+  "releaseOutput": "租约 27058b81-451f-45ea-9e27-f85eb8e2506b 已释放（2026-11-22T13:02:49.778708467Z）\n"
+}

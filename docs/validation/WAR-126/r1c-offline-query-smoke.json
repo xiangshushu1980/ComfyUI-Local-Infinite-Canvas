@@ -1,0 +1,51 @@
+{
+  "sceneId": "Studio11",
+  "source": "candidate scene map, no live Blender Agent integration",
+  "queries": [
+    {
+      "query": "查找全部椅子",
+      "result": {
+        "status": "CANDIDATES_NOT_VERIFIED",
+        "count": 3,
+        "ids": [
+          "candidate-chair-01",
+          "candidate-chair-02",
+          "candidate-chair-03"
+        ]
+      }
+    },
+    {
+      "query": "查找餐桌旁距离最近的椅子",
+      "result": {
+        "status": "TENTATIVE_RANKING_REQUIRES_REVIEW",
+        "anchorId": "candidate-dining-table-01",
+        "candidates": [
+          {
+            "id": "candidate-chair-02",
+            "centerXYDistanceM": 0.572,
+            "positionConfidence": "multiview-position-candidate",
+            "allMasksTouchImageEdge": false,
+            "occlusionUnknown": true,
+            "safeForNavigation": false
+          },
+          {
+            "id": "candidate-chair-03",
+            "centerXYDistanceM": 0.786,
+            "positionConfidence": "multiview-position-candidate",
+            "allMasksTouchImageEdge": false,
+            "occlusionUnknown": true,
+            "safeForNavigation": false
+          },
+          {
+            "id": "candidate-chair-01",
+            "centerXYDistanceM": 0.913,
+            "positionConfidence": "insufficient-evidence",
+            "allMasksTouchImageEdge": false,
+            "occlusionUnknown": true,
+            "safeForNavigation": false
+          }
+        ]
+      }
+    }
+  ]
+}

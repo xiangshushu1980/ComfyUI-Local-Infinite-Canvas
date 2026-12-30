@@ -1,0 +1,335 @@
+{
+  "prompt": [
+    5,
+    "25f522e0-953f-4b2a-a889-9fd427c1d56f",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "type": "minimax",
+          "device": "default"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "5": {
+        "class_type": "MiniMaxH3ReferenceToVideo",
+        "inputs": {
+          "clip": [
+            "2",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "audio_vae": [
+            "4",
+            0
+          ],
+          "prompt": "subject_definitions:\n<Subject 1> the woman in <Picture 1>, 1.62 meters tall, wearing green, leads in front farther from the following camera.\n<Subject 2> the man in <Picture 2>, 1.76 meters tall, wearing navy blue, follows behind Subject 1 closer to the camera.\n<Picture 3> is the EXISTING Japanese courtyard, the authoritative garden reference. Its physical visual composition must not change.\n<Video 1> shows two full-height abstract grey standing human pawns moving through the ACTUAL courtyard, not actors' final appearances. Each pawn's exact floor-to-head-top visible height, scale against nearby garden features, foot anchor, location, orientation, movement route, separation and camera trajectory are the intended spatial reference. The small round face cue indicates forward orientation, not a costume, head accessory, or third character.\n\nsummary:\nONE continuous 5.875-second photorealistic rear tracking shot: the shorter woman in green remains in front and the taller man in navy follows, walking continuously along the original stone path in the garden. Respect the moving pawn positions and their visual heights relative to fixed garden features throughout the entire shot; do not swap leading/following roles.\n\nreference_guidance:\nUse Pictures 1 and 2 for REALISTIC complete human appearance only. Replace each grey pawn in Video 1 by exactly one correctly sized realistic human aligned with that pawn's ground contact and full standing-height envelope. Preserve projected relative person height and garden proportions as much as possible; do not copy the grey silhouette, cone shapes, spherical facial cue or any marker. Use Video 1 as weak movement, heading, camera and scale guidance rather than as a literal animation pose. Generate natural, loose alternating footsteps and arm swing from H3; their movement continues through the FINAL frame, not a freeze or idle motion. Subjects follow the pawn tracks, maintain woman-leading man-following distance and never cross or teleport. Match the real existing scene geometry from the source courtyard reference and video: do NOT create a door, gate frame, doorway, new building, new passage or added architectural structure. Do not alter existing garden path, bridge, bamboo fence, pink flowers or vegetation arrangement. Do not invent a new shot or camera move. No cut or additional people.\n\ndetailed_description:\n[Shot 1] An uninterrupted rear follow shot in the familiar Japanese garden, the woman in green walking first and the man in navy walking second. Both progress naturally and continuously following the prescribed proxies' actual spatial positions, scale and orientation. Existing stepping-stone path, curved bridge, bamboo fencing and garden plants are stable throughout. The rear camera gently follows the subjects. No additional architecture, no text, no dialogue.\n\noverall_soundscape:\nSoft ambient garden sounds and light footsteps.\n\nnon_diegetic_music:\nN/A",
+          "width": 1024,
+          "height": 576,
+          "length": 141,
+          "ref_image_size": "match",
+          "ref_images.ref_image_0": [
+            "16",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "17",
+            0
+          ],
+          "ref_images.ref_image_2": [
+            "18",
+            0
+          ],
+          "ref_videos.ref_video_0": [
+            "20",
+            0
+          ]
+        }
+      },
+      "6": {
+        "class_type": "LoraLoaderModelOnly",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "lora_name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+          "strength_model": 1.0
+        }
+      },
+      "7": {
+        "class_type": "BasicGuider",
+        "inputs": {
+          "model": [
+            "6",
+            0
+          ],
+          "conditioning": [
+            "5",
+            0
+          ]
+        }
+      },
+      "8": {
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 34001
+        }
+      },
+      "9": {
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "res_multistep"
+        }
+      },
+      "10": {
+        "class_type": "BasicScheduler",
+        "inputs": {
+          "model": [
+            "6",
+            0
+          ],
+          "scheduler": "simple",
+          "steps": 8,
+          "denoise": 1.0
+        }
+      },
+      "11": {
+        "class_type": "SamplerCustomAdvanced",
+        "inputs": {
+          "noise": [
+            "8",
+            0
+          ],
+          "guider": [
+            "7",
+            0
+          ],
+          "sampler": [
+            "9",
+            0
+          ],
+          "sigmas": [
+            "10",
+            0
+          ],
+          "latent_image": [
+            "5",
+            1
+          ]
+        }
+      },
+      "12": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "11",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "13": {
+        "class_type": "VAEDecodeAudio",
+        "inputs": {
+          "samples": [
+            "11",
+            0
+          ],
+          "vae": [
+            "4",
+            0
+          ]
+        }
+      },
+      "14": {
+        "class_type": "CreateVideo",
+        "inputs": {
+          "images": [
+            "12",
+            0
+          ],
+          "audio": [
+            "13",
+            0
+          ],
+          "fps": 24.0
+        }
+      },
+      "15": {
+        "class_type": "SaveVideo",
+        "inputs": {
+          "video": [
+            "14",
+            0
+          ],
+          "filename_prefix": "WAR-105/S6-C4/C4_scaled_person_proxy_1p62_1p76_seed34001",
+          "format": "auto"
+        }
+      },
+      "16": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "WAR105_S6_20261121_picture1_woman_lead.png"
+        }
+      },
+      "17": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "WAR105_S6_20261121_picture2_man_follow.png"
+        }
+      },
+      "18": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "WAR105_S6_20261121_picture3_courtyard_cleanplate.png"
+        }
+      },
+      "19": {
+        "class_type": "LoadVideo",
+        "inputs": {
+          "file": "WAR105_S6_C4_video1_scaled_person_proxy_141f_24fps.mp4"
+        }
+      },
+      "20": {
+        "class_type": "GetVideoComponents",
+        "inputs": {
+          "video": [
+            "19",
+            0
+          ]
+        }
+      }
+    },
+    {
+      "client_id": "a72be20b-acb6-42fc-8428-40ce6ab72c4c",
+      "create_time": 1795258041109
+    },
+    [
+      "15"
+    ]
+  ],
+  "outputs": {
+    "19": {
+      "images": [
+        {
+          "filename": "WAR105_S6_C4_video1_scaled_person_proxy_141f_24fps.mp4",
+          "subfolder": "",
+          "type": "input",
+          "metadata": {
+            "kind": "video",
+            "width": 960,
+            "height": 540,
+            "duration": 5.875,
+            "fps": 24.0,
+            "frame_count": 141
+          },
+          "id": "e4dde7c5-d01d-495b-8b4c-0c264d505a3b"
+        }
+      ],
+      "animated": [
+        true
+      ]
+    },
+    "15": {
+      "images": [
+        {
+          "filename": "C4_scaled_person_proxy_1p62_1p76_seed34001_00001_.mp4",
+          "subfolder": "WAR-105/S6-C4",
+          "type": "output",
+          "metadata": {
+            "kind": "video",
+            "width": 1024,
+            "height": 576,
+            "duration": 5.875,
+            "fps": 24.0,
+            "frame_count": 141
+          },
+          "id": "f5d6268f-eabc-4521-a686-7994f2767555"
+        }
+      ],
+      "animated": [
+        true
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "25f522e0-953f-4b2a-a889-9fd427c1d56f",
+          "timestamp": 1795258041561
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6",
+            "8",
+            "9",
+            "10",
+            "16",
+            "17",
+            "18"
+          ],
+          "prompt_id": "25f522e0-953f-4b2a-a889-9fd427c1d56f",
+          "timestamp": 1795258041727
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "25f522e0-953f-4b2a-a889-9fd427c1d56f",
+          "timestamp": 1795258309578
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "19": {
+      "node_id": "19",
+      "display_node": "19",
+      "parent_node": null,
+      "real_node_id": "19"
+    },
+    "15": {
+      "node_id": "15",
+      "display_node": "15",
+      "parent_node": null,
+      "real_node_id": "15"
+    }
+  }
+}

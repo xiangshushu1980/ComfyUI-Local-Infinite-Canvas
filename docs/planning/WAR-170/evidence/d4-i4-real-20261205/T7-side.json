@@ -1,0 +1,61 @@
+{
+  "prompt": "请保存一个独立候选：结尾强化信件意象，但不明确重逢。",
+  "runId": "963a68d0-cae9-4ad3-8dc6-9b07a2b0eacb",
+  "status": "completed",
+  "usage": {
+    "inputTokens": 15147,
+    "outputTokens": 706,
+    "totalTokens": 15853,
+    "cacheReadTokens": 6656
+  },
+  "elapsedMs": 18112,
+  "items": [
+    {
+      "id": "255df526-db9b-43ca-98e6-8dc265a9f07c",
+      "role": "assistant",
+      "text": "已保存为独立创作候选 **CP-1@1**：《结尾强化信件意象，不明确重逢》。\n\n候选以信件特写回扣故事开端，并保留林雨微笑的多义性；不确认写信人现身或两人重逢。它是创作候选，**尚未采用，也不改变原文或现行创作决定**。",
+      "managedRunId": "963a68d0-cae9-4ad3-8dc6-9b07a2b0eacb",
+      "usage": {
+        "inputTokens": 15147,
+        "outputTokens": 706,
+        "cacheReadTokens": 6656
+      }
+    }
+  ],
+  "snapshot": {
+    "latest": "N@8",
+    "entries": [
+      {
+        "ref": "S@1",
+        "kind": "source"
+      },
+      {
+        "ref": "N@5",
+        "kind": "script"
+      },
+      {
+        "ref": "N@6",
+        "kind": "script"
+      },
+      {
+        "ref": "N@7",
+        "kind": "script"
+      },
+      {
+        "ref": "N@8",
+        "kind": "script"
+      },
+      {
+        "ref": "CP-1@1",
+        "title": "结尾强化信件意象，不明确重逢",
+        "kind": "document"
+      },
+      {
+        "ref": "WK-1@1",
+        "title": "全剧首尾呼应简析",
+        "kind": "document"
+      }
+    ],
+    "decisions": []
+  }
+}

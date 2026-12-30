@@ -1,0 +1,1 @@
+Command failed with exit code 1. The script raised `KeyError: 'results'` at line 67 while checking `y['results'][0]['sha256']`; the response object `y` had no `results` key.

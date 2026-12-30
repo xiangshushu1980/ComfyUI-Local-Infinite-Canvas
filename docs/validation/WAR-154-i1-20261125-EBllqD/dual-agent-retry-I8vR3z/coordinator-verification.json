@@ -1,0 +1,19 @@
+{
+  "verdict": "PASS",
+  "reads": 10,
+  "overlap_counts": [
+    2,
+    2,
+    2
+  ],
+  "refresh_generations": [
+    2,
+    2,
+    3
+  ],
+  "complete_generation_preserved": true,
+  "reader_writer_complete_equal": true,
+  "source_sha256": "898e90d867545a3a0b494f76c4489f762370fde5bd4380c11d0338e1b9b6c855",
+  "reader_session": "01a2118e-d8b3-78c3-8bb9-f111ad0bbf01",
+  "writer_session": "01a2118e-d8b5-7d12-87d8-84ef4e158b11"
+}

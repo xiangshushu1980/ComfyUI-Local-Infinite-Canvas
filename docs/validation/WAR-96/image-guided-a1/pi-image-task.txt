@@ -1,0 +1,12 @@
+请在 Eric 上执行一个严格受限的 WAR-96 图片参考生成子任务，不做 Scene Proposal，也不修改仓库任何生产文件。
+
+权威输入（不得重写）：
+/home/sean/projects/canvas-lab/docs/validation/WAR-96/image-guided-a1/reference-request.json
+输出目录（必须尚不存在）：
+/home/sean/projects/canvas-lab/docs/validation/WAR-96/image-guided-a1/execution_01
+
+请先读取 /home/sean/.pi/agent/skills/comfyui/SKILL.md 与 references/workflows.md 的租约及单次提交规则；只使用共享的 qwen-image-v1/general 工作流，现有 ComfyUI 服务，Qwen Image 2.1。绝不启动其他 ComfyUI、绝不使用 H3、Blender、模型下载或付费生图 API。
+这必须是一个真实 Pi 会话：用 bash 工具检查 PI_SESSION_ID 是否存在（禁止向日志打印完整 ID）。若没有 PI_SESSION_ID 则停止并报告 BLOCKED_NO_REAL_HOST_SESSION_ID；严禁伪造、猜测或借用会话 ID。
+在无其他 gpu:0 租约且 ComfyUI 队列为空时，使用 hive-resource lease acquire --owner WAR96-Pi-reference-A1 --conversation-id "$PI_SESSION_ID" --resources gpu:0 --ttl 600000 取得真正租约。若 lease 命令返回值未明确，先检查 hive-resource occupancy --json 并确认属于自己，避免重复申请。然后执行：
+pi-skill-run comfyui workflow.py run --request /home/sean/projects/canvas-lab/docs/validation/WAR-96/image-guided-a1/reference-request.json --output-dir /home/sean/projects/canvas-lab/docs/validation/WAR-96/image-guided-a1/execution_01 --execute --lease-id <YOUR_LEASE_ID> --keep-lease
+保留 receipt、生成图、seed、hash、耗时。不要直接提交 ComfyUI API 或重复 POST；超时/未知状态只恢复和核对，不再次生成。确认终态后释放你持有的租约（hive-resource lease release <id>）。输出状态和图片最终绝对路径、SHA-256；失败也保留证据。不要在报告写入任何 API token/密钥。不要触碰已有 WAR-96 run1、run2、Canvas、Linear 或其他项目文件。

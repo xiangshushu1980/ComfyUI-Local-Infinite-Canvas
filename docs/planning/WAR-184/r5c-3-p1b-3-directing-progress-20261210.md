@@ -1,0 +1,4 @@
+# WAR-184 · R5c-3 P1b-3 导演视听 Skill · 执行中检查点
+2026-12-10 22:33 CST，未验收。用户授权Astra High直接建设，不启GPU、媒体或生产改动。
+Chat读取README最新检查点、P1a G3–G6及计划、原型先行修订、P1b-2实际报告、Linear最新评论，并独立核查发布Director四stage和M2/M3/2b/2c专业设计。Astra请求gpt-6-astra high，workspace-write，原型目录 /home/sean/projects/war184-prototype，PID 87690（shell），实际日志证实读取指定资料、发布嵌入正文、WAR-89 DS/TF/VM指定行段。已落盘入口、expression.md、performance.md；其余camera、editing-sound、generation、sources、独立职责及设计报告尚待执行结果确认。Chat已读首批正文，具体表演任务、主观归因、知情四层、声音与交接因果方法成立；尚非完整覆盖或实测。
+独立陌生题《最后一格》、任务及事前rubric、SHA已保存；Luna Medium read-only测试在Eric通过依赖命令PID 88287排队，仅Astra退出0、入口及职责存在且既有Skill SHA全部一致才启动；截至检查点无完成回执或独立测试结果。既有14份专业/角色文件SHA全部OK。原始证据位于原型evidence/p1b3/，包括Astra任务、events/stderr、prior-sha256、test-input-sha256；原文works/p1b3-test/source.md。不得提前进入P1b-4；先检查Astra exit-code、实际全部正文、Luna exit-code/events/result、独立Chat审核，再更新最终报告。无GPU/媒体启动，未修改生产Skill、代码、部署。

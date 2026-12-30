@@ -1,0 +1,6 @@
+# R2g-2 · 用户选择 E3/E4 质量路线
+用户明确不考虑廉价方案，先测试E3效果、魔搭下载E4；E0仅保留无AI插值视觉对照，取消E1/E2实测，不启动E4或其他GPU任务。
+E3原生ComfyUI在线schema已核对，原有旧7B混合FP8 header缺positive_conditioning/negative_conditioning，不满足核心required_keys，不强行重命名。采用官方Comfy-Org SeedVR2 7B INT8 ConvRot（8,334,897,976 bytes, SHA 5aa0d25fc9d35e449b659d0c9a5dcb22e2a4fa04032101b95a39da42b32c1be6），魔搭revision e8c35f26a326859854fd8da533cde462f3d4b65d，与HF官方SHA一致。已有ema_vae_fp16.safetensors SHA 20678548f420d98d26f11442d3528f8b8c94e57ee046ef93dbb7633da8612ca1 与官方一致。
+E4从魔搭官方kandinskylab INT8 ConvRot（4,002,479,920 bytes）及FLUX.1-schnell ae（335,304,388 bytes）下载完成，实际SHA均通过且与HF API官方SHA一致。模型路径、revision、实际耗时及SHA见 r2g-prep/E4*-download.json；官方raw INT8非NidAll转换版，NidAll README声明支持原始单文件加载，但实际兼容性尚未验证；未安装节点、未升级依赖、未运行E4。
+E3冻结C1直接alpha版全景；横向周期padding每端128输入像素，2304x1024→4608x2048，最后裁去每端256输出像素得4096x2048。官方图改为2x、tiled VAE 1024/128、LAB色彩校正、1step/CFG1/euler/simple seed421127；非原始官方性能基准。不做8K/独立局部超分直到首轮质量审阅。r2g-prep/E3-input/ 有原始输入SHA、模板及Lanczos基线。输出对照固定75°、40°及跨接缝视图，记录资源峰值/耗时/边界指标，视觉待审。
+实际下载PID260263，E3执行进程PID262275已启动，等待E3下载回执（最长600秒），下载期间不取得GPU租约，核对已验SHA回执与文件大小、服务active后通过DCR Hive桥新取得独占租约，否则停止，不自动重启或挤占其他任务。已冻结一次提交、终态确认/释放与CPU输出对照脚本。当前E4及VAE已下载，E3尚未完成下载/未提交生成，无E3质量结果。后续以r2g-run/E3/result.json、release.json及upscale-report.json为证，不将执行进程启动当作实际成功。无生产代码或WAR-184改动，未提交Git。

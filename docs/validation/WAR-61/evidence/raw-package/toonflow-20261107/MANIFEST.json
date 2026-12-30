@@ -1,0 +1,90 @@
+{
+  "machine": "Terry",
+  "method": "Codex CLI text replay with original upstream rules embedded; NOT full Toonflow App",
+  "model": "gpt-6-luna",
+  "reasoning": "high",
+  "sandbox": "read-only",
+  "ephemeral": true,
+  "notes": [
+    "first filesystem-reading attempt failed due to bubblewrap user namespace",
+    "no native Toonflow asset canvas or images; no H3 generation"
+  ],
+  "files": {
+    "directorPlan.md": {
+      "sha256": "a6fe68c1bb53d58f69cb3b5a398a414430b559c6a246ef53109f44ee0480e369",
+      "bytes": 4022
+    },
+    "shotCraft.md": {
+      "sha256": "3567ca1ecb0e53522d7514ddb6240a488d28eb0794d7a2ee986aeebe6ec2bf3d",
+      "bytes": 16117
+    },
+    "storyboardTable.md": {
+      "sha256": "7c6abfb0e9baad360f33589286a5384c58dff0e0a1e79a1c34269b926b6552b5",
+      "bytes": 5952
+    },
+    "script-A.txt": {
+      "sha256": "d936fe262c36e29ef81198732cc4bfaa3adcaeb8611b983bbecfe311b097d9c8",
+      "bytes": 743
+    },
+    "script-B.txt": {
+      "sha256": "890e8a3b4cf4d7737e89458b677e7b81258bc4433c5136a7c8e907924af8a8f7",
+      "bytes": 1236
+    },
+    "director-A-embedded.txt": {
+      "sha256": "42cb7b1e6ff8a70dc8c34c21fffe7addac952b543e20c111e8df075ee06bf766",
+      "bytes": 3165
+    },
+    "director-B-embedded.txt": {
+      "sha256": "c9e367edc8784898a831ca728e8d938ad154330a704cf38763ac52cc07c54e11",
+      "bytes": 3399
+    },
+    "storyboard-A-embedded.txt": {
+      "sha256": "f19c60f09750da0d63070893f2cb3bca7103cfdcbb7a434fb00ed13b9b5895f6",
+      "bytes": 3395
+    },
+    "storyboard-B-embedded.txt": {
+      "sha256": "93ddcf62f7f424ca8c00f967b7d0f1957fc7afcfa1eb4f4985dd3936ebdab7fc",
+      "bytes": 7920
+    },
+    "director-input-A-embedded.txt": {
+      "sha256": "93a6ba56a48af92e661adfe80c481f167a69b60c41cc935c0f367622f8252268",
+      "bytes": 8028
+    },
+    "director-input-B-embedded.txt": {
+      "sha256": "423fa682943ed1e3c643ab855c434bd4349e2f5b48de008aacbfe7561a802c08",
+      "bytes": 8521
+    },
+    "storyboard-input-A-embedded.txt": {
+      "sha256": "3b0697a759638fcdfe6dd70f6f5f4cbb4977b1ef8b39f39f805384b235716b8f",
+      "bytes": 26980
+    },
+    "storyboard-input-B-embedded.txt": {
+      "sha256": "f520376dfbc5ddd358c74074b0b9deba909a9058a2957d381f3e46618bdbb6e0",
+      "bytes": 27707
+    },
+    "director-A-embedded.log": {
+      "sha256": "909a5ea54743b8116d7404a9337f47f42edb73c79e53460b02cbad6d15831dd2",
+      "bytes": 15004
+    },
+    "director-B-embedded.log": {
+      "sha256": "eb3254b195126c678352f4624b392b345fc94910cba8c762e747d80b01a5ee85",
+      "bytes": 15944
+    },
+    "storyboard-A-embedded.log": {
+      "sha256": "dc7654a4643d4892c55be349574d94292d9e784952719eed79b637326cd1bcca",
+      "bytes": 34149
+    },
+    "storyboard-B-embedded.log": {
+      "sha256": "de540d41f16e9ea8f3bea1d00feba5b20fdcb8f3b04a5a1c7b73c54d752e5050",
+      "bytes": 43926
+    },
+    "director-A.log": {
+      "sha256": "541e44b64901001483f2134e603ef8f6600fb1a2bb3a90dcb00e0e3ccd2d4d6f",
+      "bytes": 4477
+    },
+    "director-A.txt": {
+      "sha256": "65dfce83987a67b90e2ad064f7b92fd77c91d8ffa18e8109f9eaedbf20ebfdd8",
+      "bytes": 1054
+    }
+  }
+}

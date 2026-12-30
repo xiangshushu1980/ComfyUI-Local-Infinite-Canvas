@@ -1,0 +1,13 @@
+{
+  "observationOnly": true,
+  "activationReceiptIssued": false,
+  "state": "running",
+  "unitSha256": "fc4a00e273ee7cbb9416e74750e120ebf65374583a26e935f2c9ea4fa34822dd",
+  "instance": {
+    "pid": 33466,
+    "bootId": "800791ae-21b7-40ef-a419-d35d56d09a1c",
+    "pidStartTime": "977217",
+    "invocation": "e93a2c74cd1d48c7ba366e152d6c9736",
+    "cmdlineSha256": "0fe85dbd7aa0c04afca5fe4f1f328a7dde206e83d6b9fac3a3a6090bdb0d4b65"
+  }
+}

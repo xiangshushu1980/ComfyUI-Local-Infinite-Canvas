@@ -1,0 +1,23 @@
+commit d1eefdd5ffc090748ef77c1d7fd2130bf7ab8070
+Author:     shushu <xiangshushu@hotmail.com>
+AuthorDate: Sat Dec 12 22:53:10 2026 +0800
+Commit:     shushu <xiangshushu@hotmail.com>
+CommitDate: Sat Dec 12 22:53:10 2026 +0800
+
+    fix(strata): validate final model custody and streaming completion
+
+ packages/server/src/models/director-text.ts        |  19 ++-
+ .../src/models/professional-candidates.test.ts     |  30 +++++
+ .../server/src/models/professional-candidates.ts   |  77 ++++++++-----
+ .../server/src/models/professional-sdk.test.ts     |   9 ++
+ .../server/src/models/strata-lease-protocol.ts     |   6 +-
+ packages/server/src/models/strata-lifecycle.ts     |  46 ++++++--
+ packages/server/src/models/strata-real-io.test.ts  | 127 ++++++++++++++++++++-
+ packages/server/src/models/strata-real-io.ts       |  14 ++-
+ .../server/src/models/strata-responses.test.ts     |  19 ++-
+ packages/server/src/models/strata-responses.ts     |  26 ++++-
+ .../src/lib/agent/professional-routing.ts          |   3 +-
+ .../workbench/tests/professional-routing.test.ts   |   9 ++
+ plugins/canvas-lab-director/formal-models.test.ts  |   9 ++
+ plugins/canvas-lab-director/src/formal-models.ts   |   2 +-
+ 14 files changed, 332 insertions(+), 64 deletions(-)

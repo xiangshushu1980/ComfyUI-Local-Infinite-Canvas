@@ -1,0 +1,913 @@
+{
+  "stage": "R2g frozen-mask CPU six-frame holdout across 4 depth bands",
+  "bands": [
+    {
+      "depthBandBU": 0.2,
+      "nAllInputs": 33,
+      "nGroups": 16,
+      "frameHoldouts": [
+        {
+          "heldoutFrame": "B_pull:1",
+          "nObservations": 28,
+          "nGroups": 15,
+          "pairwiseAgreementWithAllData": 1.0,
+          "pairwiseChanged": 0,
+          "disagreements": [],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              4
+            ],
+            "bamboo fence": [
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "traditional tiled roof": [
+              2,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "heldoutFrame": "B_pull:144",
+          "nObservations": 27,
+          "nGroups": 15,
+          "pairwiseAgreementWithAllData": 1.0,
+          "pairwiseChanged": 0,
+          "disagreements": [],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              4,
+              1
+            ],
+            "bamboo fence": [
+              2,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "traditional tiled roof": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "heldoutFrame": "B_pull:72",
+          "nObservations": 28,
+          "nGroups": 14,
+          "pairwiseAgreementWithAllData": 1.0,
+          "pairwiseChanged": 0,
+          "disagreements": [],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              4,
+              1
+            ],
+            "bamboo fence": [
+              3,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "traditional tiled roof": [
+              2,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "heldoutFrame": "C_pan:1",
+          "nObservations": 27,
+          "nGroups": 13,
+          "pairwiseAgreementWithAllData": 0.997151,
+          "pairwiseChanged": 1,
+          "disagreements": [
+            {
+              "a": "B_pull_f0144_traditional-tiled-roof_b00",
+              "b": "C_pan_f0072_traditional-tiled-roof_b00",
+              "wasTogether": false,
+              "nowTogether": true
+            }
+          ],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              4,
+              1
+            ],
+            "bamboo fence": [
+              3,
+              1,
+              1,
+              1,
+              1
+            ],
+            "traditional tiled roof": [
+              2,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "heldoutFrame": "C_pan:144",
+          "nObservations": 27,
+          "nGroups": 13,
+          "pairwiseAgreementWithAllData": 1.0,
+          "pairwiseChanged": 0,
+          "disagreements": [],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              4,
+              1
+            ],
+            "bamboo fence": [
+              3,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "traditional tiled roof": [
+              2,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "heldoutFrame": "C_pan:72",
+          "nObservations": 28,
+          "nGroups": 14,
+          "pairwiseAgreementWithAllData": 1.0,
+          "pairwiseChanged": 0,
+          "disagreements": [],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              5,
+              1
+            ],
+            "bamboo fence": [
+              2,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "traditional tiled roof": [
+              2,
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "nHoldoutsWithChanges": 1,
+      "worstHoldoutChangedPairs": 1,
+      "minAgreement": 0.997151
+    },
+    {
+      "depthBandBU": 0.4,
+      "nAllInputs": 33,
+      "nGroups": 15,
+      "frameHoldouts": [
+        {
+          "heldoutFrame": "B_pull:1",
+          "nObservations": 28,
+          "nGroups": 13,
+          "pairwiseAgreementWithAllData": 1.0,
+          "pairwiseChanged": 0,
+          "disagreements": [],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              4
+            ],
+            "bamboo fence": [
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "traditional tiled roof": [
+              3,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "heldoutFrame": "B_pull:144",
+          "nObservations": 27,
+          "nGroups": 13,
+          "pairwiseAgreementWithAllData": 1.0,
+          "pairwiseChanged": 0,
+          "disagreements": [],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              4,
+              1
+            ],
+            "bamboo fence": [
+              2,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "traditional tiled roof": [
+              2,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "heldoutFrame": "B_pull:72",
+          "nObservations": 28,
+          "nGroups": 15,
+          "pairwiseAgreementWithAllData": 1.0,
+          "pairwiseChanged": 0,
+          "disagreements": [],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              4,
+              1
+            ],
+            "bamboo fence": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "traditional tiled roof": [
+              3,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "heldoutFrame": "C_pan:1",
+          "nObservations": 27,
+          "nGroups": 13,
+          "pairwiseAgreementWithAllData": 1.0,
+          "pairwiseChanged": 0,
+          "disagreements": [],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              4,
+              1
+            ],
+            "bamboo fence": [
+              2,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "traditional tiled roof": [
+              2,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "heldoutFrame": "C_pan:144",
+          "nObservations": 27,
+          "nGroups": 14,
+          "pairwiseAgreementWithAllData": 1.0,
+          "pairwiseChanged": 0,
+          "disagreements": [],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              4,
+              1
+            ],
+            "bamboo fence": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "traditional tiled roof": [
+              3,
+              1
+            ]
+          }
+        },
+        {
+          "heldoutFrame": "C_pan:72",
+          "nObservations": 28,
+          "nGroups": 13,
+          "pairwiseAgreementWithAllData": 1.0,
+          "pairwiseChanged": 0,
+          "disagreements": [],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              5,
+              1
+            ],
+            "bamboo fence": [
+              2,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "traditional tiled roof": [
+              2,
+              2,
+              1
+            ]
+          }
+        }
+      ],
+      "nHoldoutsWithChanges": 0,
+      "worstHoldoutChangedPairs": 0,
+      "minAgreement": 1.0
+    },
+    {
+      "depthBandBU": 0.8,
+      "nAllInputs": 33,
+      "nGroups": 11,
+      "frameHoldouts": [
+        {
+          "heldoutFrame": "B_pull:1",
+          "nObservations": 28,
+          "nGroups": 9,
+          "pairwiseAgreementWithAllData": 1.0,
+          "pairwiseChanged": 0,
+          "disagreements": [],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              4
+            ],
+            "bamboo fence": [
+              5,
+              2,
+              1
+            ],
+            "traditional tiled roof": [
+              3,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "heldoutFrame": "B_pull:144",
+          "nObservations": 27,
+          "nGroups": 11,
+          "pairwiseAgreementWithAllData": 0.991453,
+          "pairwiseChanged": 3,
+          "disagreements": [
+            {
+              "a": "B_pull_f0072_traditional-tiled-roof_b00",
+              "b": "C_pan_f0072_traditional-tiled-roof_b00",
+              "wasTogether": false,
+              "nowTogether": true
+            },
+            {
+              "a": "C_pan_f0001_traditional-tiled-roof_b00",
+              "b": "C_pan_f0072_traditional-tiled-roof_b00",
+              "wasTogether": true,
+              "nowTogether": false
+            },
+            {
+              "a": "C_pan_f0072_traditional-tiled-roof_b00",
+              "b": "C_pan_f0144_traditional-tiled-roof_b01",
+              "wasTogether": false,
+              "nowTogether": true
+            }
+          ],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              4,
+              1
+            ],
+            "bamboo fence": [
+              4,
+              1,
+              1,
+              1
+            ],
+            "traditional tiled roof": [
+              3,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "heldoutFrame": "B_pull:72",
+          "nObservations": 28,
+          "nGroups": 11,
+          "pairwiseAgreementWithAllData": 1.0,
+          "pairwiseChanged": 0,
+          "disagreements": [],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              4,
+              1
+            ],
+            "bamboo fence": [
+              4,
+              2,
+              1,
+              1
+            ],
+            "traditional tiled roof": [
+              3,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "heldoutFrame": "C_pan:1",
+          "nObservations": 27,
+          "nGroups": 11,
+          "pairwiseAgreementWithAllData": 1.0,
+          "pairwiseChanged": 0,
+          "disagreements": [],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              4,
+              1
+            ],
+            "bamboo fence": [
+              4,
+              1,
+              1,
+              1
+            ],
+            "traditional tiled roof": [
+              2,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "heldoutFrame": "C_pan:144",
+          "nObservations": 27,
+          "nGroups": 9,
+          "pairwiseAgreementWithAllData": 0.991453,
+          "pairwiseChanged": 3,
+          "disagreements": [
+            {
+              "a": "B_pull_f0072_traditional-tiled-roof_b00",
+              "b": "B_pull_f0144_traditional-tiled-roof_b00",
+              "wasTogether": false,
+              "nowTogether": true
+            },
+            {
+              "a": "B_pull_f0072_traditional-tiled-roof_b00",
+              "b": "C_pan_f0001_traditional-tiled-roof_b00",
+              "wasTogether": false,
+              "nowTogether": true
+            },
+            {
+              "a": "B_pull_f0072_traditional-tiled-roof_b00",
+              "b": "C_pan_f0072_traditional-tiled-roof_b00",
+              "wasTogether": false,
+              "nowTogether": true
+            }
+          ],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              4,
+              1
+            ],
+            "bamboo fence": [
+              4,
+              2,
+              1,
+              1
+            ],
+            "traditional tiled roof": [
+              4
+            ]
+          }
+        },
+        {
+          "heldoutFrame": "C_pan:72",
+          "nObservations": 28,
+          "nGroups": 10,
+          "pairwiseAgreementWithAllData": 1.0,
+          "pairwiseChanged": 0,
+          "disagreements": [],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              5,
+              1
+            ],
+            "bamboo fence": [
+              4,
+              2,
+              1
+            ],
+            "traditional tiled roof": [
+              2,
+              2,
+              1
+            ]
+          }
+        }
+      ],
+      "nHoldoutsWithChanges": 2,
+      "worstHoldoutChangedPairs": 3,
+      "minAgreement": 0.991453
+    },
+    {
+      "depthBandBU": 1.6,
+      "nAllInputs": 33,
+      "nGroups": 10,
+      "frameHoldouts": [
+        {
+          "heldoutFrame": "B_pull:1",
+          "nObservations": 28,
+          "nGroups": 9,
+          "pairwiseAgreementWithAllData": 1.0,
+          "pairwiseChanged": 0,
+          "disagreements": [],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              4
+            ],
+            "bamboo fence": [
+              4,
+              3,
+              1
+            ],
+            "traditional tiled roof": [
+              3,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "heldoutFrame": "B_pull:144",
+          "nObservations": 27,
+          "nGroups": 10,
+          "pairwiseAgreementWithAllData": 0.977208,
+          "pairwiseChanged": 8,
+          "disagreements": [
+            {
+              "a": "B_pull_f0001_bamboo-fence_b00",
+              "b": "C_pan_f0001_bamboo-fence_b00",
+              "wasTogether": true,
+              "nowTogether": false
+            },
+            {
+              "a": "B_pull_f0001_bamboo-fence_b00",
+              "b": "C_pan_f0001_bamboo-fence_b01",
+              "wasTogether": false,
+              "nowTogether": true
+            },
+            {
+              "a": "B_pull_f0001_bamboo-fence_b00",
+              "b": "C_pan_f0072_bamboo-fence_b01",
+              "wasTogether": false,
+              "nowTogether": true
+            },
+            {
+              "a": "B_pull_f0001_bamboo-fence_b00",
+              "b": "C_pan_f0144_bamboo-fence_b00",
+              "wasTogether": false,
+              "nowTogether": true
+            },
+            {
+              "a": "B_pull_f0072_bamboo-fence_b00",
+              "b": "C_pan_f0001_bamboo-fence_b00",
+              "wasTogether": true,
+              "nowTogether": false
+            },
+            {
+              "a": "B_pull_f0072_bamboo-fence_b00",
+              "b": "C_pan_f0001_bamboo-fence_b01",
+              "wasTogether": false,
+              "nowTogether": true
+            },
+            {
+              "a": "B_pull_f0072_bamboo-fence_b00",
+              "b": "C_pan_f0072_bamboo-fence_b01",
+              "wasTogether": false,
+              "nowTogether": true
+            },
+            {
+              "a": "B_pull_f0072_bamboo-fence_b00",
+              "b": "C_pan_f0144_bamboo-fence_b00",
+              "wasTogether": false,
+              "nowTogether": true
+            }
+          ],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              4,
+              1
+            ],
+            "bamboo fence": [
+              5,
+              1,
+              1
+            ],
+            "traditional tiled roof": [
+              2,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "heldoutFrame": "B_pull:72",
+          "nObservations": 28,
+          "nGroups": 10,
+          "pairwiseAgreementWithAllData": 0.984127,
+          "pairwiseChanged": 6,
+          "disagreements": [
+            {
+              "a": "B_pull_f0001_bamboo-fence_b00",
+              "b": "B_pull_f0144_bamboo-fence_b00",
+              "wasTogether": true,
+              "nowTogether": false
+            },
+            {
+              "a": "B_pull_f0001_bamboo-fence_b00",
+              "b": "B_pull_f0144_bamboo-fence_b01",
+              "wasTogether": false,
+              "nowTogether": true
+            },
+            {
+              "a": "B_pull_f0001_bamboo-fence_b00",
+              "b": "C_pan_f0001_bamboo-fence_b00",
+              "wasTogether": true,
+              "nowTogether": false
+            },
+            {
+              "a": "B_pull_f0001_bamboo-fence_b00",
+              "b": "C_pan_f0001_bamboo-fence_b01",
+              "wasTogether": false,
+              "nowTogether": true
+            },
+            {
+              "a": "B_pull_f0001_bamboo-fence_b00",
+              "b": "C_pan_f0072_bamboo-fence_b01",
+              "wasTogether": false,
+              "nowTogether": true
+            },
+            {
+              "a": "B_pull_f0001_bamboo-fence_b00",
+              "b": "C_pan_f0144_bamboo-fence_b00",
+              "wasTogether": false,
+              "nowTogether": true
+            }
+          ],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              4,
+              1
+            ],
+            "bamboo fence": [
+              5,
+              2,
+              1
+            ],
+            "traditional tiled roof": [
+              3,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "heldoutFrame": "C_pan:1",
+          "nObservations": 27,
+          "nGroups": 10,
+          "pairwiseAgreementWithAllData": 1.0,
+          "pairwiseChanged": 0,
+          "disagreements": [],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              4,
+              1
+            ],
+            "bamboo fence": [
+              3,
+              3,
+              1
+            ],
+            "traditional tiled roof": [
+              2,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "heldoutFrame": "C_pan:144",
+          "nObservations": 27,
+          "nGroups": 8,
+          "pairwiseAgreementWithAllData": 0.991453,
+          "pairwiseChanged": 3,
+          "disagreements": [
+            {
+              "a": "B_pull_f0072_traditional-tiled-roof_b00",
+              "b": "B_pull_f0144_traditional-tiled-roof_b00",
+              "wasTogether": false,
+              "nowTogether": true
+            },
+            {
+              "a": "B_pull_f0072_traditional-tiled-roof_b00",
+              "b": "C_pan_f0001_traditional-tiled-roof_b00",
+              "wasTogether": false,
+              "nowTogether": true
+            },
+            {
+              "a": "B_pull_f0072_traditional-tiled-roof_b00",
+              "b": "C_pan_f0072_traditional-tiled-roof_b00",
+              "wasTogether": false,
+              "nowTogether": true
+            }
+          ],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              4,
+              1
+            ],
+            "bamboo fence": [
+              4,
+              3,
+              1
+            ],
+            "traditional tiled roof": [
+              4
+            ]
+          }
+        },
+        {
+          "heldoutFrame": "C_pan:72",
+          "nObservations": 28,
+          "nGroups": 9,
+          "pairwiseAgreementWithAllData": 1.0,
+          "pairwiseChanged": 0,
+          "disagreements": [],
+          "viewsPerGroup": {
+            "small stone bridge": [
+              5
+            ],
+            "stone lantern": [
+              5,
+              5,
+              1
+            ],
+            "bamboo fence": [
+              4,
+              3
+            ],
+            "traditional tiled roof": [
+              2,
+              2,
+              1
+            ]
+          }
+        }
+      ],
+      "nHoldoutsWithChanges": 3,
+      "worstHoldoutChangedPairs": 8,
+      "minAgreement": 0.977208
+    }
+  ],
+  "structuralPatchHierarchy": "r2g-unverified-structural-hierarchy.json",
+  "noIndependentIdentityGT": true,
+  "noColliderCertification": true,
+  "evaluationIsInternalSelfConsistencyNotAccuracy": true
+}

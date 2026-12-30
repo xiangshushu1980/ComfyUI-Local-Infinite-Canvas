@@ -1,0 +1,191 @@
+{
+  "prompt": [
+    2,
+    "4029ad16-7f3b-4117-9e65-8209010952a1",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "qwen_image_2.1_bf16.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+          "type": "qwen_image",
+          "device": "default"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+        }
+      },
+      "5": {
+        "class_type": "TextEncodeQwenImage21",
+        "inputs": {
+          "clip": [
+            "2",
+            0
+          ],
+          "prompt": "Fill the green areas to complete a seamless 360° equirectangular panorama. Preserve the visible restaurant and extend its plausible architecture, furniture and lighting into the unseen directions. No people.",
+          "negative_prompt": "",
+          "resolution": 0,
+          "vae": [
+            "3",
+            0
+          ],
+          "images.image_1": [
+            "ref_0",
+            0
+          ]
+        }
+      },
+      "6": {
+        "class_type": "EmptyLatentImage",
+        "inputs": {
+          "width": 2048,
+          "height": 1024,
+          "batch_size": 1
+        }
+      },
+      "7": {
+        "class_type": "KSampler",
+        "inputs": {
+          "model": [
+            "10",
+            0
+          ],
+          "positive": [
+            "5",
+            0
+          ],
+          "negative": [
+            "5",
+            1
+          ],
+          "latent_image": [
+            "6",
+            0
+          ],
+          "seed": 421121,
+          "steps": 25,
+          "cfg": 1.0,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "denoise": 1.0
+        }
+      },
+      "8": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "7",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "9": {
+        "class_type": "SaveImage",
+        "inputs": {
+          "images": [
+            "8",
+            0
+          ],
+          "filename_prefix": "WAR-186/r2b/A2"
+        }
+      },
+      "ref_0": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "WAR-186/r2b/A1-projection-candidate.png"
+        }
+      },
+      "10": {
+        "class_type": "LoraLoaderModelOnly",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "lora_name": "qwen_image_2_1_360_panorama_outpaint_lora_v0_1.safetensors",
+          "strength_model": 0.8
+        }
+      }
+    },
+    {
+      "client_id": "4e5e988a-1143-4036-af1a-f75a6c30c370",
+      "create_time": 1796989415749
+    },
+    [
+      "9"
+    ]
+  ],
+  "outputs": {
+    "9": {
+      "images": [
+        {
+          "filename": "A2_00001_.png",
+          "subfolder": "WAR-186/r2b",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 2048,
+            "height": 1024
+          },
+          "id": "4989fbe6-cabc-4941-a325-692af07f241e"
+        }
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "4029ad16-7f3b-4117-9e65-8209010952a1",
+          "timestamp": 1796989415749
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2",
+            "3",
+            "5",
+            "6",
+            "ref_0"
+          ],
+          "prompt_id": "4029ad16-7f3b-4117-9e65-8209010952a1",
+          "timestamp": 1796989415756
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "4029ad16-7f3b-4117-9e65-8209010952a1",
+          "timestamp": 1796989447076
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "9": {
+      "node_id": "9",
+      "display_node": "9",
+      "parent_node": null,
+      "real_node_id": "9"
+    }
+  }
+}

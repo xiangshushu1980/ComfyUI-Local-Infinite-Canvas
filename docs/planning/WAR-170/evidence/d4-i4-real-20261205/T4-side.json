@@ -1,0 +1,73 @@
+{
+  "prompt": "读取 @CP-4@1 和 @CP-4@2，比较两个版本的差异。",
+  "runId": "c1c9836b-a937-4eb2-8e1f-8f7c128573c4",
+  "status": "completed",
+  "usage": {
+    "inputTokens": 31887,
+    "outputTokens": 401,
+    "totalTokens": 32288,
+    "cacheReadTokens": 0
+  },
+  "elapsedMs": 12082,
+  "items": [
+    {
+      "id": "3b288e1a-3165-4809-92fd-9ccf2989d32f",
+      "role": "assistant",
+      "text": "**CP-4@1** 是较概括的方向稿；**CP-4@2** 保留同一方向，并将其细化为可执行的场面设计。两者都是候选，均未被采用为正式剧本。\n\n- **场面细节**：@1概述空位、收信、触椅背与微笑；@2把它们拆成约25秒的五个节拍，并补充具体动作顺序与大致时长。\n- **表演与视听**：@2新增了表演分寸和声音建议，例如避免含泪、夸张呼吸、煽情配乐，保留自然环境声。\n- **开放结尾**：@2明确要求视线停在画外，不切出明确对象，也不确认邀约者是否到场；这是对@1“保持开放”的进一步落实。\n- **风险控制**：@2指出动作可能在25秒内显得堆叠，并给出删减顺序：若过于设计，先删触椅背，只留收信、停顿和微笑。\n- **原文与新增内容的区分**：@2更明确列出空椅、整理信封、触碰椅背、呼气和视线画外均为改编增补，避免与原文事实混淆。\n\n简言之，**@1说明“往哪个方向改”，@2说明“可以怎样演、怎样拍，以及过满时删什么”**。",
+      "managedRunId": "c1c9836b-a937-4eb2-8e1f-8f7c128573c4",
+      "usage": {
+        "inputTokens": 31887,
+        "outputTokens": 401,
+        "cacheReadTokens": 0
+      }
+    }
+  ],
+  "snapshot": {
+    "latest": "N@6",
+    "entries": [
+      {
+        "ref": "S@1",
+        "kind": "source"
+      },
+      {
+        "ref": "N@5",
+        "kind": "script"
+      },
+      {
+        "ref": "N@6",
+        "kind": "script"
+      },
+      {
+        "ref": "CP-1@1",
+        "title": "SC4情感方案A｜以动作承接旧约",
+        "kind": "document"
+      },
+      {
+        "ref": "CP-2@1",
+        "title": "SC4情感方案B｜用日常习惯留下缺席",
+        "kind": "document"
+      },
+      {
+        "ref": "CP-3@1",
+        "title": "SC4情感方案C｜让微笑带一点迟疑",
+        "kind": "document"
+      },
+      {
+        "ref": "CP-4@1",
+        "title": "SC4情感方案D｜日常留位与迟疑微笑",
+        "kind": "document"
+      },
+      {
+        "ref": "CP-4@2",
+        "title": "SC4情感方案D｜日常留位与迟疑微笑（细化）",
+        "kind": "document"
+      },
+      {
+        "ref": "WK-1@1",
+        "title": "SC4情感方案比较",
+        "kind": "document"
+      }
+    ],
+    "decisions": []
+  }
+}

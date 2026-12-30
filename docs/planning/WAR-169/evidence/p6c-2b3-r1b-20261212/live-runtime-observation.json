@@ -1,0 +1,38 @@
+{
+  "observationOnly": true,
+  "activationReceiptIssued": false,
+  "instances": {
+    "strata-qwen4-512k.service": {
+      "pid": 33427,
+      "bootId": "800791ae-21b7-40ef-a419-d35d56d09a1c",
+      "pidStartTime": "976807",
+      "invocation": "a7c48298e1994003b4b09d6b5678dcbe",
+      "cmdlineSha256": "3ad32519f557a9107b47537f7078b12ddf8892d6c55f1680abb721fdcda9effd"
+    },
+    "strata-caller.service": {
+      "pid": 33466,
+      "bootId": "800791ae-21b7-40ef-a419-d35d56d09a1c",
+      "pidStartTime": "977217",
+      "invocation": "e93a2c74cd1d48c7ba366e152d6c9736",
+      "cmdlineSha256": "0fe85dbd7aa0c04afca5fe4f1f328a7dde206e83d6b9fac3a3a6090bdb0d4b65"
+    },
+    "canvas-lab-web.service": {
+      "pid": 19456,
+      "bootId": "800791ae-21b7-40ef-a419-d35d56d09a1c",
+      "pidStartTime": "454861",
+      "invocation": "7eb43b35440f46728e530ba9f19d7bb2",
+      "cmdlineSha256": "9714a0e28e68452c75391fd0670f571f1e3ee09839badf3e0af5563bda25cb30"
+    }
+  },
+  "health": {
+    "status": "ok",
+    "service": "strata",
+    "loaded": true,
+    "model": "qwen4-35b-a3b-ud-iq4_xs",
+    "image_generation": false
+  },
+  "concurrency": {
+    "serving": 1,
+    "requested": 1
+  }
+}

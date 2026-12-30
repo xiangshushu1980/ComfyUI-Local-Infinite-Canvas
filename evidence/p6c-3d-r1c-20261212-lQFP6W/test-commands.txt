@@ -1,0 +1,11 @@
+All tests on isolated candidate; env -i PATH HOME TMPDIR XDG_CONFIG_HOME XDG_CACHE_HOME XDG_DATA_HOME XDG_STATE_HOME NODE_ENV=test LANG=C.UTF-8, private directories, bounded timeout.
+Before fix at 2440e28:
+node --import tsx --test --test-name-pattern='R1c memory refusal' packages/server/src/models/local-workflows.test.ts
+First targeted:
+node --import tsx --test --test-concurrency=2 --test-name-pattern='R1c ' packages/server/src/models/{local-workflows,tela-lifecycle,strata-real-io}.test.ts
+Final:
+node --import tsx --test --test-concurrency=2 packages/server/src/models/{local-workflows,local-workflow-progress,local-workflow-status,real-local-workflows,hive-memory-admission,tela-lifecycle,tela-protocol,strata-lifecycle,strata-real-io}.test.ts
+node --test --test-concurrency=2 comfyui-gateway/test/{hive-execution-gate,hive-recovery,preview-hub}.test.js
+node --test scripts/strata-caller/controller.test.mjs
+node_modules/.bin/tsc -p packages/server/tsconfig.json --pretty false
+scripts/strata-caller/build-gate.sh <candidate> f368caf2161299daee6a15d65f3f889d87fab55e <new output> (twice; diff -r)

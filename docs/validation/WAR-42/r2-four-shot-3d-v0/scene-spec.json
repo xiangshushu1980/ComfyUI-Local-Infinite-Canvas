@@ -1,0 +1,321 @@
+{
+  "schemaVersion": "war42-pilot-3d-scene-spec-v0",
+  "status": "draft-technical-test-not-director-approved",
+  "sceneId": "war42-r2-shot02-shot03-provisional-20261118",
+  "sourceCase": "WAR-90/WAR-37 R2 four-shot pilot",
+  "source": {
+    "file": "docs/planning/WAR-37/prototype-data.js",
+    "fileSha256": "4033672345cb0c63f92adc496d50f1d069a3f27183c7622b9c76100ba7f8498c",
+    "sourceSha": "58c5895d5d041703fca10f56ffcb96792796953803d32c66edcb7f94b7c7318f",
+    "pilotRevision": "6cbcaf51a55e4bb0a097147eb34dd3cb",
+    "shotTextSha256": {
+      "Shot02": "547f71e9cdb20bf0671890c7f0ab4c02c4c7f288fddabf4de87631d78d0553b6",
+      "Shot03": "306a151a3dfc07e6cbfccd99acd998bcebe654e463a10fae48a479e9253b3163"
+    },
+    "formalWar35Approval": false,
+    "identityVerified": false
+  },
+  "requirements": [
+    {
+      "id": "K-stays",
+      "source": {
+        "shot": "Shot02",
+        "section": "同镜连续动作",
+        "anchor": "文件不拖带钥匙"
+      },
+      "criterion": "Key K unchanged until Shot04 pickup",
+      "evidenceLevel": "R2-pilot-text"
+    },
+    {
+      "id": "K-first-reveal",
+      "source": {
+        "shot": "Shot02",
+        "section": "观众首次辨认窗口",
+        "anchor": "可辨轮廓"
+      },
+      "criterion": "Shot02 T1 key silhouette potentially recognizable",
+      "evidenceLevel": "R2-pilot-text"
+    },
+    {
+      "id": "folder-supported",
+      "source": {
+        "shot": "Shot02",
+        "section": "同镜连续动作",
+        "anchor": "支承部分接触纸叠"
+      },
+      "criterion": "Folder rests on shifted paper stack while covering K",
+      "evidenceLevel": "R2-pilot-text"
+    },
+    {
+      "id": "K-recover",
+      "source": {
+        "shot": "Shot02",
+        "section": "同镜连续动作",
+        "anchor": "伸出部分逐步遮 K"
+      },
+      "criterion": "Shot02 T2 key mostly obscured",
+      "evidenceLevel": "R2-pilot-text"
+    },
+    {
+      "id": "lin-occlusion",
+      "source": {
+        "shot": "Shot02",
+        "section": "人物与身体位置",
+        "anchor": "躯干阻隔周到 K 的直视通道"
+      },
+      "criterion": "Zhou eye-to-K blocked by Lin proxy while camera-to-K clear",
+      "evidenceLevel": "R2-pilot-text"
+    },
+    {
+      "id": "zhou-ignorance",
+      "source": {
+        "shot": "Shot02",
+        "section": "周的信息窗口",
+        "anchor": "没有见过首次露出的钥匙"
+      },
+      "criterion": "Zhou no clear view during Shot02 exposed stage",
+      "evidenceLevel": "R2-pilot-text"
+    },
+    {
+      "id": "right-hand-cut",
+      "source": {
+        "shot": "Shot02",
+        "section": "切点与出态",
+        "anchor": "出现足以辨明方向的轻理起始运动"
+      },
+      "criterion": "Shot02 end / Shot03 start share hand trajectory and object state",
+      "evidenceLevel": "R2-pilot-text"
+    },
+    {
+      "id": "question-stops",
+      "source": {
+        "shot": "Shot03",
+        "section": "对白与动作顺序",
+        "anchor": "才打断林正在进行的右手轻理"
+      },
+      "criterion": "Motion continues until question, then stops",
+      "evidenceLevel": "R2-pilot-text"
+    },
+    {
+      "id": "left-uncover",
+      "source": {
+        "shot": "Shot03",
+        "section": "发现与第四句",
+        "anchor": "林看着钥匙"
+      },
+      "criterion": "Folder moves to Lin left hand; K remains table supported",
+      "evidenceLevel": "R2-pilot-text"
+    },
+    {
+      "id": "same-side",
+      "source": {
+        "shot": "Shot03",
+        "section": "画面构造",
+        "anchor": "同侧斜向双人中景"
+      },
+      "criterion": "Shot03 camera stays same side as Shot02, both actors and desk visible",
+      "evidenceLevel": "R2-pilot-text"
+    }
+  ],
+  "coordinateSystem": {
+    "units": "meters",
+    "x": "east",
+    "y": "north",
+    "z": "up"
+  },
+  "geometry": {
+    "sceneRoom": {
+      "northWallY": 0.9,
+      "eastDoorX": 2.4,
+      "provenance": "source scene room topology; numeric extents hypothetical"
+    },
+    "desk": {
+      "center": [
+        0,
+        0.4,
+        0.725
+      ],
+      "dimensions": [
+        2.2,
+        0.8,
+        0.05
+      ]
+    },
+    "keyK": {
+      "center": [
+        -0.265,
+        0.45,
+        0.755
+      ],
+      "noTranslationThroughFrame": 67,
+      "shape": "ring+shaft+tooth (proxy)"
+    },
+    "lin": {
+      "xy": [
+        0.42,
+        -0.28
+      ],
+      "bodyProxy": "3D capsule/ellipsoid",
+      "postPlaceShift": [
+        -0.12,
+        -0.12,
+        0.0
+      ]
+    },
+    "zhou": {
+      "doorXY": [
+        2.0,
+        -1.3
+      ],
+      "nearDeskXY": [
+        1.1,
+        -0.52
+      ],
+      "faceDirection": "toward Lin work area"
+    },
+    "shiftedStack": {
+      "center": [
+        -0.53,
+        0.45,
+        0.79
+      ],
+      "dimensions": [
+        0.38,
+        0.26,
+        0.055
+      ]
+    },
+    "paper": {
+      "dimensions": [
+        0.31,
+        0.22,
+        0.006
+      ]
+    },
+    "folder": {
+      "dimensions": [
+        0.46,
+        0.3,
+        0.014
+      ]
+    }
+  },
+  "cameraCandidates": {
+    "Shot02": {
+      "location": [
+        -2.5,
+        -2.4,
+        1.7
+      ],
+      "lookAt": [
+        -0.31,
+        0.42,
+        0.86
+      ],
+      "lensMm": 40,
+      "meaning": "same-side external oblique elevated detail, NOT character POV"
+    },
+    "Shot03": {
+      "location": [
+        -2.65,
+        -2.9,
+        1.85
+      ],
+      "lookAt": [
+        0.2,
+        -0.05,
+        1.27
+      ],
+      "lensMm": 35,
+      "meaning": "same-side two-shot, faces/hands/desk key simultaneously target"
+    }
+  },
+  "stages": [
+    {
+      "frame": 1,
+      "shot": "Shot02",
+      "name": "paper-still-covers-key"
+    },
+    {
+      "frame": 18,
+      "shot": "Shot02",
+      "name": "key-first-visible"
+    },
+    {
+      "frame": 28,
+      "shot": "Shot02",
+      "name": "folder-arriving"
+    },
+    {
+      "frame": 35,
+      "shot": "Shot02",
+      "name": "folder-supported-and-key-covered"
+    },
+    {
+      "frame": 40,
+      "shot": "Shot02",
+      "name": "right-hand-motion-at-cut"
+    },
+    {
+      "frame": 41,
+      "shot": "Shot03",
+      "name": "same-motion-shot03-entry"
+    },
+    {
+      "frame": 54,
+      "shot": "Shot03",
+      "name": "question-stops-motion"
+    },
+    {
+      "frame": 61,
+      "shot": "Shot03",
+      "name": "folder-lift-key-visible"
+    },
+    {
+      "frame": 67,
+      "shot": "Shot03",
+      "name": "found-not-taken"
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "status": "unapproved",
+      "source": "WAR-95/WAR-72 old eight-shot numeric seed",
+      "value": "desk 2.2×0.8m, K at (-0.265,0.45), body positions",
+      "risk": "scene may not realize source occlusion"
+    },
+    {
+      "id": "A2",
+      "status": "unapproved",
+      "source": "new WAR-42 proxy choice",
+      "value": "folder/paper flat boxes, arm lines and ellipsoid torso, numeric keyframes",
+      "risk": "cannot prove real grasp/collision/acting"
+    },
+    {
+      "id": "A3",
+      "status": "unapproved",
+      "source": "new WAR-42 camera guesses",
+      "value": "Shot02 40mm and Shot03 35mm with two positions",
+      "risk": "key scale/readability and Shot03 framing may fail"
+    },
+    {
+      "id": "A4",
+      "status": "unapproved",
+      "source": "new WAR-42 timing proxy",
+      "value": "events at frames 1/18/28/35/40/41/54/61/67",
+      "risk": "not seconds, natural motion or 35-40s source goal"
+    }
+  ],
+  "acceptance": {
+    "requireRealAgentBlenderMcp": true,
+    "requireCanvasEvidence": true,
+    "noH3ComfyUI": true,
+    "noFormalReview": true,
+    "noAutopassVisualQuality": true,
+    "shotsUnderTest": [
+      "Shot02",
+      "Shot03"
+    ]
+  }
+}

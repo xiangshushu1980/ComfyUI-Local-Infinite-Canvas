@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "T0": "407be99f75fc18ece5e61defd6da9c31a928465a85b7c2d0c121230fdb8da4b4",
+    "T1": "53c9011955df2016b4d2faf5263875c31db70171372f8186eccca992ca750884",
+    "T2": "f3f1c5552886360763a456ca8a042445f89baa295f39ceb48fd19649df8645e8",
+    "T4": "3449ec6f225cf547b105777de8249b8246b50221d3a118380f253ce69c31fc72"
+  },
+  "baseConfigs": {
+    "T0": "49fc6cf612c50d4779e9fa84fa61ef5fe2e81ffd6de3282404b2947b5ba93cc4",
+    "T1": "39933504e1037f08e35d8eefafd51c2973ca8418f8849ea3be26be20bc4aff64",
+    "T2": "2ef0ecd3d053071840721fd519bfcc405e109234e882edcf7b28a028f12a0652",
+    "T4": "1d8e77bdbafd45839bfe2d43fadd88943bb32efd25edcd888d2889cd040e0a22"
+  },
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "sourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+  "sourceLength": 245,
+  "work": "/tmp/war174-i5-real-qnpBLD"
+}

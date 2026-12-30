@@ -1,0 +1,37 @@
+You are the PRIMARY REVIEWER for Canvas Lab WAR-121 R3e. Continue the same gpt-6.2-astra HIGH session. Complete ONLY P3 (fill / carve / capsule / floor-support root cause and R3f proposal review) in this invocation.
+
+Read:
+- /home/sean/projects/canvas-lab/docs/validation/WAR-121/R3e-astra-high-review-20261201/STATUS.md
+- /home/sean/projects/canvas-lab/docs/validation/WAR-121/R3e-astra-high-review-20261201/00-baseline.md
+- /home/sean/projects/canvas-lab/docs/validation/WAR-121/R3e-astra-high-review-20261201/01-math-coordinate.md
+- /home/sean/projects/canvas-lab/docs/validation/WAR-121/R3e-astra-high-review-20261201/02-voxelization-parity.md
+- docs/validation/WAR-121/R3e-cpu-3d-reference-20261201/R3e-cpu-3d-reference-20261201.md
+- docs/validation/WAR-121/R3e-cpu-3d-reference-20261201/analyze_3d_cpu_reference.py
+- docs/validation/WAR-121/R3e-cpu-3d-reference-20261201/analyze-carve-clearance.py
+- docs/validation/WAR-121/R3e-cpu-3d-reference-20261201/r3e-cpu-3d-analysis.json
+- docs/validation/WAR-121/R3e-cpu-3d-reference-20261201/r3e-carve-axis-clearance.json
+- docs/validation/WAR-121/R3e-cpu-3d-reference-20261201/run-output.json and carve-axis-run-output.json
+- Original P3 route and door artifacts under /mnt/i/BlenderAssets/Incoming/WAR121-P3-20261123/; route samples, foot-plane and capsule center inputs.
+- Existing 2D CPU occupancy PGM/YAML and summary referenced in P1/P2.
+- Exact upstream source map (already verified against pinned commit) for src/lib/voxel/fill-exterior.ts, carve.ts, dilation.ts, flood-fill.ts, grid-ops.ts, voxelize.ts, and relevant writer/crop code. Distinguish actual GPU code path from CPU Python approximation.
+
+P3 QUESTIONS:
+1. Reconstruct the exact pipeline stages for this run: raw occupancy → cleanup → exterior fill → carve/clearance → reachability → final crop/inversion. Which stage changes which cells and counts? Verify saved stage metrics from retained arrays/JSON only.
+2. Validate the conclusion that fill leaves P3 route 169/169 free, but carve/clearance makes 0/169 reachable. Verify route coordinate frame, sample height, seed snap, grid origin/indexing, 6-neighbor flood-fill, boundaries, and whether the counts refer to free samples or reachable samples.
+3. Compare Python fill/carve/dilation/flood-fill with the pinned TypeScript implementation. Identify any semantic or numerical differences that weaken causal attribution. Do not rerun the full pipeline.
+4. Inspect the actual clearance kernels: current axis-aligned box (radius0.28m→kernelR2; yHalfExtent6), horizontal disk + vertical box, and true capsule (radius0.28m, total height1.70m). Verify capsule geometry and vertical axis; distinguish total height from centerline half-height. Determine whether the tests are apples-to-apples and whether any parameter/units assumption is uncalibrated.
+5. Test the floor-support hypothesis against retained occupancy evidence. Does the ground support surface occupy voxels that are then treated as solid obstacles and expanded by human clearance? Is the evidence sufficient to say this is the primary cause, or only a plausible mechanism? Distinguish global layer deletion (diagnostic only) from a valid local floor-support mask.
+6. Assess whether R3f should separate floor-support from obstacle occupancy; propose the smallest CPU-only experiment that preserves table/chair legs and other low obstacles while allowing ground contact. Define input, masks, kernels, key metrics, acceptance thresholds and failure cases. Do NOT implement or run it.
+7. Identify all claims that are not proven, especially real physical meters vs Blender units, other openings/doors, Gaussian geometry truth, capsule accuracy and generalization.
+
+RULES:
+- Do not read the independent Sol Medium review output, logs or prompt. It is still blind-reviewing P2.
+- Read-only. No code/data edits, no GPU/Hive lease, ComfyUI, Blender, H3, production, no full CPU/GPU experiment and no regenerated arrays.
+- Small read-only calculations on existing arrays and scalar geometry are allowed.
+- Only write in /home/sean/projects/canvas-lab/docs/validation/WAR-121/R3e-astra-high-review-20261201/.
+- Cite precise files, line numbers, formulas and existing measurements. Separate observed fact, inference and hypothesis.
+- P3 verdict only: accept / targeted-revision / block / unknown for the fill/carve/clearance root-cause analysis and proposed R3f plan. Do not issue overall R3e verdict yet.
+- Persist /home/sean/projects/canvas-lab/docs/validation/WAR-121/R3e-astra-high-review-20261201/03-fill-carve-clearance.md; update STATUS only after report is written and read back. Include model/effort/session ID, findings, R3f minimum CPU-only test proposal, and unresolved risks.
+- Do not continue to P4 in this invocation.
+
+Start P3 now.

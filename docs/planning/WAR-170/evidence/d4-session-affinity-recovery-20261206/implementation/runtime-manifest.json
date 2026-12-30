@@ -1,0 +1,7 @@
+{
+  "baseIndexSha256": "54a5ab343866849a80e9f7d2ff5d83fa02f9153e12dcfe832824cafeb58adecc",
+  "baseRawSha256": "5e6b8ab777b71588d506793a9917dc5775b9b4d913359918f5e752f10a3004e2",
+  "openai": "7.21.0",
+  "ws": "8.23.0",
+  "transport": "siwc-ws-v2"
+}

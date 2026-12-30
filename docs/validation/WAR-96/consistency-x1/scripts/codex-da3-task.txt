@@ -1,0 +1,8 @@
+WAR-96 方案 X：在 Eric **只运行一次**已经准备好的 Depth Anything 3 Base 单图推理脚本。业务输入为 2026-11-18 Qwen A1 已冻结 PNG，脚本只保存单视角深度、置信图与 GLB 2.5D 表面，不是完整室内 3D 重建，也不改生产源码。
+请先验证真实且非空的 $CODEX_THREAD_ID（你的真实 Codex host thread ID；严禁伪造或从文字中抄用），然后在你的 shell：
+- 只读检查 hive-resource occupancy --json、ComfyUI http://127.0.0.1:8188/queue、现有 depth_anything_3_base 权重和 GPU 空余资源。没有其他活跃 gpu:0 lease、队列空、显存大于 15GB 才允许申请。
+- 用 hive-resource lease acquire --owner WAR96-X1-Codex-DA3 --conversation-id "$CODEX_THREAD_ID" --resources gpu:0 --ttl 600000 唯一申请并读取真正 lease-id。
+- 运行且**只运行一次** python3 /home/sean/projects/canvas-lab/docs/validation/WAR-96/consistency-x1/scripts/run_da3_once.py --lease-id <真实租约 ID>。该脚本有防重机制、原始输入哈希校验、上传后回读、单次 POST 回执、保留所有请求/结果；不得自己另写 Comfy workflow / POST 或换 seed。
+- 若脚本明确 COMPLETED 且任务计算终止，释放本次自己拥有的 lease。若脚本在有提交的 UNKNOWN 状态失败则不要释放可能仍计算中的 lease，报告仍待恢复的 prompt/client ID 和阻塞。若明确终态失败，记录并释放；任何情况均不二次提交。
+- 不安装/下载任何模型，不启动新 Comfy 服务，不使用图像生成/H3，不更改 3D/Canvas 生产代码，不动 WAR96 旧 A1/B0/B1 资料，不清队列或干预他人作业。
+本次 Codex 只负责 GPU 资源准入与运行该单一脚本，成功请给出 run1/result.json 和 depth.png/confidence.png/surface.glb 的确切证据，不作任何额外模型调用。

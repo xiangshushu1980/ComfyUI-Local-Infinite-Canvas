@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-21T16:47:31.465173+00:00",
+  "comfyQueueAtAcquire": {
+    "pending": 0,
+    "running": 0
+  },
+  "hostIdentity": "ChatGPT→DCR (not CODEX_THREAD_ID or PI_SESSION_ID)",
+  "lease_id": "fafe81ba-e64e-4823-9ccc-f4caf2ac50d2",
+  "owner": "canvas-lab-chatgpt-dcr-WAR-108-V3-IMAGE-GUIDED-FLOWER",
+  "readiness": "eligible",
+  "requiresFinalRelease": true,
+  "source": "hive-resource lease acquire, ChatGPT-DCR",
+  "task": "WAR-108-V3-IMAGE-GUIDED-FLOWER",
+  "ttl_ms": 3600000
+}

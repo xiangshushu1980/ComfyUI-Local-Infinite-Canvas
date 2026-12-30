@@ -1,0 +1,12 @@
+{
+  "status": "ok",
+  "service": "strata",
+  "model": "qwen4-35b-a3b-ud-iq4_xs",
+  "max_context": 524288,
+  "loaded": false,
+  "images": true,
+  "image_generation": false,
+  "vision": null,
+  "thinking": null,
+  "reasoning_effort": null
+}

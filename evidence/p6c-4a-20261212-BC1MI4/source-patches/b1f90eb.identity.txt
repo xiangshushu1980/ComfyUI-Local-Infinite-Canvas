@@ -1,0 +1,1 @@
+b1f90ebbcc9a92ee6a586956ee7ffb9d1eee4fef feat(war-179): establish deterministic professional model registry and provider adapter

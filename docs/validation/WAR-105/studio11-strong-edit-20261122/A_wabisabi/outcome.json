@@ -1,0 +1,11 @@
+{
+  "status": "H3_HISTORY_SUCCESS",
+  "at": "2026-11-22T14:54:39+0800",
+  "variant": "A_wabisabi",
+  "promptId": "6de4abbb-5972-4f8e-be9a-751f9c5bd32b",
+  "elapsedSeconds": 276.1,
+  "video": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/studio11-strong-edit-20261122/A_wabisabi/A_wabisabi_H3.mp4",
+  "videoSHA256": "4a608ac2468cd1f59545b8a917fcb66c188cb4f52f7f506b554a1611b78c36e4",
+  "comfyOriginal": "/home/sean/projects/ComfyUI/output/WAR-105/Studio11-STRONG-A_wabisabi/Studio11_STRONG_A_wabisabi_seed34001_00001_.mp4",
+  "sourceSHA256": "b440f6d74a4c19251bb2c24fa09feb7af89037bff44a15a26ee05599d081e6f2"
+}

@@ -1,0 +1,9 @@
+Isolated Node tests: env -i PATH HOME TMPDIR XDG_CONFIG_HOME XDG_CACHE_HOME XDG_DATA_HOME XDG_STATE_HOME NODE_ENV=test LANG=C.UTF-8; private directories, bounded timeout.
+Repro: node --import tsx --test --test-name-pattern='R2a ' packages/server/src/models/local-workflows.test.ts
+Corrected timing: node --import tsx --test --test-name-pattern='R2a CPU proof heartbeat' packages/server/src/models/local-workflows.test.ts
+Initial fix: node --import tsx --test --test-name-pattern='R2a |R1b native user cancellation with lost release|R1c memory refusal' packages/server/src/models/local-workflows.test.ts
+Final targeted: node --import tsx --test --test-concurrency=2 packages/server/src/models/{local-workflows,real-local-workflows,local-workflow-progress,local-workflow-status}.test.ts
+Full fixed SHA: run-regression.sh <candidate> candidate-run gateway-fixture (archive pinned SHA + prior dependencies copied offline), compare-regression.py <R2 candidate-run> <current candidate-run>
+tsc: node_modules/.bin/tsc -p packages/server/tsconfig.json --pretty false
+Build: scripts/strata-caller/build-gate.sh <candidate> d7213856e2c629769d042c7d01cc6cd39e2137f4 <output> (twice; diff -r)
+Review: codex exec --skip-git-repo-check --ephemeral -s read-only -m gpt-6.3-astra -c 'model_reasoning_effort="medium"' --json -o <review> - < astra-input.txt (empty reviewer-cwd, timeout240)

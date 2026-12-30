@@ -1,0 +1,45 @@
+{
+  "status": "FOUND",
+  "stale_sources": 0,
+  "generation": 3,
+  "generation_time": 1795590731.4128296,
+  "scope": [
+    "docs"
+  ],
+  "coverage": [
+    "docs"
+  ],
+  "limit": 5,
+  "page": 0,
+  "offset": 0,
+  "total": 1,
+  "has_more": false,
+  "next_offset": null,
+  "source_offset": 0,
+  "results": [
+    {
+      "doc_id": "898e90d867545a3a",
+      "sha256": "898e90d867545a3a0b494f76c4489f762370fde5bd4380c11d0338e1b9b6c855",
+      "sources": [
+        {
+          "source_id": "10a5cfea4a8e3e3a594a4cfa",
+          "root": "/tmp/pdocs-war154-dual-zjTH3e/linked",
+          "path": "docs/stable.md",
+          "line": 2
+        },
+        {
+          "source_id": "7683027f4917c48282cf92fc",
+          "root": "/tmp/pdocs-war154-dual-zjTH3e/repo",
+          "path": "docs/stable.md",
+          "line": 2
+        }
+      ],
+      "source_count": 2,
+      "line": 2,
+      "snippet": "WAR154-DUAL-STABLE",
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    }
+  ]
+}

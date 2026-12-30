@@ -1,0 +1,15 @@
+# WAR-156 G1-R2 最终定向独立复核
+
+**Ready，可以进入 G2。** R1 剩余三个 P2 均在基线独立复现，并在冻结目标上判定为 **Closed**。完整回归 **74/74 通过，0 跳过、0 失败、0 错误**。本轮无需追加整改。原 2 项 P1、7 项 P2、4 项 P3 沿用 R1 的 Closed 裁定。[完整报告](</home/sean/projects/canvas-lab/docs/planning/WAR-156/G1-R2-recheck-astra-lOt2rM/review.md>) · [G0d 验收依据](/home/sean/projects/canvas-lab/docs/planning/WAR-156/G0d-minimum-development-and-acceptance-20261125.md:19)
+
+| R1 开放项 | 裁定 | 独立复现与验收结果 |
+|---|---|---|
+| P2-1 跨文件原样子树 | **Closed** | R1 错配旧 B/Evidence 第 5–6 行，报 0 个移动候选。R2 返回 1 个 `moved_candidate`，从 `docs/old.md` 的 A/Evidence 第 2–3 行配到 `docs/new.md` 的 B/Evidence 第 2–3 行。两个文件的 SHA 各自符合原件，两端子树原字节 SHA-256 均为 `8979bc60bb2dd41bec02823ee6675bcdeb1b5d12d14741c7352c5b7d84e7e2d7`。两个旧来源完全相同时，有、无竞争标题路径两组对照均返回 `INCOMPLETE` 和 3 条子节 `unknown`。同文件对照的 R1、R2 完整输出相同。[配对与歧义证据](/home/sean/projects/canvas-lab/docs/planning/WAR-156/G1-R2-recheck-astra-lOt2rM/probes.jsonl:1) |
+| P2-2 刷新后新增忽略规则 | **Closed** | Git 确认只有未跟踪的 `docs/n[1].md` 被忽略。R1 的 exact、regex 均仍返回正文。R2 两者均返回 `STALE`、`stale_sources=1`、0 条结果。已跟踪的 `n1.md` 和 `n[2].md` 仍能检索和读取。直接 read、locate 及已有 ID/source 均拒绝该 WIP。相对已验收该 WIP 的临时检查点，changes 返回 `unknown=1, deleted=0`。撤销忽略后，两种搜索及原 ID/source 无需再次 refresh 即恢复，检查点待处理数归零。[资格与恢复证据](/home/sean/projects/canvas-lab/docs/planning/WAR-156/G1-R2-recheck-astra-lOt2rM/probes.jsonl:9) |
+| P2-3 物理行号与原文读回 | **Closed** | 单 CR 原例在 R1 报第 1 行，读回 `# A\r`，整行正则漏报。R2 在 LF、CRLF、CR、混合换行四种文件中，exact 与首尾锚定 regex 均正确命中第 2、7 行。16 次使用命中返回的 ID、source、行号读回，均逐字节等于对应原行。U+2028、U+0085、U+2029 保留在第 2 行。四组扫描与读取均为 7 行，A、B 章节范围均为 1–5、6–7。文件、标题、直接正文和子树 SHA 均与独立原字节摘要一致，检索后源文件字节相同。[行号与原字节证据](/home/sean/projects/canvas-lab/docs/planning/WAR-156/G1-R2-recheck-astra-lOt2rM/probes.jsonl:40) |
+
+**冻结与回归。** 分支 `war-156/governance` 的 HEAD 为 `ae9a7cf18ea5273a3519ca623d083e39e1e9521e`，直接父提交为指定基线 `84a7879d8dc13e3eb080ecf68f8901647d89a280`。整改 diff 涉及 README、`pdocs.py` 和两份测试文件，`git diff --check` 通过。基线和目标均从 `git archive` 导出，目标副本的 `pdocs.py` 与工作树 SHA-256 一致。[冻结核验](/home/sean/projects/canvas-lab/docs/planning/WAR-156/G1-R2-recheck-astra-lOt2rM/freeze.txt) · [整改 diff](/home/sean/projects/canvas-lab/docs/planning/WAR-156/G1-R2-recheck-astra-lOt2rM/remediation.diff)
+
+在 R2 副本使用指定 I4 发布目录的 QMD 2.9.0（aa247d0）、Lychee 0.24.2 和发布 bin PATH，按指定 CPU 环境运行 `python3 -B -m unittest discover -s tests -v`。耗时 42.674 秒，changes 6 项、checkpoint 16 项、outline 11 项、pdocs 41 项均为 `ok`。[依赖与环境](/home/sean/projects/canvas-lab/docs/planning/WAR-156/G1-R2-recheck-astra-lOt2rM/dependencies.log) · [完整测试日志](/home/sean/projects/canvas-lab/docs/planning/WAR-156/G1-R2-recheck-astra-lOt2rM/regression.log)
+
+**证据完整性。** 定向实验使用临时 Git 仓及独立 `PDOCS_CACHE`。首次探针取错扫描快照层级，修正为 `complete.rows` 后从全新 fixture 完整重跑，最终 89 条记录包含三项通过断言。目标工作树复核前后均 clean。R1 原报告、探针脚本及结果、R2 整改报告、G0d 验收文件的前后 SHA-256 均一致。[独立探针](/home/sean/projects/canvas-lab/docs/planning/WAR-156/G1-R2-recheck-astra-lOt2rM/probes.py) · [输入摘要](/home/sean/projects/canvas-lab/docs/planning/WAR-156/G1-R2-recheck-astra-lOt2rM/inputs.sha256) · [收尾核验](/home/sean/projects/canvas-lab/docs/planning/WAR-156/G1-R2-recheck-astra-lOt2rM/final-check.txt)

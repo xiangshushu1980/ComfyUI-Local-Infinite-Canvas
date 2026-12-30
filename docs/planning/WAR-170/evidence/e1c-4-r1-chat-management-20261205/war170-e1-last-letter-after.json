@@ -1,0 +1,78 @@
+{
+  "project_sha256": "56bca1e7b48de5b8dd139d681d36ad4090436ba780e3496f5e6ba54f819531f1",
+  "agents": [
+    {
+      "threadId": "fabe8217-b0cc-4bc5-8359-a97cc0ac39f1",
+      "runId": "b73016a1-0627-48c2-b4d6-d202280c8b1c",
+      "role": "script",
+      "parentThreadId": null,
+      "status": "completed",
+      "archived": null
+    },
+    {
+      "threadId": "a034048a-e79e-4d97-8bb6-17dd1a3cfc25",
+      "runId": "bcab6f11-cbf6-4865-b4ed-3cc1768fd581",
+      "role": "script",
+      "parentThreadId": "fabe8217-b0cc-4bc5-8359-a97cc0ac39f1",
+      "status": "completed",
+      "archived": null
+    }
+  ],
+  "tasks": [
+    [
+      "T01",
+      "failed"
+    ],
+    [
+      "T02",
+      "failed"
+    ],
+    [
+      "T03",
+      "failed"
+    ],
+    [
+      "T05",
+      "succeeded"
+    ],
+    [
+      "T04",
+      "succeeded"
+    ]
+  ],
+  "catalog": {
+    "projectId": "war170-e1-story",
+    "canvasId": "war170-e1-last-letter",
+    "entries": [
+      {
+        "ref": "S@1",
+        "kind": "source",
+        "format": "text",
+        "sha256": "17d3cf19182393a1a827b6120c8264a49f4919912c44ee3cac56f62a9344a465",
+        "status": "immutable"
+      },
+      {
+        "ref": "N@1",
+        "kind": "script",
+        "format": "json",
+        "owner": "script",
+        "sha256": "de0f7ef91feccafb8adcb6763b19a78f0f0ddae3f43d0f3a5b2b622c542911a3",
+        "sourceSha": "17d3cf19182393a1a827b6120c8264a49f4919912c44ee3cac56f62a9344a465",
+        "attemptId": "b9cb9e81-1b7b-470b-9a0d-e3d77c73cce7",
+        "status": "candidate",
+        "approved": false
+      },
+      {
+        "ref": "N@2",
+        "kind": "script",
+        "format": "json",
+        "owner": "script",
+        "sha256": "0e241a9cee8d6ff4c0994bf0f4083823e215524671943788934d657196e58c29",
+        "sourceSha": "17d3cf19182393a1a827b6120c8264a49f4919912c44ee3cac56f62a9344a465",
+        "attemptId": "b73016a1-0627-48c2-b4d6-d202280c8b1c",
+        "status": "candidate",
+        "approved": false
+      }
+    ]
+  }
+}

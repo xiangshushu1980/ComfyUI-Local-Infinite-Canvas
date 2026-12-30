@@ -1,0 +1,329 @@
+{
+  "stage": "R2f CPU image-only structure/semantic diagnostics",
+  "not3DIdentityValidation": true,
+  "perMask": [
+    {
+      "observationId": "B_pull_f0001_stone-lantern_b00",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 1.0
+    },
+    {
+      "observationId": "B_pull_f0001_stone-lantern_b01",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 1.0
+    },
+    {
+      "observationId": "B_pull_f0001_stone-lantern_b02",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 1.0
+    },
+    {
+      "observationId": "B_pull_f0001_bamboo-fence_b00",
+      "componentsAtLeast25px": 9,
+      "componentsAtLeast100px": 4,
+      "largestFraction": 0.4783
+    },
+    {
+      "observationId": "B_pull_f0001_traditional-tiled-roof_b00",
+      "componentsAtLeast25px": 12,
+      "componentsAtLeast100px": 3,
+      "largestFraction": 0.4939
+    },
+    {
+      "observationId": "B_pull_f0001_traditional-tiled-roof_b01",
+      "componentsAtLeast25px": 15,
+      "componentsAtLeast100px": 4,
+      "largestFraction": 0.4888
+    },
+    {
+      "observationId": "B_pull_f0001_small-stone-bridge_b00",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 0.9995
+    },
+    {
+      "observationId": "B_pull_f0072_stone-lantern_b00",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 1.0
+    },
+    {
+      "observationId": "B_pull_f0072_stone-lantern_b01",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 1.0
+    },
+    {
+      "observationId": "B_pull_f0072_bamboo-fence_b00",
+      "componentsAtLeast25px": 10,
+      "componentsAtLeast100px": 4,
+      "largestFraction": 0.4904
+    },
+    {
+      "observationId": "B_pull_f0072_traditional-tiled-roof_b00",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 1.0
+    },
+    {
+      "observationId": "B_pull_f0072_small-stone-bridge_b00",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 0.9999
+    },
+    {
+      "observationId": "B_pull_f0144_stone-lantern_b00",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 1.0
+    },
+    {
+      "observationId": "B_pull_f0144_stone-lantern_b01",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 1.0
+    },
+    {
+      "observationId": "B_pull_f0144_bamboo-fence_b00",
+      "componentsAtLeast25px": 12,
+      "componentsAtLeast100px": 8,
+      "largestFraction": 0.4567
+    },
+    {
+      "observationId": "B_pull_f0144_bamboo-fence_b01",
+      "componentsAtLeast25px": 5,
+      "componentsAtLeast100px": 4,
+      "largestFraction": 0.4845
+    },
+    {
+      "observationId": "B_pull_f0144_traditional-tiled-roof_b00",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 1.0
+    },
+    {
+      "observationId": "B_pull_f0144_small-stone-bridge_b00",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 0.9995
+    },
+    {
+      "observationId": "C_pan_f0001_stone-lantern_b00",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 1.0
+    },
+    {
+      "observationId": "C_pan_f0001_stone-lantern_b01",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 1.0
+    },
+    {
+      "observationId": "C_pan_f0001_bamboo-fence_b00",
+      "componentsAtLeast25px": 8,
+      "componentsAtLeast100px": 6,
+      "largestFraction": 0.507
+    },
+    {
+      "observationId": "C_pan_f0001_bamboo-fence_b01",
+      "componentsAtLeast25px": 4,
+      "componentsAtLeast100px": 4,
+      "largestFraction": 0.5068
+    },
+    {
+      "observationId": "C_pan_f0001_traditional-tiled-roof_b00",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 1.0
+    },
+    {
+      "observationId": "C_pan_f0001_small-stone-bridge_b00",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 0.9983
+    },
+    {
+      "observationId": "C_pan_f0072_stone-lantern_b00",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 1.0
+    },
+    {
+      "observationId": "C_pan_f0072_bamboo-fence_b00",
+      "componentsAtLeast25px": 15,
+      "componentsAtLeast100px": 6,
+      "largestFraction": 0.4898
+    },
+    {
+      "observationId": "C_pan_f0072_bamboo-fence_b01",
+      "componentsAtLeast25px": 11,
+      "componentsAtLeast100px": 7,
+      "largestFraction": 0.4755
+    },
+    {
+      "observationId": "C_pan_f0072_traditional-tiled-roof_b00",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 1.0
+    },
+    {
+      "observationId": "C_pan_f0072_small-stone-bridge_b00",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 1.0
+    },
+    {
+      "observationId": "C_pan_f0144_stone-lantern_b00",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 1.0
+    },
+    {
+      "observationId": "C_pan_f0144_stone-lantern_b01",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 1.0
+    },
+    {
+      "observationId": "C_pan_f0144_bamboo-fence_b00",
+      "componentsAtLeast25px": 7,
+      "componentsAtLeast100px": 5,
+      "largestFraction": 0.4853
+    },
+    {
+      "observationId": "C_pan_f0144_traditional-tiled-roof_b00",
+      "componentsAtLeast25px": 2,
+      "componentsAtLeast100px": 2,
+      "largestFraction": 0.9742
+    },
+    {
+      "observationId": "C_pan_f0144_traditional-tiled-roof_b01",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 1.0
+    },
+    {
+      "observationId": "C_pan_f0144_small-stone-bridge_b00",
+      "componentsAtLeast25px": 1,
+      "componentsAtLeast100px": 1,
+      "largestFraction": 0.9999
+    }
+  ],
+  "roofFencePairs": [
+    {
+      "shot": "B_pull",
+      "frame": 1,
+      "roof": "B_pull_f0001_traditional-tiled-roof_b00",
+      "fence": "B_pull_f0001_bamboo-fence_b00",
+      "sharedPixels": 43884,
+      "smallerMaskOverlapFraction": 0.9391,
+      "roofModelSelfScore": 0.6170871257781982,
+      "classConflict": true
+    },
+    {
+      "shot": "B_pull",
+      "frame": 1,
+      "roof": "B_pull_f0001_traditional-tiled-roof_b01",
+      "fence": "B_pull_f0001_bamboo-fence_b00",
+      "sharedPixels": 46350,
+      "smallerMaskOverlapFraction": 0.9918,
+      "roofModelSelfScore": 0.8477148413658142,
+      "classConflict": true
+    },
+    {
+      "shot": "B_pull",
+      "frame": 72,
+      "roof": "B_pull_f0072_traditional-tiled-roof_b00",
+      "fence": "B_pull_f0072_bamboo-fence_b00",
+      "sharedPixels": 0,
+      "smallerMaskOverlapFraction": 0.0,
+      "roofModelSelfScore": 0.9698525667190552,
+      "classConflict": false
+    },
+    {
+      "shot": "B_pull",
+      "frame": 144,
+      "roof": "B_pull_f0144_traditional-tiled-roof_b00",
+      "fence": "B_pull_f0144_bamboo-fence_b00",
+      "sharedPixels": 0,
+      "smallerMaskOverlapFraction": 0.0,
+      "roofModelSelfScore": 0.9697980880737305,
+      "classConflict": false
+    },
+    {
+      "shot": "B_pull",
+      "frame": 144,
+      "roof": "B_pull_f0144_traditional-tiled-roof_b00",
+      "fence": "B_pull_f0144_bamboo-fence_b01",
+      "sharedPixels": 0,
+      "smallerMaskOverlapFraction": 0.0,
+      "roofModelSelfScore": 0.9697980880737305,
+      "classConflict": false
+    },
+    {
+      "shot": "C_pan",
+      "frame": 1,
+      "roof": "C_pan_f0001_traditional-tiled-roof_b00",
+      "fence": "C_pan_f0001_bamboo-fence_b00",
+      "sharedPixels": 0,
+      "smallerMaskOverlapFraction": 0.0,
+      "roofModelSelfScore": 0.9676603674888611,
+      "classConflict": false
+    },
+    {
+      "shot": "C_pan",
+      "frame": 1,
+      "roof": "C_pan_f0001_traditional-tiled-roof_b00",
+      "fence": "C_pan_f0001_bamboo-fence_b01",
+      "sharedPixels": 0,
+      "smallerMaskOverlapFraction": 0.0,
+      "roofModelSelfScore": 0.9676603674888611,
+      "classConflict": false
+    },
+    {
+      "shot": "C_pan",
+      "frame": 72,
+      "roof": "C_pan_f0072_traditional-tiled-roof_b00",
+      "fence": "C_pan_f0072_bamboo-fence_b00",
+      "sharedPixels": 0,
+      "smallerMaskOverlapFraction": 0.0,
+      "roofModelSelfScore": 0.9612008333206177,
+      "classConflict": false
+    },
+    {
+      "shot": "C_pan",
+      "frame": 72,
+      "roof": "C_pan_f0072_traditional-tiled-roof_b00",
+      "fence": "C_pan_f0072_bamboo-fence_b01",
+      "sharedPixels": 0,
+      "smallerMaskOverlapFraction": 0.0,
+      "roofModelSelfScore": 0.9612008333206177,
+      "classConflict": false
+    },
+    {
+      "shot": "C_pan",
+      "frame": 144,
+      "roof": "C_pan_f0144_traditional-tiled-roof_b00",
+      "fence": "C_pan_f0144_bamboo-fence_b00",
+      "sharedPixels": 194,
+      "smallerMaskOverlapFraction": 0.0215,
+      "roofModelSelfScore": 0.8002102375030518,
+      "classConflict": false
+    },
+    {
+      "shot": "C_pan",
+      "frame": 144,
+      "roof": "C_pan_f0144_traditional-tiled-roof_b01",
+      "fence": "C_pan_f0144_bamboo-fence_b00",
+      "sharedPixels": 0,
+      "smallerMaskOverlapFraction": 0.0,
+      "roofModelSelfScore": 0.967298150062561,
+      "classConflict": false
+    }
+  ],
+  "overlapFlags": 2
+}

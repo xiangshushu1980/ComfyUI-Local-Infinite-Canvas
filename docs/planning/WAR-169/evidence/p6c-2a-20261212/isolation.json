@@ -1,0 +1,31 @@
+{
+  "source_files": 1310,
+  "source_mismatches": [],
+  "dependency_roots": [
+    "apps/cli/node_modules",
+    "apps/desktop/node_modules",
+    "apps/docs/node_modules",
+    "apps/web/node_modules",
+    "node_modules",
+    "packages/ai-director/node_modules",
+    "packages/model-runtime/node_modules",
+    "packages/plugin-sdk/node_modules",
+    "packages/server/node_modules",
+    "packages/shared/node_modules",
+    "packages/workbench/node_modules",
+    "plugins/api-stats/node_modules",
+    "plugins/canvas-lab-director/node_modules",
+    "plugins/canvas-lab-gateway/node_modules",
+    "plugins/director-desk/node_modules",
+    "plugins/multi-format-renderer/node_modules",
+    "plugins/panorama/node_modules",
+    "plugins/template/node_modules",
+    "plugins/themes/node_modules",
+    "plugins/webdav-sync/node_modules"
+  ],
+  "links": 4518,
+  "bad_links": [],
+  "dependency_files": 74081,
+  "shared_main_inodes": 0,
+  "unchanged_refs": 10
+}

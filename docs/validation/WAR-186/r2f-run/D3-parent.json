@@ -1,0 +1,7 @@
+{
+  "parent": "C1 direct alpha blend",
+  "source": "r2e-run/review-cpu/direct-blend-erp.png",
+  "sha256": "cd25f7c00947ca1d0c436934f8b8be5c1b3c823a0d16a592c0c2ef4d46723870",
+  "reason": "D2 visual gate failed; authorized fallback",
+  "cutout_sha256": "dadb28f04125207b6d3377b3b5d01ffbcef6dcd585127b8c96b4837b1a9fa524"
+}

@@ -1,0 +1,13 @@
+{
+  "oldSideButtonCount": 0,
+  "models": [
+    "选择模型",
+    "gpt-6.1-terra",
+    "gpt-6-luna"
+  ],
+  "processPasswordFieldAbsent": true,
+  "startDisabled": true,
+  "settingsVisible": true,
+  "ownerConfigured": false,
+  "realModelSubmitted": false
+}

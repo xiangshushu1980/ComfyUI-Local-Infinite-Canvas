@@ -1,0 +1,16 @@
+{
+  "data": {
+    "leg_side": 0.085,
+    "shape": "table",
+    "size": [
+      2.0,
+      0.8,
+      0.75
+    ],
+    "tabletop_t": 0.055
+  },
+  "id": "REQ-table",
+  "kind": "procedural_proxy_geometry",
+  "measured_asset_card": null,
+  "schema_version": 1
+}

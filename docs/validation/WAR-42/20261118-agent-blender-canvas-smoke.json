@@ -1,0 +1,67 @@
+{
+  "task": "WAR-42",
+  "timeCapturedUTC": "2026-11-18T07:01:28.386201+00:00",
+  "testType": "live Canvas Agent same-thread MCP-to-Canvas text smoke",
+  "sourceCase": "WAR-90/WAR-37 R2 four-shot PILOT, NOT old WAR-95 eight-shot",
+  "sourceFile": "docs/planning/WAR-37/prototype-data.js",
+  "sourceFileSha256": "4033672345cb0c63f92adc496d50f1d069a3f27183c7622b9c76100ba7f8498c",
+  "sourceSha": "58c5895d5d041703fca10f56ffcb96792796953803d32c66edcb7f94b7c7318f",
+  "pilotRevision": "6cbcaf51a55e4bb0a097147eb34dd3cb",
+  "shot02TextSha256": "547f71e9cdb20bf0671890c7f0ab4c02c4c7f288fddabf4de87631d78d0553b6",
+  "agentThreadId": "01a1ed6f-0a0c-7953-af80-7a5e83864c5f",
+  "previousFailedThreadId": "01a1ed5f-85e1-74e2-9c17-e99b35c409eb",
+  "canvasProjectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "originalNodeIds": [
+    "war37-normal-BjDW-xgN-beat",
+    "war37-normal-BjDW-xgN-shot01",
+    "war37-normal-BjDW-xgN-shot02",
+    "war37-normal-BjDW-xgN-shot03",
+    "war37-normal-BjDW-xgN-shot04",
+    "war37-normal-BjDW-xgN-story"
+  ],
+  "nodeCountAfter": 7,
+  "connectionCountAfter": 0,
+  "originalSixIdSourceRevisionPreserved": true,
+  "smokeNodeId": "war42-blender-link-smoke-20261118",
+  "smokeNodeType": "text",
+  "smokeNodeTitle": "WAR-42 · Blender MCP 链路烟测（非 Shot02 白模）",
+  "smokeNodeMetadata": {
+    "studyOnly": true,
+    "war42Study": "blender-link-smoke",
+    "shotId": "Shot02",
+    "sourceSha": "58c5895d5d041703fca10f56ffcb96792796953803d32c66edcb7f94b7c7318f",
+    "formalApproval": false,
+    "content": "技术链路烟测：Canvas Agent 读取了当前 Shot02 并成功查询 Blender 默认场景。该场景不是当前四镜的白模，不能作为 Shot02 空间/可读性证据。"
+  },
+  "agentToolLogTitles": [
+    "调用工具：get_scene_info",
+    "调用工具：get_scene_info"
+  ],
+  "finalAgentMessage": "WAR-42 端到端烟测成功。\n\n- `canvas_get_state`：执行两次。首次核验前置条件全部匹配；末次核验总计 7 个节点、原 6 个节点 ID 均保留、0 条连接。\n- `mcp__blender__get_scene_info`：执行一次并成功，默认场景有 1 个网格、1 个相机、1 个灯光。\n- `canvas_apply_ops`：执行一次，仅添加了指定的普通 text 烟测节点。",
+  "blenderResult": {
+    "tool": "mcp__blender__get_scene_info",
+    "success": true,
+    "sceneObjects": 3,
+    "mesh": 1,
+    "camera": 1,
+    "light": 1
+  },
+  "scope": {
+    "agentActualToolCalls": true,
+    "blenderSceneIsFourShotModel": false,
+    "threeDSceneGenerated": false,
+    "mediaOrVideoGenerated": false,
+    "formalPlanRevision": false,
+    "formalApproval": false,
+    "canvasConnectionCreated": false
+  },
+  "remainingUnknowns": [
+    "3D scene-spec from R2 semantics",
+    "3D proxy modeling of Shot02/03",
+    "real Blender camera preview",
+    "audience readability",
+    "formal Candidate/Review/CAS",
+    "intermittent MCP startup timeout",
+    "optional cua_repl timeout"
+  ]
+}

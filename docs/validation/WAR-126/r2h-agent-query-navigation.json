@@ -1,0 +1,15 @@
+{
+  "status": "NOT_VERIFIED",
+  "sceneId": "WAR105-OldCourtyard-R2g",
+  "query": {
+    "action": "navigation",
+    "target": "stone lantern",
+    "relativeTo": "stone bridge"
+  },
+  "unit": "BU (source Blender units, physical metric scale unverified)",
+  "safeForNavigation": false,
+  "visibilityVerified": false,
+  "freePathVerified": false,
+  "candidateCenterIsNotPhysicalGeometry": true,
+  "reason": "No certified physical geometry, clearance, room/floor/portal topology"
+}

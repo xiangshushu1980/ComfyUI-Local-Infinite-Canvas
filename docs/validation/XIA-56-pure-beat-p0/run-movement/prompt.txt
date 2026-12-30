@@ -1,0 +1,33 @@
+subject_definitions:
+<Subject 1> is the woman in <Picture 1>, with short dark curly hair, a green cardigan, and a pale-purple top.
+<Subject 2> is the man in <Picture 2>, with short dark hair, a navy overshirt, and a white T-shirt.
+<Subject 3> is the café environment in <Picture 3>, including the round table, the white cup near the woman's starting position, and the daylight windows in the background.
+<Picture 3> is the composition anchor for [Shot 1], establishing the woman seated on the left and the man seated on the right of the round table.
+
+summary:
+[reference generation] In an eight-second café scene, <Subject 1> and <Subject 2> retain their appearances from their respective references. Starting from the arrangement in <Picture 3>, the woman rises in surprise, walks around the table, and takes the man's hand to stop him from leaving. He stays after she releases him, and she smiles with relief.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her identity, short dark curly hair, green cardigan, and pale-purple top remain consistent throughout.
+<Subject 2> (appears in [Shot 1]): fully_preserved - his identity, short dark hair, navy overshirt, and white T-shirt remain consistent throughout.
+<Subject 3> (appears in [Shot 1]): fully_preserved - the café, round table, white cup, and daylight windows remain consistent; the cup stays in its original place on the table.
+<Picture 3> ([Shot 1] opening composition): fully_preserved - the opening preserves the woman's left-side seat, the man's right-side seat, the round table between them, and the white cup near the woman.
+
+detailed_description:
+The video uses a naturalistic, grounded visual style, with daylight from the café windows illuminating the characters and table. The scene unfolds in one continuous shot.
+
+[Shot 1] A wide view follows the composition of <Picture 3>. <Subject 1>, the woman with short dark curly hair, a green cardigan, and a pale-purple top, sits on the left side of the round table. <Subject 2>, the man with short dark hair, a navy overshirt, and a white T-shirt, sits on the right. The white cup rests on the tabletop near the woman's starting position, and daylight windows fill the café background. Keep the table, cup, and café surroundings fixed in place throughout.
+
+From 00:00.000 to 00:01.500, the woman registers that the man is about to leave: her eyes widen and she rises quickly from her chair, looking toward him. He begins to stand from his seat on the right. A soft chair scrape accompanies their movement.
+
+From 00:01.500 to 00:04.000, the man comes fully upright and starts to move away from his chair. The woman walks around the outside of the round table toward him, moving from the left side to the right without crossing through the table or touching the cup. As she reaches him, he turns toward her. She extends one hand and gently takes one of his hands, stopping his departure. Their hands meet visibly beside the table.
+
+From 00:04.000 to 00:06.000, both stand on the right side of the table, facing each other. The woman holds his hand for a moment and looks at him; he remains still and returns her gaze. She then opens her hand and releases his. His hand falls naturally to his side, and he stays where he is.
+
+From 00:06.000 to 00:08.000, the woman's expression softens into a relieved smile as she sees that he has stayed. They remain facing each other beside the table through the final frame. The camera holds a steady wide composition that keeps both people, the table, and the untouched white cup visible. There is no dialogue.
+
+overall_soundscape:
+Quiet café room tone continues throughout, with subtle chair movement and footsteps synchronized to the characters' actions. No speech.
+
+non_diegetic_music:
+N/A

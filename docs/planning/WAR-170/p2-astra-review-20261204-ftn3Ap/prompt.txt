@@ -1,0 +1,5 @@
+独立审阅 WAR-170 P2，限新增专业 Agent 分析及交付，不重复既有架构审核。只读以下三个完整文件，核对 SHA：
+docs/planning/WAR-170/p1-agent-knowledge-design-frozen-20261204.md 931c02a4ed4f9c545bcaa7aa0186bab6315adf098daf78f01fdb5eb363b17cd0
+docs/planning/WAR-37/script-entity-product-discussion-20261204.md 213b0beacc5682f1a301743441adeb9f4c9559e5da28c56f1ba5e79b83e6a8cb
+docs/planning/WAR-170/p2-agent-delivery-candidate-v1-20261204.md 988fc4ac39a0a4f2b290ca3d63bbdd37fd597a17c8a104c141ecb3ab3ffaa667
+以原样例和P1 §6A为判据，不依赖其他聊天或历史审核，不使用Hindsight、MCP、联网、GPU，不修改任何文件。请从实际消费视图尝试复建各角色的任务，检验缺少/错配输入时是否有足够证据发现并纠正；检查四场两章分析完整性、事实/推断/候选/未知及批准、指代/实体同一性/故事时点/观众知情、单写与重复维护、专业方法/分析/维护/产出、跨角色知识粒度和长篇可扩展性。特别关注SC2未必读完、SC3原句与转身、SC4窗边对象不明、行李及列车身份；识别隐性过度推断和自我循环引用。指出纸面验证与运行实证的区别。输出中文、Ready/Conditional/Not ready，P1阻塞/P2需改/P3建议，逐项行号/原文锚点、最小整改及复核方法；最后给出能否进入用户确认的结论。只审查不实施、不展开P3–P5。

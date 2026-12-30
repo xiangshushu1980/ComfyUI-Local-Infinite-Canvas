@@ -1,0 +1,190 @@
+{
+  "stage": {
+    "experimentNo": 11,
+    "stageId": "S5_prop_moved",
+    "status": "SUCCESS",
+    "startedAtUtc": "2026-11-19T13:58:47.818718+00:00",
+    "endedAtUtc": "2026-11-19T13:58:48.287059+00:00",
+    "wallDurationMs": 468,
+    "targetId": "tv_remote",
+    "changedObjectIds": [
+      "tv_remote"
+    ],
+    "stationaryIds": [
+      "magazine",
+      "bowl"
+    ],
+    "stationaryWorldMatricesUnchanged": true,
+    "blendSha256": "27ac57d61e17df8e7a886e6224cca51b590365b1d06a961ab4fc38c473687373",
+    "views": {
+      "main": "2aa517ac253b00239896ad694ac5c3315ee844681b0c4681179d2c4fff91cc22",
+      "top": "4511a3f8fdd82f6d430778f2d8448c085b903bbb8bf4f2a4eda41910eb81eadf",
+      "reverse": "d44742354348a1de130f9050a90ff2f5e977a767d2e4f9ad80d7bf5e352fc475",
+      "detail": "9750570d208b02dd18f1ad6844c7463e6c6ac586e0a459b183c929aa9145ad43"
+    }
+  },
+  "before": {
+    "tv_remote": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -0.22
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -0.08
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.49
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "magazine": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -0.23
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -0.1
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.468
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "bowl": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.38
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.2
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.515
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "after": {
+    "tv_remote": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.34
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -0.27
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.474
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "magazine": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -0.23
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -0.1
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.468
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "bowl": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.38
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.2
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.515
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "actualSceneObjectsChanged": [
+    "tv_remote"
+  ],
+  "note": "Only assumed proxy geometry changed; no claim to have recovered invisible object shape."
+}

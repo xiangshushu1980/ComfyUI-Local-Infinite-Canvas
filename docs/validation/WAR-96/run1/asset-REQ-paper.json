@@ -1,0 +1,14 @@
+{
+  "data": {
+    "shape": "paper",
+    "size": [
+      0.34,
+      0.24,
+      0.033
+    ]
+  },
+  "id": "REQ-paper",
+  "kind": "procedural_proxy_geometry",
+  "measured_asset_card": null,
+  "schema_version": 1
+}

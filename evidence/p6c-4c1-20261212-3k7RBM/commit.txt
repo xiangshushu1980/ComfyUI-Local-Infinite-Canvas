@@ -1,0 +1,12 @@
+commit e0027af1db81bd1304171a5602f6973c1dc8e87d
+Author:     shushu <xiangshushu@hotmail.com>
+AuthorDate: Sat Dec 12 21:07:15 2026 +0800
+Commit:     shushu <xiangshushu@hotmail.com>
+CommitDate: Sat Dec 12 21:07:15 2026 +0800
+
+    feat(routing): bind native professional sessions to explicit remote model routes
+
+ packages/server/src/models/director-e1c.test.ts  |   4 +
+ packages/server/src/models/director-text.test.ts |  92 +++++++++++++++++++
+ packages/server/src/models/director-text.ts      | 111 +++++++++++++++++------
+ 3 files changed, 178 insertions(+), 29 deletions(-)

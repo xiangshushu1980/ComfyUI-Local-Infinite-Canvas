@@ -1,0 +1,195 @@
+{
+  "status": "FOUND",
+  "generation": 1,
+  "scope": [
+    "docs"
+  ],
+  "limit": 5,
+  "page": 0,
+  "offset": 0,
+  "total": 9,
+  "candidate_limit": 100,
+  "candidate_results_truncated": false,
+  "has_more": true,
+  "next_offset": 3,
+  "source_offset": 0,
+  "results": [
+    {
+      "doc_id": "cc94e6afb4394b90",
+      "sha256": "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87",
+      "sources": [
+        {
+          "source_id": "a689c6a25c5e4462ee548545",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "93a5454b935feb50dbdb7417",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "8509487efb0ef2d66fd12a6f",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "0065fc7140fdf912d2439b16",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "1d15666a3fcad6dd60a64139",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "af0f1dc6b943bf478b863bbd",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "db281a3c009e706ad09fbdb9",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "a84b5d42568166a8be293f0b",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "824633a3d5091c5e46f178cb",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 9,
+      "line": 1,
+      "line_approximate": true,
+      "snippet": "1: @@ -1,3 @@ (0 before, 121 after)\n2: # WAR-98 · 阶段 A：多窗口持久化安全与刷新恢复证据（2026-11-20）\n3: \n4: > 状态：阶段 A 的**隔离验证已完成**；正式旧浏览器窗口未刷新、未覆盖。本文是本任务的研究与实验权威正文。所有实验都不运行 GPU、Qwen、DA3、H3。",
+      "score": 0.9,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "1bb74c13507467b2",
+      "sha256": "1bb74c13507467b214aefa45ce098e9c57eb7ebe2d3354e4edb463850fab1c44",
+      "sources": [
+        {
+          "source_id": "25386bddf862dbe842774375",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+          "line": 42,
+          "line_approximate": true
+        },
+        {
+          "source_id": "731d11179774540e3aba3d1d",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+          "line": 42,
+          "line_approximate": true
+        },
+        {
+          "source_id": "238cf234efa418f6a96cf200",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+          "line": 42,
+          "line_approximate": true
+        },
+        {
+          "source_id": "328d704b88c54ac6af44a444",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+          "line": 42,
+          "line_approximate": true
+        },
+        {
+          "source_id": "0caadd7e6fdda3f8b75b8727",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+          "line": 42,
+          "line_approximate": true
+        },
+        {
+          "source_id": "c271a2f554f0b74381baca82",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+          "line": 42,
+          "line_approximate": true
+        },
+        {
+          "source_id": "d34557f267536df8d1d6a4de",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+          "line": 42,
+          "line_approximate": true
+        },
+        {
+          "source_id": "44a6517c5a85a9aa9a9dee73",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+          "line": 42,
+          "line_approximate": true
+        },
+        {
+          "source_id": "a9301b6630262ef48b45611f",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "path": "docs/validation/WAR-96/layered-recovery-lessons.md",
+          "line": 42,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 9,
+      "line": 42,
+      "line_approximate": true,
+      "snippet": "1: @@ -41,4 @@ (40 before, 19 after)\n2: \n3: ## 014｜S3 独立发布和多窗口真实显示回归（2026-11-20）\n4: \n5: | 编号 | 来源/阶段 | 实际证据 | 经验及应对 | 回归状态 |",
+      "score": 0.89,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "748cc8d18d90d6ca",
+      "sha256": "748cc8d18d90d6cae293503bd1ab615806ed0b332818fb3761d4d4e8e283fa12",
+      "sources": [
+        {
+          "source_id": "76228275e72951a291f72d0c",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-96/experiment-014-dining-props/README.md",
+          "line": 36,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 9,
+      "line": 36,
+      "line_approximate": true,
+      "snippet": "1: @@ -35,4 @@ (34 before, 4 after)\n2: - 同一个 canvas.localhost 项目的另一个 Chrome 窗口仍显示 **162 节点且无 014**；browser-014/after014-window-1.png。两个窗口各自拥有真实 Canvas Agent 客户端，同项目但内存状态不同。canvas-multiclient-divergence.json 记录目标客户端 178 节点／83 连线与旧客户端 162 节点／75 连线。\n3: - **浏览器可见性对正确窗口 PASS，跨客户端一致性 FAIL/UNRESOLVED**。不能把",
+      "score": 0.89,
+      "ambiguous_path_version": false,
+      "sources_omitted": 8,
+      "source_next_offset": 1
+    }
+  ],
+  "output_truncated": true,
+  "returned": 3
+}

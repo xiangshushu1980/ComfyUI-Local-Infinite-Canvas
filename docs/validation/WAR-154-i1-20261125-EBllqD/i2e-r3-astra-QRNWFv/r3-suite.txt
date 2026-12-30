@@ -1,0 +1,4 @@
+test_actual_cli_oversized_line_is_terminal_and_bounded (test_pdocs.PdocsLifecycle.test_actual_cli_oversized_line_is_terminal_and_bounded) ... ok
+test_cli_search_pagination_no_hit_and_long_line (test_pdocs.PdocsLifecycle.test_cli_search_pagination_no_hit_and_long_line) ... ok
+test_cli_source_mapping_continuation (test_pdocs.PdocsLifecycle.test_cli_source_mapping_continuation) ... ok
+test_cold_ambiguity_precedes_unavailable_coverage (test_pdocs.PdocsLifecycle.test_cold_ambiguity_precedes_unavailable_coverage) ... 

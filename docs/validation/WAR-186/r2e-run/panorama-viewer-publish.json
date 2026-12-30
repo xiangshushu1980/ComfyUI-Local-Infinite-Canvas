@@ -1,0 +1,60 @@
+{
+  "projectId": "eddd222b168c41d7aa6542667fc437d1",
+  "nodeCount": 35,
+  "viewers": [
+    {
+      "id": "3ca28cbea99e4d808b152eac3971b979",
+      "type": "panorama:viewer",
+      "title": "B0 · 原始全景（双击交互）",
+      "position": {
+        "x": 1950,
+        "y": 200
+      },
+      "width": 680,
+      "height": 340,
+      "metadata": {
+        "storageKey": "image:8f97b9382f584228a017b48eae2ce2b5",
+        "content": "",
+        "status": "success",
+        "mediaKind": "image",
+        "naturalWidth": 2048,
+        "naturalHeight": 1024,
+        "bytes": 2401690,
+        "mimeType": "image/png",
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2d-run/B0/output-9-0.png",
+        "sha256": "c99e3261ca60e449c25ab25fcadf7ef59336422f0cd0e20f4c30b3cc189d0f61",
+        "issueId": "WAR-186",
+        "studyOnly": true,
+        "interactive": false
+      }
+    },
+    {
+      "id": "64c8c263a8ec4f5dab670110b6759764",
+      "type": "panorama:viewer",
+      "title": "C1 · 修订全景（双击交互）",
+      "position": {
+        "x": 1950,
+        "y": 585
+      },
+      "width": 680,
+      "height": 340,
+      "metadata": {
+        "storageKey": "image:68776c55cee04ab19b62b9141dece64e",
+        "content": "",
+        "status": "success",
+        "mediaKind": "image",
+        "naturalWidth": 2048,
+        "naturalHeight": 1024,
+        "bytes": 1995620,
+        "mimeType": "image/png",
+        "sourcePath": "/home/sean/projects/canvas-lab/docs/validation/WAR-186/r2e-run/C1-patched/edited-erp.png",
+        "sha256": "dca279f96d061064086bbae2eea3818785569132e61aeab61bd232595baf9793",
+        "issueId": "WAR-186",
+        "studyOnly": true,
+        "interactive": false
+      }
+    }
+  ],
+  "plugin": "canvas-plugin-panorama@1.0.0",
+  "originalNodesUnchanged": true
+}

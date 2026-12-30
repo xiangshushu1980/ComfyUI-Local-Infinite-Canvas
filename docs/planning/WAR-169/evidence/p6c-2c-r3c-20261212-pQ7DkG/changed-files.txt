@@ -1,0 +1,7 @@
+ .../src/models/strata-lease-protocol.test.ts       | 45 +++++++++++++++++++
+ .../server/src/models/strata-lease-protocol.ts     | 11 ++++-
+ packages/server/src/models/strata-real-io.test.ts  | 51 ++++++++++++++++++++--
+ .../server/src/models/strata-runtime-contract.ts   |  9 ++--
+ scripts/strata-caller/README.md                    | 35 ++++++++++++---
+ scripts/strata-caller/build-gate.sh                |  3 +-
+ 6 files changed, 138 insertions(+), 16 deletions(-)

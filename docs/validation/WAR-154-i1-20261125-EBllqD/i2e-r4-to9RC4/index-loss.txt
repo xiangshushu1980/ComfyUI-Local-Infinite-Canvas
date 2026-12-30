@@ -1,0 +1,3 @@
+Reopened index: INCOMPLETE exact: FOUND active rows: 0
+Recovery: FOUND
+wall=3.43 exit=0

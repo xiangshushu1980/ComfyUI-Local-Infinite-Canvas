@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "value": {
+    "binding": {
+      "projectId": "canvas-2b106d54f783ffe206197082890f16b5d75cf8b0a78e02a5bb2858f8f18e86a9",
+      "canvasId": "6143e7a058644e89bc2e6516d8fc0800",
+      "sceneId": "SC-SCRIPT"
+    },
+    "result": {
+      "processId": "b9c87276-4fc0-4761-9aea-237a03614864",
+      "tasks": [
+        {
+          "id": "5de0342d-7593-4a41-94c0-0b11bff772aa",
+          "task_key": "script"
+        }
+      ]
+    }
+  }
+}

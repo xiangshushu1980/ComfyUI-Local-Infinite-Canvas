@@ -1,0 +1,8 @@
+{
+  "case": "wait",
+  "filled": true,
+  "videoMetadata": true,
+  "isolatedProject": true,
+  "interceptedWrites": 0,
+  "pageErrors": []
+}

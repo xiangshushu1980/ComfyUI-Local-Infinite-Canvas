@@ -1,0 +1,7 @@
+d721385 fix(resource): reconcile CPU proof custody before confirming cancellation
+f368caf fix(resource): preserve admission pause after confirmed release recovery
+2440e28 fix(resource): cancel native Comfy only before prompt dispatch
+9d81586 fix(resource): enforce memory permit freshness at compute dispatch
+b387148 fix(resource): include memory admission in fixed-SHA Strata package
+a410720 feat(resource): enforce Hive memory admission at new compute boundaries
+6464523 feat(resource): restore bounded Hive memory admission primitive

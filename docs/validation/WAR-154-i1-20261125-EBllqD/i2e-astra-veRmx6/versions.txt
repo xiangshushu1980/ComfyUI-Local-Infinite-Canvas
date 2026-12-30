@@ -1,0 +1,11 @@
+Python 3.12.3
+ripgrep 15.2.0 (rev e89fff89ac)
+git version 2.43.0
+v24.18.0
+qmd 2.9.0 (aa247d0)
+lychee 0.24.2
+5a046eff999b144fc888911f6bb81362118472d6d1706f128394eb49996f5704  pdocs.py
+8edb1ab03178702a36bf34398701acedade3bfe1f9f25f520bb5b64dd0ec01f7  tests/test_pdocs.py
+5c44b077feb43359fb7ad0fd60452e33e1ed8a7bfdbfe6fdad029a020252943b  /tmp/war152-r1a-fx1VAC/lychee
+2c16bab388d0d0468a973176c0e3f372be273c6e
+766aa027cd8d88f921d28702fecb4b04c6d1bd47

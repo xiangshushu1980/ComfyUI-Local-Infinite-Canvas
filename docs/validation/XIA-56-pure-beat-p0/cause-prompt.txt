@@ -1,0 +1,22 @@
+subject_definitions:
+<Subject 1> is the woman in <Picture 1>, with short dark curly hair and a green cardigan. Preserve her recognizable facial identity and clothing throughout.
+<Subject 2> is the man in <Picture 2>, with short dark hair and a navy jacket. Preserve his recognizable facial identity and clothing throughout.
+
+summary:
+[reference generation] An eight-second scene follows <Subject 1> and <Subject 2> in the same kitchen. A boiling kettle startles her as she cuts vegetables; her elbow knocks a cup off the table, and he catches it before it hits the floor. They exchange relieved smiles without dialogue.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her identity, short dark curly hair, and green cardigan remain consistent throughout the scene.
+<Subject 2> (appears in [Shot 1]): fully_preserved - his identity, short dark hair, and navy jacket remain consistent throughout the scene.
+
+detailed_description:
+The video has a naturalistic live-action look, with warm kitchen light and continuous, believable movement. The entire eight-second sequence unfolds in one continuous medium-wide shot, keeping both people, the table edge, and the falling cup visible.
+[Shot 1] In the same kitchen, <Subject 1>, the woman from <Picture 1> with short dark curly hair and a green cardigan, stands at one side of a table, cutting vegetables on a board. A cup sits close to the edge beside her. <Subject 2>, the man from <Picture 2> with short dark hair and a navy jacket, stands on the opposite side of the table, within reach of the cup. A kettle is visible behind her on the counter. The camera stays steady and slightly angled toward the table, showing the cup's path and the space below it. Soft knife taps sound as she cuts.
+
+Around 00:01.500, the kettle suddenly boils and releases a visible burst of steam with a sharp hiss. <Subject 1> flinches and turns her upper body toward the kettle; her elbow strikes the cup at the edge with a small clink. Around 00:03.000, the cup tips over the edge and begins falling toward the floor. Its downward movement remains visible in the same frame. <Subject 2> reacts immediately, reaching across from the other side and closing his hand around the falling cup before it reaches the floor. The cup stays intact, held securely above the ground. Around 00:05.500, he lifts it back into view. <Subject 1> sees the catch, relaxes her shoulders, and lets out a quiet breath of relief. By the final moment, the two look at each other and smile warmly. Their faces, hair, and clothing remain consistent with their respective references. No one speaks.
+
+overall_soundscape:
+Quiet kitchen room tone under close, natural sounds: gentle chopping, the sudden kettle hiss, a ceramic clink, the movement of the falling cup, and a soft relieved exhale. No dialogue.
+
+non_diegetic_music:
+N/A

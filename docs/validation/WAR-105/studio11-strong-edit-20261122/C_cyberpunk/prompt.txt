@@ -1,0 +1,19 @@
+subject_definitions:
+<Subject 1> is the empty Studio 11 apartment represented in <Video 1>: sofa and branches on the LEFT, doorway to the dining zone on the RIGHT, windows, wall artwork, dining furniture.
+<Video 1> is the 141-frame, 24fps, 5.875-second Blender native Gaussian-splatting VIDEO of this SAME room, filmed with a substantial sideways truck combined with forward dolly, revealing strong changing parallax between foreground sofa and the dining-room furniture. The source camera trajectory and spatial structure are the video-editing reference.
+
+summary:
+[video editing] The target video is an edited version of <Video 1>. Transform the WHOLE apartment into a completely different cinematic cyberpunk future lounge: futuristic architecture, new furniture, neon emission, holographic technology, and strongly changed overall aesthetic. Preserve source moving camera and broad room topology.
+
+retention_analysis:
+<Video 1> (throughout [Shot 1]): fully_preserved - Follow the source one-take camera translation and perspective change, without cutting or freezing the opening frame.
+<Subject 1> (throughout [Shot 1]): partially_preserved - Follow Video 1 continuous rightward-and-forward camera path, spatial parallax and 5.875 seconds. The doorway opening, relative room boundaries, window plane and position of lounge zone versus former dining zone remain roughly spatially consistent. Every object and visible material may be profoundly redesigned; this is a scene-wide world transformation.
+
+detailed_description:
+[Shot 1] A spectacular photorealistic near-future CYBERPUNK LOUNGE in the same two connected rooms during night. Replace white plaster walls with dark graphite architectural panels, brushed titanium ribs and luminous cyan-violet light strips, replace original beige sofa with sculptural black leather low modular lounge, replace traditional wall artwork with a luminous transparent holographic display, replace the dining nook beyond the central passage with a futuristic cocktail lounge containing a hexagonal illuminated table, angular sleek chairs, floating translucent UI panels and softly glowing synthetic plants. Through the window see rainy electric-blue city neon. Rich magenta and teal highlights, reflective flooring, coherent real parallax and spatial depth as the camera moves right and forward. Make a dramatic total scene overhaul, not a subtle color grade. No people.
+
+overall_soundscape:
+Quiet room tone; no dialogues.
+
+non_diegetic_music:
+N/A

@@ -1,0 +1,12 @@
+{
+  "attempt": {
+    "projectId": "late-story",
+    "attemptId": "b275d2f3-9746-401d-9c80-c7de155e4faa",
+    "executor": "codex-compiler",
+    "requestId": "dca5157e-2161-407f-864b-7caaff13ae6e",
+    "requestSha": "bbaf205bd4b191133ea8b7a40bf622936f9c0ab4697247deda965a03d93447ea"
+  },
+  "threadId": "test-thread",
+  "turnId": "test-turn-1",
+  "at": 1797087691112
+}

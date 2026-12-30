@@ -1,0 +1,13 @@
+{
+  "available_vram_bytes": 8460444588,
+  "comfyui_version": "0.44.0",
+  "input_source": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-010-office-props/qwen_source.png",
+  "lease_id": "ffb68584-ce3e-4d39-ad11-361faf4a5652",
+  "mode": "mono",
+  "model": "depth_anything_3_base.safetensors",
+  "queue_pending": 0,
+  "queue_running": 0,
+  "resolution": 504,
+  "scope": "single_image_not_metric_not_multiview",
+  "source_sha": "e04ed50aced7f0c377d627a42897afe1b08c40cfe2c9f3ace1b45447555116d5"
+}

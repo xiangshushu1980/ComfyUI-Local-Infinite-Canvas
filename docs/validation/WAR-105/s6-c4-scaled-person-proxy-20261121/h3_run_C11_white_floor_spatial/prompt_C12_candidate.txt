@@ -1,0 +1,23 @@
+subject_definitions:
+<Subject 1> is the woman from <Picture 1>, wearing a green cardigan. She is represented throughout <Video 1> by the shorter grey human-shaped stand-in travelling ahead along the path, farther from the camera.
+<Subject 2> is the man from <Picture 2>, wearing a navy jacket. He is represented throughout <Video 1> by the taller grey human-shaped stand-in travelling behind Subject 1, nearer the camera.
+<Video 1> is a moving spatial diagram of one scene, with two human-shaped stand-ins, a white floor, a fixed red column, and a fixed yellow column. Each stand-in marks the position, facing and motion of one character over time.
+
+summary:
+[reference generation] Generate one continuous realistic shot of the two people from Pictures 1 and 2, using the two moving stand-ins in Video 1 as their corresponding on-screen motion and position guides. Render each stand-in as its corresponding realistic person, one for one.
+
+retention_analysis:
+<Subject 1>: Use the woman's face, hair and clothing from Picture 1. Follow the shorter leading stand-in's on-screen trajectory and facing in Video 1.
+<Subject 2>: Use the man's face, hair and clothing from Picture 2. Follow the taller trailing stand-in's on-screen trajectory and facing in Video 1.
+<Video 1> environment: Reference the white floor and the two stationary red and yellow columns, including their positions relative to the people through time.
+<Video 1> camera: Use the camera shot in Video 1 as a weak reference.
+<Video 1> movement: The stand-ins are abstract guides to character placement and direction, not additional scene participants. The two characters travel away from the camera along the forward routes indicated by the stand-ins. Render natural human walking motion while following their positions and facing directions.
+
+detailed_description:
+[Shot 1] One continuous shot. The woman is the shorter leading stand-in made realistic; the man is the taller trailing stand-in made realistic. Both travel forward away from the camera along their respective routes shown in Video 1. Preserve their order and approximate screen positions relative to the stationary red and yellow columns throughout the shot. Their bodies move with natural walking steps and relaxed arms. Use the camera shot in Video 1 as a weak reference.
+
+overall_soundscape:
+Gentle footsteps.
+
+non_diegetic_music:
+N/A

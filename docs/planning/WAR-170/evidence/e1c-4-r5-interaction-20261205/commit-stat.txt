@@ -1,0 +1,19 @@
+0c4b62d WAR-170 R5: simplify projection controls and attach NPCs to work targets
+ packages/server/src/models/director-text.ts        | 42 ++++++++-----
+ .../src/models/professional-activity.test.ts       | 13 ++++
+ .../server/src/models/professional-activity.ts     | 29 +++++++++
+ packages/shared/src/canvas/ops/apply.ts            |  3 +-
+ packages/shared/src/canvas/ops/projection.ts       |  2 +-
+ .../components/agent/professional-agent-layer.tsx  | 72 +++++++++++++++++-----
+ .../src/components/canvas/use-canvas-toolbar.tsx   |  3 +-
+ packages/workbench/src/lib/canvas/canvas-clear.tsx |  4 +-
+ packages/workbench/src/lib/canvas/node-actions.ts  |  2 +-
+ packages/workbench/src/pages/canvas/project.tsx    |  2 +-
+ .../src/stores/use-professional-agent-store.ts     |  2 +-
+ .../canvas-lab-director/script-projection.test.ts  |  8 +--
+ .../skills/script-skill/AGENTS.md                  |  2 +-
+ plugins/canvas-lab-director/src/operator.tsx       | 17 +++--
+ plugins/canvas-lab-director/src/script-node.tsx    | 42 +++++--------
+ .../canvas-lab-director/src/script-projection.ts   |  2 +-
+ plugins/canvas-lab-director/src/tools.ts           |  2 +-
+ 17 files changed, 168 insertions(+), 79 deletions(-)

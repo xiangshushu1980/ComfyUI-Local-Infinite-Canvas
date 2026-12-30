@@ -1,0 +1,14 @@
+{
+  "dimensions": [
+    2048,
+    1024
+  ],
+  "edge_mae_rgb": 5.83203125,
+  "horizontal_adjacent_mae_rgb": 1.53640615940094,
+  "target_view": {
+    "yaw": 65,
+    "pitch": -20,
+    "horizontal_fov": 100,
+    "note": "content-driven inspection, not measured camera calibration"
+  }
+}

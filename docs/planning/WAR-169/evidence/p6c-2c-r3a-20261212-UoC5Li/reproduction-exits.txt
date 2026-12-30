@@ -1,0 +1,2 @@
+strata=1
+comfy=1

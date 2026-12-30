@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-22T16:39:12.023125+00:00",
+  "comfyQueueAtAcquire": {
+    "pending": 0,
+    "running": 0
+  },
+  "hostIdentity": "ChatGPT→DCR (not CODEX_THREAD_ID or PI_SESSION_ID)",
+  "lease_id": "9391bd7f-497e-460b-9b11-4799a9720ce5",
+  "owner": "canvas-lab-chatgpt-dcr-WAR-116-GAUSSIAN-COLLISION-CPU-GPU-PROBE",
+  "readiness": "eligible",
+  "requiresFinalRelease": true,
+  "source": "hive-resource lease acquire, ChatGPT-DCR",
+  "task": "WAR-116-GAUSSIAN-COLLISION-CPU-GPU-PROBE",
+  "ttl_ms": 900000
+}

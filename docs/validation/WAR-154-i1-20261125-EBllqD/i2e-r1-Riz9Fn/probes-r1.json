@@ -1,0 +1,2667 @@
+{
+  "ly-real": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/audit",
+      "audit",
+      "--links"
+    ],
+    "rc": 1,
+    "bytes": 2567,
+    "out": {
+      "status": "COMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 4,
+      "submitted_files": 4,
+      "checked_files": 4,
+      "broken_count": 2,
+      "timeout_count": 0,
+      "skipped_external_count": 2,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 0
+      },
+      "findings": [
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/audit",
+          "path": "docs/read.md",
+          "source_id": "3ccb080d35229c303216ca37",
+          "source_sha256": "32724a952b662f418e8b2984fd5a78cc3dcf203262b68349b6db5a4f99c1afb9",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/audit/docs/absent.md",
+          "line": 1,
+          "column": 22,
+          "reason": "File not found. Check if file exists and path is correct"
+        },
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/audit",
+          "path": "docs/read.md",
+          "source_id": "3ccb080d35229c303216ca37",
+          "source_sha256": "32724a952b662f418e8b2984fd5a78cc3dcf203262b68349b6db5a4f99c1afb9",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/audit/docs/target.md#other",
+          "line": 1,
+          "column": 39,
+          "reason": "Cannot find fragment"
+        }
+      ],
+      "skipped_external": [
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/audit",
+          "path": "docs/read.md",
+          "source_id": "3ccb080d35229c303216ca37",
+          "source_sha256": "32724a952b662f418e8b2984fd5a78cc3dcf203262b68349b6db5a4f99c1afb9",
+          "url": "https://example.invalid/a",
+          "line": 1,
+          "column": 65,
+          "reason": "Excluded"
+        },
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/audit-other",
+          "path": "docs/read.md",
+          "source_id": "213523ead0211f0c5db27336",
+          "source_sha256": "232eec8665ffe0071aff167821c272791646e8c76404f1e478621cffd777c51c",
+          "url": "https://example.invalid/a",
+          "line": 1,
+          "column": 22,
+          "reason": "Excluded"
+        }
+      ],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 4,
+      "returned": 4,
+      "next_offset": null,
+      "has_more": false,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-read-only-default": true,
+  "ly-absent-scope": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/audit",
+      "--scope",
+      "docs/none",
+      "audit",
+      "--links"
+    ],
+    "rc": 0,
+    "bytes": 944,
+    "out": {
+      "status": "COMPLETE",
+      "scope": [
+        "docs/none"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 0,
+      "submitted_files": 0,
+      "checked_files": 0,
+      "broken_count": 0,
+      "timeout_count": 0,
+      "skipped_external_count": 0,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 0
+      },
+      "findings": [],
+      "skipped_external": [],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 0,
+      "returned": 0,
+      "next_offset": null,
+      "has_more": false,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-symlink-scope": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/audit",
+      "--scope",
+      "docs/symlink.md",
+      "audit",
+      "--links"
+    ],
+    "rc": 2,
+    "bytes": 1260,
+    "out": {
+      "status": "INCOMPLETE",
+      "scope": [
+        "docs/symlink.md"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 0,
+      "submitted_files": 0,
+      "checked_files": 0,
+      "broken_count": 0,
+      "timeout_count": 0,
+      "skipped_external_count": 0,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 1,
+        "scan_errors": 1,
+        "tree_errors": 0,
+        "checker_errors": 0
+      },
+      "findings": [],
+      "skipped_external": [],
+      "skipped_other": [],
+      "scope_gaps": [
+        {
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/audit",
+          "scope": "docs/symlink.md",
+          "reason": "scope exists but was not observable"
+        }
+      ],
+      "scan_errors": [
+        {
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/audit",
+          "scope": "docs/symlink.md",
+          "error": "scope starts through symlink"
+        }
+      ],
+      "tree_errors": [],
+      "checker_errors": [],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 2,
+      "returned": 2,
+      "next_offset": null,
+      "has_more": false,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-prunable": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/audit",
+      "audit",
+      "--links"
+    ],
+    "rc": 2,
+    "bytes": 2308,
+    "out": {
+      "status": "INCOMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 2,
+      "submitted_files": 2,
+      "checked_files": 2,
+      "broken_count": 2,
+      "timeout_count": 0,
+      "skipped_external_count": 1,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 1,
+        "checker_errors": 0
+      },
+      "findings": [
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/audit",
+          "path": "docs/read.md",
+          "source_id": "3ccb080d35229c303216ca37",
+          "source_sha256": "32724a952b662f418e8b2984fd5a78cc3dcf203262b68349b6db5a4f99c1afb9",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/audit/docs/absent.md",
+          "line": 1,
+          "column": 22,
+          "reason": "File not found. Check if file exists and path is correct"
+        },
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/audit",
+          "path": "docs/read.md",
+          "source_id": "3ccb080d35229c303216ca37",
+          "source_sha256": "32724a952b662f418e8b2984fd5a78cc3dcf203262b68349b6db5a4f99c1afb9",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/audit/docs/target.md#other",
+          "line": 1,
+          "column": 39,
+          "reason": "Cannot find fragment"
+        }
+      ],
+      "skipped_external": [
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/audit",
+          "path": "docs/read.md",
+          "source_id": "3ccb080d35229c303216ca37",
+          "source_sha256": "32724a952b662f418e8b2984fd5a78cc3dcf203262b68349b6db5a4f99c1afb9",
+          "url": "https://example.invalid/a",
+          "line": 1,
+          "column": 65,
+          "reason": "Excluded"
+        }
+      ],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [
+        {
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/audit-other",
+          "error": "registered tree is prunable"
+        }
+      ],
+      "checker_errors": [],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 4,
+      "returned": 4,
+      "next_offset": null,
+      "has_more": false,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-skipped-0": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/paging",
+      "audit",
+      "--links",
+      "--limit",
+      "1",
+      "--offset",
+      "0"
+    ],
+    "rc": 0,
+    "bytes": 1312,
+    "out": {
+      "status": "COMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 1,
+      "submitted_files": 1,
+      "checked_files": 1,
+      "broken_count": 0,
+      "timeout_count": 0,
+      "skipped_external_count": 3,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 0
+      },
+      "findings": [],
+      "skipped_external": [
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "4905a5a6a6ce9c105a2644e4b30f0c503ca4a978c74a92f3964d4cf42a3d3aad",
+          "url": "https://example.invalid/0",
+          "line": 1,
+          "column": 1,
+          "reason": "Excluded"
+        }
+      ],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [],
+      "offset": 0,
+      "limit": 1,
+      "total_entries": 3,
+      "returned": 1,
+      "next_offset": 1,
+      "has_more": true,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 2,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-skipped-1": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/paging",
+      "audit",
+      "--links",
+      "--limit",
+      "1",
+      "--offset",
+      "1"
+    ],
+    "rc": 0,
+    "bytes": 1312,
+    "out": {
+      "status": "COMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 1,
+      "submitted_files": 1,
+      "checked_files": 1,
+      "broken_count": 0,
+      "timeout_count": 0,
+      "skipped_external_count": 3,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 0
+      },
+      "findings": [],
+      "skipped_external": [
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "4905a5a6a6ce9c105a2644e4b30f0c503ca4a978c74a92f3964d4cf42a3d3aad",
+          "url": "https://example.invalid/1",
+          "line": 2,
+          "column": 1,
+          "reason": "Excluded"
+        }
+      ],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [],
+      "offset": 1,
+      "limit": 1,
+      "total_entries": 3,
+      "returned": 1,
+      "next_offset": 2,
+      "has_more": true,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 1,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-skipped-2": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/paging",
+      "audit",
+      "--links",
+      "--limit",
+      "1",
+      "--offset",
+      "2"
+    ],
+    "rc": 0,
+    "bytes": 1316,
+    "out": {
+      "status": "COMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 1,
+      "submitted_files": 1,
+      "checked_files": 1,
+      "broken_count": 0,
+      "timeout_count": 0,
+      "skipped_external_count": 3,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 0
+      },
+      "findings": [],
+      "skipped_external": [
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "4905a5a6a6ce9c105a2644e4b30f0c503ca4a978c74a92f3964d4cf42a3d3aad",
+          "url": "https://example.invalid/2",
+          "line": 3,
+          "column": 1,
+          "reason": "Excluded"
+        }
+      ],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [],
+      "offset": 2,
+      "limit": 1,
+      "total_entries": 3,
+      "returned": 1,
+      "next_offset": null,
+      "has_more": false,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-budget-default": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/paging",
+      "audit",
+      "--links"
+    ],
+    "rc": 1,
+    "bytes": 7761,
+    "out": {
+      "status": "COMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 1,
+      "submitted_files": 1,
+      "checked_files": 1,
+      "broken_count": 32,
+      "timeout_count": 0,
+      "skipped_external_count": 0,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 0
+      },
+      "findings": [
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "b883b477b6cf66abac2ca4bdd339df64edabc613e09e36b93b069a63ef8eab19",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/paging/docs/missing-0.md",
+          "line": 1,
+          "column": 1,
+          "reason": "File not found. Check if file exists and path is correct"
+        },
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "b883b477b6cf66abac2ca4bdd339df64edabc613e09e36b93b069a63ef8eab19",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/paging/docs/missing-1.md",
+          "line": 2,
+          "column": 1,
+          "reason": "File not found. Check if file exists and path is correct"
+        },
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "b883b477b6cf66abac2ca4bdd339df64edabc613e09e36b93b069a63ef8eab19",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/paging/docs/missing-2.md",
+          "line": 3,
+          "column": 1,
+          "reason": "File not found. Check if file exists and path is correct"
+        },
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "b883b477b6cf66abac2ca4bdd339df64edabc613e09e36b93b069a63ef8eab19",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/paging/docs/missing-3.md",
+          "line": 4,
+          "column": 1,
+          "reason": "File not found. Check if file exists and path is correct"
+        },
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "b883b477b6cf66abac2ca4bdd339df64edabc613e09e36b93b069a63ef8eab19",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/paging/docs/missing-4.md",
+          "line": 5,
+          "column": 1,
+          "reason": "File not found. Check if file exists and path is correct"
+        },
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "b883b477b6cf66abac2ca4bdd339df64edabc613e09e36b93b069a63ef8eab19",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/paging/docs/missing-5.md",
+          "line": 6,
+          "column": 1,
+          "reason": "File not found. Check if file exists and path is correct"
+        },
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "b883b477b6cf66abac2ca4bdd339df64edabc613e09e36b93b069a63ef8eab19",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/paging/docs/missing-6.md",
+          "line": 7,
+          "column": 1,
+          "reason": "File not found. Check if file exists and path is correct"
+        },
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "b883b477b6cf66abac2ca4bdd339df64edabc613e09e36b93b069a63ef8eab19",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/paging/docs/missing-7.md",
+          "line": 8,
+          "column": 1,
+          "reason": "File not found. Check if file exists and path is correct"
+        },
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "b883b477b6cf66abac2ca4bdd339df64edabc613e09e36b93b069a63ef8eab19",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/paging/docs/missing-8.md",
+          "line": 9,
+          "column": 1,
+          "reason": "File not found. Check if file exists and path is correct"
+        },
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "b883b477b6cf66abac2ca4bdd339df64edabc613e09e36b93b069a63ef8eab19",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/paging/docs/missing-9.md",
+          "line": 10,
+          "column": 1,
+          "reason": "File not found. Check if file exists and path is correct"
+        },
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "b883b477b6cf66abac2ca4bdd339df64edabc613e09e36b93b069a63ef8eab19",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/paging/docs/missing-10.md",
+          "line": 11,
+          "column": 1,
+          "reason": "File not found. Check if file exists and path is correct"
+        },
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "b883b477b6cf66abac2ca4bdd339df64edabc613e09e36b93b069a63ef8eab19",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/paging/docs/missing-11.md",
+          "line": 12,
+          "column": 1,
+          "reason": "File not found. Check if file exists and path is correct"
+        },
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "b883b477b6cf66abac2ca4bdd339df64edabc613e09e36b93b069a63ef8eab19",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/paging/docs/missing-12.md",
+          "line": 13,
+          "column": 1,
+          "reason": "File not found. Check if file exists and path is correct"
+        },
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "b883b477b6cf66abac2ca4bdd339df64edabc613e09e36b93b069a63ef8eab19",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/paging/docs/missing-13.md",
+          "line": 14,
+          "column": 1,
+          "reason": "File not found. Check if file exists and path is correct"
+        },
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "b883b477b6cf66abac2ca4bdd339df64edabc613e09e36b93b069a63ef8eab19",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/paging/docs/missing-14.md",
+          "line": 15,
+          "column": 1,
+          "reason": "File not found. Check if file exists and path is correct"
+        }
+      ],
+      "skipped_external": [],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 32,
+      "returned": 15,
+      "next_offset": 15,
+      "has_more": true,
+      "findings_omitted": 17,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0,
+      "output_truncated": true
+    },
+    "stderr": ""
+  },
+  "ly-budget-1": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/paging",
+      "audit",
+      "--links",
+      "--limit",
+      "1"
+    ],
+    "rc": 1,
+    "bytes": 1391,
+    "out": {
+      "status": "COMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 1,
+      "submitted_files": 1,
+      "checked_files": 1,
+      "broken_count": 32,
+      "timeout_count": 0,
+      "skipped_external_count": 0,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 0
+      },
+      "findings": [
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "b883b477b6cf66abac2ca4bdd339df64edabc613e09e36b93b069a63ef8eab19",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/paging/docs/missing-0.md",
+          "line": 1,
+          "column": 1,
+          "reason": "File not found. Check if file exists and path is correct"
+        }
+      ],
+      "skipped_external": [],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [],
+      "offset": 0,
+      "limit": 1,
+      "total_entries": 32,
+      "returned": 1,
+      "next_offset": 1,
+      "has_more": true,
+      "findings_omitted": 31,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-budget-skipped-default": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/paging",
+      "audit",
+      "--links"
+    ],
+    "rc": 0,
+    "bytes": 7937,
+    "out": {
+      "status": "COMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 1,
+      "submitted_files": 1,
+      "checked_files": 1,
+      "broken_count": 0,
+      "timeout_count": 0,
+      "skipped_external_count": 45,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 0
+      },
+      "findings": [],
+      "skipped_external": [
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "c022e90b38ee44fc8f63cc5a6a1668603f682ea5afd0d3c519e81a436c04a31d",
+          "url": "https://example.invalid/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/0",
+          "line": 1,
+          "column": 1,
+          "reason": "Excluded"
+        },
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "c022e90b38ee44fc8f63cc5a6a1668603f682ea5afd0d3c519e81a436c04a31d",
+          "url": "https://example.invalid/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/1",
+          "line": 2,
+          "column": 1,
+          "reason": "Excluded"
+        },
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "c022e90b38ee44fc8f63cc5a6a1668603f682ea5afd0d3c519e81a436c04a31d",
+          "url": "https://example.invalid/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/2",
+          "line": 3,
+          "column": 1,
+          "reason": "Excluded"
+        },
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "c022e90b38ee44fc8f63cc5a6a1668603f682ea5afd0d3c519e81a436c04a31d",
+          "url": "https://example.invalid/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/3",
+          "line": 4,
+          "column": 1,
+          "reason": "Excluded"
+        },
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "c022e90b38ee44fc8f63cc5a6a1668603f682ea5afd0d3c519e81a436c04a31d",
+          "url": "https://example.invalid/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/4",
+          "line": 5,
+          "column": 1,
+          "reason": "Excluded"
+        },
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "c022e90b38ee44fc8f63cc5a6a1668603f682ea5afd0d3c519e81a436c04a31d",
+          "url": "https://example.invalid/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/5",
+          "line": 6,
+          "column": 1,
+          "reason": "Excluded"
+        },
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "c022e90b38ee44fc8f63cc5a6a1668603f682ea5afd0d3c519e81a436c04a31d",
+          "url": "https://example.invalid/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/6",
+          "line": 7,
+          "column": 1,
+          "reason": "Excluded"
+        },
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "c022e90b38ee44fc8f63cc5a6a1668603f682ea5afd0d3c519e81a436c04a31d",
+          "url": "https://example.invalid/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/7",
+          "line": 8,
+          "column": 1,
+          "reason": "Excluded"
+        },
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "c022e90b38ee44fc8f63cc5a6a1668603f682ea5afd0d3c519e81a436c04a31d",
+          "url": "https://example.invalid/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/8",
+          "line": 9,
+          "column": 1,
+          "reason": "Excluded"
+        },
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "c022e90b38ee44fc8f63cc5a6a1668603f682ea5afd0d3c519e81a436c04a31d",
+          "url": "https://example.invalid/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/9",
+          "line": 10,
+          "column": 1,
+          "reason": "Excluded"
+        },
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "c022e90b38ee44fc8f63cc5a6a1668603f682ea5afd0d3c519e81a436c04a31d",
+          "url": "https://example.invalid/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/10",
+          "line": 11,
+          "column": 1,
+          "reason": "Excluded"
+        },
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "c022e90b38ee44fc8f63cc5a6a1668603f682ea5afd0d3c519e81a436c04a31d",
+          "url": "https://example.invalid/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/11",
+          "line": 12,
+          "column": 1,
+          "reason": "Excluded"
+        },
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "c022e90b38ee44fc8f63cc5a6a1668603f682ea5afd0d3c519e81a436c04a31d",
+          "url": "https://example.invalid/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/12",
+          "line": 13,
+          "column": 1,
+          "reason": "Excluded"
+        },
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "c022e90b38ee44fc8f63cc5a6a1668603f682ea5afd0d3c519e81a436c04a31d",
+          "url": "https://example.invalid/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/13",
+          "line": 14,
+          "column": 1,
+          "reason": "Excluded"
+        }
+      ],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 45,
+      "returned": 14,
+      "next_offset": 14,
+      "has_more": true,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 31,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0,
+      "output_truncated": true
+    },
+    "stderr": ""
+  },
+  "ly-budget-skipped-5": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/paging",
+      "audit",
+      "--links",
+      "--limit",
+      "5"
+    ],
+    "rc": 0,
+    "bytes": 3424,
+    "out": {
+      "status": "COMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 1,
+      "submitted_files": 1,
+      "checked_files": 1,
+      "broken_count": 0,
+      "timeout_count": 0,
+      "skipped_external_count": 45,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 0
+      },
+      "findings": [],
+      "skipped_external": [
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "c022e90b38ee44fc8f63cc5a6a1668603f682ea5afd0d3c519e81a436c04a31d",
+          "url": "https://example.invalid/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/0",
+          "line": 1,
+          "column": 1,
+          "reason": "Excluded"
+        },
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "c022e90b38ee44fc8f63cc5a6a1668603f682ea5afd0d3c519e81a436c04a31d",
+          "url": "https://example.invalid/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/1",
+          "line": 2,
+          "column": 1,
+          "reason": "Excluded"
+        },
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "c022e90b38ee44fc8f63cc5a6a1668603f682ea5afd0d3c519e81a436c04a31d",
+          "url": "https://example.invalid/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/2",
+          "line": 3,
+          "column": 1,
+          "reason": "Excluded"
+        },
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "c022e90b38ee44fc8f63cc5a6a1668603f682ea5afd0d3c519e81a436c04a31d",
+          "url": "https://example.invalid/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/3",
+          "line": 4,
+          "column": 1,
+          "reason": "Excluded"
+        },
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/paging",
+          "path": "docs/page.md",
+          "source_id": "d539cf9f76f9351d2560ef51",
+          "source_sha256": "c022e90b38ee44fc8f63cc5a6a1668603f682ea5afd0d3c519e81a436c04a31d",
+          "url": "https://example.invalid/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/4",
+          "line": 5,
+          "column": 1,
+          "reason": "Excluded"
+        }
+      ],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [],
+      "offset": 0,
+      "limit": 5,
+      "total_entries": 45,
+      "returned": 5,
+      "next_offset": 5,
+      "has_more": true,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 40,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-config": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/config",
+      "audit",
+      "--links"
+    ],
+    "rc": 1,
+    "bytes": 2226,
+    "out": {
+      "status": "COMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 1,
+      "submitted_files": 1,
+      "checked_files": 1,
+      "broken_count": 2,
+      "timeout_count": 0,
+      "skipped_external_count": 1,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 0
+      },
+      "findings": [
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/config",
+          "path": "docs/page.md",
+          "source_id": "b61d47053ce0cc808131e93e",
+          "source_sha256": "7f439180b11447d4c6e695fa8062255302b4f4f03dc4caa02ef96fe15844801b",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/config/docs/waived-local.md",
+          "line": 1,
+          "column": 39,
+          "reason": "File not found. Check if file exists and path is correct"
+        },
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/config",
+          "path": "docs/page.md",
+          "source_id": "b61d47053ce0cc808131e93e",
+          "source_sha256": "7f439180b11447d4c6e695fa8062255302b4f4f03dc4caa02ef96fe15844801b",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/config/docs/missing.md",
+          "line": 1,
+          "column": 65,
+          "reason": "File not found. Check if file exists and path is correct"
+        }
+      ],
+      "skipped_external": [
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/config",
+          "path": "docs/page.md",
+          "source_id": "b61d47053ce0cc808131e93e",
+          "source_sha256": "7f439180b11447d4c6e695fa8062255302b4f4f03dc4caa02ef96fe15844801b",
+          "url": "https://example.invalid/a",
+          "line": 1,
+          "column": 1,
+          "reason": "Excluded"
+        }
+      ],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 3,
+      "returned": 3,
+      "next_offset": null,
+      "has_more": false,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-config-writes": {},
+  "ly-config-raw": {
+    "argv": [
+      "/tmp/war152-r1a-fx1VAC/lychee",
+      "--offline",
+      "--include-fragments=anchor-only",
+      "--no-progress",
+      "--format",
+      "json",
+      "--files-from",
+      "-"
+    ],
+    "rc": 2,
+    "bytes": 1677,
+    "out": {
+      "total": 3,
+      "unique": 3,
+      "successful": 0,
+      "unknown": 0,
+      "unsupported": 0,
+      "timeouts": 0,
+      "redirects": 0,
+      "remaps": 0,
+      "excludes": 2,
+      "errors": 1,
+      "cached": 0,
+      "success_map": {},
+      "error_map": {
+        "/tmp/war154-i2e-probes-69z0fqj5/config/docs/page.md": [
+          {
+            "url": "file:///tmp/war154-i2e-probes-69z0fqj5/config/docs/missing.md",
+            "status": {
+              "text": "File not found. Check if file exists and path is correct",
+              "details": "File not found. Check if file exists and path is correct"
+            },
+            "span": {
+              "line": 1,
+              "column": 65
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 10449
+            }
+          }
+        ]
+      },
+      "timeout_map": {},
+      "suggestion_map": {},
+      "redirect_map": {},
+      "excluded_map": {
+        "/tmp/war154-i2e-probes-69z0fqj5/config/docs/page.md": [
+          {
+            "url": "https://example.invalid/a",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 1,
+              "column": 1
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 822
+            }
+          },
+          {
+            "url": "file:///tmp/war154-i2e-probes-69z0fqj5/config/docs/waived-local.md",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 1,
+              "column": 39
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 567870
+            }
+          }
+        ]
+      },
+      "duration": {
+        "secs": 0,
+        "nanos": 1527065
+      },
+      "detailed_stats": false
+    },
+    "stderr": ""
+  },
+  "ly-config-source-exclude": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/config",
+      "audit",
+      "--links"
+    ],
+    "rc": 1,
+    "bytes": 2226,
+    "out": {
+      "status": "COMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 1,
+      "submitted_files": 1,
+      "checked_files": 1,
+      "broken_count": 2,
+      "timeout_count": 0,
+      "skipped_external_count": 1,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 0
+      },
+      "findings": [
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/config",
+          "path": "docs/page.md",
+          "source_id": "b61d47053ce0cc808131e93e",
+          "source_sha256": "7f439180b11447d4c6e695fa8062255302b4f4f03dc4caa02ef96fe15844801b",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/config/docs/waived-local.md",
+          "line": 1,
+          "column": 39,
+          "reason": "File not found. Check if file exists and path is correct"
+        },
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/config",
+          "path": "docs/page.md",
+          "source_id": "b61d47053ce0cc808131e93e",
+          "source_sha256": "7f439180b11447d4c6e695fa8062255302b4f4f03dc4caa02ef96fe15844801b",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/config/docs/missing.md",
+          "line": 1,
+          "column": 65,
+          "reason": "File not found. Check if file exists and path is correct"
+        }
+      ],
+      "skipped_external": [
+        {
+          "kind": "skipped_external",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/config",
+          "path": "docs/page.md",
+          "source_id": "b61d47053ce0cc808131e93e",
+          "source_sha256": "7f439180b11447d4c6e695fa8062255302b4f4f03dc4caa02ef96fe15844801b",
+          "url": "https://example.invalid/a",
+          "line": 1,
+          "column": 1,
+          "reason": "Excluded"
+        }
+      ],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 3,
+      "returned": 3,
+      "next_offset": null,
+      "has_more": false,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-config-source-raw": {
+    "argv": [
+      "/tmp/war152-r1a-fx1VAC/lychee",
+      "--offline",
+      "--include-fragments=anchor-only",
+      "--no-progress",
+      "--format",
+      "json",
+      "--files-from",
+      "-"
+    ],
+    "rc": 0,
+    "bytes": 396,
+    "out": {
+      "total": 0,
+      "unique": 0,
+      "successful": 0,
+      "unknown": 0,
+      "unsupported": 0,
+      "timeouts": 0,
+      "redirects": 0,
+      "remaps": 0,
+      "excludes": 0,
+      "errors": 0,
+      "cached": 0,
+      "success_map": {},
+      "error_map": {},
+      "timeout_map": {},
+      "suggestion_map": {},
+      "redirect_map": {},
+      "excluded_map": {},
+      "duration": {
+        "secs": 0,
+        "nanos": 624570
+      },
+      "detailed_stats": false
+    },
+    "stderr": "  [WARN] /tmp/war154-i2e-probes-69z0fqj5/config/docs/page.md: No files found for this input source\n"
+  },
+  "ly-schema-control": {
+    "argv": [
+      "/tmp/war152-r1a-fx1VAC/lychee",
+      "--offline",
+      "--include-fragments=anchor-only",
+      "--no-progress",
+      "--format",
+      "json",
+      "--files-from",
+      "-"
+    ],
+    "rc": 2,
+    "bytes": 903,
+    "out": {
+      "total": 1,
+      "unique": 1,
+      "successful": 0,
+      "unknown": 0,
+      "unsupported": 0,
+      "timeouts": 0,
+      "redirects": 0,
+      "remaps": 0,
+      "excludes": 0,
+      "errors": 1,
+      "cached": 0,
+      "success_map": {},
+      "error_map": {
+        "/tmp/war154-i2e-probes-69z0fqj5/schema/docs/page.md": [
+          {
+            "url": "file:///tmp/war154-i2e-probes-69z0fqj5/schema/docs/missing.md",
+            "status": {
+              "text": "File not found. Check if file exists and path is correct",
+              "details": "File not found. Check if file exists and path is correct"
+            },
+            "span": {
+              "line": 1,
+              "column": 1
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 788933
+            }
+          }
+        ]
+      },
+      "timeout_map": {},
+      "suggestion_map": {},
+      "redirect_map": {},
+      "excluded_map": {},
+      "duration": {
+        "secs": 0,
+        "nanos": 1427645
+      },
+      "detailed_stats": false
+    },
+    "stderr": ""
+  },
+  "ly-missing": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/schema",
+      "audit",
+      "--links"
+    ],
+    "rc": 2,
+    "bytes": 171,
+    "out": {
+      "status": "MISSING",
+      "error": "Lychee executable unavailable; set LYCHEE_BIN or PATH",
+      "scope": [
+        "docs"
+      ],
+      "findings": [],
+      "offset": 0,
+      "limit": 50
+    },
+    "stderr": ""
+  },
+  "ly-wrong-version": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/schema",
+      "audit",
+      "--links"
+    ],
+    "rc": 2,
+    "bytes": 159,
+    "out": {
+      "status": "ERROR",
+      "error": "Lychee 0.24.2 required; found lychee 0.24.1",
+      "scope": [
+        "docs"
+      ],
+      "findings": [],
+      "offset": 0,
+      "limit": 50
+    },
+    "stderr": ""
+  },
+  "ly-schema-empty": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/schema",
+      "audit",
+      "--links"
+    ],
+    "rc": 2,
+    "bytes": 1085,
+    "out": {
+      "status": "INCOMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 1,
+      "submitted_files": 1,
+      "checked_files": 0,
+      "broken_count": 0,
+      "timeout_count": 0,
+      "skipped_external_count": 0,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 1
+      },
+      "findings": [],
+      "skipped_external": [],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [
+        {
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/schema",
+          "error": "invalid checker counter: total",
+          "source_count": 1
+        }
+      ],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 1,
+      "returned": 1,
+      "next_offset": null,
+      "has_more": false,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-schema-exit2-empty": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/schema",
+      "audit",
+      "--links"
+    ],
+    "rc": 2,
+    "bytes": 1085,
+    "out": {
+      "status": "INCOMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 1,
+      "submitted_files": 1,
+      "checked_files": 0,
+      "broken_count": 0,
+      "timeout_count": 0,
+      "skipped_external_count": 0,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 1
+      },
+      "findings": [],
+      "skipped_external": [],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [
+        {
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/schema",
+          "error": "invalid checker counter: total",
+          "source_count": 1
+        }
+      ],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 1,
+      "returned": 1,
+      "next_offset": null,
+      "has_more": false,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-schema-array": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/schema",
+      "audit",
+      "--links"
+    ],
+    "rc": 2,
+    "bytes": 1086,
+    "out": {
+      "status": "INCOMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 1,
+      "submitted_files": 1,
+      "checked_files": 0,
+      "broken_count": 0,
+      "timeout_count": 0,
+      "skipped_external_count": 0,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 1
+      },
+      "findings": [],
+      "skipped_external": [],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [
+        {
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/schema",
+          "error": "checker report is not an object",
+          "source_count": 1
+        }
+      ],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 1,
+      "returned": 1,
+      "next_offset": null,
+      "has_more": false,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-schema-bad-json": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/schema",
+      "audit",
+      "--links"
+    ],
+    "rc": 2,
+    "bytes": 1096,
+    "out": {
+      "status": "INCOMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 1,
+      "submitted_files": 1,
+      "checked_files": 0,
+      "broken_count": 0,
+      "timeout_count": 0,
+      "skipped_external_count": 0,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 1
+      },
+      "findings": [],
+      "skipped_external": [],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [
+        {
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/schema",
+          "error": "Expecting value: line 1 column 1 (char 0)",
+          "source_count": 1
+        }
+      ],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 1,
+      "returned": 1,
+      "next_offset": null,
+      "has_more": false,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-schema-exit4": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/schema",
+      "audit",
+      "--links"
+    ],
+    "rc": 2,
+    "bytes": 1085,
+    "out": {
+      "status": "INCOMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 1,
+      "submitted_files": 1,
+      "checked_files": 0,
+      "broken_count": 0,
+      "timeout_count": 0,
+      "skipped_external_count": 0,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 1
+      },
+      "findings": [],
+      "skipped_external": [],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [
+        {
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/schema",
+          "error": "checker exit 4 or diagnostic: ",
+          "source_count": 1
+        }
+      ],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 1,
+      "returned": 1,
+      "next_offset": null,
+      "has_more": false,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-schema-map-null": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/schema",
+      "audit",
+      "--links"
+    ],
+    "rc": 2,
+    "bytes": 1085,
+    "out": {
+      "status": "INCOMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 1,
+      "submitted_files": 1,
+      "checked_files": 0,
+      "broken_count": 0,
+      "timeout_count": 0,
+      "skipped_external_count": 0,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 1
+      },
+      "findings": [],
+      "skipped_external": [],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [
+        {
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/schema",
+          "error": "invalid checker counter: total",
+          "source_count": 1
+        }
+      ],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 1,
+      "returned": 1,
+      "next_offset": null,
+      "has_more": false,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-partial-error": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/schema",
+      "audit",
+      "--links"
+    ],
+    "rc": 2,
+    "bytes": 1085,
+    "out": {
+      "status": "INCOMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 1,
+      "submitted_files": 1,
+      "checked_files": 0,
+      "broken_count": 0,
+      "timeout_count": 0,
+      "skipped_external_count": 0,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 1
+      },
+      "findings": [],
+      "skipped_external": [],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [
+        {
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/schema",
+          "error": "invalid checker map: error_map",
+          "source_count": 1
+        }
+      ],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 1,
+      "returned": 1,
+      "next_offset": null,
+      "has_more": false,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-unknown-source": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/schema",
+      "audit",
+      "--links"
+    ],
+    "rc": 2,
+    "bytes": 1143,
+    "out": {
+      "status": "INCOMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 1,
+      "submitted_files": 1,
+      "checked_files": 0,
+      "broken_count": 0,
+      "timeout_count": 0,
+      "skipped_external_count": 0,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 1
+      },
+      "findings": [],
+      "skipped_external": [],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [
+        {
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/schema",
+          "error": "unknown checker source or invalid references: /tmp/war154-i2e-probes-69z0fqj5/foreign.md",
+          "source_count": 1
+        }
+      ],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 1,
+      "returned": 1,
+      "next_offset": null,
+      "has_more": false,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-source-changes": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/schema",
+      "audit",
+      "--links"
+    ],
+    "rc": 2,
+    "bytes": 1087,
+    "out": {
+      "status": "INCOMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 1,
+      "submitted_files": 1,
+      "checked_files": 0,
+      "broken_count": 0,
+      "timeout_count": 0,
+      "skipped_external_count": 0,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 1
+      },
+      "findings": [],
+      "skipped_external": [],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [
+        {
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/schema",
+          "error": "source changed during link check",
+          "source_count": 1
+        }
+      ],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 1,
+      "returned": 1,
+      "next_offset": null,
+      "has_more": false,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-injected-timeout": {
+    "status": "INCOMPLETE",
+    "scope": [
+      "docs"
+    ],
+    "checker": "Lychee",
+    "version": "lychee 0.24.2",
+    "offline": true,
+    "anchor_mode": "anchor-only",
+    "read_only": true,
+    "eligible_files": 1,
+    "submitted_files": 0,
+    "checked_files": 0,
+    "broken_count": 0,
+    "timeout_count": 0,
+    "skipped_external_count": 0,
+    "skipped_other_count": 0,
+    "diagnostic_counts": {
+      "scope_gaps": 0,
+      "scan_errors": 0,
+      "tree_errors": 0,
+      "checker_errors": 1
+    },
+    "findings": [],
+    "skipped_external": [],
+    "skipped_other": [],
+    "scope_gaps": [],
+    "scan_errors": [],
+    "tree_errors": [],
+    "checker_errors": [
+      {
+        "root": "/tmp/war154-i2e-probes-69z0fqj5/schema",
+        "error": "Command '['/tmp/war152-r1a-fx1VAC/lychee', '--config', '/tmp/pdocs-lychee-zw59pxqu/empty.toml', '--cache=false', '--offline', '--hidden', '--no-ignore', '--default-extension', 'md', '--include-fragments=anchor-only', '--no-progress', '--format', 'json', '--files-from', '-', '--dump-inputs']' timed o",
+        "source_count": 1
+      }
+    ],
+    "offset": 0,
+    "limit": 50,
+    "total_entries": 1,
+    "returned": 1,
+    "next_offset": null,
+    "has_more": false,
+    "findings_omitted": 0,
+    "skipped_external_omitted": 0,
+    "skipped_other_omitted": 0,
+    "scope_gaps_omitted": 0,
+    "scan_errors_omitted": 0,
+    "tree_errors_omitted": 0,
+    "checker_errors_omitted": 0
+  },
+  "ly-overwrite": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/checker-output",
+      "audit",
+      "--links"
+    ],
+    "rc": 1,
+    "bytes": 1406,
+    "out": {
+      "status": "COMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 1,
+      "submitted_files": 1,
+      "checked_files": 1,
+      "broken_count": 1,
+      "timeout_count": 0,
+      "skipped_external_count": 0,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 0
+      },
+      "findings": [
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/checker-output",
+          "path": "docs/note.md",
+          "source_id": "41c00e27d49494670b55789f",
+          "source_sha256": "0a6c6c75a6c53b96c02585308d8cda58464b2e5b2c44e850be6d097327b480a2",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/checker-output/docs/absent.md",
+          "line": 1,
+          "column": 1,
+          "reason": "File not found. Check if file exists and path is correct"
+        }
+      ],
+      "skipped_external": [],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 1,
+      "returned": 1,
+      "next_offset": null,
+      "has_more": false,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-overwritten-files": {},
+  "ly-dotignore": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/local-waiver",
+      "audit",
+      "--links"
+    ],
+    "rc": 1,
+    "bytes": 1399,
+    "out": {
+      "status": "COMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 1,
+      "submitted_files": 1,
+      "checked_files": 1,
+      "broken_count": 1,
+      "timeout_count": 0,
+      "skipped_external_count": 0,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 0
+      },
+      "findings": [
+        {
+          "kind": "broken",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/local-waiver",
+          "path": "docs/a.md",
+          "source_id": "74450aa5fad0fc82c49034eb",
+          "source_sha256": "79376ca2172831582d1bbdfd1dcdfdc516c41a6d94c9369e81c19105b8f299b6",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/local-waiver/docs/skipme.md",
+          "line": 1,
+          "column": 1,
+          "reason": "File not found. Check if file exists and path is correct"
+        }
+      ],
+      "skipped_external": [],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 1,
+      "returned": 1,
+      "next_offset": null,
+      "has_more": false,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-dotignore-raw": {
+    "argv": [
+      "/tmp/war152-r1a-fx1VAC/lychee",
+      "--offline",
+      "--include-fragments=anchor-only",
+      "--no-progress",
+      "--format",
+      "json",
+      "--files-from",
+      "-"
+    ],
+    "rc": 0,
+    "bytes": 843,
+    "out": {
+      "total": 1,
+      "unique": 1,
+      "successful": 0,
+      "unknown": 0,
+      "unsupported": 0,
+      "timeouts": 0,
+      "redirects": 0,
+      "remaps": 0,
+      "excludes": 1,
+      "errors": 0,
+      "cached": 0,
+      "success_map": {},
+      "error_map": {},
+      "timeout_map": {},
+      "suggestion_map": {},
+      "redirect_map": {},
+      "excluded_map": {
+        "/tmp/war154-i2e-probes-69z0fqj5/local-waiver/docs/a.md": [
+          {
+            "url": "file:///tmp/war154-i2e-probes-69z0fqj5/local-waiver/docs/skipme.md",
+            "status": {
+              "text": "Excluded",
+              "details": "This is due to your 'exclude' values"
+            },
+            "span": {
+              "line": 1,
+              "column": 1
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 553974
+            }
+          }
+        ]
+      },
+      "duration": {
+        "secs": 0,
+        "nanos": 1159815
+      },
+      "detailed_stats": false
+    },
+    "stderr": ""
+  },
+  "ly-timeout-control": {
+    "argv": [
+      "/tmp/war152-r1a-fx1VAC/lychee",
+      "--offline",
+      "--include-fragments=anchor-only",
+      "--no-progress",
+      "--format",
+      "json",
+      "--files-from",
+      "-"
+    ],
+    "rc": 2,
+    "bytes": 916,
+    "out": {
+      "total": 1,
+      "unique": 1,
+      "successful": 0,
+      "unknown": 0,
+      "unsupported": 0,
+      "timeouts": 0,
+      "redirects": 0,
+      "remaps": 0,
+      "excludes": 0,
+      "errors": 1,
+      "cached": 0,
+      "success_map": {},
+      "error_map": {
+        "/tmp/war154-i2e-probes-69z0fqj5/timeout-report/docs/page.md": [
+          {
+            "url": "file:///tmp/war154-i2e-probes-69z0fqj5/timeout-report/docs/gone.md",
+            "status": {
+              "text": "File not found. Check if file exists and path is correct",
+              "details": "File not found. Check if file exists and path is correct"
+            },
+            "span": {
+              "line": 1,
+              "column": 1
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 609407
+            }
+          }
+        ]
+      },
+      "timeout_map": {},
+      "suggestion_map": {},
+      "redirect_map": {},
+      "excluded_map": {},
+      "duration": {
+        "secs": 0,
+        "nanos": 1365814
+      },
+      "detailed_stats": false
+    },
+    "stderr": ""
+  },
+  "ly-timeout-mapped": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/timeout-report",
+      "audit",
+      "--links"
+    ],
+    "rc": 2,
+    "bytes": 1522,
+    "out": {
+      "status": "INCOMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 1,
+      "submitted_files": 1,
+      "checked_files": 1,
+      "broken_count": 0,
+      "timeout_count": 1,
+      "skipped_external_count": 0,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 1
+      },
+      "findings": [
+        {
+          "kind": "timeout",
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/timeout-report",
+          "path": "docs/page.md",
+          "source_id": "ee5e37e5979f0792a5652970",
+          "source_sha256": "87359d14eb4ab19ad41918fe65b8b181df1c441d0d72941836764c779deb0e08",
+          "url": "file:///tmp/war154-i2e-probes-69z0fqj5/timeout-report/docs/gone.md",
+          "line": 1,
+          "column": 1,
+          "reason": "File not found. Check if file exists and path is correct"
+        }
+      ],
+      "skipped_external": [],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [
+        {
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/timeout-report",
+          "error": "1 checker timeouts"
+        }
+      ],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 2,
+      "returned": 2,
+      "next_offset": null,
+      "has_more": false,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-unreadable-text": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-i2e-probes-69z0fqj5/source-encoding",
+      "audit",
+      "--links"
+    ],
+    "rc": 2,
+    "bytes": 1190,
+    "out": {
+      "status": "INCOMPLETE",
+      "scope": [
+        "docs"
+      ],
+      "checker": "Lychee",
+      "version": "lychee 0.24.2",
+      "offline": true,
+      "anchor_mode": "anchor-only",
+      "read_only": true,
+      "eligible_files": 2,
+      "submitted_files": 1,
+      "checked_files": 1,
+      "broken_count": 0,
+      "timeout_count": 0,
+      "skipped_external_count": 0,
+      "skipped_other_count": 0,
+      "diagnostic_counts": {
+        "scope_gaps": 0,
+        "scan_errors": 0,
+        "tree_errors": 0,
+        "checker_errors": 1
+      },
+      "findings": [],
+      "skipped_external": [],
+      "skipped_other": [],
+      "scope_gaps": [],
+      "scan_errors": [],
+      "tree_errors": [],
+      "checker_errors": [
+        {
+          "root": "/tmp/war154-i2e-probes-69z0fqj5/source-encoding",
+          "path": "docs/invalid.md",
+          "source_id": "fc3d5d8b56bb1e875af359b5",
+          "error": "'utf-8' codec can't decode byte 0xff in position 18: invalid start byte"
+        }
+      ],
+      "offset": 0,
+      "limit": 50,
+      "total_entries": 1,
+      "returned": 1,
+      "next_offset": null,
+      "has_more": false,
+      "findings_omitted": 0,
+      "skipped_external_omitted": 0,
+      "skipped_other_omitted": 0,
+      "scope_gaps_omitted": 0,
+      "scan_errors_omitted": 0,
+      "tree_errors_omitted": 0,
+      "checker_errors_omitted": 0
+    },
+    "stderr": ""
+  },
+  "ly-unreadable-text-raw": {
+    "argv": [
+      "/tmp/war152-r1a-fx1VAC/lychee",
+      "--offline",
+      "--include-fragments=anchor-only",
+      "--no-progress",
+      "--format",
+      "json",
+      "--files-from",
+      "-"
+    ],
+    "rc": 0,
+    "bytes": 396,
+    "out": {
+      "total": 0,
+      "unique": 0,
+      "successful": 0,
+      "unknown": 0,
+      "unsupported": 0,
+      "timeouts": 0,
+      "redirects": 0,
+      "remaps": 0,
+      "excludes": 0,
+      "errors": 0,
+      "cached": 0,
+      "success_map": {},
+      "error_map": {},
+      "timeout_map": {},
+      "suggestion_map": {},
+      "redirect_map": {},
+      "excluded_map": {},
+      "duration": {
+        "secs": 0,
+        "nanos": 989303
+      },
+      "detailed_stats": false
+    },
+    "stderr": "  [WARN] Skipping file with invalid UTF-8 content: /tmp/war154-i2e-probes-69z0fqj5/source-encoding/docs/invalid.md\n  [WARN] /tmp/war154-i2e-probes-69z0fqj5/source-encoding/docs/invalid.md: No files found for this input source\n"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "status": "PUBLISHED_AND_READ_BACK",
+  "project": "coD6mFizSohl4Bl0sx_mm",
+  "beforeNodes": 52,
+  "afterNodes": 58,
+  "beforeEdges": 46,
+  "afterEdges": 51,
+  "ids": {
+    "header": "war105-s3-20261120-header",
+    "landmarks": "war105-s3-20261120-landmarks",
+    "compare_left": "war105-s3-20261120-compare_left",
+    "compare_right": "war105-s3-20261120-compare_right",
+    "before_after": "war105-s3-20261120-before_after",
+    "summary": "war105-s3-20261120-summary"
+  },
+  "viewport": {
+    "x": -26350,
+    "y": 130,
+    "k": 0.5
+  },
+  "elapsedSeconds": 0.775
+}

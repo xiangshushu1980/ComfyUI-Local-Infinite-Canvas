@@ -1,0 +1,17 @@
+{
+  "status": "FOUND",
+  "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+  "sha256": "fdc3406a85eeb74b445cb515e6a7ccd9ae1bd76e342399fe5afa7e345cc659db",
+  "line_start": 76,
+  "line_end": 78,
+  "text": "**已验证：** v2 不受旧 v1 覆盖、存储 CAS 在并发条件下拒绝过期、viewport 不写整个集合、刷新能加载已提交的最新版、Agent 页面处理链路仅在数据库提交成功后回执。\n\n**正式验收已补齐：** Windows Chrome Default profile 成功在原 Origin 自动迁移 v1 → v2（178/83，revision 1）；实际 Canvas Agent 写入、提交与回执，并删除临时节点恢复 178/83（revision 4）；正式 Chrome 数据只读克隆复核 v2 保存成功。未验证且不属于本轮范围：不同 Origin 跨库迁移、全部媒体逐像素解码、冲突草稿跨刷新保留，以及多窗口实时同步。\n",
+  "next_line": 79,
+  "total_lines": 101,
+  "generation_bound": true,
+  "snapshot_generation": null,
+  "source_id": "ecb39b24900b06aaea873681",
+  "scope": "docs",
+  "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+  "head": "78f16a627c9f4d63c6bfad59e8b10b1da915a823",
+  "source_status": "tracked_clean"
+}

@@ -1,0 +1,71 @@
+{
+  "prompt_id": "8a8f705d-489b-4365-995f-e59f1dc6d68a",
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "8a8f705d-489b-4365-995f-e59f1dc6d68a",
+          "timestamp": 1793899821175
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [],
+          "prompt_id": "8a8f705d-489b-4365-995f-e59f1dc6d68a",
+          "timestamp": 1793899821301
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "8a8f705d-489b-4365-995f-e59f1dc6d68a",
+          "timestamp": 1793900173251
+        }
+      ]
+    ]
+  },
+  "output": "/home/sean/projects/ComfyUI/output/XIA-53/official-multiframe-ref3-8s_00001_.mp4",
+  "sha256": "3eb4b61f65e6544699965c498cd0575156c8af68809a89f5941a552412070926",
+  "bytes": 2017174,
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1024,
+        "height": 576,
+        "r_frame_rate": "24/1",
+        "nb_frames": "192"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "r_frame_rate": "0/0",
+        "nb_frames": "251"
+      }
+    ],
+    "format": {
+      "duration": "8.000000"
+    }
+  },
+  "params": {
+    "width": 1024,
+    "height": 576,
+    "frames": 192,
+    "fps": 24,
+    "seed": 34001,
+    "steps": 20,
+    "guide_frames": [
+      36,
+      72,
+      120
+    ]
+  },
+  "note": "Official fashion sample: smoke test only, not continuity scenario validation"
+}

@@ -1,0 +1,28 @@
+{
+  "task": "WAR-37",
+  "status": "PASS",
+  "environment": "Eric Windows Chrome dedicated persistent review profile",
+  "projectId": "_dGusCaX_2zwHK0GxVquG",
+  "url": "http://canvas.localhost/canvas/_dGusCaX_2zwHK0GxVquG",
+  "nodeIds": {
+    "BeatOverview": "war37-review-_dGusCaX_-beat-overview",
+    "Shot01": "war37-review-_dGusCaX_-shot01",
+    "Shot02": "war37-review-_dGusCaX_-shot02",
+    "Shot03": "war37-review-_dGusCaX_-shot03",
+    "Shot04": "war37-review-_dGusCaX_-shot04",
+    "StoryBasis": "war37-review-_dGusCaX_-story-basis"
+  },
+  "nodes": 6,
+  "relations": 0,
+  "sourceSha256": "58c5895d5d041703fca10f56ffcb96792796953803d32c66edcb7f94b7c7318f",
+  "pilotRevision": "6cbcaf51a55e4bb0a097147eb34dd3cb",
+  "pluginId": "war37-director-preview",
+  "pluginUrl": "http://canvas.localhost/plugins/war37-director-preview.js",
+  "constraints": [
+    "Pilot B human accept only, NOT formal WAR-35 approval",
+    "Plugin installed via Browser JS module in separate review Chrome profile",
+    "No media or paid model generation",
+    "No pre-existing Canvas projects modified",
+    "Browser remains open for user visual review"
+  ]
+}

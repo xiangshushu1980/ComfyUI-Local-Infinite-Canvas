@@ -1,0 +1,14 @@
+subject_definitions:
+<Subject 1> The woman in <Picture 1>, wearing a green cardigan, is 1.62 meters tall.
+<Subject 2> The man in <Picture 2>, wearing a blue jacket, is 1.76 meters tall.
+<Picture 3> The courtyard environment, garden stone path, bamboo fence and plants.
+<Video 1> A weak visual reference for the relative height, positions, direction of movement, route, and camera movement of the two characters.
+
+summary:
+A continuous photorealistic tracking shot in the referenced courtyard. The woman walks ahead along the garden stone path; the man follows behind. Both walk forward naturally and continuously with relaxed footsteps and arm movement. The camera gently follows the two people, drawing spatial composition from Video 1.
+
+reference_guidance:
+Use Pictures 1 and 2 for the characters' facial appearance and clothing. Use Picture 3 for the garden environment. Use Video 1 as a weak reference for person-to-scene scale, relative positions, movement and camera framing. Render the characters as natural realistic people.
+
+overall_soundscape:
+Gentle garden ambience and footsteps.

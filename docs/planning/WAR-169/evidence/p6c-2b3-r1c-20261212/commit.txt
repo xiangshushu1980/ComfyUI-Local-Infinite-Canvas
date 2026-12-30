@@ -1,0 +1,2 @@
+647b2d50200bd9ed78f52b534859339c268adcee
+feat(resources): preserve socket-activated PI and archive stopped Strata epochs

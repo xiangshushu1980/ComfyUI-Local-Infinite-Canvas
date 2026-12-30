@@ -1,0 +1,70 @@
+active /home/sean/.local/bin/pdocs -> /home/sean/.local/share/project-docs-cli/releases/c6b025c2b6a25fe994a8f3300131c91ff0040781/bin/pdocs resolved /home/sean/.local/share/project-docs-cli/releases/c6b025c2b6a25fe994a8f3300131c91ff0040781/bin/pdocs
+release inventory ['c6b025c2b6a25fe994a8f3300131c91ff0040781']
+git base..delivery A	INSTALL.md
+A	bin/pdocs
+A	dependencies/lock.json
+A	dependencies/package-lock.json
+A	dependencies/package.json
+A	install-local.sh
+
+git checkout ## war-154/i4
+
+git frozen == installed 10007d5add47ae29e18a980139112153b04251075237fe5e68f15f2b74642a84 pdocs.py
+approved git bbe4ba43bf7b95855a1436314547d0ce7ecb6ff6 pdocs.py 10007d5add47ae29e18a980139112153b04251075237fe5e68f15f2b74642a84
+git frozen == installed c78e430e58dbbb7ed5c9683dae557d5fcd0b69cad73f3296ab826dc4b2fab3d3 README.md
+git frozen == installed 85d02ffa00fd83b3250969a7b7fa5903aa6c3dc052ff715e97a0f274e7d59f34 VALIDATION.md
+git frozen == installed d81c225130d48b1d8467fa3f62374415acad067b4094bd5a42f3e70bfcfeb5a2 INSTALL.md
+git frozen == installed c3458f9cf1954d987d81f87774fc28e4e7dc2e0bd06373866cda63b862b68859 dependencies/lock.json
+git frozen == installed 7882d5a5e096cbdba25f305251df1c59fd36db6bece2d1ff1db9056236e4db34 dependencies/package.json
+git frozen == installed f2e3bcd028f3f30c3ae8a445c15d82fa60846830031146c2ec0071e81bb9826c dependencies/package-lock.json
+git frozen == installed cad319687a949aa19df1f7e2bff81b822f9d90dcbef8bc62a20fe23fd8e88b93 bin/pdocs
+pdocs.py: OK
+bin/pdocs: OK
+bin/rg: OK
+bin/node: OK
+bin/lychee: OK
+dependencies/lock.json: OK
+qmd/runtime/package-lock.json: OK
+qmd/runtime/node_modules/.bin/qmd: OK
+qmd/tobilu-qmd-2.9.0.tgz: OK
+
+locked artifact qmd_tarball 436ce43f4dd9e64ee734c86964195aa049f0abc34ab9ed6d90608ad4b20665d4
+locked artifact qmd_package_lock f2e3bcd028f3f30c3ae8a445c15d82fa60846830031146c2ec0071e81bb9826c
+locked artifact qmd_package_json 7882d5a5e096cbdba25f305251df1c59fd36db6bece2d1ff1db9056236e4db34
+locked artifact qmd_launcher 850b36ed5d41512271c7bab5875cc6b0cb3ec6713224e9036cf3a7bb2af24952
+locked artifact lychee 5c44b077feb43359fb7ad0fd60452e33e1ed8a7bfdbfe6fdad029a020252943b
+locked artifact rg e62198eb19b136b88c330af83647b5a962cb99b6b1f066758568f12de1974849
+locked artifact node 41a74efb34cbde5c7632cdac0cf8bd1a14d0b8d73dc1e82755014d9a9ce70f5c
+npm lock 3 records 177 qmd 2.9.0 file:../tobilu-qmd-2.9.0.tgz
+release symlinks 16 outside or broken []
+/home/sean/.local/share/project-docs-cli/releases/c6b025c2b6a25fe994a8f3300131c91ff0040781/qmd/runtime/node_modules/.bin/qmd qmd 2.9.0 (aa247d0)
+/home/sean/.local/share/project-docs-cli/releases/c6b025c2b6a25fe994a8f3300131c91ff0040781/bin/lychee lychee 0.24.2
+/home/sean/.local/share/project-docs-cli/releases/c6b025c2b6a25fe994a8f3300131c91ff0040781/bin/rg ripgrep 15.2.0 (rev e89fff89ac)
+/home/sean/.local/share/project-docs-cli/releases/c6b025c2b6a25fe994a8f3300131c91ff0040781/bin/node v24.18.0
+/usr/bin/python3 Python 3.12.3
+/usr/bin/git git version 2.43.0
+937e3fc6c77ac362d6e34ea562fd4c72f8aa087b
+
+19	0	skills/project-docs/SKILL.md
+
+live == commit ff919133f18c438ff259d1bfa59b57a207da3bed234f02e25308c6a4dcad8cdf /home/sean/.pi/agent/skills/project-docs/SKILL.md
+Codex resolves same file /home/sean/.pi/agent/skills/project-docs/SKILL.md
+d6b6731e44b21260885160bd9e6825a7ed274143
+
+4	0	docs/knowledge-governance.md
+
+live == commit 3053cb684d084bdb7e7e875f8b5906dbd20a8791bbaac055c3473c3a419aab3d /home/sean/projects/canvas-lab/docs/knowledge-governance.md
+prior smoke canvas-locate 0 FOUND 528 74.6 {}
+prior smoke canvas-read 0 FOUND 1664 72.59 {}
+prior smoke unity-refresh-exact 0 COMPLETE 713 76.2 {}
+prior smoke unity-exact 0 FOUND 1163 68.03 {}
+prior smoke unity-locate 0 FOUND 478 68.67 {}
+prior smoke unity-read 0 FOUND 1206 74.44 {}
+prior smoke unity-qmd-refresh 0 COMPLETE 841 519.62 {}
+prior smoke unity-qmd-search 0 FOUND 2251 317.61 {}
+prior smoke unity-qmd-miss 0 NOT_FOUND 316 420.5 {}
+prior smoke unity-audit 0 COMPLETE 5299 156.65 {'checked_files': 2, 'eligible_files': 2, 'broken_count': 0, 'skipped_external_count': 24}
+unity-originals_unchanged True
+fresh CLI times
+2026-11-25T20:32:12.335626+08:00 2026-11-25T20:32:12.416434+08:00 80.748 528 0
+2026-11-25T20:32:18.327384+08:00 2026-11-25T20:32:18.407649+08:00 80.232 4903 0

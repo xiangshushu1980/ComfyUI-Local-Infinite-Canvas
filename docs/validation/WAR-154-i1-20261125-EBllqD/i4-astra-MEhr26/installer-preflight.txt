@@ -1,0 +1,8 @@
+Bash isolated preflight only. Exact lines 3 and 10 from frozen installer plus sentinel. No stage/install.
+set -euo pipefail
+git diff --quiet && git diff --cached --quiet && test -z "$(git status --porcelain)"
+echo REACHED_NEXT_STEP
+clean '' 0 REACHED_NEXT_STEP
+untracked only '?? extra\n' 1 
+tracked unstaged ' M sample.txt\n' 0 REACHED_NEXT_STEP
+tracked staged 'M  sample.txt\n' 0 REACHED_NEXT_STEP

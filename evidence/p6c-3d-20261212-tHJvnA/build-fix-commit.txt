@@ -1,0 +1,10 @@
+commit b387148472e0c2106696bb0ee0a1317367596c97
+Author:     shushu <xiangshushu@hotmail.com>
+AuthorDate: Sat Dec 12 18:59:38 2026 +0800
+Commit:     shushu <xiangshushu@hotmail.com>
+CommitDate: Sat Dec 12 18:59:38 2026 +0800
+
+    fix(resource): include memory admission in fixed-SHA Strata package
+
+ scripts/strata-caller/build-gate.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)

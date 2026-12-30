@@ -1,0 +1,36 @@
+{
+  "status": "BLENDER_FOUR_PROPS_PASS",
+  "blenderVersion": "5.2.3 LTS",
+  "objects": [
+    "napkin",
+    "plate",
+    "fork",
+    "cup"
+  ],
+  "meshesA": 4,
+  "meshesB": 4,
+  "cameras": [
+    "CAM_DA3_ORIGINAL",
+    "CAM_SIDE_SHARED"
+  ],
+  "images": {
+    "A_2D_on_table_source": {
+      "file": "A_2D_on_table_source.png",
+      "sha256": "49ceef6ddd7a9b4742d5442160c6563d96f018a5d0e94ad82c65e9f9ea5036a7"
+    },
+    "A_2D_on_table_side": {
+      "file": "A_2D_on_table_side.png",
+      "sha256": "06fd57b52dcb855cb89ef514576940aa17208e9ed43850e49cf515d9acf89243"
+    },
+    "B_plus_DA3_source": {
+      "file": "B_plus_DA3_source.png",
+      "sha256": "c444143efbff282cd687997013b385183a5cbbf328022ef213700f07af276a7f"
+    },
+    "B_plus_DA3_side": {
+      "file": "B_plus_DA3_side.png",
+      "sha256": "99e326ac20ccf585477a9589ce2d77e2cb7088b143e07c958be7f84a0b5f320d"
+    }
+  },
+  "blendSHA256": "f2a319a9a4389355f45203462fdba78229a63080de842270ca1e3f798bd67df0",
+  "seconds": 0.954
+}

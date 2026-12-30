@@ -1,0 +1,40 @@
+{
+  "oldC": {
+    "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s6-c2-weak-proxy-20261121/C_12frame_temporal.jpg",
+    "sha256": "ed31a8d95b7c983d368c82bc7266b046fd9f9198fd27709534f2067cc9810a8c",
+    "timestampsSeconds": [
+      0.12,
+      0.56,
+      1.04,
+      1.52,
+      2.0,
+      2.48,
+      2.96,
+      3.44,
+      3.92,
+      4.4,
+      4.88,
+      5.5
+    ],
+    "h3OriginSha256": "f5166d63148e368baf1c76e8fedd4d9ff044c99eccb74a15a388f1961200b251"
+  },
+  "newC2": {
+    "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s6-c2-weak-proxy-20261121/C2_12frame_temporal.jpg",
+    "sha256": "7c21eb39a2fd71ec47c812577c23185d1c1d03a18ff32e1f69ffcef8a54b5a0e",
+    "timestampsSeconds": [
+      0.12,
+      0.56,
+      1.04,
+      1.52,
+      2.0,
+      2.48,
+      2.96,
+      3.44,
+      3.92,
+      4.4,
+      4.88,
+      5.5
+    ],
+    "h3OriginSha256": "a1bac1fa17ebee660bfbe793898e754e60a403f4fb0f4cda28c2a306f3faacfc"
+  }
+}

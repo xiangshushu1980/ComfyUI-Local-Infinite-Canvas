@@ -1,0 +1,160 @@
+{
+  "status": "FOUND",
+  "generation": 1,
+  "scope": [
+    "docs"
+  ],
+  "limit": 5,
+  "page": 0,
+  "offset": 0,
+  "total": 15,
+  "candidate_limit": 100,
+  "candidate_results_truncated": false,
+  "has_more": true,
+  "next_offset": 4,
+  "source_offset": 0,
+  "results": [
+    {
+      "doc_id": "cc94e6afb4394b90",
+      "sha256": "cc94e6afb4394b9088d472ae7a1a3303ed2456503e20cb3eb35956568f737b87",
+      "sources": [
+        {
+          "source_id": "a689c6a25c5e4462ee548545",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 124,
+          "line_approximate": true
+        },
+        {
+          "source_id": "93a5454b935feb50dbdb7417",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 124,
+          "line_approximate": true
+        },
+        {
+          "source_id": "8509487efb0ef2d66fd12a6f",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 124,
+          "line_approximate": true
+        },
+        {
+          "source_id": "0065fc7140fdf912d2439b16",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 124,
+          "line_approximate": true
+        },
+        {
+          "source_id": "1d15666a3fcad6dd60a64139",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 124,
+          "line_approximate": true
+        },
+        {
+          "source_id": "af0f1dc6b943bf478b863bbd",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 124,
+          "line_approximate": true
+        },
+        {
+          "source_id": "db281a3c009e706ad09fbdb9",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 124,
+          "line_approximate": true
+        },
+        {
+          "source_id": "a84b5d42568166a8be293f0b",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 124,
+          "line_approximate": true
+        },
+        {
+          "source_id": "824633a3d5091c5e46f178cb",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "path": "docs/validation/WAR-98/stage-a-persistence-safety-20261120.md",
+          "line": 124,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 9,
+      "line": 124,
+      "line_approximate": true,
+      "snippet": "1: @@ -123,2 @@ (122 before, 0 after)\n2: \n3: **结论分类：** 已观察事实：178/83 已持久化、118/118 关键图片键可读、隔离前端刷新加载新版、仅缩放可把新版覆盖为旧版；推断：当前架构对多窗口旧快照缺少可靠保护；尚未知：正式旧窗口此刻实际内存状态、具体原窗口在未保护时是否已覆盖过、完整媒体在所有实际运行环境是否可解码。",
+      "score": 0.88,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "c3883f9aebc5c9c0",
+      "sha256": "c3883f9aebc5c9c0b40a9e7bf7bd76c6730f9bb9bda1d27eb358709afddf8e20",
+      "sources": [
+        {
+          "source_id": "cec77b6c14bea4fa3eef8954",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/r2c-20261125-2RZ0M8/hybrid/answer.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 1,
+      "line": 1,
+      "line_approximate": true,
+      "snippet": "1: @@ -1,3 @@ (0 before, 2 after)\n2: 1. **旧页不会静默覆盖新页。** 整个项目集合用 IndexedDB 的 `storageRevision` 做事务内比较并发写；过期提交会被拒绝。失败时页面显示错误、Agent 返回工具错误，不写库也不报保存成功；应先人工处理冲突，再刷新。没有跨刷新冲突草稿、自动合并、实时多窗口同步、协作锁或多人协作。`docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md` 行17–32、76–78，来源 ID **50**。\n3: \n4: 2. **进",
+      "score": 0.85,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "1b32af026df5bb7f",
+      "sha256": "1b32af026df5bb7f561ee5f5fe8159bd1248f639ef0b6220382adf357cb55a75",
+      "sources": [
+        {
+          "source_id": "4f0c47b5dfaee490301b9671",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/r2c-20261125-2RZ0M8/rg/answer.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 1,
+      "line": 1,
+      "line_approximate": true,
+      "snippet": "1: @@ -1,3 @@ (0 before, 4 after)\n2: 1. **旧页面可能显示旧快照，但旧写入不会覆盖新版本。** 保存时对整个项目集合做 `storageRevision` 比较并在同一事务中写入；版本冲突则拒绝提交、不合并，页面报错，Agent 返回工具错误。未保存的内存改动没有跨刷新冲突草稿，需先人工处理，不能直接刷新。机制明确不包含实时多窗口同步、自动合并、协作锁或多人协作。  \n3: 依据：`docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md`，第7、19–24、30–32行，来源 I",
+      "score": 0.85,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "9bf5c0485470f67c",
+      "sha256": "9bf5c0485470f67cb442153f02fb64f3b6bb8b11900ee31e2f125b823c814bdf",
+      "sources": [
+        {
+          "source_id": "f17d7edcfd7e66318e9e0128",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/r2c-20261125-2RZ0M8/lexical/answer.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 1,
+      "line": 1,
+      "line_approximate": true,
+      "snippet": "1: @@ -1,3 @@ (0 before, 2 after)\n2: 1. **旧页覆盖保护：**两个页面共享 v2 存储键；保存整个项目集合时，在同一 IndexedDB 事务中比较 `storageRevision`，过期写入会被拒绝。失败时页面显示错误、Agent 返回工具错误；未保存的内存改动不要直接刷新，应先人工处理冲突再刷新。明确未做实时多窗口同步、自动合并、协作锁或多人协作；冲突草稿也不会跨刷新保存。`docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md` 第7、19–24、30–32行，来源ID ",
+      "score": 0.85,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    }
+  ],
+  "output_truncated": true,
+  "returned": 4
+}

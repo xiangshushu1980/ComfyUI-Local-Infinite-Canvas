@@ -1,0 +1,2 @@
+bf620570fafe60caa6b3a59283651a5b9a4f3e2c
+feat(resources): add shared Strata lease identity and recovery protocol

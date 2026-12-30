@@ -1,0 +1,39 @@
+{
+  "status": "FOUND",
+  "generation": 1,
+  "scope": [
+    "docs"
+  ],
+  "limit": 5,
+  "page": 0,
+  "offset": 0,
+  "total": 1,
+  "candidate_limit": 100,
+  "candidate_results_truncated": false,
+  "has_more": false,
+  "next_offset": null,
+  "source_offset": 0,
+  "results": [
+    {
+      "doc_id": "9c7ec5ef89899166",
+      "sha256": "9c7ec5ef898991664b85207d01ccd87b6a56ac6a9697080262443fde44556e73",
+      "sources": [
+        {
+          "source_id": "e88a37e394f7f88c1c564a7d",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-152/R1b-qmd-lexical-20261125.md",
+          "line": 8,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 1,
+      "line": 8,
+      "line_approximate": true,
+      "snippet": "1: @@ -7,4 @@ (6 before, 6 after)\n2: ## 3. 检索验收\n3: 预选目标路径Top5: 光斑5/Picture5/去背景 Picture1/研究阶段收口1/文档系统现状1/Agent 工具整合2/WAR-151 2。7/7 命中，非盲测，不与R0不同语料/章节级结果直接等价比较。短中文可命中；Picture前两名为sample，仍需过滤研究阶段、来源和领域。未跟踪治理底稿可检索；WAR126 R3c-8两个相同来源折叠为一个结果。四个完整自然语言查询全部空：如何让高斯场景中摄影机避开障碍物/输入视频的白色瑕疵如何修复/移除图片背景后是否更容易控制设备外观/",
+      "score": 0.89,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    }
+  ]
+}

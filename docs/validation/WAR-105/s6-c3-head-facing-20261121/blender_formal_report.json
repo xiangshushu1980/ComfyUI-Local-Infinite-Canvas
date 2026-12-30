@@ -1,0 +1,43 @@
+{
+  "stage": "WAR105-S6-C3",
+  "mode": "formal",
+  "status": "PASS",
+  "input_blend": "I:\\BlenderAssets\\Incoming\\WAR105-s6-formal-h3-handoff-20261121\\WAR105_S6_dual_walk_B_6s_FORMAL.blend",
+  "userApprovedHeightsMeters": {
+    "lead_woman": 1.62,
+    "follow_man": 1.76
+  },
+  "visualScaleBUperMeter": 0.45,
+  "scaleGroundTruth": "VISUAL_WORKING_CALIBRATION_NOT_METRIC_CONFIRMED",
+  "route": "P0-P5 (frozen from S5)",
+  "speed": "B 0.20 BU/s (unchanged)",
+  "instruction": "Proxy size, facing, spacing and path/speed ONLY; no limb keyframes",
+  "camera": "existing S5_CAMERA 36mm, untouched",
+  "audit": {
+    "lead_woman": {
+      "heightM": 1.62,
+      "fullHeightAnchorBU": 0.7290000000000001,
+      "headCenterLocalZBU": 0.6852600000000001,
+      "meshCount": 2,
+      "limbAnimationCount": 0,
+      "headSymbolNotBody": true
+    },
+    "follow_man": {
+      "heightM": 1.76,
+      "fullHeightAnchorBU": 0.792,
+      "headCenterLocalZBU": 0.74448,
+      "meshCount": 2,
+      "limbAnimationCount": 0,
+      "headSymbolNotBody": true
+    }
+  },
+  "startTime": 1795255424.0965767,
+  "trajectoryAudit": "PASS, all 12 camera/actor world positions equal frozen S6 within .00015BU",
+  "heightDiffMeters": 0.14,
+  "heightRatio": 1.08642,
+  "trajectoryAuditAfter": "PASS, all 12 camera/actor world positions equal frozen S6 within .00015BU",
+  "savedBlend": "I:\\BlenderAssets\\Incoming\\WAR105-s6-c3-head-facing-20261121\\WAR105_S6_C3_head_facing_1p62_1p76_6s.blend",
+  "renderedFrames": 144,
+  "renderSeconds": 36.38,
+  "elapsedS": 36.6
+}

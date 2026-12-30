@@ -1,0 +1,301 @@
+{
+  "stage": "WAR-126 R2c Florence + prior anchor + seeded GrabCut + original segment-3gs 3D lift",
+  "semantics": "Stone lantern phrase passed to Florence2; prior S3 3D landmark used to select box and seed mask, not independent GT",
+  "fullyAutomaticOpenVocabularySegmentation": false,
+  "maskQualityIndependentGT": false,
+  "modelScoreAvailable": false,
+  "maskScoreOneIsSyntheticLiftWeightNotConfidence": true,
+  "noGPU": true,
+  "noNewRendering": true,
+  "noNewDownloads": true,
+  "sourceImages": "WAR105 S4 pre-existing A_push/D_truck frames 1/144",
+  "sourceSceneUnits": "Courtyard Blender BU; not metric meters",
+  "priorAnchorCenterXYZ": [
+    -2.1193850000000003,
+    0.66839,
+    -0.25831000000000004
+  ],
+  "bboxResidualsVsPriorAnchorPixels": {
+    "A_push:1": 9.932,
+    "A_push:144": 10.554,
+    "D_truck:1": 4.252,
+    "D_truck:144": 10.955
+  },
+  "selectedForegroundPixels": {
+    "A_push:1": 1275,
+    "A_push:144": 1352,
+    "D_truck:1": 1276,
+    "D_truck:144": 1316
+  },
+  "scenarioResults": [
+    {
+      "depthBandBU": 0.2,
+      "clusters": 1,
+      "groups": [
+        [
+          "A_push:1",
+          "A_push:144",
+          "D_truck:1",
+          "D_truck:144"
+        ]
+      ],
+      "pairEvidence": [
+        {
+          "a": "A_push:1",
+          "b": "A_push:144",
+          "overlapSplats": 252,
+          "minCoverage": 0.9299,
+          "xyCenterDistanceBU": 0.0089
+        },
+        {
+          "a": "A_push:1",
+          "b": "D_truck:1",
+          "overlapSplats": 356,
+          "minCoverage": 0.9344,
+          "xyCenterDistanceBU": 0.0169
+        },
+        {
+          "a": "A_push:1",
+          "b": "D_truck:144",
+          "overlapSplats": 219,
+          "minCoverage": 0.9481,
+          "xyCenterDistanceBU": 0.0279
+        },
+        {
+          "a": "A_push:144",
+          "b": "D_truck:1",
+          "overlapSplats": 268,
+          "minCoverage": 0.9889,
+          "xyCenterDistanceBU": 0.0235
+        },
+        {
+          "a": "A_push:144",
+          "b": "D_truck:144",
+          "overlapSplats": 168,
+          "minCoverage": 0.7273,
+          "xyCenterDistanceBU": 0.0194
+        },
+        {
+          "a": "D_truck:1",
+          "b": "D_truck:144",
+          "overlapSplats": 222,
+          "minCoverage": 0.961,
+          "xyCenterDistanceBU": 0.0425
+        }
+      ],
+      "medianCenterXYZ_BU": [
+        -2.2649441122692915,
+        0.8300778974827151,
+        -0.35833509791762763
+      ],
+      "maxWithinViewCenterSpreadBU": 0.0411,
+      "centerDistanceToPriorWAR105S3AnchorBU": 0.2394,
+      "sourceViews": 4,
+      "oneCandidateWithAllViews": true
+    },
+    {
+      "depthBandBU": 0.4,
+      "clusters": 1,
+      "groups": [
+        [
+          "A_push:1",
+          "A_push:144",
+          "D_truck:1",
+          "D_truck:144"
+        ]
+      ],
+      "pairEvidence": [
+        {
+          "a": "A_push:1",
+          "b": "A_push:144",
+          "overlapSplats": 261,
+          "minCoverage": 0.9255,
+          "xyCenterDistanceBU": 0.0063
+        },
+        {
+          "a": "A_push:1",
+          "b": "D_truck:1",
+          "overlapSplats": 366,
+          "minCoverage": 0.9289,
+          "xyCenterDistanceBU": 0.0178
+        },
+        {
+          "a": "A_push:1",
+          "b": "D_truck:144",
+          "overlapSplats": 355,
+          "minCoverage": 0.8875,
+          "xyCenterDistanceBU": 0.0224
+        },
+        {
+          "a": "A_push:144",
+          "b": "D_truck:1",
+          "overlapSplats": 279,
+          "minCoverage": 0.9894,
+          "xyCenterDistanceBU": 0.0213
+        },
+        {
+          "a": "A_push:144",
+          "b": "D_truck:144",
+          "overlapSplats": 257,
+          "minCoverage": 0.9113,
+          "xyCenterDistanceBU": 0.0275
+        },
+        {
+          "a": "D_truck:1",
+          "b": "D_truck:144",
+          "overlapSplats": 361,
+          "minCoverage": 0.9162,
+          "xyCenterDistanceBU": 0.0094
+        }
+      ],
+      "medianCenterXYZ_BU": [
+        -2.2795483990232954,
+        0.838042670970496,
+        -0.3578994703742907
+      ],
+      "maxWithinViewCenterSpreadBU": 0.0437,
+      "centerDistanceToPriorWAR105S3AnchorBU": 0.2537,
+      "sourceViews": 4,
+      "oneCandidateWithAllViews": true
+    },
+    {
+      "depthBandBU": 0.8,
+      "clusters": 1,
+      "groups": [
+        [
+          "A_push:1",
+          "A_push:144",
+          "D_truck:1",
+          "D_truck:144"
+        ]
+      ],
+      "pairEvidence": [
+        {
+          "a": "A_push:1",
+          "b": "A_push:144",
+          "overlapSplats": 267,
+          "minCoverage": 0.9113,
+          "xyCenterDistanceBU": 0.0303
+        },
+        {
+          "a": "A_push:1",
+          "b": "D_truck:1",
+          "overlapSplats": 395,
+          "minCoverage": 0.908,
+          "xyCenterDistanceBU": 0.0298
+        },
+        {
+          "a": "A_push:1",
+          "b": "D_truck:144",
+          "overlapSplats": 383,
+          "minCoverage": 0.8805,
+          "xyCenterDistanceBU": 0.0309
+        },
+        {
+          "a": "A_push:144",
+          "b": "D_truck:1",
+          "overlapSplats": 289,
+          "minCoverage": 0.9863,
+          "xyCenterDistanceBU": 0.0587
+        },
+        {
+          "a": "A_push:144",
+          "b": "D_truck:144",
+          "overlapSplats": 266,
+          "minCoverage": 0.9078,
+          "xyCenterDistanceBU": 0.0612
+        },
+        {
+          "a": "D_truck:1",
+          "b": "D_truck:144",
+          "overlapSplats": 384,
+          "minCoverage": 0.8707,
+          "xyCenterDistanceBU": 0.0166
+        }
+      ],
+      "medianCenterXYZ_BU": [
+        -2.3208790072414924,
+        0.8614258272452782,
+        -0.3624177760557383
+      ],
+      "maxWithinViewCenterSpreadBU": 0.0582,
+      "centerDistanceToPriorWAR105S3AnchorBU": 0.2978,
+      "sourceViews": 4,
+      "oneCandidateWithAllViews": true
+    },
+    {
+      "depthBandBU": 1.6,
+      "clusters": 1,
+      "groups": [
+        [
+          "A_push:1",
+          "A_push:144",
+          "D_truck:1",
+          "D_truck:144"
+        ]
+      ],
+      "pairEvidence": [
+        {
+          "a": "A_push:1",
+          "b": "A_push:144",
+          "overlapSplats": 267,
+          "minCoverage": 0.9113,
+          "xyCenterDistanceBU": 0.0303
+        },
+        {
+          "a": "A_push:1",
+          "b": "D_truck:1",
+          "overlapSplats": 395,
+          "minCoverage": 0.908,
+          "xyCenterDistanceBU": 0.0298
+        },
+        {
+          "a": "A_push:1",
+          "b": "D_truck:144",
+          "overlapSplats": 383,
+          "minCoverage": 0.8805,
+          "xyCenterDistanceBU": 0.0309
+        },
+        {
+          "a": "A_push:144",
+          "b": "D_truck:1",
+          "overlapSplats": 289,
+          "minCoverage": 0.9863,
+          "xyCenterDistanceBU": 0.0587
+        },
+        {
+          "a": "A_push:144",
+          "b": "D_truck:144",
+          "overlapSplats": 266,
+          "minCoverage": 0.9078,
+          "xyCenterDistanceBU": 0.0612
+        },
+        {
+          "a": "D_truck:1",
+          "b": "D_truck:144",
+          "overlapSplats": 384,
+          "minCoverage": 0.8707,
+          "xyCenterDistanceBU": 0.0166
+        }
+      ],
+      "medianCenterXYZ_BU": [
+        -2.3208790072414924,
+        0.8614258272452782,
+        -0.3624177760557383
+      ],
+      "maxWithinViewCenterSpreadBU": 0.0582,
+      "centerDistanceToPriorWAR105S3AnchorBU": 0.2978,
+      "sourceViews": 4,
+      "oneCandidateWithAllViews": true
+    }
+  ],
+  "geometryCertified": false,
+  "colliderCertified": false,
+  "agentNavCertified": false,
+  "limitations": [
+    "Same Gaussian source and similar two camera paths, small baseline; cannot prove occlusion robustness",
+    "Prior position seeds bias both box selection and GrabCut; location agreement is not independent 3D truth",
+    "GrabCut masks inspected visually but not pixel-wise scored; physically disconnected foreground cannot be ruled out",
+    "Did not evaluate other target classes with pixel mask or second real-world scene"
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is woman A from <Picture 1>, with short dark curly hair, a green cardigan, and a pale-purple top.\n<Subject 2> is man B from <Picture 2>, with short dark hair, a navy overshirt, and a white T-shirt.\n<Subject 3> is the café environment from <Picture 3>, with a round table, a white cup near the woman, and daylight windows in the background.\n<Picture 3> is the composition reference for [Shot 1], placing <Subject 1> on the left and <Subject 2> on the right, seated at the round table.\n\nsummary:\n[reference generation] An eight-second café exchange unfolds in three beats: <Subject 1> asks a restrained question, <Subject 2> hesitates, and he answers before she reacts. <Picture 3> guides their composition in <Subject 3>.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - her identity, short dark curly hair, green cardigan, and pale-purple top remain consistent.\n<Subject 2> (appears in [Shot 1]): fully_preserved - his identity, short dark hair, navy overshirt, and white T-shirt remain consistent.\n<Subject 3> (appears in [Shot 1]): fully_preserved - the round table, white cup near the woman, and daylight windows remain visible.\n<Picture 3> ([Shot 1] composition): fully_preserved - the woman stays on the left and the man on the right at the table.\n\ndetailed_description:\nA naturalistic live-action café scene in soft daylight, held in one continuous eight-second shot with three distinct beats and restrained, observable gestures.\n[Shot 1] A steady medium-wide two-shot follows <Picture 3>. <Subject 1>, the woman with short dark curly hair, a green cardigan, and a pale-purple top, sits on the left; <Subject 2>, the man with short dark hair, a navy overshirt, and a white T-shirt, sits on the right. They face one another across the round table in <Subject 3>; a white cup sits near her, with daylight windows behind them. The camera remains still and keeps both faces and his hands visible.\nBeat 1: <Subject 1> (S1) keeps her gaze focused on him and asks in a restrained tone, <d>[Chinese] 你昨晚为什么没来？</d>\nBeat 2: <Subject 2> briefly looks away from her. His lips part without a sound, his fingers tighten slightly, and he inhales.\nBeat 3: <Subject 2> (S2) answers, <d>[Chinese] 我来了。我在外面站了很久，但没敢进去。</d> After he finishes, <Subject 1>'s gaze and expression shift subtly as she silently takes in his answer. The three beats fit within eight seconds, with no additional dialogue.\n\noverall_soundscape:\nQuiet café room tone remains low beneath the clearly audible dialogue and his brief inhalation.\n\nnon_diegetic_music:\nN/A",
+      "width": 1024,
+      "height": 576,
+      "length": 192,
+      "ref_image_size": "match",
+      "ref_images.ref_image_0": [
+        "16",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "17",
+        0
+      ],
+      "ref_images.ref_image_2": [
+        "18",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "7": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "conditioning": [
+        "5",
+        0
+      ]
+    }
+  },
+  "8": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 34001
+    }
+  },
+  "9": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    }
+  },
+  "10": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 8,
+      "denoise": 1.0
+    }
+  },
+  "11": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "8",
+        0
+      ],
+      "guider": [
+        "7",
+        0
+      ],
+      "sampler": [
+        "9",
+        0
+      ],
+      "sigmas": [
+        "10",
+        0
+      ],
+      "latent_image": [
+        "5",
+        1
+      ]
+    }
+  },
+  "12": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "13": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    }
+  },
+  "14": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "12",
+        0
+      ],
+      "audio": [
+        "13",
+        0
+      ],
+      "fps": 24
+    }
+  },
+  "15": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "14",
+        0
+      ],
+      "filename_prefix": "XIA-56/pure-beat-focused-s34001-8step",
+      "format": "auto"
+    }
+  },
+  "16": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "XIA56_ref1_woman.png"
+    }
+  },
+  "17": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "XIA56_ref2_man.png"
+    }
+  },
+  "18": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "XIA56_ref3_cafe-two-shot.png"
+    }
+  }
+}

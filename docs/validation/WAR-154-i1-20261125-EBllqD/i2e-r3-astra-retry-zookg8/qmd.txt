@@ -1,0 +1,2 @@
+76 records; assertions passed
+wall=22.84 exit=0

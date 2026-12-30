@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-11-22T16:48:55.167Z",
+  "marker": "WAR118-Chat-A-2026-11-22T16-48-54-954Z",
+  "targetA": {
+    "projectId": "MNNQ5Zv-inH4zgzglUhSu",
+    "clientId": "UifY1ToUQkOAUuKAzM2b9"
+  },
+  "targetB": {
+    "projectId": "j-bEPllNPHeXtVQ3afqKk",
+    "clientId": "fmJQdj6aEyTrHDG4WdP5b"
+  },
+  "before": {
+    "A": {
+      "title": "WAR-118-Test-A",
+      "count": 0,
+      "ids": []
+    },
+    "B": {
+      "title": "WAR-118-Test-B",
+      "count": 0,
+      "ids": []
+    }
+  },
+  "write": {
+    "http": 500,
+    "ok": false,
+    "error": "Canvas 保存冲突（本窗口版本 785，最新版本 787）。请重新加载画布；当前更改未保存。"
+  },
+  "after": {
+    "A": {
+      "title": "WAR-118-Test-A",
+      "projectId": "MNNQ5Zv-inH4zgzglUhSu",
+      "count": 0,
+      "ids": [],
+      "found": []
+    },
+    "B": {
+      "title": "WAR-118-Test-B",
+      "projectId": "j-bEPllNPHeXtVQ3afqKk",
+      "count": 0,
+      "ids": [],
+      "found": []
+    }
+  },
+  "pass": false
+}

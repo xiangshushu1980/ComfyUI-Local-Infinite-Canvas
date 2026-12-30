@@ -1,0 +1,3 @@
+server prior 101 current 107 missing set() new {'R3c: resident PI pre-stop release succeeds before service/socket shutdown', 'R3c: actual systemctl-shaped PI idle-running-idle with strict socket trigger validation', 'R3c: committed acquire intent remains unarchivable alongside recognized temp evidence', 'R3c: unexpected PI deactivation refuses release and retains durable custody', 'R3c: private interrupted journal writes are denied online and preserved verbatim in authorized offline archive', 'R3c: offline archive rejects hostile temp names, symlinks, hardlinks, directories and permissive files'}
+gateway prior 75 current 75 missing set() new set()
+pi prior 3 current 3 missing set() new set()

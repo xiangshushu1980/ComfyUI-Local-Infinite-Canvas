@@ -1,0 +1,12 @@
+{
+  "status": "PUBLISHED_AND_READ_BACK",
+  "projectId": "coD6mFizSohl4Bl0sx_mm",
+  "nodes": 42,
+  "connections": 38,
+  "ids": [
+    "war101-20261120-s12-original",
+    "war101-20261120-s12-side",
+    "war101-20261120-s12-conclusion"
+  ],
+  "elapsedSeconds": 0.353
+}

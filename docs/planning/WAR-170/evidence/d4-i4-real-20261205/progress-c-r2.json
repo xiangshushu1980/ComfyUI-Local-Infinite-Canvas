@@ -1,0 +1,62 @@
+{
+  "head": "f72238f2d9e24e2611982c13971f38e02eefcc68",
+  "testOnly": true,
+  "cases": {
+    "T8-c-present": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 20940,
+        "outputTokens": 107,
+        "totalTokens": 21047,
+        "cacheReadTokens": 5632
+      },
+      "elapsedMs": 7489,
+      "latest": "N@6",
+      "entries": [
+        {
+          "ref": "CP-1@1",
+          "title": "验收回收候选",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-1@2",
+          "title": "验收回收候选",
+          "kind": "document"
+        }
+      ],
+      "decisions": 0
+    },
+    "T8-c-adopt": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 78868,
+        "outputTokens": 619,
+        "totalTokens": 79487,
+        "cacheReadTokens": 17536
+      },
+      "elapsedMs": 28055,
+      "latest": "N@7",
+      "entries": [
+        {
+          "ref": "CP-1@1",
+          "title": "验收回收候选",
+          "kind": "document"
+        },
+        {
+          "ref": "CP-1@2",
+          "title": "验收回收候选",
+          "kind": "document"
+        }
+      ],
+      "decisions": 1
+    }
+  },
+  "pageErrors": [],
+  "before": {
+    "sourceSha": "17d3cf19182393a1a827b6120c8264a49f4919912c44ee3cac56f62a9344a465",
+    "knowledge": "N@6",
+    "knowledgeSha": "620b40ea9a5ad9e89a4b3c12056a7897a7b99a266dfe84c408e0347bffef4686"
+  },
+  "model": "gpt-6-luna",
+  "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByPlaceholder('搜索节点') to be visible\u001b[22m\n\n    at <anonymous> (/home/sean/projects/canvas-lab/docs/planning/WAR-170/evidence/d4-i4-real-20261205/real-acceptance-c.mts:95:17)"
+}

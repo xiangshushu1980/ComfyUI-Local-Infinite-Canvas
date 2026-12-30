@@ -1,0 +1,10 @@
+{
+  "at": "2026-11-19T13:48:41.512507+00:00",
+  "freeGiB": 22.034,
+  "hiveEligible": true,
+  "note": "No manual 15GiB hard gate and no /free request",
+  "queue": [
+    0,
+    0
+  ]
+}

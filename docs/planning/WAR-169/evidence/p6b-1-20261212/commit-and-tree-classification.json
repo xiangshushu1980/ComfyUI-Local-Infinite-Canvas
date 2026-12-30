@@ -1,0 +1,1121 @@
+{
+  "old": "17871cf5b6fe30509eafb42277cef044d53970fe",
+  "formal": "0d7064ab85b449fd67469b034720afe71e950379",
+  "base": "90ae2b8fad36e7e7937e957c0cf2e340c85b31d4",
+  "commits": [
+    {
+      "sha": "3eb108fb8b1dea36f4233cdb835551e0064b1b8d",
+      "subject": "WAR-174 record I7e-R1 real acceptance and formal deployment",
+      "paths": [
+        "docs/planning/WAR-174/i7e-r1-checkpoint-20261207.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "924b012b0ca5f6e2917979b2030017f3b93b1d83",
+      "subject": "WAR-174 I8b freeze finite task plans and stage dependency closure",
+      "paths": [
+        "docs/planning/WAR-174/evidence/i8b-20261207/SHA256SUMS",
+        "docs/planning/WAR-174/i8b-implementation-checkpoint-20261207.md",
+        "packages/ai-director/src/director-domain/script-knowledge.test.ts",
+        "packages/ai-director/src/director-domain/script-stage.ts",
+        "packages/ai-director/src/director-domain/task-store.test.ts",
+        "packages/ai-director/src/director-domain/task-store.ts",
+        "packages/ai-director/src/director-service/professional-text.ts",
+        "packages/ai-director/src/director-service/runtime.test.ts",
+        "packages/ai-director/src/director-service/runtime.ts",
+        "packages/server/src/models/director-text.ts",
+        "packages/server/src/models/script-stage-host.test.ts",
+        "packages/server/src/models/script-stage-tools.ts"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "11826fad83cb53570a3e418d296d816ab896360c",
+      "subject": "WAR-174 I8c bind frozen task packs and isolated execution context",
+      "paths": [
+        "docs/planning/WAR-174/evidence/i8c-20261207/SHA256SUMS",
+        "docs/planning/WAR-174/i8c-implementation-checkpoint-20261207.md",
+        "packages/ai-director/src/director-domain/script-stage.ts",
+        "packages/ai-director/src/director-service/professional-text.ts",
+        "packages/ai-director/src/director-service/runtime.test.ts",
+        "packages/ai-director/src/director-service/runtime.ts",
+        "packages/server/src/models/director-text.ts",
+        "packages/server/src/models/script-stage-host.test.ts",
+        "packages/server/src/models/script-stage-tools.ts"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "92b33ccaec5bc5b7e3b1da79fa9bb7d4b76ff23f",
+      "subject": "WAR-174 record I8d incomplete proposal prototype and safe checkpoint",
+      "paths": [
+        "docs/planning/WAR-174/evidence/i8d-20261207/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i8d-20261207/domain-first-run-summary.txt",
+        "docs/planning/WAR-174/evidence/i8d-20261207/proposal-draft-not-approved.patch.gz",
+        "docs/planning/WAR-174/i8d-implementation-checkpoint-20261207.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "3c1f3beeaba70584bffea3470292d2fa737853b2",
+      "subject": "WAR-174 I8d-1 freeze shared knowledge bases and typed local proposals",
+      "paths": [
+        "docs/planning/WAR-174/evidence/i8d1-20261207/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i8d1-20261207/validation-summary.txt",
+        "docs/planning/WAR-174/i8d1-implementation-checkpoint-20261207.md",
+        "packages/ai-director/src/director-domain/script-stage-proposal.test.ts",
+        "packages/ai-director/src/director-domain/script-stage.ts",
+        "packages/ai-director/src/director-service/professional-text.ts",
+        "packages/ai-director/src/director-service/runtime.test.ts",
+        "packages/ai-director/src/director-service/runtime.ts",
+        "packages/server/src/models/script-stage-host.test.ts",
+        "packages/server/src/models/script-stage-tools.ts"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "a807ab81e04b5528d7639b5ed457e4442d82b2b9",
+      "subject": "WAR-174 I8d-2 partial deterministic proposal comparison checkpoint",
+      "paths": [
+        "docs/planning/WAR-174/evidence/i8d2a-20261207/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i8d2a-20261207/validation-summary.txt",
+        "docs/planning/WAR-174/i8d2-partial-implementation-checkpoint-20261207.md",
+        "packages/ai-director/src/director-domain/script-stage-proposal.test.ts",
+        "packages/ai-director/src/director-domain/script-stage.ts"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "f89caf18b59021b2d3abb4d1d98ff9a9bf11340f",
+      "subject": "feat(ai-director): complete I8d-2b proposal adjudication",
+      "paths": [
+        "docs/planning/WAR-174/evidence/i8d2b-final-20261207/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i8d2b-final-20261207/validation-summary.md",
+        "packages/ai-director/package.json",
+        "packages/ai-director/src/director-domain/script-knowledge.ts",
+        "packages/ai-director/src/director-domain/script-narrative-details.ts",
+        "packages/ai-director/src/director-domain/script-stage-proposal.test.ts",
+        "packages/ai-director/src/director-domain/script-stage.ts"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "3142cc0bd9d1850fb4d66dc87154d042a187da5e",
+      "subject": "docs(war-174): record I8d-2b completion checkpoint",
+      "paths": [
+        "docs/planning/WAR-174/i8d2b-implementation-checkpoint-20261207.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "6dca63ab64fe94b82e085e9f8b6419e054ea9fad",
+      "subject": "feat(ai-director): implement I8d-2c impact and method review",
+      "paths": [
+        "packages/ai-director/package.json",
+        "packages/ai-director/src/director-domain/script-knowledge.ts",
+        "packages/ai-director/src/director-domain/script-review.test.ts",
+        "packages/ai-director/src/director-domain/script-review.ts",
+        "packages/ai-director/src/director-domain/script-stage-proposal.test.ts",
+        "packages/ai-director/src/director-domain/script-stage.ts",
+        "packages/ai-director/src/director-domain/store.ts"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "86520b86f274596f5f043ab7e46c952ab5b5dd03",
+      "subject": "docs(war-174): record I8d-2c implementation checkpoint",
+      "paths": [
+        "docs/planning/WAR-174/evidence/i8d2c-20261208/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i8d2c-20261208/validation-summary.md",
+        "docs/planning/WAR-174/i8d2c-implementation-checkpoint-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "7c8866cb8b3ee7b64509dac630c1c4e8f6ee1299",
+      "subject": "fix(war-174): restore Markdown inheritance and isolate review drafts",
+      "paths": [
+        "packages/ai-director/src/director-domain/script-stage-proposal.test.ts",
+        "packages/ai-director/src/director-domain/script-stage.ts",
+        "packages/ai-director/src/director-domain/store.ts",
+        "packages/server/src/models/script-stage-tools.ts"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "b9bbab5b269e6f508dc8f49ca7a890515b782eff",
+      "subject": "docs(war-174): checkpoint partial I8d-2d and verified E1 fix",
+      "paths": [
+        "docs/planning/WAR-174/evidence/i8d2d-20261208/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i8d2d-20261208/codex-draft-not-approved.patch.gz",
+        "docs/planning/WAR-174/i8d2d-partial-implementation-checkpoint-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "d17e1e52b7c399a0b744ccc87d6d46514007c148",
+      "subject": "fix(war-174): bound impact closure and expose T2/T4 review conflict",
+      "paths": [
+        "packages/ai-director/src/director-domain/script-review.test.ts",
+        "packages/ai-director/src/director-domain/script-review.ts"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "90194fea70f34d40cf7e42ac090c06ad54d1ca33",
+      "subject": "docs(war-174): checkpoint review boundary fixes and blocked T4 inheritance",
+      "paths": [
+        "docs/planning/WAR-174/evidence/i8d2d-review-boundary-20261208/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i8d2d-review-boundary-20261208/validation-summary.txt",
+        "docs/planning/WAR-174/i8d2d-review-boundary-checkpoint-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "f3d7b72f67d09ac2dbbeb0387fd2fa31bac26c66",
+      "subject": "fix(war-174): bind T4 effective reviews to immutable T2 provenance",
+      "paths": [
+        "packages/ai-director/src/director-domain/script-review.test.ts",
+        "packages/ai-director/src/director-domain/script-review.ts",
+        "packages/ai-director/src/director-domain/script-stage-proposal.test.ts",
+        "packages/ai-director/src/director-domain/script-stage.ts"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "5a00df25d0ce08c18495b17ab9f3ddcba73a32b4",
+      "subject": "docs(war-174): checkpoint verified T2/T4 review inheritance",
+      "paths": [
+        "docs/planning/WAR-174/evidence/i8d2d-review-inheritance-20261208/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i8d2d-review-inheritance-20261208/validation-summary.txt",
+        "docs/planning/WAR-174/i8d2d-review-inheritance-checkpoint-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "664ecfab7d5faa7755744081bbd4c92f8da168d8",
+      "subject": "feat(war-174): versioned host review checklist and durable submission",
+      "paths": [
+        "packages/ai-director/src/director-service/professional-text.ts",
+        "packages/ai-director/src/director-service/runtime.ts",
+        "packages/server/src/models/director-text.ts",
+        "packages/server/src/models/script-stage-host.test.ts",
+        "packages/server/src/models/script-stage-tools.ts",
+        "packages/server/src/server/director-text.ts"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "fedd26a8b060f971ec15627054f7dabd41156b69",
+      "subject": "docs(war-174): checkpoint controlled versioned host review",
+      "paths": [
+        "docs/planning/WAR-174/evidence/i8d2d-versioned-host-review-20261208/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i8d2d-versioned-host-review-20261208/summary.md",
+        "docs/planning/WAR-174/i8d2d-versioned-host-review-checkpoint-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "1001d220b80ebb4b17201a2b0c7f484ca61f1b21",
+      "subject": "feat(war-174): controlled versioned Split integration and post-delta review",
+      "paths": [
+        "packages/ai-director/src/director-domain/script-stage.ts",
+        "packages/server/src/models/script-stage-host.test.ts",
+        "packages/server/src/models/script-stage-tools.ts"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "b945bd2ae46982af2ad9072b3a6d2a2b2fd02b15",
+      "subject": "docs(war-174): checkpoint controlled Split host integration",
+      "paths": [
+        "docs/planning/WAR-174/evidence/i8d2d-split-host-20261208/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i8d2d-split-host-20261208/validation-summary.txt",
+        "docs/planning/WAR-174/i8d2d-split-host-checkpoint-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "6c7303b4c464e71efe3a6b18db856aba4076e5ad",
+      "subject": "feat(war-174): bind finite versioned task tool profiles across execution layers",
+      "paths": [
+        "packages/ai-director/src/director-domain/script-stage.ts",
+        "packages/ai-director/src/director-domain/task-store.test.ts",
+        "packages/ai-director/src/director-domain/task-store.ts",
+        "packages/ai-director/src/director-service/professional-text.ts",
+        "packages/ai-director/src/director-service/runtime.test.ts",
+        "packages/ai-director/src/director-service/runtime.ts",
+        "packages/server/src/models/director-text.ts",
+        "packages/server/src/models/script-stage-host.test.ts",
+        "packages/server/src/models/script-stage-tools.ts"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "11d2ec9719cc8ecd5a52f068546a36ec2a216ac8",
+      "subject": "docs(war-174): checkpoint verified task-profile binding",
+      "paths": [
+        "docs/planning/WAR-174/evidence/i8d2d-task-profiles-20261208/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i8d2d-task-profiles-20261208/validation-summary.txt",
+        "docs/planning/WAR-174/i8d2d-task-profiles-checkpoint-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "0631a8695e5e75066abc5293bad0880d27ee536d",
+      "subject": "test(war-174): reproduce partial split integration coverage blocker",
+      "paths": [
+        "docs/planning/WAR-174/evidence/i8d2d-partial-template-blocker-20261208/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i8d2d-partial-template-blocker-20261208/exit-status.txt",
+        "docs/planning/WAR-174/i8d2d-partial-template-blocker-checkpoint-20261208.md",
+        "packages/server/src/models/script-stage-host.test.ts"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "d20400399f410332e9834200780fd0643ba730c4",
+      "subject": "docs(war-174): freeze short-film Simple scope and archive deferred I7/I8 recovery",
+      "paths": [
+        "docs/planning/WAR-174/README.md",
+        "docs/planning/WAR-174/evidence/i8-astra-20261207/review.md",
+        "docs/planning/WAR-174/history-integrity-20261208.txt",
+        "docs/planning/WAR-174/i7-i8-deferred-recovery-index-20261208.md",
+        "docs/planning/WAR-174/i8-incremental-orchestration-candidate-20261207.md",
+        "docs/planning/WAR-174/i8-incremental-orchestration-frozen-20261207.md",
+        "docs/planning/WAR-174/i8a-implementation-checkpoint-20261207.md",
+        "docs/planning/WAR-174/i8d2b-partial-implementation-checkpoint-20261207.md",
+        "docs/planning/WAR-174/short-film-simple-contract-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "b4f093d3795d8323fb2eaa8779a4897dae824a42",
+      "subject": "feat(war-174): route short-film analysis through frozen V2 Simple stages",
+      "paths": [
+        "packages/ai-director/src/director-service/operator-http.ts",
+        "packages/ai-director/src/director-service/runtime.test.ts",
+        "packages/ai-director/src/director-service/runtime.ts",
+        "packages/server/src/models/script-stage-host.test.ts",
+        "plugins/canvas-lab-director/src/operator.tsx",
+        "plugins/canvas-lab-director/src/script-node.tsx"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "b598de907c6257a53cb0419b7a56b116199d4671",
+      "subject": "docs(war-174): checkpoint Simple entry and partial joint acceptance",
+      "paths": [
+        "docs/planning/WAR-174/README.md",
+        "docs/planning/WAR-174/evidence/s1-20261208/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/s1-20261208/validation-summary.txt",
+        "docs/planning/WAR-174/s1a-simple-entry-checkpoint-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "e8e4c619f7410fee0ec8f237cafa7b8abddc133d",
+      "subject": "WAR-174 close controlled Simple v1 execution and terminal publication",
+      "paths": [
+        "packages/ai-director/src/director-domain/script-stage.ts",
+        "packages/ai-director/src/director-service/operator-http.ts",
+        "packages/ai-director/src/director-service/professional-text.ts",
+        "packages/ai-director/src/director-service/runtime.test.ts",
+        "packages/ai-director/src/director-service/runtime.ts",
+        "packages/server/src/models/director-text.ts",
+        "packages/server/src/models/script-stage-host.test.ts",
+        "packages/server/src/models/script-stage-tools.ts",
+        "packages/server/src/server/director-text.ts",
+        "plugins/canvas-lab-director/src/operator.tsx",
+        "plugins/canvas-lab-director/src/script-node.tsx"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "cf6b26fefcf69a6ae9fa0434bc9ac01c10a1ee15",
+      "subject": "WAR-174 freeze S1 Simple execution contract and controlled evidence",
+      "paths": [
+        "docs/planning/WAR-174/README.md",
+        "docs/planning/WAR-174/evidence/s1bc-20261208/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/s1bc-20261208/validation-summary.txt",
+        "docs/planning/WAR-174/s1bc-simple-execution-frozen-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "7f5bdc3d4e6ee7e50a69800e84816bd1f4433549",
+      "subject": "docs(war-174): seal I9a blind short-film acceptance baseline and isolated runner",
+      "paths": [
+        "docs/planning/WAR-174/README.md",
+        "docs/planning/WAR-174/evidence/i9a-20261208/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i9a-20261208/preflight.json",
+        "docs/planning/WAR-174/evidence/i9a-20261208/reviewer-baseline.md",
+        "docs/planning/WAR-174/evidence/i9a-20261208/runner.mjs",
+        "docs/planning/WAR-174/evidence/i9a-20261208/source.txt",
+        "docs/planning/WAR-174/i9a-real-short-film-preparation-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "71a1c2c3a6f5aa4253a6c79bc6f25633a4295ba2",
+      "subject": "docs(war-174): record actual I9b Luna execution start and initial evidence",
+      "paths": [
+        "docs/planning/WAR-174/i9b-real-run-start-checkpoint-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "f65df06350ce4efeb2788b8bcef619b0df9921bf",
+      "subject": "docs(war-174): preserve I9 first real run failure and quality diagnosis",
+      "paths": [
+        "docs/planning/WAR-174/README.md",
+        "docs/planning/WAR-174/evidence/i9a-20261208/run-2026-12-08T05-10-24-247Z/SHA256SUMS",
+        "docs/planning/WAR-174/i9bcd-first-run-acceptance-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "dfcd51af616cdc31d58ef6102237b26550214aa0",
+      "subject": "docs(war-174): diagnose I9 rejection and propose simpler first-edition contract",
+      "paths": [
+        "docs/planning/WAR-174/README.md",
+        "docs/planning/WAR-174/i9-r1-candidate-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "11ac830af39dd24c734949fb9f5f1afad9ec5a77",
+      "subject": "fix(war-174): retain rejected T1 references and bounded validation diagnostics",
+      "paths": [
+        "packages/ai-director/src/director-domain/script-knowledge.test.ts",
+        "packages/ai-director/src/director-domain/script-knowledge.ts",
+        "packages/server/src/models/director-text.ts",
+        "packages/server/src/models/script-stage-host.test.ts",
+        "packages/server/src/models/script-stage-tools.ts"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null,
+      "candidate": "Only structural terminal-error diagnostic helper and phase instrumentation; not stage contract or whole commit."
+    },
+    {
+      "sha": "6e11916800c16742a6bfa43c828c88153eea0ec0",
+      "subject": "docs(war-174): checkpoint I9-R1a-1 guarded T1 repair and regression evidence",
+      "paths": [
+        "docs/planning/WAR-174/README.md",
+        "docs/planning/WAR-174/evidence/i9-r1a1-20261208/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i9-r1a1-20261208/validation-summary.txt",
+        "docs/planning/WAR-174/i9-r1a1-implementation-checkpoint-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "af7dd74cf39bb1100addf5a9b66d178aa9873145",
+      "subject": "feat(war-174): simplify first-edition Simple review contract with explicit v2",
+      "paths": [
+        "packages/ai-director/src/director-domain/professional-identities.ts",
+        "packages/ai-director/src/director-domain/script-knowledge.ts",
+        "packages/ai-director/src/director-domain/script-review.test.ts",
+        "packages/ai-director/src/director-domain/script-review.ts",
+        "packages/ai-director/src/director-domain/script-stage.ts",
+        "packages/ai-director/src/director-service/operator-http.ts",
+        "packages/ai-director/src/director-service/professional-text.ts",
+        "packages/ai-director/src/director-service/runtime.test.ts",
+        "packages/ai-director/src/director-service/runtime.ts",
+        "packages/server/src/models/director-text.ts",
+        "packages/server/src/models/professional-skill-files.ts",
+        "packages/server/src/models/script-stage-host.test.ts",
+        "packages/server/src/models/script-stage-tools.ts",
+        "packages/server/src/server/director-text.ts",
+        "plugins/canvas-lab-director/skills/script-skill/first-edition/AGENTS.md",
+        "plugins/canvas-lab-director/skills/script-skill/first-edition/SKILL.md",
+        "plugins/canvas-lab-director/skills/script-skill/first-edition/T0.md",
+        "plugins/canvas-lab-director/skills/script-skill/first-edition/T1.md",
+        "plugins/canvas-lab-director/skills/script-skill/first-edition/T2.md",
+        "plugins/canvas-lab-director/skills/script-skill/first-edition/T4.md"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "2d3e94f0c5f65735329614f179f345de51a1d054",
+      "subject": "docs(war-174): checkpoint first-edition v2 controlled acceptance",
+      "paths": [
+        "docs/planning/WAR-174/README.md",
+        "docs/planning/WAR-174/evidence/i9-r1a2-20261208/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i9-r1a2-20261208/validation-summary.txt",
+        "docs/planning/WAR-174/i9-r1a2-implementation-checkpoint-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "11bc64850a76c18701eb96e6a9fe97adecee0fc9",
+      "subject": "feat(war-174): refine first-edition professional methods and structured consumption",
+      "paths": [
+        "packages/ai-director/src/director-domain/script-knowledge.test.ts",
+        "packages/ai-director/src/director-domain/script-query.ts",
+        "packages/server/src/models/director-text.test.ts",
+        "packages/server/src/models/professional-skill-files.ts",
+        "packages/server/src/models/script-stage-host.test.ts",
+        "plugins/canvas-lab-director/skills/script-skill/first-edition/T1.md",
+        "plugins/canvas-lab-director/skills/script-skill/first-edition/T2.md",
+        "plugins/canvas-lab-director/skills/script-skill/first-edition/T4.md",
+        "plugins/canvas-lab-director/skills/script-skill/first-edition/methods/character-arc.md",
+        "plugins/canvas-lab-director/skills/script-skill/first-edition/methods/fact-analysis.md",
+        "plugins/canvas-lab-director/skills/script-skill/first-edition/methods/motif-theme.md",
+        "plugins/canvas-lab-director/skills/script-skill/first-edition/methods/narrative-analysis.md",
+        "plugins/canvas-lab-director/skills/script-skill/first-edition/methods/perspective-reveal.md",
+        "plugins/canvas-lab-director/skills/script-skill/first-edition/methods/temporal-analysis.md"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "da8885b60d0a478b580fcba99d0ed15d61276ab8",
+      "subject": "docs(war-174): checkpoint I9-R1b controlled quality and v2 preflight",
+      "paths": [
+        "docs/planning/WAR-174/README.md",
+        "docs/planning/WAR-174/evidence/i9-r1b-20261208/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i9-r1b-20261208/preflight.json",
+        "docs/planning/WAR-174/evidence/i9-r1b-20261208/profiles.jsonl",
+        "docs/planning/WAR-174/evidence/i9-r1b-20261208/runner-v2.mjs",
+        "docs/planning/WAR-174/evidence/i9-r1b-20261208/validation-summary.txt",
+        "docs/planning/WAR-174/i9-r1b-implementation-checkpoint-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "d1f5e565b1b088d53938c95e8d915c033309fa76",
+      "subject": "docs(war-174): checkpoint I9-R2 real v2 run start",
+      "paths": [
+        "docs/planning/WAR-174/README.md",
+        "docs/planning/WAR-174/i9-r2-real-run-start-checkpoint-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "0e50c7498d30f507ca4db04c3363723cac9cb647",
+      "subject": "docs(war-174): preserve R2 failure and request R3 semantic tool review",
+      "paths": [
+        "docs/planning/WAR-174/README.md",
+        "docs/planning/WAR-174/evidence/i9-r3-astra-20261208/r2-failure-summary.md",
+        "docs/planning/WAR-174/evidence/i9-r3-astra-20261208/r2-raw-SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i9-r3-astra-20261208/review-request.md",
+        "docs/planning/WAR-174/i9-r2-failure-r3-review-checkpoint-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "f34e0cfe4351176fee5d9b0f1e4a87927d5a50f4",
+      "subject": "docs(war-174): archive Astra R3 conditional review and implementation gates",
+      "paths": [
+        "docs/planning/WAR-174/README.md",
+        "docs/planning/WAR-174/evidence/i9-r3-astra-20261208/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i9-r3-astra-20261208/review.md",
+        "docs/planning/WAR-174/evidence/i9-r3-astra-20261208/status.txt",
+        "docs/planning/WAR-174/i9-r3-astra-review-checkpoint-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "4f1e6284ec97c71f880f7d1342a99d08eb56561e",
+      "subject": "docs(war-174): freeze R3 v3 lightweight semantic contract",
+      "paths": [
+        "docs/planning/WAR-174/i9-r3-semantic-contract-frozen-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "8ebf8e134368e22f9bdc9ec8274e05dcec6ea8ae",
+      "subject": "feat(war-174): implement R3a semantic T0 T1 and recoverable batches",
+      "paths": [
+        "packages/ai-director/package.json",
+        "packages/ai-director/src/director-domain/script-semantic-batch.test.ts",
+        "packages/ai-director/src/director-domain/script-semantic-batch.ts",
+        "packages/ai-director/src/director-domain/script-semantic-source.test.ts",
+        "packages/ai-director/src/director-domain/script-semantic-source.ts",
+        "packages/ai-director/src/director-domain/script-semantic-t1.ts",
+        "packages/ai-director/src/director-domain/script-stage.ts",
+        "packages/server/src/models/director-text.ts",
+        "packages/server/src/models/professional-skill-files.ts",
+        "packages/server/src/models/script-stage-semantic-host.test.ts",
+        "packages/server/src/models/script-stage-tools.ts",
+        "plugins/canvas-lab-director/skills/script-skill/semantic-first-edition/AGENTS.md",
+        "plugins/canvas-lab-director/skills/script-skill/semantic-first-edition/SKILL.md",
+        "plugins/canvas-lab-director/skills/script-skill/semantic-first-edition/T0.md",
+        "plugins/canvas-lab-director/skills/script-skill/semantic-first-edition/T1.md"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "1fac7eef9d69b7f400a905db8ef41fa01cdff468",
+      "subject": "fix(war-174): type structured field repair diagnostics",
+      "paths": [
+        "packages/ai-director/src/director-domain/script-semantic-t1.ts"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "8f549b5031e66e595dd5d26a5af075d9e8c5999d",
+      "subject": "docs(war-174): record R3a engineering acceptance and R3b entry",
+      "paths": [
+        "docs/planning/WAR-174/README.md",
+        "docs/planning/WAR-174/evidence/i9-r3a-20261208/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i9-r3a-20261208/domain.log",
+        "docs/planning/WAR-174/evidence/i9-r3a-20261208/host.log",
+        "docs/planning/WAR-174/evidence/i9-r3a-20261208/semantic-host-first.log",
+        "docs/planning/WAR-174/evidence/i9-r3a-20261208/semantic-host.log",
+        "docs/planning/WAR-174/evidence/i9-r3a-20261208/semantic-unit-final.log",
+        "docs/planning/WAR-174/evidence/i9-r3a-20261208/semantic-unit.log",
+        "docs/planning/WAR-174/evidence/i9-r3a-20261208/server-tsc-field-repair.log",
+        "docs/planning/WAR-174/evidence/i9-r3a-20261208/server-tsc-first.log",
+        "docs/planning/WAR-174/evidence/i9-r3a-20261208/server-tsc.log",
+        "docs/planning/WAR-174/evidence/i9-r3a-20261208/source-test.log",
+        "docs/planning/WAR-174/evidence/i9-r3a-20261208/validation-summary.txt",
+        "docs/planning/WAR-174/i9-r3a-implementation-checkpoint-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "8a9ab1630019ea4a589d5a26cc9daf2a7002ba4b",
+      "subject": "feat(war-174): compile R3b semantic T2 T4 and reuse batch journal",
+      "paths": [
+        "packages/ai-director/package.json",
+        "packages/ai-director/src/director-domain/script-semantic-batch.ts",
+        "packages/ai-director/src/director-domain/script-semantic-r3b.test.ts",
+        "packages/ai-director/src/director-domain/script-semantic-r3b.ts"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "7fa50e21fa2247127537f5b5f5434ed93dc42951",
+      "subject": "docs(war-174): record R3b partial domain acceptance and integration gate",
+      "paths": [
+        "docs/planning/WAR-174/README.md",
+        "docs/planning/WAR-174/evidence/i9-r3b-20261208/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i9-r3b-20261208/validation-summary.txt",
+        "docs/planning/WAR-174/i9-r3b-partial-checkpoint-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "c6a834f0a84c58ad17911c58b14d2146c0ba5651",
+      "subject": "feat(war-174): complete R3b v3 semantic native publication and recovery",
+      "paths": [
+        "packages/ai-director/src/director-domain/script-semantic-batch.ts",
+        "packages/ai-director/src/director-domain/script-semantic-r3b.test.ts",
+        "packages/ai-director/src/director-domain/script-semantic-r3b.ts",
+        "packages/ai-director/src/director-domain/script-stage.ts",
+        "packages/ai-director/src/director-service/operator-http.ts",
+        "packages/ai-director/src/director-service/professional-text.ts",
+        "packages/ai-director/src/director-service/runtime.test.ts",
+        "packages/ai-director/src/director-service/runtime.ts",
+        "packages/server/src/models/director-text.ts",
+        "packages/server/src/models/professional-skill-files.ts",
+        "packages/server/src/models/script-stage-host.test.ts",
+        "packages/server/src/models/script-stage-semantic-host.test.ts",
+        "packages/server/src/models/script-stage-tools.ts",
+        "packages/server/src/server/director-text.ts",
+        "plugins/canvas-lab-director/skills/script-skill/semantic-first-edition/T2.md",
+        "plugins/canvas-lab-director/skills/script-skill/semantic-first-edition/T4.md"
+      ],
+      "classification": "research-code-not-merge",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "0d546ca0f7f58fb84c7ee4ad02f2e19169a4880c",
+      "subject": "docs(war-174): seal R3b joint acceptance and R3c admission",
+      "paths": [
+        "docs/planning/WAR-174/README.md",
+        "docs/planning/WAR-174/evidence/i9-r3b-20261208/r3b-domain-full-final.log",
+        "docs/planning/WAR-174/evidence/i9-r3b-20261208/r3b-final-SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i9-r3b-20261208/r3b-host-regression-final.log",
+        "docs/planning/WAR-174/evidence/i9-r3b-20261208/r3b-native-v3-joint.log",
+        "docs/planning/WAR-174/evidence/i9-r3b-20261208/r3b-typecheck-final.log",
+        "docs/planning/WAR-174/i9-r3b-implementation-checkpoint-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "a9a6df1add5b4eabc147321a10e541c8d9be3373",
+      "subject": "docs(war-174): record R3c v3 real run admission and identity",
+      "paths": [
+        "docs/planning/WAR-174/README.md",
+        "docs/planning/WAR-174/evidence/i9-r3c-20261208/preflight-SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i9-r3c-20261208/preflight-head.txt",
+        "docs/planning/WAR-174/evidence/i9-r3c-20261208/preflight.json",
+        "docs/planning/WAR-174/evidence/i9-r3c-20261208/preflight.log",
+        "docs/planning/WAR-174/evidence/i9-r3c-20261208/runner-v3.mjs",
+        "docs/planning/WAR-174/evidence/i9-r3c-20261208/start-SHA256SUMS",
+        "docs/planning/WAR-174/i9-r3c-real-run-start-checkpoint-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "b6a17c1ee35fe875734ce3ddab1bf09a6a050d1b",
+      "subject": "docs(war-174): seal R3c v3 real failure and repair deadlock diagnosis",
+      "paths": [
+        "docs/planning/WAR-174/README.md",
+        "docs/planning/WAR-174/evidence/i9-r3c-20261208/run-2026-12-08T08-59-42-442Z/terminal-SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i9-r3c-20261208/terminal-metrics.json",
+        "docs/planning/WAR-174/evidence/i9-r3c-20261208/terminal-summary-SHA256SUMS",
+        "docs/planning/WAR-174/i9-r3c-real-run-failure-checkpoint-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "69d022ec463e35c3ff96b29b22717daa5634eedd",
+      "subject": "docs(war-174): seal R4 Astra audit and contract relief candidate",
+      "paths": [
+        "docs/planning/WAR-174/README.md",
+        "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/first-run-verification.txt",
+        "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/independent-baseline.txt",
+        "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/independent-trace.txt",
+        "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/input-SHA256SUMS",
+        "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/r2-verification.txt",
+        "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/review-request.md",
+        "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/review.md",
+        "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/start.txt",
+        "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/status.txt",
+        "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/supplemental-verification.txt",
+        "docs/planning/WAR-174/i9-r4-astra-review-checkpoint-20261208.md",
+        "docs/planning/WAR-174/i9-r4-candidate-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "0ce98ac701cf1b08f2da94c54390f5ec23b0c344",
+      "subject": "docs(war-174): preserve R4-D semantic review discussion and agenda",
+      "paths": [
+        "docs/planning/WAR-174/README.md",
+        "docs/planning/WAR-174/r4-d-architecture-review-discussion-20261208.md",
+        "docs/planning/WAR-174/r4-d-symbolic-system-review-agenda-20261208.md"
+      ],
+      "classification": "research-documents",
+      "formal_equivalent": null,
+      "patch_id_equal": null
+    },
+    {
+      "sha": "a625718623537f3a79348cc15a4f6e1dc82461ef",
+      "subject": "feat(tela): deploy v0.5.19 async video API integration",
+      "paths": [
+        "packages/server/src/models/tela-lifecycle.ts",
+        "packages/server/src/models/tela-protocol.test.ts",
+        "packages/server/src/models/tela-protocol.ts"
+      ],
+      "classification": "already-absorbed",
+      "formal_equivalent": "70ee56f9ec80946f76f3ca695ec5e7869da1ca77",
+      "patch_id_equal": true
+    },
+    {
+      "sha": "5ae3565060d7ad5491970208823fac6203d6f6c8",
+      "subject": "fix(tela): validate H3 temporal frame alignment",
+      "paths": [
+        "packages/server/src/models/tela-lifecycle.ts",
+        "packages/server/src/models/tela-protocol.test.ts",
+        "packages/server/src/models/tela-protocol.ts",
+        "packages/server/src/models/tela-tasks.test.ts",
+        "packages/server/src/models/tela-tasks.ts"
+      ],
+      "classification": "already-absorbed",
+      "formal_equivalent": "b836a4f5a87436811e3a63c79786a0389903916e",
+      "patch_id_equal": true
+    },
+    {
+      "sha": "17871cf5b6fe30509eafb42277cef044d53970fe",
+      "subject": "security(tela): authenticate loopback API with local key file",
+      "paths": [
+        "packages/server/src/models/tela-protocol.test.ts",
+        "packages/server/src/models/tela-protocol.ts"
+      ],
+      "classification": "already-absorbed",
+      "formal_equivalent": "22867070bb1977a294d153186615048474f77e39",
+      "patch_id_equal": true
+    }
+  ],
+  "old_delta": [
+    "docs/planning/WAR-174/README.md",
+    "docs/planning/WAR-174/evidence/i8-astra-20261207/review.md",
+    "docs/planning/WAR-174/evidence/i8b-20261207/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i8c-20261207/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i8d-20261207/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i8d-20261207/domain-first-run-summary.txt",
+    "docs/planning/WAR-174/evidence/i8d-20261207/proposal-draft-not-approved.patch.gz",
+    "docs/planning/WAR-174/evidence/i8d1-20261207/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i8d1-20261207/validation-summary.txt",
+    "docs/planning/WAR-174/evidence/i8d2a-20261207/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i8d2a-20261207/validation-summary.txt",
+    "docs/planning/WAR-174/evidence/i8d2b-final-20261207/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i8d2b-final-20261207/validation-summary.md",
+    "docs/planning/WAR-174/evidence/i8d2c-20261208/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i8d2c-20261208/validation-summary.md",
+    "docs/planning/WAR-174/evidence/i8d2d-20261208/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i8d2d-20261208/codex-draft-not-approved.patch.gz",
+    "docs/planning/WAR-174/evidence/i8d2d-partial-template-blocker-20261208/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i8d2d-partial-template-blocker-20261208/exit-status.txt",
+    "docs/planning/WAR-174/evidence/i8d2d-review-boundary-20261208/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i8d2d-review-boundary-20261208/validation-summary.txt",
+    "docs/planning/WAR-174/evidence/i8d2d-review-inheritance-20261208/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i8d2d-review-inheritance-20261208/validation-summary.txt",
+    "docs/planning/WAR-174/evidence/i8d2d-split-host-20261208/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i8d2d-split-host-20261208/validation-summary.txt",
+    "docs/planning/WAR-174/evidence/i8d2d-task-profiles-20261208/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i8d2d-task-profiles-20261208/validation-summary.txt",
+    "docs/planning/WAR-174/evidence/i8d2d-versioned-host-review-20261208/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i8d2d-versioned-host-review-20261208/summary.md",
+    "docs/planning/WAR-174/evidence/i9-r1a1-20261208/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i9-r1a1-20261208/validation-summary.txt",
+    "docs/planning/WAR-174/evidence/i9-r1a2-20261208/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i9-r1a2-20261208/validation-summary.txt",
+    "docs/planning/WAR-174/evidence/i9-r1b-20261208/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i9-r1b-20261208/preflight.json",
+    "docs/planning/WAR-174/evidence/i9-r1b-20261208/profiles.jsonl",
+    "docs/planning/WAR-174/evidence/i9-r1b-20261208/runner-v2.mjs",
+    "docs/planning/WAR-174/evidence/i9-r1b-20261208/validation-summary.txt",
+    "docs/planning/WAR-174/evidence/i9-r3-astra-20261208/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i9-r3-astra-20261208/r2-failure-summary.md",
+    "docs/planning/WAR-174/evidence/i9-r3-astra-20261208/r2-raw-SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i9-r3-astra-20261208/review-request.md",
+    "docs/planning/WAR-174/evidence/i9-r3-astra-20261208/review.md",
+    "docs/planning/WAR-174/evidence/i9-r3-astra-20261208/status.txt",
+    "docs/planning/WAR-174/evidence/i9-r3a-20261208/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i9-r3a-20261208/domain.log",
+    "docs/planning/WAR-174/evidence/i9-r3a-20261208/host.log",
+    "docs/planning/WAR-174/evidence/i9-r3a-20261208/semantic-host-first.log",
+    "docs/planning/WAR-174/evidence/i9-r3a-20261208/semantic-host.log",
+    "docs/planning/WAR-174/evidence/i9-r3a-20261208/semantic-unit-final.log",
+    "docs/planning/WAR-174/evidence/i9-r3a-20261208/semantic-unit.log",
+    "docs/planning/WAR-174/evidence/i9-r3a-20261208/server-tsc-field-repair.log",
+    "docs/planning/WAR-174/evidence/i9-r3a-20261208/server-tsc-first.log",
+    "docs/planning/WAR-174/evidence/i9-r3a-20261208/server-tsc.log",
+    "docs/planning/WAR-174/evidence/i9-r3a-20261208/source-test.log",
+    "docs/planning/WAR-174/evidence/i9-r3a-20261208/validation-summary.txt",
+    "docs/planning/WAR-174/evidence/i9-r3b-20261208/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i9-r3b-20261208/r3b-domain-full-final.log",
+    "docs/planning/WAR-174/evidence/i9-r3b-20261208/r3b-final-SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i9-r3b-20261208/r3b-host-regression-final.log",
+    "docs/planning/WAR-174/evidence/i9-r3b-20261208/r3b-native-v3-joint.log",
+    "docs/planning/WAR-174/evidence/i9-r3b-20261208/r3b-typecheck-final.log",
+    "docs/planning/WAR-174/evidence/i9-r3b-20261208/validation-summary.txt",
+    "docs/planning/WAR-174/evidence/i9-r3c-20261208/preflight-SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i9-r3c-20261208/preflight-head.txt",
+    "docs/planning/WAR-174/evidence/i9-r3c-20261208/preflight.json",
+    "docs/planning/WAR-174/evidence/i9-r3c-20261208/preflight.log",
+    "docs/planning/WAR-174/evidence/i9-r3c-20261208/run-2026-12-08T08-59-42-442Z/terminal-SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i9-r3c-20261208/runner-v3.mjs",
+    "docs/planning/WAR-174/evidence/i9-r3c-20261208/start-SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i9-r3c-20261208/terminal-metrics.json",
+    "docs/planning/WAR-174/evidence/i9-r3c-20261208/terminal-summary-SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/first-run-verification.txt",
+    "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/independent-baseline.txt",
+    "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/independent-trace.txt",
+    "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/input-SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/r2-verification.txt",
+    "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/review-request.md",
+    "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/review.md",
+    "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/start.txt",
+    "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/status.txt",
+    "docs/planning/WAR-174/evidence/i9-r4-astra-20261208/supplemental-verification.txt",
+    "docs/planning/WAR-174/evidence/i9a-20261208/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i9a-20261208/preflight.json",
+    "docs/planning/WAR-174/evidence/i9a-20261208/reviewer-baseline.md",
+    "docs/planning/WAR-174/evidence/i9a-20261208/run-2026-12-08T05-10-24-247Z/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/i9a-20261208/runner.mjs",
+    "docs/planning/WAR-174/evidence/i9a-20261208/source.txt",
+    "docs/planning/WAR-174/evidence/s1-20261208/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/s1-20261208/validation-summary.txt",
+    "docs/planning/WAR-174/evidence/s1bc-20261208/SHA256SUMS",
+    "docs/planning/WAR-174/evidence/s1bc-20261208/validation-summary.txt",
+    "docs/planning/WAR-174/history-integrity-20261208.txt",
+    "docs/planning/WAR-174/i7-i8-deferred-recovery-index-20261208.md",
+    "docs/planning/WAR-174/i7e-r1-checkpoint-20261207.md",
+    "docs/planning/WAR-174/i8-incremental-orchestration-candidate-20261207.md",
+    "docs/planning/WAR-174/i8-incremental-orchestration-frozen-20261207.md",
+    "docs/planning/WAR-174/i8a-implementation-checkpoint-20261207.md",
+    "docs/planning/WAR-174/i8b-implementation-checkpoint-20261207.md",
+    "docs/planning/WAR-174/i8c-implementation-checkpoint-20261207.md",
+    "docs/planning/WAR-174/i8d-implementation-checkpoint-20261207.md",
+    "docs/planning/WAR-174/i8d1-implementation-checkpoint-20261207.md",
+    "docs/planning/WAR-174/i8d2-partial-implementation-checkpoint-20261207.md",
+    "docs/planning/WAR-174/i8d2b-implementation-checkpoint-20261207.md",
+    "docs/planning/WAR-174/i8d2b-partial-implementation-checkpoint-20261207.md",
+    "docs/planning/WAR-174/i8d2c-implementation-checkpoint-20261208.md",
+    "docs/planning/WAR-174/i8d2d-partial-implementation-checkpoint-20261208.md",
+    "docs/planning/WAR-174/i8d2d-partial-template-blocker-checkpoint-20261208.md",
+    "docs/planning/WAR-174/i8d2d-review-boundary-checkpoint-20261208.md",
+    "docs/planning/WAR-174/i8d2d-review-inheritance-checkpoint-20261208.md",
+    "docs/planning/WAR-174/i8d2d-split-host-checkpoint-20261208.md",
+    "docs/planning/WAR-174/i8d2d-task-profiles-checkpoint-20261208.md",
+    "docs/planning/WAR-174/i8d2d-versioned-host-review-checkpoint-20261208.md",
+    "docs/planning/WAR-174/i9-r1-candidate-20261208.md",
+    "docs/planning/WAR-174/i9-r1a1-implementation-checkpoint-20261208.md",
+    "docs/planning/WAR-174/i9-r1a2-implementation-checkpoint-20261208.md",
+    "docs/planning/WAR-174/i9-r1b-implementation-checkpoint-20261208.md",
+    "docs/planning/WAR-174/i9-r2-failure-r3-review-checkpoint-20261208.md",
+    "docs/planning/WAR-174/i9-r2-real-run-start-checkpoint-20261208.md",
+    "docs/planning/WAR-174/i9-r3-astra-review-checkpoint-20261208.md",
+    "docs/planning/WAR-174/i9-r3-semantic-contract-frozen-20261208.md",
+    "docs/planning/WAR-174/i9-r3a-implementation-checkpoint-20261208.md",
+    "docs/planning/WAR-174/i9-r3b-implementation-checkpoint-20261208.md",
+    "docs/planning/WAR-174/i9-r3b-partial-checkpoint-20261208.md",
+    "docs/planning/WAR-174/i9-r3c-real-run-failure-checkpoint-20261208.md",
+    "docs/planning/WAR-174/i9-r3c-real-run-start-checkpoint-20261208.md",
+    "docs/planning/WAR-174/i9-r4-astra-review-checkpoint-20261208.md",
+    "docs/planning/WAR-174/i9-r4-candidate-20261208.md",
+    "docs/planning/WAR-174/i9a-real-short-film-preparation-20261208.md",
+    "docs/planning/WAR-174/i9b-real-run-start-checkpoint-20261208.md",
+    "docs/planning/WAR-174/i9bcd-first-run-acceptance-20261208.md",
+    "docs/planning/WAR-174/r4-d-architecture-review-discussion-20261208.md",
+    "docs/planning/WAR-174/r4-d-symbolic-system-review-agenda-20261208.md",
+    "docs/planning/WAR-174/s1a-simple-entry-checkpoint-20261208.md",
+    "docs/planning/WAR-174/s1bc-simple-execution-frozen-20261208.md",
+    "docs/planning/WAR-174/short-film-simple-contract-20261208.md",
+    "packages/ai-director/package.json",
+    "packages/ai-director/src/director-domain/professional-identities.ts",
+    "packages/ai-director/src/director-domain/script-knowledge.test.ts",
+    "packages/ai-director/src/director-domain/script-knowledge.ts",
+    "packages/ai-director/src/director-domain/script-narrative-details.ts",
+    "packages/ai-director/src/director-domain/script-query.ts",
+    "packages/ai-director/src/director-domain/script-review.test.ts",
+    "packages/ai-director/src/director-domain/script-review.ts",
+    "packages/ai-director/src/director-domain/script-semantic-batch.test.ts",
+    "packages/ai-director/src/director-domain/script-semantic-batch.ts",
+    "packages/ai-director/src/director-domain/script-semantic-r3b.test.ts",
+    "packages/ai-director/src/director-domain/script-semantic-r3b.ts",
+    "packages/ai-director/src/director-domain/script-semantic-source.test.ts",
+    "packages/ai-director/src/director-domain/script-semantic-source.ts",
+    "packages/ai-director/src/director-domain/script-semantic-t1.ts",
+    "packages/ai-director/src/director-domain/script-stage-proposal.test.ts",
+    "packages/ai-director/src/director-domain/script-stage.ts",
+    "packages/ai-director/src/director-domain/store.ts",
+    "packages/ai-director/src/director-domain/task-store.test.ts",
+    "packages/ai-director/src/director-domain/task-store.ts",
+    "packages/ai-director/src/director-service/operator-http.ts",
+    "packages/ai-director/src/director-service/professional-text.ts",
+    "packages/ai-director/src/director-service/runtime.test.ts",
+    "packages/ai-director/src/director-service/runtime.ts",
+    "packages/server/src/models/director-text.test.ts",
+    "packages/server/src/models/director-text.ts",
+    "packages/server/src/models/professional-skill-files.ts",
+    "packages/server/src/models/script-stage-host.test.ts",
+    "packages/server/src/models/script-stage-semantic-host.test.ts",
+    "packages/server/src/models/script-stage-tools.ts",
+    "packages/server/src/models/tela-lifecycle.ts",
+    "packages/server/src/models/tela-protocol.test.ts",
+    "packages/server/src/models/tela-protocol.ts",
+    "packages/server/src/models/tela-tasks.test.ts",
+    "packages/server/src/models/tela-tasks.ts",
+    "packages/server/src/server/director-text.ts",
+    "plugins/canvas-lab-director/skills/script-skill/first-edition/AGENTS.md",
+    "plugins/canvas-lab-director/skills/script-skill/first-edition/SKILL.md",
+    "plugins/canvas-lab-director/skills/script-skill/first-edition/T0.md",
+    "plugins/canvas-lab-director/skills/script-skill/first-edition/T1.md",
+    "plugins/canvas-lab-director/skills/script-skill/first-edition/T2.md",
+    "plugins/canvas-lab-director/skills/script-skill/first-edition/T4.md",
+    "plugins/canvas-lab-director/skills/script-skill/first-edition/methods/character-arc.md",
+    "plugins/canvas-lab-director/skills/script-skill/first-edition/methods/fact-analysis.md",
+    "plugins/canvas-lab-director/skills/script-skill/first-edition/methods/motif-theme.md",
+    "plugins/canvas-lab-director/skills/script-skill/first-edition/methods/narrative-analysis.md",
+    "plugins/canvas-lab-director/skills/script-skill/first-edition/methods/perspective-reveal.md",
+    "plugins/canvas-lab-director/skills/script-skill/first-edition/methods/temporal-analysis.md",
+    "plugins/canvas-lab-director/skills/script-skill/semantic-first-edition/AGENTS.md",
+    "plugins/canvas-lab-director/skills/script-skill/semantic-first-edition/SKILL.md",
+    "plugins/canvas-lab-director/skills/script-skill/semantic-first-edition/T0.md",
+    "plugins/canvas-lab-director/skills/script-skill/semantic-first-edition/T1.md",
+    "plugins/canvas-lab-director/skills/script-skill/semantic-first-edition/T2.md",
+    "plugins/canvas-lab-director/skills/script-skill/semantic-first-edition/T4.md",
+    "plugins/canvas-lab-director/src/operator.tsx",
+    "plugins/canvas-lab-director/src/script-node.tsx"
+  ],
+  "formal_delta": [
+    "CHANGELOG.md",
+    "agent-plugins/infinite-canvas/README.md",
+    "agent-plugins/infinite-canvas/skills/canvas/SKILL.md",
+    "agent-plugins/infinite-canvas/skills/open-canvas/SKILL.md",
+    "apps/cli/README.md",
+    "apps/cli/agent-instructions.md",
+    "apps/cli/build.mjs",
+    "apps/cli/src/archive.ts",
+    "apps/cli/src/cli.ts",
+    "apps/docs/content/docs/development/canvas-mcp.mdx",
+    "apps/docs/content/docs/overview/codex-app-plugin.mdx",
+    "apps/docs/content/docs/progress/pending-test.mdx",
+    "comfyui-gateway/README.md",
+    "packages/server/agent-instructions.md",
+    "packages/server/src/models/archive-maintenance.test.ts",
+    "packages/server/src/models/director-text.test.ts",
+    "packages/server/src/models/director-text.ts",
+    "packages/server/src/models/project-deletion.test.ts",
+    "packages/server/src/models/script-stage-host.test.ts",
+    "packages/server/src/models/tela-lifecycle.ts",
+    "packages/server/src/models/tela-protocol.test.ts",
+    "packages/server/src/models/tela-protocol.ts",
+    "packages/server/src/models/tela-tasks.test.ts",
+    "packages/server/src/models/tela-tasks.ts",
+    "packages/server/src/server/http.ts",
+    "packages/server/src/server/mcp-routing.test.ts",
+    "packages/server/src/server/mcp.ts",
+    "packages/server/src/server/storage.ts",
+    "packages/server/src/storage/fs-storage.ts",
+    "packages/server/src/storage/project-deletion.ts",
+    "packages/shared/src/chat.ts",
+    "packages/shared/src/storage-data.ts",
+    "packages/shared/src/storage.ts",
+    "packages/shared/src/work-archive.ts",
+    "packages/workbench/src/components/canvas/canvas-delete-projects-dialog.tsx",
+    "packages/workbench/src/components/canvas/canvas-project-card.tsx",
+    "packages/workbench/src/hooks/use-canvas-project-actions.ts",
+    "packages/workbench/src/hooks/use-professional-project-ids.ts",
+    "packages/workbench/src/lib/canvas/project-actions.ts",
+    "packages/workbench/src/lib/canvas/work-archive.ts",
+    "packages/workbench/src/lib/storage-request.ts",
+    "packages/workbench/src/pages/canvas/index.tsx",
+    "packages/workbench/src/pages/home/index.tsx",
+    "packages/workbench/src/services/storage/browser-archive.ts",
+    "packages/workbench/src/services/storage/http.ts",
+    "packages/workbench/src/stores/canvas/use-canvas-store.ts",
+    "packages/workbench/src/stores/use-agent-chat-store.ts"
+  ],
+  "overlap": [
+    "packages/server/src/models/director-text.test.ts",
+    "packages/server/src/models/director-text.ts",
+    "packages/server/src/models/script-stage-host.test.ts",
+    "packages/server/src/models/tela-lifecycle.ts",
+    "packages/server/src/models/tela-protocol.test.ts",
+    "packages/server/src/models/tela-protocol.ts",
+    "packages/server/src/models/tela-tasks.test.ts",
+    "packages/server/src/models/tela-tasks.ts"
+  ],
+  "tela_blobs": [
+    {
+      "path": "packages/server/src/models/tela-lifecycle.ts",
+      "old": "d1b1e5e82372e153f4ead4f764e0ecbae24d4a3c",
+      "formal": "d1b1e5e82372e153f4ead4f764e0ecbae24d4a3c"
+    },
+    {
+      "path": "packages/server/src/models/tela-protocol.test.ts",
+      "old": "b56eb2dafd20fa292d5bd2f7ec92addc1326c515",
+      "formal": "b56eb2dafd20fa292d5bd2f7ec92addc1326c515"
+    },
+    {
+      "path": "packages/server/src/models/tela-protocol.ts",
+      "old": "7210345e0341827fc11582fc4fb97ce0f81f9026",
+      "formal": "7210345e0341827fc11582fc4fb97ce0f81f9026"
+    },
+    {
+      "path": "packages/server/src/models/tela-tasks.test.ts",
+      "old": "1afb32e650e08d987576631aef4cefeac167fab1",
+      "formal": "1afb32e650e08d987576631aef4cefeac167fab1"
+    },
+    {
+      "path": "packages/server/src/models/tela-tasks.ts",
+      "old": "3c4bef382157f1f15c0dddfec4a55a39c9a593d2",
+      "formal": "3c4bef382157f1f15c0dddfec4a55a39c9a593d2"
+    }
+  ],
+  "siwc_tree": {
+    "old": "d7ec631dec86056304c27f74ab872bd7f6d1777f",
+    "formal": "d7ec631dec86056304c27f74ab872bd7f6d1777f"
+  }
+}

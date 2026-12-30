@@ -1,0 +1,381 @@
+{
+  "baseline": {
+    "tests": 860,
+    "pass": 843,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 17
+  },
+  "candidate": {
+    "tests": 904,
+    "pass": 887,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 17
+  },
+  "added_by_phase": {
+    "C4eR1a": 2,
+    "C4eR2": 18,
+    "C4eR3": 4,
+    "C4eR1b": 20
+  },
+  "groups": {
+    "server-base": {
+      "baseline": {
+        "tests": 54,
+        "pass": 54,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 54,
+      "added": [
+        "C4eR1a expected target execution identity rejects real channel drift before archive side effects"
+      ],
+      "skipped": []
+    },
+    "h3-base": {
+      "baseline": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 1,
+      "added": [],
+      "skipped": []
+    },
+    "director-base": {
+      "baseline": {
+        "tests": 142,
+        "pass": 142,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 142,
+        "pass": 142,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 142,
+      "added": [],
+      "skipped": []
+    },
+    "server-resource": {
+      "baseline": {
+        "tests": 207,
+        "pass": 207,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 219,
+        "pass": 219,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 207,
+      "added": [
+        "C4eR1a native HTTP requires visible run and selected target identity; stale submissions cause zero model requests",
+        "C4eR2 final contradictory loaded state cold cannot send or release unknown custody",
+        "C4eR2 final contradictory loaded state dispatch cannot send or release unknown custody",
+        "C4eR2 final contradictory loaded state second-dispatch cannot send or release unknown custody",
+        "C4eR2 full host refuses wrong-mime success envelope without partial archive",
+        "C4eR2 full host refuses absent-mime success envelope without partial archive",
+        "C4eR2 full host refuses empty success envelope without partial archive",
+        "C4eR2 full host refuses failed-status success envelope without partial archive",
+        "C4eR2 full host refuses error success envelope without partial archive",
+        "C4eR2 full host refuses incomplete-details success envelope without partial archive",
+        "C4eR2 abandoned advisory inspection cannot fault a resident lease",
+        "C4eR2 HTTP candidates return remote while local attestation stalls without touching resource custody"
+      ],
+      "skipped": []
+    },
+    "gateway-final": {
+      "baseline": {
+        "tests": 93,
+        "pass": 93,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 93,
+        "pass": 93,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 93,
+      "added": [],
+      "skipped": []
+    },
+    "pi": {
+      "baseline": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 3,
+      "added": [],
+      "skipped": []
+    },
+    "native-extra": {
+      "baseline": {
+        "tests": 47,
+        "pass": 30,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 17
+      },
+      "candidate": {
+        "tests": 47,
+        "pass": 30,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 17
+      },
+      "retained": 30,
+      "added": [],
+      "skipped": [
+        "optional actual browser: native ComfyUI plugin Qwen parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin Krea2 parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin Qwen-outpaint parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin Qwen-edit parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin Qwen-t2i parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin Qwen-mask-export parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin H3-ref2va parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin H3-frames parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin H3-t2v parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin H3-fast parameters, refs, result and re-open",
+        "actual Krea2 UI source import/sync, native single-output graph execution and restart",
+        "H3 native HTTP t2v with real synthetic video delivery",
+        "H3 native HTTP first with real synthetic video delivery",
+        "H3 native HTTP last with real synthetic video delivery",
+        "H3 native HTTP both with real synthetic video delivery",
+        "H3 native HTTP ref2va with real synthetic video delivery",
+        "fixed H3 SaveVideo native HTTP delivery and restart"
+      ]
+    },
+    "progress-extra": {
+      "baseline": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 2,
+      "added": [],
+      "skipped": []
+    },
+    "preview-extra": {
+      "baseline": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 5,
+      "added": [],
+      "skipped": []
+    },
+    "c4-modules": {
+      "baseline": {
+        "tests": 29,
+        "pass": 29,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 35,
+        "pass": 35,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 29,
+      "added": [
+        "C4eR2 hung local attestation is bounded and remote read starts independently",
+        "C4eR2 timeout bounds a successful health response with a body that never completes",
+        "C4eR3 shared address policy canonicalizes equivalent paths and rejects known bridge path/query drift",
+        "C4eR2 real SDK timeout is classified locally and never retried",
+        "C4eR2 success MIME must be exact and a body present; parameterized SSE remains valid",
+        "C4eR2 contradictory completed terminal fields reject even after valid deltas"
+      ],
+      "skipped": []
+    },
+    "replacement": {
+      "baseline": {
+        "tests": 0,
+        "pass": 0,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 0,
+      "added": [
+        "C4eR1b precommit chat conflict writes no journal/history",
+        "C4eR1b precommit channels conflict writes no journal/history",
+        "C4eR1b precommit scope conflict writes no journal/history",
+        "C4eR1b injected IO failure before-journal is fail-closed then recovers without duplicate history",
+        "C4eR1b injected IO failure after-journal is fail-closed then recovers without duplicate history",
+        "C4eR1b injected IO failure row-1 is fail-closed then recovers without duplicate history",
+        "C4eR1b injected IO failure row-2 is fail-closed then recovers without duplicate history",
+        "C4eR1b injected IO failure row-3 is fail-closed then recovers without duplicate history",
+        "C4eR1b injected IO failure row-4 is fail-closed then recovers without duplicate history",
+        "C4eR1b injected IO failure row-5 is fail-closed then recovers without duplicate history",
+        "C4eR1b injected IO failure row-6 is fail-closed then recovers without duplicate history",
+        "C4eR1b injected IO failure after-clear is fail-closed then recovers without duplicate history",
+        "C4eR1b read/list and notifications never expose a partial replacement during durable writes",
+        "C4eR1b read started before replacement retries if its snapshot straddles the epoch",
+        "C4eR1b actual process SIGKILL at durable point 0 recovers exact fixed IDs",
+        "C4eR1b actual process SIGKILL at durable point 2 recovers exact fixed IDs",
+        "C4eR1b actual process SIGKILL at durable point 4 recovers exact fixed IDs",
+        "C4eR1b actual process SIGKILL at durable point 6 recovers exact fixed IDs",
+        "C4eR1b recovery rejects unexpected on-disk change before replaying other rows",
+        "C4eR1b malformed recovery record is preserved and cannot escape professional scope"
+      ],
+      "skipped": []
+    },
+    "stage": {
+      "baseline": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 4,
+      "added": [],
+      "skipped": []
+    },
+    "workbench": {
+      "baseline": {
+        "tests": 261,
+        "pass": 261,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 263,
+        "pass": 263,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 261,
+      "added": [
+        "C4eR2 caller cancellation combines with routing deadline instead of replacing it",
+        "C4eR3 malformed resource status cannot be mistaken for idle or releasable"
+      ],
+      "skipped": []
+    },
+    "plugin": {
+      "baseline": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 12,
+      "added": [
+        "C4eR2 formal candidates combine caller cancellation and bounded read deadline",
+        "C4eR3 formal candidate rejects main configuration drift and malformed identity",
+        "C4eR3 initial formal UI selection preflights server before any business operations"
+      ],
+      "skipped": []
+    }
+  },
+  "browser": [
+    "R3 initial 503 shows unknown without release",
+    "default remote, disabled local, idle status hidden",
+    "R3 idle then 503 shows unknown without release",
+    "R3 malformed 200 stays unknown",
+    "busy local remains disabled",
+    "cancelled switch leaves bound model untouched",
+    "confirmed switch updates bound model exactly once",
+    "Side is read-only binding",
+    "Node is read-only binding",
+    "History is read-only binding",
+    "busy and failed replacement do not change binding",
+    "configuration drift is visible; no automatic rebind",
+    "busy resource cannot be released",
+    "cancel release does not send request",
+    "stale status cannot release",
+    "release conflict visible; no automatic retry",
+    "exact newly displayed lease release succeeds; idle hides",
+    "faulted custody is visible",
+    "local auth error and completed-answer resource warning",
+    "actual store preserves visible run through flush; already stale rejects; edit CAS retained",
+    "actual store transmits selected execution identity with replace"
+  ]
+}

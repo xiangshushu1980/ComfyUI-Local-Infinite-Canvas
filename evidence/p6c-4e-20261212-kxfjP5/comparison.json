@@ -1,0 +1,274 @@
+{
+  "groups": {
+    "server-base": {
+      "baseline": {
+        "tests": 51,
+        "pass": 51,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 54,
+        "pass": 54,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 51,
+      "added": [
+        "C4c1 explicit invalid selection must not silently spawn a default or reuse an incompatible main",
+        "C4c1 SIWC replacement generations isolate transport while preserving shared affinity and legacy keys",
+        "C4c1 legacy record adopts valid remote binding on explicit continuation without losing transport or context"
+      ],
+      "skipped": []
+    },
+    "h3-base": {
+      "baseline": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 1,
+      "added": [],
+      "skipped": []
+    },
+    "director-base": {
+      "baseline": {
+        "tests": 142,
+        "pass": 142,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 142,
+        "pass": 142,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 142,
+      "added": [],
+      "skipped": []
+    },
+    "server-resource": {
+      "baseline": {
+        "tests": 183,
+        "pass": 183,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 207,
+        "pass": 207,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 183,
+      "added": [
+        "C4c2 dispatch guard cannot send after its owning gate callback has completed",
+        "C4c2 no trusted activation rejects local selection and formal local submission; remote stays default",
+        "C4c2 native host HTTP uses activated real gate for each SDK step, then closes resident lease",
+        "C4c2 native local run profile preserves admission, archive and resource boundaries",
+        "C4c2 native local run cold-profile preserves admission, archive and resource boundaries",
+        "C4c2 native local run step-profile preserves admission, archive and resource boundaries",
+        "C4c2 native local run step-memory preserves admission, archive and resource boundaries",
+        "C4c2 native local run step-config preserves admission, archive and resource boundaries",
+        "C4c2 native local run step-instance preserves admission, archive and resource boundaries",
+        "C4c2 native local run step-lease preserves admission, archive and resource boundaries",
+        "C4c2 native local run step-gpu preserves admission, archive and resource boundaries",
+        "C4c2 native local run permit-expired preserves admission, archive and resource boundaries",
+        "C4c2 native local run 401 preserves admission, archive and resource boundaries",
+        "C4c2 native local run incomplete preserves admission, archive and resource boundaries",
+        "C4c2 native local run failed preserves admission, archive and resource boundaries",
+        "C4c2 native local run none preserves admission, archive and resource boundaries",
+        "C4c2 native local run cancel preserves admission, archive and resource boundaries",
+        "C4c2 native local run cancel-wait preserves admission, archive and resource boundaries",
+        "C4c2 native local run cleanup preserves admission, archive and resource boundaries",
+        "C4c2 bounded validation diagnostics expose only allowlisted paths/codes, not values or private tool names",
+        "C4d1 HTTP disabled status and explicit release never transfer foreign or stale custody",
+        "C4d1 HTTP foreign status and explicit release never transfer foreign or stale custody",
+        "C4d1 HTTP release status and explicit release never transfer foreign or stale custody",
+        "C4d1 HTTP cleanup status and explicit release never transfer foreign or stale custody"
+      ],
+      "skipped": []
+    },
+    "gateway-final": {
+      "baseline": {
+        "tests": 93,
+        "pass": 93,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 93,
+        "pass": 93,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 93,
+      "added": [],
+      "skipped": []
+    },
+    "pi": {
+      "baseline": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 3,
+      "added": [],
+      "skipped": []
+    },
+    "native-extra": {
+      "baseline": {
+        "tests": 47,
+        "pass": 30,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 17
+      },
+      "candidate": {
+        "tests": 47,
+        "pass": 30,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 17
+      },
+      "retained": 30,
+      "added": [],
+      "skipped": [
+        "optional actual browser: native ComfyUI plugin Qwen parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin Krea2 parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin Qwen-outpaint parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin Qwen-edit parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin Qwen-t2i parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin Qwen-mask-export parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin H3-ref2va parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin H3-frames parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin H3-t2v parameters, refs, result and re-open",
+        "optional actual browser: native ComfyUI plugin H3-fast parameters, refs, result and re-open",
+        "actual Krea2 UI source import/sync, native single-output graph execution and restart",
+        "H3 native HTTP t2v with real synthetic video delivery",
+        "H3 native HTTP first with real synthetic video delivery",
+        "H3 native HTTP last with real synthetic video delivery",
+        "H3 native HTTP both with real synthetic video delivery",
+        "H3 native HTTP ref2va with real synthetic video delivery",
+        "fixed H3 SaveVideo native HTTP delivery and restart"
+      ]
+    },
+    "progress-extra": {
+      "baseline": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 2,
+      "added": [],
+      "skipped": []
+    },
+    "preview-extra": {
+      "baseline": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "candidate": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "retained": 5,
+      "added": [],
+      "skipped": []
+    }
+  },
+  "baseline": {
+    "tests": 527,
+    "pass": 510,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 17
+  },
+  "candidate": {
+    "tests": 554,
+    "pass": 537,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 17
+  },
+  "added_by_phase": {
+    "C4c1": 3,
+    "C4c2": 20,
+    "C4d1": 4
+  },
+  "supplement": {
+    "c4-modules": {
+      "tests": 29,
+      "pass": 29,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "stage": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "workbench": {
+      "tests": 261,
+      "pass": 261,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "plugin": {
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "browser": 16,
+  "total_test_pass": 843,
+  "total_skipped": 17
+}

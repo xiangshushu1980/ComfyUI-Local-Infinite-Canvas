@@ -1,0 +1,198 @@
+{
+  "stage": "full",
+  "status": "PASS",
+  "source": "I:\\BlenderAssets\\Incoming\\WAR105-gaussian-hybrid-yard-20261120\\WAR105_S0_projection_selected_proxy.blend",
+  "fps": 24,
+  "frameRange": [
+    1,
+    144
+  ],
+  "resolution": [
+    960,
+    540
+  ],
+  "focalLengthMm": 28,
+  "shots": {
+    "A_push": {
+      "shot": "A_push",
+      "frameCount": 144,
+      "blend": "I:\\BlenderAssets\\Incoming\\WAR105-s4-camera-basics-20261121\\A_push\\A_push_gaussian_camera_6s.blend",
+      "renderSeconds": 45.978,
+      "elapsed": 46.142
+    },
+    "B_pull": {
+      "shot": "B_pull",
+      "frameCount": 144,
+      "blend": "I:\\BlenderAssets\\Incoming\\WAR105-s4-camera-basics-20261121\\B_pull\\B_pull_gaussian_camera_6s.blend",
+      "renderSeconds": 50.233,
+      "elapsed": 50.365
+    },
+    "C_pan": {
+      "shot": "C_pan",
+      "frameCount": 144,
+      "blend": "I:\\BlenderAssets\\Incoming\\WAR105-s4-camera-basics-20261121\\C_pan\\C_pan_gaussian_camera_6s.blend",
+      "renderSeconds": 52.301,
+      "elapsed": 52.389
+    },
+    "D_truck": {
+      "shot": "D_truck",
+      "frameCount": 144,
+      "blend": "I:\\BlenderAssets\\Incoming\\WAR105-s4-camera-basics-20261121\\D_truck\\D_truck_gaussian_camera_6s.blend",
+      "renderSeconds": 54.609,
+      "elapsed": 54.751
+    }
+  },
+  "specs": {
+    "A_push": {
+      "nameCN": "推",
+      "camera": [
+        [
+          2.05,
+          -2.05,
+          1.72
+        ],
+        [
+          1.65,
+          -1.88,
+          1.68
+        ],
+        [
+          1.25,
+          -1.73,
+          1.62
+        ]
+      ],
+      "aim": [
+        [
+          -3.05,
+          1.45,
+          0.15
+        ],
+        [
+          -2.95,
+          1.45,
+          0.11
+        ],
+        [
+          -2.85,
+          1.45,
+          0.1
+        ]
+      ]
+    },
+    "B_pull": {
+      "nameCN": "拉",
+      "camera": [
+        [
+          1.25,
+          -1.73,
+          1.62
+        ],
+        [
+          1.65,
+          -1.88,
+          1.68
+        ],
+        [
+          2.05,
+          -2.05,
+          1.72
+        ]
+      ],
+      "aim": [
+        [
+          -2.85,
+          1.45,
+          0.1
+        ],
+        [
+          -2.95,
+          1.45,
+          0.11
+        ],
+        [
+          -3.05,
+          1.45,
+          0.15
+        ]
+      ]
+    },
+    "C_pan": {
+      "nameCN": "摇",
+      "camera": [
+        [
+          2.0,
+          -2.0,
+          1.65
+        ],
+        [
+          2.0,
+          -2.0,
+          1.65
+        ],
+        [
+          2.0,
+          -2.0,
+          1.65
+        ]
+      ],
+      "aim": [
+        [
+          -3.55,
+          1.45,
+          0.1
+        ],
+        [
+          -3.0,
+          1.45,
+          0.1
+        ],
+        [
+          -2.45,
+          1.45,
+          0.1
+        ]
+      ]
+    },
+    "D_truck": {
+      "nameCN": "移",
+      "camera": [
+        [
+          1.78,
+          -2.3,
+          1.65
+        ],
+        [
+          2.0,
+          -2.0,
+          1.65
+        ],
+        [
+          2.22,
+          -1.7,
+          1.65
+        ]
+      ],
+      "aim": [
+        [
+          -3.0,
+          1.5,
+          0.1
+        ],
+        [
+          -3.0,
+          1.5,
+          0.1
+        ],
+        [
+          -3.0,
+          1.5,
+          0.1
+        ]
+      ]
+    }
+  },
+  "startUnix": 1795191610.0008821,
+  "sourceModified": false,
+  "elapsed": 203.687
+}

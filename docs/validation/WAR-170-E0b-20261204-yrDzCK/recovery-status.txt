@@ -1,0 +1,8 @@
+2026-12-04T19:47:29+08:00
+ab86b26435339eff3711449f1d61cf301cae3315
+MainPID=460031
+WorkingDirectory=/home/sean/projects/canvas-lab-worktrees/war-159-i4e-v1-20261204
+ActiveState=active
+SubState=running
+{"ok":true,"protocolVersion":12,"clients":0,"hasCanvas":false}
+{"ok":true,"protocolVersion":12,"clients":0,"hasCanvas":false}

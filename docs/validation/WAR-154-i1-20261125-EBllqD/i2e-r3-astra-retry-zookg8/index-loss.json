@@ -1,0 +1,240 @@
+{
+  "init": {
+    "argv": [
+      "git",
+      "init",
+      "-b",
+      "main",
+      "/tmp/war154-r3-cold-cache-sh0ijxwy/repo"
+    ],
+    "stdout": "Initialized empty Git repository in /tmp/war154-r3-cold-cache-sh0ijxwy/repo/.git/\n",
+    "stderr": "",
+    "rc": 0
+  },
+  "fixture-commit": {
+    "argv": [
+      "git",
+      "-C",
+      "/tmp/war154-r3-cold-cache-sh0ijxwy/repo",
+      "-c",
+      "user.name=Fixture",
+      "-c",
+      "user.email=fixture@invalid",
+      "commit",
+      "--allow-empty",
+      "-m",
+      "fixture"
+    ],
+    "stdout": "[main (root-commit) e7cb238] fixture\n",
+    "stderr": "",
+    "rc": 0
+  },
+  "refresh-before": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-r3-cold-cache-sh0ijxwy/repo",
+      "refresh"
+    ],
+    "stdout": "{\n  \"status\": \"COMPLETE\",\n  \"generation\": 1,\n  \"created\": 1795607489.5977464,\n  \"last_complete\": 1795607489.5977464,\n  \"attempt\": null,\n  \"changes\": {\n    \"added\": 1,\n    \"removed\": 0,\n    \"updated\": 0\n  },\n  \"counts\": {\n    \"tracked_clean\": 0,\n    \"tracked_modified\": 0,\n    \"untracked\": 1,\n    \"ignored\": 0,\n    \"UNREADABLE\": 0,\n    \"symlink\": 0\n  },\n  \"roots\": [\n    {\n      \"root\": \"/tmp/war154-r3-cold-cache-sh0ijxwy/repo\",\n      \"head\": \"e7cb238dd683e68d83c7bdde54dd364dab44cd5f\",\n      \"branch\": \"refs/heads/main\",\n      \"state\": \"AVAILABLE\"\n    }\n  ],\n  \"errors\": [],\n  \"error\": null,\n  \"unavailable_trees\": [],\n  \"nested_repositories\": [],\n  \"symlinks\": [],\n  \"lexical\": {\n    \"status\": \"COMPLETE\",\n    \"documents\": 1,\n    \"stale_sources\": 0,\n    \"collection\": \"pdocs_f5177df64ec08f3e\",\n    \"qmd_version\": \"qmd 2.9.0 (aa247d0)\"\n  }\n}\n",
+    "stderr": "",
+    "rc": 0
+  },
+  "qmd-environment": {
+    "QMD_CONFIG_DIR": "/tmp/war154-r3-cold-cache-sh0ijxwy/pdocs/2b89ac3f21deee8d7f0b9f63/qmd-home/qmd-config",
+    "XDG_CONFIG_HOME": "/tmp/war154-r3-cold-cache-sh0ijxwy/pdocs/2b89ac3f21deee8d7f0b9f63/qmd-home/config",
+    "XDG_CACHE_HOME": "/tmp/war154-r3-cold-cache-sh0ijxwy/pdocs/2b89ac3f21deee8d7f0b9f63/qmd-home/cache",
+    "INDEX_PATH": "/tmp/war154-r3-cold-cache-sh0ijxwy/pdocs/2b89ac3f21deee8d7f0b9f63/qmd-home/cache/qmd/index.sqlite",
+    "NO_COLOR": "1"
+  },
+  "known-hit": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-r3-cold-cache-sh0ijxwy/repo",
+      "search",
+      "--mode",
+      "lexical",
+      "--query",
+      "registrybeacon"
+    ],
+    "stdout": "{\n  \"status\": \"FOUND\",\n  \"generation\": 1,\n  \"scope\": [\n    \"docs\"\n  ],\n  \"limit\": 5,\n  \"page\": 0,\n  \"offset\": 0,\n  \"total\": 1,\n  \"stale_sources\": 0,\n  \"candidate_limit\": 100,\n  \"candidate_results_truncated\": false,\n  \"has_more\": false,\n  \"next_offset\": null,\n  \"source_offset\": 0,\n  \"results\": [\n    {\n      \"doc_id\": \"b1f79fed0a1b5be8\",\n      \"sha256\": \"b1f79fed0a1b5be81fc9835157a1ddb84a0366617191eba3c9f6f0c30eee5527\",\n      \"sources\": [\n        {\n          \"source_id\": \"011cdfd29e3b513e08f900c2\",\n          \"root\": \"/tmp/war154-r3-cold-cache-sh0ijxwy/repo\",\n          \"path\": \"docs/note.md\",\n          \"line\": 1,\n          \"line_approximate\": true\n        }\n      ],\n      \"source_count\": 1,\n      \"line\": 1,\n      \"line_approximate\": true,\n      \"snippet\": \"1: @@ -1,2 @@ (0 before, 0 after)\\n2: registrybeacon\\n3: \",\n      \"score\": 0,\n      \"ambiguous_path_version\": false,\n      \"sources_omitted\": 0,\n      \"source_next_offset\": null\n    }\n  ]\n}\n",
+    "stderr": "",
+    "rc": 0
+  },
+  "known-miss": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-r3-cold-cache-sh0ijxwy/repo",
+      "search",
+      "--mode",
+      "lexical",
+      "--query",
+      "absentkeyword"
+    ],
+    "stdout": "{\n  \"status\": \"NOT_FOUND\",\n  \"generation\": 1,\n  \"scope\": [\n    \"docs\"\n  ],\n  \"limit\": 5,\n  \"page\": 0,\n  \"offset\": 0,\n  \"total\": 0,\n  \"stale_sources\": 0,\n  \"candidate_limit\": 100,\n  \"candidate_results_truncated\": false,\n  \"has_more\": false,\n  \"next_offset\": null,\n  \"source_offset\": 0,\n  \"results\": []\n}\n",
+    "stderr": "",
+    "rc": 0
+  },
+  "healthy-state": {
+    "manifest_sha256": "25b5731402c13968b02ea0108a4e31c4ca535e0d3c03b8d6a02afa40f0c0fdf8",
+    "manifest_generation": 1,
+    "manifest_names": [
+      "b1f79fed0a1b5be81fc9835157a1ddb84a0366617191eba3c9f6f0c30eee5527.md"
+    ],
+    "expected_source_sha256": "b1f79fed0a1b5be81fc9835157a1ddb84a0366617191eba3c9f6f0c30eee5527",
+    "db_bytes": 225280,
+    "active_rows": [
+      [
+        "b1f79fed0a1b5be81fc9835157a1ddb84a0366617191eba3c9f6f0c30eee5527.md",
+        "b1f79fed0a1b5be81fc9835157a1ddb84a0366617191eba3c9f6f0c30eee5527"
+      ]
+    ]
+  },
+  "cache-absent": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-r3-cold-cache-sh0ijxwy/repo",
+      "search",
+      "--mode",
+      "lexical",
+      "--query",
+      "registrybeacon"
+    ],
+    "stdout": "{\n  \"status\": \"INCOMPLETE\",\n  \"error\": \"lexical index missing; run refresh\",\n  \"generation\": 1,\n  \"scope\": [\n    \"docs\"\n  ]\n}\n",
+    "stderr": "",
+    "rc": 0
+  },
+  "absent-state": {
+    "manifest_sha256": "25b5731402c13968b02ea0108a4e31c4ca535e0d3c03b8d6a02afa40f0c0fdf8",
+    "manifest_generation": 1,
+    "manifest_names": [
+      "b1f79fed0a1b5be81fc9835157a1ddb84a0366617191eba3c9f6f0c30eee5527.md"
+    ],
+    "expected_source_sha256": "b1f79fed0a1b5be81fc9835157a1ddb84a0366617191eba3c9f6f0c30eee5527",
+    "db_bytes": null,
+    "active_rows": null
+  },
+  "pinned-status": {
+    "argv": [
+      "/tmp/war152-r1b-BABeYx/runtime/node_modules/.bin/qmd",
+      "status",
+      "--index",
+      "index"
+    ],
+    "stdout": "QMD Status\n\nIndex: /tmp/war154-r3-cold-cache-sh0ijxwy/pdocs/2b89ac3f21deee8d7f0b9f63/qmd-home/cache/qmd/index.sqlite\nSize:  4.0 KB\n\nDocuments\n  Total:    0 files indexed\n  Vectors:  0 embedded\n\nAST Chunking\n  Status:   active\n  Languages: typescript, tsx, javascript, python, go, rust\n\nCollections\n  pdocs_f5177df64ec08f3e (qmd://pdocs_f5177df64ec08f3e/)\n    Pattern:  **/*.md\n    Files:    0 (updated never)\n\nExamples\n  # List files in a collection\n  qmd ls pdocs_f5177df64ec08f3e\n  # Get a document\n  qmd get qmd://pdocs_f5177df64ec08f3e/path/to/file.md\n  # Search within a collection\n  qmd search \"query\" -c pdocs_f5177df64ec08f3e\n\nModels\n  Embedding:   https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF\n  Reranking:   https://huggingface.co/ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF\n  Generation:  https://huggingface.co/tobil/qmd-query-expansion-1.7B-gguf\n\nTips\n  Add context to collections for better search results: pdocs_f5177df64ec08f3e\n    qmd context add qmd://<name>/ \"What this collection contains\"\n    qmd context add qmd://<name>/meeting-notes \"Weekly team meeting notes\"\n",
+    "stderr": "",
+    "rc": 0
+  },
+  "reopened-state": {
+    "manifest_sha256": "25b5731402c13968b02ea0108a4e31c4ca535e0d3c03b8d6a02afa40f0c0fdf8",
+    "manifest_generation": 1,
+    "manifest_names": [
+      "b1f79fed0a1b5be81fc9835157a1ddb84a0366617191eba3c9f6f0c30eee5527.md"
+    ],
+    "expected_source_sha256": "b1f79fed0a1b5be81fc9835157a1ddb84a0366617191eba3c9f6f0c30eee5527",
+    "db_bytes": 225280,
+    "active_rows": []
+  },
+  "pinned-list": {
+    "argv": [
+      "/tmp/war152-r1b-BABeYx/runtime/node_modules/.bin/qmd",
+      "ls",
+      "pdocs_f5177df64ec08f3e",
+      "--index",
+      "index"
+    ],
+    "stdout": "No files found in collection: pdocs_f5177df64ec08f3e\n",
+    "stderr": "",
+    "rc": 0
+  },
+  "pinned-search": {
+    "argv": [
+      "/tmp/war152-r1b-BABeYx/runtime/node_modules/.bin/qmd",
+      "search",
+      "--format",
+      "json",
+      "-c",
+      "pdocs_f5177df64ec08f3e",
+      "--index",
+      "index",
+      "--",
+      "registrybeacon"
+    ],
+    "stdout": "[]\n",
+    "stderr": "",
+    "rc": 0
+  },
+  "reopened-lexical": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-r3-cold-cache-sh0ijxwy/repo",
+      "search",
+      "--mode",
+      "lexical",
+      "--query",
+      "registrybeacon"
+    ],
+    "stdout": "{\n  \"status\": \"NOT_FOUND\",\n  \"generation\": 1,\n  \"scope\": [\n    \"docs\"\n  ],\n  \"limit\": 5,\n  \"page\": 0,\n  \"offset\": 0,\n  \"total\": 0,\n  \"stale_sources\": 0,\n  \"candidate_limit\": 100,\n  \"candidate_results_truncated\": false,\n  \"has_more\": false,\n  \"next_offset\": null,\n  \"source_offset\": 0,\n  \"results\": []\n}\n",
+    "stderr": "",
+    "rc": 0
+  },
+  "reopened-exact": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-r3-cold-cache-sh0ijxwy/repo",
+      "search",
+      "--query",
+      "registrybeacon"
+    ],
+    "stdout": "{\n  \"status\": \"FOUND\",\n  \"stale_sources\": 0,\n  \"generation\": 1,\n  \"generation_time\": 1795607489.5977464,\n  \"scope\": [\n    \"docs\"\n  ],\n  \"coverage\": [\n    \"docs\"\n  ],\n  \"limit\": 5,\n  \"page\": 0,\n  \"offset\": 0,\n  \"total\": 1,\n  \"has_more\": false,\n  \"next_offset\": null,\n  \"source_offset\": 0,\n  \"results\": [\n    {\n      \"doc_id\": \"b1f79fed0a1b5be8\",\n      \"sha256\": \"b1f79fed0a1b5be81fc9835157a1ddb84a0366617191eba3c9f6f0c30eee5527\",\n      \"sources\": [\n        {\n          \"source_id\": \"011cdfd29e3b513e08f900c2\",\n          \"root\": \"/tmp/war154-r3-cold-cache-sh0ijxwy/repo\",\n          \"path\": \"docs/note.md\",\n          \"line\": 1\n        }\n      ],\n      \"source_count\": 1,\n      \"line\": 1,\n      \"snippet\": \"registrybeacon\",\n      \"ambiguous_path_version\": false,\n      \"sources_omitted\": 0,\n      \"source_next_offset\": null\n    }\n  ]\n}\n",
+    "stderr": "",
+    "rc": 0
+  },
+  "restore": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-r3-cold-cache-sh0ijxwy/repo",
+      "refresh"
+    ],
+    "stdout": "{\n  \"status\": \"COMPLETE\",\n  \"generation\": 2,\n  \"created\": 1795607491.7454636,\n  \"last_complete\": 1795607491.7454636,\n  \"attempt\": null,\n  \"changes\": {\n    \"added\": 0,\n    \"removed\": 0,\n    \"updated\": 0\n  },\n  \"counts\": {\n    \"tracked_clean\": 0,\n    \"tracked_modified\": 0,\n    \"untracked\": 1,\n    \"ignored\": 0,\n    \"UNREADABLE\": 0,\n    \"symlink\": 0\n  },\n  \"roots\": [\n    {\n      \"root\": \"/tmp/war154-r3-cold-cache-sh0ijxwy/repo\",\n      \"head\": \"e7cb238dd683e68d83c7bdde54dd364dab44cd5f\",\n      \"branch\": \"refs/heads/main\",\n      \"state\": \"AVAILABLE\"\n    }\n  ],\n  \"errors\": [],\n  \"error\": null,\n  \"unavailable_trees\": [],\n  \"nested_repositories\": [],\n  \"symlinks\": [],\n  \"lexical\": {\n    \"status\": \"COMPLETE\",\n    \"documents\": 1,\n    \"stale_sources\": 0,\n    \"collection\": \"pdocs_f5177df64ec08f3e\",\n    \"qmd_version\": \"qmd 2.9.0 (aa247d0)\"\n  }\n}\n",
+    "stderr": "",
+    "rc": 0
+  },
+  "recovered": {
+    "argv": [
+      "/home/sean/.venvs/sources/bin/python",
+      "-B",
+      "/home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py",
+      "--root",
+      "/tmp/war154-r3-cold-cache-sh0ijxwy/repo",
+      "search",
+      "--mode",
+      "lexical",
+      "--query",
+      "registrybeacon"
+    ],
+    "stdout": "{\n  \"status\": \"FOUND\",\n  \"generation\": 2,\n  \"scope\": [\n    \"docs\"\n  ],\n  \"limit\": 5,\n  \"page\": 0,\n  \"offset\": 0,\n  \"total\": 1,\n  \"stale_sources\": 0,\n  \"candidate_limit\": 100,\n  \"candidate_results_truncated\": false,\n  \"has_more\": false,\n  \"next_offset\": null,\n  \"source_offset\": 0,\n  \"results\": [\n    {\n      \"doc_id\": \"b1f79fed0a1b5be8\",\n      \"sha256\": \"b1f79fed0a1b5be81fc9835157a1ddb84a0366617191eba3c9f6f0c30eee5527\",\n      \"sources\": [\n        {\n          \"source_id\": \"011cdfd29e3b513e08f900c2\",\n          \"root\": \"/tmp/war154-r3-cold-cache-sh0ijxwy/repo\",\n          \"path\": \"docs/note.md\",\n          \"line\": 1,\n          \"line_approximate\": true\n        }\n      ],\n      \"source_count\": 1,\n      \"line\": 1,\n      \"line_approximate\": true,\n      \"snippet\": \"1: @@ -1,2 @@ (0 before, 0 after)\\n2: registrybeacon\\n3: \",\n      \"score\": 0,\n      \"ambiguous_path_version\": false,\n      \"sources_omitted\": 0,\n      \"source_next_offset\": null\n    }\n  ]\n}\n",
+    "stderr": "",
+    "rc": 0
+  }
+}

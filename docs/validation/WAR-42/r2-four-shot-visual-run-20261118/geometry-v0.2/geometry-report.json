@@ -1,0 +1,92 @@
+{
+  "status": "TECHNICAL_TEST_NOT_FORMAL_APPROVAL",
+  "sourceSha": "58c5895d5d041703fca10f56ffcb96792796953803d32c66edcb7f94b7c7318f",
+  "pilotRevision": "6cbcaf51a55e4bb0a097147eb34dd3cb",
+  "v01BlendSha256": "3dcf45aebb840c21fea10ef7023dea438eac46c240a15ac11699850fd1028c59",
+  "blend": "geometry-v0.2.blend",
+  "blendSha256": "5147d7869bd0808397a00c6c8cca80a5b8a703765ac6a55974d49bf5a4879a1f",
+  "camera": {
+    "location": [
+      -1.100000023841858,
+      -0.949999988079071,
+      2.0
+    ],
+    "aim": [
+      -0.18000000715255737,
+      0.41999998688697815,
+      0.8299999833106995
+    ],
+    "lens": 50.0
+  },
+  "folderRest": [
+    35,
+    [
+      -0.1,
+      0.45,
+      0.824
+    ]
+  ],
+  "metrics": [
+    {
+      "frame": 18,
+      "rays": 12,
+      "blocked": 0,
+      "blockers": [],
+      "inFrame": 12,
+      "keyAreaProjectedWidthPx": 70.9
+    },
+    {
+      "frame": 28,
+      "rays": 12,
+      "blocked": 0,
+      "blockers": [],
+      "inFrame": 12,
+      "keyAreaProjectedWidthPx": 70.9
+    },
+    {
+      "frame": 35,
+      "rays": 12,
+      "blocked": 9,
+      "blockers": [
+        "prop:blueFolder"
+      ],
+      "inFrame": 12,
+      "keyAreaProjectedWidthPx": 70.9
+    },
+    {
+      "frame": 40,
+      "rays": 12,
+      "blocked": 9,
+      "blockers": [
+        "prop:blueFolder"
+      ],
+      "inFrame": 12,
+      "keyAreaProjectedWidthPx": 70.9
+    }
+  ],
+  "renders": [
+    {
+      "frame": 18,
+      "name": "shot02-v02-f18.png",
+      "sha256": "9d1a3feb1177de9263f460322a44b9ed30716e0da2047283f9b77fdf899d5dfb"
+    },
+    {
+      "frame": 28,
+      "name": "shot02-v02-f28.png",
+      "sha256": "21a5d826abc360694562fdbe2644f206fa1b5c146498daa3bbf678e72249b2af"
+    },
+    {
+      "frame": 35,
+      "name": "shot02-v02-f35.png",
+      "sha256": "d580fd6634721051b1b4d73e20514aa911fd1bdc66adc306c7faff79fda6d39e"
+    },
+    {
+      "frame": 40,
+      "name": "shot02-v02-f40.png",
+      "sha256": "cfe2ab416857daa78f646b09ce80314938189cb7c9dfc4ca7edbcb20b54785b6"
+    }
+  ],
+  "stillOnly": true,
+  "fullRigProved": false,
+  "audienceComprehensionProved": false
+}

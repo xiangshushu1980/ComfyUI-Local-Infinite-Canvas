@@ -1,0 +1,59 @@
+{
+  "anchors": {
+    "bottom": {
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "point": [
+        0,
+        0,
+        0
+      ]
+    },
+    "folder_slot": {
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "point": [
+        0.18,
+        -0.11,
+        0.75
+      ]
+    },
+    "key_slot": {
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "point": [
+        0.57,
+        0.12,
+        0.75
+      ]
+    },
+    "paper_slot": {
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "point": [
+        -0.53,
+        -0.07,
+        0.75
+      ]
+    }
+  },
+  "asset_record_sha256": "e710d27e38c18b5d78c461c77f1a19b55a931b0fc26ea1f353458e0f38655248",
+  "coordinate_frame": "asset_local_m",
+  "id": "WAR96-REQ-table",
+  "kind": "geometry_profile",
+  "schema_version": 1,
+  "scope": "analytic-procedural-proxy-only_not_measured-prepared-asset",
+  "unit": "meter"
+}

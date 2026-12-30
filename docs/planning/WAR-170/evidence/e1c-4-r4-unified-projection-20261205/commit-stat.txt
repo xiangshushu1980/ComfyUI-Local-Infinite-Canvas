@@ -1,0 +1,18 @@
+badb470 WAR-170 R4: unify versioned professional canvas presentation
+ .../src/director-domain/script-knowledge.ts        |   2 +-
+ packages/server/src/models/director-e1c.test.ts    |   5 +-
+ packages/server/src/models/director-text.ts        |  36 +++--
+ packages/shared/src/canvas/ops/apply.ts            |   3 +
+ packages/shared/src/canvas/ops/projection.ts       |  33 ++++
+ .../src/components/canvas/use-canvas-toolbar.tsx   |   3 +-
+ packages/workbench/src/lib/canvas/canvas-clear.tsx |   4 +-
+ .../workbench/src/lib/canvas/canvas-session.ts     |   5 +-
+ packages/workbench/src/lib/canvas/node-actions.ts  |   5 +-
+ .../canvas-lab-director/script-projection.test.ts  |  39 ++++-
+ .../skills/script-skill/AGENTS.md                  |   2 +-
+ .../canvas-lab-director/src/document-projection.ts |  17 ++
+ plugins/canvas-lab-director/src/operator.tsx       |  66 ++++++--
+ plugins/canvas-lab-director/src/script-node.tsx    | 172 ++++++++++-----------
+ .../canvas-lab-director/src/script-projection.ts   |  29 +++-
+ plugins/canvas-lab-director/src/tools.ts           |  10 +-
+ 16 files changed, 294 insertions(+), 137 deletions(-)

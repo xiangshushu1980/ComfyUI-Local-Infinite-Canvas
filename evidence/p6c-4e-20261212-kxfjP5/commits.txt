@@ -1,0 +1,5 @@
+727b0a2c31f06108bc066165bbbe5602d400670b feat(routing): wire native model selection and scoped resource controls
+fc01376354a716b7f40917fe3e7958e3c33935dd feat(routing): expose advisory model candidates and fenced Strata release API
+137ed79bc67c47cd565a8addb05d0941d853baf7 feat(routing): execute local professional turns through activated resource gate
+e0027af1db81bd1304171a5602f6973c1dc8e87d feat(routing): bind native professional sessions to explicit remote model routes
+cffca16edf83931e606a6d58baee1a9b69df4a26 feat(routing): restore isolated professional model registry and provider adapters

@@ -1,0 +1,231 @@
+{
+  "created_utc": "2026-11-07T07:26:40.415408+00:00",
+  "scope": "E3-D + E3-M at most one generation each; no retries",
+  "base_api_path": "/home/sean/projects/canvas-lab/docs/validation/XIA-56-dialogue-beat/beat3_focused-api.json",
+  "base_api_sha256": "67ef98cdc12c64cea3f63f0b330850fed3bde43a0e09d5ed1e49f8ebffdc7792",
+  "director_source": "/home/sean/projects/canvas-lab/docs/validation/XIA-59-shotplan/p1/02-handoff/director/prompt-v2.txt",
+  "director_source_sha256": "866722e1622177a626deb88ff69131596b441038cde99a305527981bdc585f36",
+  "references_sha256": {
+    "XIA56_ref1_woman.png": "8b846eabbc58600c43c36d322ab341ab13034cdbca38cfb3c1f91ea18b4ae5d7",
+    "XIA56_ref2_man.png": "d70ec498a488d6ee57710162e12606e993a3deeb41a3286f183e69ca0c949554",
+    "XIA56_ref3_cafe-two-shot.png": "721617ab9d9f761c4c515da270de72fe3c7087b381a1a35e34412c4dbada75bf"
+  },
+  "skill_sha256": "12f813d46f7c120c033d538b6c785837b94bdafd41498ed865a099c29331985d",
+  "guide_sha256": "1e574f356716ad55612247ffb7bbccbcdb484ad96599d63c7dca1af186b1fab7",
+  "lora_sha256": "e56863a7524e0300729cbb7b64cc8b548d90698c1abbf7d83898b0122fbe1e81",
+  "runs": {
+    "E3-D": {
+      "prompt_sha256": "866722e1622177a626deb88ff69131596b441038cde99a305527981bdc585f36",
+      "api_sha256": "3855210a4a15983148ffb9a217e877cfe7361983fcb80c8d1058de269f223924",
+      "submitted": true,
+      "submitted_utc": "2026-11-07T07:27:15.834105+00:00",
+      "submit_response": {
+        "prompt_id": "cda4b2cc-abb9-48b8-94a7-cc43cf8aafea",
+        "number": 1,
+        "node_errors": {}
+      },
+      "gpu_before": {
+        "used_mib": 20082,
+        "free_mib": 4057
+      },
+      "history_sha256": "02aca24190ec065b7a80f3951a93195ff267f9a5419564cc19e6d4cedde0c08d",
+      "history_status": {
+        "status_str": "success",
+        "completed": true,
+        "messages": [
+          [
+            "execution_start",
+            {
+              "prompt_id": "cda4b2cc-abb9-48b8-94a7-cc43cf8aafea",
+              "timestamp": 1794036435899
+            }
+          ],
+          [
+            "execution_cached",
+            {
+              "nodes": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10",
+                "16",
+                "17"
+              ],
+              "prompt_id": "cda4b2cc-abb9-48b8-94a7-cc43cf8aafea",
+              "timestamp": 1794036436189
+            }
+          ],
+          [
+            "execution_success",
+            {
+              "prompt_id": "cda4b2cc-abb9-48b8-94a7-cc43cf8aafea",
+              "timestamp": 1794036635679
+            }
+          ]
+        ]
+      },
+      "outputs": [
+        {
+          "filename": "E3-D-s34001-8step_00001_.mp4",
+          "subfolder": "XIA-59/e3-handoff-20261107",
+          "type": "output",
+          "metadata": {
+            "kind": "video",
+            "width": 1024,
+            "height": 576,
+            "duration": 8.0,
+            "fps": 24.0,
+            "frame_count": 192
+          },
+          "id": "39e62c23-9712-48f2-bc37-97433b2c711e"
+        }
+      ],
+      "videos": [
+        {
+          "path": "/home/sean/projects/ComfyUI/output/XIA-59/e3-handoff-20261107/E3-D-s34001-8step_00001_.mp4",
+          "sha256": "011c139f6965508c4638f9e69eb178bb2d9b9d0d45fcba04f49d1cede3041053",
+          "bytes": 1810535,
+          "ffprobe": {
+            "programs": [],
+            "stream_groups": [],
+            "streams": [
+              {
+                "index": 0,
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1024,
+                "height": 576,
+                "r_frame_rate": "24/1",
+                "nb_frames": "192"
+              },
+              {
+                "index": 1,
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "r_frame_rate": "0/0",
+                "nb_frames": "251"
+              }
+            ],
+            "format": {
+              "duration": "8.000000",
+              "size": "1810535"
+            }
+          }
+        }
+      ],
+      "gpu_seconds": 199.78,
+      "result": "success"
+    },
+    "E3-M": {
+      "prompt_sha256": "adb154f0054636801d9dbac202e57fc37ef2a54866c289b41579b8cf830a1392",
+      "api_sha256": "9570971a4d4a5a3b6b1270c224a2543fb3aef743c41d32e8f23bcbe404207adf",
+      "submitted": true,
+      "submitted_utc": "2026-11-07T07:30:55.159619+00:00",
+      "submit_response": {
+        "prompt_id": "41d44079-03fc-4315-bf3e-4f890b0422d1",
+        "number": 2,
+        "node_errors": {}
+      },
+      "gpu_before": {
+        "used_mib": 21074,
+        "free_mib": 3065
+      },
+      "history_sha256": "f9a6a639bba858d4d3ceca4dfd5316004999870fda7c7551906aab75ef77b392",
+      "history_status": {
+        "status_str": "success",
+        "completed": true,
+        "messages": [
+          [
+            "execution_start",
+            {
+              "prompt_id": "41d44079-03fc-4315-bf3e-4f890b0422d1",
+              "timestamp": 1794036655159
+            }
+          ],
+          [
+            "execution_cached",
+            {
+              "nodes": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "6",
+                "8",
+                "9",
+                "10",
+                "16",
+                "17",
+                "18"
+              ],
+              "prompt_id": "41d44079-03fc-4315-bf3e-4f890b0422d1",
+              "timestamp": 1794036655184
+            }
+          ],
+          [
+            "execution_success",
+            {
+              "prompt_id": "41d44079-03fc-4315-bf3e-4f890b0422d1",
+              "timestamp": 1794036784469
+            }
+          ]
+        ]
+      },
+      "outputs": [
+        {
+          "filename": "E3-M-s34001-8step_00001_.mp4",
+          "subfolder": "XIA-59/e3-handoff-20261107",
+          "type": "output",
+          "metadata": {
+            "kind": "video",
+            "width": 1024,
+            "height": 576,
+            "duration": 8.0,
+            "fps": 24.0,
+            "frame_count": 192
+          },
+          "id": "307c5f8d-7354-4e83-bbe5-ca2f6e5b0892"
+        }
+      ],
+      "videos": [
+        {
+          "path": "/home/sean/projects/ComfyUI/output/XIA-59/e3-handoff-20261107/E3-M-s34001-8step_00001_.mp4",
+          "sha256": "a3b5b315cc4956d2a2a6e8d1e867c0e48417252feb4f5a6ac0ce3032c6de502d",
+          "bytes": 1608253,
+          "ffprobe": {
+            "programs": [],
+            "stream_groups": [],
+            "streams": [
+              {
+                "index": 0,
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1024,
+                "height": 576,
+                "r_frame_rate": "24/1",
+                "nb_frames": "192"
+              },
+              {
+                "index": 1,
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "r_frame_rate": "0/0",
+                "nb_frames": "251"
+              }
+            ],
+            "format": {
+              "duration": "8.000000",
+              "size": "1608253"
+            }
+          }
+        }
+      ],
+      "gpu_seconds": 129.31,
+      "result": "success"
+    }
+  }
+}

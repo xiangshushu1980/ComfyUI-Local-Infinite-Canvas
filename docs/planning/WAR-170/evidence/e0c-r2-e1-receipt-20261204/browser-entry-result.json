@@ -1,0 +1,14 @@
+{
+  "url": "http://canvas.localhost/canvas/war170-e1-last-letter",
+  "nodesBefore": 1,
+  "nodesAfter": 1,
+  "sourceLayoutPreserved": true,
+  "ownerImportDisabled": true,
+  "processDisabled": true,
+  "models": [
+    "选择模型",
+    "ChatGPT Plan · gpt-6.1-terra",
+    "ChatGPT Plan · gpt-6-luna"
+  ],
+  "realCoordinatorSubmitted": false
+}

@@ -1,0 +1,24 @@
+commit a410720c4cc7062f7f8cf0b8dbbf02049bedf230
+Author:     shushu <xiangshushu@hotmail.com>
+AuthorDate: Sat Dec 12 18:50:42 2026 +0800
+Commit:     shushu <xiangshushu@hotmail.com>
+CommitDate: Sat Dec 12 18:50:42 2026 +0800
+
+    feat(resource): enforce Hive memory admission at new compute boundaries
+
+ comfyui-gateway/src/comfy-client.js                |  2 +-
+ comfyui-gateway/src/hive-execution-gate.js         | 12 ++-
+ comfyui-gateway/src/local-workflow-runtime.d.ts    |  2 +-
+ comfyui-gateway/test/hive-execution-gate.test.js   | 59 +++++++++++++-
+ .../src/models/fixtures/local-workflow-host.mts    |  6 ++
+ packages/server/src/models/local-workflows.test.ts | 25 ++++++
+ packages/server/src/models/local-workflows.ts      | 18 +++--
+ packages/server/src/models/real-local-workflows.ts | 14 ++--
+ .../server/src/models/strata-lifecycle.test.ts     | 20 +++++
+ packages/server/src/models/strata-lifecycle.ts     |  5 ++
+ packages/server/src/models/strata-real-io.test.ts  | 22 +++++-
+ packages/server/src/models/strata-real-io.ts       |  2 +
+ packages/server/src/models/tasks.ts                |  4 +-
+ packages/server/src/models/tela-lifecycle.test.ts  | 85 ++++++++++++++++++++
+ packages/server/src/models/tela-lifecycle.ts       | 90 ++++++++++++++++------
+ 15 files changed, 326 insertions(+), 40 deletions(-)

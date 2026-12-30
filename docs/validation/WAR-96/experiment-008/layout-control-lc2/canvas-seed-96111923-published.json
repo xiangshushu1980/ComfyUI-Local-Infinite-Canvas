@@ -1,0 +1,14 @@
+{
+  "status": "PASS_OFFICIAL_CANVAS_API",
+  "atUtc": "2026-11-19T12:20:29.583047+00:00",
+  "oldNodes": 75,
+  "newNodes": 78,
+  "addIds": [
+    "war96-008-lc2-p-96111923",
+    "war96-008-lc2-c-96111923",
+    "war96-008-lc2-d-96111923"
+  ],
+  "oldNodesPreserved": true,
+  "oldEdgesPreserved": true,
+  "browserPixelsVerified": false
+}

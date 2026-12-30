@@ -1,0 +1,174 @@
+{
+  "status": "FOUND",
+  "generation": 1,
+  "scope": [
+    "docs"
+  ],
+  "limit": 5,
+  "page": 0,
+  "offset": 0,
+  "total": 12,
+  "candidate_limit": 100,
+  "candidate_results_truncated": false,
+  "has_more": true,
+  "next_offset": 2,
+  "source_offset": 0,
+  "results": [
+    {
+      "doc_id": "fc8a8eb36d86e0b9",
+      "sha256": "fc8a8eb36d86e0b92519f5200bab0789ecf0116a57f2929e603d9495a52e40ac",
+      "sources": [
+        {
+          "source_id": "8a23e5afa00af16ef50497d5",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 7,
+          "line_approximate": true
+        },
+        {
+          "source_id": "7fda34047beeb0f0e455723c",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 7,
+          "line_approximate": true
+        },
+        {
+          "source_id": "08f23a0dc5b248df23581460",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 7,
+          "line_approximate": true
+        },
+        {
+          "source_id": "cdb58a50a9841813fda151ba",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 7,
+          "line_approximate": true
+        },
+        {
+          "source_id": "514be04cbd4749341605f9ba",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 7,
+          "line_approximate": true
+        },
+        {
+          "source_id": "f6d1db02ec010fbca537451b",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 7,
+          "line_approximate": true
+        },
+        {
+          "source_id": "67c45b16ae26d94a16441e49",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 7,
+          "line_approximate": true
+        },
+        {
+          "source_id": "1be9568985debad45fcc609c",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 7,
+          "line_approximate": true
+        },
+        {
+          "source_id": "7b95c6bad5820318fe081ce2",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "path": "docs/validation/WAR-117/README.md",
+          "line": 7,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 9,
+      "line": 7,
+      "line_approximate": true,
+      "snippet": "1: @@ -6,4 @@ (5 before, 104 after)\n2: - 本轮用户“你来决定吧. 继续.”，按上一轮明确的 A/B 两条增量实验推进；每组最多一次真实 POST，不重跑旧基线。Hive0 真实租约、ComfyUI History、原始证据全部保留。\n3: - 用户目标是判定新增 Picture 在**风格细节**或**指定设备外观**上的客观增益，而不是再证明 Prompt 文字能够大幅重绘。\n4: - A/B 不是完全严格单变量：新增图片时补充对应的 `<Subject 2>` 声明和 attribute_transfer/详细描述；保留 WAR-105 已冻的完整其",
+      "score": 0.9,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "227dda72dda2a452",
+      "sha256": "227dda72dda2a452f04732d8073b2c6d24569c85fa4a4fc7e46dd9688cff5960",
+      "sources": [
+        {
+          "source_id": "3ebd42b0c93e2fb5377b1649",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+          "line": 65,
+          "line_approximate": true
+        },
+        {
+          "source_id": "475903b102f9770e337305ec",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+          "line": 65,
+          "line_approximate": true
+        },
+        {
+          "source_id": "9a1dc759ac65e5390ebbcbdb",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+          "line": 65,
+          "line_approximate": true
+        },
+        {
+          "source_id": "f3760595436bfbad0975a552",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+          "line": 65,
+          "line_approximate": true
+        },
+        {
+          "source_id": "8074133661b68ac9a6cf64fc",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+          "line": 65,
+          "line_approximate": true
+        },
+        {
+          "source_id": "4f77e2a14763b47a187cd027",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+          "line": 65,
+          "line_approximate": true
+        },
+        {
+          "source_id": "5631b374711148112f8646d0",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+          "line": 65,
+          "line_approximate": true
+        },
+        {
+          "source_id": "54154c995e57977d91803ce2",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+          "line": 65,
+          "line_approximate": true
+        },
+        {
+          "source_id": "3f112cab92dde8803f510671",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "path": "docs/study/h3-picture-video-editing-reference-control-20261122.md",
+          "line": 65,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 9,
+      "line": 65,
+      "line_approximate": true,
+      "snippet": "1: @@ -64,4 @@ (63 before, 31 after)\n2: - A：保留原 `<Subject 1>`（视频源室内）和 `<Video 1>` 的定义；新增 `<Subject 2>` 为 `<Picture 1>` 中的侘寂视觉语言（材料、色彩、细节、家具风格），明确**不以图片构图、房间大小或摄影机作为新镜头参考**；在 summary 中标明 `[video editing + reference generation]`，在 retention_analysis 中为 Subject 2 写 `attribute_transfer` 或 `weak_referenc",
+      "score": 0.9,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    }
+  ],
+  "output_truncated": true,
+  "returned": 2
+}

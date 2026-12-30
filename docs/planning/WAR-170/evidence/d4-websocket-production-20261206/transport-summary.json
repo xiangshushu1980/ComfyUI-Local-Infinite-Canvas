@@ -1,0 +1,21 @@
+{
+  "full": {
+    "requests": 3,
+    "meanTxBytes": 54371.0,
+    "inputTokens": 30849,
+    "cachedTokens": 0
+  },
+  "delta": {
+    "requests": 5,
+    "meanTxBytes": 24332.0,
+    "inputTokens": 52258,
+    "cachedTokens": 51072
+  },
+  "all": {
+    "requests": 8,
+    "inputTokens": 83107,
+    "cachedTokens": 51072,
+    "fallbacks": 0
+  },
+  "deltaCoverage": 0.625
+}

@@ -1,0 +1,2714 @@
+[
+  {
+    "projectId": "war174-i5-d7",
+    "threadId": "c691589c-04df-4461-86d4-b408788ed08e",
+    "runId": "8b7bbd10-c22d-4d6a-ada2-ca1d13052991",
+    "groupId": "canvas-lab-siwc-preview-group",
+    "model": "gpt-6-luna",
+    "role": "script",
+    "taskId": "24ff968c-0a86-43ba-942c-3e2f2079b173",
+    "stageName": "T0",
+    "stageBinding": {
+      "planSha": "789a8e29e777f63b7bac4f7c2d9c7f66d4d1e174ee714a6600a8b00213627fb7",
+      "taskKey": "T0",
+      "requestSha": "ab7de863e9c9994fef64b92f52f58e2814cf1a2e495936d975ced89dd173604f",
+      "attemptOrdinal": 1
+    },
+    "deliveryTaskId": "24ff968c-0a86-43ba-942c-3e2f2079b173",
+    "skillSha": "407be99f75fc18ece5e61defd6da9c31a928465a85b7c2d0c121230fdb8da4b4",
+    "fingerprint": "649cd784cc929673186682656cb941754f1b67d9a694860507b0e1f875973c5c",
+    "reusedInputs": [],
+    "status": "completed",
+    "activity": "本轮已完成",
+    "startedAt": 1796576728303,
+    "baseConfigHash": "1dc2e2238dc755a6b9022c7eb5e851a39551f0633e33731651ed78bfc0c255a8",
+    "stageBudget": {
+      "maxSteps": 24,
+      "started": 3,
+      "completed": 3,
+      "batches": 1,
+      "knownInputTokens": 16475,
+      "knownOutputTokens": 199,
+      "unknownUsageSteps": 0
+    },
+    "diagnostics": {
+      "text": "T0 已完成：核对绑定目录中作者章 C1《玻璃房》的范围为 [0,245)，并确认目录段 C1.P1–C1.P4 连续覆盖该范围。目标是完整章 C1；后续待执行 T1-1，再进行 T2 与 T4。此阶段尚未发布正式 N。",
+      "tools": [
+        {
+          "id": "call_d4716f5f21614cfebd77611c278555e9",
+          "role": "tool",
+          "toolName": "stage_directory",
+          "text": "调用 stage_directory",
+          "toolInput": {
+            "chapterKey": "C1"
+          },
+          "status": "done",
+          "toolOutput": {
+            "key": "C1",
+            "kind": "author",
+            "title": "玻璃房",
+            "start": 0,
+            "end": 245,
+            "segments": [
+              {
+                "key": "C1.P1",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "key": "C1.P2",
+                "start": 8,
+                "end": 112
+              },
+              {
+                "key": "C1.P3",
+                "start": 112,
+                "end": 161
+              },
+              {
+                "key": "C1.P4",
+                "start": 161,
+                "end": 245
+              }
+            ]
+          }
+        },
+        {
+          "id": "call_fad30551a2d549a2813b81c9d19c7b59",
+          "role": "tool",
+          "toolName": "stage_submit",
+          "text": "调用 stage_submit",
+          "toolInput": {
+            "summary": "已核对绑定目录：作者章 C1《玻璃房》，全局 UTF-16 范围 [0,245)，目录段 C1.P1–C1.P4 连续覆盖该章范围。目标为完整章 C1；后续待执行 T1-1（C1），再进行 T2、T4。",
+            "finalize": true
+          },
+          "status": "done",
+          "toolOutput": {
+            "status": "finalized",
+            "sha256": "e5cbda0d24f584580eae8d1799a876d279239df242d21e83e3638488b30675c7",
+            "committed": false
+          }
+        }
+      ],
+      "finishReason": "stop"
+    },
+    "toolCalls": [],
+    "stageDraft": {
+      "candidate": {
+        "events": [],
+        "reveal": [],
+        "gaps": [],
+        "analysis": []
+      },
+      "summary": "已核对绑定目录：作者章 C1《玻璃房》，全局 UTF-16 范围 [0,245)，目录段 C1.P1–C1.P4 连续覆盖该章范围。目标为完整章 C1；后续待执行 T1-1（C1），再进行 T2、T4。"
+    },
+    "stageDraftSha": "63d45d7ceea8d8d4ca2eae7a5c3d679d53c47bdb5566cbb7f24af906955807b7",
+    "stageResult": {
+      "payload": {
+        "stage": "T0",
+        "summary": "已核对绑定目录：作者章 C1《玻璃房》，全局 UTF-16 范围 [0,245)，目录段 C1.P1–C1.P4 连续覆盖该章范围。目标为完整章 C1；后续待执行 T1-1（C1），再进行 T2、T4。",
+        "directorySha": "70acad1551224231d8d585bcfb976a3f99ddb0a506c1113ed5145cd9736021b4",
+        "targetKeys": [
+          "C1"
+        ]
+      },
+      "reads": [],
+      "sha256": "e5cbda0d24f584580eae8d1799a876d279239df242d21e83e3638488b30675c7"
+    },
+    "usage": {
+      "inputTokens": 16475,
+      "outputTokens": 199,
+      "totalTokens": 16674,
+      "cacheReadTokens": 5376,
+      "reasoningTokens": 0,
+      "contextTokens": 5720,
+      "steps": [
+        {
+          "inputTokens": 5356,
+          "outputTokens": 22,
+          "totalTokens": 5378,
+          "cacheReadTokens": 0,
+          "cacheReported": true,
+          "reasoningTokens": 0,
+          "toolsCalled": [
+            "stage_directory"
+          ],
+          "request": {
+            "toolsSha": "2c5b2dfb1ee5cfa8270296ed25e70e905d09b9f6d3cb18a677786feb6f92290d",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "13d773c20b41cdb3462926cf911b6c0a39844e3f0a7b4d4c99a97949d2c4c896",
+              "74adc4324731f95f9ec2908612e01b786da4930a2ad92db4d234c5f0cfbc94e3"
+            ]
+          }
+        },
+        {
+          "inputTokens": 5479,
+          "outputTokens": 97,
+          "totalTokens": 5576,
+          "cacheReadTokens": 0,
+          "cacheReported": true,
+          "reasoningTokens": 0,
+          "toolsCalled": [
+            "stage_submit"
+          ],
+          "request": {
+            "toolsSha": "2c5b2dfb1ee5cfa8270296ed25e70e905d09b9f6d3cb18a677786feb6f92290d",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "13d773c20b41cdb3462926cf911b6c0a39844e3f0a7b4d4c99a97949d2c4c896",
+              "74adc4324731f95f9ec2908612e01b786da4930a2ad92db4d234c5f0cfbc94e3",
+              "583e7ec99f70a28d367275c668dd8560a9daba18f83bbdb83bd3d7245d145af8",
+              "170a56be6ab398f190b16abd7103808d20e8f157921672d32008486ae9dbd69b"
+            ]
+          }
+        },
+        {
+          "inputTokens": 5640,
+          "outputTokens": 80,
+          "totalTokens": 5720,
+          "cacheReadTokens": 5376,
+          "cacheReported": true,
+          "reasoningTokens": 0,
+          "toolsCalled": [],
+          "request": {
+            "toolsSha": "2c5b2dfb1ee5cfa8270296ed25e70e905d09b9f6d3cb18a677786feb6f92290d",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "13d773c20b41cdb3462926cf911b6c0a39844e3f0a7b4d4c99a97949d2c4c896",
+              "74adc4324731f95f9ec2908612e01b786da4930a2ad92db4d234c5f0cfbc94e3",
+              "583e7ec99f70a28d367275c668dd8560a9daba18f83bbdb83bd3d7245d145af8",
+              "170a56be6ab398f190b16abd7103808d20e8f157921672d32008486ae9dbd69b",
+              "1192fd427435e164ada9fdf90602789c44ac0fed4a69f762ac98b61f8ee9b166",
+              "2714b62230d2a7cc2d80f03c42906dac0e629a5ddf917977ac0b015fa8f96ad1"
+            ]
+          }
+        }
+      ]
+    },
+    "finishedAt": 1796576736432,
+    "loadedSkillSha": "407be99f75fc18ece5e61defd6da9c31a928465a85b7c2d0c121230fdb8da4b4"
+  },
+  {
+    "projectId": "war174-i5-d7",
+    "threadId": "c691589c-04df-4461-86d4-b408788ed08e",
+    "runId": "c0fc5027-c3ce-4ebe-a852-7b5be944d4e3",
+    "groupId": "canvas-lab-siwc-preview-group",
+    "model": "gpt-6-luna",
+    "expectedRunId": "8b7bbd10-c22d-4d6a-ada2-ca1d13052991",
+    "role": "script",
+    "taskId": "71f40671-2263-45c6-9da0-fbf2d97bfa32",
+    "stageName": "T1",
+    "stageBinding": {
+      "planSha": "789a8e29e777f63b7bac4f7c2d9c7f66d4d1e174ee714a6600a8b00213627fb7",
+      "taskKey": "T1-1",
+      "requestSha": "acd7ace391af921d02b43c13e39f98ecf74d913f8e42668912fbba9d3c091e5d",
+      "attemptOrdinal": 1
+    },
+    "deliveryTaskId": "71f40671-2263-45c6-9da0-fbf2d97bfa32",
+    "skillSha": "7d62dd3484ef65aa863cc781f00d3ff64c3979b0bd2f57bfd9c40a6306b4aa7b",
+    "fingerprint": "656c6ba431a037eabc253ff902380b4e1a49f7ccf0adf94f81c4679b6de1d301",
+    "reusedInputs": [],
+    "status": "running",
+    "activity": "正在执行专业分析",
+    "startedAt": 1796576736896,
+    "baseConfigHash": "b5377863aac9a05b3c5f38568ba1259a8eb8207955f7bf28ba82f43d2c2408eb",
+    "stageBudget": {
+      "maxSteps": 24,
+      "started": 7,
+      "completed": 6,
+      "batches": 0,
+      "knownInputTokens": 83807,
+      "knownOutputTokens": 11264,
+      "unknownUsageSteps": 0
+    },
+    "previousBaseConfigHash": "1dc2e2238dc755a6b9022c7eb5e851a39551f0633e33731651ed78bfc0c255a8",
+    "diagnostics": {
+      "text": "",
+      "tools": [
+        {
+          "id": "call_9c78c239a30348cdbb17b015ae6501ef",
+          "role": "tool",
+          "toolName": "stage_directory",
+          "text": "调用 stage_directory",
+          "toolInput": {
+            "chapterKey": "C1"
+          },
+          "status": "done",
+          "toolOutput": {
+            "key": "C1",
+            "kind": "author",
+            "title": "玻璃房",
+            "start": 0,
+            "end": 245,
+            "segments": [
+              {
+                "key": "C1.P1",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "key": "C1.P2",
+                "start": 8,
+                "end": 112
+              },
+              {
+                "key": "C1.P3",
+                "start": 112,
+                "end": 161
+              },
+              {
+                "key": "C1.P4",
+                "start": 161,
+                "end": 245
+              }
+            ]
+          }
+        },
+        {
+          "id": "call_77dde78dbf1d4fef80f6b6f5028efefc",
+          "role": "tool",
+          "toolName": "stage_read_range",
+          "text": "调用 stage_read_range",
+          "toolInput": {
+            "chapterKey": "C1",
+            "start": 0,
+            "end": 245
+          },
+          "status": "done",
+          "toolOutput": {
+            "sourceRef": "S@1",
+            "sourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+            "chapterKey": "C1",
+            "start": 0,
+            "end": 245,
+            "sha256": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+            "text": "第一章　玻璃房\n十一月的最后一个星期五，下午四点，修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。表盖里面夹着一张没有日期的车票。他说：“昨晚有人把它塞进门缝，那人穿蓝色雨衣。”江澄没看见那个人，只看见票根上有半枚红印。\n七年前的冬天，江澄曾在旧车站见过父亲的怀表。她记得指针也是三点十七分，却不能确定眼前的是同一只。\n傍晚，车站广播通知末班车取消。江澄把表收进口袋，正准备离开时，电话响了。陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。江澄望向站台尽头，玻璃房里黑着。\n",
+            "lines": [
+              {
+                "line": 1,
+                "quote": "第一章　玻璃房"
+              },
+              {
+                "line": 2,
+                "quote": "十一月的最后一个星期五，下午四点，修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。表盖里面夹着一张没有日期的车票。他说：“昨晚有人把它塞进门缝，那人穿蓝色雨衣。”江澄没看见那个人，只看见票根上有半枚红印。"
+              },
+              {
+                "line": 3,
+                "quote": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。她记得指针也是三点十七分，却不能确定眼前的是同一只。"
+              },
+              {
+                "line": 4,
+                "quote": "傍晚，车站广播通知末班车取消。江澄把表收进口袋，正准备离开时，电话响了。陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。江澄望向站台尽头，玻璃房里黑着。"
+              },
+              {
+                "line": 5,
+                "quote": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "call_8c78d15f9a4440d29a0b64d0e5bed12c",
+          "role": "tool",
+          "toolName": "stage_submit",
+          "text": "工具调用失败：stage_submit",
+          "toolInput": {
+            "candidate": {
+              "chapters": [
+                {
+                  "ref": "C1",
+                  "title": "玻璃房",
+                  "function": "以停在三点十七分的怀表、无日期车票及来源不明的雨衣来客建立悬念；江澄的旧记忆与陌生来电将怀表同父亲、车站及玻璃房警告关联，但同一性与警告条件尚未解明。",
+                  "scenes": [
+                    "S1",
+                    "S2",
+                    "S3"
+                  ]
+                }
+              ],
+              "scenes": [
+                {
+                  "ref": "S1",
+                  "chapter": "C1",
+                  "title": "江宁交表并说明来客",
+                  "location": "江宁与江澄所在处；具体地点未明",
+                  "storyTime": "十一月最后一个星期五下午四点；所述塞票发生于前一晚",
+                  "narrativeMode": "present",
+                  "goal": "江宁将怀表交给江澄；江澄观察其物件信息。",
+                  "conflict": "来客身份及怀表、车票的来历不明；江澄未目击所述来客。",
+                  "turn": "江宁报告昨晚有人塞入怀表，江澄只直接看见票根红印。",
+                  "inState": "怀表由江宁持有；其来源未经江澄目击确认。",
+                  "outState": "江宁已将表交给江澄；表内夹无日期车票，票根有半枚红印。",
+                  "continuity": "叙述未明确交表地点；江宁关于来客的说法是报告，不等于叙述确认来客身份或行为。",
+                  "evidence": [
+                    {
+                      "quote": "十一月的最后一个星期五，下午四点，修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。表盖里面夹着一张没有日期的车票。他说：“昨晚有人把它塞进门缝，那人穿蓝色雨衣。”江澄没看见那个人，只看见票根上有半枚红印。",
+                      "line": 2
+                    }
+                  ],
+                  "details": {
+                    "mentions": [
+                      {
+                        "key": "JiangNing",
+                        "surface": "江宁",
+                        "category": "person",
+                        "role": "修表匠、江澄的哥哥",
+                        "evidence": [
+                          {
+                            "quote": "修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。",
+                            "line": 2
+                          }
+                        ]
+                      },
+                      {
+                        "key": "JiangCheng",
+                        "surface": "江澄",
+                        "category": "person",
+                        "role": "接收怀表者、江宁的妹妹",
+                        "evidence": [
+                          {
+                            "quote": "修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。",
+                            "line": 2
+                          }
+                        ]
+                      },
+                      {
+                        "key": "watch",
+                        "surface": "怀表",
+                        "category": "object",
+                        "role": "被交付物；停在三点十七分",
+                        "evidence": [
+                          {
+                            "quote": "一只停在三点十七分的怀表交给妹妹江澄。",
+                            "line": 2
+                          }
+                        ]
+                      },
+                      {
+                        "key": "ticket",
+                        "surface": "车票",
+                        "category": "object",
+                        "role": "夹在表盖内，无日期",
+                        "evidence": [
+                          {
+                            "quote": "表盖里面夹着一张没有日期的车票。",
+                            "line": 2
+                          }
+                        ]
+                      },
+                      {
+                        "key": "redMark",
+                        "surface": "半枚红印",
+                        "category": "object",
+                        "role": "江澄直接看见的票根印记",
+                        "evidence": [
+                          {
+                            "quote": "只看见票根上有半枚红印。",
+                            "line": 2
+                          }
+                        ]
+                      },
+                      {
+                        "key": "visitor",
+                        "surface": "有人",
+                        "category": "person",
+                        "role": "江宁所报告的塞票者，身份未明",
+                        "evidence": [
+                          {
+                            "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣。",
+                            "line": 2
+                          }
+                        ]
+                      }
+                    ],
+                    "perspectives": [
+                      {
+                        "key": "JiangCheng",
+                        "focalizer": {
+                          "object": "S1",
+                          "key": "JiangCheng"
+                        },
+                        "access": "江澄直接看见怀表、票及半枚红印；她没看见江宁所说的来客。",
+                        "evidence": [
+                          {
+                            "quote": "江澄没看见那个人，只看见票根上有半枚红印。",
+                            "line": 2
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "ref": "S2",
+                  "chapter": "C1",
+                  "title": "江澄回忆旧车站怀表",
+                  "location": "旧车站（回忆）；与当前场景地点关系未明",
+                  "storyTime": "七年前的冬天",
+                  "narrativeMode": "memory",
+                  "goal": "回忆旧车站见过的父亲的怀表。",
+                  "conflict": "记忆中的怀表与眼前怀表是否同一只，江澄不能确定。",
+                  "turn": "三点十七分的相同指针时间引出相似性，但同一性仍存疑。",
+                  "inState": "江澄持有当前怀表。",
+                  "outState": "她回忆起父亲的怀表，未能确认两表同一。",
+                  "continuity": "这是江澄的记忆及不确定判断；不能据相同时间认定物件相同。",
+                  "evidence": [
+                    {
+                      "quote": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。她记得指针也是三点十七分，却不能确定眼前的是同一只。",
+                      "line": 3
+                    }
+                  ],
+                  "details": {
+                    "mentions": [
+                      {
+                        "key": "father",
+                        "surface": "父亲",
+                        "category": "person",
+                        "role": "记忆中怀表的所属者",
+                        "evidence": [
+                          {
+                            "quote": "江澄曾在旧车站见过父亲的怀表。",
+                            "line": 3
+                          }
+                        ]
+                      },
+                      {
+                        "key": "oldWatch",
+                        "surface": "父亲的怀表",
+                        "category": "object",
+                        "role": "江澄记忆中见过的表；与当前表是否同一未定",
+                        "evidence": [
+                          {
+                            "quote": "江澄曾在旧车站见过父亲的怀表。",
+                            "line": 3
+                          }
+                        ]
+                      }
+                    ],
+                    "perspectives": [
+                      {
+                        "key": "JiangCheng",
+                        "focalizer": {
+                          "object": "S2",
+                          "key": "JiangCheng"
+                        },
+                        "access": "记忆到七年前在旧车站见过父亲的怀表，并记得指针时间；明确不能确定与眼前表同一。",
+                        "evidence": [
+                          {
+                            "quote": "她记得指针也是三点十七分，却不能确定眼前的是同一只。",
+                            "line": 3
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "ref": "S3",
+                  "chapter": "C1",
+                  "title": "末班车取消与陌生来电警告",
+                  "location": "车站及站台尽头玻璃房",
+                  "storyTime": "傍晚；相对于下午四点的确切间隔未说明",
+                  "narrativeMode": "present",
+                  "goal": "江澄收起怀表并准备离开车站。",
+                  "conflict": "陌生女人提出有条件的警告，玻璃房当时黑着；其身份及警告依据未知。",
+                  "turn": "电话警告把玻璃房亮灯与不得将表交给站长相连；江澄观察到玻璃房未亮。",
+                  "inState": "江澄持有怀表，准备离开；末班车已被广播通知取消。",
+                  "outState": "江澄仍持表；玻璃房黑着。是否离开、是否遇见站长均未叙明。",
+                  "continuity": "女人的话是条件性警告，不证明玻璃房之后会亮灯，也不证明江澄将表交给站长；电话来电者未留名。",
+                  "evidence": [
+                    {
+                      "quote": "傍晚，车站广播通知末班车取消。江澄把表收进口袋，正准备离开时，电话响了。陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。江澄望向站台尽头，玻璃房里黑着。",
+                      "line": 4
+                    }
+                  ],
+                  "details": {
+                    "mentions": [
+                      {
+                        "key": "station",
+                        "surface": "车站",
+                        "category": "place",
+                        "role": "广播通知末班车取消之处",
+                        "evidence": [
+                          {
+                            "quote": "傍晚，车站广播通知末班车取消。",
+                            "line": 4
+                          }
+                        ]
+                      },
+                      {
+                        "key": "stationMaster",
+                        "surface": "站长",
+                        "category": "person",
+                        "role": "陌生女人警告中提及的交表对象",
+                        "evidence": [
+                          {
+                            "quote": "别把表交给站长。",
+                            "line": 4
+                          }
+                        ]
+                      },
+                      {
+                        "key": "caller",
+                        "surface": "陌生女人",
+                        "category": "person",
+                        "role": "电话中发出条件性警告者，未留名",
+                        "evidence": [
+                          {
+                            "quote": "陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。",
+                            "line": 4
+                          }
+                        ]
+                      },
+                      {
+                        "key": "glassRoom",
+                        "surface": "玻璃房",
+                        "category": "place",
+                        "role": "站台尽头，当时黑着",
+                        "evidence": [
+                          {
+                            "quote": "江澄望向站台尽头，玻璃房里黑着。",
+                            "line": 4
+                          }
+                        ]
+                      }
+                    ],
+                    "perspectives": [
+                      {
+                        "key": "JiangCheng",
+                        "focalizer": {
+                          "object": "S3",
+                          "key": "JiangCheng"
+                        },
+                        "access": "江澄听到广播和电话中的话，并望见玻璃房黑着；叙述未给出陌生女人身份或其信息来源。",
+                        "evidence": [
+                          {
+                            "quote": "江澄望向站台尽头，玻璃房里黑着。",
+                            "line": 4
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "events": [
+                {
+                  "ref": "E1",
+                  "kind": "fact",
+                  "text": "在十一月最后一个星期五下午四点，江宁将停在三点十七分的怀表交给江澄；表盖内夹有无日期车票。",
+                  "scene": "S1",
+                  "causes": [],
+                  "evidence": [
+                    {
+                      "quote": "十一月的最后一个星期五，下午四点，修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。表盖里面夹着一张没有日期的车票。",
+                      "line": 2
+                    }
+                  ],
+                  "details": {
+                    "eventKind": "action",
+                    "status": "occurred",
+                    "participants": [
+                      {
+                        "mention": {
+                          "object": "S1",
+                          "key": "JiangNing"
+                        },
+                        "role": "交付者"
+                      },
+                      {
+                        "mention": {
+                          "object": "S1",
+                          "key": "JiangCheng"
+                        },
+                        "role": "接收者"
+                      },
+                      {
+                        "mention": {
+                          "object": "S1",
+                          "key": "watch"
+                        },
+                        "role": "交付物"
+                      }
+                    ],
+                    "claims": [
+                      {
+                        "key": "transfer",
+                        "proposition": "江宁将怀表交给江澄。",
+                        "attribution": "叙述",
+                        "mode": "assertion",
+                        "polarity": "affirm",
+                        "truthStatus": "text-supported",
+                        "evidence": [
+                          {
+                            "quote": "修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。",
+                            "line": 2
+                          }
+                        ]
+                      }
+                    ],
+                    "storyTimes": [
+                      {
+                        "key": "presentTime",
+                        "expression": "十一月的最后一个星期五，下午四点",
+                        "status": "known",
+                        "evidence": [
+                          {
+                            "quote": "十一月的最后一个星期五，下午四点",
+                            "line": 2
+                          }
+                        ]
+                      }
+                    ],
+                    "links": []
+                  }
+                },
+                {
+                  "ref": "E2",
+                  "kind": "fact",
+                  "text": "江宁告诉江澄：昨晚有人把怀表塞进门缝，来人穿蓝色雨衣；江澄没有看见该人。报告内容未由叙述独立证实。",
+                  "scene": "S1",
+                  "causes": [],
+                  "evidence": [
+                    {
+                      "quote": "他说：“昨晚有人把它塞进门缝，那人穿蓝色雨衣。”江澄没看见那个人",
+                      "line": 2
+                    }
+                  ],
+                  "details": {
+                    "eventKind": "speech",
+                    "status": "occurred",
+                    "participants": [
+                      {
+                        "mention": {
+                          "object": "S1",
+                          "key": "JiangNing"
+                        },
+                        "role": "报告者"
+                      },
+                      {
+                        "mention": {
+                          "object": "S1",
+                          "key": "JiangCheng"
+                        },
+                        "role": "听者"
+                      }
+                    ],
+                    "claims": [
+                      {
+                        "key": "reportedInsertion",
+                        "proposition": "有人昨晚将怀表塞进门缝。",
+                        "attribution": "江宁",
+                        "mode": "report",
+                        "polarity": "affirm",
+                        "truthStatus": "asserted",
+                        "contentTime": "昨晚",
+                        "evidence": [
+                          {
+                            "quote": "昨晚有人把它塞进门缝",
+                            "line": 2
+                          }
+                        ]
+                      },
+                      {
+                        "key": "reportedClothing",
+                        "proposition": "江宁所说的人穿蓝色雨衣。",
+                        "attribution": "江宁",
+                        "mode": "report",
+                        "polarity": "affirm",
+                        "truthStatus": "asserted",
+                        "evidence": [
+                          {
+                            "quote": "那人穿蓝色雨衣",
+                            "line": 2
+                          }
+                        ]
+                      },
+                      {
+                        "key": "notWitnessed",
+                        "proposition": "江澄没有看见所述来客。",
+                        "attribution": "叙述",
+                        "mode": "assertion",
+                        "polarity": "affirm",
+                        "truthStatus": "text-supported",
+                        "evidence": [
+                          {
+                            "quote": "江澄没看见那个人",
+                            "line": 2
+                          }
+                        ]
+                      }
+                    ],
+                    "storyTimes": [
+                      {
+                        "key": "reportedTime",
+                        "expression": "昨晚",
+                        "status": "relative",
+                        "evidence": [
+                          {
+                            "quote": "昨晚有人把它塞进门缝",
+                            "line": 2
+                          }
+                        ]
+                      }
+                    ],
+                    "links": []
+                  }
+                },
+                {
+                  "ref": "E3",
+                  "kind": "fact",
+                  "text": "江澄记起七年前冬天在旧车站见过父亲的怀表，记得其指针也是三点十七分，但不能确定与当前怀表为同一只。",
+                  "scene": "S2",
+                  "causes": [],
+                  "evidence": [
+                    {
+                      "quote": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。她记得指针也是三点十七分，却不能确定眼前的是同一只。",
+                      "line": 3
+                    }
+                  ],
+                  "details": {
+                    "eventKind": "perception",
+                    "status": "occurred",
+                    "participants": [
+                      {
+                        "mention": {
+                          "object": "S2",
+                          "key": "JiangCheng"
+                        },
+                        "role": "回忆者"
+                      },
+                      {
+                        "mention": {
+                          "object": "S2",
+                          "key": "oldWatch"
+                        },
+                        "role": "记忆对象"
+                      }
+                    ],
+                    "claims": [
+                      {
+                        "key": "sameWatch",
+                        "proposition": "记忆中的父亲怀表与当前怀表是同一只。",
+                        "attribution": "江澄",
+                        "mode": "memory",
+                        "polarity": "unknown",
+                        "truthStatus": "unresolved",
+                        "evidence": [
+                          {
+                            "quote": "却不能确定眼前的是同一只。",
+                            "line": 3
+                          }
+                        ]
+                      }
+                    ],
+                    "storyTimes": [
+                      {
+                        "key": "memoryTime",
+                        "expression": "七年前的冬天",
+                        "status": "range",
+                        "evidence": [
+                          {
+                            "quote": "七年前的冬天",
+                            "line": 3
+                          }
+                        ]
+                      }
+                    ],
+                    "links": []
+                  }
+                },
+                {
+                  "ref": "E4",
+                  "kind": "fact",
+                  "text": "傍晚车站广播通知末班车取消；江澄把怀表收进口袋并正准备离开。",
+                  "scene": "S3",
+                  "causes": [],
+                  "evidence": [
+                    {
+                      "quote": "傍晚，车站广播通知末班车取消。江澄把表收进口袋，正准备离开时",
+                      "line": 4
+                    }
+                  ],
+                  "details": {
+                    "eventKind": "action",
+                    "status": "occurred",
+                    "participants": [
+                      {
+                        "mention": {
+                          "object": "S3",
+                          "key": "station"
+                        },
+                        "role": "广播所在地点"
+                      },
+                      {
+                        "mention": {
+                          "object": "S1",
+                          "key": "JiangCheng"
+                        },
+                        "role": "收表并准备离开者"
+                      },
+                      {
+                        "mention": {
+                          "object": "S1",
+                          "key": "watch"
+                        },
+                        "role": "收进口袋的物件"
+                      }
+                    ],
+                    "claims": [
+                      {
+                        "key": "lastTrain",
+                        "proposition": "车站广播通知末班车取消。",
+                        "attribution": "车站广播",
+                        "mode": "report",
+                        "polarity": "affirm",
+                        "truthStatus": "text-supported",
+                        "evidence": [
+                          {
+                            "quote": "车站广播通知末班车取消。",
+                            "line": 4
+                          }
+                        ]
+                      },
+                      {
+                        "key": "departurePlan",
+                        "proposition": "江澄正准备离开。",
+                        "attribution": "叙述",
+                        "mode": "assertion",
+                        "polarity": "affirm",
+                        "truthStatus": "text-supported",
+                        "evidence": [
+                          {
+                            "quote": "正准备离开时",
+                            "line": 4
+                          }
+                        ]
+                      }
+                    ],
+                    "storyTimes": [
+                      {
+                        "key": "evening",
+                        "expression": "傍晚",
+                        "status": "known",
+                        "evidence": [
+                          {
+                            "quote": "傍晚",
+                            "line": 4
+                          }
+                        ]
+                      }
+                    ],
+                    "links": []
+                  }
+                },
+                {
+                  "ref": "E5",
+                  "kind": "fact",
+                  "text": "江澄准备离开时电话响起；陌生女人条件性地警告若玻璃房亮灯，不要把表交给站长；她未留下名字。",
+                  "scene": "S3",
+                  "causes": [],
+                  "evidence": [
+                    {
+                      "quote": "电话响了。陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。",
+                      "line": 4
+                    }
+                  ],
+                  "details": {
+                    "eventKind": "speech",
+                    "status": "occurred",
+                    "participants": [
+                      {
+                        "mention": {
+                          "object": "S3",
+                          "key": "JiangCheng"
+                        },
+                        "role": "接听者"
+                      },
+                      {
+                        "mention": {
+                          "object": "S3",
+                          "key": "caller"
+                        },
+                        "role": "发话者"
+                      },
+                      {
+                        "mention": {
+                          "object": "S1",
+                          "key": "watch"
+                        },
+                        "role": "警告涉及的物件"
+                      },
+                      {
+                        "mention": {
+                          "object": "S3",
+                          "key": "stationMaster"
+                        },
+                        "role": "警告涉及的对象"
+                      }
+                    ],
+                    "claims": [
+                      {
+                        "key": "warning",
+                        "proposition": "若玻璃房亮灯，江澄不要把表交给站长。",
+                        "attribution": "陌生女人",
+                        "mode": "condition",
+                        "polarity": "affirm",
+                        "truthStatus": "asserted",
+                        "evidence": [
+                          {
+                            "quote": "如果玻璃房亮灯，别把表交给站长。",
+                            "line": 4
+                          }
+                        ]
+                      },
+                      {
+                        "key": "unnamed",
+                        "proposition": "电话中的女人没有留下名字。",
+                        "attribution": "叙述",
+                        "mode": "assertion",
+                        "polarity": "affirm",
+                        "truthStatus": "text-supported",
+                        "evidence": [
+                          {
+                            "quote": "她没留下名字。",
+                            "line": 4
+                          }
+                        ]
+                      }
+                    ],
+                    "storyTimes": [
+                      {
+                        "key": "callTime",
+                        "expression": "江澄正准备离开时",
+                        "status": "relative",
+                        "evidence": [
+                          {
+                            "quote": "正准备离开时，电话响了。",
+                            "line": 4
+                          }
+                        ]
+                      }
+                    ],
+                    "links": []
+                  }
+                },
+                {
+                  "ref": "E6",
+                  "kind": "fact",
+                  "text": "江澄望向站台尽头，玻璃房里黑着。",
+                  "scene": "S3",
+                  "causes": [],
+                  "evidence": [
+                    {
+                      "quote": "江澄望向站台尽头，玻璃房里黑着。",
+                      "line": 4
+                    }
+                  ],
+                  "details": {
+                    "eventKind": "perception",
+                    "status": "occurred",
+                    "participants": [
+                      {
+                        "mention": {
+                          "object": "S1",
+                          "key": "JiangCheng"
+                        },
+                        "role": "观察者"
+                      },
+                      {
+                        "mention": {
+                          "object": "S3",
+                          "key": "glassRoom"
+                        },
+                        "role": "被观察地点"
+                      }
+                    ],
+                    "claims": [
+                      {
+                        "key": "dark",
+                        "proposition": "江澄观察时玻璃房里黑着。",
+                        "attribution": "叙述",
+                        "mode": "observation",
+                        "polarity": "affirm",
+                        "truthStatus": "text-supported",
+                        "evidence": [
+                          {
+                            "quote": "玻璃房里黑着。",
+                            "line": 4
+                          }
+                        ]
+                      }
+                    ],
+                    "storyTimes": [
+                      {
+                        "key": "observationTime",
+                        "expression": "电话警告后，具体间隔未明",
+                        "status": "relative",
+                        "evidence": [
+                          {
+                            "quote": "江澄望向站台尽头，玻璃房里黑着。",
+                            "line": 4
+                          }
+                        ]
+                      }
+                    ],
+                    "links": [
+                      {
+                        "key": "afterWarning",
+                        "target": {
+                          "object": "S3",
+                          "key": "E5"
+                        },
+                        "type": "before",
+                        "basis": "explicit",
+                        "evidence": [
+                          {
+                            "quote": "陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。江澄望向站台尽头，玻璃房里黑着。",
+                            "line": 4
+                          }
+                        ]
+                      },
+                      {
+                        "key": "sameWatchUnresolved",
+                        "target": {
+                          "object": "S2",
+                          "key": "E3"
+                        },
+                        "type": "related",
+                        "basis": "explicit",
+                        "qualifier": "当前怀表与记忆中的父亲怀表是否同一仍未确定",
+                        "evidence": [
+                          {
+                            "quote": "却不能确定眼前的是同一只。",
+                            "line": 3
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "reveal": [
+                {
+                  "ref": "R1",
+                  "kind": "fact",
+                  "text": "江宁报告怀表前一晚由穿蓝色雨衣的人塞入门缝；江澄未目击来客，来源尚未经独立证实。",
+                  "scene": "S1",
+                  "evidence": [
+                    {
+                      "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣。江澄没看见那个人",
+                      "line": 2
+                    }
+                  ],
+                  "details": {
+                    "information": [
+                      {
+                        "object": "S1",
+                        "key": "visitor"
+                      }
+                    ],
+                    "origin": {
+                      "object": "S1",
+                      "key": "JiangNing"
+                    },
+                    "recipients": [
+                      {
+                        "object": "S1",
+                        "key": "JiangCheng"
+                      }
+                    ],
+                    "mode": "new"
+                  }
+                },
+                {
+                  "ref": "R2",
+                  "kind": "fact",
+                  "text": "江澄回忆父亲的怀表指针也停在三点十七分，同时明确保留与当前怀表同一性的不确定。",
+                  "scene": "S2",
+                  "evidence": [
+                    {
+                      "quote": "她记得指针也是三点十七分，却不能确定眼前的是同一只。",
+                      "line": 3
+                    }
+                  ],
+                  "details": {
+                    "information": [
+                      {
+                        "object": "S2",
+                        "key": "oldWatch"
+                      }
+                    ],
+                    "origin": {
+                      "object": "S2",
+                      "key": "JiangCheng"
+                    },
+                    "recipients": [
+                      {
+                        "object": "S2",
+                        "key": "JiangCheng"
+                      }
+                    ],
+                    "mode": "new"
+                  }
+                },
+                {
+                  "ref": "R3",
+                  "kind": "fact",
+                  "text": "陌生女人通过电话给出玻璃房亮灯时不得把表交给站长的条件警告；江澄随后看到玻璃房黑着。",
+                  "scene": "S3",
+                  "evidence": [
+                    {
+                      "quote": "如果玻璃房亮灯，别把表交给站长。",
+                      "line": 4
+                    },
+                    {
+                      "quote": "玻璃房里黑着。",
+                      "line": 4
+                    }
+                  ],
+                  "details": {
+                    "information": [
+                      {
+                        "object": "S3",
+                        "key": "caller"
+                      },
+                      {
+                        "object": "S3",
+                        "key": "glassRoom"
+                      }
+                    ],
+                    "origin": {
+                      "object": "S3",
+                      "key": "caller"
+                    },
+                    "recipients": [
+                      {
+                        "object": "S1",
+                        "key": "JiangCheng"
+                      }
+                    ],
+                    "mode": "new"
+                  }
+                }
+              ],
+              "gaps": [
+                {
+                  "ref": "G1",
+                  "kind": "unknown",
+                  "text": "江宁所述来客身份、塞入怀表的行为及怀表实际来源未获独立证实。",
+                  "evidence": [
+                    {
+                      "quote": "他说：“昨晚有人把它塞进门缝，那人穿蓝色雨衣。”江澄没看见那个人",
+                      "line": 2
+                    }
+                  ],
+                  "details": {
+                    "type": "unknown",
+                    "scope": [
+                      {
+                        "object": "S1",
+                        "key": "visitor"
+                      },
+                      {
+                        "object": "S1",
+                        "key": "watch"
+                      }
+                    ],
+                    "impact": [
+                      "N",
+                      "W"
+                    ],
+                    "blocking": false,
+                    "status": "open"
+                  }
+                },
+                {
+                  "ref": "G2",
+                  "kind": "ambiguity",
+                  "text": "当前怀表是否为江澄七年前在旧车站见过的父亲怀表，文本明确未能确定。",
+                  "evidence": [
+                    {
+                      "quote": "却不能确定眼前的是同一只。",
+                      "line": 3
+                    }
+                  ],
+                  "details": {
+                    "type": "ambiguity",
+                    "scope": [
+                      {
+                        "object": "S1",
+                        "key": "watch"
+                      },
+                      {
+                        "object": "S2",
+                        "key": "oldWatch"
+                      }
+                    ],
+                    "impact": [
+                      "N",
+                      "W"
+                    ],
+                    "blocking": false,
+                    "status": "open"
+                  }
+                },
+                {
+                  "ref": "G3",
+                  "kind": "unknown",
+                  "text": "陌生来电者身份及其警告依据未说明；警告所设玻璃房亮灯条件在当前观察时并未满足，后续是否亮灯未知。",
+                  "evidence": [
+                    {
+                      "quote": "陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。江澄望向站台尽头，玻璃房里黑着。",
+                      "line": 4
+                    }
+                  ],
+                  "details": {
+                    "type": "unknown",
+                    "scope": [
+                      {
+                        "object": "S3",
+                        "key": "caller"
+                      },
+                      {
+                        "object": "S3",
+                        "key": "glassRoom"
+                      },
+                      {
+                        "object": "S3",
+                        "key": "stationMaster"
+                      }
+                    ],
+                    "impact": [
+                      "N",
+                      "W",
+                      "D"
+                    ],
+                    "blocking": false,
+                    "status": "open"
+                  }
+                }
+              ]
+            },
+            "dispositions": [
+              {
+                "start": 0,
+                "end": 8,
+                "status": "context"
+              },
+              {
+                "start": 8,
+                "end": 112,
+                "status": "analyzed"
+              },
+              {
+                "start": 112,
+                "end": 161,
+                "status": "analyzed"
+              },
+              {
+                "start": 161,
+                "end": 244,
+                "status": "analyzed"
+              },
+              {
+                "start": 244,
+                "end": 245,
+                "status": "whitespace"
+              }
+            ],
+            "summary": "完成 C1《玻璃房》全章局部分析：划分交表与报告、七年前回忆、车站来电三个场景；记录主要行动、报告与条件话语、时间锚、视角边界、揭示及来源/身份/同一性缺口。范围覆盖按实际读取段回执提交；未将江宁报告内容或来电警告推定为客观已证事实。",
+            "finalize": true
+          },
+          "status": "failed",
+          "toolOutput": {
+            "error": "TOOL_ERROR"
+          }
+        },
+        {
+          "id": "call_39721b5c17364c109312dbbe1623f5dc",
+          "role": "tool",
+          "toolName": "stage_submit",
+          "text": "调用 stage_submit",
+          "toolInput": {
+            "candidate": {
+              "chapters": [
+                {
+                  "ref": "C1",
+                  "title": "玻璃房",
+                  "function": "以怀表、无日期车票及陌生来电建立悬念；江澄的旧记忆将怀表与父亲关联，但同一性及警告含义未解。",
+                  "scenes": [
+                    "S1",
+                    "S2",
+                    "S3"
+                  ]
+                }
+              ],
+              "scenes": [
+                {
+                  "ref": "S1",
+                  "chapter": "C1",
+                  "title": "江宁交表",
+                  "location": "具体地点未明",
+                  "storyTime": "十一月最后一个星期五下午四点；报告所述前一晚",
+                  "narrativeMode": "present",
+                  "goal": "江宁交付怀表并说明来历。",
+                  "conflict": "来客身份及来源未明。",
+                  "turn": "江宁报告来客，江澄只直接看到票根红印。",
+                  "inState": "江宁持有怀表。",
+                  "outState": "江澄接过怀表及其内车票。",
+                  "continuity": "来客行为仅为江宁报告，未独立证实。",
+                  "evidence": [
+                    {
+                      "quote": "十一月的最后一个星期五，下午四点，修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。表盖里面夹着一张没有日期的车票。他说：“昨晚有人把它塞进门缝，那人穿蓝色雨衣。”江澄没看见那个人，只看见票根上有半枚红印。",
+                      "line": 2
+                    }
+                  ],
+                  "details": {
+                    "mentions": [
+                      {
+                        "key": "JiangNing",
+                        "evidence": [
+                          {
+                            "quote": "修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。",
+                            "line": 2
+                          }
+                        ],
+                        "surface": "江宁",
+                        "category": "person",
+                        "role": "修表匠、交表者"
+                      },
+                      {
+                        "key": "JiangCheng",
+                        "evidence": [
+                          {
+                            "quote": "交给妹妹江澄",
+                            "line": 2
+                          }
+                        ],
+                        "surface": "江澄",
+                        "category": "person",
+                        "role": "收表者"
+                      },
+                      {
+                        "key": "watch",
+                        "evidence": [
+                          {
+                            "quote": "一只停在三点十七分的怀表",
+                            "line": 2
+                          }
+                        ],
+                        "surface": "怀表",
+                        "category": "object",
+                        "role": "交付物"
+                      },
+                      {
+                        "key": "visitor",
+                        "evidence": [
+                          {
+                            "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣。",
+                            "line": 2
+                          }
+                        ],
+                        "surface": "有人",
+                        "category": "person",
+                        "role": "江宁报告的来客"
+                      }
+                    ],
+                    "perspectives": [
+                      {
+                        "key": "JiangCheng",
+                        "evidence": [
+                          {
+                            "quote": "江澄没看见那个人，只看见票根上有半枚红印。",
+                            "line": 2
+                          }
+                        ],
+                        "focalizer": {
+                          "object": "S1",
+                          "key": "JiangCheng"
+                        },
+                        "access": "未目击来客，直接看见半枚红印。"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "ref": "S2",
+                  "chapter": "C1",
+                  "title": "回忆父亲的怀表",
+                  "location": "旧车站（记忆）",
+                  "storyTime": "七年前的冬天",
+                  "narrativeMode": "memory",
+                  "goal": "回想父亲的怀表。",
+                  "conflict": "与当前怀表是否同一只不能确定。",
+                  "turn": "指针时间相同但身份未定。",
+                  "inState": "江澄持有当前怀表。",
+                  "outState": "记忆唤起，物件同一性仍未定。",
+                  "continuity": "回忆不证明两只表为同一物。",
+                  "evidence": [
+                    {
+                      "quote": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。她记得指针也是三点十七分，却不能确定眼前的是同一只。",
+                      "line": 3
+                    }
+                  ],
+                  "details": {
+                    "mentions": [
+                      {
+                        "key": "oldWatch",
+                        "evidence": [
+                          {
+                            "quote": "江澄曾在旧车站见过父亲的怀表。",
+                            "line": 3
+                          }
+                        ],
+                        "surface": "父亲的怀表",
+                        "category": "object",
+                        "role": "记忆对象"
+                      }
+                    ],
+                    "perspectives": [
+                      {
+                        "key": "JiangCheng",
+                        "evidence": [
+                          {
+                            "quote": "却不能确定眼前的是同一只。",
+                            "line": 3
+                          }
+                        ],
+                        "focalizer": {
+                          "object": "S2",
+                          "key": "JiangCheng"
+                        },
+                        "access": "回忆旧表及指针时间，不能确认同一性。"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "ref": "S3",
+                  "chapter": "C1",
+                  "title": "车站来电",
+                  "location": "车站、站台尽头玻璃房",
+                  "storyTime": "傍晚",
+                  "narrativeMode": "present",
+                  "goal": "江澄收表准备离开。",
+                  "conflict": "陌生女人发出有条件的警告。",
+                  "turn": "听到警告后江澄看到玻璃房黑着。",
+                  "inState": "末班车取消，江澄持表准备离开。",
+                  "outState": "江澄仍持表；其是否离开未知。",
+                  "continuity": "条件警告不证明玻璃房会亮灯或江澄会交表。",
+                  "evidence": [
+                    {
+                      "quote": "傍晚，车站广播通知末班车取消。江澄把表收进口袋，正准备离开时，电话响了。陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。江澄望向站台尽头，玻璃房里黑着。",
+                      "line": 4
+                    }
+                  ],
+                  "details": {
+                    "mentions": [
+                      {
+                        "key": "caller",
+                        "evidence": [
+                          {
+                            "quote": "陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。",
+                            "line": 4
+                          }
+                        ],
+                        "surface": "陌生女人",
+                        "category": "person",
+                        "role": "电话警告者，未留名"
+                      },
+                      {
+                        "key": "glassRoom",
+                        "evidence": [
+                          {
+                            "quote": "江澄望向站台尽头，玻璃房里黑着。",
+                            "line": 4
+                          }
+                        ],
+                        "surface": "玻璃房",
+                        "category": "place",
+                        "role": "站台尽头，当时黑着"
+                      },
+                      {
+                        "key": "stationMaster",
+                        "evidence": [
+                          {
+                            "quote": "别把表交给站长。",
+                            "line": 4
+                          }
+                        ],
+                        "surface": "站长",
+                        "category": "person",
+                        "role": "警告所提及对象"
+                      }
+                    ],
+                    "perspectives": [
+                      {
+                        "key": "JiangCheng",
+                        "evidence": [
+                          {
+                            "quote": "江澄望向站台尽头，玻璃房里黑着。",
+                            "line": 4
+                          }
+                        ],
+                        "focalizer": {
+                          "object": "S3",
+                          "key": "JiangCheng"
+                        },
+                        "access": "听到电话警告并看到玻璃房黑着；来电者依据未知。"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "events": [
+                {
+                  "ref": "E1",
+                  "kind": "fact",
+                  "text": "江宁于所述时间把停在三点十七分的怀表交给江澄，表内夹无日期车票。",
+                  "evidence": [
+                    {
+                      "quote": "十一月的最后一个星期五，下午四点，修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。表盖里面夹着一张没有日期的车票。",
+                      "line": 2
+                    }
+                  ],
+                  "scene": "S1",
+                  "causes": [],
+                  "details": {
+                    "eventKind": "action",
+                    "status": "occurred",
+                    "participants": [
+                      {
+                        "mention": {
+                          "object": "S1",
+                          "key": "JiangNing"
+                        },
+                        "role": "交付者"
+                      },
+                      {
+                        "mention": {
+                          "object": "S1",
+                          "key": "JiangCheng"
+                        },
+                        "role": "接收者"
+                      }
+                    ],
+                    "claims": [
+                      {
+                        "key": "transfer",
+                        "evidence": [
+                          {
+                            "quote": "把一只停在三点十七分的怀表交给妹妹江澄。",
+                            "line": 2
+                          }
+                        ],
+                        "proposition": "江宁将怀表交给江澄。",
+                        "attribution": "叙述",
+                        "mode": "assertion",
+                        "polarity": "affirm",
+                        "truthStatus": "text-supported"
+                      }
+                    ],
+                    "storyTimes": [
+                      {
+                        "key": "time",
+                        "evidence": [
+                          {
+                            "quote": "十一月的最后一个星期五，下午四点",
+                            "line": 2
+                          }
+                        ],
+                        "expression": "十一月的最后一个星期五，下午四点",
+                        "status": "known"
+                      }
+                    ],
+                    "links": []
+                  }
+                },
+                {
+                  "ref": "E2",
+                  "kind": "fact",
+                  "text": "江宁向江澄报告前一晚有人将表塞入门缝且穿蓝色雨衣；江澄未目击。",
+                  "evidence": [
+                    {
+                      "quote": "他说：“昨晚有人把它塞进门缝，那人穿蓝色雨衣。”江澄没看见那个人",
+                      "line": 2
+                    }
+                  ],
+                  "scene": "S1",
+                  "causes": [],
+                  "details": {
+                    "eventKind": "speech",
+                    "status": "occurred",
+                    "participants": [
+                      {
+                        "mention": {
+                          "object": "S1",
+                          "key": "JiangNing"
+                        },
+                        "role": "报告者"
+                      },
+                      {
+                        "mention": {
+                          "object": "S1",
+                          "key": "JiangCheng"
+                        },
+                        "role": "听者"
+                      }
+                    ],
+                    "claims": [
+                      {
+                        "key": "insertion",
+                        "evidence": [
+                          {
+                            "quote": "昨晚有人把它塞进门缝",
+                            "line": 2
+                          }
+                        ],
+                        "proposition": "有人昨晚塞入怀表。",
+                        "attribution": "江宁",
+                        "mode": "report",
+                        "polarity": "affirm",
+                        "truthStatus": "asserted",
+                        "contentTime": "昨晚"
+                      }
+                    ],
+                    "storyTimes": [
+                      {
+                        "key": "lastNight",
+                        "evidence": [
+                          {
+                            "quote": "昨晚有人把它塞进门缝",
+                            "line": 2
+                          }
+                        ],
+                        "expression": "昨晚",
+                        "status": "relative"
+                      }
+                    ],
+                    "links": []
+                  }
+                },
+                {
+                  "ref": "E3",
+                  "kind": "fact",
+                  "text": "江澄回忆七年前冬天见过父亲的怀表，指针同为三点十七分，但不能确认与当前表同一。",
+                  "evidence": [
+                    {
+                      "quote": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。她记得指针也是三点十七分，却不能确定眼前的是同一只。",
+                      "line": 3
+                    }
+                  ],
+                  "scene": "S2",
+                  "causes": [],
+                  "details": {
+                    "eventKind": "perception",
+                    "status": "occurred",
+                    "participants": [
+                      {
+                        "mention": {
+                          "object": "S2",
+                          "key": "JiangCheng"
+                        },
+                        "role": "回忆者"
+                      }
+                    ],
+                    "claims": [
+                      {
+                        "key": "identity",
+                        "evidence": [
+                          {
+                            "quote": "却不能确定眼前的是同一只。",
+                            "line": 3
+                          }
+                        ],
+                        "proposition": "两只怀表为同一只。",
+                        "attribution": "江澄",
+                        "mode": "memory",
+                        "polarity": "unknown",
+                        "truthStatus": "unresolved"
+                      }
+                    ],
+                    "storyTimes": [
+                      {
+                        "key": "past",
+                        "evidence": [
+                          {
+                            "quote": "七年前的冬天",
+                            "line": 3
+                          }
+                        ],
+                        "expression": "七年前的冬天",
+                        "status": "range"
+                      }
+                    ],
+                    "links": []
+                  }
+                },
+                {
+                  "ref": "E4",
+                  "kind": "fact",
+                  "text": "车站广播通知末班车取消，江澄收表并正准备离开。",
+                  "evidence": [
+                    {
+                      "quote": "傍晚，车站广播通知末班车取消。江澄把表收进口袋，正准备离开时",
+                      "line": 4
+                    }
+                  ],
+                  "scene": "S3",
+                  "causes": [],
+                  "details": {
+                    "eventKind": "action",
+                    "status": "occurred",
+                    "participants": [
+                      {
+                        "mention": {
+                          "object": "S3",
+                          "key": "JiangCheng"
+                        },
+                        "role": "收表者"
+                      }
+                    ],
+                    "claims": [
+                      {
+                        "key": "cancellation",
+                        "evidence": [
+                          {
+                            "quote": "车站广播通知末班车取消。",
+                            "line": 4
+                          }
+                        ],
+                        "proposition": "广播通知末班车取消。",
+                        "attribution": "车站广播",
+                        "mode": "report",
+                        "polarity": "affirm",
+                        "truthStatus": "text-supported"
+                      }
+                    ],
+                    "storyTimes": [
+                      {
+                        "key": "evening",
+                        "evidence": [
+                          {
+                            "quote": "傍晚",
+                            "line": 4
+                          }
+                        ],
+                        "expression": "傍晚",
+                        "status": "known"
+                      }
+                    ],
+                    "links": []
+                  }
+                },
+                {
+                  "ref": "E5",
+                  "kind": "fact",
+                  "text": "陌生女人电话警告：如果玻璃房亮灯，不要把表交给站长；她未留名。",
+                  "evidence": [
+                    {
+                      "quote": "陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。",
+                      "line": 4
+                    }
+                  ],
+                  "scene": "S3",
+                  "causes": [],
+                  "details": {
+                    "eventKind": "speech",
+                    "status": "occurred",
+                    "participants": [
+                      {
+                        "mention": {
+                          "object": "S3",
+                          "key": "caller"
+                        },
+                        "role": "发话者"
+                      },
+                      {
+                        "mention": {
+                          "object": "S3",
+                          "key": "JiangCheng"
+                        },
+                        "role": "接收者"
+                      }
+                    ],
+                    "claims": [
+                      {
+                        "key": "warning",
+                        "evidence": [
+                          {
+                            "quote": "如果玻璃房亮灯，别把表交给站长。",
+                            "line": 4
+                          }
+                        ],
+                        "proposition": "若玻璃房亮灯，江澄不要把表交给站长。",
+                        "attribution": "陌生女人",
+                        "mode": "condition",
+                        "polarity": "affirm",
+                        "truthStatus": "asserted"
+                      }
+                    ],
+                    "storyTimes": [
+                      {
+                        "key": "call",
+                        "evidence": [
+                          {
+                            "quote": "正准备离开时，电话响了。",
+                            "line": 4
+                          }
+                        ],
+                        "expression": "江澄正准备离开时",
+                        "status": "relative"
+                      }
+                    ],
+                    "links": []
+                  }
+                },
+                {
+                  "ref": "E6",
+                  "kind": "fact",
+                  "text": "江澄望向站台尽头，玻璃房黑着。",
+                  "evidence": [
+                    {
+                      "quote": "江澄望向站台尽头，玻璃房里黑着。",
+                      "line": 4
+                    }
+                  ],
+                  "scene": "S3",
+                  "causes": [],
+                  "details": {
+                    "eventKind": "perception",
+                    "status": "occurred",
+                    "participants": [
+                      {
+                        "mention": {
+                          "object": "S3",
+                          "key": "JiangCheng"
+                        },
+                        "role": "观察者"
+                      }
+                    ],
+                    "claims": [
+                      {
+                        "key": "dark",
+                        "evidence": [
+                          {
+                            "quote": "玻璃房里黑着。",
+                            "line": 4
+                          }
+                        ],
+                        "proposition": "观察时玻璃房黑着。",
+                        "attribution": "叙述",
+                        "mode": "observation",
+                        "polarity": "affirm",
+                        "truthStatus": "text-supported"
+                      }
+                    ],
+                    "storyTimes": [
+                      {
+                        "key": "now",
+                        "evidence": [
+                          {
+                            "quote": "江澄望向站台尽头，玻璃房里黑着。",
+                            "line": 4
+                          }
+                        ],
+                        "expression": "电话后",
+                        "status": "relative"
+                      }
+                    ],
+                    "links": [
+                      {
+                        "key": "afterCall",
+                        "evidence": [
+                          {
+                            "quote": "她没留下名字。江澄望向站台尽头，玻璃房里黑着。",
+                            "line": 4
+                          }
+                        ],
+                        "target": {
+                          "object": "S3",
+                          "key": "E5"
+                        },
+                        "type": "before",
+                        "basis": "explicit"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "reveal": [
+                {
+                  "ref": "R1",
+                  "kind": "fact",
+                  "text": "江宁报告雨衣来客昨晚塞入怀表，江澄未目击，来源未独立证实。",
+                  "evidence": [
+                    {
+                      "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣。江澄没看见那个人",
+                      "line": 2
+                    }
+                  ],
+                  "scene": "S1",
+                  "details": {
+                    "information": [
+                      {
+                        "object": "S1",
+                        "key": "visitor"
+                      }
+                    ],
+                    "origin": {
+                      "object": "S1",
+                      "key": "JiangNing"
+                    },
+                    "recipients": [
+                      {
+                        "object": "S1",
+                        "key": "JiangCheng"
+                      }
+                    ],
+                    "mode": "new"
+                  }
+                },
+                {
+                  "ref": "R2",
+                  "kind": "fact",
+                  "text": "江澄回忆父亲的怀表也指向三点十七分，但同一性不明。",
+                  "evidence": [
+                    {
+                      "quote": "她记得指针也是三点十七分，却不能确定眼前的是同一只。",
+                      "line": 3
+                    }
+                  ],
+                  "scene": "S2",
+                  "details": {
+                    "information": [
+                      {
+                        "object": "S2",
+                        "key": "oldWatch"
+                      }
+                    ],
+                    "origin": {
+                      "object": "S2",
+                      "key": "JiangCheng"
+                    },
+                    "recipients": [
+                      {
+                        "object": "S2",
+                        "key": "JiangCheng"
+                      }
+                    ],
+                    "mode": "new"
+                  }
+                },
+                {
+                  "ref": "R3",
+                  "kind": "fact",
+                  "text": "陌生女人提出玻璃房亮灯时勿交表给站长的条件警告；观察时房间黑着。",
+                  "evidence": [
+                    {
+                      "quote": "如果玻璃房亮灯，别把表交给站长。",
+                      "line": 4
+                    },
+                    {
+                      "quote": "玻璃房里黑着。",
+                      "line": 4
+                    }
+                  ],
+                  "scene": "S3",
+                  "details": {
+                    "information": [
+                      {
+                        "object": "S3",
+                        "key": "caller"
+                      },
+                      {
+                        "object": "S3",
+                        "key": "glassRoom"
+                      }
+                    ],
+                    "origin": {
+                      "object": "S3",
+                      "key": "caller"
+                    },
+                    "recipients": [
+                      {
+                        "object": "S3",
+                        "key": "JiangCheng"
+                      }
+                    ],
+                    "mode": "new"
+                  }
+                }
+              ],
+              "gaps": [
+                {
+                  "ref": "G1",
+                  "kind": "unknown",
+                  "text": "来客身份、报告所述塞表行为及怀表来源未独立证实。",
+                  "evidence": [
+                    {
+                      "quote": "他说：“昨晚有人把它塞进门缝，那人穿蓝色雨衣。”江澄没看见那个人",
+                      "line": 2
+                    }
+                  ],
+                  "details": {
+                    "type": "unknown",
+                    "scope": [
+                      {
+                        "object": "S1",
+                        "key": "visitor"
+                      },
+                      {
+                        "object": "S1",
+                        "key": "watch"
+                      }
+                    ],
+                    "impact": [
+                      "N",
+                      "W"
+                    ],
+                    "blocking": false,
+                    "status": "open"
+                  }
+                },
+                {
+                  "ref": "G2",
+                  "kind": "unknown",
+                  "text": "当前怀表是否为七年前江澄见过的父亲怀表，无法确定。",
+                  "evidence": [
+                    {
+                      "quote": "却不能确定眼前的是同一只。",
+                      "line": 3
+                    }
+                  ],
+                  "details": {
+                    "type": "ambiguity",
+                    "scope": [
+                      {
+                        "object": "S1",
+                        "key": "watch"
+                      },
+                      {
+                        "object": "S2",
+                        "key": "oldWatch"
+                      }
+                    ],
+                    "impact": [
+                      "N",
+                      "W"
+                    ],
+                    "blocking": false,
+                    "status": "open"
+                  }
+                },
+                {
+                  "ref": "G3",
+                  "kind": "unknown",
+                  "text": "来电者身份、警告依据及玻璃房后续是否亮灯未知；当前观察时房间黑着。",
+                  "evidence": [
+                    {
+                      "quote": "陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。江澄望向站台尽头，玻璃房里黑着。",
+                      "line": 4
+                    }
+                  ],
+                  "details": {
+                    "type": "unknown",
+                    "scope": [
+                      {
+                        "object": "S3",
+                        "key": "caller"
+                      },
+                      {
+                        "object": "S3",
+                        "key": "glassRoom"
+                      }
+                    ],
+                    "impact": [
+                      "N",
+                      "W",
+                      "D"
+                    ],
+                    "blocking": false,
+                    "status": "open"
+                  }
+                }
+              ]
+            },
+            "summary": "完成 C1 全章分析，覆盖三场及主要事件、报告/条件命题、时间、揭示与未解来源和身份。",
+            "dispositions": [
+              {
+                "start": 0,
+                "end": 8,
+                "status": "context"
+              },
+              {
+                "start": 8,
+                "end": 112,
+                "status": "analyzed"
+              },
+              {
+                "start": 112,
+                "end": 161,
+                "status": "analyzed"
+              },
+              {
+                "start": 161,
+                "end": 244,
+                "status": "analyzed"
+              },
+              {
+                "start": 244,
+                "end": 245,
+                "status": "whitespace"
+              }
+            ],
+            "finalize": true
+          },
+          "status": "failed",
+          "toolOutput": {
+            "status": "invalid",
+            "committed": false,
+            "error": "reveal.R1.evidence.0: QUOTE_NOT_FOUND"
+          }
+        },
+        {
+          "id": "call_4f2e81f1898a4c14af51101ffbe690dc",
+          "role": "tool",
+          "toolName": "stage_submit",
+          "text": "工具调用失败：stage_submit",
+          "toolInput": {
+            "candidate": {
+              "chapters": [
+                {
+                  "ref": "C1",
+                  "title": "玻璃房",
+                  "function": "怀表的来历、与父亲旧表的同一性及陌生来电警告构成未解悬念。",
+                  "scenes": [
+                    "S1",
+                    "S2",
+                    "S3"
+                  ]
+                }
+              ],
+              "scenes": [
+                {
+                  "ref": "S1",
+                  "chapter": "C1",
+                  "title": "江宁交表",
+                  "location": "地点未明",
+                  "narrativeMode": "present",
+                  "evidence": [
+                    {
+                      "quote": "修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。",
+                      "line": 2
+                    }
+                  ],
+                  "details": {
+                    "mentions": [],
+                    "perspectives": []
+                  }
+                },
+                {
+                  "ref": "S2",
+                  "chapter": "C1",
+                  "title": "旧表回忆",
+                  "location": "旧车站（回忆）",
+                  "narrativeMode": "memory",
+                  "storyTime": "七年前的冬天",
+                  "evidence": [
+                    {
+                      "quote": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。",
+                      "line": 3
+                    }
+                  ],
+                  "details": {
+                    "mentions": [],
+                    "perspectives": []
+                  }
+                },
+                {
+                  "ref": "S3",
+                  "chapter": "C1",
+                  "title": "陌生来电",
+                  "location": "车站站台",
+                  "narrativeMode": "present",
+                  "storyTime": "傍晚",
+                  "evidence": [
+                    {
+                      "quote": "如果玻璃房亮灯，别把表交给站长。",
+                      "line": 4
+                    }
+                  ],
+                  "details": {
+                    "mentions": [],
+                    "perspectives": []
+                  }
+                }
+              ],
+              "events": [
+                {
+                  "ref": "E1",
+                  "kind": "fact",
+                  "text": "江宁将怀表交给江澄。",
+                  "evidence": [
+                    {
+                      "quote": "修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。",
+                      "line": 2
+                    }
+                  ],
+                  "scene": "S1",
+                  "causes": [],
+                  "details": {
+                    "eventKind": "action",
+                    "status": "occurred",
+                    "participants": [],
+                    "claims": [],
+                    "storyTimes": [],
+                    "links": []
+                  }
+                },
+                {
+                  "ref": "E2",
+                  "kind": "fact",
+                  "text": "江宁报告有人昨晚塞入怀表，穿蓝色雨衣；该内容未经独立证实。",
+                  "evidence": [
+                    {
+                      "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣。",
+                      "line": 2
+                    }
+                  ],
+                  "scene": "S1",
+                  "causes": [],
+                  "details": {
+                    "eventKind": "speech",
+                    "status": "occurred",
+                    "participants": [],
+                    "claims": [],
+                    "storyTimes": [],
+                    "links": []
+                  }
+                },
+                {
+                  "ref": "E3",
+                  "kind": "fact",
+                  "text": "江澄回忆七年前见过父亲的怀表，不能确定与当前表同一。",
+                  "evidence": [
+                    {
+                      "quote": "却不能确定眼前的是同一只。",
+                      "line": 3
+                    }
+                  ],
+                  "scene": "S2",
+                  "causes": [],
+                  "details": {
+                    "eventKind": "perception",
+                    "status": "occurred",
+                    "participants": [],
+                    "claims": [],
+                    "storyTimes": [],
+                    "links": []
+                  }
+                },
+                {
+                  "ref": "E4",
+                  "kind": "fact",
+                  "text": "末班车取消，江澄收表准备离开。",
+                  "evidence": [
+                    {
+                      "quote": "车站广播通知末班车取消。",
+                      "line": 4
+                    }
+                  ],
+                  "scene": "S3",
+                  "causes": [],
+                  "details": {
+                    "eventKind": "action",
+                    "status": "occurred",
+                    "participants": [],
+                    "claims": [],
+                    "storyTimes": [],
+                    "links": []
+                  }
+                },
+                {
+                  "ref": "E5",
+                  "kind": "fact",
+                  "text": "陌生女人电话提出条件警告。",
+                  "evidence": [
+                    {
+                      "quote": "如果玻璃房亮灯，别把表交给站长。",
+                      "line": 4
+                    }
+                  ],
+                  "scene": "S3",
+                  "causes": [],
+                  "details": {
+                    "eventKind": "speech",
+                    "status": "occurred",
+                    "participants": [],
+                    "claims": [],
+                    "storyTimes": [],
+                    "links": []
+                  }
+                },
+                {
+                  "ref": "E6",
+                  "kind": "fact",
+                  "text": "江澄看到玻璃房黑着。",
+                  "evidence": [
+                    {
+                      "quote": "玻璃房里黑着。",
+                      "line": 4
+                    }
+                  ],
+                  "scene": "S3",
+                  "causes": [],
+                  "details": {
+                    "eventKind": "perception",
+                    "status": "occurred",
+                    "participants": [],
+                    "claims": [],
+                    "storyTimes": [],
+                    "links": []
+                  }
+                }
+              ]
+            },
+            "gaps": [
+              {
+                "ref": "G1",
+                "kind": "unknown",
+                "text": "来客身份及报告行为未独立证实。",
+                "evidence": [
+                  {
+                    "quote": "江澄没看见那个人",
+                    "line": 2
+                  }
+                ],
+                "details": {
+                  "type": "unknown",
+                  "scope": [
+                    {
+                      "object": "S1"
+                    }
+                  ],
+                  "impact": [
+                    "N"
+                  ],
+                  "blocking": false,
+                  "status": "open"
+                }
+              },
+              {
+                "ref": "G2",
+                "kind": "unknown",
+                "text": "两只怀表是否同一未知。",
+                "evidence": [
+                  {
+                    "quote": "却不能确定眼前的是同一只。",
+                    "line": 3
+                  }
+                ],
+                "details": {
+                  "type": "ambiguity",
+                  "scope": [
+                    {
+                      "object": "S1"
+                    },
+                    {
+                      "object": "S2"
+                    }
+                  ],
+                  "impact": [
+                    "N"
+                  ],
+                  "blocking": false,
+                  "status": "open"
+                }
+              },
+              {
+                "ref": "G3",
+                "kind": "unknown",
+                "text": "来电者身份及警告依据未知。",
+                "evidence": [
+                  {
+                    "quote": "她没留下名字。",
+                    "line": 4
+                  }
+                ],
+                "details": {
+                  "type": "unknown",
+                  "scope": [
+                    {
+                      "object": "S3"
+                    }
+                  ],
+                  "impact": [
+                    "N"
+                  ],
+                  "blocking": false,
+                  "status": "open"
+                }
+              }
+            ]
+          },
+          "status": "failed",
+          "toolOutput": {
+            "error": "TOOL_ERROR"
+          }
+        },
+        {
+          "id": "call_a5368bae2ab3434e887f73733bdb36c7",
+          "role": "tool",
+          "toolName": "stage_submit",
+          "text": "工具调用失败：stage_submit",
+          "toolInput": {
+            "candidate": {
+              "chapters": [
+                {
+                  "ref": "C1",
+                  "title": "玻璃房",
+                  "function": "怀表来历、旧表同一性与陌生来电构成未解悬念。",
+                  "scenes": [
+                    "S1",
+                    "S2",
+                    "S3"
+                  ]
+                }
+              ],
+              "scenes": [
+                {
+                  "ref": "S1",
+                  "chapter": "C1",
+                  "title": "交表",
+                  "location": "未明",
+                  "evidence": [
+                    {
+                      "quote": "修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。",
+                      "line": 2
+                    }
+                  ],
+                  "details": {
+                    "mentions": [],
+                    "perspectives": []
+                  }
+                },
+                {
+                  "ref": "S2",
+                  "chapter": "C1",
+                  "title": "旧表回忆",
+                  "location": "旧车站（记忆）",
+                  "narrativeMode": "memory",
+                  "evidence": [
+                    {
+                      "quote": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。",
+                      "line": 3
+                    }
+                  ],
+                  "details": {
+                    "mentions": [],
+                    "perspectives": []
+                  }
+                },
+                {
+                  "ref": "S3",
+                  "chapter": "C1",
+                  "title": "陌生来电",
+                  "location": "车站",
+                  "evidence": [
+                    {
+                      "quote": "如果玻璃房亮灯，别把表交给站长。",
+                      "line": 4
+                    }
+                  ],
+                  "details": {
+                    "mentions": [],
+                    "perspectives": []
+                  }
+                }
+              ],
+              "events": [
+                {
+                  "ref": "E1",
+                  "kind": "fact",
+                  "text": "江宁交表给江澄。",
+                  "scene": "S1",
+                  "causes": [],
+                  "evidence": [
+                    {
+                      "quote": "修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。",
+                      "line": 2
+                    }
+                  ]
+                },
+                {
+                  "ref": "E2",
+                  "kind": "fact",
+                  "text": "江宁报告雨衣来客昨晚塞入怀表。",
+                  "scene": "S1",
+                  "causes": [],
+                  "evidence": [
+                    {
+                      "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣。",
+                      "line": 2
+                    }
+                  ]
+                },
+                {
+                  "ref": "E3",
+                  "kind": "fact",
+                  "text": "江澄回忆父亲旧表，不能确认同一性。",
+                  "scene": "S2",
+                  "causes": [],
+                  "evidence": [
+                    {
+                      "quote": "却不能确定眼前的是同一只。",
+                      "line": 3
+                    }
+                  ]
+                },
+                {
+                  "ref": "E4",
+                  "kind": "fact",
+                  "text": "广播通知末班车取消。",
+                  "scene": "S3",
+                  "causes": [],
+                  "evidence": [
+                    {
+                      "quote": "车站广播通知末班车取消。",
+                      "line": 4
+                    }
+                  ]
+                },
+                {
+                  "ref": "E5",
+                  "kind": "fact",
+                  "text": "陌生女人电话发出条件警告。",
+                  "scene": "S3",
+                  "causes": [],
+                  "evidence": [
+                    {
+                      "quote": "如果玻璃房亮灯，别把表交给站长。",
+                      "line": 4
+                    }
+                  ]
+                },
+                {
+                  "ref": "E6",
+                  "kind": "fact",
+                  "text": "玻璃房黑着。",
+                  "scene": "S3",
+                  "causes": [],
+                  "evidence": [
+                    {
+                      "quote": "玻璃房里黑着。",
+                      "line": 4
+                    }
+                  ]
+                }
+              ],
+              "gaps": [
+                {
+                  "ref": "G1",
+                  "kind": "unknown",
+                  "text": "来客身份与报告行为未证实。",
+                  "evidence": [
+                    {
+                      "quote": "江澄没看见那个人",
+                      "line": 2
+                    }
+                  ],
+                  "details": {
+                    "type": "unknown",
+                    "scope": [
+                      {
+                        "object": "S1"
+                      }
+                    ],
+                    "impact": [
+                      "N"
+                    ],
+                    "blocking": false,
+                    "status": "open"
+                  }
+                },
+                {
+                  "ref": "G2",
+                  "kind": "unknown",
+                  "text": "两只怀表是否同一未知。",
+                  "evidence": [
+                    {
+                      "quote": "却不能确定眼前的是同一只。",
+                      "line": 3
+                    }
+                  ],
+                  "details": {
+                    "type": "ambiguity",
+                    "scope": [
+                      {
+                        "object": "S1"
+                      },
+                      {
+                        "object": "S2"
+                      }
+                    ],
+                    "impact": [
+                      "N"
+                    ],
+                    "blocking": false,
+                    "status": "open"
+                  }
+                },
+                {
+                  "ref": "G3",
+                  "kind": "unknown",
+                  "text": "来电者身份未知。",
+                  "evidence": [
+                    {
+                      "quote": "她没留下名字。",
+                      "line": 4
+                    }
+                  ],
+                  "details": {
+                    "type": "unknown",
+                    "scope": [
+                      {
+                        "object": "S3"
+                      }
+                    ],
+                    "impact": [
+                      "N"
+                    ],
+                    "blocking": false,
+                    "status": "open"
+                  }
+                }
+              ]
+            }
+          },
+          "status": "failed",
+          "toolOutput": {
+            "error": "TOOL_ERROR"
+          }
+        }
+      ]
+    },
+    "toolCalls": [],
+    "stageReads": [
+      {
+        "sourceRef": "S@1",
+        "sourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+        "chapterKey": "C1",
+        "start": 0,
+        "end": 245,
+        "sha256": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf"
+      }
+    ],
+    "stageDraftSha": "d85b7de92e2c59cc3521035cf1f3d4d24cb5cfc9d25f633bf8f28f2bf0018d40"
+  }
+]

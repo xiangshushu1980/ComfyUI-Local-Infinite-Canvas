@@ -1,0 +1,551 @@
+{
+  "source_sha256": "7117f519f709c8fa1f4092dc5a7130dd212c9aa607622dabc7d40bc812f2973d",
+  "glb_sha256": "f816123897de0d481c6fe8e4d323b2d9b7d0c2a654d8f09e2e8e91272404aef7",
+  "purpose": "Diagnostic only; manual pixel ROIs; single-view DA3 uncalibrated coordinates",
+  "mesh": {
+    "vertices": 113274,
+    "triangles": 221022,
+    "bounds": [
+      [
+        -0.5807399749755859,
+        -0.30125999450683594,
+        -1.5219299793243408
+      ],
+      [
+        0.6190699934959412,
+        0.40724998712539673,
+        -0.41433998942375183
+      ]
+    ],
+    "uv_range": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "has_camera": false
+  },
+  "rois": {
+    "floor_central": {
+      "roi_xyxy": [
+        682,
+        414,
+        810,
+        520
+      ],
+      "roi_pixel_count": 13568,
+      "glb_vertex_count": 3392,
+      "glb_vertices_per_100px": 25.0,
+      "bounds_da3_units": [
+        [
+          0.18341000378131866,
+          -0.24818000197410583,
+          -1.0166499614715576
+        ],
+        [
+          0.4172999858856201,
+          -0.17803999781608582,
+          -0.7700999975204468
+        ]
+      ],
+      "median_position_da3_units": [
+        0.28457000851631165,
+        -0.2173299938440323,
+        -0.872730016708374
+      ],
+      "depth_gray_median": 146.0,
+      "depth_gray_p10_p90": [
+        119.0,
+        166.0
+      ],
+      "confidence_gray_median": 204.0,
+      "plane": {
+        "normal": [
+          -0.00658,
+          0.96226,
+          0.27207
+        ],
+        "median_abs_plane_residual": 0.00045,
+        "p90_plane_residual": 0.00104
+      }
+    },
+    "floor_left": {
+      "roi_xyxy": [
+        211,
+        426,
+        316,
+        512
+      ],
+      "roi_pixel_count": 9030,
+      "glb_vertex_count": 2236,
+      "glb_vertices_per_100px": 24.76,
+      "bounds_da3_units": [
+        [
+          -0.40867000818252563,
+          -0.24584999680519104,
+          -0.9819700121879578
+        ],
+        [
+          -0.21552999317646027,
+          -0.17966000735759735,
+          -0.7820900082588196
+        ]
+      ],
+      "median_position_da3_units": [
+        -0.30215999484062195,
+        -0.21930000185966492,
+        -0.8708800077438354
+      ],
+      "depth_gray_median": 146.0,
+      "depth_gray_p10_p90": [
+        125.0,
+        164.0
+      ],
+      "confidence_gray_median": 175.0,
+      "plane": {
+        "normal": [
+          0.00757,
+          -0.9627,
+          -0.27045
+        ],
+        "median_abs_plane_residual": 0.00046,
+        "p90_plane_residual": 0.00112
+      }
+    },
+    "north_wall": {
+      "roi_xyxy": [
+        357,
+        116,
+        494,
+        222
+      ],
+      "roi_pixel_count": 14522,
+      "glb_vertex_count": 3604,
+      "glb_vertices_per_100px": 24.82,
+      "bounds_da3_units": [
+        [
+          -0.2672399878501892,
+          0.11751999706029892,
+          -1.3813400268554688
+        ],
+        [
+          -0.036740001291036606,
+          0.32311999797821045,
+          -1.2186599969863892
+        ]
+      ],
+      "median_position_da3_units": [
+        -0.15658000111579895,
+        0.21589000523090363,
+        -1.2958600521087646
+      ],
+      "depth_gray_median": 42.0,
+      "depth_gray_p10_p90": [
+        28.0,
+        54.0
+      ],
+      "confidence_gray_median": 165.0,
+      "plane": {
+        "normal": [
+          0.50748,
+          -0.15125,
+          0.84829
+        ],
+        "median_abs_plane_residual": 0.0007,
+        "p90_plane_residual": 0.00196
+      }
+    },
+    "east_wall": {
+      "roi_xyxy": [
+        657,
+        125,
+        722,
+        230
+      ],
+      "roi_pixel_count": 6825,
+      "glb_vertex_count": 1664,
+      "glb_vertices_per_100px": 24.38,
+      "bounds_da3_units": [
+        [
+          0.2736299932003021,
+          0.10369999706745148,
+          -1.3683199882507324
+        ],
+        [
+          0.36337000131607056,
+          0.3016499876976013,
+          -1.2172900438308716
+        ]
+      ],
+      "median_position_da3_units": [
+        0.3194499909877777,
+        0.19874000549316406,
+        -1.2902499437332153
+      ],
+      "depth_gray_median": 43.0,
+      "depth_gray_p10_p90": [
+        30.0,
+        55.0
+      ],
+      "confidence_gray_median": 152.0,
+      "plane": {
+        "normal": [
+          0.83283,
+          0.12926,
+          -0.53822
+        ],
+        "median_abs_plane_residual": 0.00046,
+        "p90_plane_residual": 0.00151
+      }
+    },
+    "table_clean_top": {
+      "roi_xyxy": [
+        442,
+        286,
+        503,
+        299
+      ],
+      "roi_pixel_count": 793,
+      "glb_vertex_count": 205,
+      "glb_vertices_per_100px": 25.85,
+      "bounds_da3_units": [
+        [
+          -0.11733999848365784,
+          -0.020560000091791153,
+          -1.4130200147628784
+        ],
+        [
+          -0.018540000542998314,
+          0.002950000111013651,
+          -1.2051299810409546
+        ]
+      ],
+      "median_position_da3_units": [
+        -0.07261999696493149,
+        -0.008729999884963036,
+        -1.3880800008773804
+      ],
+      "depth_gray_median": 20.0,
+      "depth_gray_p10_p90": [
+        15.0,
+        63.0
+      ],
+      "confidence_gray_median": 146.0,
+      "plane": {
+        "normal": [
+          0.00599,
+          -0.99992,
+          0.01111
+        ],
+        "median_abs_plane_residual": 0.0075,
+        "p90_plane_residual": 0.01169
+      }
+    },
+    "table_front": {
+      "roi_xyxy": [
+        419,
+        310,
+        566,
+        325
+      ],
+      "roi_pixel_count": 2205,
+      "glb_vertex_count": 565,
+      "glb_vertices_per_100px": 25.62,
+      "bounds_da3_units": [
+        [
+          -0.15102000534534454,
+          -0.053619999438524246,
+          -1.1999499797821045
+        ],
+        [
+          0.07958000153303146,
+          -0.03367000073194504,
+          -1.0308300256729126
+        ]
+      ],
+      "median_position_da3_units": [
+        -0.02566000074148178,
+        -0.04498999938368797,
+        -1.061269998550415
+      ],
+      "depth_gray_median": 98.0,
+      "depth_gray_p10_p90": [
+        91.0,
+        105.0
+      ],
+      "confidence_gray_median": 152.0,
+      "plane": null
+    },
+    "red_mug": {
+      "roi_xyxy": [
+        533,
+        291,
+        554,
+        312
+      ],
+      "roi_pixel_count": 441,
+      "glb_vertex_count": 86,
+      "glb_vertices_per_100px": 19.5,
+      "bounds_da3_units": [
+        [
+          0.03432000055909157,
+          -0.03432000055909157,
+          -1.4337300062179565
+        ],
+        [
+          0.06400000303983688,
+          -0.007110000122338533,
+          -1.0726499557495117
+        ]
+      ],
+      "median_position_da3_units": [
+        0.05073999986052513,
+        -0.0228899996727705,
+        -1.1064599752426147
+      ],
+      "depth_gray_median": 86.0,
+      "depth_gray_p10_p90": [
+        60.0,
+        95.0
+      ],
+      "confidence_gray_median": 114.0,
+      "plane": null
+    },
+    "pen": {
+      "roi_xyxy": [
+        471,
+        320,
+        503,
+        331
+      ],
+      "roi_pixel_count": 352,
+      "glb_vertex_count": 96,
+      "glb_vertices_per_100px": 27.27,
+      "bounds_da3_units": [
+        [
+          -0.0579800009727478,
+          -0.059780001640319824,
+          -1.0527499914169312
+        ],
+        [
+          -0.013330000452697277,
+          -0.047600001096725464,
+          -1.0058000087738037
+        ]
+      ],
+      "median_position_da3_units": [
+        -0.03516000136733055,
+        -0.0538100004196167,
+        -1.0288300514221191
+      ],
+      "depth_gray_median": 107.0,
+      "depth_gray_p10_p90": [
+        102.0,
+        111.9
+      ],
+      "confidence_gray_median": 168.5,
+      "plane": null
+    },
+    "door_panel": {
+      "roi_xyxy": [
+        775,
+        183,
+        817,
+        321
+      ],
+      "roi_pixel_count": 5796,
+      "glb_vertex_count": 1119,
+      "glb_vertices_per_100px": 19.31,
+      "bounds_da3_units": [
+        [
+          0.5191400051116943,
+          -0.06468000262975693,
+          -1.4424599409103394
+        ],
+        [
+          0.6127600073814392,
+          0.20378999412059784,
+          -1.3991199731826782
+        ]
+      ],
+      "median_position_da3_units": [
+        0.5480499863624573,
+        0.05009999871253967,
+        -1.408329963684082
+      ],
+      "depth_gray_median": 14.0,
+      "depth_gray_p10_p90": [
+        9.0,
+        16.0
+      ],
+      "confidence_gray_median": 42.0,
+      "plane": {
+        "normal": [
+          -0.23979,
+          0.03135,
+          -0.97032
+        ],
+        "median_abs_plane_residual": 0.00517,
+        "p90_plane_residual": 0.00993
+      }
+    },
+    "chair_w": {
+      "roi_xyxy": [
+        282,
+        328,
+        364,
+        434
+      ],
+      "roi_pixel_count": 8692,
+      "glb_vertex_count": 1883,
+      "glb_vertices_per_100px": 21.66,
+      "bounds_da3_units": [
+        [
+          -0.38616999983787537,
+          -0.19433000683784485,
+          -1.293660044670105
+        ],
+        [
+          -0.19088999927043915,
+          -0.05641999840736389,
+          -0.8804200291633606
+        ]
+      ],
+      "median_position_da3_units": [
+        -0.26629000902175903,
+        -0.1272200047969818,
+        -0.9788100123405457
+      ],
+      "depth_gray_median": 119.0,
+      "depth_gray_p10_p90": [
+        51.0,
+        140.0
+      ],
+      "confidence_gray_median": 147.0,
+      "plane": null
+    },
+    "chair_e": {
+      "roi_xyxy": [
+        623,
+        273,
+        684,
+        367
+      ],
+      "roi_pixel_count": 5734,
+      "glb_vertex_count": 1206,
+      "glb_vertices_per_100px": 21.03,
+      "bounds_da3_units": [
+        [
+          0.14253999292850494,
+          -0.13095000386238098,
+          -1.4595500230789185
+        ],
+        [
+          0.32267001271247864,
+          0.027340000495314598,
+          -0.9081799983978271
+        ]
+      ],
+      "median_position_da3_units": [
+        0.2505800127983093,
+        -0.04684000089764595,
+        -1.21219003200531
+      ],
+      "depth_gray_median": 62.0,
+      "depth_gray_p10_p90": [
+        11.0,
+        120.7
+      ],
+      "confidence_gray_median": 136.0,
+      "plane": null
+    },
+    "chair_n": {
+      "roi_xyxy": [
+        408,
+        266,
+        456,
+        327
+      ],
+      "roi_pixel_count": 2928,
+      "glb_vertex_count": 607,
+      "glb_vertices_per_100px": 20.73,
+      "bounds_da3_units": [
+        [
+          -0.19193999469280243,
+          -0.055240001529455185,
+          -1.3559399843215942
+        ],
+        [
+          -0.08216000348329544,
+          0.0406700000166893,
+          -1.0215500593185425
+        ]
+      ],
+      "median_position_da3_units": [
+        -0.13167999684810638,
+        -0.015699999406933784,
+        -1.1944299936294556
+      ],
+      "depth_gray_median": 66.0,
+      "depth_gray_p10_p90": [
+        36.0,
+        102.0
+      ],
+      "confidence_gray_median": 120.0,
+      "plane": null
+    },
+    "chair_s": {
+      "roi_xyxy": [
+        558,
+        329,
+        639,
+        428
+      ],
+      "roi_pixel_count": 8019,
+      "glb_vertex_count": 1656,
+      "glb_vertices_per_100px": 20.65,
+      "bounds_da3_units": [
+        [
+          0.06151000037789345,
+          -0.19181999564170837,
+          -1.3930200338363647
+        ],
+        [
+          0.2105100005865097,
+          -0.06193999946117401,
+          -0.8922399878501892
+        ]
+      ],
+      "median_position_da3_units": [
+        0.11879000067710876,
+        -0.12178000062704086,
+        -0.9396899938583374
+      ],
+      "depth_gray_median": 125.0,
+      "depth_gray_p10_p90": [
+        60.0,
+        138.0
+      ],
+      "confidence_gray_median": 174.0,
+      "plane": null
+    }
+  },
+  "unsigned_plane_angles_deg": {
+    "floor_central_vs_north_wall": 85.3,
+    "floor_central_vs_east_wall": 88.42,
+    "north_wall_vs_east_wall": 86.93,
+    "table_clean_top_vs_floor_central": 16.42,
+    "floor_central_vs_floor_left": 0.09
+  },
+  "limitations": [
+    "ROI rectangles selected manually from original Qwen B pixels",
+    "confidence is relative, not calibrated probability",
+    "GLB geometry is a single image visible surface, no hidden sides/known metric scale",
+    "surface-plane estimates can mix objects and boundary pixels",
+    "part coordinates from mono model are not a calibrated shared camera frame"
+  ]
+}

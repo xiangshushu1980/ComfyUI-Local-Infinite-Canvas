@@ -1,0 +1,28 @@
+{
+  "group": null,
+  "seed": null,
+  "input_sha256": null,
+  "workflow_sha256": null,
+  "prompt_id": null,
+  "status": "not-run",
+  "cold_load_s": null,
+  "warm_load_s": null,
+  "generate_s": null,
+  "seam_repair_s": null,
+  "enhance_s": null,
+  "total_s": null,
+  "peak_vram_mib": null,
+  "peak_ram_mib": null,
+  "outputs": [],
+  "views": [],
+  "scores": {
+    "source_fidelity": null,
+    "visible_layout": null,
+    "plausible_completion": null,
+    "seam": null,
+    "poles": null,
+    "director_usability": null
+  },
+  "blocking_defects": [],
+  "decision": null
+}

@@ -1,0 +1,33 @@
+{
+  "sceneAssetId": "GS-HUNYUAN-YARD-CANDIDATE-001",
+  "date": "2026-11-20",
+  "status": "ESTIMATED_VISUAL_PRIOR_UNAPPROVED",
+  "physicalMeasurementEvidenceFound": false,
+  "sourcesChecked": [
+    "PLY header has no unit comments",
+    "two 7680x3840 PNG files have zero EXIF/info"
+  ],
+  "unitsPerMeterCandidate": 0.45,
+  "plausibleIntersection": [
+    0.345,
+    0.4828
+  ],
+  "sourceCoordinateSpace": "unchanged 3DGS PLY original coordinates; do not rescale camera/GS",
+  "sensitiveToClassDimensionAssumptions": true,
+  "anchorMedianFenceHeightBU": 0.6759,
+  "lanternHeightBU": 0.51746,
+  "impliedFenceHeightMeters": 1.502,
+  "impliedLanternHeightMeters": 1.15,
+  "agentReferenceActorHeightMeters": 1.73,
+  "agentReferenceActorHeightBU": 0.7785,
+  "legacyActorHeightBU": 1.73,
+  "legacyImpliedHeightMeters": 3.844,
+  "collisionGroundVerified": false,
+  "sceneLightingMatched": false,
+  "humanReviewed": false,
+  "scaleMustNotBeTreatedAsGroundTruth": true,
+  "resource": {
+    "candidateBlendPath": "/mnt/i/BlenderAssets/Incoming/WAR105-s3-scale-calibration-20261120/WAR105_S3_scale_0p45_UNAPPROVED.blend",
+    "cameraPreservation": "S0 S2 original scenes unchanged"
+  }
+}

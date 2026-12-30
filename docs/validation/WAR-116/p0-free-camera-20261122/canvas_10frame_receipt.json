@@ -1,0 +1,41 @@
+{
+  "at": 1795342884.833058,
+  "projectId": "agT7vpK6byyrnTd4jI1ps",
+  "url": "http://canvas.localhost/canvas/agT7vpK6byyrnTd4jI1ps",
+  "previousNodeCount": 9,
+  "nodeCount": 23,
+  "addedNodeIds": [
+    "war116-10frame-title",
+    "war116-10frame-frame-0001",
+    "war116-10frame-frame-0017",
+    "war116-10frame-frame-0032",
+    "war116-10frame-frame-0048",
+    "war116-10frame-frame-0063",
+    "war116-10frame-frame-0079",
+    "war116-10frame-frame-0094",
+    "war116-10frame-frame-0110",
+    "war116-10frame-frame-0125",
+    "war116-10frame-frame-0141",
+    "war116-10frame-new-contact",
+    "war116-10frame-ab-contact",
+    "war116-10frame-assessment"
+  ],
+  "publishedIds": [
+    "war116-10frame-ab-contact",
+    "war116-10frame-assessment",
+    "war116-10frame-frame-0001",
+    "war116-10frame-frame-0017",
+    "war116-10frame-frame-0032",
+    "war116-10frame-frame-0048",
+    "war116-10frame-frame-0063",
+    "war116-10frame-frame-0079",
+    "war116-10frame-frame-0094",
+    "war116-10frame-frame-0110",
+    "war116-10frame-frame-0125",
+    "war116-10frame-frame-0141",
+    "war116-10frame-new-contact",
+    "war116-10frame-title"
+  ],
+  "pixelChangeCount": 0,
+  "status": "PASS_READBACK"
+}

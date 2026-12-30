@@ -1,0 +1,13 @@
+{
+  "available_vram_bytes": 7231513516,
+  "comfyui_version": "0.44.0",
+  "input_source": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-008/qwen_b_run_01/output-00.png",
+  "lease_id": "8c54b184-7875-40cb-af59-37e6eec6e6b1",
+  "mode": "mono",
+  "model": "depth_anything_3_base.safetensors",
+  "queue_pending": 0,
+  "queue_running": 0,
+  "resolution": 504,
+  "scope": "single_image_not_metric_not_multiview",
+  "source_sha": "7117f519f709c8fa1f4092dc5a7130dd212c9aa607622dabc7d40bc812f2973d"
+}

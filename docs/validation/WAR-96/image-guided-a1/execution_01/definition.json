@@ -1,0 +1,222 @@
+{
+  "id": "qwen-image-v1",
+  "version": 1,
+  "description": "Qwen Image 2.1 general images plus two-view and four-view presets; three-view character sheets use the BF16 LoRA workflow",
+  "template": "qwen-image-v1.api.json",
+  "source": {
+    "path": "/home/sean/projects/comfy-ops/reference-workspace/catalog/qwen-concept.v1.json",
+    "sha256": "ff56cf7134b69f84749120bba48e546964c3e7c38ee19ae6856606c71295ab46",
+    "three_view_prompt_source": "/home/sean/projects/comfy-ops/reference-workspace/catalog/qwen-multiview.v3-simple.json"
+  },
+  "validation": {
+    "offline": "2026-10-23: workflow.py registry validation passed; qwen-image-v1 general and two-view/four-view definitions loaded, and qwen-image-v1 no longer exposes a three-view preset. Character three-view is qwen-character-sheet-v1.",
+    "end_to_end": {
+      "general": "2026-10-22: 4 ordered local references, Turbo INT8, 8 steps, 1024x1024 PNG",
+      "four-view": "2026-10-22: Turbo INT8, 8 steps, one appearance reference, 2048x1024; second prompt iteration visually checked; receipt tracking elapsed 8.364s",
+      "two-view": "2026-10-23: matched visual study, 2 character references × 3 seeds at 2048x1024; six completed runs; new shared definition offline plan passed."
+    },
+    "evidence": "/home/sean/projects/comfy-ops/experiments/workflow_skill_optimization_20261022/REPORT.md",
+    "limits": "Small sample. One same-seed general edit improved a seated pose after adding visible contact/composition cues; this is not a guarantee. Earlier three-view umbrella tests missed the side-profile prop, while the four-view sample preserved it; neither guarantees accessories or geometry generally. Four-view v1 blank-face wording propagated to other panels and was corrected in v2 for one character. No exact geometry or quantified identity guarantee. General 3-reference count and other dimensions not exhaustively verified. The matched 2026-10-23 view-count pilot found no visible shared front/side consistency loss when adding a back panel, but this remains a two-character, three-seed visual sample. Current Qwen Image 2.1 character three-view generation routes through qwen-character-sheet-v1 (BF16 Character Sheet LoRA); the former Turbo three-view preset is retired from discovery.",
+    "caller_forward_test": {
+      "date": "2026-10-22",
+      "agent": "Luna, independent context",
+      "skill_access": "catalog, canonical SKILL.md, references and list verified",
+      "evidence": "/home/sean/projects/comfy-ops/experiments/workflow_luna_forward_20261022/SUMMARY.md",
+      "runs": "general: 0/1/2/4 ordered references (including 896x1024); three-view: one appearance reference, new seed; all PNGs recovered and leases released"
+    },
+    "turbo_three_view_speed_sample": {
+      "date": "2026-10-22",
+      "evidence": "/home/sean/projects/comfy-ops/experiments/qwen_threeview_turbo_20261022/REPORT.md",
+      "same_input_bf16_seconds": 62.948,
+      "turbo_seconds": 33.078,
+      "measurement": "workflow runner receipt elapsed_seconds, from tracking start after submission to completion",
+      "sample_count": 1,
+      "limits": "Single matched-input run; not a stable throughput benchmark. Difference includes model and step-count change (BF16 25 steps vs Turbo 8)."
+    },
+    "four_view_prompt_iteration": {
+      "date": "2026-10-22",
+      "evidence": "/home/sean/projects/comfy-ops/experiments/qwen_fourview_faceless_20261022/REPORT.md",
+      "first_output": "run/output-00.png",
+      "first_iteration": "Front figure was correctly faceless, but blank-face instruction also propagated to the close-up and side view; rejected.",
+      "settings": "Turbo INT8, 8 steps, 2048x1024, one appearance reference, seed 421018",
+      "elapsed_seconds": 8.364,
+      "lease_id": "3dd38fe5-b4fb-450d-890a-71ff1c6f3f46",
+      "lease_reused_and_retained": true,
+      "limits": "One character and one successful prompt iteration; this is an agent visual spot-check, not user approval or a general guarantee of geometry, identity or accessory consistency.",
+      "visually_checked_sample": "run-v2/output-00.png"
+    }
+  },
+  "default_preset": "general",
+  "presets": {
+    "general": {
+      "description": "General image generation with 0–4 ordered references; Turbo INT8, 8 steps"
+    },
+    "four-view": {
+      "description": "Text task description (optionally one appearance reference) to enlarged face close-up, faceless frontal front view, side profile and back sheet; Turbo INT8, 8 steps",
+      "fixed_inputs": {
+        "1.unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+        "7.steps": 8
+      },
+      "parameter_defaults": {
+        "width": 2048,
+        "height": 1024
+      },
+      "references": {
+        "minimum": 0,
+        "maximum": 1
+      },
+      "prompt_suffix": "Composition: A clean, wide 2:1 landscape character reference sheet with exactly four adjacent vertical panels arranged left to right on one warm off-white background. Use a deliberate unequal layout: Panel 1 about 40% of the width and noticeably wider than all others, Panel 2 about 22%, Panel 3 about 19%, Panel 4 about 19%. No borders, dividers, text, labels, watermarks, or logos. Soft, even neutral studio lighting. When an appearance reference is provided, preserve its rendering style, line weight, texture, and shading; without a reference, use one consistent clean studio character-sheet style across all four panels. All panels depict the same character with matching hairstyle, clothing, body proportions, asymmetry, and accessories. Facial feature rules: when a reference image is provided, use it as the source for the character’s normal face; without one, derive the face from the written task description and keep it consistent across panels. The featureless-face instruction applies only to Panel 2. Panels 1 and 3 must show normal recognizable facial features; never copy Panel 2’s blank face into them.\nPanel 1: a very large, clear frontal face close-up of the character, filling nearly all of its wide panel. Tight headshot from the top of the hair to the shoulder line, showing the complete normal face, a short section of neck, and only the tops of the shoulders. Both eyes, eyebrows, nose, and mouth are clearly drawn. No chest or torso; do not zoom out to a bust shot. This is the only close-up panel and its face is not blank, masked, or obscured.\nPanel 2: a complete head-to-feet strict straight-on frontal view in a neutral symmetrical stance, as if the camera is directly in front of the character at eye level. Head, shoulders, chest, hips, knees, and both feet face directly toward the camera; the shoulder and hip lines are parallel to the picture plane and both feet point forward. Upright still pose, not a side view, three-quarter view, turned torso, or walking pose. This figure is faceless: replace the entire face with a perfectly smooth plain blank skin surface, without eyes or eyelids, eyebrows, nose or nostrils, lips, mouth, or any facial marks. Keep the head shape and hairstyle.\nPanel 3: a complete head-to-feet clean side profile of the character with a normal, clearly visible human profile face, including eye, eyebrow, nose, lips, and chin. Panel 4: a complete head-to-feet back view. Keep the front, side, and back figures similarly scaled and fully visible. Keep the face blank only in Panel 2. Do not redesign the character, change proportions, or invent accessories."
+    },
+    "two-view": {
+      "description": "One confirmed appearance reference to front and strict side sheet; Turbo INT8, 8 steps",
+      "fixed_inputs": {
+        "1.unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+        "7.steps": 8
+      },
+      "parameter_defaults": {
+        "width": 2048,
+        "height": 1024
+      },
+      "references": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "prompt_suffix": "Composition: Clean wide 2:1 landscape layout on a warm off-white background with exactly two equal adjacent vertical panels. No frames, borders, dividers, text, labels, watermarks, or logos. Soft, even neutral studio lighting across both panels. Rendering style, line weight, texture, and shading must strictly match the reference image. Two full-height, identically scaled figures of the reference subject arranged left to right: strict Front View and clean Side Profile. Neutral relaxed stance, head to feet visible in every figure. Soft oval floor shadows. Consistency & Constraints: Preserve exact identity, hair, normal facial features, garments, asymmetry, and accessories from the reference. Do not add, redesign, beautify, age, or extrapolate items based on lore/profession. No extra characters, shifting proportions, extra limbs, or style drift. Keep the front face normally visible; keep the side view a true profile with natural facial profile and angle-based occlusion."
+    }
+  },
+  "parameters": {
+    "prompt": {
+      "type": "string",
+      "required": true,
+      "target": [
+        "5",
+        "prompt"
+      ]
+    },
+    "negative_prompt": {
+      "type": "string",
+      "default": "",
+      "minLength": 0,
+      "target": [
+        "5",
+        "negative_prompt"
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "default": 421017,
+      "minimum": 0,
+      "maximum": 18446744073709551615,
+      "target": [
+        "7",
+        "seed"
+      ]
+    },
+    "width": {
+      "type": "integer",
+      "default": 1024,
+      "minimum": 256,
+      "maximum": 2048,
+      "multipleOf": 32,
+      "target": [
+        "6",
+        "width"
+      ]
+    },
+    "height": {
+      "type": "integer",
+      "default": 1024,
+      "minimum": 256,
+      "maximum": 2048,
+      "multipleOf": 32,
+      "target": [
+        "6",
+        "height"
+      ]
+    }
+  },
+  "references": {
+    "minimum": 0,
+    "maximum": 4,
+    "node": "5",
+    "input_prefix": "images.image_",
+    "index_start": 1,
+    "loader": "LoadImage",
+    "field": "image",
+    "prompt_binding": "qwen"
+  },
+  "output": {
+    "node": "9",
+    "field": "images",
+    "extension": ".png",
+    "prefix_target": [
+      "9",
+      "filename_prefix"
+    ]
+  },
+  "models": [
+    [
+      "1",
+      "unet_name"
+    ],
+    [
+      "2",
+      "clip_name"
+    ],
+    [
+      "3",
+      "vae_name"
+    ]
+  ],
+  "four_view_prompt_iteration": {
+    "date": "2026-10-22",
+    "evidence": "/home/sean/projects/comfy-ops/experiments/qwen_fourview_faceless_20261022/REPORT.md",
+    "first_output": "run/output-00.png",
+    "first_iteration": "Front figure was correctly faceless, but blank-face instruction also propagated to close-up and side; rejected.",
+    "settings": "Turbo INT8, 8 steps, 2048x1024, one appearance reference; latest seed 421023",
+    "latest_elapsed_seconds": 8.36,
+    "lease_id": "3dd38fe5-b4fb-450d-890a-71ff1c6f3f46",
+    "lease_reused_and_retained": true,
+    "limits": "One-character text-only runs are now supported alongside one-reference runs. Latest reference-led prompt sample has a strict frontal featureless front, visible close-up face and visible side profile; text-only identity consistency remains under evaluation. Close-up may extend into upper chest; prompt compliance is not guaranteed.",
+    "visually_checked_sample": "run-v7/output-00.png"
+  },
+  "four_view_text_only_samples": {
+    "date": "2026-10-22",
+    "evidence": "/home/sean/projects/comfy-ops/experiments/qwen_fourview_prompt_driven_20261022/REPORT.md",
+    "settings": "Turbo INT8, 8 steps, 2048x1024, zero references, seeds 421024-421026",
+    "sample_count": 3,
+    "visually_checked_samples": [
+      "01_run/output-00.png",
+      "02_run/output-00.png",
+      "03_run/output-00.png"
+    ],
+    "limits": "Three text-only samples produced four-panel human character sheets with visible face closeups and side profiles and faceless frontal views. Identity details, gender interpretation, and accessory consistency vary; this is a small sample."
+  },
+  "four_view_face_first_samples": {
+    "date": "2026-10-22",
+    "evidence": "/home/sean/projects/comfy-ops/experiments/qwen_fourview_face_first_20261022/REPORT.md",
+    "settings": "Turbo INT8, 8 steps, 2048x1024, zero references, seeds 421027-421029",
+    "sample_count": 3,
+    "visually_checked_samples": [
+      "01_run/output-00.png",
+      "02_run/output-00.png",
+      "03_run/output-00.png"
+    ],
+    "limits": "All three samples follow face close-up, faceless frontal, side, back order. Wider first panel improves face prominence but narrows three full-body panels; detailed pose and accessory consistency remain model-dependent."
+  },
+  "four_view_staged_consistency_samples": {
+    "date": "2026-10-22",
+    "evidence": "/home/sean/projects/comfy-ops/experiments/qwen_fourview_staged_consistency_20261022/REPORT.md",
+    "implementation": "qwen_fourview_from_task.py: text task description -> full-body appearance image -> automatically use it as the four-view reference; no approval pause",
+    "sample_count": 2,
+    "visually_checked_samples": [
+      "01_run/four-view/output-00.png",
+      "03_run/four-view/output-00.png"
+    ],
+    "limits": "Two cases preserved fixed hip pouch/manual and back-carried guitar placement across views. Small sample; not a general guarantee."
+  },
+  "definition_sha256": "1317d14a42827b5d981000c6c5de26633bca9ec833f35eaef62b39d52a94b633",
+  "template_sha256": "bdb05125e1c3deee300509ea96e5d6793270235cdd3fc489698849b073008853",
+  "selected_preset": "general",
+  "prompt_suffix": ""
+}

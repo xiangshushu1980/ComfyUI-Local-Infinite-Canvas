@@ -1,0 +1,369 @@
+{
+  "image_sha256": "ee02e80157f45940b6825a2c1ce89b3a13981095bc13ac9a47cf943e888846ca",
+  "not": "DA3 output, measured model, direct pixel-to-3D reconstruction, or Blender-built scene",
+  "objects": [
+    {
+      "box_max": [
+        2.5,
+        2,
+        0
+      ],
+      "box_min": [
+        -2.5,
+        -2,
+        -0.1
+      ],
+      "color": [
+        155,
+        165,
+        174
+      ],
+      "color_name": "M_room",
+      "id": "room_floor",
+      "provenance": "inferred_scale"
+    },
+    {
+      "box_max": [
+        -2.42,
+        2,
+        2.8
+      ],
+      "box_min": [
+        -2.5,
+        -2,
+        0.0
+      ],
+      "color": [
+        197,
+        203,
+        213
+      ],
+      "color_name": "M_room",
+      "id": "room_west",
+      "provenance": "inferred_room_shell"
+    },
+    {
+      "box_max": [
+        1.22,
+        2.02,
+        2.8
+      ],
+      "box_min": [
+        -2.5,
+        1.94,
+        0.0
+      ],
+      "color": [
+        197,
+        203,
+        213
+      ],
+      "color_name": "M_room",
+      "id": "room_back_left",
+      "provenance": "inferred_room_shell"
+    },
+    {
+      "box_max": [
+        2.5,
+        2.02,
+        2.8
+      ],
+      "box_min": [
+        2.12,
+        1.94,
+        0.0
+      ],
+      "color": [
+        197,
+        203,
+        213
+      ],
+      "color_name": "M_room",
+      "id": "room_back_right",
+      "provenance": "inferred_room_shell"
+    },
+    {
+      "box_max": [
+        2.12,
+        2.02,
+        2.8
+      ],
+      "box_min": [
+        1.22,
+        1.94,
+        2.05
+      ],
+      "color": [
+        197,
+        203,
+        213
+      ],
+      "color_name": "M_room",
+      "id": "room_back_header",
+      "provenance": "image_inferred"
+    },
+    {
+      "box_max": [
+        2.5,
+        2,
+        2.8
+      ],
+      "box_min": [
+        2.42,
+        -2,
+        0.0
+      ],
+      "color": [
+        197,
+        203,
+        213
+      ],
+      "color_name": "M_room",
+      "id": "room_east",
+      "provenance": "inferred_room_shell"
+    },
+    {
+      "box_max": [
+        2.12,
+        1.94,
+        2.05
+      ],
+      "box_min": [
+        1.22,
+        1.91,
+        0
+      ],
+      "color": [
+        146,
+        158,
+        142
+      ],
+      "color_name": "M_rear",
+      "id": "rear_door",
+      "provenance": "image_observed_same_back_wall"
+    },
+    {
+      "box_max": [
+        0.5700000000000001,
+        1.73,
+        0.75
+      ],
+      "box_min": [
+        -1.53,
+        0.9700000000000001,
+        0.67
+      ],
+      "color": [
+        150,
+        121,
+        90
+      ],
+      "color_name": "M_north",
+      "id": "north_table",
+      "provenance": "image_size_heuristic"
+    },
+    {
+      "box_max": [
+        -1.3900000000000001,
+        1.11,
+        0.67
+      ],
+      "box_min": [
+        -1.4700000000000002,
+        1.03,
+        0
+      ],
+      "color": [
+        150,
+        121,
+        90
+      ],
+      "color_name": "M_table",
+      "id": "table_leg_0_0",
+      "provenance": "image_inferred_legs"
+    },
+    {
+      "box_max": [
+        -1.3900000000000001,
+        1.6700000000000002,
+        0.67
+      ],
+      "box_min": [
+        -1.4700000000000002,
+        1.59,
+        0
+      ],
+      "color": [
+        150,
+        121,
+        90
+      ],
+      "color_name": "M_table",
+      "id": "table_leg_0_1",
+      "provenance": "image_inferred_legs"
+    },
+    {
+      "box_max": [
+        0.5100000000000001,
+        1.11,
+        0.67
+      ],
+      "box_min": [
+        0.4300000000000001,
+        1.03,
+        0
+      ],
+      "color": [
+        150,
+        121,
+        90
+      ],
+      "color_name": "M_table",
+      "id": "table_leg_1_0",
+      "provenance": "image_inferred_legs"
+    },
+    {
+      "box_max": [
+        0.5100000000000001,
+        1.6700000000000002,
+        0.67
+      ],
+      "box_min": [
+        0.4300000000000001,
+        1.59,
+        0
+      ],
+      "color": [
+        150,
+        121,
+        90
+      ],
+      "color_name": "M_table",
+      "id": "table_leg_1_1",
+      "provenance": "image_inferred_legs"
+    },
+    {
+      "box_max": [
+        -0.010000000000000009,
+        0.54,
+        0.49
+      ],
+      "box_min": [
+        -0.55,
+        0.020000000000000018,
+        0.43
+      ],
+      "color": [
+        38,
+        48,
+        63
+      ],
+      "color_name": "M_visitor",
+      "id": "visitor_chair",
+      "provenance": "image_inferred"
+    },
+    {
+      "box_max": [
+        -0.010000000000000009,
+        0.54,
+        0.86
+      ],
+      "box_min": [
+        -0.55,
+        0.48,
+        0.48
+      ],
+      "color": [
+        38,
+        48,
+        63
+      ],
+      "color_name": "M_visitor",
+      "id": "visitor_chair",
+      "provenance": "image_inferred"
+    },
+    {
+      "box_max": [
+        -1.6799999999999997,
+        0.17,
+        0.83
+      ],
+      "box_min": [
+        -2.46,
+        -0.37,
+        0
+      ],
+      "color": [
+        165,
+        149,
+        127
+      ],
+      "color_name": "M_west",
+      "id": "west_cabinet",
+      "provenance": "image_inferred"
+    },
+    {
+      "box_max": [
+        -1.77,
+        1.375,
+        1.62
+      ],
+      "box_min": [
+        -2.35,
+        1.025,
+        0
+      ],
+      "color": [
+        190,
+        183,
+        164
+      ],
+      "color_name": "M_west",
+      "id": "west_shelf",
+      "provenance": "image_inferred"
+    },
+    {
+      "box_max": [
+        -0.8199999999999998,
+        1.4500000000000002,
+        0.785
+      ],
+      "box_min": [
+        -1.2799999999999998,
+        1.17,
+        0.75
+      ],
+      "color": [
+        245,
+        241,
+        218
+      ],
+      "color_name": "M_documents",
+      "id": "documents",
+      "provenance": "image_observed_support"
+    },
+    {
+      "box_max": [
+        0.06000000000000005,
+        1.5250000000000001,
+        0.775
+      ],
+      "box_min": [
+        -0.33999999999999997,
+        1.235,
+        0.75
+      ],
+      "color": [
+        52,
+        103,
+        184
+      ],
+      "color_name": "M_blue",
+      "id": "blue_folder",
+      "provenance": "image_observed_support"
+    }
+  ],
+  "script_fused": false,
+  "source": "2D manually delimited image ROI + VLM semantic identities + hand-estimated metric boxes",
+  "status": "HEURISTIC_IMAGE_GUIDED_REFERENCE_ONLY"
+}

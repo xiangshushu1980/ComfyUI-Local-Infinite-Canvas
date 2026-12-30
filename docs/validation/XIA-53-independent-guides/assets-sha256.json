@@ -1,0 +1,60 @@
+{
+  "fox": {
+    "ref-master": {
+      "filename": "XIA53_independent_fox_ref-master.png",
+      "panel_index": 0,
+      "sha256": "23d8a4fe56a3a249c1d81fa6d54dd70632c9820b63b7620b9fa82da46a21bffa",
+      "image_size": [
+        1024,
+        576
+      ]
+    },
+    "guide-crouch": {
+      "filename": "XIA53_independent_fox_guide-crouch.png",
+      "panel_index": 1,
+      "sha256": "3ab9a85724b7e8737a850bafb10af989655352e338d874a788e4e616f02a9cd7",
+      "image_size": [
+        1024,
+        576
+      ]
+    },
+    "guide-air": {
+      "filename": "XIA53_independent_fox_guide-air.png",
+      "panel_index": 2,
+      "sha256": "1fd39f0b6bfba380c96d6468cd571c264c21b83a912584770653c7016385a82c",
+      "image_size": [
+        1024,
+        576
+      ]
+    }
+  },
+  "dialogue": {
+    "ref-master": {
+      "filename": "XIA53_independent_dialogue_ref-master.png",
+      "panel_index": 0,
+      "sha256": "721617ab9d9f761c4c515da270de72fe3c7087b381a1a35e34412c4dbada75bf",
+      "image_size": [
+        1024,
+        576
+      ]
+    },
+    "guide-man": {
+      "filename": "XIA53_independent_dialogue_guide-man.png",
+      "panel_index": 1,
+      "sha256": "0b30f2f490edc93ac2d920745fec8f58443f670dc53d9e12f6e35381f84267f2",
+      "image_size": [
+        1024,
+        576
+      ]
+    },
+    "guide-woman": {
+      "filename": "XIA53_independent_dialogue_guide-woman.png",
+      "panel_index": 2,
+      "sha256": "debc7e1bd75fc9027a284f6d1490eb4bb3593a4d057520b6bf60dd204335086f",
+      "image_size": [
+        1024,
+        576
+      ]
+    }
+  }
+}

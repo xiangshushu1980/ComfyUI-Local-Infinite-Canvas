@@ -1,0 +1,276 @@
+{
+  "schema": "war126-r1b-provisional-scenemap/v0",
+  "verifiedForAgentUse": false,
+  "notProductionInput": true,
+  "sceneId": "Studio11",
+  "sourceGitRevision": "d5b6e67d7610473d532f4a866fe4009806732e43",
+  "coordinateSystem": "Blender RH Z-up, meters",
+  "identityMode": "P4 associative labels provided as known clusters; no autonomous re-identification",
+  "fusion": {
+    "depthBandM": 0.75,
+    "minMaskScore": 0.5,
+    "upstreamFunctions": [
+      "SplatGrid.fromSplatEntity",
+      "liftMask",
+      "SegmentationRegistry.upsert"
+    ]
+  },
+  "rooms": [],
+  "portals": [],
+  "floors": [],
+  "objects": [
+    {
+      "id": "studio11_table",
+      "label": "dining table",
+      "sourceCluster": "table",
+      "identitySource": "single class scene object selected in WAR-121",
+      "status": "PROVISIONAL_VISUAL_SEMANTIC_CANDIDATE",
+      "classEvidence": "preexisting YOLO11m-seg masks",
+      "inferenceThisRound": false,
+      "cameraFrames": [
+        1,
+        24,
+        48,
+        71,
+        94,
+        141
+      ],
+      "sourceMaskCount": 6,
+      "sourceMaskPaths": [
+        "/mnt/i/BlenderAssets/Incoming/WAR121-second-round-20261123/yolo_table_0001_inst03.png",
+        "/mnt/i/BlenderAssets/Incoming/WAR121-second-round-20261123/yolo_table_0024_inst03.png",
+        "/mnt/i/BlenderAssets/Incoming/WAR121-second-round-20261123/yolo_table_0048_inst03.png",
+        "/mnt/i/BlenderAssets/Incoming/WAR121-second-round-20261123/yolo_table_0071_inst00.png",
+        "/mnt/i/BlenderAssets/Incoming/WAR121-second-round-20261123/yolo_table_0094_inst00.png",
+        "/mnt/i/BlenderAssets/Incoming/WAR121-second-round-20261123/yolo_table_0141_inst00.png"
+      ],
+      "croppedObservations": 0,
+      "splatMembershipCount": 3256,
+      "voteAtLeast2Candidates": 3256,
+      "candidateCentroidWorldBlenderM": [
+        1.2052291422459944,
+        -1.586455920111635,
+        0.7459897547412528
+      ],
+      "selectedSplatBoundsWorldBlenderM": {
+        "minXYZ": [
+          0.4026159644126892,
+          -2.124086856842041,
+          -0.00822705402970314
+        ],
+        "maxXYZ": [
+          1.7419308423995972,
+          -1.1670554876327515,
+          0.9046769738197327
+        ]
+      },
+      "boundsAreVisibleSplatEvidenceOnly": true,
+      "geometryVerified": false,
+      "orientationVerified": false,
+      "volumeVerified": false,
+      "collider": null,
+      "safeForAutomaticNavigation": false,
+      "evidenceStatus": "UNVERIFIED unless separately certified by WAR-121 P4; this output never activates a collider"
+    },
+    {
+      "id": "studio11_chair-cluster-01",
+      "label": "chair",
+      "sourceCluster": "P4_Chair_Cluster_01",
+      "identitySource": "WAR-121 P4 candidate association, not auto recovered by segment-3gs",
+      "status": "PROVISIONAL_VISUAL_SEMANTIC_CANDIDATE",
+      "classEvidence": "preexisting YOLO11m-seg masks",
+      "inferenceThisRound": false,
+      "cameraFrames": [
+        1,
+        24,
+        48,
+        71,
+        94
+      ],
+      "sourceMaskCount": 5,
+      "sourceMaskPaths": [
+        "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0001_i01.png",
+        "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0024_i01.png",
+        "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0048_i00.png",
+        "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0071_i02.png",
+        "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0094_i03.png"
+      ],
+      "croppedObservations": 0,
+      "splatMembershipCount": 1063,
+      "voteAtLeast2Candidates": 1063,
+      "candidateCentroidWorldBlenderM": [
+        1.4126376421633242,
+        -2.3448342189178755,
+        0.5202547274419255
+      ],
+      "selectedSplatBoundsWorldBlenderM": {
+        "minXYZ": [
+          0.8376070857048035,
+          -2.765892744064331,
+          -0.03824210539460182
+        ],
+        "maxXYZ": [
+          1.8218783140182495,
+          -1.8327614068984985,
+          0.8319466710090637
+        ]
+      },
+      "boundsAreVisibleSplatEvidenceOnly": true,
+      "geometryVerified": false,
+      "orientationVerified": false,
+      "volumeVerified": false,
+      "collider": null,
+      "safeForAutomaticNavigation": false,
+      "evidenceStatus": "UNVERIFIED unless separately certified by WAR-121 P4; this output never activates a collider"
+    },
+    {
+      "id": "studio11_chair-cluster-02",
+      "label": "chair",
+      "sourceCluster": "P4_Chair_Cluster_02",
+      "identitySource": "WAR-121 P4 candidate association, not auto recovered by segment-3gs",
+      "status": "PROVISIONAL_VISUAL_SEMANTIC_CANDIDATE",
+      "classEvidence": "preexisting YOLO11m-seg masks",
+      "inferenceThisRound": false,
+      "cameraFrames": [
+        1,
+        24,
+        48,
+        71,
+        94
+      ],
+      "sourceMaskCount": 5,
+      "sourceMaskPaths": [
+        "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0001_i00.png",
+        "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0024_i00.png",
+        "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0048_i02.png",
+        "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0071_i01.png",
+        "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0094_i01.png"
+      ],
+      "croppedObservations": 5,
+      "splatMembershipCount": 1679,
+      "voteAtLeast2Candidates": 1679,
+      "candidateCentroidWorldBlenderM": [
+        1.3066666064481072,
+        -1.0239081353286392,
+        0.5054277278985739
+      ],
+      "selectedSplatBoundsWorldBlenderM": {
+        "minXYZ": [
+          0.6729722619056702,
+          -1.638770580291748,
+          0.003615156514570117
+        ],
+        "maxXYZ": [
+          1.7058948278427124,
+          -0.7843937873840332,
+          0.8332517743110657
+        ]
+      },
+      "boundsAreVisibleSplatEvidenceOnly": true,
+      "geometryVerified": false,
+      "orientationVerified": false,
+      "volumeVerified": false,
+      "collider": null,
+      "safeForAutomaticNavigation": false,
+      "evidenceStatus": "UNVERIFIED unless separately certified by WAR-121 P4; this output never activates a collider"
+    },
+    {
+      "id": "studio11_couch-cluster-03",
+      "label": "couch",
+      "sourceCluster": "P4_Couch_Cluster_03",
+      "identitySource": "WAR-121 P4 candidate association, not auto recovered by segment-3gs",
+      "status": "PROVISIONAL_VISUAL_SEMANTIC_CANDIDATE",
+      "classEvidence": "preexisting YOLO11m-seg masks",
+      "inferenceThisRound": false,
+      "cameraFrames": [
+        1,
+        24,
+        48
+      ],
+      "sourceMaskCount": 3,
+      "sourceMaskPaths": [
+        "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_couch_f0001_i02.png",
+        "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_couch_f0024_i02.png",
+        "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_couch_f0048_i01.png"
+      ],
+      "croppedObservations": 3,
+      "splatMembershipCount": 2678,
+      "voteAtLeast2Candidates": 2678,
+      "candidateCentroidWorldBlenderM": [
+        3.2172609018335776,
+        -2.219308075751717,
+        0.5552681526523904
+      ],
+      "selectedSplatBoundsWorldBlenderM": {
+        "minXYZ": [
+          2.428955078125,
+          -2.773437976837158,
+          0.14173588156700134
+        ],
+        "maxXYZ": [
+          3.927429676055908,
+          -1.6364378929138184,
+          0.7343071699142456
+        ]
+      },
+      "boundsAreVisibleSplatEvidenceOnly": true,
+      "geometryVerified": false,
+      "orientationVerified": false,
+      "volumeVerified": false,
+      "collider": null,
+      "safeForAutomaticNavigation": false,
+      "evidenceStatus": "UNVERIFIED unless separately certified by WAR-121 P4; this output never activates a collider"
+    },
+    {
+      "id": "studio11_chair-cluster-04",
+      "label": "chair",
+      "sourceCluster": "P4_Chair_Cluster_04",
+      "identitySource": "WAR-121 P4 candidate association, not auto recovered by segment-3gs",
+      "status": "PROVISIONAL_VISUAL_SEMANTIC_CANDIDATE",
+      "classEvidence": "preexisting YOLO11m-seg masks",
+      "inferenceThisRound": false,
+      "cameraFrames": [
+        71
+      ],
+      "sourceMaskCount": 1,
+      "sourceMaskPaths": [
+        "/mnt/i/BlenderAssets/Incoming/WAR121-P4-20261123/p4_chair_f0071_i04.png"
+      ],
+      "croppedObservations": 0,
+      "splatMembershipCount": 434,
+      "voteAtLeast2Candidates": 0,
+      "candidateCentroidWorldBlenderM": [
+        0.8558241240165201,
+        -2.4296877216633566,
+        0.6880745825954296
+      ],
+      "selectedSplatBoundsWorldBlenderM": {
+        "minXYZ": [
+          0.42657336592674255,
+          -2.765892744064331,
+          0.20156437158584595
+        ],
+        "maxXYZ": [
+          1.5787478685379028,
+          -1.9881137609481812,
+          0.8326302170753479
+        ]
+      },
+      "boundsAreVisibleSplatEvidenceOnly": true,
+      "geometryVerified": false,
+      "orientationVerified": false,
+      "volumeVerified": false,
+      "collider": null,
+      "safeForAutomaticNavigation": false,
+      "evidenceStatus": "UNVERIFIED unless separately certified by WAR-121 P4; this output never activates a collider"
+    }
+  ],
+  "missingCapabilities": [
+    "room and portal topology",
+    "reliable object extent",
+    "occlusion-aware instance association",
+    "collider geometry",
+    "cross-scene generalization"
+  ],
+  "warning": "An R1b diagnostic preview only. Do not use this as full semantic map or physics/navigation ground truth."
+}

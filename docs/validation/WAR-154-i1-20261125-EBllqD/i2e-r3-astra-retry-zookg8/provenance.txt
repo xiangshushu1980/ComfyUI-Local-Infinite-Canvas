@@ -1,0 +1,32 @@
+1173af45f5d2dc26bfe78893745fd2186453449c
+## war-154/i2
+ README.md           |  10 +-
+ VALIDATION.md       |  15 ++
+ pdocs.py            | 529 ++++++++++++++++++++++++++++++++++++++--------------
+ tests/test_pdocs.py | 291 +++++++++++++++++++++++++++++
+ 4 files changed, 705 insertions(+), 140 deletions(-)
+Python 3.12.3
+git version 2.43.0
+ripgrep 15.2.0 (rev e89fff89ac)
+v24.18.0
+qmd 2.9.0 (aa247d0)
+lychee 0.24.2
+3f5cbf656ea6febd357d13f3226d6ac93dcfd94f54c791795021e7f792c183f4  /home/sean/projects/project-docs-cli-worktrees/war-154-i2/pdocs.py
+29ed249639599e22395783baeb2e7597c367e53990d8e6fc0eae1e5f674cdd4e  /home/sean/projects/project-docs-cli-worktrees/war-154-i2/tests/test_pdocs.py
+e775948511e32152eb9f77521c5148d05b4f6a796b280629035bd1366fb03215  /home/sean/projects/project-docs-cli-worktrees/war-154-i2/README.md
+db05fef741a7bcb206d7c762858dfdfcc937f6ce45477bd454d3b88f7e4fd5ff  /home/sean/projects/project-docs-cli-worktrees/war-154-i2/VALIDATION.md
+850b36ed5d41512271c7bab5875cc6b0cb3ec6713224e9036cf3a7bb2af24952  /tmp/war152-r1b-BABeYx/runtime/node_modules/.bin/qmd
+050a210e159534d590ec0a0390b2fe94b2c35ab9976d0e85838f3e63b244a986  /tmp/war152-r1b-BABeYx/runtime/node_modules/@tobilu/qmd/bin/../dist/cli/qmd.js
+5c44b077feb43359fb7ad0fd60452e33e1ed8a7bfdbfe6fdad029a020252943b  /tmp/war152-r1a-fx1VAC/lychee
+3114801c615811addea49e494132325adf868b3e776b0ba6e8763af414285b21  /home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/I2-governance-priority-decision-20261125.md
+7e0c66a14fddc6b2b2fa4397012e96bae9c68783c748cfc3e3d940780e5f2a51  /home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2e-astra-veRmx6/I2e-functional-review.md
+40c420d1773c5bab3984c9c2a14afd58b37b006c548ae1477c29e63354d78ac2  /home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2e-astra-veRmx6/probe.py
+2f20a17c4c956da450728f2b1af75e584421b2680e70fc2f022c9469845d5840  /home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2e-astra-veRmx6/probes.json
+79aea1d869f92b420b61d6bf8d08ba7166d9607510f4461de0a81744d0fd8677  /home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2e-r1-Riz9Fn/r1-probe.py
+a05fc7f7f2fbfe24253741d836faf31ac050a068394e550f6e264df0d95033b6  /home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2e-r1-Riz9Fn/probes-r1.json
+3eb75c8eee60833ec64c9a87fbd5d6809b8a832e24d265c1a6c0f3fda37d8d1a  /home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2e-r1-Riz9Fn/suite.txt
+7240dc54cd19d74eda8bcf33351390396f219455457e8d82bf693b3e0a58baa0  /home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2e-r1-Riz9Fn/live-summary.json
+13e6a53192db262cc5fac105656fd55146fd0b0b205135dcf04edb84bc756432  /home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2e-r2-sol-ndVo4r/r2-result.md
+1b3a63b37a3b288fd0cf8b4a35293f3245ddb0e26b139e22a59c2a5a4ace3f48  /home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2e-r2-sol-ndVo4r/r2-astra-qmd-probe.py
+b77f2d691b6a0abc2a90145d91ff1559935a4fe98fab27293b2cd010a64e297d  /home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2e-r2-sol-ndVo4r/coordinator-suite.txt
+132370b4d5629b2cee85cde37d5d28a38b8435f1eb4fa7d22a672bb0885513d4  /home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2e-r2-sol-ndVo4r/coordinator-probes.json

@@ -1,0 +1,37 @@
+{
+  "group": "D1",
+  "source_sha256": "c99e3261ca60e449c25ab25fcadf7ef59336422f0cd0e20f4c30b3cc189d0f61",
+  "edited_sha256": null,
+  "camera": {
+    "yaw": 180,
+    "pitch": 0,
+    "hfov": 90,
+    "w": 1200,
+    "h": 960,
+    "polygon": [
+      [
+        475,
+        95
+      ],
+      [
+        725,
+        95
+      ],
+      [
+        725,
+        870
+      ],
+      [
+        475,
+        870
+      ]
+    ],
+    "feather": 18
+  },
+  "outside_exact": true,
+  "support_fraction": 0.03485584259033203,
+  "changed_fraction": 0.006485939025878906,
+  "support_pixels_left_edge": 408,
+  "support_pixels_right_edge": 408,
+  "synthetic_only": true
+}

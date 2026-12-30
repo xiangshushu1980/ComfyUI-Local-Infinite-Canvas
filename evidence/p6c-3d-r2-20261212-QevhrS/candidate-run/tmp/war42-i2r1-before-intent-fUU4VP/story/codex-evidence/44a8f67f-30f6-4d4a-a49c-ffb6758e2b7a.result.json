@@ -1,0 +1,16 @@
+{
+  "attempt": {
+    "projectId": "review-before-intent",
+    "attemptId": "44a8f67f-30f6-4d4a-a49c-ffb6758e2b7a",
+    "executor": "codex-compiler",
+    "requestId": "9fc08110-5128-4e7f-af88-02d9a495ca7c",
+    "requestSha": "5cf1c74fd7f9f9a3a7fea31d9c300cbe148b0c64240c70f7ca47c671a8b06602"
+  },
+  "threadId": "test-thread-before-intent",
+  "turnId": "test-turn-before-intent",
+  "at": 1797076467243,
+  "status": "completed",
+  "raw": "{\"prompt\":\"controlled result\",\"shotSummary\":\"controlled summary\"}",
+  "output": "{\"kind\":\"segment-manifest/1\",\"probe\":true,\"prompt\":\"controlled result\",\"shotSummary\":\"controlled summary\",\"requestSha\":\"5cf1c74fd7f9f9a3a7fea31d9c300cbe148b0c64240c70f7ca47c671a8b06602\",\"parameters\":{\"kind\":\"text-compiler-probe\",\"model\":\"test-only\",\"effort\":\"low\"},\"inputs\":[{\"projectId\":\"review-before-intent\",\"objectId\":\"shot-0abd86278e2965546e40531ecae9795b1995977d\",\"versionId\":\"f03be771-0694-443d-87e4-927a39d12cd8\",\"sha256\":\"1aa82bdaa3eabb19a4c8db60704289a7e8d40aca3b10097a0db4863150376e82\",\"bytes\":2860},{\"projectId\":\"review-before-intent\",\"objectId\":\"shot-b8495e551bba57957ab49b4a0fe6365ed5055c95\",\"versionId\":\"616d7472-9db2-41a6-95df-f25b93ff10af\",\"sha256\":\"95a72eeaa18efd0968feee08c24d3cc6b3e65a7f46ac562c1c426157dcc1ffcd\",\"bytes\":2763}],\"dependencies\":[{\"taskId\":\"bf96e8c4-8c24-4a2a-a1ce-2fa49f2e4404\",\"attemptId\":\"2f69a0ff-b0fe-413d-ab27-23dfbea789e2\",\"result\":{\"sha256\":\"65c2ba904390dd48d0ada2362a8f67259e4fb83e11ffe83c261c8d39deb4f044\",\"bytes\":427},\"actual\":{\"sha256\":\"65c2ba904390dd48d0ada2362a8f67259e4fb83e11ffe83c261c8d39deb4f044\",\"bytes\":427}}],\"threadId\":\"test-thread-before-intent\",\"turnId\":\"test-turn-before-intent\"}",
+  "outputSha": "e77b381bcba391aa4f3f97ac60a98dc6242e1d60b720ff0cd79f7e80371c9eed"
+}

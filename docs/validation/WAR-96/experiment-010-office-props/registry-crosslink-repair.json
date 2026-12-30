@@ -1,0 +1,26 @@
+{
+  "event": "WRONG_GROUP_MEMBER_INDEX_FROM_010_PUBLICATION_FACADE",
+  "atUtc": "2026-11-19T13:30:04.938392+00:00",
+  "oldRegistrySha256": "f79c3a605b04c538285cf8b5d76a9828c4e0dc2d7eeb01dbe1916ae2f34422ca",
+  "old9Count": 30,
+  "old10Count": 3,
+  "wrongNodeIds": [
+    "war96-010-da3-depth",
+    "war96-010-da3-confidence",
+    "war96-010-blender-main",
+    "war96-010-blender-top",
+    "war96-010-blender-reverse",
+    "war96-010-phone-moved-main",
+    "war96-010-phone-moved-top",
+    "war96-010-phone-moved-reverse",
+    "war96-010-initial-detail",
+    "war96-010-moved-detail",
+    "war96-010-desk-review-contact"
+  ],
+  "reason": "009 publisher lookup hardcoded group 9 and was reused for 010 output; actual Canvas IDs and visual nodes unaffected",
+  "repair": "partition 010-prefixed IDs to 010 group and preserve 009 members; update current stage per 009/010 publication",
+  "noCanvasNodeChanges": true,
+  "repairedRegistrySha256": "1f0869fd40c7556a38bfdb8a58a0acb7908058ed899b5da5d018c406c31e466e",
+  "new9Count": 19,
+  "new10Count": 14
+}

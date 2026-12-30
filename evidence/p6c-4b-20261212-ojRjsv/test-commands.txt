@@ -1,0 +1,5 @@
+All commands in isolated C4 candidate, env -i private HOME/TMPDIR/XDG, NODE_ENV=test LANG=C.UTF-8.
+node --import tsx --test --test-concurrency=2 packages/server/src/models/{professional-provider,professional-candidates,strata-responses,strata-failure}.test.ts
+Final cumulative directed: node --import tsx --test --test-concurrency=2 packages/server/src/models/{professional-provider,professional-candidates,strata-responses,strata-failure,professional-sdk,director-text,professional-chat-fork,professional-usage,professional-work-context,professional-activity,hive-memory-admission,strata-lifecycle,strata-lease-protocol,strata-drain-barrier,strata-real-io}.test.ts
+Typecheck: node_modules/.bin/tsc -p packages/server/tsconfig.json --pretty false; cmp C3 R2a tsc.log.
+Only injected fetch fixtures for new SDK tests; no external or live inference endpoint.

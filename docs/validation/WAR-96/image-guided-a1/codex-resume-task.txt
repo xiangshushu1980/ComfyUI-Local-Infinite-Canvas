@@ -1,0 +1,6 @@
+继续同一个 WAR-96 单张图片生成任务。此前你的 workspace-write sandbox 对 NVML/Hive 访问受限、未申请租约也未提交任何任务。现在按 Eric **用户既有** Codex 配置运行（不是修改配置），请以真正 host shell 重新检查：
+1) CODEX_THREAD_ID 非空且是本 Codex 线程的真实 ID；不要在输出中打印具体 ID。
+2) 检查 hive-resource occupancy --json、hive-resource status / resources --json --refresh、ComfyUI /queue。当前从 DCR 可靠主机检查看到 0 lease、0 队列，GPU 约用 3.8/24 GB、util 37%，这不表示完全空闲。你需要检查资源归属和是否存在他人计算；如发现 active GPU 工作或显存不足/资源管理故障，停止不提交。
+3) 若无竞争租约/实际生成任务，至少 15 GB VRAM 可用且允许一次 Qwen 2.1 INT8 8-step，申请一份真正 gpu:0 lease（conversation-id 用 $CODEX_THREAD_ID）。单张 Qwen 生成完后释放。只运行冻结请求 /home/sean/projects/canvas-lab/docs/validation/WAR-96/image-guided-a1/reference-request.json 并把 output 放入此前没有的 execution_01。完整 runner 命令与上一轮相同；绝不二次提交、改模型或修改生产代码。
+4) 最终报告图片路径/seed/SHA/lease 处理和真实状态；失败不做伪成功。
+这轮不要额外调查背景文档，也不要修改 WAR-96 其他文件。

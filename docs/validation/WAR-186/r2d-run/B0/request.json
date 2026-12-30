@@ -1,0 +1,111 @@
+{
+  "prompt": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    "2": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+        "type": "qwen_image",
+        "device": "default"
+      }
+    },
+    "3": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+      }
+    },
+    "4": {
+      "class_type": "QwenImage21Cache",
+      "inputs": {
+        "model": [
+          "1",
+          0
+        ],
+        "device": "auto",
+        "dtype": "default"
+      }
+    },
+    "5": {
+      "class_type": "TextEncodeQwenImage21",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "prompt": "A modest neighborhood noodle restaurant at night after closing, one coherent compact interior. Muted old teal-green door and window trim, cream-gray plaster, dark wood furniture, restrained terracotta, warm practical lights and cool kitchen fill, clean but slightly worn, grounded realistic live-action film art direction. North wall: one central green back door, small low cabinet to its left with stable adjacent support. West wall: open kitchen serving hatch and long dark counter; separate small work table near the south-west. East wall: one large dark window and warm wall lamp, one square dark wooden dining table with exactly two chairs facing each other across it, with the outer chair separated from the window wall by a clearly walkable floor aisle and room to pull it back. One small peacock-blue ceramic saucer on the empty table. South wall: entrance and entry ceiling lamp, distinct from window lamp. Maintain an open central aisle connecting work area, back door and table. Empty room, no people, no food. The room footprint of roughly 6 by 5 meters and clearances are design candidates, not measured facts. Create a single true full 360-degree by 180-degree equirectangular panorama, 2:1 ERP, not a perspective image. Camera optical center at standing eye height in the open central indoor aisle, slightly south-west of the dining table, physically inside the restaurant with the entrance behind it. No threshold or nearby doorway enclosing the view. Center yaw 0 faces the north/back-door wall; right quarter faces east/window-side table; left quarter faces west/kitchen; left and right image edges wrap continuously through the south entrance wall. Include continuous ceiling and floor, plausible perspective and one connected interior. Prioritize clearly visible dining table, both chairs, and the aisle along the window.",
+        "negative_prompt": "doorframe immediately in front of camera, camera outside restaurant, exterior street, multiple unrelated rooms, split panels, collage, floor plan, duplicated furniture, extra chairs, blocked aisle, chair touching window wall, people, food, watermark, text, tiny planet, fisheye disk, ordinary perspective composition, discontinuous seam",
+        "resolution": 1024,
+        "vae": [
+          "3",
+          0
+        ]
+      }
+    },
+    "6": {
+      "class_type": "EmptyLatentImage",
+      "inputs": {
+        "width": 2048,
+        "height": 1024,
+        "batch_size": 1
+      }
+    },
+    "7": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "4",
+          0
+        ],
+        "positive": [
+          "5",
+          0
+        ],
+        "negative": [
+          "5",
+          1
+        ],
+        "latent_image": [
+          "6",
+          0
+        ],
+        "seed": 421124,
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0
+      }
+    },
+    "8": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "7",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      }
+    },
+    "9": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "8",
+          0
+        ],
+        "filename_prefix": "WAR-186/r2d/B0"
+      }
+    }
+  },
+  "client_id": "5ea2117b-2763-416d-9278-8366e61279ab"
+}

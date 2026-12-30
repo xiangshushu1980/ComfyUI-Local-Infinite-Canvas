@@ -1,0 +1,620 @@
+{
+  "annotationType": "human-chosen sparse high-confidence pixel regions (NOT full segmentation contours)",
+  "source": "RGB image alone viewed before mask scoring",
+  "annotator": "ChatGPT visual manual polygons",
+  "unknownPixelsIgnored": true,
+  "records": [
+    {
+      "shot": "B_pull",
+      "frame": 1,
+      "label": "bamboo fence",
+      "positivePolygons": [
+        [
+          [
+            174,
+            281
+          ],
+          [
+            247,
+            280
+          ],
+          [
+            245,
+            322
+          ],
+          [
+            177,
+            323
+          ]
+        ],
+        [
+          [
+            498,
+            272
+          ],
+          [
+            558,
+            275
+          ],
+          [
+            552,
+            314
+          ],
+          [
+            500,
+            313
+          ]
+        ]
+      ],
+      "negativePolygons": [
+        [
+          [
+            510,
+            420
+          ],
+          [
+            551,
+            422
+          ],
+          [
+            551,
+            453
+          ],
+          [
+            510,
+            449
+          ]
+        ],
+        [
+          [
+            176,
+            50
+          ],
+          [
+            249,
+            50
+          ],
+          [
+            249,
+            91
+          ],
+          [
+            176,
+            91
+          ]
+        ]
+      ],
+      "positivePixelCount": 5291,
+      "negativePixelCount": 4371,
+      "sourceImageSha256": "e2136026c7eb2d2277f36cc04028eb55e69aa84bd1414b1ecd72dd4972fc9d16"
+    },
+    {
+      "shot": "B_pull",
+      "frame": 1,
+      "label": "traditional tiled roof",
+      "positivePolygons": [
+        [
+          [
+            1,
+            178
+          ],
+          [
+            24,
+            186
+          ],
+          [
+            34,
+            209
+          ],
+          [
+            1,
+            225
+          ]
+        ]
+      ],
+      "negativePolygons": [
+        [
+          [
+            490,
+            284
+          ],
+          [
+            560,
+            285
+          ],
+          [
+            558,
+            326
+          ],
+          [
+            490,
+            328
+          ]
+        ],
+        [
+          [
+            720,
+            58
+          ],
+          [
+            760,
+            58
+          ],
+          [
+            760,
+            97
+          ],
+          [
+            720,
+            97
+          ]
+        ]
+      ],
+      "positivePixelCount": 1047,
+      "negativePixelCount": 4617,
+      "sourceImageSha256": "e2136026c7eb2d2277f36cc04028eb55e69aa84bd1414b1ecd72dd4972fc9d16"
+    },
+    {
+      "shot": "B_pull",
+      "frame": 1,
+      "label": "stone lantern",
+      "positivePolygons": [
+        [
+          [
+            447,
+            344
+          ],
+          [
+            456,
+            344
+          ],
+          [
+            461,
+            354
+          ],
+          [
+            456,
+            361
+          ],
+          [
+            459,
+            372
+          ],
+          [
+            443,
+            372
+          ],
+          [
+            446,
+            360
+          ],
+          [
+            441,
+            355
+          ]
+        ]
+      ],
+      "negativePolygons": [
+        [
+          [
+            501,
+            342
+          ],
+          [
+            519,
+            342
+          ],
+          [
+            519,
+            373
+          ],
+          [
+            501,
+            373
+          ]
+        ],
+        [
+          [
+            350,
+            60
+          ],
+          [
+            365,
+            60
+          ],
+          [
+            365,
+            75
+          ],
+          [
+            350,
+            75
+          ]
+        ]
+      ],
+      "positivePixelCount": 429,
+      "negativePixelCount": 864,
+      "sourceImageSha256": "e2136026c7eb2d2277f36cc04028eb55e69aa84bd1414b1ecd72dd4972fc9d16"
+    },
+    {
+      "shot": "B_pull",
+      "frame": 1,
+      "label": "small stone bridge",
+      "positivePolygons": [
+        [
+          [
+            268,
+            452
+          ],
+          [
+            310,
+            444
+          ],
+          [
+            332,
+            451
+          ],
+          [
+            332,
+            462
+          ],
+          [
+            306,
+            460
+          ],
+          [
+            268,
+            465
+          ]
+        ]
+      ],
+      "negativePolygons": [
+        [
+          [
+            262,
+            514
+          ],
+          [
+            310,
+            514
+          ],
+          [
+            310,
+            533
+          ],
+          [
+            262,
+            533
+          ]
+        ],
+        [
+          [
+            530,
+            305
+          ],
+          [
+            570,
+            305
+          ],
+          [
+            570,
+            335
+          ],
+          [
+            530,
+            335
+          ]
+        ]
+      ],
+      "positivePixelCount": 923,
+      "negativePixelCount": 2251,
+      "sourceImageSha256": "e2136026c7eb2d2277f36cc04028eb55e69aa84bd1414b1ecd72dd4972fc9d16"
+    },
+    {
+      "shot": "C_pan",
+      "frame": 144,
+      "label": "bamboo fence",
+      "positivePolygons": [
+        [
+          [
+            175,
+            279
+          ],
+          [
+            248,
+            281
+          ],
+          [
+            246,
+            326
+          ],
+          [
+            175,
+            329
+          ]
+        ],
+        [
+          [
+            504,
+            283
+          ],
+          [
+            562,
+            285
+          ],
+          [
+            560,
+            315
+          ],
+          [
+            503,
+            317
+          ]
+        ]
+      ],
+      "negativePolygons": [
+        [
+          [
+            514,
+            430
+          ],
+          [
+            545,
+            430
+          ],
+          [
+            545,
+            460
+          ],
+          [
+            514,
+            460
+          ]
+        ],
+        [
+          [
+            180,
+            52
+          ],
+          [
+            220,
+            52
+          ],
+          [
+            220,
+            92
+          ],
+          [
+            180,
+            92
+          ]
+        ]
+      ],
+      "positivePixelCount": 5344,
+      "negativePixelCount": 2673,
+      "sourceImageSha256": "9c8db2bd4d907b14c1224d55ef540cc3dcfc90c2746c37160b31fb3aec44a7c2"
+    },
+    {
+      "shot": "C_pan",
+      "frame": 144,
+      "label": "traditional tiled roof",
+      "positivePolygons": [
+        [
+          [
+            1,
+            163
+          ],
+          [
+            20,
+            175
+          ],
+          [
+            36,
+            199
+          ],
+          [
+            1,
+            226
+          ]
+        ]
+      ],
+      "negativePolygons": [
+        [
+          [
+            490,
+            275
+          ],
+          [
+            561,
+            275
+          ],
+          [
+            559,
+            327
+          ],
+          [
+            491,
+            327
+          ]
+        ],
+        [
+          [
+            720,
+            63
+          ],
+          [
+            760,
+            63
+          ],
+          [
+            760,
+            100
+          ],
+          [
+            720,
+            100
+          ]
+        ]
+      ],
+      "positivePixelCount": 1298,
+      "negativePixelCount": 5293,
+      "sourceImageSha256": "9c8db2bd4d907b14c1224d55ef540cc3dcfc90c2746c37160b31fb3aec44a7c2"
+    },
+    {
+      "shot": "C_pan",
+      "frame": 144,
+      "label": "stone lantern",
+      "positivePolygons": [
+        [
+          [
+            422,
+            334
+          ],
+          [
+            432,
+            335
+          ],
+          [
+            436,
+            350
+          ],
+          [
+            432,
+            360
+          ],
+          [
+            438,
+            367
+          ],
+          [
+            417,
+            367
+          ],
+          [
+            420,
+            359
+          ],
+          [
+            416,
+            350
+          ]
+        ]
+      ],
+      "negativePolygons": [
+        [
+          [
+            470,
+            334
+          ],
+          [
+            490,
+            334
+          ],
+          [
+            490,
+            363
+          ],
+          [
+            470,
+            363
+          ]
+        ],
+        [
+          [
+            300,
+            60
+          ],
+          [
+            320,
+            60
+          ],
+          [
+            320,
+            80
+          ],
+          [
+            300,
+            80
+          ]
+        ]
+      ],
+      "positivePixelCount": 551,
+      "negativePixelCount": 1071,
+      "sourceImageSha256": "9c8db2bd4d907b14c1224d55ef540cc3dcfc90c2746c37160b31fb3aec44a7c2"
+    },
+    {
+      "shot": "C_pan",
+      "frame": 144,
+      "label": "small stone bridge",
+      "positivePolygons": [
+        [
+          [
+            260,
+            453
+          ],
+          [
+            294,
+            448
+          ],
+          [
+            316,
+            453
+          ],
+          [
+            317,
+            463
+          ],
+          [
+            289,
+            461
+          ],
+          [
+            260,
+            467
+          ]
+        ]
+      ],
+      "negativePolygons": [
+        [
+          [
+            255,
+            518
+          ],
+          [
+            311,
+            518
+          ],
+          [
+            311,
+            533
+          ],
+          [
+            255,
+            533
+          ]
+        ],
+        [
+          [
+            512,
+            307
+          ],
+          [
+            540,
+            307
+          ],
+          [
+            540,
+            335
+          ],
+          [
+            512,
+            335
+          ]
+        ]
+      ],
+      "positivePixelCount": 727,
+      "negativePixelCount": 1753,
+      "sourceImageSha256": "9c8db2bd4d907b14c1224d55ef540cc3dcfc90c2746c37160b31fb3aec44a7c2"
+    }
+  ]
+}

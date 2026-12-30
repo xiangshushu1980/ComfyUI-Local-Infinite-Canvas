@@ -1,0 +1,149 @@
+{
+  "stage": "WAR-126 R2c GPU acceleration A/B and expanded 8-frame grounding",
+  "gpuDevice": "NVIDIA RTX 4090 (Eric)",
+  "weightSHA256": "58757d657ff44051314c8030b68e04cb1bb618ca9a4885418f111f6fb708185a",
+  "sameImageAndPromptCpuGpuPairs": 16,
+  "gpuCpuMismatches": [],
+  "maxBoundingBoxPixelDifference": 0,
+  "allRawGeneratedStringsIdentical": true,
+  "cpuTotalSeconds": 30.616,
+  "gpuTotalSeconds": 5.381,
+  "overallSpeedupX": 5.69,
+  "cpuMedianTaskSeconds": 1.81,
+  "gpuMedianTaskSeconds": 0.149,
+  "gpuTorchPeakAllocatedMiB": 1118.61,
+  "gpuTorchPeakReservedMiB": 1262.0,
+  "cpuInference": true,
+  "gpuInference": true,
+  "gpuOnlyNewRequests": 24,
+  "middleFramesSeconds": 6.534,
+  "middlePromptClasses": 6,
+  "middleFramesCount": 4,
+  "eightDistinctCameraFrames": 8,
+  "allGroundingRequests": 40,
+  "groundingObjectCategoryDiagnostics": {
+    "bamboo fence": {
+      "frameCount": 8,
+      "returnedBoxes": 10,
+      "emptyFrames": 0,
+      "maxBoxImageFraction": 0.505,
+      "largeBoxOverHalfFrame": 1,
+      "requiresIndependentPixelGT": true
+    },
+    "small stone bridge": {
+      "frameCount": 8,
+      "returnedBoxes": 8,
+      "emptyFrames": 0,
+      "maxBoxImageFraction": 0.039,
+      "largeBoxOverHalfFrame": 0,
+      "requiresIndependentPixelGT": true
+    },
+    "stone lantern": {
+      "frameCount": 8,
+      "returnedBoxes": 17,
+      "emptyFrames": 0,
+      "maxBoxImageFraction": 0.008,
+      "largeBoxOverHalfFrame": 0,
+      "requiresIndependentPixelGT": true
+    },
+    "stone pathway": {
+      "frameCount": 4,
+      "returnedBoxes": 4,
+      "emptyFrames": 0,
+      "maxBoxImageFraction": 0.329,
+      "largeBoxOverHalfFrame": 0,
+      "requiresIndependentPixelGT": true
+    },
+    "traditional tiled roof": {
+      "frameCount": 8,
+      "returnedBoxes": 9,
+      "emptyFrames": 0,
+      "maxBoxImageFraction": 0.738,
+      "largeBoxOverHalfFrame": 1,
+      "requiresIndependentPixelGT": true
+    },
+    "trimmed pine tree": {
+      "frameCount": 4,
+      "returnedBoxes": 8,
+      "emptyFrames": 0,
+      "maxBoxImageFraction": 0.337,
+      "largeBoxOverHalfFrame": 0,
+      "requiresIndependentPixelGT": true
+    }
+  },
+  "stoneLanternClosestBoxToPriorS3AnchorPxByFrame": [
+    {
+      "shot": "A_push",
+      "frame": 1,
+      "stoneLanternBoxes": 2,
+      "closestBoxCenterResidualToPriorS3AnchorPx": 9.932,
+      "priorAnchorUsedOnlyForPostHocScoring": true
+    },
+    {
+      "shot": "A_push",
+      "frame": 48,
+      "stoneLanternBoxes": 2,
+      "closestBoxCenterResidualToPriorS3AnchorPx": 9.922,
+      "priorAnchorUsedOnlyForPostHocScoring": true
+    },
+    {
+      "shot": "A_push",
+      "frame": 96,
+      "stoneLanternBoxes": 2,
+      "closestBoxCenterResidualToPriorS3AnchorPx": 9.817,
+      "priorAnchorUsedOnlyForPostHocScoring": true
+    },
+    {
+      "shot": "A_push",
+      "frame": 144,
+      "stoneLanternBoxes": 3,
+      "closestBoxCenterResidualToPriorS3AnchorPx": 10.554,
+      "priorAnchorUsedOnlyForPostHocScoring": true
+    },
+    {
+      "shot": "D_truck",
+      "frame": 1,
+      "stoneLanternBoxes": 2,
+      "closestBoxCenterResidualToPriorS3AnchorPx": 4.252,
+      "priorAnchorUsedOnlyForPostHocScoring": true
+    },
+    {
+      "shot": "D_truck",
+      "frame": 48,
+      "stoneLanternBoxes": 2,
+      "closestBoxCenterResidualToPriorS3AnchorPx": 9.176,
+      "priorAnchorUsedOnlyForPostHocScoring": true
+    },
+    {
+      "shot": "D_truck",
+      "frame": 96,
+      "stoneLanternBoxes": 2,
+      "closestBoxCenterResidualToPriorS3AnchorPx": 8.493,
+      "priorAnchorUsedOnlyForPostHocScoring": true
+    },
+    {
+      "shot": "D_truck",
+      "frame": 144,
+      "stoneLanternBoxes": 2,
+      "closestBoxCenterResidualToPriorS3AnchorPx": 10.955,
+      "priorAnchorUsedOnlyForPostHocScoring": true
+    }
+  ],
+  "minStoneLanternAnchorResidualPx": 4.252,
+  "maxStoneLanternAnchorResidualPx": 10.955,
+  "modelInferenceAlreadyInExistingS4Scenes": true,
+  "resourceLeaseUsedAndReleased": true,
+  "noGPUPipelineForGaussianLiftNecessary": true,
+  "noProductionServiceRestart": true,
+  "autoSemanticObjectGTValidated": false,
+  "maskValidated": false,
+  "landmarkNewIndependentGT": false,
+  "visualReviewNotes": [
+    "Stone lantern boxes appear to cover relevant visible lanterns; multiple candidate boxes per frame",
+    "Bamboo fence and roof generally align but boxes include occluders/background",
+    "Stone bridge box visually aligns with bridge in four middle frames",
+    "Stone pathway box sometimes covers broad bottom frame or bridge itself; not a certified navigable path",
+    "Trimmed pine tree boxes tend to capture tall willow/bamboo rather than deliberately pruned topiary; class ambiguous"
+  ],
+  "caution": "Bounding box consistency is not instance GT, pixelseg, verified world geometry, or collider authorization."
+}

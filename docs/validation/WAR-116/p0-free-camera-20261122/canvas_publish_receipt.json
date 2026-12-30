@@ -1,0 +1,31 @@
+{
+  "at": 1795341089.0094347,
+  "projectId": "agT7vpK6byyrnTd4jI1ps",
+  "url": "http://canvas.localhost/canvas/agT7vpK6byyrnTd4jI1ps",
+  "canvasTitle": "无限画布 7",
+  "addedNodeIds": [
+    "war116-orbit75-title",
+    "war116-orbit75-before-video",
+    "war116-orbit75-orbit-video",
+    "war116-orbit75-params",
+    "war116-orbit75-review",
+    "war116-orbit75-key01",
+    "war116-orbit75-key71",
+    "war116-orbit75-key141",
+    "war116-orbit75-contact"
+  ],
+  "allRequiredNodeIds": [
+    "war116-orbit75-title",
+    "war116-orbit75-before-video",
+    "war116-orbit75-orbit-video",
+    "war116-orbit75-params",
+    "war116-orbit75-review",
+    "war116-orbit75-key01",
+    "war116-orbit75-key71",
+    "war116-orbit75-key141",
+    "war116-orbit75-contact"
+  ],
+  "nodeCount": 9,
+  "connectedClientConfirmed": true,
+  "status": "PASS_READBACK"
+}

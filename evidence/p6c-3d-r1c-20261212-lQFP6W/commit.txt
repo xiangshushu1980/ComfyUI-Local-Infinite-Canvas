@@ -1,0 +1,13 @@
+commit f368caf2161299daee6a15d65f3f889d87fab55e
+Author:     shushu <xiangshushu@hotmail.com>
+AuthorDate: Sat Dec 12 19:45:26 2026 +0800
+Commit:     shushu <xiangshushu@hotmail.com>
+CommitDate: Sat Dec 12 19:45:26 2026 +0800
+
+    fix(resource): preserve admission pause after confirmed release recovery
+
+ packages/server/src/models/local-workflows.test.ts | 32 ++++++++++++++++++++--
+ packages/server/src/models/local-workflows.ts      | 11 +++++++-
+ packages/server/src/models/strata-real-io.test.ts  | 22 +++++++++++++++
+ packages/server/src/models/tela-lifecycle.test.ts  | 23 ++++++++++++++++
+ 4 files changed, 85 insertions(+), 3 deletions(-)

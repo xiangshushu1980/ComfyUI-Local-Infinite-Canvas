@@ -1,0 +1,25 @@
+{
+  "status": "BEFORE_WRITE",
+  "projectId": "coD6mFizSohl4Bl0sx_mm",
+  "beforeNodes": 30,
+  "beforeConnections": 26,
+  "newIDs": [
+    "war101-20261120-s10-annotated",
+    "war101-20261120-s10-AB-overlay",
+    "war101-20261120-s10-A-source",
+    "war101-20261120-s10-B-source",
+    "war101-20261120-s10-A-side",
+    "war101-20261120-s10-B-side",
+    "war101-20261120-s10-conclusion"
+  ],
+  "pictureHashes": {
+    "four_proposals_overlay.png": "a6b4b513b6c370d2a4dbe7ee0de00ee0a35e43f5d0da661a0c9126bc767aef2a",
+    "four_props_AB_source_contact_sheet.png": "cd841f04dc93ec6a3ecdbfef1a1362e92bedb62cf0d8dcac92a2b269a6a3c701",
+    "A_2D_on_table_source.png": "49ceef6ddd7a9b4742d5442160c6563d96f018a5d0e94ad82c65e9f9ea5036a7",
+    "B_plus_DA3_source.png": "c444143efbff282cd687997013b385183a5cbbf328022ef213700f07af276a7f",
+    "A_2D_on_table_side.png": "06fd57b52dcb855cb89ef514576940aa17208e9ed43850e49cf515d9acf89243",
+    "B_plus_DA3_side.png": "99e326ac20ccf585477a9589ce2d77e2cb7088b143e07c958be7f84a0b5f320d"
+  },
+  "blenderSHA": "f2a319a9a4389355f45203462fdba78229a63080de842270ca1e3f798bd67df0",
+  "utc": "2026-11-20T12:54:39.289237+00:00"
+}

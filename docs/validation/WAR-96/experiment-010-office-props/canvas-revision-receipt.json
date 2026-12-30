@@ -1,0 +1,16 @@
+{
+  "status": "PASS_OFFICIAL_API_READBACK",
+  "stage": "revision",
+  "before": 106,
+  "after": 109,
+  "addIds": [
+    "war96-010-phone-moved-main",
+    "war96-010-phone-moved-top",
+    "war96-010-phone-moved-reverse"
+  ],
+  "oldNodesUnchanged": true,
+  "oldConnectionsUnchanged": true,
+  "browserPixelVerified": false,
+  "finishedUtc": "2026-11-19T13:25:43.403038+00:00",
+  "wallDurationMs": 107
+}

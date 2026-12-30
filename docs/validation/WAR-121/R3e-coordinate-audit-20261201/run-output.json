@@ -1,0 +1,137 @@
+{
+  "status": "R3E_COORDINATE_AUDIT_COMPLETE",
+  "source_frame": "PLY exported from Blender 5.3 with object world matrix applied; R3a splat-navmap reads raw XYZ directly as Blender world Z-up.",
+  "source_ply_sha256": "397256399e87946e5d438406f80c94b2b72ad2910e1a6e345380f2a8a5d502ba",
+  "r3a_pgm_sha256": "769839ce226d37ae204bb7b4738ce8a4dbb490b3321398efa82f7b60d1336cb7",
+  "r3b_glb_sha256": "91a9abb456ce8c3edf2e9161e54dff225d464fbc260c24d370e31e6f55d58737",
+  "splat_transform_version": "3.12.0 / 5d5be2b",
+  "coordinate_transform": {
+    "readPly_Transform_PLY": "Rz(180 degrees)",
+    "CLI_rotate": "Rx(-90 degrees), left-composed by processDataTable",
+    "source_to_PC": "(x_PC,y_PC,z_PC)=(-x_source,z_source,y_source)",
+    "PC_to_source": "(x_source,y_source,z_source)=(-x_PC,z_PC,y_PC)",
+    "scene_bounds_match": "R3b sceneBounds reconstructed from PLY with the above transform matches metadata within 6e-8"
+  },
+  "seed": {
+    "P3_intended_source_xyz": [
+      0.1,
+      -0.6,
+      0.85
+    ],
+    "correct_PC_seed_for_P3": [
+      -0.1,
+      0.85,
+      -0.6
+    ],
+    "actual_R3b_PC_seed": [
+      0.1,
+      0.85,
+      0.6
+    ],
+    "actual_R3b_inverse_mapped_source_xyz": [
+      -0.1,
+      0.6,
+      0.85
+    ],
+    "seed_checks": {
+      "intended_P3_seed": {
+        "source_xyz": [
+          0.1,
+          -0.6,
+          0.85
+        ],
+        "map": {
+          "cell": [
+            30,
+            16
+          ],
+          "inside": true,
+          "pgm_value": 254,
+          "occupied": false
+        },
+        "occupied_in_5x5_patch": 0,
+        "patch_cells": 25
+      },
+      "actual_R3b_seed_inverse_mapped": {
+        "source_xyz": [
+          -0.1,
+          0.6,
+          0.85
+        ],
+        "map": {
+          "cell": [
+            29,
+            24
+          ],
+          "inside": true,
+          "pgm_value": 254,
+          "occupied": false
+        },
+        "occupied_in_5x5_patch": 0,
+        "patch_cells": 25
+      }
+    },
+    "difference_source_xyz": [
+      -0.2,
+      1.2,
+      0.0
+    ]
+  },
+  "crop": {
+    "R3b_PC_grid_bounds": {
+      "min": [
+        -3.0,
+        -0.6000000000000002,
+        -1.8000000000000003
+      ],
+      "max": [
+        1.2000000000000002,
+        3.6,
+        1.1999999999999997
+      ]
+    },
+    "correct_source_Blender_XY_bounds": [
+      -1.2000000000000002,
+      -1.8000000000000003,
+      3.0,
+      1.1999999999999997
+    ],
+    "previous_R3c_assumed_XY_bounds": [
+      -3.0,
+      -1.1999999999999997,
+      1.2000000000000002,
+      1.8000000000000003
+    ],
+    "P3_route_points_inside_correct_crop": 169,
+    "P3_route_points_inside_old_assumed_crop": 64,
+    "P3_route_points_total": 169,
+    "door_opening_inside_correct_crop": true,
+    "door_opening_inside_old_assumed_crop": false,
+    "door_x": 2.598943535481434,
+    "door_y": [
+      -1.7249552760123104,
+      -0.2749552760123155
+    ]
+  },
+  "glb": {
+    "vertices": 75,
+    "triangles": 142,
+    "correct_source_bounds_min": [
+      -1.125,
+      -1.875,
+      -0.675000011920929
+    ],
+    "correct_source_bounds_max": [
+      3.075000047683716,
+      1.125,
+      3.5250000953674316
+    ]
+  },
+  "limitations": [
+    "This corrects coordinate mapping only; it does not prove whether fillExterior sealed the door in the true 3D occupancy.",
+    "R3a map is a 2D footprint projection and cannot establish 3D seed connectivity.",
+    "The GLB is post-fill and post-carve; it is not the original 3D occupancy grid."
+  ],
+  "overlay": "/mnt/i/BlenderAssets/Incoming/WAR121-R3e-coordinate-audit-20261201/r3e-corrected-coordinate-overlay.png"
+}
+IMAGE /mnt/i/BlenderAssets/Incoming/WAR121-R3e-coordinate-audit-20261201/r3e-corrected-coordinate-overlay.png

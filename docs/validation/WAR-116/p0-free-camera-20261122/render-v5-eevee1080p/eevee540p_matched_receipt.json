@@ -1,0 +1,49 @@
+{
+  "startedUtc": "2026-11-22T11:51:16.524124+00:00",
+  "blender": "5.3.0",
+  "source": "I:\\BlenderAssets\\Incoming\\WAR116-camera-p0-20261122\\WAR116_Studio11_AutoCamOrbit75_141f.blend",
+  "output": "I:\\BlenderAssets\\Incoming\\WAR116-camera-p0-20261122\\eevee540p-steady10-comparable-20261122",
+  "frameStart": 71,
+  "frameEnd": 80,
+  "numExpected": 10,
+  "status": "RENDER_PASS",
+  "originalSettings": {
+    "engine": "BLENDER_EEVEE",
+    "resolution": [
+      960,
+      540,
+      100
+    ],
+    "frameStart": 1,
+    "frameEnd": 141,
+    "fps": 24,
+    "imageSettings": [
+      "PNG",
+      "RGBA",
+      "8",
+      15
+    ]
+  },
+  "effectiveSettings": {
+    "engine": "BLENDER_EEVEE",
+    "resolution": [
+      960,
+      540
+    ],
+    "fps": 24,
+    "frames": [
+      71,
+      80
+    ],
+    "format": "PNG",
+    "colorMode": "RGBA",
+    "compression": 18
+  },
+  "setupSeconds": 0.001,
+  "numFrames": 10,
+  "renderSeconds": 6.114,
+  "averageSecondsPerFrame": 0.6114,
+  "totalSeconds": 6.116,
+  "totalPngBytes": 7497245,
+  "finishedUtc": "2026-11-22T11:51:22.640265+00:00"
+}

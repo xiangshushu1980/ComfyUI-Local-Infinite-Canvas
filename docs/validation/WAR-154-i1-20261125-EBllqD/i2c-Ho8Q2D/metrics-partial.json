@@ -1,0 +1,86 @@
+[
+  {
+    "name": "q1-exact",
+    "args": [
+      "--scope",
+      "docs/validation/WAR-98",
+      "search",
+      "--mode",
+      "exact",
+      "--query",
+      "CAS",
+      "--limit",
+      "5"
+    ],
+    "ms": 154.5,
+    "bytes": 6385,
+    "exit": 0,
+    "status": "FOUND"
+  },
+  {
+    "name": "q1-lexical",
+    "args": [
+      "--scope",
+      "docs/validation/WAR-98",
+      "search",
+      "--mode",
+      "lexical",
+      "--query",
+      "CAS",
+      "--limit",
+      "5"
+    ],
+    "ms": 184.3,
+    "bytes": 125,
+    "exit": 0,
+    "status": "INCOMPLETE"
+  },
+  {
+    "name": "q2-exact",
+    "args": [
+      "--scope",
+      "docs/validation/WAR-126",
+      "search",
+      "--mode",
+      "exact",
+      "--query",
+      "工具整合",
+      "--limit",
+      "5"
+    ],
+    "ms": 124.6,
+    "bytes": 2194,
+    "exit": 0,
+    "status": "FOUND"
+  },
+  {
+    "name": "q2-lexical",
+    "args": [
+      "--scope",
+      "docs/validation/WAR-126",
+      "search",
+      "--mode",
+      "lexical",
+      "--query",
+      "工具整合",
+      "--limit",
+      "5"
+    ],
+    "ms": 192.4,
+    "bytes": 126,
+    "exit": 0,
+    "status": "INCOMPLETE"
+  },
+  {
+    "name": "q3-locate",
+    "args": [
+      "locate",
+      "--path",
+      "docs/knowledge-governance.md"
+    ],
+    "ms": 103.7,
+    "bytes": 6929,
+    "exit": 0,
+    "status": "AMBIGUOUS"
+  }
+]

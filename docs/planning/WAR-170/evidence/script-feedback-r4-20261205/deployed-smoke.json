@@ -1,0 +1,46 @@
+{
+  "headings": [
+    "最后一封信",
+    "剧本分析",
+    "约定",
+    "回来",
+    "站台读信",
+    "咖啡馆交信",
+    "候车拆信"
+  ],
+  "visibleCards": [
+    {
+      "text": "最后一封信S@1",
+      "bodyH1": 0
+    },
+    {
+      "text": "剧本分析N@6",
+      "bodyH1": 0
+    },
+    {
+      "text": "约定CH3",
+      "bodyH1": 0
+    },
+    {
+      "text": "回来CH4",
+      "bodyH1": 0
+    },
+    {
+      "text": "站台读信SC7",
+      "bodyH1": 0
+    },
+    {
+      "text": "咖啡馆交信SC5",
+      "bodyH1": 0
+    },
+    {
+      "text": "候车拆信SC6",
+      "bodyH1": 0
+    }
+  ],
+  "status": "0/0\n0.4/24G",
+  "svgCount": 3,
+  "pageErrors": [],
+  "storedContentUnchanged": true,
+  "version": "N@6"
+}

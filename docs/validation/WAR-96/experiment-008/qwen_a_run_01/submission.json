@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-19T08:24:27.845163+00:00",
+  "clientId": "war96-008-a-079f4369b31345f5b2c89213ee357780",
+  "promptId": "3a3e6d6e-e9e4-496a-bac4-eb3b1c1851a6",
+  "status": "CONFIRMED_ONE_POST",
+  "submissionResponse": {
+    "node_errors": {},
+    "number": 0,
+    "prompt_id": "3a3e6d6e-e9e4-496a-bac4-eb3b1c1851a6"
+  }
+}

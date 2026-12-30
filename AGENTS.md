@@ -8,8 +8,17 @@
 - Consult `docs/feature-audit.md`, `docs/validation-matrix.md`, and `docs/rebuild-plan.md` for current review decisions, verification status, and sequencing. These documents are planning evidence, not proof of runtime success.
 - This project deploys entirely in WSL. The reference Windows launcher is not the deployment entrypoint. Before deleting or replacing a module, inspect CodeGraph impact/callers and confirm in source; record tests and rollback. Do not modify application code, dependencies, services, GPU workflows, or the existing ComfyUI environment without explicit authorization.
 
+## Personal-use development priorities (2026-11-24)
+
+- Canvas Lab is a personal, trusted local AI creation tool, not a commercial multi-tenant service. Prioritize core creative capabilities and real results; then functional correctness and stability; then convenience and interaction.
+- Keep safeguards against data loss, wrong-project operations, stale results, credential disclosure, and runaway resource use. Do not impose commercial security hardening, multi-tenant authorization, or elaborate infrastructure as default prerequisites. Record deferred risks explicitly; reassess if exposure or trust assumptions change.
+- Use Astra High for complex core algorithms, architecture and consequential review. Prefer direct ChatGPT implementation and focused regression for routine work. Preserve existing GPU lease, production-change and experiment authorization boundaries.
+
+- Work toward real AI-assisted creative projects as soon as the core workflow is usable; iterate from actual use. Do not add backup/restore, import, multi-device synchronization or other speculative edge-case features or acceptance gates unless the user explicitly requests them. Preserve existing useful behavior without expanding its scope; keep essential correctness and data protection.
+
 ## Development agent workflow
 
+- **Modern Web Guidance（前端编码前必用）**：新增或修改 HTML/CSS/DOM/浏览器 API、React/TypeScript 客户端交互与 UI 行为前，先检索并读取相关指南；Codex 使用已安装插件，ChatGPT→DCR 使用同一 CLI。遵循 [Modern Web Guidance 使用约定](docs/agent/modern-web-guidance.md)。只约束当前任务涉及的代码，不默认扫描或现代化无关旧代码。
 - **Canvas Lab 服务启动（ChatGPT/DCR 与 Eric Codex）**：操作或打开画布前按 [Canvas Agent 远程操作与服务启动约定](docs/agent/canvas-agent-remote-control.md) 检查 Eric 上的 Web、Canvas Agent、Gateway。日常默认复用 `canvas-lab.target` 并仅补启动缺失服务，逐项验证 HTTP 健康；明确隔离测试时遵守测试约束，不擅自启动其它服务。不要因前端 HMR/单项修复重启整组服务；不要自行 `enable` 自启动。ChatGPT 直连 Canvas Agent HTTP API 不要求另外启动 Codex App Server/MCP；启动 Gateway 不代表可以启动 ComfyUI 或提交 GPU 任务。
 
 - **独立审阅协作**：遇到方案、代码或导演产物审阅，按 `docs/agent/review-agent-collaboration.md` 发起一个主审阅 Agent 和 1–3 个隔离 Reviewer；普通审阅优先轻量模型，复杂架构才升级。审阅 Agent 不得代替用户 A/B 批准。

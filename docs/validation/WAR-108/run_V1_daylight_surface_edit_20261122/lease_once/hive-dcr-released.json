@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-21T16:41:46.933621+00:00",
+  "leaseAbsentAfterRelease": true,
+  "lease_id": "bd1ad414-69b5-4ff2-b7de-3634c64e18e0",
+  "owner": "canvas-lab-chatgpt-dcr-WAR-108-V1-DAYLIGHT-SURFACE-EDIT",
+  "queue": {
+    "pending": 0,
+    "running": 0
+  },
+  "releaseOutput": "租约 bd1ad414-69b5-4ff2-b7de-3634c64e18e0 已释放（2026-11-21T16:41:46.850124678Z）\n"
+}

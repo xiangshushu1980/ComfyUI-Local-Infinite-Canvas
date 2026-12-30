@@ -1,0 +1,24 @@
+worktree /home/sean/projects/canvas-lab-worktrees/war-169-v1-integration-20261202
+HEAD 8c7e107f30def1082deff8b226854c78dcda9c3a
+branch refs/heads/war-169-v1-integration-20261202
+
+worktree /home/sean/projects/canvas-lab-worktrees/war-159-i4e-v1-20261204
+HEAD 17871cf5b6fe30509eafb42277cef044d53970fe
+branch refs/heads/war-159-i4e-v1-20261204
+
+worktree /home/sean/projects/canvas-lab-worktrees/war-169-native-generation-20261203
+HEAD 54585ececfee25c9b81483a42b8f3cbb3127bb8e
+branch refs/heads/war-169-native-generation-20261203
+
+worktree /home/sean/projects/canvas-lab-worktrees/war-172-message-edit-20261206
+HEAD 4179264629b841a1c65bcfea6d534a24318c2789
+detached
+
+worktree /home/sean/projects/canvas-lab-worktrees/war-179-r1-r2-20261208
+HEAD b8379da592766207eb793daf601f4116f7e0ad4f
+branch refs/heads/war-179-r1-r2-20261208
+
+worktree /home/sean/projects/canvas-lab-worktrees/war-187-maintenance-20261212
+HEAD 0d7064ab85b449fd67469b034720afe71e950379
+branch refs/heads/war-187-maintenance-20261212
+

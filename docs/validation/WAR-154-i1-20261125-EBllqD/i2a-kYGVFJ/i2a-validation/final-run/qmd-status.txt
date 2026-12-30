@@ -1,0 +1,37 @@
+QMD Status
+
+Index: /tmp/war154-i2a-final-finalized-cache/7b1ec500dfd5c5ed4fbf677f/qmd-home/cache/qmd/index.sqlite
+Size:  24.3 MB
+
+Documents
+  Total:    738 files indexed
+  Vectors:  0 embedded
+  Pending:  738 need embedding (run 'qmd embed')
+  Updated:  33s ago
+
+AST Chunking
+  Status:   active
+  Languages: typescript, tsx, javascript, python, go, rust
+
+Collections
+  pdocs_f5177df64ec08f3e (qmd://pdocs_f5177df64ec08f3e/)
+    Pattern:  **/*.md
+    Files:    738 (updated 33s ago)
+
+Examples
+  # List files in a collection
+  qmd ls pdocs_f5177df64ec08f3e
+  # Get a document
+  qmd get qmd://pdocs_f5177df64ec08f3e/path/to/file.md
+  # Search within a collection
+  qmd search "query" -c pdocs_f5177df64ec08f3e
+
+Models
+  Embedding:   https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF
+  Reranking:   https://huggingface.co/ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF
+  Generation:  https://huggingface.co/tobil/qmd-query-expansion-1.7B-gguf
+
+Tips
+  Add context to collections for better search results: pdocs_f5177df64ec08f3e
+    qmd context add qmd://<name>/ "What this collection contains"
+    qmd context add qmd://<name>/meeting-notes "Weekly team meeting notes"

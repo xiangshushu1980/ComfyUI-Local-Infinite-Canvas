@@ -1,0 +1,11 @@
+{
+  "status": "H3_HISTORY_SUCCESS",
+  "at": "2026-11-22T14:59:05+0800",
+  "variant": "B_coffee_bar",
+  "promptId": "a63ad2d6-8b5a-41ee-9a57-3b9658f8bbe2",
+  "elapsedSeconds": 246.5,
+  "video": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/studio11-strong-edit-20261122/B_coffee_bar/B_coffee_bar_H3.mp4",
+  "videoSHA256": "75555315850690352b2b56c54fcacb4fc5f978ad76ca13bda72f0e953627e9d6",
+  "comfyOriginal": "/home/sean/projects/ComfyUI/output/WAR-105/Studio11-STRONG-B_coffee_bar/Studio11_STRONG_B_coffee_bar_seed34001_00001_.mp4",
+  "sourceSHA256": "b440f6d74a4c19251bb2c24fa09feb7af89037bff44a15a26ee05599d081e6f2"
+}

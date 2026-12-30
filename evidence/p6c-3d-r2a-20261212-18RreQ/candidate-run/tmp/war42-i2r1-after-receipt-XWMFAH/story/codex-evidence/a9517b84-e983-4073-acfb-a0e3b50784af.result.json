@@ -1,0 +1,16 @@
+{
+  "attempt": {
+    "projectId": "review-after-receipt",
+    "attemptId": "a9517b84-e983-4073-acfb-a0e3b50784af",
+    "executor": "codex-compiler",
+    "requestId": "62f94eb0-feb5-4674-90b2-c302aabaf3d0",
+    "requestSha": "0393ca6891f2ed24c01296c4dd9a1e056ed825365557a3df4b9aab53a4074838"
+  },
+  "threadId": "test-thread-after-receipt",
+  "turnId": "test-turn-after-receipt",
+  "at": 1797077706092,
+  "status": "completed",
+  "raw": "{\"prompt\":\"controlled result\",\"shotSummary\":\"controlled summary\"}",
+  "output": "{\"kind\":\"segment-manifest/1\",\"probe\":true,\"prompt\":\"controlled result\",\"shotSummary\":\"controlled summary\",\"requestSha\":\"0393ca6891f2ed24c01296c4dd9a1e056ed825365557a3df4b9aab53a4074838\",\"parameters\":{\"kind\":\"text-compiler-probe\",\"model\":\"test-only\",\"effort\":\"low\"},\"inputs\":[{\"projectId\":\"review-after-receipt\",\"objectId\":\"shot-0abd86278e2965546e40531ecae9795b1995977d\",\"versionId\":\"904d1cce-2739-4169-ae9d-aaa4f1809f56\",\"sha256\":\"1aa82bdaa3eabb19a4c8db60704289a7e8d40aca3b10097a0db4863150376e82\",\"bytes\":2860},{\"projectId\":\"review-after-receipt\",\"objectId\":\"shot-b8495e551bba57957ab49b4a0fe6365ed5055c95\",\"versionId\":\"71bbf3e0-174f-478b-acd8-65402f969428\",\"sha256\":\"95a72eeaa18efd0968feee08c24d3cc6b3e65a7f46ac562c1c426157dcc1ffcd\",\"bytes\":2763}],\"dependencies\":[{\"taskId\":\"7d53cc09-cba3-49e2-95bd-73942a5fb0b6\",\"attemptId\":\"9d4f970f-bf41-4d67-8734-fdc5ca4fcfc8\",\"result\":{\"sha256\":\"fb48c08b97354e5ca88d1f99d9b45b5560ae0aaec7c891569e3a4cd1a5031ff6\",\"bytes\":427},\"actual\":{\"sha256\":\"fb48c08b97354e5ca88d1f99d9b45b5560ae0aaec7c891569e3a4cd1a5031ff6\",\"bytes\":427}}],\"threadId\":\"test-thread-after-receipt\",\"turnId\":\"test-turn-after-receipt\"}",
+  "outputSha": "14736ced73a54140b24f4d979efa6784afb26234f3912a38c38caf34dc3b24f6"
+}

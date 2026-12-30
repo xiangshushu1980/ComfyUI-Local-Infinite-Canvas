@@ -1,0 +1,21 @@
+commit 2440e28f218af5641aeed42f5cfe49c17b1b1873
+Author:     shushu <xiangshushu@hotmail.com>
+AuthorDate: Sat Dec 12 19:35:09 2026 +0800
+Commit:     shushu <xiangshushu@hotmail.com>
+CommitDate: Sat Dec 12 19:35:09 2026 +0800
+
+    fix(resource): cancel native Comfy only before prompt dispatch
+
+ comfyui-gateway/src/comfy-client.js                |  6 +-
+ comfyui-gateway/src/hive-execution-gate.js         |  3 +-
+ comfyui-gateway/src/local-workflow-runtime.d.ts    |  2 +-
+ comfyui-gateway/test/hive-execution-gate.test.js   | 20 ++++++
+ .../src/models/fixtures/local-workflow-host.mts    |  6 ++
+ .../src/models/local-workflow-progress.test.ts     |  3 +-
+ packages/server/src/models/local-workflows.test.ts | 83 +++++++++++++++++++++-
+ packages/server/src/models/local-workflows.ts      | 27 +++++--
+ packages/server/src/models/real-local-workflows.ts |  3 +-
+ packages/server/src/models/tasks.ts                | 70 ++++++++++++++----
+ packages/server/src/models/tela-lifecycle.test.ts  |  8 +++
+ packages/server/src/models/tela-lifecycle.ts       |  1 +
+ 12 files changed, 204 insertions(+), 28 deletions(-)

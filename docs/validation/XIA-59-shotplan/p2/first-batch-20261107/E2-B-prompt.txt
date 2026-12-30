@@ -1,0 +1,22 @@
+subject_definitions:
+<Subject 1> is A, the short dark curly-haired woman described by <Picture 1>, wearing a green cardigan and pale purple top.
+<Subject 2> is B, the short dark-haired man described by <Picture 2>, wearing a navy overshirt and white T-shirt.
+<Subject 3> is the daylight café, round table and left-right two-person layout described by <Picture 3>.
+
+summary:
+[reference generation] Create one eight-second natural café scene using <Picture 1>, <Picture 2>, and <Picture 3> as identity and setting references. A begins seated on the left, B seated on the right, and the single white ceramic cup stays in front of A throughout.
+
+retention_analysis:
+<Subject 1>: retain A's identity and clothing from <Picture 1>; she remains the person who rises and exits to the left.
+<Subject 2>: retain B's identity and clothing from <Picture 2>; he remains seated near the table and turns toward the left exit.
+<Subject 3>: retain the café and left-right seating arrangement from <Picture 3>.
+The single cup remains at A's original place and is never touched. No second cup, third person, or extra spoken line is introduced.
+
+detailed_description:
+Live-action, natural daylight by a café window. Keep A on the left and B on the right at the round table. The only white ceramic cup remains in front of A for the full video. [Shot 1] A fixed medium two-shot shows both people and the cup. At about 00:03.200, B (S1), a quiet adult male voice, begins the sentence fragment: <d>[Chinese] 我以为你会</d><scenetrans> His same voice continues seamlessly across the cut without a pause. A begins shifting her weight toward standing at about 00:04.000. [Shot 2] At 00:04.200, cut to a fixed medium-wide view that keeps the table and left exit visible. <scenetrans> The same B (S1) voice continues the same interrupted sentence with: <d>[Chinese] 留</d> He notices A rising at about 00:04.600 and immediately stops speaking; the unspoken remainder “下来。” is not audible. A continues rising and walks toward the left exit without touching the cup. B stays near his seat, turns toward the exit, and remains silent. The single cup stays in A's former place through 00:08.000.
+
+overall_soundscape:
+Quiet café room tone. B's voice carries continuously across the 00:04.200 cut, then stops when he notices A leaving; no other dialogue is heard.
+
+non_diegetic_music:
+N/A

@@ -1,0 +1,10 @@
+All Node test commands run on isolated candidate with env -i PATH HOME TMPDIR XDG_CONFIG_HOME XDG_CACHE_HOME XDG_DATA_HOME XDG_STATE_HOME NODE_ENV=test LANG=C.UTF-8, private directories, bounded timeout.
+Before production-code fix:
+node --import tsx --test --test-name-pattern='R1b native user' packages/server/src/models/local-workflows.test.ts
+First targeted:
+node --import tsx --test --test-name-pattern='R1b native user|C3 native|same-origin, strict request' packages/server/src/models/local-workflows.test.ts
+Final:
+node --import tsx --test --test-concurrency=2 packages/server/src/models/{local-workflows,local-workflow-progress,local-workflow-status,tela-lifecycle,real-local-workflows}.test.ts
+node --test --test-concurrency=2 comfyui-gateway/test/{hive-execution-gate,hive-recovery,preview-hub}.test.js
+node_modules/.bin/tsc -p packages/server/tsconfig.json --pretty false
+scripts/strata-caller/build-gate.sh <candidate> 2440e28f218af5641aeed42f5cfe49c17b1b1873 <new output> (twice; diff -r)

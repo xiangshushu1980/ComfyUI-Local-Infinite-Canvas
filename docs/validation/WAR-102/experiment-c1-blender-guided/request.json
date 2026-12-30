@@ -1,0 +1,50 @@
+{
+  "case": "C1-Blender-guided",
+  "condition": "image1+text only/no mask",
+  "source": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-014-dining-props/blender_run/initial_main.png",
+  "source_sha256": "309b9832942ebbba821be3607e3fef2dea777f23641d9096c7b3d6b9381f2f3b",
+  "style_sha256": "88ebcc6388fd08253058fb8f31d772df36a14914857b39addc4fe55b11f6fb28",
+  "style_source": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-012-dining-props/qwen_source.png",
+  "baseline_workflow": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-012-dining-props/run_P_96111942/workflow.json",
+  "model": {
+    "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+    "weight_dtype": "default"
+  },
+  "seed": 10202001,
+  "prompt": "Create ONE natural, high-quality photorealistic interior photograph. Use <image1> as the STRICT STRUCTURAL REFERENCE: match the camera position and perspective, wall corners, right-side open doorway, the dining table location/size, and EXACTLY FOUR separate chairs in the same positions and facing directions as <image1>: two chairs on the left side of the table and two on the right, all backs away from the tabletop, all clearly recognizable and not merged. Preserve the central walkable space and unobstructed doorway. Use <image2> ONLY as the MATERIAL AND STYLE REFERENCE for a believable real wooden dining table and four traditional wooden chairs, white plaster walls, warm wood flooring, realistic proportions, natural daylight and lived-in photographic surface details. Use realistic white dinner plate, drinking glass, folded red napkin and fork on the table. Do not copy the three-chair layout, different viewpoint or furniture placement from <image2>. Keep the precise four-chair geometry and perspective from <image1>, but replace its crude grey geometry with realistic furnishings. Do not render CAD, low-poly, grey boxes, diagrams, labels or additional furniture.",
+  "started_utc": "2026-11-20T08:50:26Z",
+  "uploaded_input": {
+    "name": "war102_c1_blender_main.png",
+    "subfolder": "",
+    "type": "input",
+    "asset": {
+      "id": "7abd1319-bc47-4abe-b1c4-16e26adfe343",
+      "name": "war102_c1_blender_main.png",
+      "asset_hash": "blake3:ce57da8c46914feb70af1b661263be1f59caf2626e6ccb5cb02f1014f47bf9a8",
+      "size": 485192,
+      "mime_type": "image/png",
+      "tags": [
+        "input",
+        "uploaded"
+      ],
+      "preview_url": "/api/view?type=input&filename=war102_c1_blender_main.png"
+    }
+  },
+  "uploaded_style": {
+    "name": "war102_c1_style_photo.png",
+    "subfolder": "",
+    "type": "input",
+    "asset": {
+      "id": "16cd295e-3cf7-4d4f-b8b1-2becc5951106",
+      "name": "war102_c1_style_photo.png",
+      "asset_hash": "blake3:9789974acd82a04c93a66a66f78471a9f51c780d0c01d3aa5bf1dc428cd246cb",
+      "size": 861705,
+      "mime_type": "image/png",
+      "tags": [
+        "input",
+        "uploaded"
+      ],
+      "preview_url": "/api/view?type=input&filename=war102_c1_style_photo.png"
+    }
+  }
+}

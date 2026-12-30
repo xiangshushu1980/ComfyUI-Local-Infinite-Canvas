@@ -1,0 +1,248 @@
+{
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "load_s": 0.33723962099975324,
+  "embed_s": 14.706563349000135,
+  "chunks": 744,
+  "shape": [
+    744,
+    384
+  ],
+  "peak_rss_kib": 771792,
+  "vector_bytes": 1142912,
+  "results": [
+    {
+      "query": "用户同时开两个编辑页面，旧页面的修改是否会覆盖新页面？项目采用什么机制保护，失败时应怎样处理？哪些能力明确未做？",
+      "hits": [
+        {
+          "key": "52cfe84bbe0c93d7/validation/WAR-126/R2k-4a-Lite-closure-20261124.md",
+          "line": 36,
+          "title": "WAR-126 · R2k-4a Lite 阶段收口与 R2k-4b 接续（2026-11-24）",
+          "snippet": "原审计不删除。\n\n## 5. 下一阶段建议：R2k-4b（Lite）\n不重新开展完整安全审计。先读本报告和实际工作树状态，查找可用的两份已有冻结地图及来源证据；不得把第二项目无绑定的负控称作双地图成功。以独立临时配置、随机loopback端口、新浏览器存储运行正式Web源码+实际Agent HTTP/MCP，建立可区分的两个真实测试项目及明确的可信只读绑定；只用现有数据，不未经授权新增GPU实验。若第二张地图格式不兼容，先做最小适配并明确证据边界。\n核心验收：A/B分别正向四查询中适用项；并发交错、错误 projectId/clientId/sceneRevision、导航/重连/断开取消后的正常恢复；比对查询前后项目持久化revision",
+          "score": 0.8985308408737183
+        },
+        {
+          "key": "fdc3406a85eeb74b/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 1,
+          "title": "WAR-98 · 阶段 B：单用户画布 v2 持久化保护与回归（2026-11-20）",
+          "snippet": "# WAR-98 · 阶段 B：单用户画布 v2 持久化保护与回归（2026-11-20）\n\n> 状态：**阶段 B 已完成：正式 Windows Chrome v2 迁移、真实 Canvas Agent 读写联调、旧版本拒绝保护均验证通过（2026-11-20）**。隔离/模拟与正式测试的证据分别标识，不将其混为一谈。\n\n## 1. 目标与范围\n\n只解决同一用户不同页面的旧快照覆盖风险，不做实时多窗口同步、自动合并、协作锁或多人协作。主要工作是：新旧客户端存储隔离、原子版本控制、viewport 与内容隔离、Agent 定向和写入成功回执。\n\n实施前依据：阶段 A 报告 `docs/validation/WAR-98/stage-a-persistence-safety-20261120.md`，冻结 178",
+          "score": 0.8939931392669678
+        },
+        {
+          "key": "b1d08560634c87c7/validation/WAR-108/run_V4_close_splat_20261122/README.md",
+          "line": 50,
+          "title": "WAR-108｜V4 近物高斯光斑修复 A/B 对照（2026-11-22）",
+          "snippet": "覆盖是否消除且边缘跨帧稳定”。注意新增图片可能导致整体屋顶/树木布局变化。\n3. 更精确可控的路线是先研究局部/时序 Mask、对象分割和保护非编辑区域，或在 3DGS 上游清理浮点/覆盖异常；Eric 当前原生 H3 Video Editing 没有像素级遮罩强约束接口。以上尚未运行与验证。\n4. 当前 ComfyUI queue idle、Hive occupancy 无 active lease；用户画布原项目浏览器未连接（Canvas Agent hasCanvas=false, clients=0），因此此次不能安全发布新 V4 节点。已经准备可回读、幂等的 publish_canvas.py，仅当目标画布 projectId=xLMUasAgHWezkFDYIm0_2 且有 connected client 时执行。原有34节点和历史视频没有改动",
+          "score": 0.8918036222457886
+        },
+        {
+          "key": "bc3d11ca8423cff1/validation/WAR-126/R2k-4b-Lite-dual-web-acceptance-20261124.md",
+          "line": 13,
+          "title": "WAR-126 · R2k-4b Lite · 双项目真实 Web 查询验收",
+          "snippet": "与 Studio11 专用 null 规则；旧庭院仍要求相机中心数和基线非空。固定 test-only dual-entry 按可信 projectId 分发至两个已有的独立只读 resolver，正式入口未配置/注册。Studio11 worker 内复用原 R2j 四查询逻辑（仅本次独立进程限定标签/别名）；未重构通用数据注册系统。暂不扩展商业权限模型。\n\n## 2. 环境与可复现验收\n真实隔离 Vite Canvas Web 源码、Chromium 两个独立 fresh browser contexts，真实 Canvas Agent HTTP/SSE、SDK stdio MCP、Python query worker；随机本机回环端口、临时HOME/配置/浏览器持久化。Web 两个测试项目分别有2文本节点+1连线（第二轮）；每个上下文存有两个项目副本以支持导航",
+          "score": 0.889892578125
+        },
+        {
+          "key": "28f95617b647a8b8/validation/WAR-126/R2k-3-real-http-mcp-chromium-20261124.md",
+          "line": 20,
+          "title": "WAR-126 · R2k-3｜隔离真实 MCP + HTTP + 双 Chromium SSE 验证（2026-11-24）",
+          "snippet": " SSE客户端A/B，随后发现两个Chromium页面clientId；/health客户端数正确、未授权查询被401。\n- 真实 MCP tools/list能发现测试显式启用的scenemap_query_readonly；再创建不带开关的第二个MCP会话验证**默认不注册**。\n- MCP→HTTP→双SSE前后读取目标一致、目标从项目A获取R2j真实冻结语义候选；查询响应的mayExecute=false，无任何Blender调用。\n- HTTP缺target、clientId不存在、MCP跨项目B权限不足或缺失客户端、错误project、额外code字段均拒绝。修复后的MCP工具遇到code参数明确返回invalid_arguments，不再静默忽略。\n- 同时发起两条MCP读取，实际重复往返；浏览器A在焦点B激活之后仍只处理",
+          "score": 0.8894601464271545
+        },
+        {
+          "key": "fc8a8eb36d86e0b9/validation/WAR-117/README.md",
+          "line": 70,
+          "title": "WAR-117｜Picture + Video 参考控制，Studio11 单图增量验证（2026-11-22）",
+          "snippet": "原 Studio11 A/B 9 个节点已在18:14追加并回读18节点，详情 `canvas_receipt.json`；之后 B2 另追加6节点（遮罩、净化 Picture、H3、六栏五时间点QC、标题与结论），最终**24节点**；B2正式回执 `B_clean_object/canvas_receipt.json` 为 `PASS_READBACK`，原有A/B节点均保留。\n\n## 2026-11-22｜B 去背景 Picture 单变量消融（第二轮，用户继续授权）\n\n### 目的与前轮已有问题\n\nB_picture_equipment 原参考照片包含真实咖啡机、磨豆机、橙色墙面与菜单；首轮 Video+Picture 结果把部分橙墙和菜单视觉带入新吧台。此轮只改变",
+          "score": 0.8893603086471558
+        },
+        {
+          "key": "4d8edcb664659d78/planning/WAR-90/pilot-D/skill/references/knowledge-index.md",
+          "line": 9,
+          "title": "按专业问题检索，不按七项填表",
+          "snippet": "h 有笔误，见 `director-knowledge-decision-rules-v0.md` §5 末附注，勿从笔误推断版本。只借判断方法，不复制代码/Prompt。\n\n## K1 — 事实与自由拍法\n\n触发：接手故事，或新拍法改变知情、原话、物件、因果。任务：找明确事实与可自由细化处，判断是候选选择还是上游改写。主源 DS-01/02：DS `SKILL.md` §2 Script and subtext breakdown（L156 起）；信息差补 TF-01/02：TF `knowledge/scriptCraft.md` §故事核、矛盾与结构（L28）、§信息差、钩子与反转（L62）。停止：本轮依赖的事实与自由度已清楚，不遍历剧本创作流程。风险：DS/MIT；",
+          "score": 0.8888652324676514
+        },
+        {
+          "key": "2b17821c881e5b4f/validation/WAR-126/R2k-4a-Lite-scope-20261124.md",
+          "line": 7,
+          "title": "WAR-126 R2k-4a Lite — 用户确认的个人工具可靠性整改",
+          "snippet": "集中审阅。不得修改或重启生产服务、合并主分支、运行 Blender 或 GPU。本轮不执行 R2k-4b 正式网页双项目验收，不开启自动运镜。\n\n## 执行顺序\n1. 修复 SceneMap 显式双字段目标、连接及导航生命周期、绑定版本，拒绝迟到回执与失效结果。\n2. 固定四种业务查询，移除正式启动入口的 fixture 注入，保留冻结数据校验，明确非 OS 只读沙箱。\n3. 端到端超时、取消、有限并发、子进程退出后回收资源。\n4. 严格输入输出校验和原有及新增测试回归；保留真实失败日志，不削弱断言。\n5. Astra High 针对功能可靠性集中独立代码审阅。\n6. 保存证据、Git SHA、未验证项和 Linear 当前状态。\n\n## 暂缓\n独立多租户",
+          "score": 0.8876059055328369
+        },
+        {
+          "key": "196894d99c6595d0/planning/WAR-90/permission-compact-20261116/review/reviewer-director/result.md",
+          "line": 12,
+          "title": "result.md",
+          "snippet": "，以及 A3 的显式拒绝方案方向合理；但设计没有证明原生 MCP 工具一定产生 app-server approval event，也没有给出事件缺失、工具预先执行或审批与调用关联失败时的可判定证据。按设计中的 fail-closed 规则，这些情况应记为 **unknown/block**，不能声称隔离通过。配置原点探测只证明配置来源差异，不等同于线程工具范围或拒绝审批有效。\n\n**先补齐 A2/A3 的事件与拒绝判定方案，再实现 Compact CLI**，顺序合理；但不应让这些试验成为 Compact View 的替代证据。Compact CLI 实施前还须固定投影字段与降级规则，确认它复用 `review_packet()` 的现有守门逻辑，且不产生正式 Schema 或第二套审批逻辑。当前材料未提供运行时权限证明",
+          "score": 0.8874092102050781
+        },
+        {
+          "key": "2e26928c3d36577e/current-code-map.md",
+          "line": 15,
+          "title": "当前代码地图：Infinite Canvas、Canvas Agent 与 ComfyUI Gateway",
+          "snippet": "；启动时会清理浏览器插件库中旧的修复助手插件记录，但保留用户画布数据。旧版 `assistant/workspace` 与 `assistant/data` 仍作为历史用户文件由更新器保护。Web 的 `dist` 插件清单和插件文件已移除，但没有重建整个 dist；生产构建及回归仍待验证。不要把源码修复助手与 Canvas Agent 混为一谈。\n\n## 模块地图\n\n| 模块 | 主要目录 | 职责与边界 | 关键入口 |\n|---|---|---|---|\n| Infinite Canvas 前端 | `infinite-canvas/web/src/` | 画布、节点、工作台、设置、客户端状态与生成 API 调用；前端本地存储负责项目/素材状态 | `src/pages/canvas",
+          "score": 0.8850177526473999
+        }
+      ],
+      "ms": 4.522592000284931
+    },
+    {
+      "query": "三维空间理解研究告一段落后，应该继续扩大样本还是进入工具整合？指出承接任务、已冻结的证据和仍未认证的能力。",
+      "hits": [
+        {
+          "key": "aa0c7c3dfd3b624c/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+          "line": 32,
+          "title": "WAR-126 · R3c-8 · 研究阶段收口与 Agent 工具整合交接",
+          "snippet": "览闭环，用户确认效果及操作成本，真实第三场景接入；仅在当轮明确授权下推理/渲染。I4：针对真实使用暴露的问题完善，不以增加场景数量代替验证。\n当前主工作树 HEAD 3f78ef4且存在其他未提交更改；隔离工作树包含R2k改动和R3证据。未合并、未部署、未触碰其他工作。后续先做变更范围/基线对照并审阅整合方案，不直接覆盖主工作树。是否新建产品任务或继续WAR-126由用户决策。R3研究子阶段收口；WAR-126保持In Progress等待整合决策，不宣称全任务所有原范围完成。\n\n## 5. 交付\n原画布包 R3c7 已包含R3c5–7全部资料，21节点/15连线/15媒体、4条实际视频，无需重导出。I:/Blender",
+          "score": 0.9047785401344299
+        },
+        {
+          "key": "863c7edae46118ed/validation/WAR-126/WAR-151-integration-transfer-20261124.md",
+          "line": 1,
+          "title": "WAR-126 → WAR-151 · 研究收口与工具整合移交",
+          "snippet": "# WAR-126 → WAR-151 · 研究收口与工具整合移交\n2026-11-24，用户确认另建任务；独立新目标为可复用工具/Skill及真实使用验收，而非扩大研究样本。\n- 新任务：[WAR-151 · 产品整合](https://linear.app/xiangshushu/issue/WAR-151)，Canvas Lab · AI Video Director，Todo，I0设计讨论先行。关联WAR-126/116/121/35/42/94。\n- 冻结研究基线 fd2e30c5eb811c6649676e401a622cb0c168f355；权威技术交接 [R3c8](R3c8-research-closure-and-integration-handoff-20261124.md)，SHA256 aa0c7c3dfd3b624c026abae2203cd1",
+          "score": 0.8987318277359009
+        },
+        {
+          "key": "4934cf5aad889b3f/planning/WAR-151/I4-tool-skill-handoff-20261125.md",
+          "line": 13,
+          "title": "WAR-151 I4 工具与 Skill 收敛及移交（审阅候选，2026-11-25）",
+          "snippet": "认在 Canvas 工作，侧边 Agent 聊天负责交互，Canvas 优先呈现成果；后续再增加候选多选一、圈选等。现有 WAR-37 负责视觉/交互设计，WAR-42 产品集成，WAR-94 总控；接续其既有四镜研究样例、专业节点，不重复开发。优先确定实际创作阶段、最小呈现信息、用户介入点及所选镜头与 chat 上下文；不在 I4 实施 UI。SceneMap 覆盖、局部碰撞/遮挡、自动新场景处理、连续视频视觉效果及实际产品集成均有未证边界。\n\n## 最终审阅\nAstra High 独立只读复核本阶段 diff 和必要前期证据：P1/P2 为会阻止实际使用或交付的错误，P3 为非阻塞建议；不做商业安全整改，不运行 GPU、不改生产/主分支。根据结果处理",
+          "score": 0.8963731527328491
+        },
+        {
+          "key": "4d8edcb664659d78/planning/WAR-90/pilot-D/skill/references/knowledge-index.md",
+          "line": 33,
+          "title": "按专业问题检索，不按七项填表",
+          "snippet": "授权新增故事，连续环境声不修复状态错误。\n\n## K7 — 双向覆盖与实际修订\n\n触发：阶段交接/局部返回，整场 B。任务：故事→实际镜头查遗漏，镜头→来源查越界；区分建议、实际改动、复检。主源 DS-20/21/31：DS `references/continuity-bible.md` §State-change ledger；`assets/qc-checklist.md` §Gate 3 — SEQUENCE（L79）、§From a failed row to a repair（L117）。补 TF-16：TF `knowledge/shotCraft.md` §审阅方法与本集落点。停止：局部影响明确则交接；B 须全场反查完并呈现未证才可建议提交。风险：DS/MIT、TF 未核许可；源评分门槛和 Canvas 写回流程不",
+          "score": 0.8957673907279968
+        },
+        {
+          "key": "2f0f351790bd8225/validation/WAR-121/P1-P3-stage-handoff-20261123.md",
+          "line": 1,
+          "title": "WAR-121｜P1–P3 阶段结论与新对话交接（2026-11-23）",
+          "snippet": "# WAR-121｜P1–P3 阶段结论与新对话交接（2026-11-23）\n\n> **交接说明**：本文件为 P1–P3 的**跨阶段索引和研究判断**，不是覆盖原始实验数据的新版记录。具体运行参数、错误、原始测量与证据，仍以本仓库 [R1/原始 P1 对照](README.md)、[R2/P2 自动对象化](R2-studio11-auto-mask-and-geometry-20261123.md)、[P3 导航](P3-studio11-navigation-follow-20261123.md) 以及 Eric I 盘冻结输出为准。任务状态为 **WAR-121 / In Progress**；P4–P5 为之后的家具扩展实验，不属于本次 P1–P3 验收。\n\n## 1. 任务范围和编号",
+          "score": 0.8948076963424683
+        },
+        {
+          "key": "4117b3f8545a1172/planning/WAR-90/review-B-round1-20261115/main-reviewer/result.md",
+          "line": 13,
+          "title": "result.md",
+          "snippet": "钥匙、周未目击却未交代观察通道，是有根据的可读性风险；但冻结创作意图要求周**没有认出**钥匙，未规定她必须物理上完全没看见。报告指出的 Source 与 Blocking 硬矛盾不成立。保留为待用户理解和待验证的观察通道风险，不据此要求改稿。\n- **Craft：部分采纳。**Shot02 的注意竞争、客观近景可能被误读为 POV，以及注意窗口尚未验证，都值得披露。但报告把“窗口尚未证成”提升为 P1 修订门槛过于保守：候选已写明钥匙先露出、文件夹后遮挡，周接近不得抢占注意，且不得靠等待延长窗口。其余应留作观看风险，不需要在 B 前改镜头表。\n- **Space：不采纳其 P1，采纳 P2 风险。**Shot02→03 的“",
+          "score": 0.8943856954574585
+        },
+        {
+          "key": "d48941b22cf0ec47/validation/WAR-126/R2b-courtyard-cpu-semantic-lift-20261123.md",
+          "line": 74,
+          "title": "WAR-126 · R2b 第二场景：旧庭院 CPU 多视角语义 Mask / 3D Gaussian 回投 / 类别迁移评估（2026-11-23）",
+          "snippet": "锚点做**独立位置/区域对照**（这些锚点不是完整3D分割GT），并补采与当前小视差轨迹区别明显的视角，验证背后遮挡和实体ID；\n3. Room/Floor/Portal 应结合空间占据、粗Mesh/障碍与相机采样，而不能仅从模型类别推出来；3DGS渲染光斑不应被当作语义实体；\n4. 只有开放词汇真实 Mask + 独立对象评估通过，才把 `UnverifiedRegion` 升级为 SceneMap Object；Collider/导航再另行几何验收，最后接正式 Blender Agent/AutoCam API。\n\n注意：如后续开放词汇模型需要新增权重/ComfyUI推理/GPU，本轮未自动授权，必须先核对 Hive Resource 资源占用与新的明确授权。\n\n## 七、证据、复现与状态\n\n新增材料",
+          "score": 0.8941176533699036
+        },
+        {
+          "key": "6677d3b9d4df1e8a/planning/document-system-governance-discussion-20261125.md",
+          "line": 20,
+          "title": "Canvas Lab 文档系统现状与治理讨论底稿",
+          "snippet": " | 内容与相关任务示例 |\n| --- | --- |\n| AI 视频导演 | 剧本、Beat、表演、分镜、决策与审阅；WAR-35/36/74/89 |\n| 视频生成 | H3、Ref2VA、Compiler、视频编辑；WAR-38/52/108/117 |\n| 三维场景与资产 | 3DGS、DA3、Qwen、CAST、场景重建；WAR-96/101/102/105 |\n| 空间理解 | 语义分割、SceneMap、Collider；WAR-121/126 |\n| 虚拟摄影与预演 | Blender、Blocking、构图、运镜、渲染；WAR-95/116/119/151 |\n| 创作工作台 | 无限画布、专业节点、阶段呈现、交互审阅；WAR-37/42/94 ",
+          "score": 0.8939869999885559
+        },
+        {
+          "key": "196894d99c6595d0/planning/WAR-90/permission-compact-20261116/review/reviewer-director/result.md",
+          "line": 12,
+          "title": "result.md",
+          "snippet": "，以及 A3 的显式拒绝方案方向合理；但设计没有证明原生 MCP 工具一定产生 app-server approval event，也没有给出事件缺失、工具预先执行或审批与调用关联失败时的可判定证据。按设计中的 fail-closed 规则，这些情况应记为 **unknown/block**，不能声称隔离通过。配置原点探测只证明配置来源差异，不等同于线程工具范围或拒绝审批有效。\n\n**先补齐 A2/A3 的事件与拒绝判定方案，再实现 Compact CLI**，顺序合理；但不应让这些试验成为 Compact View 的替代证据。Compact CLI 实施前还须固定投影字段与降级规则，确认它复用 `review_packet()` 的现有守门逻辑，且不产生正式 Schema 或第二套审批逻辑。当前材料未提供运行时权限证明",
+          "score": 0.8937736749649048
+        },
+        {
+          "key": "05e4a8a00de612de/planning/WAR-89/three-source-directing-knowledge-cross-audit-v0.md",
+          "line": 120,
+          "title": "WAR-89｜Toonflow × DirectorSKILL × ViMax 专业知识交叉审计 v0",
+          "snippet": "已冻结。\n\n**当前任务状态**：完成三份独立稿的交叉覆盖/冲突/遗漏的**第一版审阅提案**；用户未批准；没有修改任何 WAR-35 文件、原始 Skill、冻结证据、生产代码；没有运行 Blender/图片/H3 或其他新实验。WAR-89 仍 In Progress。\n",
+          "score": 0.8935695886611938
+        }
+      ],
+      "ms": 3.9436610004486283
+    },
+    {
+      "query": "项目中关于知识归属的同路径文档是否存在不同版本？比较各版本第三行的规定，提供来源，并说明是否能只凭文件名认定现行规则。",
+      "hits": [
+        {
+          "key": "4d8edcb664659d78/planning/WAR-90/pilot-D/skill/references/knowledge-index.md",
+          "line": 37,
+          "title": "按专业问题检索，不按七项填表",
+          "snippet": "呈现未证才可建议提交。风险：DS/MIT、TF 未核许可；源评分门槛和 Canvas 写回流程不继承，专业审阅不是用户 Decision。\n",
+          "score": 0.8879642486572266
+        },
+        {
+          "key": "6677d3b9d4df1e8a/planning/document-system-governance-discussion-20261125.md",
+          "line": 14,
+          "title": "Canvas Lab 文档系统现状与治理讨论底稿",
+          "snippet": "151、WAR-37、WAR-42、WAR-94、WAR-36、WAR-38 等仍 In Progress。不要用聊天中的“收口”自动替代 Linear 或实际验收事实。\n\n## 2. 初步判断与未证项\n实验和原始证据保存较丰富，按 Issue 追溯通常可行；领域导航、成熟知识提炼、跨树发现、当前有效性标识、版本归档需要加强。未跟踪文件不代表丢失，但 Git 尚无版本保障。未逐篇检查重复、冲突、断链、独有资料、忽略文件、远端备份或恢复能力；不能据此宣称完整归档或容灾。治理不应自动合并代码或清理工作树。\n\n## 3. 候选领域划分（待讨论）\n| 领域 | 内容与相关任务示例 |\n| --- | --- |\n| AI 视频导演 | 剧本、Be",
+          "score": 0.884279727935791
+        },
+        {
+          "key": "05e4a8a00de612de/planning/WAR-89/three-source-directing-knowledge-cross-audit-v0.md",
+          "line": 92,
+          "title": "WAR-89｜Toonflow × DirectorSKILL × ViMax 专业知识交叉审计 v0",
+          "snippet": " 当前现状 | 需要何种后续证据/决策 |\n| --- | --- | --- |\n| 原版源完整性与许可 | Toonflow 的整合迁移来源未完成原版强规则回溯和许可证核验；ViMax 缺精确上游 commit/LICENSE；DS 已核 MIT 但风格细则仍按需 | 在要复制源材料/分发或选用某专项模块前核对合法来源与适用范围；**不以本次独立概述代替许可结论** |\n| Agent 真的会“选择”而不是列术语 | 现有三稿有判断说明和推演，无独立安装/载入/调用验证 | 未来经过批准的 Skill 实现时，检查能否提出目的明确、可辩护、可局部修订的替代镜头；本轮不实验 |\n| 意图/审美冲突的优先级 ",
+          "score": 0.878516674041748
+        },
+        {
+          "key": "196894d99c6595d0/planning/WAR-90/permission-compact-20261116/review/reviewer-director/result.md",
+          "line": 14,
+          "title": "result.md",
+          "snippet": "()` 的现有守门逻辑，且不产生正式 Schema 或第二套审批逻辑。当前材料未提供运行时权限证明、Compact 命令的确定性测试结果、邻镜及角色知情字段的实际来源，也未证明该投影在真实输出中能满足判断窗口要求；这些仍属未证项。",
+          "score": 0.8780691027641296
+        },
+        {
+          "key": "2f0f351790bd8225/validation/WAR-121/P1-P3-stage-handoff-20261123.md",
+          "line": 1,
+          "title": "WAR-121｜P1–P3 阶段结论与新对话交接（2026-11-23）",
+          "snippet": "# WAR-121｜P1–P3 阶段结论与新对话交接（2026-11-23）\n\n> **交接说明**：本文件为 P1–P3 的**跨阶段索引和研究判断**，不是覆盖原始实验数据的新版记录。具体运行参数、错误、原始测量与证据，仍以本仓库 [R1/原始 P1 对照](README.md)、[R2/P2 自动对象化](R2-studio11-auto-mask-and-geometry-20261123.md)、[P3 导航](P3-studio11-navigation-follow-20261123.md) 以及 Eric I 盘冻结输出为准。任务状态为 **WAR-121 / In Progress**；P4–P5 为之后的家具扩展实验，不属于本次 P1–P3 验收。\n\n## 1. 任务范围和编号",
+          "score": 0.8756182193756104
+        },
+        {
+          "key": "074963c73eba6385/planning/WAR-35/final-independent-rc1-freeze-review-20261114.md",
+          "line": 26,
+          "title": "WAR-35 · DirectorPlan 0.1.0 RC1 最终独立冻结复核",
+          "snippet": "OX/CREEK 次序 | 两次均为 `3250a073ac73484360602da2af1677e8d64c22dc1cac7b82e59661b0fd08d4fe` | known.value 允许任意 JSON。业务数组保序，不能因键名碰巧相同而当作引用集合 |\n\n修正与验收：按 Schema 位置遍历，解析 Pointer 后保留所选位置的类型，区分 typed-ref 数组、来源条目和不透明 JSON。列清集合顺序与引用集合归一化优先级，包括直接指向引用数组的情形。验证直接/间接路径的一致性、丢失来源及 StateValue 同名字段；检查依赖同键 baseline、全体成员或逆向关系时，由版本化规格明确所需集合，不能证明完整则禁止承接",
+          "score": 0.8739795684814453
+        },
+        {
+          "key": "fdc3406a85eeb74b/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+          "line": 22,
+          "title": "WAR-98 · 阶段 B：单用户画布 v2 持久化保护与回归（2026-11-20）",
+          "snippet": "sh+确认最新版本；内容操作显式 commit 并等待 IndexedDB 成功后才回执 `persistedRevision` |\n\n这里的 `storageRevision` 是存储集合修订号，**不是**已有 Agent 对话 `conversationState.revision`。不同项目的同时写入也会冲突，这是刻意接受的单用户最小设计。\n\n### 自动迁移的边界\n\n一次性迁移从**当时该 Origin 的 v1 存储**读取，不会独立证明 v1 一定是曾经的 178 节点版本。阶段 A 的 178 快照备份仍在 Eric，可用于必要时恢复；正式上线前应再只读检查当前 v1，不能将隔离测试等同于正式迁移。新 v2 生成后旧版 JS 对 v1 的写入不再影响 v2，但旧版客户端新操作不会自动合入 v2。\n\n",
+          "score": 0.8739193081855774
+        },
+        {
+          "key": "c9eecd9589887bcc/planning/h3-ref2va-reference-preflight-v0.1.md",
+          "line": 68,
+          "title": "H3 Ref2VA · Entity Reference 预检规范 v0.1",
+          "snippet": "握杯姿态的旧 reference 而宣称导演方法失败/成功。E3-D/M 仍须单独审批。\n\n## 修改管理\n\n本文为流程规范 v0.1，后续修订附理由与版本，不覆盖冻结实验。当前未修改生产 API/ComfyUI/Canvas 的自动执行路径；若计划升级为技术硬门禁，应另开实施评审，包含所有生成入口（Agent、ComfyUI API、Gateway、Canvas）的统一调用点、兼容性和回滚要求。\n",
+          "score": 0.8715510964393616
+        },
+        {
+          "key": "bcf8a9f687822801/validation/WAR-103/runs/p17/answer.md",
+          "line": 12,
+          "title": "answer.md",
+          "snippet": "纸面依据，门口与桌端能否从这个角度同时取到、周到位后林的手是否仍容易看清，都待实景走位验证。",
+          "score": 0.8711803555488586
+        },
+        {
+          "key": "26309700e8108704/knowledge-governance.md",
+          "line": 10,
+          "title": "Canvas Lab Rebuild — 项目知识归属",
+          "snippet": "SL**；Windows 发布/启动器只属参考实现，不作为部署目标，详见 [运行边界](runtime-boundary.md)。\n",
+          "score": 0.8706954717636108
+        }
+      ],
+      "ms": 4.196802001388278
+    }
+  ],
+  "runtime": "1.30.0",
+  "threads": 8,
+  "batch": 16,
+  "max_length": 256
+}

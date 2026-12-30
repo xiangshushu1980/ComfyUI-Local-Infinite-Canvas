@@ -1,0 +1,5 @@
+Implemented the targeted repairs in [pdocs.py](/home/sean/projects/project-docs-cli-worktrees/war-154-i1-repair/pdocs.py), added 17 regression tests, and updated [README.md](/home/sean/projects/project-docs-cli-worktrees/war-154-i1-repair/README.md) and [VALIDATION.md](/home/sean/projects/project-docs-cli-worktrees/war-154-i1-repair/VALIDATION.md).
+
+**Validation passed:** 17/17 tests, `py_compile`, and `git diff --check`. The read-only Canvas Lab run completed two refreshes (2.662 s and 2.390 s; the second reported no changes), verified the frozen R3 SHA and section read, and exercised `# --limit 10` pagination. It recovered the first ten result hashes and verified all 60 source mappings for the first result against their SHA and line content.
+
+Independent multi-agent acceptance remains open. No commit was made because `.git` is read-only in this sandbox.

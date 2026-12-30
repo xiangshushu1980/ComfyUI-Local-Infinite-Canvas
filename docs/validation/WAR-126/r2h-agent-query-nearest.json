@@ -1,0 +1,89 @@
+{
+  "status": "TENTATIVE_CENTER_DISTANCE_ONLY",
+  "sceneId": "WAR105-OldCourtyard-R2g",
+  "query": {
+    "action": "nearest",
+    "target": "石灯笼",
+    "relativeTo": "石桥"
+  },
+  "unit": "BU (source Blender units, physical metric scale unverified)",
+  "safeForNavigation": false,
+  "visibilityVerified": false,
+  "freePathVerified": false,
+  "candidateCenterIsNotPhysicalGeometry": true,
+  "anchor": "war126-r2h-bridge-01",
+  "candidates": [
+    {
+      "candidateId": "war126-r2h-lantern-03",
+      "semanticCandidate": "stone lantern",
+      "estimatedCenterXYZ_BU": [
+        -1.972355,
+        0.368576,
+        -0.431751
+      ],
+      "centerDistance3D_BU": 0.6432,
+      "centerDistanceXY_BU": 0.6255,
+      "confidenceTier": "multi_view_tentative",
+      "evidence": {
+        "sourceObservationIds": [
+          "B_pull_f0001_stone-lantern_b02",
+          "B_pull_f0072_stone-lantern_b01",
+          "B_pull_f0144_stone-lantern_b01",
+          "C_pan_f0001_stone-lantern_b01",
+          "C_pan_f0144_stone-lantern_b01"
+        ],
+        "observedViews": 5,
+        "uniqueCameraPositions": 4,
+        "maxRayAngleDegreesEstimate": 4.354,
+        "maxCameraBaselineBU": 0.8674
+      }
+    },
+    {
+      "candidateId": "war126-r2h-lantern-01",
+      "semanticCandidate": "stone lantern",
+      "estimatedCenterXYZ_BU": [
+        -2.267571,
+        0.837773,
+        -0.366027
+      ],
+      "centerDistance3D_BU": 1.167,
+      "centerDistanceXY_BU": 1.147,
+      "confidenceTier": "multi_view_tentative",
+      "evidence": {
+        "sourceObservationIds": [
+          "B_pull_f0001_stone-lantern_b00",
+          "B_pull_f0072_stone-lantern_b00",
+          "B_pull_f0144_stone-lantern_b00",
+          "C_pan_f0001_stone-lantern_b00",
+          "C_pan_f0072_stone-lantern_b00",
+          "C_pan_f0144_stone-lantern_b00"
+        ],
+        "observedViews": 6,
+        "uniqueCameraPositions": 4,
+        "maxRayAngleDegreesEstimate": 3.817,
+        "maxCameraBaselineBU": 0.8674
+      }
+    },
+    {
+      "candidateId": "war126-r2h-lantern-02",
+      "semanticCandidate": "stone lantern",
+      "estimatedCenterXYZ_BU": [
+        -1.126275,
+        1.971383,
+        -0.348438
+      ],
+      "centerDistance3D_BU": 2.3739,
+      "centerDistanceXY_BU": 2.3625,
+      "confidenceTier": "single_view_insufficient",
+      "evidence": {
+        "sourceObservationIds": [
+          "B_pull_f0001_stone-lantern_b01"
+        ],
+        "observedViews": 1,
+        "uniqueCameraPositions": 1,
+        "maxRayAngleDegreesEstimate": null,
+        "maxCameraBaselineBU": 0.0
+      }
+    }
+  ]
+}

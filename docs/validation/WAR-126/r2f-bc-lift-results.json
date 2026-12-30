@@ -1,0 +1,3813 @@
+{
+  "stage": "WAR-126 R2f SAM2.1 Tiny model mask actual segment-3gs lift",
+  "upstreamSha": "d5b6e67d7610473d532f4a866fe4009806732e43",
+  "scenario": "independent OldCourtyard",
+  "coordinateSystem": "Source Courtyard BU, Blender Z-up, NOT meters",
+  "sourceGaussianCount": 1801850,
+  "sampleGaussianCount": 180185,
+  "sampleStride": 10,
+  "gridCellSizeBU": 0.22,
+  "gridMs": 18.144,
+  "gridCells": 101250,
+  "model": "Florence2 GPU text bbox + SAM2.1 Tiny actual image network masks; pixel truth unverified",
+  "cameraPaths": "WAR-105 S4 B_pull C_pan same source scene, different paths",
+  "observations": [
+    {
+      "observationId": "B_pull_f0001_stone-lantern_b00",
+      "cameraKey": "B_pull:1",
+      "frame": 1,
+      "shot": "B_pull",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/B_pull_f0001_stone-lantern_b00.png",
+      "sourceMaskSHA256": "f93a1e95f746291b1633788404436f6aa90e1d9289c62805690cb3012e5b5186",
+      "bbox": [
+        437.2799987792969,
+        335.07000732421875,
+        487.20001220703125,
+        417.69000244140625
+      ],
+      "maskPixels": 2254,
+      "byBand": {
+        "0.20": {
+          "count": 483,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_stone-lantern_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.260231789594852,
+            0.8358308400179782,
+            -0.36969378522711016
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4454092979431152,
+              -0.5850562453269958,
+              -0.9841290712356567
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.14373338222503662,
+              -0.6880407333374023
+            ]
+          },
+          "elapsedMs": 13.292
+        },
+        "0.40": {
+          "count": 493,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_stone-lantern_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.263539711311913,
+            0.8376484033302168,
+            -0.3700603567078921
+          ],
+          "aabbPC": {
+            "min": [
+              -2.5409224033355713,
+              -0.5850562453269958,
+              -1.057247519493103
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.020601868629455566,
+              -0.6011217832565308
+            ]
+          },
+          "elapsedMs": 7.92
+        },
+        "0.80": {
+          "count": 533,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_stone-lantern_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.297388698996567,
+            0.8605495002435252,
+            -0.3744260587119698
+          ],
+          "aabbPC": {
+            "min": [
+              -2.8010473251342773,
+              -0.5850562453269958,
+              -1.2214988470077515
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.020601868629455566,
+              -0.6011217832565308
+            ]
+          },
+          "elapsedMs": 5.936
+        },
+        "1.60": {
+          "count": 533,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_stone-lantern_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.297388698996567,
+            0.8605495002435252,
+            -0.3744260587119698
+          ],
+          "aabbPC": {
+            "min": [
+              -2.8010473251342773,
+              -0.5850562453269958,
+              -1.2214988470077515
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.020601868629455566,
+              -0.6011217832565308
+            ]
+          },
+          "elapsedMs": 6.059
+        }
+      }
+    },
+    {
+      "observationId": "B_pull_f0001_stone-lantern_b01",
+      "cameraKey": "B_pull:1",
+      "frame": 1,
+      "shot": "B_pull",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/B_pull_f0001_stone-lantern_b01.png",
+      "sourceMaskSHA256": "585e89b0b618e7f9f16dc5605698709a609f71bc96e467105a72648ea39f3b6c",
+      "bbox": [
+        693.5999755859375,
+        360.989990234375,
+        752.1599731445312,
+        418.2300109863281
+      ],
+      "maskPixels": 2017,
+      "byBand": {
+        "0.20": {
+          "count": 331,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_stone-lantern_b01-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.1126645853872386,
+            1.9537336167251955,
+            -0.3479543711843808
+          ],
+          "aabbPC": {
+            "min": [
+              -1.2704726457595825,
+              -0.5172919631004333,
+              -2.1666202545166016
+            ],
+            "max": [
+              -1.006049394607544,
+              -0.21986395120620728,
+              -1.843194603919983
+            ]
+          },
+          "elapsedMs": 6.164
+        },
+        "0.40": {
+          "count": 374,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_stone-lantern_b01-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.1262745729742203,
+            1.9713830890502522,
+            -0.34843797670966165
+          ],
+          "aabbPC": {
+            "min": [
+              -1.3453468084335327,
+              -0.5299283862113953,
+              -2.3033523559570312
+            ],
+            "max": [
+              -1.006049394607544,
+              -0.21986395120620728,
+              -1.843194603919983
+            ]
+          },
+          "elapsedMs": 5.836
+        },
+        "0.80": {
+          "count": 399,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_stone-lantern_b01-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.1435122017872363,
+            1.9886975617038278,
+            -0.35652227793122293
+          ],
+          "aabbPC": {
+            "min": [
+              -1.5134727954864502,
+              -0.5330117344856262,
+              -2.3719472885131836
+            ],
+            "max": [
+              -1.006049394607544,
+              -0.21986395120620728,
+              -1.843194603919983
+            ]
+          },
+          "elapsedMs": 5.959
+        },
+        "1.60": {
+          "count": 399,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_stone-lantern_b01-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.1435122017872363,
+            1.9886975617038278,
+            -0.35652227793122293
+          ],
+          "aabbPC": {
+            "min": [
+              -1.5134727954864502,
+              -0.5330117344856262,
+              -2.3719472885131836
+            ],
+            "max": [
+              -1.006049394607544,
+              -0.21986395120620728,
+              -1.843194603919983
+            ]
+          },
+          "elapsedMs": 6.225
+        }
+      }
+    },
+    {
+      "observationId": "B_pull_f0001_stone-lantern_b02",
+      "cameraKey": "B_pull:1",
+      "frame": 1,
+      "shot": "B_pull",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/B_pull_f0001_stone-lantern_b02.png",
+      "sourceMaskSHA256": "9f0dd0d6d00d09304d52a49ac5f30926eb950bd1db6bf67aced34fc25dafa5ef",
+      "bbox": [
+        405.6000061035156,
+        399.3299865722656,
+        441.1199951171875,
+        460.8900146484375
+      ],
+      "maskPixels": 1317,
+      "byBand": {
+        "0.20": {
+          "count": 400,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_stone-lantern_b02-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.9659892559051513,
+            0.3643084970116615,
+            -0.42524615570902824
+          ],
+          "aabbPC": {
+            "min": [
+              -2.0782501697540283,
+              -0.6084384918212891,
+              -0.4539450407028198
+            ],
+            "max": [
+              -1.8683934211730957,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 6.171
+        },
+        "0.40": {
+          "count": 416,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_stone-lantern_b02-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.9731194887023706,
+            0.36879511865285725,
+            -0.43120655331474084
+          ],
+          "aabbPC": {
+            "min": [
+              -2.243185520172119,
+              -0.6165165305137634,
+              -0.5893698930740356
+            ],
+            "max": [
+              -1.8683934211730957,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.962
+        },
+        "0.80": {
+          "count": 450,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_stone-lantern_b02-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.0005592844221325,
+            0.38503841241200765,
+            -0.44224433634016247
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6179109215736389,
+              -0.679897665977478
+            ],
+            "max": [
+              -1.8683934211730957,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.795
+        },
+        "1.60": {
+          "count": 450,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_stone-lantern_b02-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.0005592844221325,
+            0.38503841241200765,
+            -0.44224433634016247
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6179109215736389,
+              -0.679897665977478
+            ],
+            "max": [
+              -1.8683934211730957,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.805
+        }
+      }
+    },
+    {
+      "observationId": "B_pull_f0001_bamboo-fence_b00",
+      "cameraKey": "B_pull:1",
+      "frame": 1,
+      "shot": "B_pull",
+      "label": "bamboo fence",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/B_pull_f0001_bamboo-fence_b00.png",
+      "sourceMaskSHA256": "bc70a8d0f6733c143d6c00846997ec5ae486ed6f57aaa2285776e1a6fdb17085",
+      "bbox": [
+        0.47999998927116394,
+        242.72999572753906,
+        795.3599853515625,
+        382.5899963378906
+      ],
+      "maskPixels": 46732,
+      "byBand": {
+        "0.20": {
+          "count": 1,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_bamboo-fence_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -3.1691408157348633,
+            -1.310741901397705,
+            0.5633864402770996
+          ],
+          "aabbPC": {
+            "min": [
+              -3.1691408157348633,
+              0.5633864402770996,
+              1.310741901397705
+            ],
+            "max": [
+              -3.1691408157348633,
+              0.5633864402770996,
+              1.310741901397705
+            ]
+          },
+          "elapsedMs": 5.887
+        },
+        "0.40": {
+          "count": 2,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_bamboo-fence_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -3.1951760053634644,
+            -1.231896996498108,
+            0.39557018876075745
+          ],
+          "aabbPC": {
+            "min": [
+              -3.2212111949920654,
+              0.22775393724441528,
+              1.1530520915985107
+            ],
+            "max": [
+              -3.1691408157348633,
+              0.5633864402770996,
+              1.310741901397705
+            ]
+          },
+          "elapsedMs": 5.963
+        },
+        "0.80": {
+          "count": 18,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_bamboo-fence_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.1485676566759744,
+            0.7947250405947367,
+            0.12677869200706482
+          ],
+          "aabbPC": {
+            "min": [
+              -4.034494400024414,
+              -0.24638015031814575,
+              -2.316068172454834
+            ],
+            "max": [
+              -0.8280130624771118,
+              0.5633864402770996,
+              1.310741901397705
+            ]
+          },
+          "elapsedMs": 6.343
+        },
+        "1.60": {
+          "count": 6203,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_bamboo-fence_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.5803101254089906,
+            1.2856438188961816,
+            -0.07858960503208125
+          ],
+          "aabbPC": {
+            "min": [
+              -5.004129886627197,
+              -0.5511814951896667,
+              -2.630410671234131
+            ],
+            "max": [
+              -0.8280130624771118,
+              0.5633864402770996,
+              1.3358702659606934
+            ]
+          },
+          "elapsedMs": 6.042
+        }
+      }
+    },
+    {
+      "observationId": "B_pull_f0001_traditional-tiled-roof_b00",
+      "cameraKey": "B_pull:1",
+      "frame": 1,
+      "shot": "B_pull",
+      "label": "traditional tiled roof",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/B_pull_f0001_traditional-tiled-roof_b00.png",
+      "sourceMaskSHA256": "f5742b27398392a87ffe6b7c1cf255389c1b210f7e214aa81035e205a54b2227",
+      "bbox": [
+        0.47999998927116394,
+        140.1300048828125,
+        958.5599975585938,
+        539
+      ],
+      "maskPixels": 50502,
+      "byBand": {
+        "0.20": {
+          "count": 1,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_traditional-tiled-roof_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -0.10866839438676834,
+            1.2902134656906128,
+            -0.49036312103271484
+          ],
+          "aabbPC": {
+            "min": [
+              -0.10866839438676834,
+              -0.49036312103271484,
+              -1.2902134656906128
+            ],
+            "max": [
+              -0.10866839438676834,
+              -0.49036312103271484,
+              -1.2902134656906128
+            ]
+          },
+          "elapsedMs": 6.282
+        },
+        "0.40": {
+          "count": 11,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_traditional-tiled-roof_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.2071953910318287,
+            0.4911889813163064,
+            -0.42462610656564886
+          ],
+          "aabbPC": {
+            "min": [
+              -3.102860927581787,
+              -0.7103137373924255,
+              -1.2902134656906128
+            ],
+            "max": [
+              -0.10866839438676834,
+              0.6147804260253906,
+              1.3968076705932617
+            ]
+          },
+          "elapsedMs": 6.171
+        },
+        "0.80": {
+          "count": 33,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_traditional-tiled-roof_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.7934330035791253,
+            0.043980226372227524,
+            -0.18198935010216452
+          ],
+          "aabbPC": {
+            "min": [
+              -3.437709093093872,
+              -0.7103137373924255,
+              -1.2902134656906128
+            ],
+            "max": [
+              -0.10866839438676834,
+              0.625237762928009,
+              1.3968076705932617
+            ]
+          },
+          "elapsedMs": 6.165
+        },
+        "1.60": {
+          "count": 799,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_traditional-tiled-roof_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.7467613628364922,
+            1.9698916273063354,
+            0.10591009522185606
+          ],
+          "aabbPC": {
+            "min": [
+              -4.419319152832031,
+              -0.7103137373924255,
+              -2.5925865173339844
+            ],
+            "max": [
+              -0.10866839438676834,
+              0.6532517671585083,
+              1.3968076705932617
+            ]
+          },
+          "elapsedMs": 10.222
+        }
+      }
+    },
+    {
+      "observationId": "B_pull_f0001_traditional-tiled-roof_b01",
+      "cameraKey": "B_pull:1",
+      "frame": 1,
+      "shot": "B_pull",
+      "label": "traditional tiled roof",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/B_pull_f0001_traditional-tiled-roof_b01.png",
+      "sourceMaskSHA256": "001f86f178950a300e609cfdf6393d1d1f532d2ed7507e60d75999a64e7fe226",
+      "bbox": [
+        0.47999998927116394,
+        140.1300048828125,
+        793.4400024414062,
+        383.1300048828125
+      ],
+      "maskPixels": 55260,
+      "byBand": {
+        "0.20": {
+          "count": 10,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_traditional-tiled-roof_b01-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -3.0582170724868774,
+            -1.4086291432380675,
+            0.5812619805335999
+          ],
+          "aabbPC": {
+            "min": [
+              -3.1208972930908203,
+              0.5472138524055481,
+              1.3790435791015625
+            ],
+            "max": [
+              -2.9649407863616943,
+              0.6178550720214844,
+              1.4331709146499634
+            ]
+          },
+          "elapsedMs": 7.201
+        },
+        "0.40": {
+          "count": 28,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_traditional-tiled-roof_b01-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -3.1949489457266673,
+            -1.3584644198417664,
+            0.5887343159743718
+          ],
+          "aabbPC": {
+            "min": [
+              -3.427858591079712,
+              0.5472138524055481,
+              1.2820156812667847
+            ],
+            "max": [
+              -2.9649407863616943,
+              0.6340020895004272,
+              1.4331709146499634
+            ]
+          },
+          "elapsedMs": 6.06
+        },
+        "0.80": {
+          "count": 85,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_traditional-tiled-roof_b01-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -3.125379618476419,
+            -0.8149824801613302,
+            0.5186159898253048
+          ],
+          "aabbPC": {
+            "min": [
+              -3.7025396823883057,
+              0.21351191401481628,
+              -0.686093807220459
+            ],
+            "max": [
+              -2.0665037631988525,
+              0.66645348072052,
+              1.4331709146499634
+            ]
+          },
+          "elapsedMs": 6.214
+        },
+        "1.60": {
+          "count": 5830,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_traditional-tiled-roof_b01-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.3256249780413625,
+            1.5338280243949252,
+            -0.004501112181162957
+          ],
+          "aabbPC": {
+            "min": [
+              -4.7640814781188965,
+              -0.5422237515449524,
+              -2.630410671234131
+            ],
+            "max": [
+              -0.9794629216194153,
+              0.8887285590171814,
+              1.4331709146499634
+            ]
+          },
+          "elapsedMs": 6.436
+        }
+      }
+    },
+    {
+      "observationId": "B_pull_f0001_small-stone-bridge_b00",
+      "cameraKey": "B_pull:1",
+      "frame": 1,
+      "shot": "B_pull",
+      "label": "small stone bridge",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/B_pull_f0001_small-stone-bridge_b00.png",
+      "sourceMaskSHA256": "2a0179bede3427e8786321f49bfb42d4c37d59e968a36ee8b3df893cdbd76244",
+      "bbox": [
+        232.8000030517578,
+        435.510009765625,
+        415.20001220703125,
+        539
+      ],
+      "maskPixels": 12086,
+      "byBand": {
+        "0.20": {
+          "count": 1040,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_small-stone-bridge_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.8475806254606981,
+            -0.23426435159949155,
+            -0.5918107057420107
+          ],
+          "aabbPC": {
+            "min": [
+              -2.237886905670166,
+              -0.8105732798576355,
+              -0.14783048629760742
+            ],
+            "max": [
+              -1.461598515510559,
+              -0.3650856614112854,
+              0.6750850677490234
+            ]
+          },
+          "elapsedMs": 6.126
+        },
+        "0.40": {
+          "count": 1365,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_small-stone-bridge_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.8782027517919575,
+            -0.21145302991727333,
+            -0.5847219523056086
+          ],
+          "aabbPC": {
+            "min": [
+              -2.52410888671875,
+              -0.8105732798576355,
+              -0.25814056396484375
+            ],
+            "max": [
+              -1.4356228113174438,
+              -0.3650856614112854,
+              0.6750850677490234
+            ]
+          },
+          "elapsedMs": 5.706
+        },
+        "0.80": {
+          "count": 1448,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_small-stone-bridge_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.905528856492833,
+            -0.2026994712856593,
+            -0.5874455078860015
+          ],
+          "aabbPC": {
+            "min": [
+              -2.616809129714966,
+              -0.8105732798576355,
+              -0.3019620180130005
+            ],
+            "max": [
+              -1.4356228113174438,
+              -0.3650856614112854,
+              0.6750850677490234
+            ]
+          },
+          "elapsedMs": 5.514
+        },
+        "1.60": {
+          "count": 1448,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0001_small-stone-bridge_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.905528856492833,
+            -0.2026994712856593,
+            -0.5874455078860015
+          ],
+          "aabbPC": {
+            "min": [
+              -2.616809129714966,
+              -0.8105732798576355,
+              -0.3019620180130005
+            ],
+            "max": [
+              -1.4356228113174438,
+              -0.3650856614112854,
+              0.6750850677490234
+            ]
+          },
+          "elapsedMs": 5.646
+        }
+      }
+    },
+    {
+      "observationId": "B_pull_f0072_stone-lantern_b00",
+      "cameraKey": "B_pull:72",
+      "frame": 72,
+      "shot": "B_pull",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/B_pull_f0072_stone-lantern_b00.png",
+      "sourceMaskSHA256": "b1c6b515a6fbd3ea0fa4f3278b62df20a58db0fe9be39885aed3025435cbe8ca",
+      "bbox": [
+        445.9200134277344,
+        332.3699951171875,
+        491.0400085449219,
+        407.9700012207031
+      ],
+      "maskPixels": 1898,
+      "byBand": {
+        "0.20": {
+          "count": 483,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0072_stone-lantern_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.2600528270808313,
+            0.8341824248217155,
+            -0.36837893452950393
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4405951499938965,
+              -0.5850562453269958,
+              -0.9710540771484375
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.14373338222503662,
+              -0.6858228445053101
+            ]
+          },
+          "elapsedMs": 5.651
+        },
+        "0.40": {
+          "count": 497,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0072_stone-lantern_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.2654612908660767,
+            0.8366159071145163,
+            -0.36970660744058775
+          ],
+          "aabbPC": {
+            "min": [
+              -2.5689432621002197,
+              -0.5850562453269958,
+              -1.0001609325408936
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.14373338222503662,
+              -0.6858228445053101
+            ]
+          },
+          "elapsedMs": 5.649
+        },
+        "0.80": {
+          "count": 543,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0072_stone-lantern_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.304226281673649,
+            0.8617481935090123,
+            -0.373653461371118
+          ],
+          "aabbPC": {
+            "min": [
+              -2.8233025074005127,
+              -0.5850562453269958,
+              -1.2214988470077515
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.14373338222503662,
+              -0.6858228445053101
+            ]
+          },
+          "elapsedMs": 5.308
+        },
+        "1.60": {
+          "count": 543,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0072_stone-lantern_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.304226281673649,
+            0.8617481935090123,
+            -0.373653461371118
+          ],
+          "aabbPC": {
+            "min": [
+              -2.8233025074005127,
+              -0.5850562453269958,
+              -1.2214988470077515
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.14373338222503662,
+              -0.6858228445053101
+            ]
+          },
+          "elapsedMs": 5.197
+        }
+      }
+    },
+    {
+      "observationId": "B_pull_f0072_stone-lantern_b01",
+      "cameraKey": "B_pull:72",
+      "frame": 72,
+      "shot": "B_pull",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/B_pull_f0072_stone-lantern_b01.png",
+      "sourceMaskSHA256": "cb32428674fb363112ec6c7181dce81f12c631cff3f86092b1f62373ba559d98",
+      "bbox": [
+        413.2799987792969,
+        389.07000732421875,
+        446.8800048828125,
+        445.7699890136719
+      ],
+      "maskPixels": 1083,
+      "byBand": {
+        "0.20": {
+          "count": 400,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0072_stone-lantern_b01-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.9659892559051513,
+            0.3643084970116615,
+            -0.42524615570902824
+          ],
+          "aabbPC": {
+            "min": [
+              -2.0782501697540283,
+              -0.6084384918212891,
+              -0.4539450407028198
+            ],
+            "max": [
+              -1.8683934211730957,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.257
+        },
+        "0.40": {
+          "count": 415,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0072_stone-lantern_b01-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.9726258312363223,
+            0.3682636131723243,
+            -0.43090329931442994
+          ],
+          "aabbPC": {
+            "min": [
+              -2.243185520172119,
+              -0.6165165305137634,
+              -0.5697718858718872
+            ],
+            "max": [
+              -1.8683934211730957,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.392
+        },
+        "0.80": {
+          "count": 456,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0072_stone-lantern_b01-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.0068206656397436,
+            0.38701854907629785,
+            -0.44300297556216256
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6179109215736389,
+              -0.679897665977478
+            ],
+            "max": [
+              -1.8683934211730957,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.997
+        },
+        "1.60": {
+          "count": 456,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0072_stone-lantern_b01-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.0068206656397436,
+            0.38701854907629785,
+            -0.44300297556216256
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6179109215736389,
+              -0.679897665977478
+            ],
+            "max": [
+              -1.8683934211730957,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 6.092
+        }
+      }
+    },
+    {
+      "observationId": "B_pull_f0072_bamboo-fence_b00",
+      "cameraKey": "B_pull:72",
+      "frame": 72,
+      "shot": "B_pull",
+      "label": "bamboo fence",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/B_pull_f0072_bamboo-fence_b00.png",
+      "sourceMaskSHA256": "2c11dadcd5ea6c6697d8eb54731d0305e13edc991ee1bf8c4c396e6e89fe2447",
+      "bbox": [
+        62.880001068115234,
+        244.88999938964844,
+        776.1599731445312,
+        381.510009765625
+      ],
+      "maskPixels": 43434,
+      "byBand": {
+        "0.20": {
+          "count": 8,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0072_bamboo-fence_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.2649380415678024,
+            0.448310486972332,
+            0.32472531497478485
+          ],
+          "aabbPC": {
+            "min": [
+              -3.2212111949920654,
+              -0.13946381211280823,
+              -2.218210220336914
+            ],
+            "max": [
+              -0.8280130624771118,
+              0.4964181184768677,
+              1.1530520915985107
+            ]
+          },
+          "elapsedMs": 6.053
+        },
+        "0.40": {
+          "count": 25,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0072_bamboo-fence_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.2342210578918458,
+            0.6683428502082824,
+            0.23081424772739412
+          ],
+          "aabbPC": {
+            "min": [
+              -3.2212111949920654,
+              -0.23677706718444824,
+              -2.316068172454834
+            ],
+            "max": [
+              -0.8280130624771118,
+              0.4964181184768677,
+              1.1530520915985107
+            ]
+          },
+          "elapsedMs": 5.476
+        },
+        "0.80": {
+          "count": 1032,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0072_bamboo-fence_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.7088589027177457,
+            2.126501709627089,
+            0.08976662831828576
+          ],
+          "aabbPC": {
+            "min": [
+              -4.270091533660889,
+              -0.4592764377593994,
+              -2.630410671234131
+            ],
+            "max": [
+              -0.8280130624771118,
+              0.4964181184768677,
+              1.3098238706588745
+            ]
+          },
+          "elapsedMs": 6.2
+        },
+        "1.60": {
+          "count": 6847,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0072_bamboo-fence_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.601158954739588,
+            1.2677573251109655,
+            -0.05346032190369884
+          ],
+          "aabbPC": {
+            "min": [
+              -4.985032558441162,
+              -0.5511814951896667,
+              -2.630410671234131
+            ],
+            "max": [
+              -0.8280130624771118,
+              0.4964181184768677,
+              1.3098238706588745
+            ]
+          },
+          "elapsedMs": 6.467
+        }
+      }
+    },
+    {
+      "observationId": "B_pull_f0072_traditional-tiled-roof_b00",
+      "cameraKey": "B_pull:72",
+      "frame": 72,
+      "shot": "B_pull",
+      "label": "traditional tiled roof",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/B_pull_f0072_traditional-tiled-roof_b00.png",
+      "sourceMaskSHA256": "b37fd84db584c73e5f3d2609a9faae3967b19119d455916f48a3b2e041b3f93a",
+      "bbox": [
+        0.47999998927116394,
+        111.51000213623047,
+        142.55999755859375,
+        322.1099853515625
+      ],
+      "maskPixels": 13003,
+      "byBand": {
+        "0.20": {
+          "count": 496,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0072_traditional-tiled-roof_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -3.4640567970852696,
+            -1.5303090123399612,
+            0.5345625848238987
+          ],
+          "aabbPC": {
+            "min": [
+              -3.836820363998413,
+              0.20402543246746063,
+              1.1926403045654297
+            ],
+            "max": [
+              -3.1045308113098145,
+              0.9747142791748047,
+              1.7175946235656738
+            ]
+          },
+          "elapsedMs": 6.346
+        },
+        "0.40": {
+          "count": 924,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0072_traditional-tiled-roof_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -3.514872941619906,
+            -1.4996249480939015,
+            0.543475230486491
+          ],
+          "aabbPC": {
+            "min": [
+              -4.143301963806152,
+              0.11695407330989838,
+              1.0623195171356201
+            ],
+            "max": [
+              -2.904803514480591,
+              1.153878927230835,
+              1.7300331592559814
+            ]
+          },
+          "elapsedMs": 5.721
+        },
+        "0.80": {
+          "count": 1636,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0072_traditional-tiled-roof_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -3.613807677493993,
+            -1.4486633696226736,
+            0.5629801483492397
+          ],
+          "aabbPC": {
+            "min": [
+              -4.605962753295898,
+              0.09137052297592163,
+              0.932334840297699
+            ],
+            "max": [
+              -2.5156188011169434,
+              1.2456018924713135,
+              1.7300331592559814
+            ]
+          },
+          "elapsedMs": 5.673
+        },
+        "1.60": {
+          "count": 2301,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0072_traditional-tiled-roof_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -3.857855682837243,
+            -1.3622627865485863,
+            0.5485998654510601
+          ],
+          "aabbPC": {
+            "min": [
+              -5.524155616760254,
+              0.009374111890792847,
+              0.7048251628875732
+            ],
+            "max": [
+              -2.3257243633270264,
+              1.2456018924713135,
+              1.7567400932312012
+            ]
+          },
+          "elapsedMs": 5.603
+        }
+      }
+    },
+    {
+      "observationId": "B_pull_f0072_small-stone-bridge_b00",
+      "cameraKey": "B_pull:72",
+      "frame": 72,
+      "shot": "B_pull",
+      "label": "small stone bridge",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/B_pull_f0072_small-stone-bridge_b00.png",
+      "sourceMaskSHA256": "8d8991ddaea5ed97d12e3b3ae34b1e9cfdb24f176816064625b50b5480b75ee1",
+      "bbox": [
+        256.79998779296875,
+        414.989990234375,
+        421.9200134277344,
+        539
+      ],
+      "maskPixels": 9057,
+      "byBand": {
+        "0.20": {
+          "count": 901,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0072_small-stone-bridge_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.8106399848643735,
+            -0.29590700905807277,
+            -0.593320200498837
+          ],
+          "aabbPC": {
+            "min": [
+              -2.237886905670166,
+              -0.8588619828224182,
+              -0.14247775077819824
+            ],
+            "max": [
+              -1.4431778192520142,
+              -0.3650856614112854,
+              0.7048687934875488
+            ]
+          },
+          "elapsedMs": 5.805
+        },
+        "0.40": {
+          "count": 1278,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0072_small-stone-bridge_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.8754821729398856,
+            -0.23287526421330532,
+            -0.5862000290776642
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4315097332000732,
+              -0.8588619828224182,
+              -0.23129653930664062
+            ],
+            "max": [
+              -1.4431778192520142,
+              -0.3650856614112854,
+              0.7048687934875488
+            ]
+          },
+          "elapsedMs": 5.585
+        },
+        "0.80": {
+          "count": 1411,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0072_small-stone-bridge_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.9176909038988434,
+            -0.21822886377002734,
+            -0.5911768809182689
+          ],
+          "aabbPC": {
+            "min": [
+              -2.672281503677368,
+              -0.8588619828224182,
+              -0.2737705707550049
+            ],
+            "max": [
+              -1.4431778192520142,
+              -0.3650856614112854,
+              0.7048687934875488
+            ]
+          },
+          "elapsedMs": 5.555
+        },
+        "1.60": {
+          "count": 1411,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0072_small-stone-bridge_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.9176909038988434,
+            -0.21822886377002734,
+            -0.5911768809182689
+          ],
+          "aabbPC": {
+            "min": [
+              -2.672281503677368,
+              -0.8588619828224182,
+              -0.2737705707550049
+            ],
+            "max": [
+              -1.4431778192520142,
+              -0.3650856614112854,
+              0.7048687934875488
+            ]
+          },
+          "elapsedMs": 5.412
+        }
+      }
+    },
+    {
+      "observationId": "B_pull_f0144_stone-lantern_b00",
+      "cameraKey": "B_pull:144",
+      "frame": 144,
+      "shot": "B_pull",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/B_pull_f0144_stone-lantern_b00.png",
+      "sourceMaskSHA256": "bc5fb965f2786062ecf2c3a198eb1b0e9160543612823f530cb0310a532720cf",
+      "bbox": [
+        452.6400146484375,
+        332.3699951171875,
+        493.9200134277344,
+        403.1099853515625
+      ],
+      "maskPixels": 1609,
+      "byBand": {
+        "0.20": {
+          "count": 485,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_stone-lantern_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.261666519617297,
+            0.8350409463508842,
+            -0.36482836333746765
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4405951499938965,
+              -0.5850562453269958,
+              -0.9710540771484375
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.14109131693840027,
+              -0.6922187805175781
+            ]
+          },
+          "elapsedMs": 5.325
+        },
+        "0.40": {
+          "count": 500,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_stone-lantern_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.2672612385749815,
+            0.8376764769554138,
+            -0.36618681174516676
+          ],
+          "aabbPC": {
+            "min": [
+              -2.5689432621002197,
+              -0.5850562453269958,
+              -1.0001609325408936
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.14109131693840027,
+              -0.6922187805175781
+            ]
+          },
+          "elapsedMs": 5.24
+        },
+        "0.80": {
+          "count": 546,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_stone-lantern_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.3060733665040125,
+            0.862024493924864,
+            -0.3699469016694324
+          ],
+          "aabbPC": {
+            "min": [
+              -2.8233025074005127,
+              -0.5850562453269958,
+              -1.202776312828064
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.14109131693840027,
+              -0.6922187805175781
+            ]
+          },
+          "elapsedMs": 5.466
+        },
+        "1.60": {
+          "count": 546,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_stone-lantern_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.3060733665040125,
+            0.862024493924864,
+            -0.3699469016694324
+          ],
+          "aabbPC": {
+            "min": [
+              -2.8233025074005127,
+              -0.5850562453269958,
+              -1.202776312828064
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.14109131693840027,
+              -0.6922187805175781
+            ]
+          },
+          "elapsedMs": 5.232
+        }
+      }
+    },
+    {
+      "observationId": "B_pull_f0144_stone-lantern_b01",
+      "cameraKey": "B_pull:144",
+      "frame": 144,
+      "shot": "B_pull",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/B_pull_f0144_stone-lantern_b01.png",
+      "sourceMaskSHA256": "592e99f5c1ce4dcfc1df1d92fe70c4bee47d5a7da366ea34efd6d9d39c60d153",
+      "bbox": [
+        421.9200134277344,
+        384.75,
+        452.6400146484375,
+        436.5899963378906
+      ],
+      "maskPixels": 943,
+      "byBand": {
+        "0.20": {
+          "count": 400,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_stone-lantern_b01-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.9652705347537995,
+            0.3643672409653664,
+            -0.4257879363000393
+          ],
+          "aabbPC": {
+            "min": [
+              -2.0782501697540283,
+              -0.6084384918212891,
+              -0.4539450407028198
+            ],
+            "max": [
+              -1.8395346403121948,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.433
+        },
+        "0.40": {
+          "count": 416,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_stone-lantern_b01-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.9722361043095589,
+            0.3687044127056232,
+            -0.43175093901272005
+          ],
+          "aabbPC": {
+            "min": [
+              -2.243185520172119,
+              -0.6165165305137634,
+              -0.5697718858718872
+            ],
+            "max": [
+              -1.8395346403121948,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.296
+        },
+        "0.80": {
+          "count": 471,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_stone-lantern_b01-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.0180833987622755,
+            0.39307227762388325,
+            -0.44690137380247663
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6496534943580627,
+              -0.6984801292419434
+            ],
+            "max": [
+              -1.8395346403121948,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.241
+        },
+        "1.60": {
+          "count": 471,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_stone-lantern_b01-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.0180833987622755,
+            0.39307227762388325,
+            -0.44690137380247663
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6496534943580627,
+              -0.6984801292419434
+            ],
+            "max": [
+              -1.8395346403121948,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.153
+        }
+      }
+    },
+    {
+      "observationId": "B_pull_f0144_bamboo-fence_b00",
+      "cameraKey": "B_pull:144",
+      "frame": 144,
+      "shot": "B_pull",
+      "label": "bamboo fence",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/B_pull_f0144_bamboo-fence_b00.png",
+      "sourceMaskSHA256": "6c767c3993efce8ac9ac13cfa8ca8f9cf622ae1434059741d93f431fc7b19f1b",
+      "bbox": [
+        102.23999786376953,
+        242.72999572753906,
+        958.5599975585938,
+        539
+      ],
+      "maskPixels": 42691,
+      "byBand": {
+        "0.20": {
+          "count": 4740,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_bamboo-fence_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.4720092128600752,
+            1.4273232559614544,
+            -0.053807424955101456
+          ],
+          "aabbPC": {
+            "min": [
+              -4.366755962371826,
+              -0.5397655963897705,
+              -2.4014711380004883
+            ],
+            "max": [
+              -1.5433005094528198,
+              0.37295788526535034,
+              1.2686498165130615
+            ]
+          },
+          "elapsedMs": 5.749
+        },
+        "0.40": {
+          "count": 6876,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_bamboo-fence_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.5977480339060834,
+            1.2821178400044944,
+            -0.031670233173000044
+          ],
+          "aabbPC": {
+            "min": [
+              -4.784605026245117,
+              -0.5511814951896667,
+              -2.630410671234131
+            ],
+            "max": [
+              -1.1432908773422241,
+              0.37295788526535034,
+              1.3098238706588745
+            ]
+          },
+          "elapsedMs": 5.971
+        },
+        "0.80": {
+          "count": 7243,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_bamboo-fence_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.6247565961996693,
+            1.2458526568486514,
+            -0.032759912673090266
+          ],
+          "aabbPC": {
+            "min": [
+              -4.9764533042907715,
+              -0.5511814951896667,
+              -2.630410671234131
+            ],
+            "max": [
+              -0.7485995292663574,
+              0.47922706604003906,
+              1.3098238706588745
+            ]
+          },
+          "elapsedMs": 6.425
+        },
+        "1.60": {
+          "count": 7438,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_bamboo-fence_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.5936786173225554,
+            1.2602832959877224,
+            -0.03945390024062413
+          ],
+          "aabbPC": {
+            "min": [
+              -5.48917293548584,
+              -0.5511814951896667,
+              -2.9757370948791504
+            ],
+            "max": [
+              -0.07292855530977249,
+              0.4858124554157257,
+              1.3098238706588745
+            ]
+          },
+          "elapsedMs": 6.26
+        }
+      }
+    },
+    {
+      "observationId": "B_pull_f0144_bamboo-fence_b01",
+      "cameraKey": "B_pull:144",
+      "frame": 144,
+      "shot": "B_pull",
+      "label": "bamboo fence",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/B_pull_f0144_bamboo-fence_b01.png",
+      "sourceMaskSHA256": "408d6a5a38644b88328bfd68db8e159726bba2b0dbc650cc1cd561586859c747",
+      "bbox": [
+        103.19999694824219,
+        243.80999755859375,
+        759.8400268554688,
+        382.04998779296875
+      ],
+      "maskPixels": 39400,
+      "byBand": {
+        "0.20": {
+          "count": 1,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_bamboo-fence_b01-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -3.1691408157348633,
+            -1.310741901397705,
+            0.5633864402770996
+          ],
+          "aabbPC": {
+            "min": [
+              -3.1691408157348633,
+              0.5633864402770996,
+              1.310741901397705
+            ],
+            "max": [
+              -3.1691408157348633,
+              0.5633864402770996,
+              1.310741901397705
+            ]
+          },
+          "elapsedMs": 5.539
+        },
+        "0.40": {
+          "count": 10,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_bamboo-fence_b01-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.499835741519928,
+            0.07381247878074645,
+            0.33696835935115815
+          ],
+          "aabbPC": {
+            "min": [
+              -3.2212111949920654,
+              -0.13946381211280823,
+              -2.218210220336914
+            ],
+            "max": [
+              -0.8280130624771118,
+              0.5633864402770996,
+              1.310741901397705
+            ]
+          },
+          "elapsedMs": 5.487
+        },
+        "0.80": {
+          "count": 275,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_bamboo-fence_b01-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.570191448168321,
+            2.0062972096963363,
+            -0.00682673221284693
+          ],
+          "aabbPC": {
+            "min": [
+              -4.034494400024414,
+              -0.449546754360199,
+              -2.6162729263305664
+            ],
+            "max": [
+              -0.8280130624771118,
+              0.5633864402770996,
+              1.310741901397705
+            ]
+          },
+          "elapsedMs": 6.515
+        },
+        "1.60": {
+          "count": 7068,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_bamboo-fence_b01-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.6148343970951684,
+            1.2500727861596828,
+            -0.03969048536221861
+          ],
+          "aabbPC": {
+            "min": [
+              -4.929286479949951,
+              -0.5511814951896667,
+              -2.6162729263305664
+            ],
+            "max": [
+              -0.8280130624771118,
+              0.5633864402770996,
+              1.310741901397705
+            ]
+          },
+          "elapsedMs": 9.931
+        }
+      }
+    },
+    {
+      "observationId": "B_pull_f0144_traditional-tiled-roof_b00",
+      "cameraKey": "B_pull:144",
+      "frame": 144,
+      "shot": "B_pull",
+      "label": "traditional tiled roof",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/B_pull_f0144_traditional-tiled-roof_b00.png",
+      "sourceMaskSHA256": "3dd74c3d62c48cdd2df81beca4c439618e57c6823c70308d08519730736ad677",
+      "bbox": [
+        0.47999998927116394,
+        123.93000030517578,
+        176.16000366210938,
+        333.45001220703125
+      ],
+      "maskPixels": 19816,
+      "byBand": {
+        "0.20": {
+          "count": 489,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_traditional-tiled-roof_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -3.1711011293719396,
+            -1.6532184707118933,
+            0.5928092205207528
+          ],
+          "aabbPC": {
+            "min": [
+              -3.6547000408172607,
+              0.2554168403148651,
+              1.3245985507965088
+            ],
+            "max": [
+              -2.8127293586730957,
+              1.0693330764770508,
+              1.9134814739227295
+            ]
+          },
+          "elapsedMs": 9.524
+        },
+        "0.40": {
+          "count": 1017,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_traditional-tiled-roof_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -3.187814381035849,
+            -1.6526230061417602,
+            0.5874644752478295
+          ],
+          "aabbPC": {
+            "min": [
+              -3.918633460998535,
+              0.20287130773067474,
+              1.220184326171875
+            ],
+            "max": [
+              -2.615828037261963,
+              1.1841140985488892,
+              1.9807720184326172
+            ]
+          },
+          "elapsedMs": 5.345
+        },
+        "0.80": {
+          "count": 1963,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_traditional-tiled-roof_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -3.303115831366377,
+            -1.616498761254795,
+            0.5947314192613533
+          ],
+          "aabbPC": {
+            "min": [
+              -4.434668064117432,
+              0.11695407330989838,
+              1.0092734098434448
+            ],
+            "max": [
+              -2.2660508155822754,
+              1.3380358219146729,
+              2.0116724967956543
+            ]
+          },
+          "elapsedMs": 5.261
+        },
+        "1.60": {
+          "count": 2947,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_traditional-tiled-roof_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -3.5257754515177684,
+            -1.5239387041113925,
+            0.6054071024904666
+          ],
+          "aabbPC": {
+            "min": [
+              -5.206291675567627,
+              0.02349260449409485,
+              0.7048251628875732
+            ],
+            "max": [
+              -1.887860655784607,
+              1.3555123805999756,
+              2.018268585205078
+            ]
+          },
+          "elapsedMs": 5.441
+        }
+      }
+    },
+    {
+      "observationId": "B_pull_f0144_small-stone-bridge_b00",
+      "cameraKey": "B_pull:144",
+      "frame": 144,
+      "shot": "B_pull",
+      "label": "small stone bridge",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/B_pull_f0144_small-stone-bridge_b00.png",
+      "sourceMaskSHA256": "3cc84c1331cedb4be60fd7063f7c7023b8f3594c3bd441584d668c8e1a39abd4",
+      "bbox": [
+        278.8800048828125,
+        411.2099914550781,
+        429.6000061035156,
+        514.3499755859375
+      ],
+      "maskPixels": 7917,
+      "byBand": {
+        "0.20": {
+          "count": 776,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_small-stone-bridge_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.8615177630149211,
+            -0.3389099262193921,
+            -0.5853133984294134
+          ],
+          "aabbPC": {
+            "min": [
+              -2.194132089614868,
+              -0.8588619828224182,
+              -0.140813946723938
+            ],
+            "max": [
+              -1.453396201133728,
+              -0.3650856614112854,
+              0.7524709105491638
+            ]
+          },
+          "elapsedMs": 5.218
+        },
+        "0.40": {
+          "count": 1156,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_small-stone-bridge_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.914449425717126,
+            -0.25604670791271233,
+            -0.5828462756628808
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4315097332000732,
+              -0.8588619828224182,
+              -0.23129653930664062
+            ],
+            "max": [
+              -1.453396201133728,
+              -0.3650856614112854,
+              0.7524709105491638
+            ]
+          },
+          "elapsedMs": 5.139
+        },
+        "0.80": {
+          "count": 1313,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_small-stone-bridge_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.9639805539909065,
+            -0.23634996606208675,
+            -0.5892653033557232
+          ],
+          "aabbPC": {
+            "min": [
+              -2.616809129714966,
+              -0.8588619828224182,
+              -0.3170813322067261
+            ],
+            "max": [
+              -1.453396201133728,
+              -0.3650856614112854,
+              0.7524709105491638
+            ]
+          },
+          "elapsedMs": 5.127
+        },
+        "1.60": {
+          "count": 1314,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/B_pull_f0144_small-stone-bridge_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.9644946318964618,
+            -0.2360800847388475,
+            -0.5893595531650874
+          ],
+          "aabbPC": {
+            "min": [
+              -2.639478921890259,
+              -0.8588619828224182,
+              -0.3170813322067261
+            ],
+            "max": [
+              -1.453396201133728,
+              -0.3650856614112854,
+              0.7524709105491638
+            ]
+          },
+          "elapsedMs": 5.087
+        }
+      }
+    },
+    {
+      "observationId": "C_pan_f0001_stone-lantern_b00",
+      "cameraKey": "C_pan:1",
+      "frame": 1,
+      "shot": "C_pan",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/C_pan_f0001_stone-lantern_b00.png",
+      "sourceMaskSHA256": "d68274be42cbba34312759872bb6b879e4cf7d97fbb55435efca6d0a30c9e726",
+      "bbox": [
+        482.3999938964844,
+        338.30999755859375,
+        522.719970703125,
+        410.1300048828125
+      ],
+      "maskPixels": 1694,
+      "byBand": {
+        "0.20": {
+          "count": 494,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_stone-lantern_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.2638462337887724,
+            0.8357332134053774,
+            -0.3615516527944248
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4405951499938965,
+              -0.5850562453269958,
+              -0.9710540771484375
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.13170263171195984,
+              -0.6858228445053101
+            ]
+          },
+          "elapsedMs": 5.352
+        },
+        "0.40": {
+          "count": 508,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_stone-lantern_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.2686151796438563,
+            0.8381280910781049,
+            -0.3630898197100857
+          ],
+          "aabbPC": {
+            "min": [
+              -2.51247501373291,
+              -0.5850562453269958,
+              -1.0001609325408936
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.13170263171195984,
+              -0.6858228445053101
+            ]
+          },
+          "elapsedMs": 5.182
+        },
+        "0.80": {
+          "count": 553,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_stone-lantern_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.3062605974256023,
+            0.861358807056765,
+            -0.36659637939649725
+          ],
+          "aabbPC": {
+            "min": [
+              -2.8233025074005127,
+              -0.5850562453269958,
+              -1.202776312828064
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.13170263171195984,
+              -0.6858228445053101
+            ]
+          },
+          "elapsedMs": 5.289
+        },
+        "1.60": {
+          "count": 553,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_stone-lantern_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.3062605974256023,
+            0.861358807056765,
+            -0.36659637939649725
+          ],
+          "aabbPC": {
+            "min": [
+              -2.8233025074005127,
+              -0.5850562453269958,
+              -1.202776312828064
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.13170263171195984,
+              -0.6858228445053101
+            ]
+          },
+          "elapsedMs": 5.428
+        }
+      }
+    },
+    {
+      "observationId": "C_pan_f0001_stone-lantern_b01",
+      "cameraKey": "C_pan:1",
+      "frame": 1,
+      "shot": "C_pan",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/C_pan_f0001_stone-lantern_b01.png",
+      "sourceMaskSHA256": "716e967c6880bbcbdf254ce58374ad7c8d6ca20685f7d574de246fd8d0a900f8",
+      "bbox": [
+        450.7200012207031,
+        390.1499938964844,
+        481.44000244140625,
+        443.07000732421875
+      ],
+      "maskPixels": 989,
+      "byBand": {
+        "0.20": {
+          "count": 402,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_stone-lantern_b01-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.9654285018123798,
+            0.3642554200110744,
+            -0.42590605278513327
+          ],
+          "aabbPC": {
+            "min": [
+              -2.0782501697540283,
+              -0.6084384918212891,
+              -0.4539450407028198
+            ],
+            "max": [
+              -1.8395346403121948,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.262
+        },
+        "0.40": {
+          "count": 418,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_stone-lantern_b01-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.972354696698166,
+            0.3685761199613507,
+            -0.43183600317918514
+          ],
+          "aabbPC": {
+            "min": [
+              -2.243185520172119,
+              -0.6165165305137634,
+              -0.5697718858718872
+            ],
+            "max": [
+              -1.8395346403121948,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.257
+        },
+        "0.80": {
+          "count": 475,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_stone-lantern_b01-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.0195505086999193,
+            0.393432405371415,
+            -0.44657856363999215
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6179109215736389,
+              -0.6924508810043335
+            ],
+            "max": [
+              -1.8395346403121948,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 6.509
+        },
+        "1.60": {
+          "count": 475,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_stone-lantern_b01-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.0195505086999193,
+            0.393432405371415,
+            -0.44657856363999215
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6179109215736389,
+              -0.6924508810043335
+            ],
+            "max": [
+              -1.8395346403121948,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.39
+        }
+      }
+    },
+    {
+      "observationId": "C_pan_f0001_bamboo-fence_b00",
+      "cameraKey": "C_pan:1",
+      "frame": 1,
+      "shot": "C_pan",
+      "label": "bamboo fence",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/C_pan_f0001_bamboo-fence_b00.png",
+      "sourceMaskSHA256": "9b38120c3af5284cfe7c4d210dd4232394ecc4f74326026ab610b84cc906130b",
+      "bbox": [
+        138.72000122070312,
+        244.88999938964844,
+        958.5599975585938,
+        524.0700073242188
+      ],
+      "maskPixels": 41004,
+      "byBand": {
+        "0.20": {
+          "count": 2207,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_bamboo-fence_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.8155324158757102,
+            2.0836645822261435,
+            0.022901681122274274
+          ],
+          "aabbPC": {
+            "min": [
+              -2.6938459873199463,
+              -0.5432736277580261,
+              -2.6162729263305664
+            ],
+            "max": [
+              -1.0711160898208618,
+              0.30564841628074646,
+              -0.2929116487503052
+            ]
+          },
+          "elapsedMs": 5.938
+        },
+        "0.40": {
+          "count": 4939,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_bamboo-fence_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.078567736036359,
+            1.8305132944807394,
+            -0.03193972378782136
+          ],
+          "aabbPC": {
+            "min": [
+              -3.2303740978240967,
+              -0.5432736277580261,
+              -2.6162729263305664
+            ],
+            "max": [
+              -0.9366205930709839,
+              0.4391772747039795,
+              0.11311960220336914
+            ]
+          },
+          "elapsedMs": 5.739
+        },
+        "0.80": {
+          "count": 7003,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_bamboo-fence_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.5124883768763793,
+            1.354151733216432,
+            -0.03645501754232156
+          ],
+          "aabbPC": {
+            "min": [
+              -4.52405309677124,
+              -0.5511814951896667,
+              -2.6162729263305664
+            ],
+            "max": [
+              -0.5152695178985596,
+              0.4858124554157257,
+              1.1980793476104736
+            ]
+          },
+          "elapsedMs": 5.391
+        },
+        "1.60": {
+          "count": 7367,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_bamboo-fence_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.571298136293799,
+            1.2871691142629214,
+            -0.039453414839822495
+          ],
+          "aabbPC": {
+            "min": [
+              -5.209282398223877,
+              -0.5511814951896667,
+              -2.9757370948791504
+            ],
+            "max": [
+              0.1827925145626068,
+              0.4858124554157257,
+              1.1980793476104736
+            ]
+          },
+          "elapsedMs": 5.438
+        }
+      }
+    },
+    {
+      "observationId": "C_pan_f0001_bamboo-fence_b01",
+      "cameraKey": "C_pan:1",
+      "frame": 1,
+      "shot": "C_pan",
+      "label": "bamboo fence",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/C_pan_f0001_bamboo-fence_b01.png",
+      "sourceMaskSHA256": "8aef4930878d7f71293d2bd2ecca2fa38c7fb0f2218793125f6acaf17eadeeb4",
+      "bbox": [
+        139.67999267578125,
+        245.97000122070312,
+        802.0800170898438,
+        393.92999267578125
+      ],
+      "maskPixels": 41200,
+      "byBand": {
+        "0.20": {
+          "count": 7,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_bamboo-fence_b01-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.5784462605203902,
+            1.305634685925075,
+            0.08042640345437187
+          ],
+          "aabbPC": {
+            "min": [
+              -3.2212111949920654,
+              -0.13946381211280823,
+              -2.2589950561523438
+            ],
+            "max": [
+              -0.8280130624771118,
+              0.4858124554157257,
+              1.1530520915985107
+            ]
+          },
+          "elapsedMs": 5.348
+        },
+        "0.40": {
+          "count": 47,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_bamboo-fence_b01-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.7615770215683795,
+            1.3731485871558493,
+            0.04400048293965928
+          ],
+          "aabbPC": {
+            "min": [
+              -3.2212111949920654,
+              -0.31222373247146606,
+              -2.5639171600341797
+            ],
+            "max": [
+              -0.8280130624771118,
+              0.4858124554157257,
+              1.1530520915985107
+            ]
+          },
+          "elapsedMs": 5.404
+        },
+        "0.80": {
+          "count": 2037,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_bamboo-fence_b01-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.7926560695638363,
+            2.0796436320406935,
+            0.029902120036240824
+          ],
+          "aabbPC": {
+            "min": [
+              -4.034494400024414,
+              -0.5422237515449524,
+              -2.6162729263305664
+            ],
+            "max": [
+              -0.8280130624771118,
+              0.4858124554157257,
+              1.3098238706588745
+            ]
+          },
+          "elapsedMs": 5.43
+        },
+        "1.60": {
+          "count": 7225,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_bamboo-fence_b01-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.6006644283528972,
+            1.2687496585251963,
+            -0.03642886525206912
+          ],
+          "aabbPC": {
+            "min": [
+              -4.934070110321045,
+              -0.5511814951896667,
+              -2.6162729263305664
+            ],
+            "max": [
+              -0.8280130624771118,
+              0.4858124554157257,
+              1.3098238706588745
+            ]
+          },
+          "elapsedMs": 5.527
+        }
+      }
+    },
+    {
+      "observationId": "C_pan_f0001_traditional-tiled-roof_b00",
+      "cameraKey": "C_pan:1",
+      "frame": 1,
+      "shot": "C_pan",
+      "label": "traditional tiled roof",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/C_pan_f0001_traditional-tiled-roof_b00.png",
+      "sourceMaskSHA256": "79702e592e7e7b288d98e54c32f9254915194916c8d3a68d7c4e8561e1d2ba36",
+      "bbox": [
+        0.47999998927116394,
+        123.93000030517578,
+        210.72000122070312,
+        321.0299987792969
+      ],
+      "maskPixels": 24776,
+      "byBand": {
+        "0.20": {
+          "count": 510,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_traditional-tiled-roof_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -3.137652665493535,
+            -1.7034625448432623,
+            0.6601778411982107
+          ],
+          "aabbPC": {
+            "min": [
+              -3.7391178607940674,
+              0.30676746368408203,
+              1.3684308528900146
+            ],
+            "max": [
+              -2.7582602500915527,
+              1.2928521633148193,
+              2.0829355716705322
+            ]
+          },
+          "elapsedMs": 5.298
+        },
+        "0.40": {
+          "count": 1000,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_traditional-tiled-roof_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -3.1472707653045653,
+            -1.6956606237888336,
+            0.6563606620132924
+          ],
+          "aabbPC": {
+            "min": [
+              -4.01573371887207,
+              0.2768491506576538,
+              1.2676594257354736
+            ],
+            "max": [
+              -2.5665693283081055,
+              1.340080738067627,
+              2.090792655944824
+            ]
+          },
+          "elapsedMs": 5.333
+        },
+        "0.80": {
+          "count": 2013,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_traditional-tiled-roof_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -3.2375052800773094,
+            -1.6726617956422065,
+            0.6485495678876918
+          ],
+          "aabbPC": {
+            "min": [
+              -4.372670650482178,
+              0.22019994258880615,
+              1.0579650402069092
+            ],
+            "max": [
+              -2.2247567176818848,
+              1.3646655082702637,
+              2.1339316368103027
+            ]
+          },
+          "elapsedMs": 5.321
+        },
+        "1.60": {
+          "count": 3026,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_traditional-tiled-roof_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -3.476293536739009,
+            -1.570252129989039,
+            0.6517649962217777
+          ],
+          "aabbPC": {
+            "min": [
+              -5.206291675567627,
+              0.09692907333374023,
+              0.6966413259506226
+            ],
+            "max": [
+              -1.887585997581482,
+              1.3646655082702637,
+              2.141348361968994
+            ]
+          },
+          "elapsedMs": 5.386
+        }
+      }
+    },
+    {
+      "observationId": "C_pan_f0001_small-stone-bridge_b00",
+      "cameraKey": "C_pan:1",
+      "frame": 1,
+      "shot": "C_pan",
+      "label": "small stone bridge",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/C_pan_f0001_small-stone-bridge_b00.png",
+      "sourceMaskSHA256": "4d133ab01118e8fbfd5316cd50ec05f3f9af55522810fdca71193af13a7f77bc",
+      "bbox": [
+        302.8800048828125,
+        416.07000732421875,
+        457.44000244140625,
+        520.2899780273438
+      ],
+      "maskPixels": 7462,
+      "byBand": {
+        "0.20": {
+          "count": 722,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_small-stone-bridge_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.8780622584667892,
+            -0.32529534638918667,
+            -0.5828504311411005
+          ],
+          "aabbPC": {
+            "min": [
+              -2.194132089614868,
+              -0.8270601630210876,
+              -0.14356279373168945
+            ],
+            "max": [
+              -1.46908700466156,
+              -0.3650856614112854,
+              0.7524709105491638
+            ]
+          },
+          "elapsedMs": 5.2
+        },
+        "0.40": {
+          "count": 1065,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_small-stone-bridge_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.9209417772964692,
+            -0.2553107511829322,
+            -0.5797082374353364
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4037044048309326,
+              -0.8270601630210876,
+              -0.23129653930664062
+            ],
+            "max": [
+              -1.455925703048706,
+              -0.3650856614112854,
+              0.7524709105491638
+            ]
+          },
+          "elapsedMs": 5.108
+        },
+        "0.80": {
+          "count": 1225,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_small-stone-bridge_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.9742201744780248,
+            -0.23399298743325836,
+            -0.5872117013347392
+          ],
+          "aabbPC": {
+            "min": [
+              -2.6184709072113037,
+              -0.8270601630210876,
+              -0.30988645553588867
+            ],
+            "max": [
+              -1.455925703048706,
+              -0.3650856614112854,
+              0.7524709105491638
+            ]
+          },
+          "elapsedMs": 5.02
+        },
+        "1.60": {
+          "count": 1226,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0001_small-stone-bridge_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.9747627998837445,
+            -0.23370565702534032,
+            -0.587314391262574
+          ],
+          "aabbPC": {
+            "min": [
+              -2.639478921890259,
+              -0.8270601630210876,
+              -0.30988645553588867
+            ],
+            "max": [
+              -1.455925703048706,
+              -0.3650856614112854,
+              0.7524709105491638
+            ]
+          },
+          "elapsedMs": 5.212
+        }
+      }
+    },
+    {
+      "observationId": "C_pan_f0072_stone-lantern_b00",
+      "cameraKey": "C_pan:72",
+      "frame": 72,
+      "shot": "C_pan",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/C_pan_f0072_stone-lantern_b00.png",
+      "sourceMaskSHA256": "20ef6d433783b3ac401f91049f851599fcbf8a23a0906d1753a72f4e021b74f3",
+      "bbox": [
+        448.79998779296875,
+        325.3500061035156,
+        489.1199951171875,
+        397.1700134277344
+      ],
+      "maskPixels": 1675,
+      "byBand": {
+        "0.20": {
+          "count": 492,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0072_stone-lantern_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.262224635457605,
+            0.83534227372185,
+            -0.3641514111219383
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4405951499938965,
+              -0.5850562453269958,
+              -0.9710540771484375
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.13170263171195984,
+              -0.6858228445053101
+            ]
+          },
+          "elapsedMs": 5.456
+        },
+        "0.40": {
+          "count": 508,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0072_stone-lantern_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.2680642299764737,
+            0.8378686592804165,
+            -0.36586659612852757
+          ],
+          "aabbPC": {
+            "min": [
+              -2.5689432621002197,
+              -0.5850562453269958,
+              -1.0001609325408936
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.13170263171195984,
+              -0.6858228445053101
+            ]
+          },
+          "elapsedMs": 5.068
+        },
+        "0.80": {
+          "count": 554,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0072_stone-lantern_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.3064022662407226,
+            0.8616696342234147,
+            -0.3693010931303355
+          ],
+          "aabbPC": {
+            "min": [
+              -2.8233025074005127,
+              -0.5850562453269958,
+              -1.202776312828064
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.13170263171195984,
+              -0.6858228445053101
+            ]
+          },
+          "elapsedMs": 5.14
+        },
+        "1.60": {
+          "count": 554,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0072_stone-lantern_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.3064022662407226,
+            0.8616696342234147,
+            -0.3693010931303355
+          ],
+          "aabbPC": {
+            "min": [
+              -2.8233025074005127,
+              -0.5850562453269958,
+              -1.202776312828064
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.13170263171195984,
+              -0.6858228445053101
+            ]
+          },
+          "elapsedMs": 5.107
+        }
+      }
+    },
+    {
+      "observationId": "C_pan_f0072_bamboo-fence_b00",
+      "cameraKey": "C_pan:72",
+      "frame": 72,
+      "shot": "C_pan",
+      "label": "bamboo fence",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/C_pan_f0072_bamboo-fence_b00.png",
+      "sourceMaskSHA256": "a76ce599b5b69ea5f705ae4ceaad92fc18580cac1abdb8278861ef55ba2894ba",
+      "bbox": [
+        95.5199966430664,
+        243.27000427246094,
+        958.5599975585938,
+        539
+      ],
+      "maskPixels": 43155,
+      "byBand": {
+        "0.20": {
+          "count": 5,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0072_bamboo-fence_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            0.72576402425766,
+            1.4340894937515258,
+            -0.27892996072769166
+          ],
+          "aabbPC": {
+            "min": [
+              0.6657876372337341,
+              -0.3752804398536682,
+              -1.4721695184707642
+            ],
+            "max": [
+              0.8206198215484619,
+              -0.23810327053070068,
+              -1.3542362451553345
+            ]
+          },
+          "elapsedMs": 5.236
+        },
+        "0.40": {
+          "count": 11,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0072_bamboo-fence_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            0.6849590052257885,
+            1.4706355116584084,
+            -0.27962442419745703
+          ],
+          "aabbPC": {
+            "min": [
+              0.6464169025421143,
+              -0.3752804398536682,
+              -1.5069900751113892
+            ],
+            "max": [
+              0.8206198215484619,
+              -0.23810327053070068,
+              -1.3542362451553345
+            ]
+          },
+          "elapsedMs": 5.164
+        },
+        "0.80": {
+          "count": 18,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0072_bamboo-fence_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            0.5634110963179005,
+            1.5392498307757907,
+            -0.3207326266500685
+          ],
+          "aabbPC": {
+            "min": [
+              0.10257645696401596,
+              -0.5334195494651794,
+              -1.7184263467788696
+            ],
+            "max": [
+              0.8206198215484619,
+              -0.23810327053070068,
+              -1.3542362451553345
+            ]
+          },
+          "elapsedMs": 5.39
+        },
+        "1.60": {
+          "count": 59,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0072_bamboo-fence_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -0.02861379301649029,
+            1.826621035398063,
+            -0.38801680884118805
+          ],
+          "aabbPC": {
+            "min": [
+              -3.1691408157348633,
+              -0.542156457901001,
+              -2.25541353225708
+            ],
+            "max": [
+              0.8206198215484619,
+              0.5633864402770996,
+              1.310741901397705
+            ]
+          },
+          "elapsedMs": 5.245
+        }
+      }
+    },
+    {
+      "observationId": "C_pan_f0072_bamboo-fence_b01",
+      "cameraKey": "C_pan:72",
+      "frame": 72,
+      "shot": "C_pan",
+      "label": "bamboo fence",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/C_pan_f0072_bamboo-fence_b01.png",
+      "sourceMaskSHA256": "2d23743c1cc6a42dcba8f87f3f444a292a42c6fe19a4954d09590975e628e2a3",
+      "bbox": [
+        97.44000244140625,
+        244.88999938964844,
+        760.7999877929688,
+        373.95001220703125
+      ],
+      "maskPixels": 36018,
+      "byBand": {
+        "0.20": {
+          "count": 1,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0072_bamboo-fence_b01-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -3.1691408157348633,
+            -1.310741901397705,
+            0.5633864402770996
+          ],
+          "aabbPC": {
+            "min": [
+              -3.1691408157348633,
+              0.5633864402770996,
+              1.310741901397705
+            ],
+            "max": [
+              -3.1691408157348633,
+              0.5633864402770996,
+              1.310741901397705
+            ]
+          },
+          "elapsedMs": 6.292
+        },
+        "0.40": {
+          "count": 5,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0072_bamboo-fence_b01-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.7226541519165037,
+            -0.3232420086860657,
+            0.3440039873123169
+          ],
+          "aabbPC": {
+            "min": [
+              -3.2212111949920654,
+              0.21351191401481628,
+              -0.6468335390090942
+            ],
+            "max": [
+              -2.0665037631988525,
+              0.5633864402770996,
+              1.310741901397705
+            ]
+          },
+          "elapsedMs": 5.201
+        },
+        "0.80": {
+          "count": 169,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0072_bamboo-fence_b01-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.4137192745885905,
+            2.1864749563516246,
+            -0.11578170038186587
+          ],
+          "aabbPC": {
+            "min": [
+              -4.034494400024414,
+              -0.3860485553741455,
+              -2.6162729263305664
+            ],
+            "max": [
+              -1.0468593835830688,
+              0.5633864402770996,
+              1.310741901397705
+            ]
+          },
+          "elapsedMs": 5.252
+        },
+        "1.60": {
+          "count": 6192,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0072_bamboo-fence_b01-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.5922226903705017,
+            1.2749092972401808,
+            -0.08064117126445977
+          ],
+          "aabbPC": {
+            "min": [
+              -4.934070110321045,
+              -0.5511814951896667,
+              -2.6162729263305664
+            ],
+            "max": [
+              -1.0468593835830688,
+              0.5633864402770996,
+              1.310741901397705
+            ]
+          },
+          "elapsedMs": 5.253
+        }
+      }
+    },
+    {
+      "observationId": "C_pan_f0072_traditional-tiled-roof_b00",
+      "cameraKey": "C_pan:72",
+      "frame": 72,
+      "shot": "C_pan",
+      "label": "traditional tiled roof",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/C_pan_f0072_traditional-tiled-roof_b00.png",
+      "sourceMaskSHA256": "e11f3e009f83530780cae129a8fc1a39c641025eb0e738f11e51c0c6ae9f21e4",
+      "bbox": [
+        0.47999998927116394,
+        112.05000305175781,
+        168.47999572753906,
+        310.2300109863281
+      ],
+      "maskPixels": 17452,
+      "byBand": {
+        "0.20": {
+          "count": 464,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0072_traditional-tiled-roof_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -3.3172099765004783,
+            -1.5862219747284363,
+            0.5847564430200848
+          ],
+          "aabbPC": {
+            "min": [
+              -3.7674784660339355,
+              0.25497546792030334,
+              1.2676594257354736
+            ],
+            "max": [
+              -2.9649407863616943,
+              1.0785760879516602,
+              1.8352956771850586
+            ]
+          },
+          "elapsedMs": 5.133
+        },
+        "0.40": {
+          "count": 1001,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0072_traditional-tiled-roof_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -3.344064586050622,
+            -1.5857936589272468,
+            0.5842556243057137
+          ],
+          "aabbPC": {
+            "min": [
+              -4.059469223022461,
+              0.235405832529068,
+              1.1559613943099976
+            ],
+            "max": [
+              -2.7582602500915527,
+              1.0785760879516602,
+              1.8939106464385986
+            ]
+          },
+          "elapsedMs": 5.331
+        },
+        "0.80": {
+          "count": 1937,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0072_traditional-tiled-roof_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -3.444630836788132,
+            -1.5517008288286984,
+            0.6055651232254031
+          ],
+          "aabbPC": {
+            "min": [
+              -4.558673858642578,
+              0.15405800938606262,
+              0.9441989660263062
+            ],
+            "max": [
+              -2.3829989433288574,
+              1.3609001636505127,
+              1.9392964839935303
+            ]
+          },
+          "elapsedMs": 5.341
+        },
+        "1.60": {
+          "count": 2742,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0072_traditional-tiled-roof_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -3.6419456726351767,
+            -1.469903424175702,
+            0.5959870529372617
+          ],
+          "aabbPC": {
+            "min": [
+              -5.436964511871338,
+              0.09668618440628052,
+              0.7048251628875732
+            ],
+            "max": [
+              -1.985796570777893,
+              1.3609001636505127,
+              1.9432439804077148
+            ]
+          },
+          "elapsedMs": 5.63
+        }
+      }
+    },
+    {
+      "observationId": "C_pan_f0072_small-stone-bridge_b00",
+      "cameraKey": "C_pan:72",
+      "frame": 72,
+      "shot": "C_pan",
+      "label": "small stone bridge",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/C_pan_f0072_small-stone-bridge_b00.png",
+      "sourceMaskSHA256": "19962157a14486a92d033a114502310ce0bea8a06c4ddf1b3b8265358c399cc1",
+      "bbox": [
+        269.2799987792969,
+        403.6499938964844,
+        424.79998779296875,
+        507.3299865722656
+      ],
+      "maskPixels": 7635,
+      "byBand": {
+        "0.20": {
+          "count": 706,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0072_small-stone-bridge_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.8829517825467053,
+            -0.35846418577111816,
+            -0.5797500650031708
+          ],
+          "aabbPC": {
+            "min": [
+              -2.194132089614868,
+              -0.8439033627510071,
+              -0.13946080207824707
+            ],
+            "max": [
+              -1.4571189880371094,
+              -0.3650856614112854,
+              0.7524709105491638
+            ]
+          },
+          "elapsedMs": 5.073
+        },
+        "0.40": {
+          "count": 1099,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0072_small-stone-bridge_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.937872470781085,
+            -0.2638394650380323,
+            -0.576001340362351
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4705793857574463,
+              -0.8439033627510071,
+              -0.2107933759689331
+            ],
+            "max": [
+              -1.4571189880371094,
+              -0.3650856614112854,
+              0.7524709105491638
+            ]
+          },
+          "elapsedMs": 5.099
+        },
+        "0.80": {
+          "count": 1259,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0072_small-stone-bridge_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.9882580429149868,
+            -0.24133320738627287,
+            -0.5839818148881883
+          ],
+          "aabbPC": {
+            "min": [
+              -2.672281503677368,
+              -0.8439033627510071,
+              -0.3170813322067261
+            ],
+            "max": [
+              -1.4571189880371094,
+              -0.3650856614112854,
+              0.7524709105491638
+            ]
+          },
+          "elapsedMs": 5.048
+        },
+        "1.60": {
+          "count": 1260,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0072_small-stone-bridge_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.9887748848824274,
+            -0.24104780476717722,
+            -0.5840842972199122
+          ],
+          "aabbPC": {
+            "min": [
+              -2.672281503677368,
+              -0.8439033627510071,
+              -0.3170813322067261
+            ],
+            "max": [
+              -1.4571189880371094,
+              -0.3650856614112854,
+              0.7524709105491638
+            ]
+          },
+          "elapsedMs": 4.925
+        }
+      }
+    },
+    {
+      "observationId": "C_pan_f0144_stone-lantern_b00",
+      "cameraKey": "C_pan:144",
+      "frame": 144,
+      "shot": "C_pan",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/C_pan_f0144_stone-lantern_b00.png",
+      "sourceMaskSHA256": "7fa11fbb227b28a1fdbe2e3bc88ed2a6df4c33e3ea84bac5bb4334d48cb85fb4",
+      "bbox": [
+        409.44000244140625,
+        311.30999755859375,
+        450.7200012207031,
+        383.6700134277344
+      ],
+      "maskPixels": 1657,
+      "byBand": {
+        "0.20": {
+          "count": 492,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_stone-lantern_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.2633272385209557,
+            0.8358384581600747,
+            -0.3618688248400766
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4405951499938965,
+              -0.5850562453269958,
+              -0.9710540771484375
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.13170263171195984,
+              -0.6880407333374023
+            ]
+          },
+          "elapsedMs": 5.886
+        },
+        "0.40": {
+          "count": 505,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_stone-lantern_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.267880914706995,
+            0.83800791962312,
+            -0.3634615497423871
+          ],
+          "aabbPC": {
+            "min": [
+              -2.51247501373291,
+              -0.5850562453269958,
+              -1.0001609325408936
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.13170263171195984,
+              -0.6880407333374023
+            ]
+          },
+          "elapsedMs": 5.532
+        },
+        "0.80": {
+          "count": 549,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_stone-lantern_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.3049803023347004,
+            0.8609864624905891,
+            -0.36708487062723477
+          ],
+          "aabbPC": {
+            "min": [
+              -2.8233025074005127,
+              -0.5850562453269958,
+              -1.202776312828064
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.13170263171195984,
+              -0.6880407333374023
+            ]
+          },
+          "elapsedMs": 4.879
+        },
+        "1.60": {
+          "count": 549,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_stone-lantern_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.3049803023347004,
+            0.8609864624905891,
+            -0.36708487062723477
+          ],
+          "aabbPC": {
+            "min": [
+              -2.8233025074005127,
+              -0.5850562453269958,
+              -1.202776312828064
+            ],
+            "max": [
+              -2.040982961654663,
+              -0.13170263171195984,
+              -0.6880407333374023
+            ]
+          },
+          "elapsedMs": 5.695
+        }
+      }
+    },
+    {
+      "observationId": "C_pan_f0144_stone-lantern_b01",
+      "cameraKey": "C_pan:144",
+      "frame": 144,
+      "shot": "C_pan",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/C_pan_f0144_stone-lantern_b01.png",
+      "sourceMaskSHA256": "474dbd8239130538e30a3d14e9922a7c5e4e6970b359b2eb9bc3e7e968dc4daa",
+      "bbox": [
+        378.7200012207031,
+        364.2300109863281,
+        409.44000244140625,
+        417.1499938964844
+      ],
+      "maskPixels": 972,
+      "byBand": {
+        "0.20": {
+          "count": 402,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_stone-lantern_b01-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.9654285018123798,
+            0.3642554200110744,
+            -0.42590605278513327
+          ],
+          "aabbPC": {
+            "min": [
+              -2.0782501697540283,
+              -0.6084384918212891,
+              -0.4539450407028198
+            ],
+            "max": [
+              -1.8395346403121948,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.042
+        },
+        "0.40": {
+          "count": 418,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_stone-lantern_b01-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.972354696698166,
+            0.3685761199613507,
+            -0.43183600317918514
+          ],
+          "aabbPC": {
+            "min": [
+              -2.243185520172119,
+              -0.6165165305137634,
+              -0.5697718858718872
+            ],
+            "max": [
+              -1.8395346403121948,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 4.885
+        },
+        "0.80": {
+          "count": 473,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_stone-lantern_b01-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.0179955369574323,
+            0.3931820112857456,
+            -0.446285013920661
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6179109215736389,
+              -0.6984801292419434
+            ],
+            "max": [
+              -1.8395346403121948,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.012
+        },
+        "1.60": {
+          "count": 473,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_stone-lantern_b01-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.0179955369574323,
+            0.3931820112857456,
+            -0.446285013920661
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6179109215736389,
+              -0.6984801292419434
+            ],
+            "max": [
+              -1.8395346403121948,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 4.98
+        }
+      }
+    },
+    {
+      "observationId": "C_pan_f0144_bamboo-fence_b00",
+      "cameraKey": "C_pan:144",
+      "frame": 144,
+      "shot": "C_pan",
+      "label": "bamboo fence",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/C_pan_f0144_bamboo-fence_b00.png",
+      "sourceMaskSHA256": "ddf81cd205e12084be1e849449aee939d701e2bae3dec70b3d9e33aa77ad7e18",
+      "bbox": [
+        41.7599983215332,
+        234.6300048828125,
+        717.5999755859375,
+        357.75
+      ],
+      "maskPixels": 39515,
+      "byBand": {
+        "0.20": {
+          "count": 1,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_bamboo-fence_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -3.1991217136383057,
+            -1.2660034894943237,
+            0.1763022541999817
+          ],
+          "aabbPC": {
+            "min": [
+              -3.1991217136383057,
+              0.1763022541999817,
+              1.2660034894943237
+            ],
+            "max": [
+              -3.1991217136383057,
+              0.1763022541999817,
+              1.2660034894943237
+            ]
+          },
+          "elapsedMs": 5.358
+        },
+        "0.40": {
+          "count": 13,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_bamboo-fence_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.37853381725458,
+            0.3592509077145503,
+            0.24149840611677903
+          ],
+          "aabbPC": {
+            "min": [
+              -3.1991217136383057,
+              -0.13946381211280823,
+              -2.233870506286621
+            ],
+            "max": [
+              -0.8280130624771118,
+              0.41324344277381897,
+              1.2660034894943237
+            ]
+          },
+          "elapsedMs": 5.207
+        },
+        "0.80": {
+          "count": 106,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_bamboo-fence_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.5954863355969482,
+            1.8315096829297408,
+            -0.0659994383184415
+          ],
+          "aabbPC": {
+            "min": [
+              -4.2222394943237305,
+              -0.3407623767852783,
+              -2.57540225982666
+            ],
+            "max": [
+              -0.8280130624771118,
+              0.41324344277381897,
+              1.3098238706588745
+            ]
+          },
+          "elapsedMs": 5.098
+        },
+        "1.60": {
+          "count": 6924,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_bamboo-fence_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.6134622335210143,
+            1.2560895117831534,
+            -0.048019747881962345
+          ],
+          "aabbPC": {
+            "min": [
+              -5.025717735290527,
+              -0.5511814951896667,
+              -2.630410671234131
+            ],
+            "max": [
+              -0.8280130624771118,
+              0.41324344277381897,
+              1.3098238706588745
+            ]
+          },
+          "elapsedMs": 5.247
+        }
+      }
+    },
+    {
+      "observationId": "C_pan_f0144_traditional-tiled-roof_b00",
+      "cameraKey": "C_pan:144",
+      "frame": 144,
+      "shot": "C_pan",
+      "label": "traditional tiled roof",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/C_pan_f0144_traditional-tiled-roof_b00.png",
+      "sourceMaskSHA256": "ae9bd63e0f70f0ab58ba594011c6d6ed7f0db27a6070399f13f8908cdbb73258",
+      "bbox": [
+        0.47999998927116394,
+        126.62999725341797,
+        681.1199951171875,
+        288.0899963378906
+      ],
+      "maskPixels": 9015,
+      "byBand": {
+        "0.20": {
+          "count": 456,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_traditional-tiled-roof_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -3.776128691016582,
+            -1.3648791234744222,
+            0.5581272752596098
+          ],
+          "aabbPC": {
+            "min": [
+              -4.188775539398193,
+              0.2093171775341034,
+              0.9759976863861084
+            ],
+            "max": [
+              -3.383624792098999,
+              1.0464668273925781,
+              1.6101934909820557
+            ]
+          },
+          "elapsedMs": 5.305
+        },
+        "0.40": {
+          "count": 828,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_traditional-tiled-roof_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -3.831131677840643,
+            -1.3318943823305305,
+            0.5701775599612994
+          ],
+          "aabbPC": {
+            "min": [
+              -4.417087078094482,
+              0.18763644993305206,
+              -2.2737646102905273
+            ],
+            "max": [
+              -1.2803820371627808,
+              1.0584797859191895,
+              1.6160461902618408
+            ]
+          },
+          "elapsedMs": 5.131
+        },
+        "0.80": {
+          "count": 1421,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_traditional-tiled-roof_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -3.7123869943585217,
+            -1.0876523119559345,
+            0.560360638777359
+          ],
+          "aabbPC": {
+            "min": [
+              -4.892228603363037,
+              0.09692907333374023,
+              -2.4631762504577637
+            ],
+            "max": [
+              -1.2803820371627808,
+              1.0924925804138184,
+              1.6250224113464355
+            ]
+          },
+          "elapsedMs": 5.173
+        },
+        "1.60": {
+          "count": 1958,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_traditional-tiled-roof_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -3.8947883395057654,
+            -1.1117819310513166,
+            0.5467599529365841
+          ],
+          "aabbPC": {
+            "min": [
+              -5.593496322631836,
+              0.09668618440628052,
+              -2.4631762504577637
+            ],
+            "max": [
+              -1.2803820371627808,
+              1.0924925804138184,
+              1.690517783164978
+            ]
+          },
+          "elapsedMs": 5.008
+        }
+      }
+    },
+    {
+      "observationId": "C_pan_f0144_traditional-tiled-roof_b01",
+      "cameraKey": "C_pan:144",
+      "frame": 144,
+      "shot": "C_pan",
+      "label": "traditional tiled roof",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/C_pan_f0144_traditional-tiled-roof_b01.png",
+      "sourceMaskSHA256": "38ddd4dd95396fd2072c9778c114202aaa2549ca1a0f5b952ca31d5b1897147b",
+      "bbox": [
+        0.47999998927116394,
+        126.62999725341797,
+        121.44000244140625,
+        288.0899963378906
+      ],
+      "maskPixels": 8716,
+      "byBand": {
+        "0.20": {
+          "count": 320,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_traditional-tiled-roof_b01-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -3.6065380230545996,
+            -1.3875330537557602,
+            0.5956600095145405
+          ],
+          "aabbPC": {
+            "min": [
+              -3.97088360786438,
+              0.2146901786327362,
+              1.1009628772735596
+            ],
+            "max": [
+              -3.238028049468994,
+              0.8989356160163879,
+              1.6160461902618408
+            ]
+          },
+          "elapsedMs": 5.037
+        },
+        "0.40": {
+          "count": 677,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_traditional-tiled-roof_b01-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -3.6519445939817667,
+            -1.3718651864165923,
+            0.5821639714732304
+          ],
+          "aabbPC": {
+            "min": [
+              -4.200962543487549,
+              0.2093171775341034,
+              1.0066521167755127
+            ],
+            "max": [
+              -3.048180103302002,
+              1.0464668273925781,
+              1.6160461902618408
+            ]
+          },
+          "elapsedMs": 5.031
+        },
+        "0.80": {
+          "count": 1299,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_traditional-tiled-roof_b01-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -3.732913288728745,
+            -1.3421765047830283,
+            0.5841712603851682
+          ],
+          "aabbPC": {
+            "min": [
+              -4.694272518157959,
+              0.09692907333374023,
+              0.8054302930831909
+            ],
+            "max": [
+              -2.6520752906799316,
+              1.0924925804138184,
+              1.637176513671875
+            ]
+          },
+          "elapsedMs": 5.086
+        },
+        "1.60": {
+          "count": 1836,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_traditional-tiled-roof_b01-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -3.979905107961501,
+            -1.2736053114233454,
+            0.5625698347626689
+          ],
+          "aabbPC": {
+            "min": [
+              -5.43148946762085,
+              0.09668618440628052,
+              0.5915907621383667
+            ],
+            "max": [
+              -2.3829989433288574,
+              1.0924925804138184,
+              1.690517783164978
+            ]
+          },
+          "elapsedMs": 4.975
+        }
+      }
+    },
+    {
+      "observationId": "C_pan_f0144_small-stone-bridge_b00",
+      "cameraKey": "C_pan:144",
+      "frame": 144,
+      "shot": "C_pan",
+      "label": "small stone bridge",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2f-bc-sam2-masks/C_pan_f0144_small-stone-bridge_b00.png",
+      "sourceMaskSHA256": "dd4a3b1aaf503840a3a45479a9e8221a1b6ec647eec142634d96f6f3df22d55e",
+      "bbox": [
+        229.9199981689453,
+        391.2300109863281,
+        386.3999938964844,
+        497.6099853515625
+      ],
+      "maskPixels": 7763,
+      "byBand": {
+        "0.20": {
+          "count": 710,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_small-stone-bridge_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.869711825545405,
+            -0.37052567710339185,
+            -0.5828079641704828
+          ],
+          "aabbPC": {
+            "min": [
+              -2.237886905670166,
+              -0.8439033627510071,
+              -0.131905198097229
+            ],
+            "max": [
+              -1.4533003568649292,
+              -0.3650856614112854,
+              0.7524709105491638
+            ]
+          },
+          "elapsedMs": 5.273
+        },
+        "0.40": {
+          "count": 1151,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_small-stone-bridge_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.9214509654107248,
+            -0.25381614320905804,
+            -0.5766087846586126
+          ],
+          "aabbPC": {
+            "min": [
+              -2.479769706726074,
+              -0.8439033627510071,
+              -0.174538254737854
+            ],
+            "max": [
+              -1.4533003568649292,
+              -0.3650856614112854,
+              0.7524709105491638
+            ]
+          },
+          "elapsedMs": 5.017
+        },
+        "0.80": {
+          "count": 1307,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_small-stone-bridge_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.9675579141275337,
+            -0.23046225238685492,
+            -0.5840092606916625
+          ],
+          "aabbPC": {
+            "min": [
+              -2.672281503677368,
+              -0.8439033627510071,
+              -0.3170813322067261
+            ],
+            "max": [
+              -1.4533003568649292,
+              -0.3650856614112854,
+              0.7524709105491638
+            ]
+          },
+          "elapsedMs": 4.826
+        },
+        "1.60": {
+          "count": 1308,
+          "indicesPath": "/tmp/war126-r2f-bc-lifts/C_pan_f0144_small-stone-bridge_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.968071615203805,
+            -0.23019563438604365,
+            -0.5841079612208433
+          ],
+          "aabbPC": {
+            "min": [
+              -2.672281503677368,
+              -0.8439033627510071,
+              -0.3170813322067261
+            ],
+            "max": [
+              -1.4533003568649292,
+              -0.3650856614112854,
+              0.7524709105491638
+            ]
+          },
+          "elapsedMs": 5.098
+        }
+      }
+    }
+  ],
+  "totalMaskCount": 35,
+  "elapsedMs": 813.866,
+  "semanticObjectGroundTruthAvailable": false,
+  "semanticLabelsTrusted": false,
+  "sourceTextGroundedRoiWithPriorAnchor": false,
+  "anchorCoordinatesEverUsed": false,
+  "scoreIsSyntheticAPIPlaceholder": true,
+  "sourceSemanticRisks": [
+    "SAM2.1 model-estimated confidence is NOT human ground truth and does not certify object accuracy",
+    "Multi-view splat overlap might be caused by background or occlusion",
+    "Class phrase comes from the prompt, not an independent image label",
+    "Images are from similar camera paths and no object-level ground truth is available"
+  ],
+  "colliderCertified": false,
+  "roomFloorPortalCertified": false,
+  "GPUUsed": false,
+  "originalDataModified": false
+}

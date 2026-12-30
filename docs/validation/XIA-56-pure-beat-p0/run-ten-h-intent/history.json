@@ -1,0 +1,278 @@
+{
+  "prompt": [
+    27,
+    "6cd0298f-1550-4190-9d90-0341be1dde8e",
+    {
+      "1": {
+        "class_type": "UNETLoader",
+        "inputs": {
+          "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+          "weight_dtype": "default"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "type": "minimax",
+          "device": "default"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+        }
+      },
+      "4": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "5": {
+        "class_type": "MiniMaxH3ReferenceToVideo",
+        "inputs": {
+          "clip": [
+            "2",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "audio_vae": [
+            "4",
+            0
+          ],
+          "prompt": "subject_definitions:\n<Subject 1> is the woman from <Picture 1>, with short dark curly hair and a green cardigan.\n<Subject 2> is the man from <Picture 2>, with short dark hair and a navy jacket.\n\nsummary:\n[reference generation] A ten-second horror scene transfers the appearances of <Subject 1> and <Subject 2> into a hotel room at night. A knock draws her to the closed door; after finding an empty corridor and closing it, she turns to see him still in the same corner as his smile fades.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - retain her identity, short dark curls, and green cardigan throughout.\n<Subject 2> (appears in [Shot 1]): fully_preserved - retain his identity, short dark hair, and navy jacket throughout.\n\ndetailed_description:\nA restrained, realistic nighttime horror scene unfolds in one continuous, steady wide shot. Dim warm room light falls across the hotel room, while cooler light lies beyond the doorway. Keep the closed room door on the right of the frame and the same interior corner away from the door on the left side of the room; the door and corner remain fixed relative to each other. The camera stays on the same side of the room and holds a composition that preserves both anchors.\n[Shot 1] At the start, <Subject 1>, the woman with short dark curly hair and a green cardigan, stands motionless on the left, several steps from the closed door. <Subject 2>, the man with short dark hair and a navy jacket, is already standing motionless inside the room in the corner away from the door, wearing a faint smile. From 00:00.000 to 00:01.000, light knocks sound from outside the closed door; her hands are away from it and she does not knock. Only after hearing them, she holds her breath, her shoulders tightening. From 00:01.000 to 00:03.500, she walks tensely across the room toward the door, looking at it; he remains in the same corner. Her fingers tremble slightly as she grips the handle and opens the door. From 00:03.500 to 00:05.500, the open doorway reveals an empty corridor with no one outside. She peers into it, still holding the handle, while the quiet room tone and a faint corridor hum persist. From 00:05.500 to 00:07.000, she pulls the door fully closed until it meets the frame and the latch clicks. Only then, from 00:07.000 to 00:10.000, she turns away from the door toward the same interior corner. The man has remained standing there throughout; his smile slowly disappears as she looks at him. She freezes, breath held, facing him as the shot ends. Neither person speaks.\n\noverall_soundscape:\nQuiet hotel room tone and a faint ventilation hum; soft knocks clearly originate outside the closed door, followed by restrained footsteps, the handle and door movement, and the final latch click. No dialogue.\n\nnon_diegetic_music:\nA very quiet, sustained low string tone builds slowly under the approach to the door, then thins into an uneasy, nearly silent note as the man's smile fades. No vocals.",
+          "width": 1024,
+          "height": 576,
+          "length": 243,
+          "ref_image_size": "match",
+          "ref_images.ref_image_0": [
+            "16",
+            0
+          ],
+          "ref_images.ref_image_1": [
+            "17",
+            0
+          ]
+        }
+      },
+      "6": {
+        "class_type": "LoraLoaderModelOnly",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "lora_name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+          "strength_model": 1.0
+        }
+      },
+      "7": {
+        "class_type": "BasicGuider",
+        "inputs": {
+          "model": [
+            "6",
+            0
+          ],
+          "conditioning": [
+            "5",
+            0
+          ]
+        }
+      },
+      "8": {
+        "class_type": "RandomNoise",
+        "inputs": {
+          "noise_seed": 34001
+        }
+      },
+      "9": {
+        "class_type": "KSamplerSelect",
+        "inputs": {
+          "sampler_name": "res_multistep"
+        }
+      },
+      "10": {
+        "class_type": "BasicScheduler",
+        "inputs": {
+          "model": [
+            "6",
+            0
+          ],
+          "scheduler": "simple",
+          "steps": 8,
+          "denoise": 1.0
+        }
+      },
+      "11": {
+        "class_type": "SamplerCustomAdvanced",
+        "inputs": {
+          "noise": [
+            "8",
+            0
+          ],
+          "guider": [
+            "7",
+            0
+          ],
+          "sampler": [
+            "9",
+            0
+          ],
+          "sigmas": [
+            "10",
+            0
+          ],
+          "latent_image": [
+            "5",
+            1
+          ]
+        }
+      },
+      "12": {
+        "class_type": "VAEDecode",
+        "inputs": {
+          "samples": [
+            "11",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "13": {
+        "class_type": "VAEDecodeAudio",
+        "inputs": {
+          "samples": [
+            "11",
+            0
+          ],
+          "vae": [
+            "4",
+            0
+          ]
+        }
+      },
+      "14": {
+        "class_type": "CreateVideo",
+        "inputs": {
+          "images": [
+            "12",
+            0
+          ],
+          "audio": [
+            "13",
+            0
+          ],
+          "fps": 24.0
+        }
+      },
+      "15": {
+        "class_type": "SaveVideo",
+        "inputs": {
+          "video": [
+            "14",
+            0
+          ],
+          "filename_prefix": "XIA-56/ten-h-intent-s34001-8step",
+          "format": "auto"
+        }
+      },
+      "16": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "XIA56_ref1_woman.png"
+        }
+      },
+      "17": {
+        "class_type": "LoadImage",
+        "inputs": {
+          "image": "XIA56_ref2_man.png"
+        }
+      }
+    },
+    {
+      "client_id": "72781b38-8199-4796-8645-a77fb2c3e34c",
+      "create_time": 1793982438258
+    },
+    [
+      "15"
+    ]
+  ],
+  "outputs": {
+    "15": {
+      "images": [
+        {
+          "filename": "ten-h-intent-s34001-8step_00001_.mp4",
+          "subfolder": "XIA-56",
+          "type": "output",
+          "metadata": {
+            "kind": "video",
+            "width": 1024,
+            "height": 576,
+            "duration": 10.125,
+            "fps": 24.0,
+            "frame_count": 243
+          },
+          "id": "46ab68fb-c172-4749-9c61-4ec89b3a6aa7"
+        }
+      ],
+      "animated": [
+        true
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "6cd0298f-1550-4190-9d90-0341be1dde8e",
+          "timestamp": 1793982438259
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6",
+            "8",
+            "9",
+            "10",
+            "16",
+            "17"
+          ],
+          "prompt_id": "6cd0298f-1550-4190-9d90-0341be1dde8e",
+          "timestamp": 1793982438279
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "6cd0298f-1550-4190-9d90-0341be1dde8e",
+          "timestamp": 1793982620568
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "15": {
+      "node_id": "15",
+      "display_node": "15",
+      "parent_node": null,
+      "real_node_id": "15"
+    }
+  }
+}

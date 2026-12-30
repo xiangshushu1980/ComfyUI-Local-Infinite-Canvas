@@ -1,0 +1,63 @@
+{
+  "status": "CANVAS_NATIVE_IMAGE_NODES_CREATED_AND_METADATA_VERIFIED_NOT_APPROVED",
+  "projectId": "BjDW-xgNb_3E5WpH1QZj3",
+  "nodeCountBefore": 7,
+  "nodeCountAfter": 12,
+  "originalSevenNodesPresent": true,
+  "connectionsAfter": 0,
+  "sourceSha": "58c5895d5d041703fca10f56ffcb96792796953803d32c66edcb7f94b7c7318f",
+  "pilotRevision": "6cbcaf51a55e4bb0a097147eb34dd3cb",
+  "sceneSpecSha256": "c0aed2f645a6817074099f13cedcead9a56391ede93824d8f4b9c63c69395ca4",
+  "imageNodes": [
+    {
+      "nodeId": "war42-r2-failed-preview-shot02-f18",
+      "shot": "Shot02",
+      "frame": 18,
+      "pngSha256": "b6c9944bce7ce8e618779d5f9679496fa6e7553b986d1a30b405d9302496da05",
+      "jpegPreviewSha256": "134aa0a7dbfcf3d4e5d1da92bc35476e13345023b6725032957c2dfd6deace65",
+      "jpegPreviewBytes": 14435,
+      "canvasReadback": "compact-metadata-prefix-only",
+      "candidateVerdict": "NOT_ACCEPTED"
+    },
+    {
+      "nodeId": "war42-r2-failed-preview-shot02-f35",
+      "shot": "Shot02",
+      "frame": 35,
+      "pngSha256": "7345dc20c701a1ee3877b9a91a8745f855608990a3486cbacce5378d819601ca",
+      "jpegPreviewSha256": "ce6ff5a1972b8c7eaba93735bbe7621e74c6b7d3e7ecf5883179bf20d3dc4864",
+      "jpegPreviewBytes": 14333,
+      "canvasReadback": "compact-metadata-prefix-only",
+      "candidateVerdict": "NOT_ACCEPTED"
+    },
+    {
+      "nodeId": "war42-r2-failed-preview-shot03-f41",
+      "shot": "Shot03",
+      "frame": 41,
+      "pngSha256": "60aeab07af9a08f08df712ea8c6539ad422874efa35313580fe44c171fc80c9a",
+      "jpegPreviewSha256": "2787b8fe9803e2070e5274463999ae0dbc0f2f2380f378263eb079866aee9217",
+      "jpegPreviewBytes": 17024,
+      "canvasReadback": "compact-metadata-prefix-only",
+      "candidateVerdict": "NOT_ACCEPTED"
+    },
+    {
+      "nodeId": "war42-r2-failed-preview-shot03-f61",
+      "shot": "Shot03",
+      "frame": 61,
+      "pngSha256": "9031383e07a5e84a3d111e2132f2eb4ef323674ec27240997693a76834992f0a",
+      "jpegPreviewSha256": "96ab5568f927c34885a38cdc19c0cc00b3245af0984e710a9f5eac7558779c62",
+      "jpegPreviewBytes": 17403,
+      "canvasReadback": "compact-metadata-prefix-only",
+      "candidateVerdict": "NOT_ACCEPTED"
+    }
+  ],
+  "reviewSummaryNodeId": "war42-r2-provisional-review-failed-20261118",
+  "apiReadbackCompactsContent": true,
+  "browserImagePixelDisplayIndependentlyVerified": false,
+  "notes": [
+    "Agent canvas_apply_ops successfully accepted four data-URI image nodes plus summary",
+    "Agent canvas_get_state deliberately truncates content > 240 chars to 120+..., per canvas-agent/src/canvas/tools.ts",
+    "The browser's full image data/visual display cannot be byte-verified through compactCanvasState",
+    "All images are failed provisional candidate evidence; not source facts, not approved DirectorPlan",
+    "No scene/approved shot modifications or CanvasConnections"
+  ]
+}

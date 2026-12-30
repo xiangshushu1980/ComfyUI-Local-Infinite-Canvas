@@ -1,0 +1,22 @@
+subject_definitions:
+<Subject 1> is the small orange-red fox whose identity and visual appearance are defined by <Picture 1>.
+<Subject 2> is the sunrise evergreen forest creek environment defined by <Picture 2>, including the shallow stream and its wooded banks.
+<Picture 3> is a spatial-planning reference for the relative placement and visible scale of <Subject 1>, the LEFT near bank, the creek, and the RIGHT far bank; it does not specify a required opening or ending frame.
+
+summary:
+[reference generation] The target is an 8-second video of <Subject 1> making one physical jump from the LEFT near bank across the shallow creek to the RIGHT dry far bank in <Subject 2>. <Picture 1> guides fox identity, <Picture 2> guides the environment, and <Picture 3> guides their spatial proportions. The action has three observable beats: the fox approaches from behind along the left bank, stops and crouches at its edge, then jumps once across, plants all four paws on dry ground at the right far bank, and remains motionless through the ending.
+
+retention_analysis:
+<Subject 1> (appears throughout): fully_preserved - the fox identity and orange-red appearance defined by <Picture 1> are retained.
+<Subject 2> (appears throughout): fully_preserved - the sunrise evergreen creek setting defined by <Picture 2> is retained.
+<Picture 3> (spatial-planning reference throughout): fully_preserved - the left-to-right bank arrangement and relative creek-crossing scale guide the scene without requiring a reference frame to be reproduced.
+
+detailed_description:
+Create an 8-second naturalistic wildlife scene at sunrise in an evergreen forest. Keep the shallow creek between two distinct banks: the fox approaches along the LEFT near bank, the opposite bank is on the RIGHT, and the landing area on that far bank is visibly dry and safely beyond the water's edge. Preserve these relative positions and the creek's apparent scale as guided by <Picture 3>. Fir trunks and green branches frame the water; warm early sunlight reaches through the trees and glints softly on the moving stream. Use the small orange-red fox identity from <Picture 1> and the forest creek environment from <Picture 2> as references, not as mandatory frames. Let shot composition and any shot transitions serve the action naturally without assigning a cut count or cut times.
+[Shot 1] <Subject 1> approaches into view from behind along the LEFT near bank, moving toward the creek edge while remaining on dry ground. This approach is the first observable beat. The fox then stops at the left edge and visibly lowers into a compact crouch, holding a clear coiled pause with all four paws still on the dry near bank; this stop-and-crouch is the second observable beat. Only after that pause, the fox makes the single third-beat action: one committed physical jump across the creek from left to right. Show a continuous, plausible airborne arc over the water, with the body moving forward and the legs adjusting naturally for landing. The fox does not step into or wade through the creek, touch down in the water, jump more than once, bounce, teleport, turn back, return to the near bank, or cross again. It lands fully on the dry RIGHT far bank beyond the waterline. Make the landing readable: all four paws come down onto dry ground, support the fox's weight, and are clearly planted there. The fox stays on that same right bank and does not move again. Hold the final composition long enough to show the four-paw planted position and complete stillness during approximately the last second of the 8-second video. Keep the creek and banks spatially coherent, with no bank swap, duplicated fox, or change in crossing direction. Keep camera movement unobtrusive and readable so the approach, left-edge stop and crouch, left-to-right path, water gap, and dry landing area remain understandable without changing the crossing geography.
+
+overall_soundscape:
+Soft evergreen forest morning ambience and continuous shallow creek flow, with subtle paw rustle during the approach and pause and a soft landing sound synchronized to the single jump; no dialogue or vocalization.
+
+non_diegetic_music:
+N/A

@@ -1,0 +1,30 @@
+[
+  {
+    "case": "unstaged",
+    "rc": 2,
+    "stdout": "",
+    "stderr": "Git worktree is not clean; refusing installation.\n",
+    "no_release": true
+  },
+  {
+    "case": "staged",
+    "rc": 2,
+    "stdout": "",
+    "stderr": "Git worktree is not clean; refusing installation.\n",
+    "no_release": true
+  },
+  {
+    "case": "untracked",
+    "rc": 2,
+    "stdout": "",
+    "stderr": "Git worktree is not clean; refusing installation.\n",
+    "no_release": true
+  },
+  {
+    "case": "git-status-failed",
+    "rc": 2,
+    "stdout": "",
+    "stderr": "Cannot verify Git worktree status; refusing installation.\n",
+    "no_release": true
+  }
+]

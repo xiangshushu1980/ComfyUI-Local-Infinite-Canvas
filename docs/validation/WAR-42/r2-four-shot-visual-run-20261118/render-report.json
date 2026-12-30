@@ -1,0 +1,662 @@
+{
+  "status": "TECHNICAL_RENDER_COMPLETE-EDITORIAL_CANDIDATE_UNAPPROVED",
+  "sourceSha": "58c5895d5d041703fca10f56ffcb96792796953803d32c66edcb7f94b7c7318f",
+  "pilotRevision": "6cbcaf51a55e4bb0a097147eb34dd3cb",
+  "inputSpecSha256": "a8195fb72b20b6feeeafa1c7d2fded0443ae4663eb39352e0087482d5d515632",
+  "oldV0BlendSha256": "8fc29e4a4e30fe6bd077633eb4e54f666c3a3fe921f74c55707cef1e35f434fb",
+  "blendFile": "storyboard-v0.1.blend",
+  "blendSha256": "3dcf45aebb840c21fea10ef7023dea438eac46c240a15ac11699850fd1028c59",
+  "renderEngine": "BLENDER_WORKBENCH",
+  "blenderVersion": [
+    5,
+    2,
+    3
+  ],
+  "objectCount": 51,
+  "cameraCount": 4,
+  "probes": [
+    {
+      "shot": "Shot02",
+      "frame": 18,
+      "sampleCount": 12,
+      "blockedCount": 0,
+      "blockers": [],
+      "keyAreaProjectedWidthPx": 42.34,
+      "inFrameSamples": 12,
+      "sampleDetails": [
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.4442,
+          "ny": 0.4563
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.442,
+          "ny": 0.4579
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.4398,
+          "ny": 0.4595
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.458,
+          "ny": 0.4619
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.4558,
+          "ny": 0.4634
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.4535,
+          "ny": 0.465
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.4715,
+          "ny": 0.4673
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.4693,
+          "ny": 0.4689
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.4671,
+          "ny": 0.4704
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.4839,
+          "ny": 0.4723
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.4816,
+          "ny": 0.4739
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.4794,
+          "ny": 0.4754
+        }
+      ]
+    },
+    {
+      "shot": "Shot02",
+      "frame": 35,
+      "sampleCount": 12,
+      "blockedCount": 0,
+      "blockers": [],
+      "keyAreaProjectedWidthPx": 42.34,
+      "inFrameSamples": 12,
+      "sampleDetails": [
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.4442,
+          "ny": 0.4563
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.442,
+          "ny": 0.4579
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.4398,
+          "ny": 0.4595
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.458,
+          "ny": 0.4619
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.4558,
+          "ny": 0.4634
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.4535,
+          "ny": 0.465
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.4715,
+          "ny": 0.4673
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.4693,
+          "ny": 0.4689
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.4671,
+          "ny": 0.4704
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.4839,
+          "ny": 0.4723
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.4816,
+          "ny": 0.4739
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.4794,
+          "ny": 0.4754
+        }
+      ]
+    },
+    {
+      "shot": "Shot03",
+      "frame": 41,
+      "sampleCount": 12,
+      "blockedCount": 0,
+      "blockers": [],
+      "keyAreaProjectedWidthPx": 21.98,
+      "inFrameSamples": 12,
+      "sampleDetails": [
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3339,
+          "ny": 0.3334
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3326,
+          "ny": 0.3342
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3313,
+          "ny": 0.3349
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3409,
+          "ny": 0.3371
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3396,
+          "ny": 0.3378
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3383,
+          "ny": 0.3385
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3479,
+          "ny": 0.3407
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3465,
+          "ny": 0.3414
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3452,
+          "ny": 0.3421
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3542,
+          "ny": 0.344
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3529,
+          "ny": 0.3447
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3515,
+          "ny": 0.3454
+        }
+      ]
+    },
+    {
+      "shot": "Shot03",
+      "frame": 61,
+      "sampleCount": 12,
+      "blockedCount": 0,
+      "blockers": [],
+      "keyAreaProjectedWidthPx": 21.98,
+      "inFrameSamples": 12,
+      "sampleDetails": [
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3339,
+          "ny": 0.3334
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3326,
+          "ny": 0.3342
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3313,
+          "ny": 0.3349
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3409,
+          "ny": 0.3371
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3396,
+          "ny": 0.3378
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3383,
+          "ny": 0.3385
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3479,
+          "ny": 0.3407
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3465,
+          "ny": 0.3414
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3452,
+          "ny": 0.3421
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3542,
+          "ny": 0.344
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3529,
+          "ny": 0.3447
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3515,
+          "ny": 0.3454
+        }
+      ]
+    },
+    {
+      "shot": "Shot01",
+      "frame": 1,
+      "sampleCount": 12,
+      "blockedCount": 12,
+      "blockers": [
+        "prop:paper"
+      ],
+      "keyAreaProjectedWidthPx": 17.28,
+      "inFrameSamples": 12,
+      "sampleDetails": [
+        {
+          "blocked": true,
+          "blocker": "prop:paper",
+          "nx": 0.3167,
+          "ny": 0.3361
+        },
+        {
+          "blocked": true,
+          "blocker": "prop:paper",
+          "nx": 0.3155,
+          "ny": 0.3366
+        },
+        {
+          "blocked": true,
+          "blocker": "prop:paper",
+          "nx": 0.3144,
+          "ny": 0.3371
+        },
+        {
+          "blocked": true,
+          "blocker": "prop:paper",
+          "nx": 0.3221,
+          "ny": 0.3391
+        },
+        {
+          "blocked": true,
+          "blocker": "prop:paper",
+          "nx": 0.321,
+          "ny": 0.3396
+        },
+        {
+          "blocked": true,
+          "blocker": "prop:paper",
+          "nx": 0.3199,
+          "ny": 0.3401
+        },
+        {
+          "blocked": true,
+          "blocker": "prop:paper",
+          "nx": 0.3275,
+          "ny": 0.342
+        },
+        {
+          "blocked": true,
+          "blocker": "prop:paper",
+          "nx": 0.3264,
+          "ny": 0.3425
+        },
+        {
+          "blocked": true,
+          "blocker": "prop:paper",
+          "nx": 0.3253,
+          "ny": 0.343
+        },
+        {
+          "blocked": true,
+          "blocker": "prop:paper",
+          "nx": 0.3324,
+          "ny": 0.3447
+        },
+        {
+          "blocked": true,
+          "blocker": "prop:paper",
+          "nx": 0.3313,
+          "ny": 0.3452
+        },
+        {
+          "blocked": true,
+          "blocker": "prop:paper",
+          "nx": 0.3302,
+          "ny": 0.3457
+        }
+      ]
+    },
+    {
+      "shot": "Shot04",
+      "frame": 73,
+      "sampleCount": 12,
+      "blockedCount": 0,
+      "blockers": [],
+      "keyAreaProjectedWidthPx": 19.2,
+      "inFrameSamples": 12,
+      "sampleDetails": [
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3459,
+          "ny": 0.3789
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3448,
+          "ny": 0.3795
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3436,
+          "ny": 0.3801
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.352,
+          "ny": 0.3819
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3509,
+          "ny": 0.3825
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3498,
+          "ny": 0.3831
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.358,
+          "ny": 0.3848
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3569,
+          "ny": 0.3854
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3558,
+          "ny": 0.386
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3636,
+          "ny": 0.3875
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3624,
+          "ny": 0.3881
+        },
+        {
+          "blocked": false,
+          "blocker": null,
+          "nx": 0.3613,
+          "ny": 0.3887
+        }
+      ]
+    }
+  ],
+  "renders": [
+    {
+      "shot": "Shot01",
+      "frame": 1,
+      "file": "shot01-f001.png",
+      "sha256": "0fc63cf92789b34784317f158b92f59ef48f6972575e51318b2f698c3a458dad",
+      "bytes": 501141,
+      "name": "寻找与办公室定位",
+      "audienceKnowledge": "钥匙被文件遮住，不提前展示"
+    },
+    {
+      "shot": "Shot01",
+      "frame": 8,
+      "file": "shot01-f008.png",
+      "sha256": "a7dbb9cfb94cfb48bf61b85d83100cc347b90a8e77a6049f915a57b5ae79870f",
+      "bytes": 500770,
+      "name": "起提文件切出",
+      "audienceKnowledge": "寻找行动开始，答案仍未知"
+    },
+    {
+      "shot": "Shot02",
+      "frame": 18,
+      "file": "shot02-f018.png",
+      "sha256": "0e4f8b6cfe6d9c5faa6f50bf787ce0a8b3ef8ec8ce84be43a81d6267f5cec443",
+      "bytes": 538866,
+      "name": "首次露钥匙",
+      "audienceKnowledge": "观众可先于角色知道 K 位置"
+    },
+    {
+      "shot": "Shot02",
+      "frame": 28,
+      "file": "shot02-f028.png",
+      "sha256": "b0826187aa2b5b298903ca0e43f863b6ef57d87e42cccb5f3a00ef3c10944721",
+      "bytes": 538149,
+      "name": "蓝夹落下过程",
+      "audienceKnowledge": "观众理解无意再次遮挡的原因"
+    },
+    {
+      "shot": "Shot02",
+      "frame": 35,
+      "file": "shot02-f035.png",
+      "sha256": "a6b5e150fe25a9c6f6e98557cb89e6003175527bd5cc4957baf0cf71f01b14eb",
+      "bytes": 535633,
+      "name": "蓝夹已遮钥匙",
+      "audienceKnowledge": "遮挡应由蓝夹而非纸叠造成"
+    },
+    {
+      "shot": "Shot02",
+      "frame": 40,
+      "file": "shot02-f040.png",
+      "sha256": "92f44b62126f6a63a15207280c6e734ead438210de22fcd318688881b7d8808d",
+      "bytes": 534007,
+      "name": "右手轻理切点",
+      "audienceKnowledge": "动作未完成，留给 Shot03"
+    },
+    {
+      "shot": "Shot03",
+      "frame": 41,
+      "file": "shot03-f041.png",
+      "sha256": "f14ef8fea7ab8d40793926709914a1bcb993c46ce0a28b9402154fb54741c688",
+      "bytes": 520933,
+      "name": "承接同一右手运动",
+      "audienceKnowledge": "周只关注覆盖区域，不知道钥匙先露出"
+    },
+    {
+      "shot": "Shot03",
+      "frame": 54,
+      "file": "shot03-f054.png",
+      "sha256": "d17a9afdee3556a3e4d426a196bb8c683d15c9dbb524ca4cad85f1be31bb3506",
+      "bytes": 519247,
+      "name": "周的问句打断",
+      "audienceKnowledge": "正在运动的右手应在发问后才停"
+    },
+    {
+      "shot": "Shot03",
+      "frame": 61,
+      "file": "shot03-f061.png",
+      "sha256": "1104cee3f18671bb611eb2f758da9a5b80aa0c3f4ad2215b490b5644772d047a",
+      "bytes": 519143,
+      "name": "移夹与首次确认",
+      "audienceKnowledge": "林第一次发现 K，K 还没拿"
+    },
+    {
+      "shot": "Shot03",
+      "frame": 67,
+      "file": "shot03-f067.png",
+      "sha256": "362a9731d4f1cf9935274c2d6aea60607a33587448f695ffc5c37f849ea98e0e",
+      "bytes": 519143,
+      "name": "第四句结束，交付尚未启动",
+      "audienceKnowledge": "钥匙仍在桌面，周未伸手"
+    },
+    {
+      "shot": "Shot04",
+      "frame": 73,
+      "file": "shot04-f073.png",
+      "sha256": "50046ad2791cf381789c65879b00075996cd1b8876258a59c99ed4b1580ebf15",
+      "bytes": 522343,
+      "name": "周先伸出右掌",
+      "audienceKnowledge": "唯一钥匙仍在桌面"
+    },
+    {
+      "shot": "Shot04",
+      "frame": 85,
+      "file": "shot04-f085.png",
+      "sha256": "1746b45cab0aaf94de04cc68dc2b36f2d19f59a641828a64c80256297ad19c9c",
+      "bytes": 521721,
+      "name": "林右手起取",
+      "audienceKnowledge": "钥匙从桌面转为林右手"
+    },
+    {
+      "shot": "Shot04",
+      "frame": 94,
+      "file": "shot04-f094.png",
+      "sha256": "da40680fe9fbc3de14d3e392ea95142e0ec4dfd3155929344af975e5390b2757",
+      "bytes": 521562,
+      "name": "共同接触",
+      "audienceKnowledge": "双方短暂共同持有"
+    },
+    {
+      "shot": "Shot04",
+      "frame": 101,
+      "file": "shot04-f101.png",
+      "sha256": "52fb0548d7b6e43ac09e8c34188100a3b9486c034272e202e8eb3811188c2c05",
+      "bytes": 522116,
+      "name": "周右手独立持有",
+      "audienceKnowledge": "林右手松开"
+    },
+    {
+      "shot": "Shot04",
+      "frame": 111,
+      "file": "shot04-f111.png",
+      "sha256": "2339f2b0af305b7ed65379c6e926a936692be7698c2cde2c32cf980e7e3ff4c8",
+      "bytes": 528109,
+      "name": "周持钥匙向门走",
+      "audienceKnowledge": "周离开、林留下"
+    }
+  ],
+  "limitations": [
+    "Blender proxy still frames only",
+    "Unapproved camera/body/hand poses, no IK/physics/rig",
+    "Six Beat labels are derived navigation interpretations, not authoritative typed Beat IDs",
+    "No film timing, real audience observation, H3 or formal DirectorPlan Review"
+  ]
+}

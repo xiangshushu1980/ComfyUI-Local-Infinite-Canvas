@@ -1,0 +1,26 @@
+{
+  "project": "WAR-105",
+  "stage": "S6_FORMAL_BLENDER_REFERENCE",
+  "status": "PASS",
+  "startTime": 1795243932.37529,
+  "speedBUperSecond": 0.2,
+  "sceneScaleBUperMeter": "ESTIMATED_UNAPPROVED_0.45",
+  "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-105/s5-dual-walk-follow-20261121/README.md",
+  "referenceVideosCanBeConditioningNotHardCameraControl": true,
+  "inputBlend": "I:\\BlenderAssets\\Incoming\\WAR105-s5-walk-follow-20261121\\normal\\S5_normal_DRAFT.blend",
+  "camera": "S5_CAMERA",
+  "leadingActor": "S5_normal_LEAD_ROOT",
+  "followingActor": "S5_normal_FOLLOW_ROOT",
+  "outputBlend": "I:\\BlenderAssets\\Incoming\\WAR105-s6-formal-h3-handoff-20261121\\WAR105_S6_dual_walk_B_6s_FORMAL.blend",
+  "actualBlendVersion": "5.3.0",
+  "gaussians": 1801850,
+  "actorMeshCount": 12,
+  "frameRenderSeconds": 37.766,
+  "renderedFrames": 144,
+  "cleanPlateFrames": [
+    1,
+    72,
+    144
+  ],
+  "wallTimeSeconds": 39.248
+}

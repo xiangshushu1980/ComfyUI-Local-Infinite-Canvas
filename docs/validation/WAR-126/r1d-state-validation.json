@@ -1,0 +1,106 @@
+{
+  "stage": "R1d",
+  "scenario": "offline append-only SceneMap evidence, stable IDs and atomic CAS",
+  "sourcePlySha256": "397256399e87946e5d438406f80c94b2b72ad2910e1a6e345380f2a8a5d502ba",
+  "onlyUsedStudio11Data": true,
+  "usedP4Oracle": false,
+  "stages": [
+    {
+      "revision": 1,
+      "frames": [
+        1
+      ],
+      "objects": 4,
+      "objectsIds": [
+        "obj-0001",
+        "obj-0002",
+        "obj-0003",
+        "obj-0004"
+      ],
+      "observations": 4
+    },
+    {
+      "revision": 2,
+      "frames": [
+        24,
+        48
+      ],
+      "objects": 4,
+      "objectsIds": [
+        "obj-0001",
+        "obj-0002",
+        "obj-0003",
+        "obj-0004"
+      ],
+      "observations": 12
+    },
+    {
+      "revision": 3,
+      "frames": [
+        71
+      ],
+      "objects": 5,
+      "objectsIds": [
+        "obj-0001",
+        "obj-0002",
+        "obj-0003",
+        "obj-0004",
+        "obj-0005"
+      ],
+      "observations": 16
+    },
+    {
+      "revision": 4,
+      "frames": [
+        94,
+        141
+      ],
+      "objects": 5,
+      "objectsIds": [
+        "obj-0001",
+        "obj-0002",
+        "obj-0003",
+        "obj-0004",
+        "obj-0005"
+      ],
+      "observations": 20
+    }
+  ],
+  "finalObjectCount": 5,
+  "r1cGroupEquality": true,
+  "persistentOldObjectIdsSurvivedAllUpdates": true,
+  "revisionCasRejectsStale": true,
+  "idempotentReplayNoRevision": true,
+  "tamperedObservationRejected": true,
+  "renamedIdenticalMaskRejected": true,
+  "sameFrameCloneCannotJoin": true,
+  "embeddedEvidenceRestoredWithoutTmpIndices": true,
+  "raceTwoWriters": {
+    "results": [
+      [
+        "SUCCESS",
+        2,
+        true
+      ],
+      [
+        "RuntimeError",
+        "CAS_CONFLICT expected=1 actual=2",
+        null
+      ]
+    ],
+    "oneSuccessOneConflict": true,
+    "bothAcceptedAfterLoserRetry": true
+  },
+  "artifact": "r1d-scenemap-state-v1.json",
+  "artifactSHA256": "655dd687b4a5871cd6bd6ebcfb1ac1911d44ebdbd0512ba6e25aade88243b1a3",
+  "runtimeSeconds": 0.32,
+  "gpuUsed": false,
+  "rendered": false,
+  "blenderAgentInvoked": false,
+  "caveats": [
+    "Only Studio11; no second-scene semantic association passed",
+    "Stable ID is preservation within persistent append-only scene history, not cross-project identity",
+    "Atomic file CAS on WSL local filesystem requires single filesystem and supports flock in these tests",
+    "No actually reliable Room, Portal, Floor, NavMesh or collider certified"
+  ]
+}

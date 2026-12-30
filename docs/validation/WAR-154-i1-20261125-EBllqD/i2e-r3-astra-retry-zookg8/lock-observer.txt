@@ -1,0 +1,2 @@
+{'qmd_lock_inode': 1728996, 'reader_pid': 76, 'writer_pid': 86, 'locks': ['20: FLOCK  ADVISORY  READ 76 08:30:1728996 0 EOF', '20: -> FLOCK  ADVISORY  WRITE 86 08:30:1728996 0 EOF'], 'writer_wchan': 'locks_lock_inode_wait', 'writer_status': None, 'reader_status': None, 'gate_open': False, 'writer_fds': ['/tmp/war154-i2e-probes-xqtu8ra1/cache/ba2770d3ed2dc4a1e02d7132/qmd.lock']}
+wall=2.56 exit=0

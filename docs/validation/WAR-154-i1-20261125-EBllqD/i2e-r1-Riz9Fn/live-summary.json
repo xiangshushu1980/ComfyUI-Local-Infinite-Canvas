@@ -1,0 +1,224 @@
+{
+  "wall_seconds": 6.427,
+  "pages": [
+    {
+      "offset": 0,
+      "next_offset": 12,
+      "bytes": 7657,
+      "exit": 2,
+      "summary": {
+        "status": "INCOMPLETE",
+        "eligible_files": 77,
+        "submitted_files": 77,
+        "checked_files": 77,
+        "broken_count": 16,
+        "skipped_external_count": 117,
+        "skipped_other_count": 0,
+        "timeout_count": 0,
+        "diagnostic_counts": {
+          "scope_gaps": 0,
+          "scan_errors": 0,
+          "tree_errors": 1,
+          "checker_errors": 0
+        },
+        "total_entries": 134
+      }
+    },
+    {
+      "offset": 12,
+      "next_offset": 28,
+      "bytes": 8059,
+      "exit": 2,
+      "summary": {
+        "status": "INCOMPLETE",
+        "eligible_files": 77,
+        "submitted_files": 77,
+        "checked_files": 77,
+        "broken_count": 16,
+        "skipped_external_count": 117,
+        "skipped_other_count": 0,
+        "timeout_count": 0,
+        "diagnostic_counts": {
+          "scope_gaps": 0,
+          "scan_errors": 0,
+          "tree_errors": 1,
+          "checker_errors": 0
+        },
+        "total_entries": 134
+      }
+    },
+    {
+      "offset": 28,
+      "next_offset": 44,
+      "bytes": 8054,
+      "exit": 2,
+      "summary": {
+        "status": "INCOMPLETE",
+        "eligible_files": 77,
+        "submitted_files": 77,
+        "checked_files": 77,
+        "broken_count": 16,
+        "skipped_external_count": 117,
+        "skipped_other_count": 0,
+        "timeout_count": 0,
+        "diagnostic_counts": {
+          "scope_gaps": 0,
+          "scan_errors": 0,
+          "tree_errors": 1,
+          "checker_errors": 0
+        },
+        "total_entries": 134
+      }
+    },
+    {
+      "offset": 44,
+      "next_offset": 60,
+      "bytes": 8032,
+      "exit": 2,
+      "summary": {
+        "status": "INCOMPLETE",
+        "eligible_files": 77,
+        "submitted_files": 77,
+        "checked_files": 77,
+        "broken_count": 16,
+        "skipped_external_count": 117,
+        "skipped_other_count": 0,
+        "timeout_count": 0,
+        "diagnostic_counts": {
+          "scope_gaps": 0,
+          "scan_errors": 0,
+          "tree_errors": 1,
+          "checker_errors": 0
+        },
+        "total_entries": 134
+      }
+    },
+    {
+      "offset": 60,
+      "next_offset": 76,
+      "bytes": 8187,
+      "exit": 2,
+      "summary": {
+        "status": "INCOMPLETE",
+        "eligible_files": 77,
+        "submitted_files": 77,
+        "checked_files": 77,
+        "broken_count": 16,
+        "skipped_external_count": 117,
+        "skipped_other_count": 0,
+        "timeout_count": 0,
+        "diagnostic_counts": {
+          "scope_gaps": 0,
+          "scan_errors": 0,
+          "tree_errors": 1,
+          "checker_errors": 0
+        },
+        "total_entries": 134
+      }
+    },
+    {
+      "offset": 76,
+      "next_offset": 92,
+      "bytes": 8117,
+      "exit": 2,
+      "summary": {
+        "status": "INCOMPLETE",
+        "eligible_files": 77,
+        "submitted_files": 77,
+        "checked_files": 77,
+        "broken_count": 16,
+        "skipped_external_count": 117,
+        "skipped_other_count": 0,
+        "timeout_count": 0,
+        "diagnostic_counts": {
+          "scope_gaps": 0,
+          "scan_errors": 0,
+          "tree_errors": 1,
+          "checker_errors": 0
+        },
+        "total_entries": 134
+      }
+    },
+    {
+      "offset": 92,
+      "next_offset": 108,
+      "bytes": 8101,
+      "exit": 2,
+      "summary": {
+        "status": "INCOMPLETE",
+        "eligible_files": 77,
+        "submitted_files": 77,
+        "checked_files": 77,
+        "broken_count": 16,
+        "skipped_external_count": 117,
+        "skipped_other_count": 0,
+        "timeout_count": 0,
+        "diagnostic_counts": {
+          "scope_gaps": 0,
+          "scan_errors": 0,
+          "tree_errors": 1,
+          "checker_errors": 0
+        },
+        "total_entries": 134
+      }
+    },
+    {
+      "offset": 108,
+      "next_offset": 124,
+      "bytes": 8092,
+      "exit": 2,
+      "summary": {
+        "status": "INCOMPLETE",
+        "eligible_files": 77,
+        "submitted_files": 77,
+        "checked_files": 77,
+        "broken_count": 16,
+        "skipped_external_count": 117,
+        "skipped_other_count": 0,
+        "timeout_count": 0,
+        "diagnostic_counts": {
+          "scope_gaps": 0,
+          "scan_errors": 0,
+          "tree_errors": 1,
+          "checker_errors": 0
+        },
+        "total_entries": 134
+      }
+    },
+    {
+      "offset": 124,
+      "next_offset": null,
+      "bytes": 4989,
+      "exit": 2,
+      "summary": {
+        "status": "INCOMPLETE",
+        "eligible_files": 77,
+        "submitted_files": 77,
+        "checked_files": 77,
+        "broken_count": 16,
+        "skipped_external_count": 117,
+        "skipped_other_count": 0,
+        "timeout_count": 0,
+        "diagnostic_counts": {
+          "scope_gaps": 0,
+          "scan_errors": 0,
+          "tree_errors": 1,
+          "checker_errors": 0
+        },
+        "total_entries": 134
+      }
+    }
+  ],
+  "entries_recovered": 134,
+  "categories": {
+    "skipped_external": 117,
+    "tree_errors": 1,
+    "findings": 16
+  },
+  "diagnostics": [
+    {
+      "root": "/tmp/war35-rc4-cleanpush-8Akk3K",
+      "error": "registered tree is prunable"
+    }
+  ]
+}

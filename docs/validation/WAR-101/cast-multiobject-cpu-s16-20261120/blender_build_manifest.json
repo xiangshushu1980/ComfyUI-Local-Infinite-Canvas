@@ -1,0 +1,112 @@
+{
+  "status": "S16_BLENDER_CPU_SCENE_SAVED",
+  "blender": "5.2.3 LTS",
+  "camera": "S9 DA3 self-estimated K, not GT",
+  "camera_projection_error_px": [
+    [
+      0.5009916799343728,
+      0.28273965757796304
+    ],
+    [
+      0.5009547163290335,
+      0.28273965757799147
+    ],
+    [
+      0.5009912483756125,
+      0.6476912372636434
+    ]
+  ],
+  "render_engine": "CYCLES",
+  "cycles_device": "CPU",
+  "selected": {
+    "chair_front_left": {
+      "shape": "slats",
+      "parts": 12,
+      "triangles": 664,
+      "pose": [
+        -0.20242700727461999,
+        0.5608569941318267,
+        -0.8028466834470749,
+        0.4319692691663146
+      ],
+      "reference_YOLO_mask_index": null
+    },
+    "chair_front_right": {
+      "shape": "slats",
+      "parts": 12,
+      "triangles": 664,
+      "pose": [
+        0.10643878686151953,
+        0.5265587796202994,
+        0.8692604516569968,
+        0.4749214917693317
+      ],
+      "reference_YOLO_mask_index": null
+    },
+    "chair_back_left": {
+      "shape": "panel",
+      "parts": 8,
+      "triangles": 448,
+      "pose": [
+        -0.3947547944721561,
+        1.1740517614576622,
+        0.498818546705737,
+        0.40557614349637705
+      ],
+      "reference_YOLO_mask_index": null
+    },
+    "dining_table": {
+      "shape": "tablecloth",
+      "parts": 6,
+      "triangles": 72,
+      "pose": [
+        0.002813570060636039,
+        0.9824707619973423,
+        0.865086483302007,
+        0.4479142951036857
+      ],
+      "reference_YOLO_mask_index": null
+    }
+  },
+  "render_records": [
+    {
+      "file": "blender_isolated_chair_front_left.png",
+      "active": "chair_front_left",
+      "side": false,
+      "seconds": 0.492
+    },
+    {
+      "file": "blender_isolated_chair_front_right.png",
+      "active": "chair_front_right",
+      "side": false,
+      "seconds": 0.514
+    },
+    {
+      "file": "blender_isolated_chair_back_left.png",
+      "active": "chair_back_left",
+      "side": false,
+      "seconds": 0.431
+    },
+    {
+      "file": "blender_isolated_dining_table.png",
+      "active": "dining_table",
+      "side": false,
+      "seconds": 0.538
+    },
+    {
+      "file": "blender_joint_3chairs_1table.png",
+      "active": null,
+      "side": false,
+      "seconds": 0.752
+    },
+    {
+      "file": "blender_joint_side_view.png",
+      "active": null,
+      "side": true,
+      "seconds": 0.487
+    }
+  ],
+  "packed_source": true,
+  "scene_claim": "3 chairs + 1 table, no fourth chair, physical relationships not validated",
+  "elapsed_s": 3.5
+}

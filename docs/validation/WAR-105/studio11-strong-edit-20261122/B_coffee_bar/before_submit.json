@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-22T14:54:58+0800",
+  "lease": "b8377dfa-e05a-486b-a8ab-5277df4f9686",
+  "clientId": "WAR105-Studio11-B_coffee_bar-b0251958228d4111beb7e304d2f6e77c",
+  "sourceSHA": "b440f6d74a4c19251bb2c24fa09feb7af89037bff44a15a26ee05599d081e6f2",
+  "workflowSHA": "2f05bba6ff7fe786017c565d2db0550f54d786b95d5a78802a1641c94332864a",
+  "promptSHA": "d93b0e677f31b71cf4ddf2b74c750b9ba543110ecb2a8ff95f4a3e2413cfeceb",
+  "intent": "ONE_POST"
+}

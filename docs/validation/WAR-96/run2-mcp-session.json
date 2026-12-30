@@ -1,0 +1,16 @@
+{
+  "task": "WAR-96",
+  "transport": "isolated MCP stdio existing Blender pool",
+  "changed_mcp_config": false,
+  "blender_executable_direct": false,
+  "stage": "TOOL_COMPLETED",
+  "errors": [],
+  "scene_preflight": {
+    "success": true,
+    "sample": "[TextContent(type='text', text=\"Scene 'Scene' | 1 camera, 1 light, 1 mesh | active Cube | selected Cube | mode OBJECT\\n\\nShowing 3 of 3 (name | type | location | size | hidden | children):\\nCube | mesh | at (0.0, 0.0, 0.0) | size 2.0x2.0x2.0\\nLight | light | at (4.08, 1.01, 5.9)\\nCamera | camera | at (7.36, -6.93, 4.96)\", annotations=None, meta=None)]"
+  },
+  "execute": {
+    "success": true,
+    "sample": "[TextContent(type='text', text='Code executed successfully: Info: Saved as \"scene.blend\"\\nWAR96_B1_RENDERED_REOPENED {\"files\": [\"main.png\", \"reverse.png\", \"top.png\", \"main-mask.png\", \"reverse-mask.png\", \"top-mask.png\"], \"mesh_unchanged\": true, \"blend_sha256\": \"4f1379486f678a5017a11ef0ca029f37ae6285f340a4830e14a575e626f72aa3\"}\\n', annotations=None, meta=None)]"
+  }
+}

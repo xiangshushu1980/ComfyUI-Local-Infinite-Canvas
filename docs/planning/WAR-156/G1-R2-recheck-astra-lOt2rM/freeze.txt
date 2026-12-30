@@ -1,0 +1,15 @@
+war-156/governance
+ae9a7cf18ea5273a3519ca623d083e39e1e9521e 84a7879d8dc13e3eb080ecf68f8901647d89a280
+initial status clean
+ae9a7cf WAR-156 G1-R2: align cross-file evidence, search eligibility and physical lines
+ README.md             |  6 ++--
+ pdocs.py              | 58 ++++++++++++++++++++++++------------
+ tests/test_outline.py | 29 ++++++++++++++++++
+ tests/test_pdocs.py   | 82 ++++++++++++++++++++++++++++++++++++++++++++++-----
+ 4 files changed, 145 insertions(+), 30 deletions(-)
+ae9a7cf18ea5273a3519ca623d083e39e1e9521e
+171112da69e8311bf78fc81ddad2a1d7361cc01e3d24226e72a23ec34f7f0d0e  pdocs.py
+a2acdb53b704dcaf08ca0925499f9340c01d88b29ecc9277dc56ff0090f0f3be  /tmp/war156-r2-independent-ArLolDni/r1/pdocs.py
+171112da69e8311bf78fc81ddad2a1d7361cc01e3d24226e72a23ec34f7f0d0e  /tmp/war156-r2-independent-ArLolDni/r2/pdocs.py
+90e12472341f5ddbbfbdf3eefd9a4016c0b69676c623a5f208bd11c78a74b0bf  /tmp/war156-r2-independent-ArLolDni/r1.tar
+79695056fd3fd0177010d81c729ce733bd92c6b1bf714f24294f448654e60296  /tmp/war156-r2-independent-ArLolDni/r2.tar

@@ -1,0 +1,3 @@
+$ /usr/bin/time -f "wall=%e exit=%x" python3 -B /home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2e-r2-sol-ndVo4r/r2-astra-qmd-probe.py /home/sean/projects/canvas-lab/docs/validation/WAR-154-i1-20261125-EBllqD/i2e-r2-sol-ndVo4r/r2-probes.json
+73 records; assertions passed
+wall=21.15 exit=0

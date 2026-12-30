@@ -1,0 +1,202 @@
+{
+  "status": "FOUND",
+  "generation": 1,
+  "scope": [
+    "docs"
+  ],
+  "limit": 5,
+  "page": 0,
+  "offset": 0,
+  "total": 19,
+  "candidate_limit": 100,
+  "candidate_results_truncated": false,
+  "has_more": true,
+  "next_offset": 4,
+  "source_offset": 0,
+  "results": [
+    {
+      "doc_id": "1ff5d55e894c152b",
+      "sha256": "1ff5d55e894c152b30f7594d698f0c387f2f539d2c6f5231bba6d4a9cc4e63b2",
+      "sources": [
+        {
+          "source_id": "ae5b16360ef3a33c96333dc6",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-20261117",
+          "path": "docs/agent/README.md",
+          "line": 9,
+          "line_approximate": true
+        },
+        {
+          "source_id": "7c8083fdba3e1fea0fd903d1",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-rc2-20261117",
+          "path": "docs/agent/README.md",
+          "line": 9,
+          "line_approximate": true
+        },
+        {
+          "source_id": "461c0aa18cf415d04043162a",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-v0-freeze-preflight-20261117",
+          "path": "docs/agent/README.md",
+          "line": 9,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 3,
+      "line": 9,
+      "line_approximate": true,
+      "snippet": "1: @@ -8,4 @@ (7 before, 1 after)\n2: - [project-memory-audit.md](../project-memory-audit.md) — 2026-11-01 的 Project Memory 和 Hindsight 接入历史核查\n3: - [knowledge-governance.md](../knowledge-governance.md) — 知识归属、证据优先级\n4: \n5: 读取建议：先打开目标文档，不必一次性加载本类全部文件。历史审查中的提交、环境和测试结论只对其记录的快照有效。",
+      "score": 0.87,
+      "ambiguous_path_version": true,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "8792044f34b48656",
+      "sha256": "8792044f34b486562cebd7dc272f3332da751fd1ced4c93c8932d74a1e6bb1b1",
+      "sources": [
+        {
+          "source_id": "8b0e9c7f9284aee3e136bb21",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/agent/README.md",
+          "line": 9,
+          "line_approximate": true
+        },
+        {
+          "source_id": "1aea36c17b34386af5a6db42",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/agent/README.md",
+          "line": 9,
+          "line_approximate": true
+        },
+        {
+          "source_id": "ddc079071e5ce78400fe0daa",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "path": "docs/agent/README.md",
+          "line": 9,
+          "line_approximate": true
+        },
+        {
+          "source_id": "f0673829e195143b947b84c9",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "path": "docs/agent/README.md",
+          "line": 9,
+          "line_approximate": true
+        },
+        {
+          "source_id": "b52c71a5d8c5c171860729fc",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "path": "docs/agent/README.md",
+          "line": 9,
+          "line_approximate": true
+        },
+        {
+          "source_id": "860e1c70b17a45f0b694618e",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "path": "docs/agent/README.md",
+          "line": 9,
+          "line_approximate": true
+        },
+        {
+          "source_id": "f64ac08bea8b175b75c6b355",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "path": "docs/agent/README.md",
+          "line": 9,
+          "line_approximate": true
+        },
+        {
+          "source_id": "12d00af01c8fc6a7cbb86030",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "path": "docs/agent/README.md",
+          "line": 9,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 8,
+      "line": 9,
+      "line_approximate": true,
+      "snippet": "1: @@ -8,4 @@ (7 before, 4 after)\n2: - [project-memory-audit.md](../project-memory-audit.md) — 2026-11-01 的 Project Memory 和 Hindsight 接入历史核查\n3: - [knowledge-governance.md](../knowledge-governance.md) — 知识归属、证据优先级\n4: - [machine-roles.md](machine-roles.md) — Eric 主项目与 Terry 实验环境的职责、证据位置及跨机器工作约定\n5: - ",
+      "score": 0.87,
+      "ambiguous_path_version": true,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "92f4e8d0086ba3f1",
+      "sha256": "92f4e8d0086ba3f116f5c506464ba2a61d93e15f6da86e100aba60e372b7e1ef",
+      "sources": [
+        {
+          "source_id": "0ff85eaf3ed2d03d1abd53b1",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/agent/README.md",
+          "line": 9,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 1,
+      "line": 9,
+      "line_approximate": true,
+      "snippet": "1: @@ -8,4 @@ (7 before, 5 after)\n2: - [project-memory-audit.md](../project-memory-audit.md) — 2026-11-01 的 Project Memory 和 Hindsight 接入历史核查\n3: - [knowledge-governance.md](../knowledge-governance.md) — 知识归属、证据优先级\n4: - [machine-roles.md](machine-roles.md) — Eric 主项目与 Terry 实验环境的职责、证据位置及跨机器工作约定\n5: - ",
+      "score": 0.87,
+      "ambiguous_path_version": true,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "93d064b026a789b1",
+      "sha256": "93d064b026a789b1cbc66eb1fd3305f2226e26f3a6201980a07059bb3f4dfc0f",
+      "sources": [
+        {
+          "source_id": "c5c7d791f568af12cdfdbe90",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/knowledge-governance.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "1ccc92c533c0dea1c71800df",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/knowledge-governance.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "4636f6b5e0f4ee96460c2f61",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-20261117",
+          "path": "docs/knowledge-governance.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "8ddb8cc58510605771764156",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-stage-b-rc2-20261117",
+          "path": "docs/knowledge-governance.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "6cb50981834ce715be1db74b",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-35-v0-freeze-preflight-20261117",
+          "path": "docs/knowledge-governance.md",
+          "line": 1,
+          "line_approximate": true
+        },
+        {
+          "source_id": "e688db806869dc6dd6268526",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "path": "docs/knowledge-governance.md",
+          "line": 1,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 11,
+      "line": 1,
+      "line_approximate": true,
+      "snippet": "1: @@ -1,3 @@ (0 before, 8 after)\n2: # Canvas Lab Rebuild — 项目知识归属\n3: \n4: 本项目按需使用用户级 `project-docs` 维护本地文档与证据；Hindsight coding-agent 的记忆操作遵循当前环境的插件说明，不在项目内复制通用操作规则。",
+      "score": 0.86,
+      "ambiguous_path_version": true,
+      "sources_omitted": 5,
+      "source_next_offset": 6
+    }
+  ],
+  "output_truncated": true,
+  "returned": 4
+}

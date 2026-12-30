@@ -1,0 +1,9 @@
+Gateway initial both failed import express; isolated offline remedy for each base/candidate:
+git archive full reviewed SHA comfyui-gateway | tar -xf - -C <private gateway-fixture>
+cp -a --reflink=auto existing C2 worktree/comfyui-gateway/node_modules <private gateway-fixture>/comfyui-gateway/node_modules
+Checked express/multer versions and require.resolve points inside private archive. Run from gateway-fixture using env -i PATH HOME TMPDIR XDG_* NODE_ENV=test LANG=C.UTF-8 timeout 120:
+node --test --test-concurrency=2 comfyui-gateway/test/{hive-execution-gate,hive-recovery,hive-service-provider,gpu-admission,standalone-hive}.test.js
+Additional server baseline test from each fixed SHA worktree in same isolated env:
+node --import tsx --test packages/server/src/models/h3-multimodal.test.ts
+Original C2 raw evidence unavailable; commands reconstructed by test families; Director standard package suite wider than original 52. Fresh fixed-SHA C2 comparison, not historical named list verification.
+Astra: codex exec --skip-git-repo-check --ephemeral -s read-only -m gpt-6.3-astra -c 'model_reasoning_effort="medium"' --json -C <private reviewer-cwd> -o astra-review.md - < astra-input.txt

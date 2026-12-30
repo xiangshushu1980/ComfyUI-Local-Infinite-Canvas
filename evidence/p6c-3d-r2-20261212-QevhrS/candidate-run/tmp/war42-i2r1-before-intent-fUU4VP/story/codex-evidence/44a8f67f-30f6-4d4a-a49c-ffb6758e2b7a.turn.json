@@ -1,0 +1,12 @@
+{
+  "attempt": {
+    "projectId": "review-before-intent",
+    "attemptId": "44a8f67f-30f6-4d4a-a49c-ffb6758e2b7a",
+    "executor": "codex-compiler",
+    "requestId": "9fc08110-5128-4e7f-af88-02d9a495ca7c",
+    "requestSha": "5cf1c74fd7f9f9a3a7fea31d9c300cbe148b0c64240c70f7ca47c671a8b06602"
+  },
+  "threadId": "test-thread-before-intent",
+  "turnId": "test-turn-before-intent",
+  "at": 1797076467239
+}

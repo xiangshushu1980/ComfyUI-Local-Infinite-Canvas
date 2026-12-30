@@ -1,0 +1,14 @@
+{
+  "experimentNo": 12,
+  "stage": "moved",
+  "startedAtUtc": "2026-11-19T14:05:41.608919+00:00",
+  "nodeIds": [
+    "war96-012-moved-main",
+    "war96-012-moved-top",
+    "war96-012-moved-reverse",
+    "war96-012-moved-detail"
+  ],
+  "oldNodeCount": 139,
+  "oldEdgeCount": 64,
+  "opsCount": 6
+}

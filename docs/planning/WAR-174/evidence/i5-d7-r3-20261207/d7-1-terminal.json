@@ -1,0 +1,5380 @@
+{
+  "n": null,
+  "snapshot": {
+    "projectId": "war174-i5-d7-story",
+    "canvasId": "war174-i5-d7",
+    "sceneId": "scope",
+    "sceneShortId": "SC01",
+    "revision": null,
+    "batches": [],
+    "blockingBundles": [],
+    "profile": "fixture",
+    "observation": {
+      "epoch": "40a636fb-1a79-4bdb-88e8-a45ce7374108",
+      "sequence": 15
+    },
+    "initialized": true,
+    "fault": null,
+    "instances": [
+      {
+        "id": "instance-4068666a15642420cd4d1f4753edc43b",
+        "role": "frame",
+        "executor": "cpu-frame",
+        "slot": "cpu-local",
+        "sessionId": null,
+        "sessionState": "none",
+        "waitingAttemptId": null,
+        "slotAttemptId": null
+      },
+      {
+        "id": "instance-08b524aa0ed581430dcff3fa80b71a29",
+        "role": "compiler",
+        "executor": "cpu-compiler",
+        "slot": "cpu-local",
+        "sessionId": null,
+        "sessionState": "none",
+        "waitingAttemptId": null,
+        "slotAttemptId": null
+      },
+      {
+        "id": "instance-3b74024a88a5bf8546a6924ef56829a9",
+        "role": "h3",
+        "executor": "h3-disabled",
+        "slot": null,
+        "sessionId": null,
+        "sessionState": "none",
+        "waitingAttemptId": null,
+        "slotAttemptId": null
+      }
+    ],
+    "recovery": [],
+    "objects": [
+      {
+        "id": "scope",
+        "kind": "scene",
+        "parentId": null,
+        "versionId": null,
+        "available": false,
+        "shortId": "SC01",
+        "shotId": null
+      },
+      {
+        "id": "segment-main",
+        "kind": "segment",
+        "parentId": "scope",
+        "versionId": null,
+        "available": false,
+        "shortId": "SEG01",
+        "shotId": null
+      },
+      {
+        "id": "take-main",
+        "kind": "take",
+        "parentId": "segment-main",
+        "versionId": null,
+        "available": false,
+        "shotId": null
+      }
+    ],
+    "relations": {
+      "inputs": [],
+      "dependencies": [
+        {
+          "taskId": "1d245295-6daa-408d-a7fe-d9519af9a4b3",
+          "dependencyId": "52c9a312-816e-4319-b858-0085bdc70afe"
+        },
+        {
+          "taskId": "312f8cf4-6cee-43a3-87a4-d30cdc8dd1b8",
+          "dependencyId": "1d245295-6daa-408d-a7fe-d9519af9a4b3"
+        },
+        {
+          "taskId": "52c9a312-816e-4319-b858-0085bdc70afe",
+          "dependencyId": "d39ca102-f0b7-4ab0-aea8-453d7fe4f507"
+        }
+      ]
+    },
+    "processes": [
+      {
+        "id": "0e730aad-36b7-4dff-8edb-25805012f431",
+        "commandId": "d7-release-1",
+        "paused": false,
+        "workflowApproved": true
+      }
+    ],
+    "tasks": [
+      {
+        "stageBudget": {
+          "maxAttempts": 2,
+          "usedAttempts": 1,
+          "remainingAttempts": 1,
+          "maxStepsPerAttempt": 24
+        },
+        "id": "d39ca102-f0b7-4ab0-aea8-453d7fe4f507",
+        "shortId": "T01",
+        "processId": "0e730aad-36b7-4dff-8edb-25805012f431",
+        "key": "T0",
+        "role": "script",
+        "instanceId": "instance-645356db4ab88f3328d6c3b193b020cd",
+        "targetId": "scope",
+        "status": "succeeded",
+        "reason": "",
+        "policy": "local",
+        "resultKind": "receipt",
+        "executor": "native-professional-text",
+        "expectedParent": null
+      },
+      {
+        "stageBudget": {
+          "maxAttempts": 2,
+          "usedAttempts": 1,
+          "remainingAttempts": 1,
+          "maxStepsPerAttempt": 24
+        },
+        "id": "52c9a312-816e-4319-b858-0085bdc70afe",
+        "shortId": "T02",
+        "processId": "0e730aad-36b7-4dff-8edb-25805012f431",
+        "key": "T1-1",
+        "role": "script",
+        "instanceId": "instance-645356db4ab88f3328d6c3b193b020cd",
+        "targetId": "scope",
+        "status": "succeeded",
+        "reason": "",
+        "policy": "local",
+        "resultKind": "receipt",
+        "executor": "native-professional-text",
+        "expectedParent": null
+      },
+      {
+        "stageBudget": {
+          "maxAttempts": 2,
+          "usedAttempts": 2,
+          "remainingAttempts": 0,
+          "maxStepsPerAttempt": 24
+        },
+        "id": "1d245295-6daa-408d-a7fe-d9519af9a4b3",
+        "shortId": "T03",
+        "processId": "0e730aad-36b7-4dff-8edb-25805012f431",
+        "key": "T2",
+        "role": "script",
+        "instanceId": "instance-645356db4ab88f3328d6c3b193b020cd",
+        "targetId": "scope",
+        "status": "failed",
+        "reason": "native_stage_failed:STAGE_DELIVERY_MISSING",
+        "policy": "local",
+        "resultKind": "receipt",
+        "executor": "native-professional-text",
+        "expectedParent": null
+      },
+      {
+        "stageBudget": {
+          "maxAttempts": 2,
+          "usedAttempts": 0,
+          "remainingAttempts": 2,
+          "maxStepsPerAttempt": 24
+        },
+        "id": "312f8cf4-6cee-43a3-87a4-d30cdc8dd1b8",
+        "shortId": "T04",
+        "processId": "0e730aad-36b7-4dff-8edb-25805012f431",
+        "key": "T4",
+        "role": "script",
+        "instanceId": "instance-645356db4ab88f3328d6c3b193b020cd",
+        "targetId": "scope",
+        "status": "waiting",
+        "reason": "dependency",
+        "policy": "local",
+        "resultKind": "receipt",
+        "executor": "native-professional-text",
+        "expectedParent": null
+      }
+    ],
+    "attempts": [
+      {
+        "id": "fdabf40e-3625-40cd-809d-ae4e5456d6da",
+        "shortId": "T03.A1",
+        "taskId": "1d245295-6daa-408d-a7fe-d9519af9a4b3",
+        "ordinal": 1,
+        "executor": "native-professional-text",
+        "state": "failed",
+        "requestSha": "c94a90dea7204f1b5c0a8bc52e9320e9538efbe4f135420366c991cb5e57c842",
+        "externalId": "fdabf40e-3625-40cd-809d-ae4e5456d6da",
+        "disputed": false,
+        "storedApplicable": false,
+        "currentApplicable": null,
+        "artifactAvailable": null,
+        "applicable": false,
+        "cancelRequested": false,
+        "resultSha": null,
+        "receiptRecorded": true,
+        "manifestValid": true,
+        "frozenInputs": [],
+        "frozenDependencies": [
+          {
+            "taskId": "52c9a312-816e-4319-b858-0085bdc70afe",
+            "attemptId": "4b6ebc54-efb6-44d9-895d-f6974171ffae",
+            "shortId": "T02.A1",
+            "sha256": "880c36ee2930d84cd2c734d976ccb68fb60ecd060165aa2de7229d4eca05bf22",
+            "bytes": 22086
+          }
+        ]
+      },
+      {
+        "id": "3b9d8988-6834-4a38-8850-e12d1b8c9b2d",
+        "shortId": "T03.A2",
+        "taskId": "1d245295-6daa-408d-a7fe-d9519af9a4b3",
+        "ordinal": 2,
+        "executor": "native-professional-text",
+        "state": "failed",
+        "requestSha": "11eb47f76700bff4788515417341bf5e6ffe4a469bb4618466f503785b2cf086",
+        "externalId": "3b9d8988-6834-4a38-8850-e12d1b8c9b2d",
+        "disputed": false,
+        "storedApplicable": false,
+        "currentApplicable": null,
+        "artifactAvailable": null,
+        "applicable": false,
+        "cancelRequested": false,
+        "resultSha": null,
+        "receiptRecorded": true,
+        "manifestValid": true,
+        "frozenInputs": [],
+        "frozenDependencies": [
+          {
+            "taskId": "52c9a312-816e-4319-b858-0085bdc70afe",
+            "attemptId": "4b6ebc54-efb6-44d9-895d-f6974171ffae",
+            "shortId": "T02.A1",
+            "sha256": "880c36ee2930d84cd2c734d976ccb68fb60ecd060165aa2de7229d4eca05bf22",
+            "bytes": 22086
+          }
+        ]
+      },
+      {
+        "id": "4b6ebc54-efb6-44d9-895d-f6974171ffae",
+        "shortId": "T02.A1",
+        "taskId": "52c9a312-816e-4319-b858-0085bdc70afe",
+        "ordinal": 1,
+        "executor": "native-professional-text",
+        "state": "success",
+        "requestSha": "c6460e10593aa1780bcd51733699bb4c96300aad8dbfa65b7ffdc5368b38cda3",
+        "externalId": "4b6ebc54-efb6-44d9-895d-f6974171ffae",
+        "disputed": false,
+        "storedApplicable": true,
+        "currentApplicable": null,
+        "artifactAvailable": null,
+        "applicable": false,
+        "cancelRequested": false,
+        "resultSha": "880c36ee2930d84cd2c734d976ccb68fb60ecd060165aa2de7229d4eca05bf22",
+        "receiptRecorded": true,
+        "manifestValid": true,
+        "frozenInputs": [],
+        "frozenDependencies": [
+          {
+            "taskId": "d39ca102-f0b7-4ab0-aea8-453d7fe4f507",
+            "attemptId": "1457641c-e369-46d6-a88d-e74894bd6b52",
+            "shortId": "T01.A1",
+            "sha256": "b8601b963ba0dad5550664ce06e570734164b953d378b828d7d4c5c04a8f5a5b",
+            "bytes": 3746
+          }
+        ]
+      },
+      {
+        "id": "1457641c-e369-46d6-a88d-e74894bd6b52",
+        "shortId": "T01.A1",
+        "taskId": "d39ca102-f0b7-4ab0-aea8-453d7fe4f507",
+        "ordinal": 1,
+        "executor": "native-professional-text",
+        "state": "success",
+        "requestSha": "8d536f2358a8094f5355b70c8d991e8c103d5047dea03762c58073a58821e325",
+        "externalId": "1457641c-e369-46d6-a88d-e74894bd6b52",
+        "disputed": false,
+        "storedApplicable": true,
+        "currentApplicable": null,
+        "artifactAvailable": null,
+        "applicable": false,
+        "cancelRequested": false,
+        "resultSha": "b8601b963ba0dad5550664ce06e570734164b953d378b828d7d4c5c04a8f5a5b",
+        "receiptRecorded": true,
+        "manifestValid": true,
+        "frozenInputs": [],
+        "frozenDependencies": []
+      }
+    ],
+    "publications": [],
+    "takes": [],
+    "artifacts": []
+  },
+  "run": {
+    "projectId": "war174-i5-d7",
+    "threadId": "c691589c-04df-4461-86d4-b408788ed08e",
+    "runId": "3b9d8988-6834-4a38-8850-e12d1b8c9b2d",
+    "groupId": "canvas-lab-siwc-preview-group",
+    "model": "gpt-6-luna",
+    "expectedRunId": "fdabf40e-3625-40cd-809d-ae4e5456d6da",
+    "role": "script",
+    "taskId": "1d245295-6daa-408d-a7fe-d9519af9a4b3",
+    "stageName": "T2",
+    "stageBinding": {
+      "planSha": "41ae45fa1d22d819e79f3fdcb5052ae757a6bc3a8f89362c5ad0301f731a2448",
+      "taskKey": "T2",
+      "requestSha": "11eb47f76700bff4788515417341bf5e6ffe4a469bb4618466f503785b2cf086",
+      "attemptOrdinal": 2
+    },
+    "deliveryTaskId": "1d245295-6daa-408d-a7fe-d9519af9a4b3",
+    "skillSha": "f3f1c5552886360763a456ca8a042445f89baa295f39ceb48fd19649df8645e8",
+    "fingerprint": "eff7ca623604226d6e44a4c7cd9091458f4c45045425adcbdb202c04600dbcfa",
+    "reusedInputs": [],
+    "status": "failed",
+    "activity": "执行失败，请查看原因",
+    "startedAt": 1796577983586,
+    "baseConfigHash": "2ef0ecd3d053071840721fd519bfcc405e109234e882edcf7b28a028f12a0652",
+    "stageBudget": {
+      "maxSteps": 24,
+      "started": 11,
+      "completed": 11,
+      "batches": 5,
+      "knownInputTokens": 100302,
+      "knownOutputTokens": 1549,
+      "unknownUsageSteps": 0
+    },
+    "stageDraft": {
+      "candidate": {
+        "overall": {
+          "story": "江澄在玻璃房听到广播转述江宁的消息，随后接到带有条件式警告的电话；文本并未证实转述内容及警告条件已在客观层面兑现。",
+          "theme": "封闭环境中的信息传递与可信度；当前单章范围不足以确立更广泛主题。",
+          "arc": "本章从玻璃房中的消息接收推进到电话警告，信息压力增加，但未形成已证实的条件兑现或完整解决。",
+          "structure": "单章内由广播所述消息转向来电警告，叙述依次呈现两个场景；目前仅覆盖C1，不能据此概括跨章结构。",
+          "reveal": "广播引入关于江宁的转述，电话新增条件式警告；人物接触信息不等于转述属实、他人知情或条件已触发。"
+        },
+        "chapters": [
+          {
+            "ref": "NewC1.Ch",
+            "title": "玻璃房",
+            "scenes": [
+              "NewC1.Sc1",
+              "NewC1.Sc2"
+            ]
+          }
+        ],
+        "scenes": [
+          {
+            "ref": "NewC1.Sc1",
+            "chapter": "NewC1.Ch",
+            "title": "怀表与车票交给江澄",
+            "location": "江宁与江澄所在处，具体地点未明",
+            "storyTime": "十一月最后一个星期五下午四点；江宁转述前一晚发生的事",
+            "narrativeMode": "present",
+            "evidence": [
+              {
+                "quote": "十一月的最后一个星期五，下午四点，修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。表盖里面夹着一张没有日期的车票。他说：“昨晚有人把它塞进门缝，那人穿蓝色雨衣。”江澄没看见那个人，只看见票根上有半枚红印。",
+                "start": 8,
+                "end": 111
+              }
+            ],
+            "details": {
+              "mentions": [
+                {
+                  "key": "jiangning",
+                  "evidence": [
+                    {
+                      "quote": "修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄",
+                      "start": 25,
+                      "end": 49
+                    }
+                  ],
+                  "surface": "江宁",
+                  "category": "person",
+                  "role": "修表匠、江澄的哥哥"
+                },
+                {
+                  "key": "jiangcheng",
+                  "evidence": [
+                    {
+                      "quote": "交给妹妹江澄",
+                      "start": 43,
+                      "end": 49
+                    }
+                  ],
+                  "surface": "江澄",
+                  "category": "person",
+                  "role": "江宁的妹妹"
+                },
+                {
+                  "key": "watch",
+                  "evidence": [
+                    {
+                      "quote": "江宁把一只停在三点十七分的怀表交给妹妹江澄",
+                      "start": 28,
+                      "end": 49
+                    }
+                  ],
+                  "surface": "怀表",
+                  "category": "object",
+                  "role": "江宁交给江澄的表；表盖内夹车票"
+                },
+                {
+                  "key": "ticket",
+                  "evidence": [
+                    {
+                      "quote": "表盖里面夹着一张没有日期的车票",
+                      "start": 50,
+                      "end": 65
+                    }
+                  ],
+                  "surface": "车票",
+                  "category": "object",
+                  "role": "夹在怀表表盖内，无日期"
+                },
+                {
+                  "key": "person",
+                  "evidence": [
+                    {
+                      "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣",
+                      "start": 70,
+                      "end": 88
+                    }
+                  ],
+                  "surface": "有人／那人",
+                  "category": "person",
+                  "role": "江宁转述的塞票者，身份未明"
+                },
+                {
+                  "key": "redmark",
+                  "evidence": [
+                    {
+                      "quote": "江澄没看见那个人，只看见票根上有半枚红印",
+                      "start": 90,
+                      "end": 110
+                    }
+                  ],
+                  "surface": "半枚红印",
+                  "category": "object",
+                  "role": "江澄所见票根上的印记"
+                }
+              ],
+              "perspectives": [
+                {
+                  "key": "jcView",
+                  "evidence": [
+                    {
+                      "quote": "江澄没看见那个人，只看见票根上有半枚红印",
+                      "start": 90,
+                      "end": 110
+                    }
+                  ],
+                  "focalizer": {
+                    "object": "NewC1.Sc1",
+                    "key": "jiangcheng"
+                  },
+                  "access": "江澄未看见塞票者，只看见票根上的半枚红印。"
+                }
+              ]
+            }
+          },
+          {
+            "ref": "NewC1.Sc2",
+            "chapter": "NewC1.Ch",
+            "title": "车站来电与玻璃房",
+            "location": "旧车站及站台尽头的玻璃房",
+            "storyTime": "傍晚；含七年前冬天的回忆",
+            "narrativeMode": "present",
+            "evidence": [
+              {
+                "quote": "傍晚，车站广播通知末班车取消。江澄把表收进口袋，正准备离开时，电话响了。陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。江澄望向站台尽头，玻璃房里黑着。",
+                "start": 161,
+                "end": 244
+              },
+              {
+                "quote": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。她记得指针也是三点十七分，却不能确定眼前的是同一只。",
+                "start": 112,
+                "end": 160
+              }
+            ],
+            "details": {
+              "mentions": [
+                {
+                  "key": "jiangcheng",
+                  "evidence": [
+                    {
+                      "quote": "江澄把表收进口袋",
+                      "start": 176,
+                      "end": 184
+                    }
+                  ],
+                  "surface": "江澄",
+                  "category": "person",
+                  "role": "收表者及电话接听者"
+                },
+                {
+                  "key": "watch",
+                  "evidence": [
+                    {
+                      "quote": "江澄把表收进口袋",
+                      "start": 176,
+                      "end": 184
+                    }
+                  ],
+                  "surface": "表",
+                  "category": "object",
+                  "role": "语境中当前收到的怀表"
+                },
+                {
+                  "key": "oldwatch",
+                  "evidence": [
+                    {
+                      "quote": "见过父亲的怀表",
+                      "start": 126,
+                      "end": 133
+                    }
+                  ],
+                  "surface": "父亲的怀表",
+                  "category": "object",
+                  "role": "七年前所见；与当前怀表是否同一未定"
+                },
+                {
+                  "key": "broadcast",
+                  "evidence": [
+                    {
+                      "quote": "车站广播通知末班车取消",
+                      "start": 164,
+                      "end": 175
+                    }
+                  ],
+                  "surface": "车站广播",
+                  "category": "other",
+                  "role": "宣布末班车取消"
+                },
+                {
+                  "key": "woman",
+                  "evidence": [
+                    {
+                      "quote": "陌生女人说",
+                      "start": 197,
+                      "end": 202
+                    }
+                  ],
+                  "surface": "陌生女人",
+                  "category": "person",
+                  "role": "电话说话者，身份未明"
+                },
+                {
+                  "key": "stationmaster",
+                  "evidence": [
+                    {
+                      "quote": "别把表交给站长",
+                      "start": 212,
+                      "end": 219
+                    }
+                  ],
+                  "surface": "站长",
+                  "category": "person",
+                  "role": "电话指令提及对象"
+                },
+                {
+                  "key": "glasshouse",
+                  "evidence": [
+                    {
+                      "quote": "玻璃房里黑着",
+                      "start": 237,
+                      "end": 243
+                    }
+                  ],
+                  "surface": "玻璃房",
+                  "category": "place",
+                  "role": "站台尽头的房间"
+                }
+              ],
+              "perspectives": [
+                {
+                  "key": "jcview",
+                  "evidence": [
+                    {
+                      "quote": "江澄望向站台尽头，玻璃房里黑着",
+                      "start": 228,
+                      "end": 243
+                    }
+                  ],
+                  "focalizer": {
+                    "object": "NewC1.Sc2",
+                    "key": "jiangcheng"
+                  },
+                  "access": "江澄望见玻璃房当时黑着；她记得七年前所见怀表读数，但不能确认同一性。"
+                }
+              ]
+            }
+          }
+        ],
+        "events": [
+          {
+            "ref": "NewC1.E1",
+            "kind": "fact",
+            "text": "江宁在十一月最后一个星期五下午四点将停在三点十七分的怀表交给江澄，表内夹有无日期车票。",
+            "evidence": [
+              {
+                "quote": "十一月的最后一个星期五，下午四点，修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。表盖里面夹着一张没有日期的车票。",
+                "start": 8,
+                "end": 66
+              }
+            ],
+            "scene": "NewC1.Sc1",
+            "causes": [],
+            "details": {
+              "eventKind": "action",
+              "status": "occurred",
+              "participants": [
+                {
+                  "mention": {
+                    "object": "NewC1.Sc1",
+                    "key": "jiangning"
+                  },
+                  "role": "交付者"
+                },
+                {
+                  "mention": {
+                    "object": "NewC1.Sc1",
+                    "key": "jiangcheng"
+                  },
+                  "role": "接收者"
+                },
+                {
+                  "mention": {
+                    "object": "NewC1.Sc1",
+                    "key": "watch"
+                  },
+                  "role": "交付物"
+                }
+              ],
+              "claims": [],
+              "storyTimes": [
+                {
+                  "key": "t1",
+                  "evidence": [
+                    {
+                      "quote": "十一月的最后一个星期五，下午四点",
+                      "start": 8,
+                      "end": 24
+                    }
+                  ],
+                  "expression": "十一月最后一个星期五下午四点",
+                  "status": "known"
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "ref": "NewC1.E2",
+            "kind": "fact",
+            "text": "江宁向江澄转述昨晚有人将表塞进门缝，并说那人穿蓝色雨衣；该塞表者及其描述没有独立核实。",
+            "evidence": [
+              {
+                "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣",
+                "start": 70,
+                "end": 88
+              }
+            ],
+            "scene": "NewC1.Sc1",
+            "causes": [],
+            "details": {
+              "eventKind": "speech",
+              "status": "occurred",
+              "participants": [
+                {
+                  "mention": {
+                    "object": "NewC1.Sc1",
+                    "key": "jiangning"
+                  },
+                  "role": "转述者"
+                },
+                {
+                  "mention": {
+                    "object": "NewC1.Sc1",
+                    "key": "jiangcheng"
+                  },
+                  "role": "听者"
+                }
+              ],
+              "claims": [
+                {
+                  "key": "claim1",
+                  "evidence": [
+                    {
+                      "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣",
+                      "start": 70,
+                      "end": 88
+                    }
+                  ],
+                  "proposition": "昨晚有人把表塞进门缝，且此人穿蓝色雨衣",
+                  "attribution": "江宁",
+                  "mode": "report",
+                  "polarity": "affirm",
+                  "truthStatus": "asserted",
+                  "contentTime": "昨晚"
+                }
+              ],
+              "storyTimes": [],
+              "links": []
+            }
+          },
+          {
+            "ref": "NewC1.E3",
+            "kind": "fact",
+            "text": "江澄没有看见塞票者，只看见车票票根上的半枚红印。",
+            "evidence": [
+              {
+                "quote": "江澄没看见那个人，只看见票根上有半枚红印",
+                "start": 90,
+                "end": 110
+              }
+            ],
+            "scene": "NewC1.Sc1",
+            "causes": [],
+            "details": {
+              "eventKind": "perception",
+              "status": "occurred",
+              "participants": [
+                {
+                  "mention": {
+                    "object": "NewC1.Sc1",
+                    "key": "jiangcheng"
+                  },
+                  "role": "感知者"
+                },
+                {
+                  "mention": {
+                    "object": "NewC1.Sc1",
+                    "key": "redmark"
+                  },
+                  "role": "所见印记"
+                }
+              ],
+              "claims": [
+                {
+                  "key": "claim1",
+                  "evidence": [
+                    {
+                      "quote": "江澄没看见那个人",
+                      "start": 90,
+                      "end": 98
+                    }
+                  ],
+                  "proposition": "江澄看见塞票者",
+                  "attribution": "叙述",
+                  "mode": "observation",
+                  "polarity": "neg",
+                  "truthStatus": "text-supported"
+                }
+              ],
+              "storyTimes": [],
+              "links": []
+            }
+          },
+          {
+            "ref": "NewC1.E4",
+            "kind": "fact",
+            "text": "江澄回忆七年前冬天在旧车站见过父亲的怀表，记得指针也是三点十七分，但不能确定与眼前的表为同一只。",
+            "evidence": [
+              {
+                "quote": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。她记得指针也是三点十七分，却不能确定眼前的是同一只。",
+                "start": 112,
+                "end": 160
+              }
+            ],
+            "scene": "NewC1.Sc2",
+            "causes": [],
+            "details": {
+              "eventKind": "perception",
+              "status": "occurred",
+              "participants": [
+                {
+                  "mention": {
+                    "object": "NewC1.Sc2",
+                    "key": "jiangcheng"
+                  },
+                  "role": "回忆者"
+                },
+                {
+                  "mention": {
+                    "object": "NewC1.Sc2",
+                    "key": "oldwatch"
+                  },
+                  "role": "回忆中所见"
+                }
+              ],
+              "claims": [
+                {
+                  "key": "claim1",
+                  "evidence": [
+                    {
+                      "quote": "却不能确定眼前的是同一只",
+                      "start": 147,
+                      "end": 159
+                    }
+                  ],
+                  "proposition": "父亲的怀表与眼前的怀表是同一只",
+                  "attribution": "江澄",
+                  "mode": "unknown",
+                  "polarity": "unknown",
+                  "truthStatus": "unresolved"
+                }
+              ],
+              "storyTimes": [
+                {
+                  "key": "t1",
+                  "evidence": [
+                    {
+                      "quote": "七年前的冬天",
+                      "start": 112,
+                      "end": 118
+                    }
+                  ],
+                  "expression": "七年前的冬天",
+                  "status": "relative"
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "ref": "NewC1.E5",
+            "kind": "fact",
+            "text": "车站广播通知末班车取消。",
+            "evidence": [
+              {
+                "quote": "车站广播通知末班车取消",
+                "start": 164,
+                "end": 175
+              }
+            ],
+            "scene": "NewC1.Sc2",
+            "causes": [],
+            "details": {
+              "eventKind": "speech",
+              "status": "occurred",
+              "participants": [
+                {
+                  "mention": {
+                    "object": "NewC1.Sc2",
+                    "key": "broadcast"
+                  },
+                  "role": "通知来源"
+                }
+              ],
+              "claims": [
+                {
+                  "key": "claim1",
+                  "evidence": [
+                    {
+                      "quote": "末班车取消",
+                      "start": 170,
+                      "end": 175
+                    }
+                  ],
+                  "proposition": "末班车取消",
+                  "attribution": "车站广播",
+                  "mode": "assertion",
+                  "polarity": "affirm",
+                  "truthStatus": "asserted"
+                }
+              ],
+              "storyTimes": [
+                {
+                  "key": "t1",
+                  "evidence": [
+                    {
+                      "quote": "傍晚",
+                      "start": 161,
+                      "end": 163
+                    }
+                  ],
+                  "expression": "傍晚",
+                  "status": "known"
+                }
+              ],
+              "links": []
+            }
+          },
+          {
+            "ref": "NewC1.E6",
+            "kind": "fact",
+            "text": "江澄将表收进口袋，电话响起；电话中的陌生女人要求若玻璃房亮灯就不要把表交给站长，并未留下姓名。",
+            "evidence": [
+              {
+                "quote": "江澄把表收进口袋，正准备离开时，电话响了。陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。",
+                "start": 176,
+                "end": 228
+              }
+            ],
+            "scene": "NewC1.Sc2",
+            "causes": [],
+            "details": {
+              "eventKind": "speech",
+              "status": "occurred",
+              "participants": [
+                {
+                  "mention": {
+                    "object": "NewC1.Sc2",
+                    "key": "jiangcheng"
+                  },
+                  "role": "接听者及收表者"
+                },
+                {
+                  "mention": {
+                    "object": "NewC1.Sc2",
+                    "key": "woman"
+                  },
+                  "role": "说话者"
+                }
+              ],
+              "claims": [
+                {
+                  "key": "claim1",
+                  "evidence": [
+                    {
+                      "quote": "如果玻璃房亮灯，别把表交给站长",
+                      "start": 204,
+                      "end": 219
+                    }
+                  ],
+                  "proposition": "若玻璃房亮灯，江澄不要把表交给站长",
+                  "attribution": "陌生女人",
+                  "mode": "condition",
+                  "polarity": "affirm",
+                  "truthStatus": "asserted"
+                }
+              ],
+              "storyTimes": [],
+              "links": []
+            }
+          },
+          {
+            "ref": "NewC1.E7",
+            "kind": "fact",
+            "text": "江澄望向站台尽头，看到玻璃房当时黑着。",
+            "evidence": [
+              {
+                "quote": "江澄望向站台尽头，玻璃房里黑着",
+                "start": 228,
+                "end": 243
+              }
+            ],
+            "scene": "NewC1.Sc2",
+            "causes": [],
+            "details": {
+              "eventKind": "perception",
+              "status": "occurred",
+              "participants": [
+                {
+                  "mention": {
+                    "object": "NewC1.Sc2",
+                    "key": "jiangcheng"
+                  },
+                  "role": "观察者"
+                },
+                {
+                  "mention": {
+                    "object": "NewC1.Sc2",
+                    "key": "glasshouse"
+                  },
+                  "role": "被观察地点"
+                }
+              ],
+              "claims": [],
+              "storyTimes": [
+                {
+                  "key": "t1",
+                  "evidence": [
+                    {
+                      "quote": "傍晚",
+                      "start": 161,
+                      "end": 163
+                    }
+                  ],
+                  "expression": "傍晚",
+                  "status": "known"
+                }
+              ],
+              "links": []
+            }
+          }
+        ],
+        "reveal": [
+          {
+            "ref": "NewC1.R1",
+            "kind": "fact",
+            "text": "读者获知江宁称昨晚有穿蓝色雨衣的人把表塞进门缝；此为人物转述，未获独立证实。",
+            "evidence": [
+              {
+                "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣",
+                "start": 70,
+                "end": 88
+              }
+            ],
+            "scene": "NewC1.Sc1",
+            "details": {
+              "information": [
+                {
+                  "object": "NewC1.E2",
+                  "key": "claim1"
+                }
+              ],
+              "origin": {
+                "object": "NewC1.E2"
+              },
+              "recipients": [],
+              "mode": "new"
+            }
+          },
+          {
+            "ref": "NewC1.R2",
+            "kind": "fact",
+            "text": "读者获知江澄七年前见过父亲的怀表且记得相同读数，同时明确表的同一性未定。",
+            "evidence": [
+              {
+                "quote": "她记得指针也是三点十七分，却不能确定眼前的是同一只",
+                "start": 134,
+                "end": 159
+              }
+            ],
+            "scene": "NewC1.Sc2",
+            "details": {
+              "information": [
+                {
+                  "object": "NewC1.E4",
+                  "key": "claim1"
+                }
+              ],
+              "origin": {
+                "object": "NewC1.E4"
+              },
+              "recipients": [],
+              "mode": "new"
+            }
+          },
+          {
+            "ref": "NewC1.R3",
+            "kind": "fact",
+            "text": "读者获知陌生来电者提出以玻璃房亮灯为条件的警告；身份未明，条件是否成立未定。",
+            "evidence": [
+              {
+                "quote": "如果玻璃房亮灯，别把表交给站长",
+                "start": 204,
+                "end": 219
+              }
+            ],
+            "scene": "NewC1.Sc2",
+            "details": {
+              "information": [
+                {
+                  "object": "NewC1.E6",
+                  "key": "claim1"
+                }
+              ],
+              "origin": {
+                "object": "NewC1.E6"
+              },
+              "recipients": [
+                {
+                  "object": "NewC1.Sc2",
+                  "key": "jiangcheng"
+                }
+              ],
+              "mode": "new"
+            }
+          }
+        ],
+        "gaps": [
+          {
+            "ref": "NewC1.G1",
+            "kind": "unknown",
+            "text": "江宁转述的塞表者身份及其陈述是否属实，本文段未确认；江澄明确未见其人。",
+            "evidence": [
+              {
+                "quote": "江澄没看见那个人",
+                "start": 90,
+                "end": 98
+              }
+            ],
+            "details": {
+              "type": "unknown",
+              "scope": [
+                {
+                  "object": "NewC1.E2",
+                  "key": "claim1"
+                }
+              ],
+              "impact": [
+                "N",
+                "W"
+              ],
+              "blocking": false,
+              "status": "open"
+            }
+          },
+          {
+            "ref": "NewC1.G2",
+            "kind": "unknown",
+            "text": "父亲的怀表与江宁交给江澄的怀表是否同一只，江澄不能确定。",
+            "evidence": [
+              {
+                "quote": "却不能确定眼前的是同一只",
+                "start": 147,
+                "end": 159
+              }
+            ],
+            "details": {
+              "type": "ambiguity",
+              "scope": [
+                {
+                  "object": "NewC1.Sc2",
+                  "key": "oldwatch"
+                },
+                {
+                  "object": "NewC1.Sc2",
+                  "key": "watch"
+                }
+              ],
+              "impact": [
+                "N",
+                "W"
+              ],
+              "blocking": false,
+              "status": "open"
+            }
+          },
+          {
+            "ref": "NewC1.G3",
+            "kind": "unknown",
+            "text": "陌生女人身份、其所称条件后续是否触发，以及站长是否会接收怀表，当前段落未说明。",
+            "evidence": [
+              {
+                "quote": "如果玻璃房亮灯，别把表交给站长",
+                "start": 204,
+                "end": 219
+              }
+            ],
+            "details": {
+              "type": "unknown",
+              "scope": [
+                {
+                  "object": "NewC1.E6",
+                  "key": "claim1"
+                }
+              ],
+              "impact": [
+                "N",
+                "W"
+              ],
+              "blocking": false,
+              "status": "open"
+            }
+          }
+        ],
+        "analysis": []
+      },
+      "summary": "T2跨章整合完成：目标范围仅有首个作者章C1，未提供父N及旧章，因此不需跨章合并、修订或影响旧对象。保留已暂存C1对象；全局结论限定于单章，不外推跨章结构。",
+      "impacts": []
+    },
+    "stageResume": {
+      "attemptId": "fdabf40e-3625-40cd-809d-ae4e5456d6da",
+      "requestSha": "c94a90dea7204f1b5c0a8bc52e9320e9538efbe4f135420366c991cb5e57c842",
+      "draftSha": "fa3ec9360bab64232cfd06ca967f83749db6d3dafc09b94d00b5d0e40670b414"
+    },
+    "stageDraftSha": "4a3c791547c0ebc8f24bd4cf24f94731bb0cf4dd80e4c36b65a36098043d429c",
+    "diagnostics": {
+      "text": "T2 尚未完成：修复了暂存中的场景键冲突，但最终校验仍因 `NewC1.E2` 缺少必需的本地键而失败。阶段未完成，也未正式提交。",
+      "tools": [
+        {
+          "id": "call_a502f437dcd448f9bfd86bea148eeb62",
+          "role": "tool",
+          "toolName": "stage_read_draft",
+          "text": "调用 stage_read_draft",
+          "toolInput": {},
+          "status": "done",
+          "toolOutput": {
+            "overall": true,
+            "chapters": [
+              "NewC1.Ch"
+            ],
+            "scenes": [
+              "NewC1.Sc1",
+              "NewC1.Sc2"
+            ],
+            "events": [
+              "NewC1.E1",
+              "NewC1.E2",
+              "NewC1.E3",
+              "NewC1.E4",
+              "NewC1.E5",
+              "NewC1.E6",
+              "NewC1.E7"
+            ],
+            "reveal": [
+              "NewC1.R1",
+              "NewC1.R2",
+              "NewC1.R3"
+            ],
+            "gaps": [
+              "NewC1.G1",
+              "NewC1.G2",
+              "NewC1.G3"
+            ],
+            "analysis": []
+          }
+        },
+        {
+          "id": "call_d1089eb69cec455397ab891e1e1a6836",
+          "role": "tool",
+          "toolName": "stage_read_draft",
+          "text": "调用 stage_read_draft",
+          "toolInput": {
+            "collection": "overall"
+          },
+          "status": "done",
+          "toolOutput": {
+            "story": "江澄在玻璃房听到广播转述江宁的消息，随后接到带有条件式警告的电话；文本并未证实转述内容及警告条件已在客观层面兑现。",
+            "theme": "封闭环境中的信息传递与可信度；当前单章范围不足以确立更广泛主题。",
+            "arc": "本章从玻璃房中的消息接收推进到电话警告，信息压力增加，但未形成已证实的条件兑现或完整解决。",
+            "structure": "单章内由广播所述消息转向来电警告，叙述依次呈现两个场景；目前仅覆盖C1，不能据此概括跨章结构。",
+            "reveal": "广播引入关于江宁的转述，电话新增条件式警告；人物接触信息不等于转述属实、他人知情或条件已触发。"
+          }
+        },
+        {
+          "id": "call_67793e8e44254e669367cf330e413aa4",
+          "role": "tool",
+          "toolName": "stage_submit",
+          "text": "调用 stage_submit",
+          "toolInput": {
+            "summary": "T2跨章整合完成：目标范围仅有首个作者章C1，未提供父N及旧章，因此不需跨章合并、修订或影响旧对象。保留已暂存C1对象；全局结论限定于单章，不外推跨章结构。",
+            "impacts": [],
+            "finalize": true
+          },
+          "status": "failed",
+          "toolOutput": {
+            "status": "invalid",
+            "committed": false,
+            "error": "duplicate script local key: NewC1.Sc2:jiangcheng"
+          }
+        },
+        {
+          "id": "call_37a9b4da681f43e5969133449b29feae",
+          "role": "tool",
+          "toolName": "stage_read_draft",
+          "text": "调用 stage_read_draft",
+          "toolInput": {
+            "collection": "scenes",
+            "ref": "NewC1.Sc2"
+          },
+          "status": "done",
+          "toolOutput": {
+            "ref": "NewC1.Sc2",
+            "chapter": "NewC1.Ch",
+            "title": "车站来电与玻璃房",
+            "location": "旧车站及站台尽头的玻璃房",
+            "storyTime": "傍晚；含七年前冬天的回忆",
+            "narrativeMode": "present",
+            "evidence": [
+              {
+                "quote": "傍晚，车站广播通知末班车取消。江澄把表收进口袋，正准备离开时，电话响了。陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。江澄望向站台尽头，玻璃房里黑着。",
+                "start": 161,
+                "end": 244
+              },
+              {
+                "quote": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。她记得指针也是三点十七分，却不能确定眼前的是同一只。",
+                "start": 112,
+                "end": 160
+              }
+            ],
+            "details": {
+              "mentions": [
+                {
+                  "key": "jiangcheng",
+                  "evidence": [
+                    {
+                      "quote": "江澄把表收进口袋",
+                      "start": 176,
+                      "end": 184
+                    }
+                  ],
+                  "surface": "江澄",
+                  "category": "person",
+                  "role": "收表者及电话接听者"
+                },
+                {
+                  "key": "watch",
+                  "evidence": [
+                    {
+                      "quote": "江澄把表收进口袋",
+                      "start": 176,
+                      "end": 184
+                    }
+                  ],
+                  "surface": "表",
+                  "category": "object",
+                  "role": "由语境指当前收到的怀表"
+                },
+                {
+                  "key": "oldwatch",
+                  "evidence": [
+                    {
+                      "quote": "见过父亲的怀表",
+                      "start": 126,
+                      "end": 133
+                    }
+                  ],
+                  "surface": "父亲的怀表",
+                  "category": "object",
+                  "role": "江澄七年前见过的怀表；与当前怀表是否同一未定"
+                },
+                {
+                  "key": "broadcast",
+                  "evidence": [
+                    {
+                      "quote": "车站广播通知末班车取消",
+                      "start": 164,
+                      "end": 175
+                    }
+                  ],
+                  "surface": "车站广播",
+                  "category": "other",
+                  "role": "宣布末班车取消的广播"
+                },
+                {
+                  "key": "woman",
+                  "evidence": [
+                    {
+                      "quote": "陌生女人说",
+                      "start": 197,
+                      "end": 202
+                    }
+                  ],
+                  "surface": "陌生女人",
+                  "category": "person",
+                  "role": "电话中的说话者，身份未明"
+                },
+                {
+                  "key": "stationmaster",
+                  "evidence": [
+                    {
+                      "quote": "别把表交给站长",
+                      "start": 212,
+                      "end": 219
+                    }
+                  ],
+                  "surface": "站长",
+                  "category": "person",
+                  "role": "电话指令所提及的对象，未现身"
+                },
+                {
+                  "key": "glasshouse",
+                  "evidence": [
+                    {
+                      "quote": "玻璃房里黑着",
+                      "start": 237,
+                      "end": 243
+                    }
+                  ],
+                  "surface": "玻璃房",
+                  "category": "place",
+                  "role": "站台尽头的房间"
+                }
+              ],
+              "perspectives": [
+                {
+                  "key": "jiangcheng",
+                  "evidence": [
+                    {
+                      "quote": "江澄望向站台尽头，玻璃房里黑着",
+                      "start": 228,
+                      "end": 243
+                    }
+                  ],
+                  "focalizer": {
+                    "object": "NewC1.Sc2",
+                    "key": "jiangcheng"
+                  },
+                  "access": "江澄望见玻璃房当时黑着；她记得七年前所见怀表的读数，但不能确认同一性。"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "call_a277919a5aa84336a677ef12d95da85d",
+          "role": "tool",
+          "toolName": "stage_submit",
+          "text": "调用 stage_submit",
+          "toolInput": {
+            "candidate": {
+              "scenes": [
+                {
+                  "ref": "NewC1.Sc2",
+                  "chapter": "NewC1.Ch",
+                  "title": "车站来电与玻璃房",
+                  "location": "旧车站及站台尽头的玻璃房",
+                  "storyTime": "傍晚；含七年前冬天的回忆",
+                  "narrativeMode": "present",
+                  "evidence": [
+                    {
+                      "quote": "傍晚，车站广播通知末班车取消。江澄把表收进口袋，正准备离开时，电话响了。陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。江澄望向站台尽头，玻璃房里黑着。"
+                    },
+                    {
+                      "quote": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。她记得指针也是三点十七分，却不能确定眼前的是同一只。"
+                    }
+                  ],
+                  "details": {
+                    "mentions": [
+                      {
+                        "key": "jiangcheng",
+                        "evidence": [
+                          {
+                            "quote": "江澄把表收进口袋"
+                          }
+                        ],
+                        "surface": "江澄",
+                        "category": "person",
+                        "role": "收表者及电话接听者"
+                      },
+                      {
+                        "key": "watch",
+                        "evidence": [
+                          {
+                            "quote": "江澄把表收进口袋"
+                          }
+                        ],
+                        "surface": "表",
+                        "category": "object",
+                        "role": "语境中当前收到的怀表"
+                      },
+                      {
+                        "key": "oldwatch",
+                        "evidence": [
+                          {
+                            "quote": "见过父亲的怀表"
+                          }
+                        ],
+                        "surface": "父亲的怀表",
+                        "category": "object",
+                        "role": "七年前所见；与当前怀表是否同一未定"
+                      },
+                      {
+                        "key": "broadcast",
+                        "evidence": [
+                          {
+                            "quote": "车站广播通知末班车取消"
+                          }
+                        ],
+                        "surface": "车站广播",
+                        "category": "other",
+                        "role": "宣布末班车取消"
+                      },
+                      {
+                        "key": "woman",
+                        "evidence": [
+                          {
+                            "quote": "陌生女人说"
+                          }
+                        ],
+                        "surface": "陌生女人",
+                        "category": "person",
+                        "role": "电话说话者，身份未明"
+                      },
+                      {
+                        "key": "stationmaster",
+                        "evidence": [
+                          {
+                            "quote": "别把表交给站长"
+                          }
+                        ],
+                        "surface": "站长",
+                        "category": "person",
+                        "role": "电话指令提及对象"
+                      },
+                      {
+                        "key": "glasshouse",
+                        "evidence": [
+                          {
+                            "quote": "玻璃房里黑着"
+                          }
+                        ],
+                        "surface": "玻璃房",
+                        "category": "place",
+                        "role": "站台尽头的房间"
+                      }
+                    ],
+                    "perspectives": [
+                      {
+                        "key": "jcview",
+                        "evidence": [
+                          {
+                            "quote": "江澄望向站台尽头，玻璃房里黑着"
+                          }
+                        ],
+                        "focalizer": {
+                          "object": "NewC1.Sc2",
+                          "key": "jiangcheng"
+                        },
+                        "access": "江澄望见玻璃房当时黑着；她记得七年前所见怀表读数，但不能确认同一性。"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "status": "done",
+          "toolOutput": {
+            "status": "partial",
+            "committed": false,
+            "directory": {
+              "overall": true,
+              "chapters": [
+                "NewC1.Ch"
+              ],
+              "scenes": [
+                "NewC1.Sc1",
+                "NewC1.Sc2"
+              ],
+              "events": [
+                "NewC1.E1",
+                "NewC1.E2",
+                "NewC1.E3",
+                "NewC1.E4",
+                "NewC1.E5",
+                "NewC1.E6",
+                "NewC1.E7"
+              ],
+              "reveal": [
+                "NewC1.R1",
+                "NewC1.R2",
+                "NewC1.R3"
+              ],
+              "gaps": [
+                "NewC1.G1",
+                "NewC1.G2",
+                "NewC1.G3"
+              ],
+              "analysis": []
+            }
+          }
+        },
+        {
+          "id": "call_2c658de20cea4e5faab7eca940450305",
+          "role": "tool",
+          "toolName": "stage_submit",
+          "text": "调用 stage_submit",
+          "toolInput": {
+            "summary": "T2跨章整合完成：目标范围仅有首个作者章C1，未提供父N及旧章，因此不需跨章合并、修订或影响旧对象。保留已暂存C1对象；全局结论限定于单章，不外推跨章结构。",
+            "impacts": [],
+            "finalize": true
+          },
+          "status": "failed",
+          "toolOutput": {
+            "status": "invalid",
+            "committed": false,
+            "error": "script local key required: NewC1.E2"
+          }
+        },
+        {
+          "id": "call_80321f3f45444737a0d014a661e1162c",
+          "role": "tool",
+          "toolName": "stage_read_draft",
+          "text": "调用 stage_read_draft",
+          "toolInput": {
+            "collection": "events",
+            "ref": "NewC1.E2"
+          },
+          "status": "done",
+          "toolOutput": {
+            "ref": "NewC1.E2",
+            "kind": "fact",
+            "text": "江宁向江澄转述昨晚有人将表塞进门缝，并说那人穿蓝色雨衣；该塞表者及其描述没有独立核实。",
+            "evidence": [
+              {
+                "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣",
+                "start": 70,
+                "end": 88
+              }
+            ],
+            "scene": "NewC1.Sc1",
+            "causes": [],
+            "details": {
+              "eventKind": "speech",
+              "status": "occurred",
+              "participants": [
+                {
+                  "mention": {
+                    "object": "NewC1.Sc1",
+                    "key": "jiangning"
+                  },
+                  "role": "转述者"
+                },
+                {
+                  "mention": {
+                    "object": "NewC1.Sc1",
+                    "key": "jiangcheng"
+                  },
+                  "role": "听者"
+                }
+              ],
+              "claims": [
+                {
+                  "key": "claim1",
+                  "evidence": [
+                    {
+                      "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣",
+                      "start": 70,
+                      "end": 88
+                    }
+                  ],
+                  "proposition": "昨晚有人把表塞进门缝，且此人穿蓝色雨衣",
+                  "attribution": "江宁",
+                  "mode": "report",
+                  "polarity": "affirm",
+                  "truthStatus": "asserted",
+                  "contentTime": "昨晚"
+                }
+              ],
+              "storyTimes": [],
+              "links": []
+            }
+          }
+        },
+        {
+          "id": "call_e95f823a388b452986e52d806a4f2607",
+          "role": "tool",
+          "toolName": "stage_read_draft",
+          "text": "调用 stage_read_draft",
+          "toolInput": {
+            "collection": "scenes",
+            "ref": "NewC1.Sc1"
+          },
+          "status": "done",
+          "toolOutput": {
+            "ref": "NewC1.Sc1",
+            "chapter": "NewC1.Ch",
+            "title": "怀表与车票交给江澄",
+            "location": "江宁与江澄所在处，具体地点未明",
+            "storyTime": "十一月最后一个星期五下午四点；江宁转述前一晚发生的事",
+            "narrativeMode": "present",
+            "evidence": [
+              {
+                "quote": "十一月的最后一个星期五，下午四点，修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。表盖里面夹着一张没有日期的车票。他说：“昨晚有人把它塞进门缝，那人穿蓝色雨衣。”江澄没看见那个人，只看见票根上有半枚红印。",
+                "start": 8,
+                "end": 111
+              }
+            ],
+            "details": {
+              "mentions": [
+                {
+                  "key": "jiangning",
+                  "evidence": [
+                    {
+                      "quote": "修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄",
+                      "start": 25,
+                      "end": 49
+                    }
+                  ],
+                  "surface": "江宁",
+                  "category": "person",
+                  "role": "修表匠、江澄的哥哥"
+                },
+                {
+                  "key": "jiangcheng",
+                  "evidence": [
+                    {
+                      "quote": "交给妹妹江澄",
+                      "start": 43,
+                      "end": 49
+                    }
+                  ],
+                  "surface": "江澄",
+                  "category": "person",
+                  "role": "江宁的妹妹"
+                },
+                {
+                  "key": "watch",
+                  "evidence": [
+                    {
+                      "quote": "江宁把一只停在三点十七分的怀表交给妹妹江澄",
+                      "start": 28,
+                      "end": 49
+                    }
+                  ],
+                  "surface": "怀表",
+                  "category": "object",
+                  "role": "江宁交给江澄的表；表盖内夹车票"
+                },
+                {
+                  "key": "ticket",
+                  "evidence": [
+                    {
+                      "quote": "表盖里面夹着一张没有日期的车票",
+                      "start": 50,
+                      "end": 65
+                    }
+                  ],
+                  "surface": "车票",
+                  "category": "object",
+                  "role": "夹在怀表表盖内，无日期"
+                },
+                {
+                  "key": "person",
+                  "evidence": [
+                    {
+                      "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣",
+                      "start": 70,
+                      "end": 88
+                    }
+                  ],
+                  "surface": "有人／那人",
+                  "category": "person",
+                  "role": "江宁转述的塞票者，身份未明"
+                },
+                {
+                  "key": "redmark",
+                  "evidence": [
+                    {
+                      "quote": "江澄没看见那个人，只看见票根上有半枚红印",
+                      "start": 90,
+                      "end": 110
+                    }
+                  ],
+                  "surface": "半枚红印",
+                  "category": "object",
+                  "role": "江澄所见票根上的印记"
+                }
+              ],
+              "perspectives": [
+                {
+                  "key": "jcView",
+                  "evidence": [
+                    {
+                      "quote": "江澄没看见那个人，只看见票根上有半枚红印",
+                      "start": 90,
+                      "end": 110
+                    }
+                  ],
+                  "focalizer": {
+                    "object": "NewC1.Sc1",
+                    "key": "jiangcheng"
+                  },
+                  "access": "江澄未看见塞票者，只看见票根上的半枚红印。"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "call_1c51b568f2d84efe99bb676070cfbb1b",
+          "role": "tool",
+          "toolName": "stage_submit",
+          "text": "调用 stage_submit",
+          "toolInput": {
+            "candidate": {
+              "events": [
+                {
+                  "ref": "NewC1.E2",
+                  "kind": "fact",
+                  "text": "江宁向江澄转述昨晚有人将表塞进门缝，并说那人穿蓝色雨衣；该塞表者及其描述没有独立核实。",
+                  "evidence": [
+                    {
+                      "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣"
+                    }
+                  ],
+                  "scene": "NewC1.Sc1",
+                  "causes": [],
+                  "details": {
+                    "eventKind": "speech",
+                    "status": "occurred",
+                    "participants": [
+                      {
+                        "mention": {
+                          "object": "NewC1.Sc1",
+                          "key": "jiangning"
+                        },
+                        "role": "转述者"
+                      },
+                      {
+                        "mention": {
+                          "object": "NewC1.Sc1",
+                          "key": "jiangcheng"
+                        },
+                        "role": "听者"
+                      }
+                    ],
+                    "claims": [
+                      {
+                        "key": "claim1",
+                        "evidence": [
+                          {
+                            "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣"
+                          }
+                        ],
+                        "proposition": "昨晚有人把表塞进门缝，且此人穿蓝色雨衣",
+                        "attribution": "江宁",
+                        "mode": "report",
+                        "polarity": "affirm",
+                        "truthStatus": "asserted",
+                        "contentTime": "昨晚"
+                      }
+                    ],
+                    "storyTimes": [],
+                    "links": []
+                  }
+                }
+              ]
+            }
+          },
+          "status": "done",
+          "toolOutput": {
+            "status": "partial",
+            "committed": false,
+            "directory": {
+              "overall": true,
+              "chapters": [
+                "NewC1.Ch"
+              ],
+              "scenes": [
+                "NewC1.Sc1",
+                "NewC1.Sc2"
+              ],
+              "events": [
+                "NewC1.E1",
+                "NewC1.E2",
+                "NewC1.E3",
+                "NewC1.E4",
+                "NewC1.E5",
+                "NewC1.E6",
+                "NewC1.E7"
+              ],
+              "reveal": [
+                "NewC1.R1",
+                "NewC1.R2",
+                "NewC1.R3"
+              ],
+              "gaps": [
+                "NewC1.G1",
+                "NewC1.G2",
+                "NewC1.G3"
+              ],
+              "analysis": []
+            }
+          }
+        },
+        {
+          "id": "call_9f062df27b0b4e42b5eff72ddc3f2c10",
+          "role": "tool",
+          "toolName": "stage_submit",
+          "text": "调用 stage_submit",
+          "toolInput": {
+            "summary": "T2跨章整合完成：目标范围仅有首个作者章C1，未提供父N及旧章，因此不需跨章合并、修订或影响旧对象。保留已暂存C1对象；全局结论限定于单章，不外推跨章结构。",
+            "impacts": [],
+            "finalize": true
+          },
+          "status": "failed",
+          "toolOutput": {
+            "status": "invalid",
+            "committed": false,
+            "error": "script local key required: NewC1.E2"
+          }
+        }
+      ],
+      "finishReason": "stop",
+      "terminalError": {
+        "category": "Error"
+      }
+    },
+    "toolCalls": [],
+    "usage": {
+      "inputTokens": 100302,
+      "outputTokens": 1549,
+      "totalTokens": 101851,
+      "cacheReadTokens": 94336,
+      "reasoningTokens": 219,
+      "contextTokens": 11193,
+      "steps": [
+        {
+          "inputTokens": 7280,
+          "outputTokens": 18,
+          "totalTokens": 7298,
+          "cacheReadTokens": 6528,
+          "cacheReported": true,
+          "reasoningTokens": 0,
+          "toolsCalled": [
+            "stage_read_draft"
+          ],
+          "request": {
+            "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "f1c4ff89458fb832c811bc058ddc6beb9ba57e03036e2fbce77c562d21ed5393",
+              "bd5d3def03797526eb7bf35f6ac86325207c6e2344e7c62aef0b02d02a25a671"
+            ]
+          }
+        },
+        {
+          "inputTokens": 7435,
+          "outputTokens": 22,
+          "totalTokens": 7457,
+          "cacheReadTokens": 7168,
+          "cacheReported": true,
+          "reasoningTokens": 0,
+          "toolsCalled": [
+            "stage_read_draft"
+          ],
+          "request": {
+            "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "f1c4ff89458fb832c811bc058ddc6beb9ba57e03036e2fbce77c562d21ed5393",
+              "bd5d3def03797526eb7bf35f6ac86325207c6e2344e7c62aef0b02d02a25a671",
+              "88f723fbcc07dba662a5e4790261285f1d93db2aab26dcd932ddbdf098912371",
+              "d36a883a362eefa06a976b68c12b88eec45ff8b7ca5a3a8b8d41025d3db1d908"
+            ]
+          }
+        },
+        {
+          "inputTokens": 7674,
+          "outputTokens": 93,
+          "totalTokens": 7767,
+          "cacheReadTokens": 7296,
+          "cacheReported": true,
+          "reasoningTokens": 0,
+          "toolsCalled": [
+            "stage_submit"
+          ],
+          "request": {
+            "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "f1c4ff89458fb832c811bc058ddc6beb9ba57e03036e2fbce77c562d21ed5393",
+              "bd5d3def03797526eb7bf35f6ac86325207c6e2344e7c62aef0b02d02a25a671",
+              "88f723fbcc07dba662a5e4790261285f1d93db2aab26dcd932ddbdf098912371",
+              "d36a883a362eefa06a976b68c12b88eec45ff8b7ca5a3a8b8d41025d3db1d908",
+              "7c0ffe56f2f8bd3a8597de331c92d8bbd79c0e407077a3cfd5a40f87363e52d1",
+              "5d857279561e5b35a598627793c2852f374c8412e62358b89ab4dcfe3f80d615"
+            ]
+          }
+        },
+        {
+          "inputTokens": 7806,
+          "outputTokens": 49,
+          "totalTokens": 7855,
+          "cacheReadTokens": 7552,
+          "cacheReported": true,
+          "reasoningTokens": 16,
+          "toolsCalled": [
+            "stage_read_draft"
+          ],
+          "request": {
+            "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "f1c4ff89458fb832c811bc058ddc6beb9ba57e03036e2fbce77c562d21ed5393",
+              "bd5d3def03797526eb7bf35f6ac86325207c6e2344e7c62aef0b02d02a25a671",
+              "88f723fbcc07dba662a5e4790261285f1d93db2aab26dcd932ddbdf098912371",
+              "d36a883a362eefa06a976b68c12b88eec45ff8b7ca5a3a8b8d41025d3db1d908",
+              "7c0ffe56f2f8bd3a8597de331c92d8bbd79c0e407077a3cfd5a40f87363e52d1",
+              "5d857279561e5b35a598627793c2852f374c8412e62358b89ab4dcfe3f80d615",
+              "44fc91e2eebffe8eb6a79744f2324b7b58a89275251ff55d5b381d829eb686e6",
+              "495d9a77c2194872c04a4b0037302c5c89c44c24919ab30f2e812419f9648d7d"
+            ]
+          }
+        },
+        {
+          "inputTokens": 8535,
+          "outputTokens": 734,
+          "totalTokens": 9269,
+          "cacheReadTokens": 7680,
+          "cacheReported": true,
+          "reasoningTokens": 141,
+          "toolsCalled": [
+            "stage_submit"
+          ],
+          "request": {
+            "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "f1c4ff89458fb832c811bc058ddc6beb9ba57e03036e2fbce77c562d21ed5393",
+              "bd5d3def03797526eb7bf35f6ac86325207c6e2344e7c62aef0b02d02a25a671",
+              "88f723fbcc07dba662a5e4790261285f1d93db2aab26dcd932ddbdf098912371",
+              "d36a883a362eefa06a976b68c12b88eec45ff8b7ca5a3a8b8d41025d3db1d908",
+              "7c0ffe56f2f8bd3a8597de331c92d8bbd79c0e407077a3cfd5a40f87363e52d1",
+              "5d857279561e5b35a598627793c2852f374c8412e62358b89ab4dcfe3f80d615",
+              "44fc91e2eebffe8eb6a79744f2324b7b58a89275251ff55d5b381d829eb686e6",
+              "495d9a77c2194872c04a4b0037302c5c89c44c24919ab30f2e812419f9648d7d",
+              "1686455243ae67317027c155f20dfaab5b25324b2d34b9c59514712479652c12",
+              "8713f42f2e02459cab560bb2eac5597cbbda1fdcef2144d25f357f607618c3fd",
+              "35356e4e8fa4f643409883b32dbdb16f670dba855c81df2a453378c190a611a8"
+            ]
+          }
+        },
+        {
+          "inputTokens": 9415,
+          "outputTokens": 93,
+          "totalTokens": 9508,
+          "cacheReadTokens": 8448,
+          "cacheReported": true,
+          "reasoningTokens": 0,
+          "toolsCalled": [
+            "stage_submit"
+          ],
+          "request": {
+            "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "f1c4ff89458fb832c811bc058ddc6beb9ba57e03036e2fbce77c562d21ed5393",
+              "bd5d3def03797526eb7bf35f6ac86325207c6e2344e7c62aef0b02d02a25a671",
+              "88f723fbcc07dba662a5e4790261285f1d93db2aab26dcd932ddbdf098912371",
+              "d36a883a362eefa06a976b68c12b88eec45ff8b7ca5a3a8b8d41025d3db1d908",
+              "7c0ffe56f2f8bd3a8597de331c92d8bbd79c0e407077a3cfd5a40f87363e52d1",
+              "5d857279561e5b35a598627793c2852f374c8412e62358b89ab4dcfe3f80d615",
+              "44fc91e2eebffe8eb6a79744f2324b7b58a89275251ff55d5b381d829eb686e6",
+              "495d9a77c2194872c04a4b0037302c5c89c44c24919ab30f2e812419f9648d7d",
+              "1686455243ae67317027c155f20dfaab5b25324b2d34b9c59514712479652c12",
+              "8713f42f2e02459cab560bb2eac5597cbbda1fdcef2144d25f357f607618c3fd",
+              "35356e4e8fa4f643409883b32dbdb16f670dba855c81df2a453378c190a611a8",
+              "21892426e7ce5b762c76a6f70a5a1f90a1885f5acd29255734dcfef7c5f2497f",
+              "948addeb8c2220e490f30a85dba3e657ddc14a0a0dcd3ff8353e723cb10e5542",
+              "309ddd1ab524afeb6279bf024067ce81aafb200830504445124bf274d2cdfc17"
+            ]
+          }
+        },
+        {
+          "inputTokens": 9544,
+          "outputTokens": 47,
+          "totalTokens": 9591,
+          "cacheReadTokens": 9216,
+          "cacheReported": true,
+          "reasoningTokens": 15,
+          "toolsCalled": [
+            "stage_read_draft"
+          ],
+          "request": {
+            "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "f1c4ff89458fb832c811bc058ddc6beb9ba57e03036e2fbce77c562d21ed5393",
+              "bd5d3def03797526eb7bf35f6ac86325207c6e2344e7c62aef0b02d02a25a671",
+              "88f723fbcc07dba662a5e4790261285f1d93db2aab26dcd932ddbdf098912371",
+              "d36a883a362eefa06a976b68c12b88eec45ff8b7ca5a3a8b8d41025d3db1d908",
+              "7c0ffe56f2f8bd3a8597de331c92d8bbd79c0e407077a3cfd5a40f87363e52d1",
+              "5d857279561e5b35a598627793c2852f374c8412e62358b89ab4dcfe3f80d615",
+              "44fc91e2eebffe8eb6a79744f2324b7b58a89275251ff55d5b381d829eb686e6",
+              "495d9a77c2194872c04a4b0037302c5c89c44c24919ab30f2e812419f9648d7d",
+              "1686455243ae67317027c155f20dfaab5b25324b2d34b9c59514712479652c12",
+              "8713f42f2e02459cab560bb2eac5597cbbda1fdcef2144d25f357f607618c3fd",
+              "35356e4e8fa4f643409883b32dbdb16f670dba855c81df2a453378c190a611a8",
+              "21892426e7ce5b762c76a6f70a5a1f90a1885f5acd29255734dcfef7c5f2497f",
+              "948addeb8c2220e490f30a85dba3e657ddc14a0a0dcd3ff8353e723cb10e5542",
+              "309ddd1ab524afeb6279bf024067ce81aafb200830504445124bf274d2cdfc17",
+              "ec3d41e5f0944530318fcd59f76b7262aee5dc3be7a660f2fb4f92c75990ec2b",
+              "2605066ffb8b1d3061a4facac5ea6060eae05b7c3766acb5dc470373be576041"
+            ]
+          }
+        },
+        {
+          "inputTokens": 9866,
+          "outputTokens": 80,
+          "totalTokens": 9946,
+          "cacheReadTokens": 9344,
+          "cacheReported": true,
+          "reasoningTokens": 47,
+          "toolsCalled": [
+            "stage_read_draft"
+          ],
+          "request": {
+            "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "f1c4ff89458fb832c811bc058ddc6beb9ba57e03036e2fbce77c562d21ed5393",
+              "bd5d3def03797526eb7bf35f6ac86325207c6e2344e7c62aef0b02d02a25a671",
+              "88f723fbcc07dba662a5e4790261285f1d93db2aab26dcd932ddbdf098912371",
+              "d36a883a362eefa06a976b68c12b88eec45ff8b7ca5a3a8b8d41025d3db1d908",
+              "7c0ffe56f2f8bd3a8597de331c92d8bbd79c0e407077a3cfd5a40f87363e52d1",
+              "5d857279561e5b35a598627793c2852f374c8412e62358b89ab4dcfe3f80d615",
+              "44fc91e2eebffe8eb6a79744f2324b7b58a89275251ff55d5b381d829eb686e6",
+              "495d9a77c2194872c04a4b0037302c5c89c44c24919ab30f2e812419f9648d7d",
+              "1686455243ae67317027c155f20dfaab5b25324b2d34b9c59514712479652c12",
+              "8713f42f2e02459cab560bb2eac5597cbbda1fdcef2144d25f357f607618c3fd",
+              "35356e4e8fa4f643409883b32dbdb16f670dba855c81df2a453378c190a611a8",
+              "21892426e7ce5b762c76a6f70a5a1f90a1885f5acd29255734dcfef7c5f2497f",
+              "948addeb8c2220e490f30a85dba3e657ddc14a0a0dcd3ff8353e723cb10e5542",
+              "309ddd1ab524afeb6279bf024067ce81aafb200830504445124bf274d2cdfc17",
+              "ec3d41e5f0944530318fcd59f76b7262aee5dc3be7a660f2fb4f92c75990ec2b",
+              "2605066ffb8b1d3061a4facac5ea6060eae05b7c3766acb5dc470373be576041",
+              "08f0d838b2343fda3f0f5348473aa45643961e339db01fae10b85157984c9ee2",
+              "429f971b7db9e7d8d657ca5515320edb3a8c68c6193ee2d2061848973528d4bd",
+              "c20108ceab933b12c741c9b4b086a9d46b7c8f9017f6ea7c02f37d415619880e"
+            ]
+          }
+        },
+        {
+          "inputTokens": 10598,
+          "outputTokens": 266,
+          "totalTokens": 10864,
+          "cacheReadTokens": 9728,
+          "cacheReported": true,
+          "reasoningTokens": 0,
+          "toolsCalled": [
+            "stage_submit"
+          ],
+          "request": {
+            "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "f1c4ff89458fb832c811bc058ddc6beb9ba57e03036e2fbce77c562d21ed5393",
+              "bd5d3def03797526eb7bf35f6ac86325207c6e2344e7c62aef0b02d02a25a671",
+              "88f723fbcc07dba662a5e4790261285f1d93db2aab26dcd932ddbdf098912371",
+              "d36a883a362eefa06a976b68c12b88eec45ff8b7ca5a3a8b8d41025d3db1d908",
+              "7c0ffe56f2f8bd3a8597de331c92d8bbd79c0e407077a3cfd5a40f87363e52d1",
+              "5d857279561e5b35a598627793c2852f374c8412e62358b89ab4dcfe3f80d615",
+              "44fc91e2eebffe8eb6a79744f2324b7b58a89275251ff55d5b381d829eb686e6",
+              "495d9a77c2194872c04a4b0037302c5c89c44c24919ab30f2e812419f9648d7d",
+              "1686455243ae67317027c155f20dfaab5b25324b2d34b9c59514712479652c12",
+              "8713f42f2e02459cab560bb2eac5597cbbda1fdcef2144d25f357f607618c3fd",
+              "35356e4e8fa4f643409883b32dbdb16f670dba855c81df2a453378c190a611a8",
+              "21892426e7ce5b762c76a6f70a5a1f90a1885f5acd29255734dcfef7c5f2497f",
+              "948addeb8c2220e490f30a85dba3e657ddc14a0a0dcd3ff8353e723cb10e5542",
+              "309ddd1ab524afeb6279bf024067ce81aafb200830504445124bf274d2cdfc17",
+              "ec3d41e5f0944530318fcd59f76b7262aee5dc3be7a660f2fb4f92c75990ec2b",
+              "2605066ffb8b1d3061a4facac5ea6060eae05b7c3766acb5dc470373be576041",
+              "08f0d838b2343fda3f0f5348473aa45643961e339db01fae10b85157984c9ee2",
+              "429f971b7db9e7d8d657ca5515320edb3a8c68c6193ee2d2061848973528d4bd",
+              "c20108ceab933b12c741c9b4b086a9d46b7c8f9017f6ea7c02f37d415619880e",
+              "ffd095f171cbab884990d6ea3a0d9fca82b8f4a41cd42f6934d46128b12b16fb",
+              "080e77b2640e95fc4530f3b609fa85e32cad0f5618122e6f7d0372f825f54776",
+              "af1be1a02d8338044fdb0e0c59aac769e8f8393617c18458ee3b0aee33bc2868"
+            ]
+          }
+        },
+        {
+          "inputTokens": 11010,
+          "outputTokens": 93,
+          "totalTokens": 11103,
+          "cacheReadTokens": 10496,
+          "cacheReported": true,
+          "reasoningTokens": 0,
+          "toolsCalled": [
+            "stage_submit"
+          ],
+          "request": {
+            "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "f1c4ff89458fb832c811bc058ddc6beb9ba57e03036e2fbce77c562d21ed5393",
+              "bd5d3def03797526eb7bf35f6ac86325207c6e2344e7c62aef0b02d02a25a671",
+              "88f723fbcc07dba662a5e4790261285f1d93db2aab26dcd932ddbdf098912371",
+              "d36a883a362eefa06a976b68c12b88eec45ff8b7ca5a3a8b8d41025d3db1d908",
+              "7c0ffe56f2f8bd3a8597de331c92d8bbd79c0e407077a3cfd5a40f87363e52d1",
+              "5d857279561e5b35a598627793c2852f374c8412e62358b89ab4dcfe3f80d615",
+              "44fc91e2eebffe8eb6a79744f2324b7b58a89275251ff55d5b381d829eb686e6",
+              "495d9a77c2194872c04a4b0037302c5c89c44c24919ab30f2e812419f9648d7d",
+              "1686455243ae67317027c155f20dfaab5b25324b2d34b9c59514712479652c12",
+              "8713f42f2e02459cab560bb2eac5597cbbda1fdcef2144d25f357f607618c3fd",
+              "35356e4e8fa4f643409883b32dbdb16f670dba855c81df2a453378c190a611a8",
+              "21892426e7ce5b762c76a6f70a5a1f90a1885f5acd29255734dcfef7c5f2497f",
+              "948addeb8c2220e490f30a85dba3e657ddc14a0a0dcd3ff8353e723cb10e5542",
+              "309ddd1ab524afeb6279bf024067ce81aafb200830504445124bf274d2cdfc17",
+              "ec3d41e5f0944530318fcd59f76b7262aee5dc3be7a660f2fb4f92c75990ec2b",
+              "2605066ffb8b1d3061a4facac5ea6060eae05b7c3766acb5dc470373be576041",
+              "08f0d838b2343fda3f0f5348473aa45643961e339db01fae10b85157984c9ee2",
+              "429f971b7db9e7d8d657ca5515320edb3a8c68c6193ee2d2061848973528d4bd",
+              "c20108ceab933b12c741c9b4b086a9d46b7c8f9017f6ea7c02f37d415619880e",
+              "ffd095f171cbab884990d6ea3a0d9fca82b8f4a41cd42f6934d46128b12b16fb",
+              "080e77b2640e95fc4530f3b609fa85e32cad0f5618122e6f7d0372f825f54776",
+              "af1be1a02d8338044fdb0e0c59aac769e8f8393617c18458ee3b0aee33bc2868",
+              "c6a00f63cfa929541a8b6ec14ff9f2d143fd4bd5a5f02e94b7ac43e1e167c160",
+              "2896f4b13b8fec0d5d7738d54affb229e242b27a6d59391e2859698033664484"
+            ]
+          }
+        },
+        {
+          "inputTokens": 11139,
+          "outputTokens": 54,
+          "totalTokens": 11193,
+          "cacheReadTokens": 10880,
+          "cacheReported": true,
+          "reasoningTokens": 0,
+          "toolsCalled": [],
+          "request": {
+            "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "f1c4ff89458fb832c811bc058ddc6beb9ba57e03036e2fbce77c562d21ed5393",
+              "bd5d3def03797526eb7bf35f6ac86325207c6e2344e7c62aef0b02d02a25a671",
+              "88f723fbcc07dba662a5e4790261285f1d93db2aab26dcd932ddbdf098912371",
+              "d36a883a362eefa06a976b68c12b88eec45ff8b7ca5a3a8b8d41025d3db1d908",
+              "7c0ffe56f2f8bd3a8597de331c92d8bbd79c0e407077a3cfd5a40f87363e52d1",
+              "5d857279561e5b35a598627793c2852f374c8412e62358b89ab4dcfe3f80d615",
+              "44fc91e2eebffe8eb6a79744f2324b7b58a89275251ff55d5b381d829eb686e6",
+              "495d9a77c2194872c04a4b0037302c5c89c44c24919ab30f2e812419f9648d7d",
+              "1686455243ae67317027c155f20dfaab5b25324b2d34b9c59514712479652c12",
+              "8713f42f2e02459cab560bb2eac5597cbbda1fdcef2144d25f357f607618c3fd",
+              "35356e4e8fa4f643409883b32dbdb16f670dba855c81df2a453378c190a611a8",
+              "21892426e7ce5b762c76a6f70a5a1f90a1885f5acd29255734dcfef7c5f2497f",
+              "948addeb8c2220e490f30a85dba3e657ddc14a0a0dcd3ff8353e723cb10e5542",
+              "309ddd1ab524afeb6279bf024067ce81aafb200830504445124bf274d2cdfc17",
+              "ec3d41e5f0944530318fcd59f76b7262aee5dc3be7a660f2fb4f92c75990ec2b",
+              "2605066ffb8b1d3061a4facac5ea6060eae05b7c3766acb5dc470373be576041",
+              "08f0d838b2343fda3f0f5348473aa45643961e339db01fae10b85157984c9ee2",
+              "429f971b7db9e7d8d657ca5515320edb3a8c68c6193ee2d2061848973528d4bd",
+              "c20108ceab933b12c741c9b4b086a9d46b7c8f9017f6ea7c02f37d415619880e",
+              "ffd095f171cbab884990d6ea3a0d9fca82b8f4a41cd42f6934d46128b12b16fb",
+              "080e77b2640e95fc4530f3b609fa85e32cad0f5618122e6f7d0372f825f54776",
+              "af1be1a02d8338044fdb0e0c59aac769e8f8393617c18458ee3b0aee33bc2868",
+              "c6a00f63cfa929541a8b6ec14ff9f2d143fd4bd5a5f02e94b7ac43e1e167c160",
+              "2896f4b13b8fec0d5d7738d54affb229e242b27a6d59391e2859698033664484",
+              "4a83643f81e71852819edad3a2e56d4cac4b2866c28c985f090e22537309fce8",
+              "1b323700595c1f3e839e7a812abb43d8e80a99a4c0e64ff8b856a6fb3c9659f6"
+            ]
+          }
+        }
+      ]
+    },
+    "finishedAt": 1796578049100,
+    "error": "STAGE_DELIVERY_MISSING"
+  },
+  "histories": [
+    {
+      "id": "fdabf40e-3625-40cd-809d-ae4e5456d6da",
+      "usage": {
+        "inputTokens": 76890,
+        "outputTokens": 1339,
+        "totalTokens": 78229,
+        "cacheReadTokens": 65280,
+        "reasoningTokens": 140,
+        "contextTokens": 10534,
+        "steps": [
+          {
+            "inputTokens": 7220,
+            "outputTokens": 18,
+            "totalTokens": 7238,
+            "cacheReadTokens": 0,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [
+              "stage_read_draft"
+            ],
+            "request": {
+              "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "f1c4ff89458fb832c811bc058ddc6beb9ba57e03036e2fbce77c562d21ed5393",
+                "268d761e2b5427d934ebfeaa5432f8c4d158bd20fe3a3bb1a61da600c95f19d5"
+              ]
+            }
+          },
+          {
+            "inputTokens": 7375,
+            "outputTokens": 228,
+            "totalTokens": 7603,
+            "cacheReadTokens": 7040,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [
+              "stage_submit"
+            ],
+            "request": {
+              "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "f1c4ff89458fb832c811bc058ddc6beb9ba57e03036e2fbce77c562d21ed5393",
+                "268d761e2b5427d934ebfeaa5432f8c4d158bd20fe3a3bb1a61da600c95f19d5",
+                "cb47aa37f279ff356a7604c3ed0d34b3dffa2283c711f6f2f6d9bd0fa05e6eb9",
+                "9712d28f6b744c7e6dc8db792543152295f029316d52760dc4a0792c59caab05"
+              ]
+            }
+          },
+          {
+            "inputTokens": 7748,
+            "outputTokens": 101,
+            "totalTokens": 7849,
+            "cacheReadTokens": 7296,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [
+              "stage_submit"
+            ],
+            "request": {
+              "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "f1c4ff89458fb832c811bc058ddc6beb9ba57e03036e2fbce77c562d21ed5393",
+                "268d761e2b5427d934ebfeaa5432f8c4d158bd20fe3a3bb1a61da600c95f19d5",
+                "cb47aa37f279ff356a7604c3ed0d34b3dffa2283c711f6f2f6d9bd0fa05e6eb9",
+                "9712d28f6b744c7e6dc8db792543152295f029316d52760dc4a0792c59caab05",
+                "72bbee76250ad17d9be639f5607c0e7d8a7cf507d13777ccad64ddb70c8b22b6",
+                "ed8737657ab540e1573c5069431d8c2e2b83a3ea1c7c0c700f1e392e17559785"
+              ]
+            }
+          },
+          {
+            "inputTokens": 7888,
+            "outputTokens": 35,
+            "totalTokens": 7923,
+            "cacheReadTokens": 7552,
+            "cacheReported": true,
+            "reasoningTokens": 15,
+            "toolsCalled": [
+              "stage_read_draft"
+            ],
+            "request": {
+              "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "f1c4ff89458fb832c811bc058ddc6beb9ba57e03036e2fbce77c562d21ed5393",
+                "268d761e2b5427d934ebfeaa5432f8c4d158bd20fe3a3bb1a61da600c95f19d5",
+                "cb47aa37f279ff356a7604c3ed0d34b3dffa2283c711f6f2f6d9bd0fa05e6eb9",
+                "9712d28f6b744c7e6dc8db792543152295f029316d52760dc4a0792c59caab05",
+                "72bbee76250ad17d9be639f5607c0e7d8a7cf507d13777ccad64ddb70c8b22b6",
+                "ed8737657ab540e1573c5069431d8c2e2b83a3ea1c7c0c700f1e392e17559785",
+                "1362000d040d734ccf2c85e9d0e434dfb5a8690c5ac53b9b2a111b608319a8b6",
+                "94787f38756cc91794fa95742d8f3c9d1c04f12ed97be0f8c1c94eee40a4fd42"
+              ]
+            }
+          },
+          {
+            "inputTokens": 8060,
+            "outputTokens": 57,
+            "totalTokens": 8117,
+            "cacheReadTokens": 7808,
+            "cacheReported": true,
+            "reasoningTokens": 24,
+            "toolsCalled": [
+              "stage_read_draft"
+            ],
+            "request": {
+              "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "f1c4ff89458fb832c811bc058ddc6beb9ba57e03036e2fbce77c562d21ed5393",
+                "268d761e2b5427d934ebfeaa5432f8c4d158bd20fe3a3bb1a61da600c95f19d5",
+                "cb47aa37f279ff356a7604c3ed0d34b3dffa2283c711f6f2f6d9bd0fa05e6eb9",
+                "9712d28f6b744c7e6dc8db792543152295f029316d52760dc4a0792c59caab05",
+                "72bbee76250ad17d9be639f5607c0e7d8a7cf507d13777ccad64ddb70c8b22b6",
+                "ed8737657ab540e1573c5069431d8c2e2b83a3ea1c7c0c700f1e392e17559785",
+                "1362000d040d734ccf2c85e9d0e434dfb5a8690c5ac53b9b2a111b608319a8b6",
+                "94787f38756cc91794fa95742d8f3c9d1c04f12ed97be0f8c1c94eee40a4fd42",
+                "030ebe6ae62720b634922ce23db5a58a075ce0a75a33d2701438881bff6ef7ec",
+                "5be7443601061e196674e87612daa5a98f06c4adeeb37b51f9593e8f15aa0927",
+                "edbc3146f83f19c564f19369faef18ef1927fa594d5fcb2396c7d8401b6f54ba"
+              ]
+            }
+          },
+          {
+            "inputTokens": 8769,
+            "outputTokens": 694,
+            "totalTokens": 9463,
+            "cacheReadTokens": 7936,
+            "cacheReported": true,
+            "reasoningTokens": 91,
+            "toolsCalled": [
+              "stage_submit"
+            ],
+            "request": {
+              "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "f1c4ff89458fb832c811bc058ddc6beb9ba57e03036e2fbce77c562d21ed5393",
+                "268d761e2b5427d934ebfeaa5432f8c4d158bd20fe3a3bb1a61da600c95f19d5",
+                "cb47aa37f279ff356a7604c3ed0d34b3dffa2283c711f6f2f6d9bd0fa05e6eb9",
+                "9712d28f6b744c7e6dc8db792543152295f029316d52760dc4a0792c59caab05",
+                "72bbee76250ad17d9be639f5607c0e7d8a7cf507d13777ccad64ddb70c8b22b6",
+                "ed8737657ab540e1573c5069431d8c2e2b83a3ea1c7c0c700f1e392e17559785",
+                "1362000d040d734ccf2c85e9d0e434dfb5a8690c5ac53b9b2a111b608319a8b6",
+                "94787f38756cc91794fa95742d8f3c9d1c04f12ed97be0f8c1c94eee40a4fd42",
+                "030ebe6ae62720b634922ce23db5a58a075ce0a75a33d2701438881bff6ef7ec",
+                "5be7443601061e196674e87612daa5a98f06c4adeeb37b51f9593e8f15aa0927",
+                "edbc3146f83f19c564f19369faef18ef1927fa594d5fcb2396c7d8401b6f54ba",
+                "26ecdd9b1d14776960f0c40ae36c69a5aa96944848409eb6e3a06814e35afcb8",
+                "87b345dc5c9c381ce4aeee2a68b53d64023cdecac5d8813387be69a7dfde0727",
+                "1b70e9c3ee34bcb29dc3d8bb91650e3ad00be1a24225c7e49e4aaea731bb1113"
+              ]
+            }
+          },
+          {
+            "inputTokens": 9609,
+            "outputTokens": 101,
+            "totalTokens": 9710,
+            "cacheReadTokens": 8576,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [
+              "stage_submit"
+            ],
+            "request": {
+              "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "f1c4ff89458fb832c811bc058ddc6beb9ba57e03036e2fbce77c562d21ed5393",
+                "268d761e2b5427d934ebfeaa5432f8c4d158bd20fe3a3bb1a61da600c95f19d5",
+                "cb47aa37f279ff356a7604c3ed0d34b3dffa2283c711f6f2f6d9bd0fa05e6eb9",
+                "9712d28f6b744c7e6dc8db792543152295f029316d52760dc4a0792c59caab05",
+                "72bbee76250ad17d9be639f5607c0e7d8a7cf507d13777ccad64ddb70c8b22b6",
+                "ed8737657ab540e1573c5069431d8c2e2b83a3ea1c7c0c700f1e392e17559785",
+                "1362000d040d734ccf2c85e9d0e434dfb5a8690c5ac53b9b2a111b608319a8b6",
+                "94787f38756cc91794fa95742d8f3c9d1c04f12ed97be0f8c1c94eee40a4fd42",
+                "030ebe6ae62720b634922ce23db5a58a075ce0a75a33d2701438881bff6ef7ec",
+                "5be7443601061e196674e87612daa5a98f06c4adeeb37b51f9593e8f15aa0927",
+                "edbc3146f83f19c564f19369faef18ef1927fa594d5fcb2396c7d8401b6f54ba",
+                "26ecdd9b1d14776960f0c40ae36c69a5aa96944848409eb6e3a06814e35afcb8",
+                "87b345dc5c9c381ce4aeee2a68b53d64023cdecac5d8813387be69a7dfde0727",
+                "1b70e9c3ee34bcb29dc3d8bb91650e3ad00be1a24225c7e49e4aaea731bb1113",
+                "8b97eea1bc36290dd7b484fa4c8e7838a5b53af882453536f85478b1b8759efc",
+                "31c917ca90e50928211cdc1b5ef07f15b08e5b2aaf8c3bfe196fa9861913e3e5",
+                "cb43c02849a63aa90e03100c17a85dc9f40290b14594447381b3ba8cebeea6e9"
+              ]
+            }
+          },
+          {
+            "inputTokens": 9749,
+            "outputTokens": 43,
+            "totalTokens": 9792,
+            "cacheReadTokens": 9472,
+            "cacheReported": true,
+            "reasoningTokens": 10,
+            "toolsCalled": [
+              "stage_read_draft"
+            ],
+            "request": {
+              "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "f1c4ff89458fb832c811bc058ddc6beb9ba57e03036e2fbce77c562d21ed5393",
+                "268d761e2b5427d934ebfeaa5432f8c4d158bd20fe3a3bb1a61da600c95f19d5",
+                "cb47aa37f279ff356a7604c3ed0d34b3dffa2283c711f6f2f6d9bd0fa05e6eb9",
+                "9712d28f6b744c7e6dc8db792543152295f029316d52760dc4a0792c59caab05",
+                "72bbee76250ad17d9be639f5607c0e7d8a7cf507d13777ccad64ddb70c8b22b6",
+                "ed8737657ab540e1573c5069431d8c2e2b83a3ea1c7c0c700f1e392e17559785",
+                "1362000d040d734ccf2c85e9d0e434dfb5a8690c5ac53b9b2a111b608319a8b6",
+                "94787f38756cc91794fa95742d8f3c9d1c04f12ed97be0f8c1c94eee40a4fd42",
+                "030ebe6ae62720b634922ce23db5a58a075ce0a75a33d2701438881bff6ef7ec",
+                "5be7443601061e196674e87612daa5a98f06c4adeeb37b51f9593e8f15aa0927",
+                "edbc3146f83f19c564f19369faef18ef1927fa594d5fcb2396c7d8401b6f54ba",
+                "26ecdd9b1d14776960f0c40ae36c69a5aa96944848409eb6e3a06814e35afcb8",
+                "87b345dc5c9c381ce4aeee2a68b53d64023cdecac5d8813387be69a7dfde0727",
+                "1b70e9c3ee34bcb29dc3d8bb91650e3ad00be1a24225c7e49e4aaea731bb1113",
+                "8b97eea1bc36290dd7b484fa4c8e7838a5b53af882453536f85478b1b8759efc",
+                "31c917ca90e50928211cdc1b5ef07f15b08e5b2aaf8c3bfe196fa9861913e3e5",
+                "cb43c02849a63aa90e03100c17a85dc9f40290b14594447381b3ba8cebeea6e9",
+                "46db6572ecf8b0508e1f2259c3e389215d21e3fac68a03ac9e896d6fc4082c49",
+                "6078cd51f37e7548fe2748667621a5cdc2543455d46e82177dae711a765d584a"
+              ]
+            }
+          },
+          {
+            "inputTokens": 10472,
+            "outputTokens": 62,
+            "totalTokens": 10534,
+            "cacheReadTokens": 9600,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [],
+            "request": {
+              "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "f1c4ff89458fb832c811bc058ddc6beb9ba57e03036e2fbce77c562d21ed5393",
+                "268d761e2b5427d934ebfeaa5432f8c4d158bd20fe3a3bb1a61da600c95f19d5",
+                "cb47aa37f279ff356a7604c3ed0d34b3dffa2283c711f6f2f6d9bd0fa05e6eb9",
+                "9712d28f6b744c7e6dc8db792543152295f029316d52760dc4a0792c59caab05",
+                "72bbee76250ad17d9be639f5607c0e7d8a7cf507d13777ccad64ddb70c8b22b6",
+                "ed8737657ab540e1573c5069431d8c2e2b83a3ea1c7c0c700f1e392e17559785",
+                "1362000d040d734ccf2c85e9d0e434dfb5a8690c5ac53b9b2a111b608319a8b6",
+                "94787f38756cc91794fa95742d8f3c9d1c04f12ed97be0f8c1c94eee40a4fd42",
+                "030ebe6ae62720b634922ce23db5a58a075ce0a75a33d2701438881bff6ef7ec",
+                "5be7443601061e196674e87612daa5a98f06c4adeeb37b51f9593e8f15aa0927",
+                "edbc3146f83f19c564f19369faef18ef1927fa594d5fcb2396c7d8401b6f54ba",
+                "26ecdd9b1d14776960f0c40ae36c69a5aa96944848409eb6e3a06814e35afcb8",
+                "87b345dc5c9c381ce4aeee2a68b53d64023cdecac5d8813387be69a7dfde0727",
+                "1b70e9c3ee34bcb29dc3d8bb91650e3ad00be1a24225c7e49e4aaea731bb1113",
+                "8b97eea1bc36290dd7b484fa4c8e7838a5b53af882453536f85478b1b8759efc",
+                "31c917ca90e50928211cdc1b5ef07f15b08e5b2aaf8c3bfe196fa9861913e3e5",
+                "cb43c02849a63aa90e03100c17a85dc9f40290b14594447381b3ba8cebeea6e9",
+                "46db6572ecf8b0508e1f2259c3e389215d21e3fac68a03ac9e896d6fc4082c49",
+                "6078cd51f37e7548fe2748667621a5cdc2543455d46e82177dae711a765d584a",
+                "0ae731ee4caf87dc87f1a71871151dcc0b46d6d75c040ee70811cf930ffa2998",
+                "729240f2a82a481e1a863f038a0b55dabc5f50800f83921cdaf72b2b490e533c",
+                "e57c7d516ceec0a9a2c24b24fda42a9d97bfa50710a22d4d665b932409a8557a"
+              ]
+            }
+          }
+        ]
+      },
+      "stageBudget": {
+        "maxSteps": 24,
+        "started": 9,
+        "completed": 9,
+        "batches": 4,
+        "knownInputTokens": 76890,
+        "knownOutputTokens": 1339,
+        "unknownUsageSteps": 0
+      },
+      "error": "STAGE_DELIVERY_MISSING",
+      "startedAt": 1796577925658,
+      "finishedAt": 1796577983184,
+      "diagnostics": {
+        "text": "T2 尚未完成。全局概要已暂存；完成校验时发现场次本地键重复，我已修正 Sc1 的键，但 Sc2 仍有同类问题，最终提交未通过。当前仍是暂存状态，不是正式保存。",
+        "tools": [
+          {
+            "id": "call_7664fad9a2f64862918050ef79a632fd",
+            "role": "tool",
+            "toolName": "stage_read_draft",
+            "text": "调用 stage_read_draft",
+            "toolInput": {},
+            "status": "done",
+            "toolOutput": {
+              "overall": false,
+              "chapters": [
+                "NewC1.Ch"
+              ],
+              "scenes": [
+                "NewC1.Sc1",
+                "NewC1.Sc2"
+              ],
+              "events": [
+                "NewC1.E1",
+                "NewC1.E2",
+                "NewC1.E3",
+                "NewC1.E4",
+                "NewC1.E5",
+                "NewC1.E6",
+                "NewC1.E7"
+              ],
+              "reveal": [
+                "NewC1.R1",
+                "NewC1.R2",
+                "NewC1.R3"
+              ],
+              "gaps": [
+                "NewC1.G1",
+                "NewC1.G2",
+                "NewC1.G3"
+              ],
+              "analysis": []
+            }
+          },
+          {
+            "id": "call_7948fdd35b13461f98478d7b25f62b38",
+            "role": "tool",
+            "toolName": "stage_submit",
+            "text": "调用 stage_submit",
+            "toolInput": {
+              "candidate": {
+                "overall": {
+                  "story": "江澄在玻璃房听到广播转述江宁的消息，随后接到带有条件式警告的电话；文本并未证实转述内容及警告条件已在客观层面兑现。",
+                  "theme": "封闭环境中的信息传递与可信度；当前单章范围不足以确立更广泛主题。",
+                  "arc": "本章从玻璃房中的消息接收推进到电话警告，信息压力增加，但未形成已证实的条件兑现或完整解决。",
+                  "structure": "单章内由广播所述消息转向来电警告，叙述依次呈现两个场景；目前仅覆盖C1，不能据此概括跨章结构。",
+                  "reveal": "广播引入关于江宁的转述，电话新增条件式警告；人物接触信息不等于转述属实、他人知情或条件已触发。"
+                }
+              },
+              "finalize": false
+            },
+            "status": "done",
+            "toolOutput": {
+              "status": "partial",
+              "committed": false,
+              "directory": {
+                "overall": true,
+                "chapters": [
+                  "NewC1.Ch"
+                ],
+                "scenes": [
+                  "NewC1.Sc1",
+                  "NewC1.Sc2"
+                ],
+                "events": [
+                  "NewC1.E1",
+                  "NewC1.E2",
+                  "NewC1.E3",
+                  "NewC1.E4",
+                  "NewC1.E5",
+                  "NewC1.E6",
+                  "NewC1.E7"
+                ],
+                "reveal": [
+                  "NewC1.R1",
+                  "NewC1.R2",
+                  "NewC1.R3"
+                ],
+                "gaps": [
+                  "NewC1.G1",
+                  "NewC1.G2",
+                  "NewC1.G3"
+                ],
+                "analysis": []
+              }
+            }
+          },
+          {
+            "id": "call_ef016249138f49e195f16e2d7a241576",
+            "role": "tool",
+            "toolName": "stage_submit",
+            "text": "调用 stage_submit",
+            "toolInput": {
+              "summary": "T2跨章整合：当前目标仅含C1，且无父N或既有章可供跨章对齐；保留T1累计的章场、事件、揭示与缺口对象，不制造跨章关联。补入限定于单章的全局概要；本阶段无旧对象影响，impact为空。",
+              "impacts": [],
+              "finalize": true
+            },
+            "status": "failed",
+            "toolOutput": {
+              "status": "invalid",
+              "committed": false,
+              "error": "duplicate script local key: NewC1.Sc1:jiangcheng"
+            }
+          },
+          {
+            "id": "call_ab4f7c3c004945709b08931f84adb70c",
+            "role": "tool",
+            "toolName": "stage_read_draft",
+            "text": "调用 stage_read_draft",
+            "toolInput": {},
+            "status": "done",
+            "toolOutput": {
+              "overall": true,
+              "chapters": [
+                "NewC1.Ch"
+              ],
+              "scenes": [
+                "NewC1.Sc1",
+                "NewC1.Sc2"
+              ],
+              "events": [
+                "NewC1.E1",
+                "NewC1.E2",
+                "NewC1.E3",
+                "NewC1.E4",
+                "NewC1.E5",
+                "NewC1.E6",
+                "NewC1.E7"
+              ],
+              "reveal": [
+                "NewC1.R1",
+                "NewC1.R2",
+                "NewC1.R3"
+              ],
+              "gaps": [
+                "NewC1.G1",
+                "NewC1.G2",
+                "NewC1.G3"
+              ],
+              "analysis": []
+            }
+          },
+          {
+            "id": "call_2867638e62fa40e3a2bb42d25dd72fdb",
+            "role": "tool",
+            "toolName": "stage_read_draft",
+            "text": "调用 stage_read_draft",
+            "toolInput": {
+              "collection": "scenes",
+              "ref": "NewC1.Sc1"
+            },
+            "status": "done",
+            "toolOutput": {
+              "ref": "NewC1.Sc1",
+              "chapter": "NewC1.Ch",
+              "title": "怀表与车票交给江澄",
+              "location": "江宁与江澄所在处，具体地点未明",
+              "storyTime": "十一月最后一个星期五下午四点；江宁转述前一晚发生的事",
+              "narrativeMode": "present",
+              "evidence": [
+                {
+                  "quote": "十一月的最后一个星期五，下午四点，修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。表盖里面夹着一张没有日期的车票。他说：“昨晚有人把它塞进门缝，那人穿蓝色雨衣。”江澄没看见那个人，只看见票根上有半枚红印。",
+                  "start": 8,
+                  "end": 111
+                }
+              ],
+              "details": {
+                "mentions": [
+                  {
+                    "key": "jiangning",
+                    "evidence": [
+                      {
+                        "quote": "修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄",
+                        "start": 25,
+                        "end": 49
+                      }
+                    ],
+                    "surface": "江宁",
+                    "category": "person",
+                    "role": "修表匠、江澄的哥哥"
+                  },
+                  {
+                    "key": "jiangcheng",
+                    "evidence": [
+                      {
+                        "quote": "交给妹妹江澄",
+                        "start": 43,
+                        "end": 49
+                      }
+                    ],
+                    "surface": "江澄",
+                    "category": "person",
+                    "role": "江宁的妹妹"
+                  },
+                  {
+                    "key": "watch",
+                    "evidence": [
+                      {
+                        "quote": "江宁把一只停在三点十七分的怀表交给妹妹江澄",
+                        "start": 28,
+                        "end": 49
+                      }
+                    ],
+                    "surface": "怀表",
+                    "category": "object",
+                    "role": "江宁交给江澄的表；表盖内夹车票"
+                  },
+                  {
+                    "key": "ticket",
+                    "evidence": [
+                      {
+                        "quote": "表盖里面夹着一张没有日期的车票",
+                        "start": 50,
+                        "end": 65
+                      }
+                    ],
+                    "surface": "车票",
+                    "category": "object",
+                    "role": "夹在怀表表盖内，无日期"
+                  },
+                  {
+                    "key": "person",
+                    "evidence": [
+                      {
+                        "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣",
+                        "start": 70,
+                        "end": 88
+                      }
+                    ],
+                    "surface": "有人／那人",
+                    "category": "person",
+                    "role": "江宁转述的塞票者，身份未明"
+                  },
+                  {
+                    "key": "redmark",
+                    "evidence": [
+                      {
+                        "quote": "江澄没看见那个人，只看见票根上有半枚红印",
+                        "start": 90,
+                        "end": 110
+                      }
+                    ],
+                    "surface": "半枚红印",
+                    "category": "object",
+                    "role": "江澄所见票根上的印记"
+                  }
+                ],
+                "perspectives": [
+                  {
+                    "key": "jiangcheng",
+                    "evidence": [
+                      {
+                        "quote": "江澄没看见那个人，只看见票根上有半枚红印",
+                        "start": 90,
+                        "end": 110
+                      }
+                    ],
+                    "focalizer": {
+                      "object": "NewC1.Sc1",
+                      "key": "jiangcheng"
+                    },
+                    "access": "江澄未看见塞票者，只看见票根上的半枚红印。"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "call_ae7537f003e440f080dc55375eeef43a",
+            "role": "tool",
+            "toolName": "stage_submit",
+            "text": "调用 stage_submit",
+            "toolInput": {
+              "candidate": {
+                "scenes": [
+                  {
+                    "ref": "NewC1.Sc1",
+                    "chapter": "NewC1.Ch",
+                    "title": "怀表与车票交给江澄",
+                    "location": "江宁与江澄所在处，具体地点未明",
+                    "storyTime": "十一月最后一个星期五下午四点；江宁转述前一晚发生的事",
+                    "narrativeMode": "present",
+                    "evidence": [
+                      {
+                        "quote": "十一月的最后一个星期五，下午四点，修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。表盖里面夹着一张没有日期的车票。他说：“昨晚有人把它塞进门缝，那人穿蓝色雨衣。”江澄没看见那个人，只看见票根上有半枚红印。"
+                      }
+                    ],
+                    "details": {
+                      "mentions": [
+                        {
+                          "key": "jiangning",
+                          "evidence": [
+                            {
+                              "quote": "修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄"
+                            }
+                          ],
+                          "surface": "江宁",
+                          "category": "person",
+                          "role": "修表匠、江澄的哥哥"
+                        },
+                        {
+                          "key": "jiangcheng",
+                          "evidence": [
+                            {
+                              "quote": "交给妹妹江澄"
+                            }
+                          ],
+                          "surface": "江澄",
+                          "category": "person",
+                          "role": "江宁的妹妹"
+                        },
+                        {
+                          "key": "watch",
+                          "evidence": [
+                            {
+                              "quote": "江宁把一只停在三点十七分的怀表交给妹妹江澄"
+                            }
+                          ],
+                          "surface": "怀表",
+                          "category": "object",
+                          "role": "江宁交给江澄的表；表盖内夹车票"
+                        },
+                        {
+                          "key": "ticket",
+                          "evidence": [
+                            {
+                              "quote": "表盖里面夹着一张没有日期的车票"
+                            }
+                          ],
+                          "surface": "车票",
+                          "category": "object",
+                          "role": "夹在怀表表盖内，无日期"
+                        },
+                        {
+                          "key": "person",
+                          "evidence": [
+                            {
+                              "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣"
+                            }
+                          ],
+                          "surface": "有人／那人",
+                          "category": "person",
+                          "role": "江宁转述的塞票者，身份未明"
+                        },
+                        {
+                          "key": "redmark",
+                          "evidence": [
+                            {
+                              "quote": "江澄没看见那个人，只看见票根上有半枚红印"
+                            }
+                          ],
+                          "surface": "半枚红印",
+                          "category": "object",
+                          "role": "江澄所见票根上的印记"
+                        }
+                      ],
+                      "perspectives": [
+                        {
+                          "key": "jcView",
+                          "evidence": [
+                            {
+                              "quote": "江澄没看见那个人，只看见票根上有半枚红印"
+                            }
+                          ],
+                          "focalizer": {
+                            "object": "NewC1.Sc1",
+                            "key": "jiangcheng"
+                          },
+                          "access": "江澄未看见塞票者，只看见票根上的半枚红印。"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "finalize": false
+            },
+            "status": "done",
+            "toolOutput": {
+              "status": "partial",
+              "committed": false,
+              "directory": {
+                "overall": true,
+                "chapters": [
+                  "NewC1.Ch"
+                ],
+                "scenes": [
+                  "NewC1.Sc1",
+                  "NewC1.Sc2"
+                ],
+                "events": [
+                  "NewC1.E1",
+                  "NewC1.E2",
+                  "NewC1.E3",
+                  "NewC1.E4",
+                  "NewC1.E5",
+                  "NewC1.E6",
+                  "NewC1.E7"
+                ],
+                "reveal": [
+                  "NewC1.R1",
+                  "NewC1.R2",
+                  "NewC1.R3"
+                ],
+                "gaps": [
+                  "NewC1.G1",
+                  "NewC1.G2",
+                  "NewC1.G3"
+                ],
+                "analysis": []
+              }
+            }
+          },
+          {
+            "id": "call_0891ec45e8004fd5bedc4194fd9daa7d",
+            "role": "tool",
+            "toolName": "stage_submit",
+            "text": "调用 stage_submit",
+            "toolInput": {
+              "summary": "T2跨章整合：当前目标仅含C1，且无父N或既有章可供跨章对齐；保留T1累计的章场、事件、揭示与缺口对象，不制造跨章关联。补入限定于单章的全局概要；本阶段无旧对象影响，impact为空。",
+              "impacts": [],
+              "finalize": true
+            },
+            "status": "failed",
+            "toolOutput": {
+              "status": "invalid",
+              "committed": false,
+              "error": "duplicate script local key: NewC1.Sc2:jiangcheng"
+            }
+          },
+          {
+            "id": "call_b44d784591c842e6a9fe7094b91a4a20",
+            "role": "tool",
+            "toolName": "stage_read_draft",
+            "text": "调用 stage_read_draft",
+            "toolInput": {
+              "collection": "scenes",
+              "ref": "NewC1.Sc2"
+            },
+            "status": "done",
+            "toolOutput": {
+              "ref": "NewC1.Sc2",
+              "chapter": "NewC1.Ch",
+              "title": "车站来电与玻璃房",
+              "location": "旧车站及站台尽头的玻璃房",
+              "storyTime": "傍晚；含七年前冬天的回忆",
+              "narrativeMode": "present",
+              "evidence": [
+                {
+                  "quote": "傍晚，车站广播通知末班车取消。江澄把表收进口袋，正准备离开时，电话响了。陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。江澄望向站台尽头，玻璃房里黑着。",
+                  "start": 161,
+                  "end": 244
+                },
+                {
+                  "quote": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。她记得指针也是三点十七分，却不能确定眼前的是同一只。",
+                  "start": 112,
+                  "end": 160
+                }
+              ],
+              "details": {
+                "mentions": [
+                  {
+                    "key": "jiangcheng",
+                    "evidence": [
+                      {
+                        "quote": "江澄把表收进口袋",
+                        "start": 176,
+                        "end": 184
+                      }
+                    ],
+                    "surface": "江澄",
+                    "category": "person",
+                    "role": "收表者及电话接听者"
+                  },
+                  {
+                    "key": "watch",
+                    "evidence": [
+                      {
+                        "quote": "江澄把表收进口袋",
+                        "start": 176,
+                        "end": 184
+                      }
+                    ],
+                    "surface": "表",
+                    "category": "object",
+                    "role": "由语境指当前收到的怀表"
+                  },
+                  {
+                    "key": "oldwatch",
+                    "evidence": [
+                      {
+                        "quote": "见过父亲的怀表",
+                        "start": 126,
+                        "end": 133
+                      }
+                    ],
+                    "surface": "父亲的怀表",
+                    "category": "object",
+                    "role": "江澄七年前见过的怀表；与当前怀表是否同一未定"
+                  },
+                  {
+                    "key": "broadcast",
+                    "evidence": [
+                      {
+                        "quote": "车站广播通知末班车取消",
+                        "start": 164,
+                        "end": 175
+                      }
+                    ],
+                    "surface": "车站广播",
+                    "category": "other",
+                    "role": "宣布末班车取消的广播"
+                  },
+                  {
+                    "key": "woman",
+                    "evidence": [
+                      {
+                        "quote": "陌生女人说",
+                        "start": 197,
+                        "end": 202
+                      }
+                    ],
+                    "surface": "陌生女人",
+                    "category": "person",
+                    "role": "电话中的说话者，身份未明"
+                  },
+                  {
+                    "key": "stationmaster",
+                    "evidence": [
+                      {
+                        "quote": "别把表交给站长",
+                        "start": 212,
+                        "end": 219
+                      }
+                    ],
+                    "surface": "站长",
+                    "category": "person",
+                    "role": "电话指令所提及的对象，未现身"
+                  },
+                  {
+                    "key": "glasshouse",
+                    "evidence": [
+                      {
+                        "quote": "玻璃房里黑着",
+                        "start": 237,
+                        "end": 243
+                      }
+                    ],
+                    "surface": "玻璃房",
+                    "category": "place",
+                    "role": "站台尽头的房间"
+                  }
+                ],
+                "perspectives": [
+                  {
+                    "key": "jiangcheng",
+                    "evidence": [
+                      {
+                        "quote": "江澄望向站台尽头，玻璃房里黑着",
+                        "start": 228,
+                        "end": 243
+                      }
+                    ],
+                    "focalizer": {
+                      "object": "NewC1.Sc2",
+                      "key": "jiangcheng"
+                    },
+                    "access": "江澄望见玻璃房当时黑着；她记得七年前所见怀表的读数，但不能确认同一性。"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "finishReason": "stop",
+        "terminalError": {
+          "category": "Error"
+        }
+      }
+    },
+    {
+      "id": "4b6ebc54-efb6-44d9-895d-f6974171ffae",
+      "usage": {
+        "inputTokens": 56397,
+        "outputTokens": 4357,
+        "totalTokens": 60754,
+        "cacheReadTokens": 43008,
+        "reasoningTokens": 155,
+        "contextTokens": 12663,
+        "steps": [
+          {
+            "inputTokens": 7200,
+            "outputTokens": 22,
+            "totalTokens": 7222,
+            "cacheReadTokens": 0,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [
+              "stage_directory"
+            ],
+            "request": {
+              "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "fa28496e14d8ee313e6cdb0800d0b690bf24215ffdb63e4cdd5db64e042c5b23",
+                "ca274181cfbf707fa35a87264077fafbacb4c278587ddd15f58134e1f4b95055"
+              ]
+            }
+          },
+          {
+            "inputTokens": 7323,
+            "outputTokens": 74,
+            "totalTokens": 7397,
+            "cacheReadTokens": 7040,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [
+              "stage_read_range",
+              "stage_read_range"
+            ],
+            "request": {
+              "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "fa28496e14d8ee313e6cdb0800d0b690bf24215ffdb63e4cdd5db64e042c5b23",
+                "ca274181cfbf707fa35a87264077fafbacb4c278587ddd15f58134e1f4b95055",
+                "0bf39f135f790bd08d053a131ac9b92c1da80c8e0279395b9cfb771e29051553",
+                "f292ba8fc34bb6957e1ffec99b8a6b03b316b6467418c0a8059dc43acee61764"
+              ]
+            }
+          },
+          {
+            "inputTokens": 8132,
+            "outputTokens": 770,
+            "totalTokens": 8902,
+            "cacheReadTokens": 7168,
+            "cacheReported": true,
+            "reasoningTokens": 59,
+            "toolsCalled": [
+              "stage_submit"
+            ],
+            "request": {
+              "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "fa28496e14d8ee313e6cdb0800d0b690bf24215ffdb63e4cdd5db64e042c5b23",
+                "ca274181cfbf707fa35a87264077fafbacb4c278587ddd15f58134e1f4b95055",
+                "0bf39f135f790bd08d053a131ac9b92c1da80c8e0279395b9cfb771e29051553",
+                "f292ba8fc34bb6957e1ffec99b8a6b03b316b6467418c0a8059dc43acee61764",
+                "4545feafd609ff377cf6546de3fdd7500eef5ad06033de8fc1b87c7ae46981dc",
+                "53fcc0888eebc64a25cafc903640b272bdda101c84bc3c22144ba61cb4676bba",
+                "9fa21b1afefdf0d2e6943f975193bb6b812122053350d27ef162e40d925727e1",
+                "f4dd045aa2dc1debc554ced0d2d79f0d519495c85c06f345a101745a7caaf8f4"
+              ]
+            }
+          },
+          {
+            "inputTokens": 8964,
+            "outputTokens": 3125,
+            "totalTokens": 12089,
+            "cacheReadTokens": 7936,
+            "cacheReported": true,
+            "reasoningTokens": 42,
+            "toolsCalled": [
+              "stage_submit"
+            ],
+            "request": {
+              "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "fa28496e14d8ee313e6cdb0800d0b690bf24215ffdb63e4cdd5db64e042c5b23",
+                "ca274181cfbf707fa35a87264077fafbacb4c278587ddd15f58134e1f4b95055",
+                "0bf39f135f790bd08d053a131ac9b92c1da80c8e0279395b9cfb771e29051553",
+                "f292ba8fc34bb6957e1ffec99b8a6b03b316b6467418c0a8059dc43acee61764",
+                "4545feafd609ff377cf6546de3fdd7500eef5ad06033de8fc1b87c7ae46981dc",
+                "53fcc0888eebc64a25cafc903640b272bdda101c84bc3c22144ba61cb4676bba",
+                "9fa21b1afefdf0d2e6943f975193bb6b812122053350d27ef162e40d925727e1",
+                "f4dd045aa2dc1debc554ced0d2d79f0d519495c85c06f345a101745a7caaf8f4",
+                "ab32bb8b96cc21915ee2206ff25e5174e4465f78f2fc73c0034a598d92132204",
+                "379b93e23de474227657589620acbb86db2aa624e939b585d4c9901282d17fc6",
+                "9c7051b9614cf1f160b1d2c1855bc330c0ec7d01131e5da703228e21c3986b60"
+              ]
+            }
+          },
+          {
+            "inputTokens": 12235,
+            "outputTokens": 246,
+            "totalTokens": 12481,
+            "cacheReadTokens": 8832,
+            "cacheReported": true,
+            "reasoningTokens": 54,
+            "toolsCalled": [
+              "stage_submit"
+            ],
+            "request": {
+              "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "fa28496e14d8ee313e6cdb0800d0b690bf24215ffdb63e4cdd5db64e042c5b23",
+                "ca274181cfbf707fa35a87264077fafbacb4c278587ddd15f58134e1f4b95055",
+                "0bf39f135f790bd08d053a131ac9b92c1da80c8e0279395b9cfb771e29051553",
+                "f292ba8fc34bb6957e1ffec99b8a6b03b316b6467418c0a8059dc43acee61764",
+                "4545feafd609ff377cf6546de3fdd7500eef5ad06033de8fc1b87c7ae46981dc",
+                "53fcc0888eebc64a25cafc903640b272bdda101c84bc3c22144ba61cb4676bba",
+                "9fa21b1afefdf0d2e6943f975193bb6b812122053350d27ef162e40d925727e1",
+                "f4dd045aa2dc1debc554ced0d2d79f0d519495c85c06f345a101745a7caaf8f4",
+                "ab32bb8b96cc21915ee2206ff25e5174e4465f78f2fc73c0034a598d92132204",
+                "379b93e23de474227657589620acbb86db2aa624e939b585d4c9901282d17fc6",
+                "9c7051b9614cf1f160b1d2c1855bc330c0ec7d01131e5da703228e21c3986b60",
+                "b49d9f6c90366b0aa268dbb27ca9ea27c37a6e8f7539d31d01b06a2396e6b596",
+                "a5c0e9632c8737320bdebe2544a6e30a51da3db1c6cdbfa16763f6227a1ea0ef",
+                "2c4daffd15f0d8c52d7430f53c7a64b8c36fec7d976d1229e470ed21d8111b97"
+              ]
+            }
+          },
+          {
+            "inputTokens": 12543,
+            "outputTokens": 120,
+            "totalTokens": 12663,
+            "cacheReadTokens": 12032,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [],
+            "request": {
+              "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "fa28496e14d8ee313e6cdb0800d0b690bf24215ffdb63e4cdd5db64e042c5b23",
+                "ca274181cfbf707fa35a87264077fafbacb4c278587ddd15f58134e1f4b95055",
+                "0bf39f135f790bd08d053a131ac9b92c1da80c8e0279395b9cfb771e29051553",
+                "f292ba8fc34bb6957e1ffec99b8a6b03b316b6467418c0a8059dc43acee61764",
+                "4545feafd609ff377cf6546de3fdd7500eef5ad06033de8fc1b87c7ae46981dc",
+                "53fcc0888eebc64a25cafc903640b272bdda101c84bc3c22144ba61cb4676bba",
+                "9fa21b1afefdf0d2e6943f975193bb6b812122053350d27ef162e40d925727e1",
+                "f4dd045aa2dc1debc554ced0d2d79f0d519495c85c06f345a101745a7caaf8f4",
+                "ab32bb8b96cc21915ee2206ff25e5174e4465f78f2fc73c0034a598d92132204",
+                "379b93e23de474227657589620acbb86db2aa624e939b585d4c9901282d17fc6",
+                "9c7051b9614cf1f160b1d2c1855bc330c0ec7d01131e5da703228e21c3986b60",
+                "b49d9f6c90366b0aa268dbb27ca9ea27c37a6e8f7539d31d01b06a2396e6b596",
+                "a5c0e9632c8737320bdebe2544a6e30a51da3db1c6cdbfa16763f6227a1ea0ef",
+                "2c4daffd15f0d8c52d7430f53c7a64b8c36fec7d976d1229e470ed21d8111b97",
+                "153d128446d5252f86ab754ac73b9d8b5106efa430cfe92f584a6f8f7b4d4094",
+                "2bf0350e917bebd2b72392359c0a230a537d188091e586d08d1d7f07ce0ebebd",
+                "eb02cbda5f9673f79d6e6dadda8df5c9ae82dca691f1540025ce7a848fb8696e"
+              ]
+            }
+          }
+        ]
+      },
+      "stageBudget": {
+        "maxSteps": 24,
+        "started": 6,
+        "completed": 6,
+        "batches": 3,
+        "knownInputTokens": 56397,
+        "knownOutputTokens": 4357,
+        "unknownUsageSteps": 0
+      },
+      "startedAt": 1796577836484,
+      "finishedAt": 1796577925491,
+      "diagnostics": {
+        "text": "T1-1 的 C1《玻璃房》阶段分析已完成并通过阶段检查点。覆盖范围为 [0,245)：标题段标记为 context，正文段均已分析。已记录两场、相关事件与命题、信息揭示及开放缺口；特别保留了塞表者陈述未经独立证实、怀表是否为同一只尚不确定，以及来电警告的条件尚未确认触发等边界。\n\n这是阶段完成回执，不代表正式发布或保存 N。",
+        "tools": [
+          {
+            "id": "call_a17af615025c44d2a8396bbb33e430db",
+            "role": "tool",
+            "toolName": "stage_directory",
+            "text": "调用 stage_directory",
+            "toolInput": {
+              "chapterKey": "C1"
+            },
+            "status": "done",
+            "toolOutput": {
+              "key": "C1",
+              "kind": "author",
+              "title": "玻璃房",
+              "start": 0,
+              "end": 245,
+              "segments": [
+                {
+                  "key": "C1.P1",
+                  "start": 0,
+                  "end": 8
+                },
+                {
+                  "key": "C1.P2",
+                  "start": 8,
+                  "end": 112
+                },
+                {
+                  "key": "C1.P3",
+                  "start": 112,
+                  "end": 161
+                },
+                {
+                  "key": "C1.P4",
+                  "start": 161,
+                  "end": 245
+                }
+              ]
+            }
+          },
+          {
+            "id": "call_d206682a91864882967442bbe756ef01",
+            "role": "tool",
+            "toolName": "stage_read_range",
+            "text": "调用 stage_read_range",
+            "toolInput": {
+              "chapterKey": "C1",
+              "start": 0,
+              "end": 112
+            },
+            "status": "done",
+            "toolOutput": {
+              "sourceRef": "S@1",
+              "sourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+              "chapterKey": "C1",
+              "start": 0,
+              "end": 112,
+              "sha256": "3c4cf5cc5ed05a625f5fd032a6e49273ff2b1bfe14b2bee277bcf949425f3e0d",
+              "text": "第一章　玻璃房\n十一月的最后一个星期五，下午四点，修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。表盖里面夹着一张没有日期的车票。他说：“昨晚有人把它塞进门缝，那人穿蓝色雨衣。”江澄没看见那个人，只看见票根上有半枚红印。\n",
+              "lines": [
+                {
+                  "line": 1,
+                  "quote": "第一章　玻璃房"
+                },
+                {
+                  "line": 2,
+                  "quote": "十一月的最后一个星期五，下午四点，修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。表盖里面夹着一张没有日期的车票。他说：“昨晚有人把它塞进门缝，那人穿蓝色雨衣。”江澄没看见那个人，只看见票根上有半枚红印。"
+                },
+                {
+                  "line": 3,
+                  "quote": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "call_8ebdb017e6ef4780ba50264fe3ef705b",
+            "role": "tool",
+            "toolName": "stage_read_range",
+            "text": "调用 stage_read_range",
+            "toolInput": {
+              "chapterKey": "C1",
+              "start": 112,
+              "end": 245
+            },
+            "status": "done",
+            "toolOutput": {
+              "sourceRef": "S@1",
+              "sourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+              "chapterKey": "C1",
+              "start": 112,
+              "end": 245,
+              "sha256": "d1c17898f638c3f72d5bd0e52b3e0b3d8d79e7933b5364629b6265e6f13eca16",
+              "text": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。她记得指针也是三点十七分，却不能确定眼前的是同一只。\n傍晚，车站广播通知末班车取消。江澄把表收进口袋，正准备离开时，电话响了。陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。江澄望向站台尽头，玻璃房里黑着。\n",
+              "lines": [
+                {
+                  "line": 3,
+                  "quote": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。她记得指针也是三点十七分，却不能确定眼前的是同一只。"
+                },
+                {
+                  "line": 4,
+                  "quote": "傍晚，车站广播通知末班车取消。江澄把表收进口袋，正准备离开时，电话响了。陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。江澄望向站台尽头，玻璃房里黑着。"
+                },
+                {
+                  "line": 5,
+                  "quote": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "call_3f9f099b0da24fb681b25bfe84b48ee4",
+            "role": "tool",
+            "toolName": "stage_submit",
+            "text": "调用 stage_submit",
+            "toolInput": {
+              "candidate": {
+                "chapters": [
+                  {
+                    "ref": "NewC1.Ch",
+                    "title": "玻璃房",
+                    "scenes": [
+                      "NewC1.Sc1",
+                      "NewC1.Sc2"
+                    ]
+                  }
+                ],
+                "scenes": [
+                  {
+                    "ref": "NewC1.Sc1",
+                    "chapter": "NewC1.Ch",
+                    "title": "怀表与车票交给江澄",
+                    "location": "江宁与江澄所在处，具体地点未明",
+                    "storyTime": "十一月最后一个星期五下午四点；江宁转述前一晚发生的事",
+                    "narrativeMode": "present",
+                    "evidence": [
+                      {
+                        "quote": "十一月的最后一个星期五，下午四点，修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。表盖里面夹着一张没有日期的车票。他说：“昨晚有人把它塞进门缝，那人穿蓝色雨衣。”江澄没看见那个人，只看见票根上有半枚红印。",
+                        "line": 2
+                      }
+                    ],
+                    "details": {
+                      "mentions": [
+                        {
+                          "key": "jiangning",
+                          "evidence": [
+                            {
+                              "quote": "修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄",
+                              "line": 2
+                            }
+                          ],
+                          "surface": "江宁",
+                          "category": "person",
+                          "role": "修表匠、江澄的哥哥"
+                        },
+                        {
+                          "key": "jiangcheng",
+                          "evidence": [
+                            {
+                              "quote": "交给妹妹江澄",
+                              "line": 2
+                            }
+                          ],
+                          "surface": "江澄",
+                          "category": "person",
+                          "role": "江宁的妹妹"
+                        },
+                        {
+                          "key": "watch",
+                          "evidence": [
+                            {
+                              "quote": "江宁把一只停在三点十七分的怀表交给妹妹江澄",
+                              "line": 2
+                            }
+                          ],
+                          "surface": "怀表",
+                          "category": "object",
+                          "role": "江宁交给江澄的表；表盖内夹车票"
+                        },
+                        {
+                          "key": "ticket",
+                          "evidence": [
+                            {
+                              "quote": "表盖里面夹着一张没有日期的车票",
+                              "line": 2
+                            }
+                          ],
+                          "surface": "车票",
+                          "category": "object",
+                          "role": "夹在怀表表盖内，无日期"
+                        },
+                        {
+                          "key": "person",
+                          "evidence": [
+                            {
+                              "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣",
+                              "line": 2
+                            }
+                          ],
+                          "surface": "有人／那人",
+                          "category": "person",
+                          "role": "江宁转述的塞票者，身份未明"
+                        },
+                        {
+                          "key": "redmark",
+                          "evidence": [
+                            {
+                              "quote": "江澄没看见那个人，只看见票根上有半枚红印",
+                              "line": 2
+                            }
+                          ],
+                          "surface": "半枚红印",
+                          "category": "object",
+                          "role": "江澄所见票根上的印记"
+                        }
+                      ],
+                      "perspectives": [
+                        {
+                          "key": "jiangcheng",
+                          "evidence": [
+                            {
+                              "quote": "江澄没看见那个人，只看见票根上有半枚红印",
+                              "line": 2
+                            }
+                          ],
+                          "focalizer": {
+                            "object": "NewC1.Sc1",
+                            "key": "jiangcheng"
+                          },
+                          "access": "江澄未看见塞票者，只看见票根上的半枚红印。"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "summary": "暂存C1章框架及第一场：当前下午江宁交表、转述昨晚塞票者；尚未把转述内容当作已核实事实。",
+              "finalize": false
+            },
+            "status": "done",
+            "toolOutput": {
+              "status": "partial",
+              "committed": false,
+              "directory": {
+                "overall": false,
+                "chapters": [
+                  "NewC1.Ch"
+                ],
+                "scenes": [
+                  "NewC1.Sc1"
+                ],
+                "events": [],
+                "reveal": [],
+                "gaps": [],
+                "analysis": []
+              }
+            }
+          },
+          {
+            "id": "call_d7a2a078f8f74aaa8c249ac7b87e0295",
+            "role": "tool",
+            "toolName": "stage_submit",
+            "text": "调用 stage_submit",
+            "toolInput": {
+              "candidate": {
+                "scenes": [
+                  {
+                    "ref": "NewC1.Sc2",
+                    "chapter": "NewC1.Ch",
+                    "title": "车站来电与玻璃房",
+                    "location": "旧车站及站台尽头的玻璃房",
+                    "storyTime": "傍晚；含七年前冬天的回忆",
+                    "narrativeMode": "present",
+                    "evidence": [
+                      {
+                        "quote": "傍晚，车站广播通知末班车取消。江澄把表收进口袋，正准备离开时，电话响了。陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。江澄望向站台尽头，玻璃房里黑着。",
+                        "line": 4
+                      },
+                      {
+                        "quote": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。她记得指针也是三点十七分，却不能确定眼前的是同一只。",
+                        "line": 3
+                      }
+                    ],
+                    "details": {
+                      "mentions": [
+                        {
+                          "key": "jiangcheng",
+                          "evidence": [
+                            {
+                              "quote": "江澄把表收进口袋",
+                              "line": 4
+                            }
+                          ],
+                          "surface": "江澄",
+                          "category": "person",
+                          "role": "收表者及电话接听者"
+                        },
+                        {
+                          "key": "watch",
+                          "evidence": [
+                            {
+                              "quote": "江澄把表收进口袋",
+                              "line": 4
+                            }
+                          ],
+                          "surface": "表",
+                          "category": "object",
+                          "role": "由语境指当前收到的怀表"
+                        },
+                        {
+                          "key": "oldwatch",
+                          "evidence": [
+                            {
+                              "quote": "见过父亲的怀表",
+                              "line": 3
+                            }
+                          ],
+                          "surface": "父亲的怀表",
+                          "category": "object",
+                          "role": "江澄七年前见过的怀表；与当前怀表是否同一未定"
+                        },
+                        {
+                          "key": "broadcast",
+                          "evidence": [
+                            {
+                              "quote": "车站广播通知末班车取消",
+                              "line": 4
+                            }
+                          ],
+                          "surface": "车站广播",
+                          "category": "other",
+                          "role": "宣布末班车取消的广播"
+                        },
+                        {
+                          "key": "woman",
+                          "evidence": [
+                            {
+                              "quote": "陌生女人说",
+                              "line": 4
+                            }
+                          ],
+                          "surface": "陌生女人",
+                          "category": "person",
+                          "role": "电话中的说话者，身份未明"
+                        },
+                        {
+                          "key": "stationmaster",
+                          "evidence": [
+                            {
+                              "quote": "别把表交给站长",
+                              "line": 4
+                            }
+                          ],
+                          "surface": "站长",
+                          "category": "person",
+                          "role": "电话指令所提及的对象，未现身"
+                        },
+                        {
+                          "key": "glasshouse",
+                          "evidence": [
+                            {
+                              "quote": "玻璃房里黑着",
+                              "line": 4
+                            }
+                          ],
+                          "surface": "玻璃房",
+                          "category": "place",
+                          "role": "站台尽头的房间"
+                        }
+                      ],
+                      "perspectives": [
+                        {
+                          "key": "jiangcheng",
+                          "evidence": [
+                            {
+                              "quote": "江澄望向站台尽头，玻璃房里黑着",
+                              "line": 4
+                            }
+                          ],
+                          "focalizer": {
+                            "object": "NewC1.Sc2",
+                            "key": "jiangcheng"
+                          },
+                          "access": "江澄望见玻璃房当时黑着；她记得七年前所见怀表的读数，但不能确认同一性。"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "events": [
+                  {
+                    "ref": "NewC1.E1",
+                    "kind": "fact",
+                    "text": "江宁在十一月最后一个星期五下午四点将停在三点十七分的怀表交给江澄，表内夹有无日期车票。",
+                    "evidence": [
+                      {
+                        "quote": "十一月的最后一个星期五，下午四点，修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。表盖里面夹着一张没有日期的车票。",
+                        "line": 2
+                      }
+                    ],
+                    "scene": "NewC1.Sc1",
+                    "causes": [],
+                    "details": {
+                      "eventKind": "action",
+                      "status": "occurred",
+                      "participants": [
+                        {
+                          "mention": {
+                            "object": "NewC1.Sc1",
+                            "key": "jiangning"
+                          },
+                          "role": "交付者"
+                        },
+                        {
+                          "mention": {
+                            "object": "NewC1.Sc1",
+                            "key": "jiangcheng"
+                          },
+                          "role": "接收者"
+                        },
+                        {
+                          "mention": {
+                            "object": "NewC1.Sc1",
+                            "key": "watch"
+                          },
+                          "role": "交付物"
+                        }
+                      ],
+                      "claims": [],
+                      "storyTimes": [
+                        {
+                          "key": "t1",
+                          "evidence": [
+                            {
+                              "quote": "十一月的最后一个星期五，下午四点",
+                              "line": 2
+                            }
+                          ],
+                          "expression": "十一月最后一个星期五下午四点",
+                          "status": "known"
+                        }
+                      ],
+                      "links": []
+                    }
+                  },
+                  {
+                    "ref": "NewC1.E2",
+                    "kind": "fact",
+                    "text": "江宁向江澄转述昨晚有人将表塞进门缝，并说那人穿蓝色雨衣；该塞表者及其描述没有独立核实。",
+                    "evidence": [
+                      {
+                        "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣",
+                        "line": 2
+                      }
+                    ],
+                    "scene": "NewC1.Sc1",
+                    "causes": [],
+                    "details": {
+                      "eventKind": "speech",
+                      "status": "occurred",
+                      "participants": [
+                        {
+                          "mention": {
+                            "object": "NewC1.Sc1",
+                            "key": "jiangning"
+                          },
+                          "role": "转述者"
+                        },
+                        {
+                          "mention": {
+                            "object": "NewC1.Sc1",
+                            "key": "jiangcheng"
+                          },
+                          "role": "听者"
+                        }
+                      ],
+                      "claims": [
+                        {
+                          "key": "claim1",
+                          "evidence": [
+                            {
+                              "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣",
+                              "line": 2
+                            }
+                          ],
+                          "proposition": "昨晚有人把表塞进门缝，且此人穿蓝色雨衣",
+                          "attribution": "江宁",
+                          "mode": "report",
+                          "polarity": "affirm",
+                          "truthStatus": "asserted",
+                          "contentTime": "昨晚"
+                        }
+                      ],
+                      "storyTimes": [],
+                      "links": []
+                    }
+                  },
+                  {
+                    "ref": "NewC1.E3",
+                    "kind": "fact",
+                    "text": "江澄没有看见塞票者，只看见车票票根上的半枚红印。",
+                    "evidence": [
+                      {
+                        "quote": "江澄没看见那个人，只看见票根上有半枚红印",
+                        "line": 2
+                      }
+                    ],
+                    "scene": "NewC1.Sc1",
+                    "causes": [],
+                    "details": {
+                      "eventKind": "perception",
+                      "status": "occurred",
+                      "participants": [
+                        {
+                          "mention": {
+                            "object": "NewC1.Sc1",
+                            "key": "jiangcheng"
+                          },
+                          "role": "感知者"
+                        },
+                        {
+                          "mention": {
+                            "object": "NewC1.Sc1",
+                            "key": "redmark"
+                          },
+                          "role": "所见印记"
+                        }
+                      ],
+                      "claims": [
+                        {
+                          "key": "claim1",
+                          "evidence": [
+                            {
+                              "quote": "江澄没看见那个人",
+                              "line": 2
+                            }
+                          ],
+                          "proposition": "江澄看见塞票者",
+                          "attribution": "叙述",
+                          "mode": "observation",
+                          "polarity": "neg",
+                          "truthStatus": "text-supported"
+                        }
+                      ],
+                      "storyTimes": [],
+                      "links": []
+                    }
+                  },
+                  {
+                    "ref": "NewC1.E4",
+                    "kind": "fact",
+                    "text": "江澄回忆七年前冬天在旧车站见过父亲的怀表，记得指针也是三点十七分，但不能确定与眼前的表为同一只。",
+                    "evidence": [
+                      {
+                        "quote": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。她记得指针也是三点十七分，却不能确定眼前的是同一只。",
+                        "line": 3
+                      }
+                    ],
+                    "scene": "NewC1.Sc2",
+                    "causes": [],
+                    "details": {
+                      "eventKind": "perception",
+                      "status": "occurred",
+                      "participants": [
+                        {
+                          "mention": {
+                            "object": "NewC1.Sc2",
+                            "key": "jiangcheng"
+                          },
+                          "role": "回忆者"
+                        },
+                        {
+                          "mention": {
+                            "object": "NewC1.Sc2",
+                            "key": "oldwatch"
+                          },
+                          "role": "回忆中所见"
+                        }
+                      ],
+                      "claims": [
+                        {
+                          "key": "claim1",
+                          "evidence": [
+                            {
+                              "quote": "却不能确定眼前的是同一只",
+                              "line": 3
+                            }
+                          ],
+                          "proposition": "父亲的怀表与眼前的怀表是同一只",
+                          "attribution": "江澄",
+                          "mode": "unknown",
+                          "polarity": "unknown",
+                          "truthStatus": "unresolved"
+                        }
+                      ],
+                      "storyTimes": [
+                        {
+                          "key": "t1",
+                          "evidence": [
+                            {
+                              "quote": "七年前的冬天",
+                              "line": 3
+                            }
+                          ],
+                          "expression": "七年前的冬天",
+                          "status": "relative"
+                        }
+                      ],
+                      "links": []
+                    }
+                  },
+                  {
+                    "ref": "NewC1.E5",
+                    "kind": "fact",
+                    "text": "车站广播通知末班车取消。",
+                    "evidence": [
+                      {
+                        "quote": "车站广播通知末班车取消",
+                        "line": 4
+                      }
+                    ],
+                    "scene": "NewC1.Sc2",
+                    "causes": [],
+                    "details": {
+                      "eventKind": "speech",
+                      "status": "occurred",
+                      "participants": [
+                        {
+                          "mention": {
+                            "object": "NewC1.Sc2",
+                            "key": "broadcast"
+                          },
+                          "role": "通知来源"
+                        }
+                      ],
+                      "claims": [
+                        {
+                          "key": "claim1",
+                          "evidence": [
+                            {
+                              "quote": "末班车取消",
+                              "line": 4
+                            }
+                          ],
+                          "proposition": "末班车取消",
+                          "attribution": "车站广播",
+                          "mode": "assertion",
+                          "polarity": "affirm",
+                          "truthStatus": "asserted"
+                        }
+                      ],
+                      "storyTimes": [
+                        {
+                          "key": "t1",
+                          "evidence": [
+                            {
+                              "quote": "傍晚",
+                              "line": 4
+                            }
+                          ],
+                          "expression": "傍晚",
+                          "status": "known"
+                        }
+                      ],
+                      "links": []
+                    }
+                  },
+                  {
+                    "ref": "NewC1.E6",
+                    "kind": "fact",
+                    "text": "江澄将表收进口袋，电话响起；电话中的陌生女人要求若玻璃房亮灯就不要把表交给站长，并未留下姓名。",
+                    "evidence": [
+                      {
+                        "quote": "江澄把表收进口袋，正准备离开时，电话响了。陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。",
+                        "line": 4
+                      }
+                    ],
+                    "scene": "NewC1.Sc2",
+                    "causes": [],
+                    "details": {
+                      "eventKind": "speech",
+                      "status": "occurred",
+                      "participants": [
+                        {
+                          "mention": {
+                            "object": "NewC1.Sc2",
+                            "key": "jiangcheng"
+                          },
+                          "role": "接听者及收表者"
+                        },
+                        {
+                          "mention": {
+                            "object": "NewC1.Sc2",
+                            "key": "woman"
+                          },
+                          "role": "说话者"
+                        }
+                      ],
+                      "claims": [
+                        {
+                          "key": "claim1",
+                          "evidence": [
+                            {
+                              "quote": "如果玻璃房亮灯，别把表交给站长",
+                              "line": 4
+                            }
+                          ],
+                          "proposition": "若玻璃房亮灯，江澄不要把表交给站长",
+                          "attribution": "陌生女人",
+                          "mode": "condition",
+                          "polarity": "affirm",
+                          "truthStatus": "asserted"
+                        }
+                      ],
+                      "storyTimes": [],
+                      "links": []
+                    }
+                  },
+                  {
+                    "ref": "NewC1.E7",
+                    "kind": "fact",
+                    "text": "江澄望向站台尽头，看到玻璃房当时黑着。",
+                    "evidence": [
+                      {
+                        "quote": "江澄望向站台尽头，玻璃房里黑着",
+                        "line": 4
+                      }
+                    ],
+                    "scene": "NewC1.Sc2",
+                    "causes": [],
+                    "details": {
+                      "eventKind": "perception",
+                      "status": "occurred",
+                      "participants": [
+                        {
+                          "mention": {
+                            "object": "NewC1.Sc2",
+                            "key": "jiangcheng"
+                          },
+                          "role": "观察者"
+                        },
+                        {
+                          "mention": {
+                            "object": "NewC1.Sc2",
+                            "key": "glasshouse"
+                          },
+                          "role": "被观察地点"
+                        }
+                      ],
+                      "claims": [],
+                      "storyTimes": [
+                        {
+                          "key": "t1",
+                          "evidence": [
+                            {
+                              "quote": "傍晚",
+                              "line": 4
+                            }
+                          ],
+                          "expression": "傍晚",
+                          "status": "known"
+                        }
+                      ],
+                      "links": []
+                    }
+                  }
+                ],
+                "reveal": [
+                  {
+                    "ref": "NewC1.R1",
+                    "kind": "fact",
+                    "text": "读者获知江宁称昨晚有穿蓝色雨衣的人把表塞进门缝；此为人物转述，未获独立证实。",
+                    "evidence": [
+                      {
+                        "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣",
+                        "line": 2
+                      }
+                    ],
+                    "scene": "NewC1.Sc1",
+                    "details": {
+                      "information": [
+                        {
+                          "object": "NewC1.E2",
+                          "key": "claim1"
+                        }
+                      ],
+                      "origin": {
+                        "object": "NewC1.E2"
+                      },
+                      "recipients": [],
+                      "mode": "new"
+                    }
+                  },
+                  {
+                    "ref": "NewC1.R2",
+                    "kind": "fact",
+                    "text": "读者获知江澄七年前见过父亲的怀表且记得相同读数，同时明确表的同一性未定。",
+                    "evidence": [
+                      {
+                        "quote": "她记得指针也是三点十七分，却不能确定眼前的是同一只",
+                        "line": 3
+                      }
+                    ],
+                    "scene": "NewC1.Sc2",
+                    "details": {
+                      "information": [
+                        {
+                          "object": "NewC1.E4",
+                          "key": "claim1"
+                        }
+                      ],
+                      "origin": {
+                        "object": "NewC1.E4"
+                      },
+                      "recipients": [],
+                      "mode": "new"
+                    }
+                  },
+                  {
+                    "ref": "NewC1.R3",
+                    "kind": "fact",
+                    "text": "读者获知陌生来电者提出以玻璃房亮灯为条件的警告；身份未明，条件是否成立未定。",
+                    "evidence": [
+                      {
+                        "quote": "如果玻璃房亮灯，别把表交给站长",
+                        "line": 4
+                      }
+                    ],
+                    "scene": "NewC1.Sc2",
+                    "details": {
+                      "information": [
+                        {
+                          "object": "NewC1.E6",
+                          "key": "claim1"
+                        }
+                      ],
+                      "origin": {
+                        "object": "NewC1.E6"
+                      },
+                      "recipients": [
+                        {
+                          "object": "NewC1.Sc2",
+                          "key": "jiangcheng"
+                        }
+                      ],
+                      "mode": "new"
+                    }
+                  }
+                ],
+                "gaps": [
+                  {
+                    "ref": "NewC1.G1",
+                    "kind": "unknown",
+                    "text": "江宁转述的塞表者身份及其陈述是否属实，本文段未确认；江澄明确未见其人。",
+                    "evidence": [
+                      {
+                        "quote": "江澄没看见那个人",
+                        "line": 2
+                      }
+                    ],
+                    "details": {
+                      "type": "unknown",
+                      "scope": [
+                        {
+                          "object": "NewC1.E2",
+                          "key": "claim1"
+                        }
+                      ],
+                      "impact": [
+                        "N",
+                        "W"
+                      ],
+                      "blocking": false,
+                      "status": "open"
+                    }
+                  },
+                  {
+                    "ref": "NewC1.G2",
+                    "kind": "unknown",
+                    "text": "父亲的怀表与江宁交给江澄的怀表是否同一只，江澄不能确定。",
+                    "evidence": [
+                      {
+                        "quote": "却不能确定眼前的是同一只",
+                        "line": 3
+                      }
+                    ],
+                    "details": {
+                      "type": "ambiguity",
+                      "scope": [
+                        {
+                          "object": "NewC1.Sc2",
+                          "key": "oldwatch"
+                        },
+                        {
+                          "object": "NewC1.Sc2",
+                          "key": "watch"
+                        }
+                      ],
+                      "impact": [
+                        "N",
+                        "W"
+                      ],
+                      "blocking": false,
+                      "status": "open"
+                    }
+                  },
+                  {
+                    "ref": "NewC1.G3",
+                    "kind": "unknown",
+                    "text": "陌生女人身份、其所称条件后续是否触发，以及站长是否会接收怀表，当前段落未说明。",
+                    "evidence": [
+                      {
+                        "quote": "如果玻璃房亮灯，别把表交给站长",
+                        "line": 4
+                      }
+                    ],
+                    "details": {
+                      "type": "unknown",
+                      "scope": [
+                        {
+                          "object": "NewC1.E6",
+                          "key": "claim1"
+                        }
+                      ],
+                      "impact": [
+                        "N",
+                        "W"
+                      ],
+                      "blocking": false,
+                      "status": "open"
+                    }
+                  }
+                ]
+              },
+              "summary": "已暂存C1第二场及该章事件、转述命题、三处信息揭示与身份/同一性等开放缺口。"
+            },
+            "status": "done",
+            "toolOutput": {
+              "status": "partial",
+              "committed": false,
+              "directory": {
+                "overall": false,
+                "chapters": [
+                  "NewC1.Ch"
+                ],
+                "scenes": [
+                  "NewC1.Sc1",
+                  "NewC1.Sc2"
+                ],
+                "events": [
+                  "NewC1.E1",
+                  "NewC1.E2",
+                  "NewC1.E3",
+                  "NewC1.E4",
+                  "NewC1.E5",
+                  "NewC1.E6",
+                  "NewC1.E7"
+                ],
+                "reveal": [
+                  "NewC1.R1",
+                  "NewC1.R2",
+                  "NewC1.R3"
+                ],
+                "gaps": [
+                  "NewC1.G1",
+                  "NewC1.G2",
+                  "NewC1.G3"
+                ],
+                "analysis": []
+              }
+            }
+          },
+          {
+            "id": "call_b7a99d942b734e0db849c5f6106ce8cc",
+            "role": "tool",
+            "toolName": "stage_submit",
+            "text": "调用 stage_submit",
+            "toolInput": {
+              "summary": "T1完成C1《玻璃房》局部章场、事件、命题、时间、揭示和缺口分析。已覆盖目录范围[0,245)：标题段作context，正文段均作analyzed。关键保留江宁转述未独立证实、江澄未见塞票者、父亲怀表同一性未定，以及来电条件式警告未证实触发；未将广播内容以外的报告或条件当作既成事实。",
+              "dispositions": [
+                {
+                  "start": 0,
+                  "end": 8,
+                  "status": "context"
+                },
+                {
+                  "start": 8,
+                  "end": 112,
+                  "status": "analyzed"
+                },
+                {
+                  "start": 112,
+                  "end": 161,
+                  "status": "analyzed"
+                },
+                {
+                  "start": 161,
+                  "end": 245,
+                  "status": "analyzed"
+                }
+              ],
+              "finalize": true
+            },
+            "status": "done",
+            "toolOutput": {
+              "status": "finalized",
+              "sha256": "e43100bb8fdd1090d1653edd42cfeab1274cc595924d75707a7167e3aad5957a",
+              "committed": false
+            }
+          }
+        ],
+        "finishReason": "stop"
+      },
+      "stageResult": {
+        "payload": {
+          "stage": "T1",
+          "chapterKey": "C1",
+          "summary": "T1完成C1《玻璃房》局部章场、事件、命题、时间、揭示和缺口分析。已覆盖目录范围[0,245)：标题段作context，正文段均作analyzed。关键保留江宁转述未独立证实、江澄未见塞票者、父亲怀表同一性未定，以及来电条件式警告未证实触发；未将广播内容以外的报告或条件当作既成事实。",
+          "reads": [
+            {
+              "start": 0,
+              "end": 112,
+              "sourceRef": "S@1",
+              "sourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+              "chapterKey": "C1",
+              "sha256": "3c4cf5cc5ed05a625f5fd032a6e49273ff2b1bfe14b2bee277bcf949425f3e0d"
+            },
+            {
+              "start": 112,
+              "end": 245,
+              "sourceRef": "S@1",
+              "sourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+              "chapterKey": "C1",
+              "sha256": "d1c17898f638c3f72d5bd0e52b3e0b3d8d79e7933b5364629b6265e6f13eca16"
+            }
+          ],
+          "dispositions": [
+            {
+              "start": 0,
+              "end": 8,
+              "status": "context"
+            },
+            {
+              "start": 8,
+              "end": 112,
+              "status": "analyzed"
+            },
+            {
+              "start": 112,
+              "end": 161,
+              "status": "analyzed"
+            },
+            {
+              "start": 161,
+              "end": 245,
+              "status": "analyzed"
+            }
+          ],
+          "draft": {
+            "chapters": [
+              {
+                "ref": "NewC1.Ch",
+                "title": "玻璃房",
+                "scenes": [
+                  "NewC1.Sc1",
+                  "NewC1.Sc2"
+                ]
+              }
+            ],
+            "scenes": [
+              {
+                "ref": "NewC1.Sc1",
+                "chapter": "NewC1.Ch",
+                "title": "怀表与车票交给江澄",
+                "location": "江宁与江澄所在处，具体地点未明",
+                "storyTime": "十一月最后一个星期五下午四点；江宁转述前一晚发生的事",
+                "narrativeMode": "present",
+                "evidence": [
+                  {
+                    "quote": "十一月的最后一个星期五，下午四点，修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。表盖里面夹着一张没有日期的车票。他说：“昨晚有人把它塞进门缝，那人穿蓝色雨衣。”江澄没看见那个人，只看见票根上有半枚红印。",
+                    "start": 8,
+                    "end": 111
+                  }
+                ],
+                "details": {
+                  "mentions": [
+                    {
+                      "key": "jiangning",
+                      "evidence": [
+                        {
+                          "quote": "修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄",
+                          "start": 25,
+                          "end": 49
+                        }
+                      ],
+                      "surface": "江宁",
+                      "category": "person",
+                      "role": "修表匠、江澄的哥哥"
+                    },
+                    {
+                      "key": "jiangcheng",
+                      "evidence": [
+                        {
+                          "quote": "交给妹妹江澄",
+                          "start": 43,
+                          "end": 49
+                        }
+                      ],
+                      "surface": "江澄",
+                      "category": "person",
+                      "role": "江宁的妹妹"
+                    },
+                    {
+                      "key": "watch",
+                      "evidence": [
+                        {
+                          "quote": "江宁把一只停在三点十七分的怀表交给妹妹江澄",
+                          "start": 28,
+                          "end": 49
+                        }
+                      ],
+                      "surface": "怀表",
+                      "category": "object",
+                      "role": "江宁交给江澄的表；表盖内夹车票"
+                    },
+                    {
+                      "key": "ticket",
+                      "evidence": [
+                        {
+                          "quote": "表盖里面夹着一张没有日期的车票",
+                          "start": 50,
+                          "end": 65
+                        }
+                      ],
+                      "surface": "车票",
+                      "category": "object",
+                      "role": "夹在怀表表盖内，无日期"
+                    },
+                    {
+                      "key": "person",
+                      "evidence": [
+                        {
+                          "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣",
+                          "start": 70,
+                          "end": 88
+                        }
+                      ],
+                      "surface": "有人／那人",
+                      "category": "person",
+                      "role": "江宁转述的塞票者，身份未明"
+                    },
+                    {
+                      "key": "redmark",
+                      "evidence": [
+                        {
+                          "quote": "江澄没看见那个人，只看见票根上有半枚红印",
+                          "start": 90,
+                          "end": 110
+                        }
+                      ],
+                      "surface": "半枚红印",
+                      "category": "object",
+                      "role": "江澄所见票根上的印记"
+                    }
+                  ],
+                  "perspectives": [
+                    {
+                      "key": "jiangcheng",
+                      "evidence": [
+                        {
+                          "quote": "江澄没看见那个人，只看见票根上有半枚红印",
+                          "start": 90,
+                          "end": 110
+                        }
+                      ],
+                      "focalizer": {
+                        "object": "NewC1.Sc1",
+                        "key": "jiangcheng"
+                      },
+                      "access": "江澄未看见塞票者，只看见票根上的半枚红印。"
+                    }
+                  ]
+                }
+              },
+              {
+                "ref": "NewC1.Sc2",
+                "chapter": "NewC1.Ch",
+                "title": "车站来电与玻璃房",
+                "location": "旧车站及站台尽头的玻璃房",
+                "storyTime": "傍晚；含七年前冬天的回忆",
+                "narrativeMode": "present",
+                "evidence": [
+                  {
+                    "quote": "傍晚，车站广播通知末班车取消。江澄把表收进口袋，正准备离开时，电话响了。陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。江澄望向站台尽头，玻璃房里黑着。",
+                    "start": 161,
+                    "end": 244
+                  },
+                  {
+                    "quote": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。她记得指针也是三点十七分，却不能确定眼前的是同一只。",
+                    "start": 112,
+                    "end": 160
+                  }
+                ],
+                "details": {
+                  "mentions": [
+                    {
+                      "key": "jiangcheng",
+                      "evidence": [
+                        {
+                          "quote": "江澄把表收进口袋",
+                          "start": 176,
+                          "end": 184
+                        }
+                      ],
+                      "surface": "江澄",
+                      "category": "person",
+                      "role": "收表者及电话接听者"
+                    },
+                    {
+                      "key": "watch",
+                      "evidence": [
+                        {
+                          "quote": "江澄把表收进口袋",
+                          "start": 176,
+                          "end": 184
+                        }
+                      ],
+                      "surface": "表",
+                      "category": "object",
+                      "role": "由语境指当前收到的怀表"
+                    },
+                    {
+                      "key": "oldwatch",
+                      "evidence": [
+                        {
+                          "quote": "见过父亲的怀表",
+                          "start": 126,
+                          "end": 133
+                        }
+                      ],
+                      "surface": "父亲的怀表",
+                      "category": "object",
+                      "role": "江澄七年前见过的怀表；与当前怀表是否同一未定"
+                    },
+                    {
+                      "key": "broadcast",
+                      "evidence": [
+                        {
+                          "quote": "车站广播通知末班车取消",
+                          "start": 164,
+                          "end": 175
+                        }
+                      ],
+                      "surface": "车站广播",
+                      "category": "other",
+                      "role": "宣布末班车取消的广播"
+                    },
+                    {
+                      "key": "woman",
+                      "evidence": [
+                        {
+                          "quote": "陌生女人说",
+                          "start": 197,
+                          "end": 202
+                        }
+                      ],
+                      "surface": "陌生女人",
+                      "category": "person",
+                      "role": "电话中的说话者，身份未明"
+                    },
+                    {
+                      "key": "stationmaster",
+                      "evidence": [
+                        {
+                          "quote": "别把表交给站长",
+                          "start": 212,
+                          "end": 219
+                        }
+                      ],
+                      "surface": "站长",
+                      "category": "person",
+                      "role": "电话指令所提及的对象，未现身"
+                    },
+                    {
+                      "key": "glasshouse",
+                      "evidence": [
+                        {
+                          "quote": "玻璃房里黑着",
+                          "start": 237,
+                          "end": 243
+                        }
+                      ],
+                      "surface": "玻璃房",
+                      "category": "place",
+                      "role": "站台尽头的房间"
+                    }
+                  ],
+                  "perspectives": [
+                    {
+                      "key": "jiangcheng",
+                      "evidence": [
+                        {
+                          "quote": "江澄望向站台尽头，玻璃房里黑着",
+                          "start": 228,
+                          "end": 243
+                        }
+                      ],
+                      "focalizer": {
+                        "object": "NewC1.Sc2",
+                        "key": "jiangcheng"
+                      },
+                      "access": "江澄望见玻璃房当时黑着；她记得七年前所见怀表的读数，但不能确认同一性。"
+                    }
+                  ]
+                }
+              }
+            ],
+            "events": [
+              {
+                "ref": "NewC1.E1",
+                "kind": "fact",
+                "text": "江宁在十一月最后一个星期五下午四点将停在三点十七分的怀表交给江澄，表内夹有无日期车票。",
+                "evidence": [
+                  {
+                    "quote": "十一月的最后一个星期五，下午四点，修表匠江宁把一只停在三点十七分的怀表交给妹妹江澄。表盖里面夹着一张没有日期的车票。",
+                    "start": 8,
+                    "end": 66
+                  }
+                ],
+                "scene": "NewC1.Sc1",
+                "causes": [],
+                "details": {
+                  "eventKind": "action",
+                  "status": "occurred",
+                  "participants": [
+                    {
+                      "mention": {
+                        "object": "NewC1.Sc1",
+                        "key": "jiangning"
+                      },
+                      "role": "交付者"
+                    },
+                    {
+                      "mention": {
+                        "object": "NewC1.Sc1",
+                        "key": "jiangcheng"
+                      },
+                      "role": "接收者"
+                    },
+                    {
+                      "mention": {
+                        "object": "NewC1.Sc1",
+                        "key": "watch"
+                      },
+                      "role": "交付物"
+                    }
+                  ],
+                  "claims": [],
+                  "storyTimes": [
+                    {
+                      "key": "t1",
+                      "evidence": [
+                        {
+                          "quote": "十一月的最后一个星期五，下午四点",
+                          "start": 8,
+                          "end": 24
+                        }
+                      ],
+                      "expression": "十一月最后一个星期五下午四点",
+                      "status": "known"
+                    }
+                  ],
+                  "links": []
+                }
+              },
+              {
+                "ref": "NewC1.E2",
+                "kind": "fact",
+                "text": "江宁向江澄转述昨晚有人将表塞进门缝，并说那人穿蓝色雨衣；该塞表者及其描述没有独立核实。",
+                "evidence": [
+                  {
+                    "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣",
+                    "start": 70,
+                    "end": 88
+                  }
+                ],
+                "scene": "NewC1.Sc1",
+                "causes": [],
+                "details": {
+                  "eventKind": "speech",
+                  "status": "occurred",
+                  "participants": [
+                    {
+                      "mention": {
+                        "object": "NewC1.Sc1",
+                        "key": "jiangning"
+                      },
+                      "role": "转述者"
+                    },
+                    {
+                      "mention": {
+                        "object": "NewC1.Sc1",
+                        "key": "jiangcheng"
+                      },
+                      "role": "听者"
+                    }
+                  ],
+                  "claims": [
+                    {
+                      "key": "claim1",
+                      "evidence": [
+                        {
+                          "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣",
+                          "start": 70,
+                          "end": 88
+                        }
+                      ],
+                      "proposition": "昨晚有人把表塞进门缝，且此人穿蓝色雨衣",
+                      "attribution": "江宁",
+                      "mode": "report",
+                      "polarity": "affirm",
+                      "truthStatus": "asserted",
+                      "contentTime": "昨晚"
+                    }
+                  ],
+                  "storyTimes": [],
+                  "links": []
+                }
+              },
+              {
+                "ref": "NewC1.E3",
+                "kind": "fact",
+                "text": "江澄没有看见塞票者，只看见车票票根上的半枚红印。",
+                "evidence": [
+                  {
+                    "quote": "江澄没看见那个人，只看见票根上有半枚红印",
+                    "start": 90,
+                    "end": 110
+                  }
+                ],
+                "scene": "NewC1.Sc1",
+                "causes": [],
+                "details": {
+                  "eventKind": "perception",
+                  "status": "occurred",
+                  "participants": [
+                    {
+                      "mention": {
+                        "object": "NewC1.Sc1",
+                        "key": "jiangcheng"
+                      },
+                      "role": "感知者"
+                    },
+                    {
+                      "mention": {
+                        "object": "NewC1.Sc1",
+                        "key": "redmark"
+                      },
+                      "role": "所见印记"
+                    }
+                  ],
+                  "claims": [
+                    {
+                      "key": "claim1",
+                      "evidence": [
+                        {
+                          "quote": "江澄没看见那个人",
+                          "start": 90,
+                          "end": 98
+                        }
+                      ],
+                      "proposition": "江澄看见塞票者",
+                      "attribution": "叙述",
+                      "mode": "observation",
+                      "polarity": "neg",
+                      "truthStatus": "text-supported"
+                    }
+                  ],
+                  "storyTimes": [],
+                  "links": []
+                }
+              },
+              {
+                "ref": "NewC1.E4",
+                "kind": "fact",
+                "text": "江澄回忆七年前冬天在旧车站见过父亲的怀表，记得指针也是三点十七分，但不能确定与眼前的表为同一只。",
+                "evidence": [
+                  {
+                    "quote": "七年前的冬天，江澄曾在旧车站见过父亲的怀表。她记得指针也是三点十七分，却不能确定眼前的是同一只。",
+                    "start": 112,
+                    "end": 160
+                  }
+                ],
+                "scene": "NewC1.Sc2",
+                "causes": [],
+                "details": {
+                  "eventKind": "perception",
+                  "status": "occurred",
+                  "participants": [
+                    {
+                      "mention": {
+                        "object": "NewC1.Sc2",
+                        "key": "jiangcheng"
+                      },
+                      "role": "回忆者"
+                    },
+                    {
+                      "mention": {
+                        "object": "NewC1.Sc2",
+                        "key": "oldwatch"
+                      },
+                      "role": "回忆中所见"
+                    }
+                  ],
+                  "claims": [
+                    {
+                      "key": "claim1",
+                      "evidence": [
+                        {
+                          "quote": "却不能确定眼前的是同一只",
+                          "start": 147,
+                          "end": 159
+                        }
+                      ],
+                      "proposition": "父亲的怀表与眼前的怀表是同一只",
+                      "attribution": "江澄",
+                      "mode": "unknown",
+                      "polarity": "unknown",
+                      "truthStatus": "unresolved"
+                    }
+                  ],
+                  "storyTimes": [
+                    {
+                      "key": "t1",
+                      "evidence": [
+                        {
+                          "quote": "七年前的冬天",
+                          "start": 112,
+                          "end": 118
+                        }
+                      ],
+                      "expression": "七年前的冬天",
+                      "status": "relative"
+                    }
+                  ],
+                  "links": []
+                }
+              },
+              {
+                "ref": "NewC1.E5",
+                "kind": "fact",
+                "text": "车站广播通知末班车取消。",
+                "evidence": [
+                  {
+                    "quote": "车站广播通知末班车取消",
+                    "start": 164,
+                    "end": 175
+                  }
+                ],
+                "scene": "NewC1.Sc2",
+                "causes": [],
+                "details": {
+                  "eventKind": "speech",
+                  "status": "occurred",
+                  "participants": [
+                    {
+                      "mention": {
+                        "object": "NewC1.Sc2",
+                        "key": "broadcast"
+                      },
+                      "role": "通知来源"
+                    }
+                  ],
+                  "claims": [
+                    {
+                      "key": "claim1",
+                      "evidence": [
+                        {
+                          "quote": "末班车取消",
+                          "start": 170,
+                          "end": 175
+                        }
+                      ],
+                      "proposition": "末班车取消",
+                      "attribution": "车站广播",
+                      "mode": "assertion",
+                      "polarity": "affirm",
+                      "truthStatus": "asserted"
+                    }
+                  ],
+                  "storyTimes": [
+                    {
+                      "key": "t1",
+                      "evidence": [
+                        {
+                          "quote": "傍晚",
+                          "start": 161,
+                          "end": 163
+                        }
+                      ],
+                      "expression": "傍晚",
+                      "status": "known"
+                    }
+                  ],
+                  "links": []
+                }
+              },
+              {
+                "ref": "NewC1.E6",
+                "kind": "fact",
+                "text": "江澄将表收进口袋，电话响起；电话中的陌生女人要求若玻璃房亮灯就不要把表交给站长，并未留下姓名。",
+                "evidence": [
+                  {
+                    "quote": "江澄把表收进口袋，正准备离开时，电话响了。陌生女人说：“如果玻璃房亮灯，别把表交给站长。”她没留下名字。",
+                    "start": 176,
+                    "end": 228
+                  }
+                ],
+                "scene": "NewC1.Sc2",
+                "causes": [],
+                "details": {
+                  "eventKind": "speech",
+                  "status": "occurred",
+                  "participants": [
+                    {
+                      "mention": {
+                        "object": "NewC1.Sc2",
+                        "key": "jiangcheng"
+                      },
+                      "role": "接听者及收表者"
+                    },
+                    {
+                      "mention": {
+                        "object": "NewC1.Sc2",
+                        "key": "woman"
+                      },
+                      "role": "说话者"
+                    }
+                  ],
+                  "claims": [
+                    {
+                      "key": "claim1",
+                      "evidence": [
+                        {
+                          "quote": "如果玻璃房亮灯，别把表交给站长",
+                          "start": 204,
+                          "end": 219
+                        }
+                      ],
+                      "proposition": "若玻璃房亮灯，江澄不要把表交给站长",
+                      "attribution": "陌生女人",
+                      "mode": "condition",
+                      "polarity": "affirm",
+                      "truthStatus": "asserted"
+                    }
+                  ],
+                  "storyTimes": [],
+                  "links": []
+                }
+              },
+              {
+                "ref": "NewC1.E7",
+                "kind": "fact",
+                "text": "江澄望向站台尽头，看到玻璃房当时黑着。",
+                "evidence": [
+                  {
+                    "quote": "江澄望向站台尽头，玻璃房里黑着",
+                    "start": 228,
+                    "end": 243
+                  }
+                ],
+                "scene": "NewC1.Sc2",
+                "causes": [],
+                "details": {
+                  "eventKind": "perception",
+                  "status": "occurred",
+                  "participants": [
+                    {
+                      "mention": {
+                        "object": "NewC1.Sc2",
+                        "key": "jiangcheng"
+                      },
+                      "role": "观察者"
+                    },
+                    {
+                      "mention": {
+                        "object": "NewC1.Sc2",
+                        "key": "glasshouse"
+                      },
+                      "role": "被观察地点"
+                    }
+                  ],
+                  "claims": [],
+                  "storyTimes": [
+                    {
+                      "key": "t1",
+                      "evidence": [
+                        {
+                          "quote": "傍晚",
+                          "start": 161,
+                          "end": 163
+                        }
+                      ],
+                      "expression": "傍晚",
+                      "status": "known"
+                    }
+                  ],
+                  "links": []
+                }
+              }
+            ],
+            "reveal": [
+              {
+                "ref": "NewC1.R1",
+                "kind": "fact",
+                "text": "读者获知江宁称昨晚有穿蓝色雨衣的人把表塞进门缝；此为人物转述，未获独立证实。",
+                "evidence": [
+                  {
+                    "quote": "昨晚有人把它塞进门缝，那人穿蓝色雨衣",
+                    "start": 70,
+                    "end": 88
+                  }
+                ],
+                "scene": "NewC1.Sc1",
+                "details": {
+                  "information": [
+                    {
+                      "object": "NewC1.E2",
+                      "key": "claim1"
+                    }
+                  ],
+                  "origin": {
+                    "object": "NewC1.E2"
+                  },
+                  "recipients": [],
+                  "mode": "new"
+                }
+              },
+              {
+                "ref": "NewC1.R2",
+                "kind": "fact",
+                "text": "读者获知江澄七年前见过父亲的怀表且记得相同读数，同时明确表的同一性未定。",
+                "evidence": [
+                  {
+                    "quote": "她记得指针也是三点十七分，却不能确定眼前的是同一只",
+                    "start": 134,
+                    "end": 159
+                  }
+                ],
+                "scene": "NewC1.Sc2",
+                "details": {
+                  "information": [
+                    {
+                      "object": "NewC1.E4",
+                      "key": "claim1"
+                    }
+                  ],
+                  "origin": {
+                    "object": "NewC1.E4"
+                  },
+                  "recipients": [],
+                  "mode": "new"
+                }
+              },
+              {
+                "ref": "NewC1.R3",
+                "kind": "fact",
+                "text": "读者获知陌生来电者提出以玻璃房亮灯为条件的警告；身份未明，条件是否成立未定。",
+                "evidence": [
+                  {
+                    "quote": "如果玻璃房亮灯，别把表交给站长",
+                    "start": 204,
+                    "end": 219
+                  }
+                ],
+                "scene": "NewC1.Sc2",
+                "details": {
+                  "information": [
+                    {
+                      "object": "NewC1.E6",
+                      "key": "claim1"
+                    }
+                  ],
+                  "origin": {
+                    "object": "NewC1.E6"
+                  },
+                  "recipients": [
+                    {
+                      "object": "NewC1.Sc2",
+                      "key": "jiangcheng"
+                    }
+                  ],
+                  "mode": "new"
+                }
+              }
+            ],
+            "gaps": [
+              {
+                "ref": "NewC1.G1",
+                "kind": "unknown",
+                "text": "江宁转述的塞表者身份及其陈述是否属实，本文段未确认；江澄明确未见其人。",
+                "evidence": [
+                  {
+                    "quote": "江澄没看见那个人",
+                    "start": 90,
+                    "end": 98
+                  }
+                ],
+                "details": {
+                  "type": "unknown",
+                  "scope": [
+                    {
+                      "object": "NewC1.E2",
+                      "key": "claim1"
+                    }
+                  ],
+                  "impact": [
+                    "N",
+                    "W"
+                  ],
+                  "blocking": false,
+                  "status": "open"
+                }
+              },
+              {
+                "ref": "NewC1.G2",
+                "kind": "unknown",
+                "text": "父亲的怀表与江宁交给江澄的怀表是否同一只，江澄不能确定。",
+                "evidence": [
+                  {
+                    "quote": "却不能确定眼前的是同一只",
+                    "start": 147,
+                    "end": 159
+                  }
+                ],
+                "details": {
+                  "type": "ambiguity",
+                  "scope": [
+                    {
+                      "object": "NewC1.Sc2",
+                      "key": "oldwatch"
+                    },
+                    {
+                      "object": "NewC1.Sc2",
+                      "key": "watch"
+                    }
+                  ],
+                  "impact": [
+                    "N",
+                    "W"
+                  ],
+                  "blocking": false,
+                  "status": "open"
+                }
+              },
+              {
+                "ref": "NewC1.G3",
+                "kind": "unknown",
+                "text": "陌生女人身份、其所称条件后续是否触发，以及站长是否会接收怀表，当前段落未说明。",
+                "evidence": [
+                  {
+                    "quote": "如果玻璃房亮灯，别把表交给站长",
+                    "start": 204,
+                    "end": 219
+                  }
+                ],
+                "details": {
+                  "type": "unknown",
+                  "scope": [
+                    {
+                      "object": "NewC1.E6",
+                      "key": "claim1"
+                    }
+                  ],
+                  "impact": [
+                    "N",
+                    "W"
+                  ],
+                  "blocking": false,
+                  "status": "open"
+                }
+              }
+            ],
+            "analysis": []
+          }
+        },
+        "reads": [
+          {
+            "sourceRef": "S@1",
+            "sourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+            "chapterKey": "C1",
+            "start": 0,
+            "end": 112,
+            "sha256": "3c4cf5cc5ed05a625f5fd032a6e49273ff2b1bfe14b2bee277bcf949425f3e0d"
+          },
+          {
+            "sourceRef": "S@1",
+            "sourceSha": "c32b5731253a1575bf366fc14e49a634e1e1440d37b9689c8e076cc011b2f8cf",
+            "chapterKey": "C1",
+            "start": 112,
+            "end": 245,
+            "sha256": "d1c17898f638c3f72d5bd0e52b3e0b3d8d79e7933b5364629b6265e6f13eca16"
+          }
+        ],
+        "sha256": "e43100bb8fdd1090d1653edd42cfeab1274cc595924d75707a7167e3aad5957a"
+      }
+    },
+    {
+      "id": "1457641c-e369-46d6-a88d-e74894bd6b52",
+      "usage": {
+        "inputTokens": 16810,
+        "outputTokens": 249,
+        "totalTokens": 17059,
+        "cacheReadTokens": 10752,
+        "reasoningTokens": 0,
+        "contextTokens": 5870,
+        "steps": [
+          {
+            "inputTokens": 5456,
+            "outputTokens": 22,
+            "totalTokens": 5478,
+            "cacheReadTokens": 0,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [
+              "stage_directory"
+            ],
+            "request": {
+              "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "13d773c20b41cdb3462926cf911b6c0a39844e3f0a7b4d4c99a97949d2c4c896",
+                "74adc4324731f95f9ec2908612e01b786da4930a2ad92db4d234c5f0cfbc94e3"
+              ]
+            }
+          },
+          {
+            "inputTokens": 5579,
+            "outputTokens": 132,
+            "totalTokens": 5711,
+            "cacheReadTokens": 5376,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [
+              "stage_submit"
+            ],
+            "request": {
+              "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "13d773c20b41cdb3462926cf911b6c0a39844e3f0a7b4d4c99a97949d2c4c896",
+                "74adc4324731f95f9ec2908612e01b786da4930a2ad92db4d234c5f0cfbc94e3",
+                "173ef9ba91541768cfe95352ccbf0a713c5040b067081f68c1d6afa0f9437eab",
+                "9bd73c58c63e7bfc69f28c02f769dea480cae2864503e081da850c8c37205aa8"
+              ]
+            }
+          },
+          {
+            "inputTokens": 5775,
+            "outputTokens": 95,
+            "totalTokens": 5870,
+            "cacheReadTokens": 5376,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [],
+            "request": {
+              "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "13d773c20b41cdb3462926cf911b6c0a39844e3f0a7b4d4c99a97949d2c4c896",
+                "74adc4324731f95f9ec2908612e01b786da4930a2ad92db4d234c5f0cfbc94e3",
+                "173ef9ba91541768cfe95352ccbf0a713c5040b067081f68c1d6afa0f9437eab",
+                "9bd73c58c63e7bfc69f28c02f769dea480cae2864503e081da850c8c37205aa8",
+                "09e394606a675faf7c676c234dcfaa82329405937176b27814e81b9effe4848a",
+                "400bc6079695bcddab3e64d05c7b4caff1cd22dd504834cfaec32c7e95bcbee4"
+              ]
+            }
+          }
+        ]
+      },
+      "stageBudget": {
+        "maxSteps": 24,
+        "started": 3,
+        "completed": 3,
+        "batches": 1,
+        "knownInputTokens": 16810,
+        "knownOutputTokens": 249,
+        "unknownUsageSteps": 0
+      },
+      "startedAt": 1796577827873,
+      "finishedAt": 1796577836027,
+      "diagnostics": {
+        "text": "T0 目录核对完成：作者章 C1《玻璃房》范围为 [0,245)，目录含四个段键：C1.P1 [0,8)、C1.P2 [8,112)、C1.P3 [112,161)、C1.P4 [161,245)。范围与宿主绑定信息一致。T0 阶段已完成，后续待 T1-1。",
+        "tools": [
+          {
+            "id": "call_b9c60e4487bb440297eda5b922abb76a",
+            "role": "tool",
+            "toolName": "stage_directory",
+            "text": "调用 stage_directory",
+            "toolInput": {
+              "chapterKey": "C1"
+            },
+            "status": "done",
+            "toolOutput": {
+              "key": "C1",
+              "kind": "author",
+              "title": "玻璃房",
+              "start": 0,
+              "end": 245,
+              "segments": [
+                {
+                  "key": "C1.P1",
+                  "start": 0,
+                  "end": 8
+                },
+                {
+                  "key": "C1.P2",
+                  "start": 8,
+                  "end": 112
+                },
+                {
+                  "key": "C1.P3",
+                  "start": 112,
+                  "end": 161
+                },
+                {
+                  "key": "C1.P4",
+                  "start": 161,
+                  "end": 245
+                }
+              ]
+            }
+          },
+          {
+            "id": "call_dacb6e2a9ade4b23b83ba2b72aed31e9",
+            "role": "tool",
+            "toolName": "stage_submit",
+            "text": "调用 stage_submit",
+            "toolInput": {
+              "summary": "T0 核对绑定目录：S@1 的目标完整章前缀仅含作者章 C1《玻璃房》，全局 UTF-16 范围 [0,245)。目录工具返回四段：C1.P1 [0,8)、C1.P2 [8,112)、C1.P3 [112,161)、C1.P4 [161,245)。与宿主提供的章键、章题及边界一致；后续分析待 T1-1。",
+              "finalize": true
+            },
+            "status": "done",
+            "toolOutput": {
+              "status": "finalized",
+              "sha256": "54df602b2cf3dfe7ef620b765009b9f42fd791cccc5a415c446e44ae9388a5a5",
+              "committed": false
+            }
+          }
+        ],
+        "finishReason": "stop"
+      },
+      "stageResult": {
+        "payload": {
+          "stage": "T0",
+          "summary": "T0 核对绑定目录：S@1 的目标完整章前缀仅含作者章 C1《玻璃房》，全局 UTF-16 范围 [0,245)。目录工具返回四段：C1.P1 [0,8)、C1.P2 [8,112)、C1.P3 [112,161)、C1.P4 [161,245)。与宿主提供的章键、章题及边界一致；后续分析待 T1-1。",
+          "directorySha": "70acad1551224231d8d585bcfb976a3f99ddb0a506c1113ed5145cd9736021b4",
+          "targetKeys": [
+            "C1"
+          ]
+        },
+        "reads": [],
+        "sha256": "54df602b2cf3dfe7ef620b765009b9f42fd791cccc5a415c446e44ae9388a5a5"
+      }
+    }
+  ],
+  "elapsedMs": 222253
+}

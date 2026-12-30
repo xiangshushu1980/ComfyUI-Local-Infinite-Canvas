@@ -1,0 +1,17 @@
+/home/sean/projects/project-docs-cli-worktrees/war-156-governance
+10b28d35a43efeef498ee55151d68bcbc758f3da
+war-156/governance
+22e87b149e7b9035e496f66313292dd0f12c2fdf
+2af18abccfdf14cc90440fd1652c0606918325b4 WAR-156 G1a: report scoped live Markdown changes against explicit Git baseline
+140c60f06af7f17db733cf2ddb7c6078d2e4ac95 WAR-156 G1b: expose exact Markdown section outlines and baseline differences
+10b28d35a43efeef498ee55151d68bcbc758f3da WAR-156 G1c: explicit scoped maintenance checkpoints and verified partial confirmation
+## war-156/governance
+37	0	README.md
+476	27	pdocs.py
+129	0	tests/test_changes.py
+263	0	tests/test_checkpoint.py
+125	0	tests/test_outline.py
+git version 2.43.0
+Python 3.12.3
+2cd44848e601b8a1b23ef3f2bb3625f518ea6fbc86a8af62dd029a6e0f40bd10  pdocs.py
+2cd44848e601b8a1b23ef3f2bb3625f518ea6fbc86a8af62dd029a6e0f40bd10  /tmp/war156-astra-A5xqCFPA/src/pdocs.py

@@ -1,0 +1,508 @@
+{
+  "status": "R3D_CPU_PROXY_ANALYSIS_COMPLETE",
+  "date": "2026-12-01",
+  "source_map": {
+    "file": "I:/BlenderAssets/Incoming/WAR121-R3-cpu-occupancy-20261130/t05_r015.pgm",
+    "resolution_m": 0.15,
+    "origin_xy": [
+      -4.451126,
+      -3.135412
+    ],
+    "shape_height_width": [
+      43,
+      76
+    ],
+    "occupied_cells": 1321,
+    "free_cells": 1947,
+    "source_height_band_m": [
+      0.05,
+      1.7
+    ],
+    "source_method": "splat-navmap footprint accumulation / centre counting; 2D projection"
+  },
+  "seed_xy": [
+    0.1,
+    -0.6
+  ],
+  "seed_cell_xy": [
+    30,
+    16
+  ],
+  "p3_final_route": {
+    "frames": 169,
+    "start_xy": [
+      3.0,
+      -0.800000011920929
+    ],
+    "end_xy": [
+      -2.220446049250313e-16,
+      -0.4000000059604645
+    ]
+  },
+  "automatic_door": {
+    "wall_x_m": 2.598943535481434,
+    "y_min_m": -1.7249552760123104,
+    "y_max_m": -0.2749552760123155,
+    "width_m": 1.4499999999999948,
+    "door_grid_column": 47,
+    "door_sampled_cells": 10
+  },
+  "automatic_table": {
+    "center_xy": [
+      1.1239435354814336,
+      -1.5749552760123056
+    ],
+    "corners_xy": [
+      [
+        0.30247459435905755,
+        -1.9710656314033836
+      ],
+      [
+        1.8781736227319454,
+        -2.08764583606081
+      ],
+      [
+        1.9454124766038094,
+        -1.1788449206212275
+      ],
+      [
+        0.3697134482309218,
+        -1.062264715963801
+      ]
+    ]
+  },
+  "r3b_crop_xy": [
+    -3,
+    -1.1999999999999997,
+    1.2000000000000002,
+    1.8000000000000003
+  ],
+  "fill_exterior_2d_model": {
+    "algorithm": "square dilation -> 4-connected boundary flood -> if seed not exterior-reachable, dilate exterior visited by same radius -> OR into original occupancy",
+    "radius_to_voxel_rule": "halfExtent = ceil(radius_m / 0.15m)",
+    "candidates": [
+      {
+        "radius_m": 0.15,
+        "voxel_half_extent": 1,
+        "effective_half_extent_m": 0.15,
+        "fill_applied": true,
+        "seed_reached_from_boundary_after_initial_dilation": false,
+        "exterior_reachable_cells_after_initial_dilation": 703,
+        "exterior_cells_after_second_dilation": 892,
+        "newly_filled_cells": 892,
+        "free_components_after_fill": 20,
+        "largest_free_components_after_fill": [
+          915,
+          55,
+          20,
+          11,
+          9,
+          8,
+          6,
+          5
+        ],
+        "seed_cell_free_after_fill": true,
+        "door_cells_total": 10,
+        "door_free_cells_original": 7,
+        "door_free_cells_after_fill": 7,
+        "door_free_cells_after_box_clearance": 3,
+        "door_free_cells_after_disk_clearance": 5,
+        "p3_route_points_free_after_fill": 169,
+        "p3_route_points_free_after_box_clearance": 140,
+        "p3_route_points_free_after_disk_clearance": 161,
+        "p3_route_points_reachable_from_2d_seed_snap": 104,
+        "seed_2d_box_clearance_snap_cell": [
+          29,
+          18
+        ],
+        "seed_2d_box_clearance_snap_world_center": [
+          -0.026126000000000538,
+          -0.3604120000000002
+        ],
+        "seed_2d_box_clearance_snap_shell_voxels": 2,
+        "seed_2d_box_clearance_snap_distance_m": 0.2707585227098125,
+        "p3_route_box_blocked_frames": [
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65
+        ],
+        "p3_route_disk_blocked_frames": [
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54
+        ],
+        "note": "2D height-collapsed proxy only; not a 3D GPU result."
+      },
+      {
+        "radius_m": 0.3,
+        "voxel_half_extent": 2,
+        "effective_half_extent_m": 0.3,
+        "fill_applied": true,
+        "seed_reached_from_boundary_after_initial_dilation": false,
+        "exterior_reachable_cells_after_initial_dilation": 528,
+        "exterior_cells_after_second_dilation": 756,
+        "newly_filled_cells": 756,
+        "free_components_after_fill": 17,
+        "largest_free_components_after_fill": [
+          915,
+          112,
+          55,
+          33,
+          20,
+          16,
+          9,
+          8
+        ],
+        "seed_cell_free_after_fill": true,
+        "door_cells_total": 10,
+        "door_free_cells_original": 7,
+        "door_free_cells_after_fill": 7,
+        "door_free_cells_after_box_clearance": 3,
+        "door_free_cells_after_disk_clearance": 5,
+        "p3_route_points_free_after_fill": 169,
+        "p3_route_points_free_after_box_clearance": 140,
+        "p3_route_points_free_after_disk_clearance": 161,
+        "p3_route_points_reachable_from_2d_seed_snap": 104,
+        "seed_2d_box_clearance_snap_cell": [
+          29,
+          18
+        ],
+        "seed_2d_box_clearance_snap_world_center": [
+          -0.026126000000000538,
+          -0.3604120000000002
+        ],
+        "seed_2d_box_clearance_snap_shell_voxels": 2,
+        "seed_2d_box_clearance_snap_distance_m": 0.2707585227098125,
+        "p3_route_box_blocked_frames": [
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65
+        ],
+        "p3_route_disk_blocked_frames": [
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54
+        ],
+        "note": "2D height-collapsed proxy only; not a 3D GPU result."
+      },
+      {
+        "radius_m": 0.45,
+        "voxel_half_extent": 3,
+        "effective_half_extent_m": 0.44999999999999996,
+        "fill_applied": true,
+        "seed_reached_from_boundary_after_initial_dilation": false,
+        "exterior_reachable_cells_after_initial_dilation": 429,
+        "exterior_cells_after_second_dilation": 678,
+        "newly_filled_cells": 678,
+        "free_components_after_fill": 15,
+        "largest_free_components_after_fill": [
+          915,
+          243,
+          55,
+          16,
+          9,
+          8,
+          6,
+          5
+        ],
+        "seed_cell_free_after_fill": true,
+        "door_cells_total": 10,
+        "door_free_cells_original": 7,
+        "door_free_cells_after_fill": 7,
+        "door_free_cells_after_box_clearance": 3,
+        "door_free_cells_after_disk_clearance": 5,
+        "p3_route_points_free_after_fill": 169,
+        "p3_route_points_free_after_box_clearance": 140,
+        "p3_route_points_free_after_disk_clearance": 161,
+        "p3_route_points_reachable_from_2d_seed_snap": 104,
+        "seed_2d_box_clearance_snap_cell": [
+          29,
+          18
+        ],
+        "seed_2d_box_clearance_snap_world_center": [
+          -0.026126000000000538,
+          -0.3604120000000002
+        ],
+        "seed_2d_box_clearance_snap_shell_voxels": 2,
+        "seed_2d_box_clearance_snap_distance_m": 0.2707585227098125,
+        "p3_route_box_blocked_frames": [
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65
+        ],
+        "p3_route_disk_blocked_frames": [
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54
+        ],
+        "note": "2D height-collapsed proxy only; not a 3D GPU result."
+      },
+      {
+        "radius_m": 0.6,
+        "voxel_half_extent": 4,
+        "effective_half_extent_m": 0.6,
+        "fill_applied": true,
+        "seed_reached_from_boundary_after_initial_dilation": false,
+        "exterior_reachable_cells_after_initial_dilation": 358,
+        "exterior_cells_after_second_dilation": 678,
+        "newly_filled_cells": 678,
+        "free_components_after_fill": 15,
+        "largest_free_components_after_fill": [
+          915,
+          243,
+          55,
+          16,
+          9,
+          8,
+          6,
+          5
+        ],
+        "seed_cell_free_after_fill": true,
+        "door_cells_total": 10,
+        "door_free_cells_original": 7,
+        "door_free_cells_after_fill": 7,
+        "door_free_cells_after_box_clearance": 3,
+        "door_free_cells_after_disk_clearance": 5,
+        "p3_route_points_free_after_fill": 169,
+        "p3_route_points_free_after_box_clearance": 140,
+        "p3_route_points_free_after_disk_clearance": 161,
+        "p3_route_points_reachable_from_2d_seed_snap": 104,
+        "seed_2d_box_clearance_snap_cell": [
+          29,
+          18
+        ],
+        "seed_2d_box_clearance_snap_world_center": [
+          -0.026126000000000538,
+          -0.3604120000000002
+        ],
+        "seed_2d_box_clearance_snap_shell_voxels": 2,
+        "seed_2d_box_clearance_snap_distance_m": 0.2707585227098125,
+        "p3_route_box_blocked_frames": [
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65
+        ],
+        "p3_route_disk_blocked_frames": [
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54
+        ],
+        "note": "2D height-collapsed proxy only; not a 3D GPU result."
+      }
+    ]
+  },
+  "carve_shape_audit": {
+    "source": "SplatTransform carve.ts + gpu-dilation.ts",
+    "voxel_resolution_m": 0.15,
+    "capsule_radius_m": 0.28,
+    "kernelR_voxels": 2,
+    "horizontal_box_half_extent_m": 0.3,
+    "capsule_height_m": 1.7,
+    "vertical_half_extent_voxels": 6,
+    "vertical_half_extent_m": 0.8999999999999999,
+    "horizontal_box_kernel_cells": 25,
+    "hypothetical_disk_kernel_cells": 9,
+    "route_points_blocked_by_source_box_kernel": 29,
+    "route_points_blocked_by_hypothetical_disk_kernel": 8,
+    "route_frames_blocked_by_box_kernel": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65
+    ],
+    "route_frames_blocked_by_disk_kernel": [
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54
+    ],
+    "route_min_euclidean_clearance_to_projected_occupied_cell_m": 0.21213203435596426,
+    "route_frames_euclidean_clearance_below_0_28m": [
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54
+    ],
+    "route_frames_euclidean_clearance_below_0_30m": [
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54
+    ],
+    "warning": "2D horizontal comparison only. Source also dilates vertically by yHalfExtent=6 voxels; PGM has collapsed height."
+  },
+  "evidence": {
+    "source_ply_sha256": "397256399e87946e5d438406f80c94b2b72ad2910e1a6e345380f2a8a5d502ba",
+    "r3a_pgm_sha256": "769839ce226d37ae204bb7b4738ce8a4dbb490b3321398efa82f7b60d1336cb7",
+    "p3_report_sha256": "9795a6828b2f558b03e38b171cda44ea9c7d2a26dc54aeeba16bbd476e3fd67e",
+    "p3_routes_sha256": "c0443692f6e6849ace2bdbf360327ef57821e31e07e28abce9b4ea17851e2b6f",
+    "r3b_voxel_meta_sha256": "6f747fa7d5cb092504dfe186f63d4a01f7a48a924546a275386ddcefa7c26004"
+  },
+  "conclusion": {
+    "fill_parameter": "0.45m is the best provisional candidate among tested 0.15/0.30/0.45m in this 2D proxy: it is the smallest tested radius reaching the same final 2D occupancy as 0.60m; 0.30m leaves 78 more cells unfilled and two more free components. The 1.45m target doorway remains unchanged by external fill in this map.",
+    "important_limit": "Not proof that 0.45m is correct in the 3D Gaussian voxel grid. It may close other openings <=0.90m; their semantics are unknown.",
+    "carve": "The current carve capsule is a separable axis-aligned box dilation. On this 2D proxy it blocks 29/169 final P3 route samples, versus 8/169 for a hypothetical circular 0.28m footprint. Projected minimum clearance is 0.212m at frames 47-54.",
+    "seed": "2D projection says seed is free before/after fill but blocked by horizontal box clearance; a 2D nearest-free snap cannot establish the 3D seed result because height was collapsed."
+  }
+}

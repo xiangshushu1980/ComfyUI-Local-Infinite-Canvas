@@ -1,0 +1,18 @@
+{
+  "task": "WAR-121 R3b SplatTransform indoor fill + capsule carve",
+  "input": "/mnt/i/BlenderAssets/Incoming/WAR116-camera-p0-20261122/p10-gaussian-collision-20261123/Studio11_500k_sample_world_gaussian.ply",
+  "output": "/mnt/i/BlenderAssets/Incoming/WAR121-R3b-splat-transform-20261130/Studio11_500k_R3b.voxel.json",
+  "input_sha256": "397256399e87946e5d438406f80c94b2b72ad2910e1a6e345380f2a8a5d502ba",
+  "tool": "splat-transform v3.12.0 (5d5be2b)",
+  "gpu": "NVIDIA GeForce RTX 4090 gpu:0",
+  "voxel_size": 0.15,
+  "voxel_opacity": 0.1,
+  "external_fill_dilation": 1.6,
+  "capsule_height": 1.7,
+  "capsule_radius": 0.28,
+  "source_coordinate_system": "Blender Z-up",
+  "rotation_to_playcanvas_y_up": [-90,0,0],
+  "seed_source": "WAR-121 P3 route interior waypoint (0.1,-0.6,0.0 foot plane), raised to capsule centre z=0.85 in Blender coordinates",
+  "seed_after_rotation": [0.1,0.85,0.6],
+  "notes": "Single invocation only; no automatic retry; no ComfyUI workflow; no source asset modification."
+}

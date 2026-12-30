@@ -1,0 +1,19 @@
+commit cffca16edf83931e606a6d58baee1a9b69df4a26
+Author:     shushu <xiangshushu@hotmail.com>
+AuthorDate: Sat Dec 12 20:53:24 2026 +0800
+Commit:     shushu <xiangshushu@hotmail.com>
+CommitDate: Sat Dec 12 20:53:24 2026 +0800
+
+    feat(routing): restore isolated professional model registry and provider adapters
+
+ .../src/models/professional-candidates.test.ts     |  69 +++++++++++
+ .../server/src/models/professional-candidates.ts   |  78 +++++++++++++
+ .../src/models/professional-provider.test.ts       |  60 ++++++++++
+ .../server/src/models/professional-provider.ts     |  53 +++++++++
+ .../server/src/models/professional-sdk.test.ts     | 129 +++++++++++++++++++++
+ packages/server/src/models/strata-failure.test.ts  |  28 +++++
+ packages/server/src/models/strata-failure.ts       |  16 +++
+ .../server/src/models/strata-responses.test.ts     |  70 +++++++++++
+ packages/server/src/models/strata-responses.ts     |  66 +++++++++++
+ packages/shared/src/professional-model-route.ts    |  68 +++++++++++
+ 10 files changed, 637 insertions(+)

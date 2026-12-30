@@ -1,0 +1,16 @@
+{
+  "status": "RESTORED_C2_BASELINE_ONLY_NO_NEW_GENERATION",
+  "activeVideoInput": "WAR105_S6_C2_video1_neutral_141f_24fps.mp4",
+  "proxy": "C2 neutral grey human-shaped proxy with limbs; no new animation added",
+  "images": [
+    "WAR105_S6_20261121_picture1_woman_lead.png",
+    "WAR105_S6_20261121_picture2_man_follow.png",
+    "WAR105_S6_20261121_picture3_courtyard_cleanplate.png"
+  ],
+  "promptSha256": "41cd32fe01f5134037714071c44cf772377e5c12213af2530bf605a88a92b074",
+  "sourceWorkflowSha256": "bbff99b637541b58b4d500909be2aea82d4e773c98bea14737545837bc56e4e3",
+  "outputWorkflowSha256": "bbff99b637541b58b4d500909be2aea82d4e773c98bea14737545837bc56e4e3",
+  "existingGeneratedVideo": "/home/sean/projects/ComfyUI/output/WAR-105/S6-C2/C2_neutral_1p62_1p76_seed34001_00001_.mp4",
+  "runNewH3": false,
+  "note": "C2 already ran; C10 experimental workflow remains frozen and untouched"
+}

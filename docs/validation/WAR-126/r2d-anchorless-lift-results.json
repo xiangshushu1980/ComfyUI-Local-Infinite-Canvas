@@ -1,0 +1,4677 @@
+{
+  "stage": "WAR-126 R2d anchor-free heuristic candidate masks actual segment-3gs lift",
+  "upstreamSha": "d5b6e67d7610473d532f4a866fe4009806732e43",
+  "scenario": "independent OldCourtyard",
+  "coordinateSystem": "Source Courtyard BU, Blender Z-up, NOT meters",
+  "sourceGaussianCount": 1801850,
+  "sampleGaussianCount": 180185,
+  "sampleStride": 10,
+  "gridCellSizeBU": 0.22,
+  "gridMs": 18.737,
+  "gridCells": 101250,
+  "model": "Florence-2 GPU text bbox + center-seeded OpenCV GrabCut heuristic; NOT SAM2 or pixel GT",
+  "cameraPaths": "WAR-105 S4 A_push D_truck same source scene, different paths",
+  "observations": [
+    {
+      "observationId": "A_push_f0001_bamboo-fence_b00",
+      "cameraKey": "A_push:1",
+      "frame": 1,
+      "shot": "A_push",
+      "label": "bamboo fence",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0001_bamboo-fence_b00.png",
+      "sourceMaskSHA256": "cc274077f399689748254a4ecdebed7c916468694d2b0c67ddaacc8a250d7ca5",
+      "bbox": [
+        102.23999786376953,
+        242.72999572753906,
+        958.5599975585938,
+        539.1900024414062
+      ],
+      "maskPixels": 236473,
+      "byBand": {
+        "0.20": {
+          "count": 6711,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_bamboo-fence_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.7938152464566581,
+            0.5443362724654918,
+            -0.3379642464572459
+          ],
+          "aabbPC": {
+            "min": [
+              -3.6013691425323486,
+              -0.8850387930870056,
+              -2.409214973449707
+            ],
+            "max": [
+              -0.3958720564842224,
+              0.5905289649963379,
+              1.8661742210388184
+            ]
+          },
+          "elapsedMs": 18.715
+        },
+        "0.40": {
+          "count": 14301,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_bamboo-fence_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.6831807239131822,
+            0.6683433002383131,
+            -0.35186769869825857
+          ],
+          "aabbPC": {
+            "min": [
+              -3.8668928146362305,
+              -0.9135494828224182,
+              -2.5741848945617676
+            ],
+            "max": [
+              -0.21326318383216858,
+              0.5905289649963379,
+              1.8822920322418213
+            ]
+          },
+          "elapsedMs": 14.833
+        },
+        "0.80": {
+          "count": 26501,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_bamboo-fence_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.630723668112021,
+            0.6954494394300965,
+            -0.357286984356708
+          ],
+          "aabbPC": {
+            "min": [
+              -4.298485279083252,
+              -0.9408172965049744,
+              -2.6903605461120605
+            ],
+            "max": [
+              0.1549241840839386,
+              0.682123601436615,
+              2.0844178199768066
+            ]
+          },
+          "elapsedMs": 19.05
+        },
+        "1.60": {
+          "count": 43462,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_bamboo-fence_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.6637763766192424,
+            0.6965654498529052,
+            -0.30640663428918724
+          ],
+          "aabbPC": {
+            "min": [
+              -5.0267109870910645,
+              -0.9408172965049744,
+              -2.6903605461120605
+            ],
+            "max": [
+              0.7698052525520325,
+              0.6943215131759644,
+              2.1639885902404785
+            ]
+          },
+          "elapsedMs": 11.405
+        }
+      }
+    },
+    {
+      "observationId": "A_push_f0001_bamboo-fence_b01",
+      "cameraKey": "A_push:1",
+      "frame": 1,
+      "shot": "A_push",
+      "label": "bamboo fence",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0001_bamboo-fence_b01.png",
+      "sourceMaskSHA256": "9281cdfa0eb5ab022e9e41eaeaaf4217e1c5826d2682e2aba185a98cd7ee7372",
+      "bbox": [
+        103.19999694824219,
+        243.80999755859375,
+        759.8400268554688,
+        382.04998779296875
+      ],
+      "maskPixels": 70470,
+      "byBand": {
+        "0.20": {
+          "count": 2688,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_bamboo-fence_b01-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.132102998904884,
+            0.9779506371622639,
+            -0.13208800422892505
+          ],
+          "aabbPC": {
+            "min": [
+              -4.080119609832764,
+              -0.5736870765686035,
+              -2.4028234481811523
+            ],
+            "max": [
+              -1.1891754865646362,
+              0.5129393339157104,
+              1.5609869956970215
+            ]
+          },
+          "elapsedMs": 8.708
+        },
+        "0.40": {
+          "count": 6432,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_bamboo-fence_b01-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.1488531889088116,
+            1.131122224107014,
+            -0.07640023716257431
+          ],
+          "aabbPC": {
+            "min": [
+              -4.303679466247559,
+              -0.6107785701751709,
+              -2.5216808319091797
+            ],
+            "max": [
+              -1.1704171895980835,
+              0.5403991341590881,
+              1.6036640405654907
+            ]
+          },
+          "elapsedMs": 7.588
+        },
+        "0.80": {
+          "count": 13591,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_bamboo-fence_b01-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.556826951803553,
+            0.8962599446806684,
+            -0.08020201359953139
+          ],
+          "aabbPC": {
+            "min": [
+              -4.725082874298096,
+              -0.6275218725204468,
+              -2.5216808319091797
+            ],
+            "max": [
+              -1.1704171895980835,
+              0.5905289649963379,
+              1.6237802505493164
+            ]
+          },
+          "elapsedMs": 8.052
+        },
+        "1.60": {
+          "count": 14726,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_bamboo-fence_b01-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.6722843656798316,
+            0.785430058201467,
+            -0.08386830436087296
+          ],
+          "aabbPC": {
+            "min": [
+              -5.209282398223877,
+              -0.6275218725204468,
+              -2.6259279251098633
+            ],
+            "max": [
+              -1.1704171895980835,
+              0.5905289649963379,
+              1.6237802505493164
+            ]
+          },
+          "elapsedMs": 7.969
+        }
+      }
+    },
+    {
+      "observationId": "A_push_f0001_small-stone-bridge_b00",
+      "cameraKey": "A_push:1",
+      "frame": 1,
+      "shot": "A_push",
+      "label": "small stone bridge",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0001_small-stone-bridge_b00.png",
+      "sourceMaskSHA256": "c4d93b32cc64713cc81636995fc656b626bd1648552661919ea06d0661cfaa26",
+      "bbox": [
+        278.8800048828125,
+        411.2099914550781,
+        429.6000061035156,
+        514.3499755859375
+      ],
+      "maskPixels": 10992,
+      "byBand": {
+        "0.20": {
+          "count": 800,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_small-stone-bridge_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.8607825848460198,
+            -0.3971577403694391,
+            -0.6244745660573244
+          ],
+          "aabbPC": {
+            "min": [
+              -2.194132089614868,
+              -0.9024326205253601,
+              -0.0663384199142456
+            ],
+            "max": [
+              -1.453396201133728,
+              -0.3650856614112854,
+              0.7911484241485596
+            ]
+          },
+          "elapsedMs": 6.888
+        },
+        "0.40": {
+          "count": 1114,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_small-stone-bridge_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.9084350888348138,
+            -0.31733420440388754,
+            -0.6126452962628814
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4037044048309326,
+              -0.9135494828224182,
+              -0.13596177101135254
+            ],
+            "max": [
+              -1.453396201133728,
+              -0.3650856614112854,
+              0.8178317546844482
+            ]
+          },
+          "elapsedMs": 5.992
+        },
+        "0.80": {
+          "count": 1367,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_small-stone-bridge_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.980244216032942,
+            -0.27722554749263495,
+            -0.6176149890033886
+          ],
+          "aabbPC": {
+            "min": [
+              -2.672281503677368,
+              -0.9135494828224182,
+              -0.2284625768661499
+            ],
+            "max": [
+              -1.453396201133728,
+              -0.3650856614112854,
+              0.8178317546844482
+            ]
+          },
+          "elapsedMs": 5.701
+        },
+        "1.60": {
+          "count": 1368,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_small-stone-bridge_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.98072611274775,
+            -0.2769364395685363,
+            -0.6176847949711203
+          ],
+          "aabbPC": {
+            "min": [
+              -2.672281503677368,
+              -0.9135494828224182,
+              -0.2284625768661499
+            ],
+            "max": [
+              -1.453396201133728,
+              -0.3650856614112854,
+              0.8178317546844482
+            ]
+          },
+          "elapsedMs": 6.229
+        }
+      }
+    },
+    {
+      "observationId": "A_push_f0001_stone-lantern_b00",
+      "cameraKey": "A_push:1",
+      "frame": 1,
+      "shot": "A_push",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0001_stone-lantern_b00.png",
+      "sourceMaskSHA256": "c60acbad3918f843766187f5cc1611a87d7c793d81b4656d0924be8639d78328",
+      "bbox": [
+        452.6400146484375,
+        332.3699951171875,
+        493.9200134277344,
+        403.1099853515625
+      ],
+      "maskPixels": 1001,
+      "byBand": {
+        "0.20": {
+          "count": 244,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_stone-lantern_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.2222135291724907,
+            0.8111213655745397,
+            -0.42447411574301175
+          ],
+          "aabbPC": {
+            "min": [
+              -2.3756418228149414,
+              -0.527188777923584,
+              -0.9162253141403198
+            ],
+            "max": [
+              -2.062826156616211,
+              -0.2293945550918579,
+              -0.6933832168579102
+            ]
+          },
+          "elapsedMs": 7.178
+        },
+        "0.40": {
+          "count": 301,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_stone-lantern_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.2476543920776773,
+            0.8253723909688551,
+            -0.42091986527078573
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4805006980895996,
+              -0.527188777923584,
+              -0.9731234312057495
+            ],
+            "max": [
+              -2.062826156616211,
+              -0.2293945550918579,
+              -0.6933832168579102
+            ]
+          },
+          "elapsedMs": 5.54
+        },
+        "0.80": {
+          "count": 313,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_stone-lantern_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.2635399830607943,
+            0.8363236775413488,
+            -0.4238335181729862
+          ],
+          "aabbPC": {
+            "min": [
+              -2.7653119564056396,
+              -0.5463550090789795,
+              -1.165528416633606
+            ],
+            "max": [
+              -2.062826156616211,
+              -0.2293945550918579,
+              -0.6933832168579102
+            ]
+          },
+          "elapsedMs": 5.711
+        },
+        "1.60": {
+          "count": 313,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_stone-lantern_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.2635399830607943,
+            0.8363236775413488,
+            -0.4238335181729862
+          ],
+          "aabbPC": {
+            "min": [
+              -2.7653119564056396,
+              -0.5463550090789795,
+              -1.165528416633606
+            ],
+            "max": [
+              -2.062826156616211,
+              -0.2293945550918579,
+              -0.6933832168579102
+            ]
+          },
+          "elapsedMs": 5.738
+        }
+      }
+    },
+    {
+      "observationId": "A_push_f0001_stone-lantern_b01",
+      "cameraKey": "A_push:1",
+      "frame": 1,
+      "shot": "A_push",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0001_stone-lantern_b01.png",
+      "sourceMaskSHA256": "10d8fc4161c2682333641b1cf516f55369ab6c2b1e0041822faf6f64251b6007",
+      "bbox": [
+        421.9200134277344,
+        384.75,
+        452.6400146484375,
+        436.5899963378906
+      ],
+      "maskPixels": 637,
+      "byBand": {
+        "0.20": {
+          "count": 338,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_stone-lantern_b01-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.9689046560659917,
+            0.36811296721181924,
+            -0.4046178945070188
+          ],
+          "aabbPC": {
+            "min": [
+              -2.0782501697540283,
+              -0.5308189988136292,
+              -0.4539450407028198
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.29241544008255005,
+              -0.2879507541656494
+            ]
+          },
+          "elapsedMs": 6.046
+        },
+        "0.40": {
+          "count": 349,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_stone-lantern_b01-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.9748544692993164,
+            0.37149978469640954,
+            -0.41020537857339856
+          ],
+          "aabbPC": {
+            "min": [
+              -2.243185520172119,
+              -0.6053445339202881,
+              -0.5290560722351074
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.29241544008255005,
+              -0.2879507541656494
+            ]
+          },
+          "elapsedMs": 6.009
+        },
+        "0.80": {
+          "count": 397,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_stone-lantern_b01-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.020618721580025,
+            0.39688227098594686,
+            -0.4278085934425181
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6179109215736389,
+              -0.6924508810043335
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.29241544008255005,
+              -0.2879507541656494
+            ]
+          },
+          "elapsedMs": 6.199
+        },
+        "1.60": {
+          "count": 397,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_stone-lantern_b01-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.020618721580025,
+            0.39688227098594686,
+            -0.4278085934425181
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6179109215736389,
+              -0.6924508810043335
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.29241544008255005,
+              -0.2879507541656494
+            ]
+          },
+          "elapsedMs": 6.459
+        }
+      }
+    },
+    {
+      "observationId": "A_push_f0001_traditional-tiled-roof_b00",
+      "cameraKey": "A_push:1",
+      "frame": 1,
+      "shot": "A_push",
+      "label": "traditional tiled roof",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0001_traditional-tiled-roof_b00.png",
+      "sourceMaskSHA256": "17fb708596e817d5c6b0d341c4458201df42c4fa0156ae22b70f132a87cb6bf7",
+      "bbox": [
+        0.47999998927116394,
+        123.93000030517578,
+        176.16000366210938,
+        333.45001220703125
+      ],
+      "maskPixels": 23131,
+      "byBand": {
+        "0.20": {
+          "count": 491,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_traditional-tiled-roof_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -3.3183121792896215,
+            -1.6002269536560276,
+            0.5917748698695371
+          ],
+          "aabbPC": {
+            "min": [
+              -3.90371036529541,
+              0.20287130773067474,
+              1.2676594257354736
+            ],
+            "max": [
+              -2.950617790222168,
+              1.1841140985488892,
+              1.9075326919555664
+            ]
+          },
+          "elapsedMs": 6.306
+        },
+        "0.40": {
+          "count": 1063,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_traditional-tiled-roof_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -3.338753305957324,
+            -1.602038927719712,
+            0.5848372571611898
+          ],
+          "aabbPC": {
+            "min": [
+              -4.133345127105713,
+              0.06998345255851746,
+              1.1530520915985107
+            ],
+            "max": [
+              -2.7582602500915527,
+              1.2466360330581665,
+              1.9134814739227295
+            ]
+          },
+          "elapsedMs": 5.858
+        },
+        "0.80": {
+          "count": 2143,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_traditional-tiled-roof_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -3.4162823766734185,
+            -1.5836869805036056,
+            0.6055442746059393
+          ],
+          "aabbPC": {
+            "min": [
+              -4.521032333374023,
+              0.06998345255851746,
+              0.9543008804321289
+            ],
+            "max": [
+              -2.3829989433288574,
+              1.3618743419647217,
+              2.0116724967956543
+            ]
+          },
+          "elapsedMs": 6.471
+        },
+        "1.60": {
+          "count": 3139,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0001_traditional-tiled-roof_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -3.5960718883226996,
+            -1.497306023235722,
+            0.5964704436096047
+          ],
+          "aabbPC": {
+            "min": [
+              -5.436964511871338,
+              -0.16165035963058472,
+              0.6405854821205139
+            ],
+            "max": [
+              -1.8872987031936646,
+              1.3618743419647217,
+              2.018268585205078
+            ]
+          },
+          "elapsedMs": 6.134
+        }
+      }
+    },
+    {
+      "observationId": "A_push_f0048_bamboo-fence_b00",
+      "cameraKey": "A_push:48",
+      "frame": 48,
+      "shot": "A_push",
+      "label": "bamboo fence",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0048_bamboo-fence_b00.png",
+      "sourceMaskSHA256": "cf41e18ab8cf02ba4c72d99b0205f43c64b0579c22bec063091e59a818b56521",
+      "bbox": [
+        84,
+        247.0500030517578,
+        768.47998046875,
+        380.42999267578125
+      ],
+      "maskPixels": 73535,
+      "byBand": {
+        "0.20": {
+          "count": 7158,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0048_bamboo-fence_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.814609132555151,
+            0.9831731603461359,
+            -0.0957855167032354
+          ],
+          "aabbPC": {
+            "min": [
+              -4.759408950805664,
+              -0.6275218725204468,
+              -2.4014711380004883
+            ],
+            "max": [
+              -1.5841293334960938,
+              0.37295788526535034,
+              1.4949641227722168
+            ]
+          },
+          "elapsedMs": 7.007
+        },
+        "0.40": {
+          "count": 10071,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0048_bamboo-fence_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.8380967129804966,
+            0.9150225820139875,
+            -0.10325736309598757
+          ],
+          "aabbPC": {
+            "min": [
+              -4.941299915313721,
+              -0.6275218725204468,
+              -2.4292545318603516
+            ],
+            "max": [
+              -1.549312710762024,
+              0.3947661519050598,
+              1.5671124458312988
+            ]
+          },
+          "elapsedMs": 7.691
+        },
+        "0.80": {
+          "count": 12345,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0048_bamboo-fence_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.7644682561400065,
+            0.8598042902844113,
+            -0.10335433618676668
+          ],
+          "aabbPC": {
+            "min": [
+              -5.04110860824585,
+              -0.6275218725204468,
+              -2.5532588958740234
+            ],
+            "max": [
+              -1.3181284666061401,
+              0.47642236948013306,
+              1.5671124458312988
+            ]
+          },
+          "elapsedMs": 6.899
+        },
+        "1.60": {
+          "count": 13905,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0048_bamboo-fence_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.7550009969154394,
+            0.7146896478299055,
+            -0.08237903483991613
+          ],
+          "aabbPC": {
+            "min": [
+              -5.48917293548584,
+              -0.6275218725204468,
+              -2.9757370948791504
+            ],
+            "max": [
+              -1.3181284666061401,
+              0.5648625493049622,
+              1.6237802505493164
+            ]
+          },
+          "elapsedMs": 15.646
+        }
+      }
+    },
+    {
+      "observationId": "A_push_f0048_small-stone-bridge_b00",
+      "cameraKey": "A_push:48",
+      "frame": 48,
+      "shot": "A_push",
+      "label": "small stone bridge",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0048_small-stone-bridge_b00.png",
+      "sourceMaskSHA256": "637b06a8a77e6a93cff6b7ed64a2c7e0035671fce3a3895b1d76ce79812d1747",
+      "bbox": [
+        267.3599853515625,
+        414.989990234375,
+        424.79998779296875,
+        525.1500244140625
+      ],
+      "maskPixels": 16585,
+      "byBand": {
+        "0.20": {
+          "count": 1071,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0048_small-stone-bridge_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.794265277801998,
+            -0.34831240759287674,
+            -0.6452389053381236
+          ],
+          "aabbPC": {
+            "min": [
+              -2.194132089614868,
+              -0.9133041501045227,
+              -0.06449103355407715
+            ],
+            "max": [
+              -1.3017046451568604,
+              -0.3650856614112854,
+              0.8008722066879272
+            ]
+          },
+          "elapsedMs": 16.854
+        },
+        "0.40": {
+          "count": 1470,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0048_small-stone-bridge_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.7918455037940928,
+            -0.2900210725612381,
+            -0.6388204884366925
+          ],
+          "aabbPC": {
+            "min": [
+              -2.3420374393463135,
+              -0.9135494828224182,
+              -0.12143588066101074
+            ],
+            "max": [
+              -1.098469853401184,
+              -0.3650856614112854,
+              0.8376978039741516
+            ]
+          },
+          "elapsedMs": 5.802
+        },
+        "0.80": {
+          "count": 1777,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0048_small-stone-bridge_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.873051637870647,
+            -0.26037050616761304,
+            -0.6368492592165963
+          ],
+          "aabbPC": {
+            "min": [
+              -2.672281503677368,
+              -0.9135494828224182,
+              -0.22309601306915283
+            ],
+            "max": [
+              -1.098469853401184,
+              -0.3650856614112854,
+              0.8376978039741516
+            ]
+          },
+          "elapsedMs": 5.585
+        },
+        "1.60": {
+          "count": 1777,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0048_small-stone-bridge_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.873051637870647,
+            -0.26037050616761304,
+            -0.6368492592165963
+          ],
+          "aabbPC": {
+            "min": [
+              -2.672281503677368,
+              -0.9135494828224182,
+              -0.22309601306915283
+            ],
+            "max": [
+              -1.098469853401184,
+              -0.3650856614112854,
+              0.8376978039741516
+            ]
+          },
+          "elapsedMs": 5.771
+        }
+      }
+    },
+    {
+      "observationId": "A_push_f0048_stone-lantern_b00",
+      "cameraKey": "A_push:48",
+      "frame": 48,
+      "shot": "A_push",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0048_stone-lantern_b00.png",
+      "sourceMaskSHA256": "08eb4853a5c2d3ddf890bc0c9ab66ac8ca816fe196edf8ecfb68b90a22f699fd",
+      "bbox": [
+        448.79998779296875,
+        331.2900085449219,
+        492,
+        405.2699890136719
+      ],
+      "maskPixels": 451,
+      "byBand": {
+        "0.20": {
+          "count": 134,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0048_stone-lantern_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.307389661447326,
+            0.8482531273542945,
+            -0.3684887107628495
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4330689907073975,
+              -0.46760112047195435,
+              -0.9525017738342285
+            ],
+            "max": [
+              -2.1287388801574707,
+              -0.2801769971847534,
+              -0.7447496652603149
+            ]
+          },
+          "elapsedMs": 9.788
+        },
+        "0.40": {
+          "count": 144,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0048_stone-lantern_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.316375927792655,
+            0.8540178769164615,
+            -0.3723677682379882
+          ],
+          "aabbPC": {
+            "min": [
+              -2.51247501373291,
+              -0.5191333293914795,
+              -1.0001609325408936
+            ],
+            "max": [
+              -2.1287388801574707,
+              -0.2801769971847534,
+              -0.7447496652603149
+            ]
+          },
+          "elapsedMs": 6.606
+        },
+        "0.80": {
+          "count": 153,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0048_stone-lantern_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.3376822611864876,
+            0.8693896641139112,
+            -0.3805639186715768
+          ],
+          "aabbPC": {
+            "min": [
+              -2.782302141189575,
+              -0.5558105111122131,
+              -1.165528416633606
+            ],
+            "max": [
+              -2.1287388801574707,
+              -0.2801769971847534,
+              -0.7447496652603149
+            ]
+          },
+          "elapsedMs": 8.013
+        },
+        "1.60": {
+          "count": 153,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0048_stone-lantern_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.3376822611864876,
+            0.8693896641139112,
+            -0.3805639186715768
+          ],
+          "aabbPC": {
+            "min": [
+              -2.782302141189575,
+              -0.5558105111122131,
+              -1.165528416633606
+            ],
+            "max": [
+              -2.1287388801574707,
+              -0.2801769971847534,
+              -0.7447496652603149
+            ]
+          },
+          "elapsedMs": 5.686
+        }
+      }
+    },
+    {
+      "observationId": "A_push_f0048_stone-lantern_b01",
+      "cameraKey": "A_push:48",
+      "frame": 48,
+      "shot": "A_push",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0048_stone-lantern_b01.png",
+      "sourceMaskSHA256": "4d52f30301255d3f2c84544f4af15bb3912ccfc2847954d07028e6325b4d56f0",
+      "bbox": [
+        417.1199951171875,
+        385.8299865722656,
+        448.79998779296875,
+        440.9100036621094
+      ],
+      "maskPixels": 728,
+      "byBand": {
+        "0.20": {
+          "count": 347,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0048_stone-lantern_b01-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.9699915139063635,
+            0.365888175428429,
+            -0.4048362496263356
+          ],
+          "aabbPC": {
+            "min": [
+              -2.0782501697540283,
+              -0.548511803150177,
+              -0.4539450407028198
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 7.113
+        },
+        "0.40": {
+          "count": 358,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0048_stone-lantern_b01-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.975743477903931,
+            0.3688679084431526,
+            -0.41031554740900433
+          ],
+          "aabbPC": {
+            "min": [
+              -2.243185520172119,
+              -0.6053445339202881,
+              -0.5290560722351074
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.971
+        },
+        "0.80": {
+          "count": 402,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0048_stone-lantern_b01-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.0166378735902892,
+            0.39165002344852656,
+            -0.4270114769686514
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6179109215736389,
+              -0.679897665977478
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 6.456
+        },
+        "1.60": {
+          "count": 402,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0048_stone-lantern_b01-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.0166378735902892,
+            0.39165002344852656,
+            -0.4270114769686514
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6179109215736389,
+              -0.679897665977478
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.857
+        }
+      }
+    },
+    {
+      "observationId": "A_push_f0048_traditional-tiled-roof_b00",
+      "cameraKey": "A_push:48",
+      "frame": 48,
+      "shot": "A_push",
+      "label": "traditional tiled roof",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0048_traditional-tiled-roof_b00.png",
+      "sourceMaskSHA256": "f3be00a444c95701228b02f68483fe7d5c0df3e926e92b86e687e958ff651f00",
+      "bbox": [
+        0.47999998927116394,
+        106.11000061035156,
+        159.83999633789062,
+        336.1499938964844
+      ],
+      "maskPixels": 19716,
+      "byBand": {
+        "0.20": {
+          "count": 497,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0048_traditional-tiled-roof_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -3.3662019471527347,
+            -1.574144670181351,
+            0.5594199400552562
+          ],
+          "aabbPC": {
+            "min": [
+              -3.7996551990509033,
+              0.20287130773067474,
+              1.220184326171875
+            ],
+            "max": [
+              -3.006049156188965,
+              1.0328779220581055,
+              1.8436241149902344
+            ]
+          },
+          "elapsedMs": 6.271
+        },
+        "0.40": {
+          "count": 1037,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0048_traditional-tiled-roof_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -3.3958258817372924,
+            -1.5682752631324466,
+            0.5605345873041806
+          ],
+          "aabbPC": {
+            "min": [
+              -4.078523635864258,
+              0.20287130773067474,
+              1.1372205018997192
+            ],
+            "max": [
+              -2.8065803050994873,
+              1.0965933799743652,
+              1.8721164464950562
+            ]
+          },
+          "elapsedMs": 6.119
+        },
+        "0.80": {
+          "count": 1882,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0048_traditional-tiled-roof_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -3.515928950243878,
+            -1.5146058420635815,
+            0.5858608269697801
+          ],
+          "aabbPC": {
+            "min": [
+              -4.552873134613037,
+              0.09137052297592163,
+              0.932334840297699
+            ],
+            "max": [
+              -2.439906120300293,
+              1.3353540897369385,
+              1.8755772113800049
+            ]
+          },
+          "elapsedMs": 5.939
+        },
+        "1.60": {
+          "count": 2737,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0048_traditional-tiled-roof_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -3.749248243658744,
+            -1.421857212445228,
+            0.5669785323459212
+          ],
+          "aabbPC": {
+            "min": [
+              -5.26706075668335,
+              -0.16165035963058472,
+              0.7048251628875732
+            ],
+            "max": [
+              -2.098936080932617,
+              1.3353540897369385,
+              1.8882842063903809
+            ]
+          },
+          "elapsedMs": 6.229
+        }
+      }
+    },
+    {
+      "observationId": "A_push_f0096_bamboo-fence_b00",
+      "cameraKey": "A_push:96",
+      "frame": 96,
+      "shot": "A_push",
+      "label": "bamboo fence",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0096_bamboo-fence_b00.png",
+      "sourceMaskSHA256": "f6fc8709ee41ed8af75db59a384dbf64f5855e0a1f7d41f14c020af3002aa9b4",
+      "bbox": [
+        39.84000015258789,
+        242.72999572753906,
+        786.719970703125,
+        382.04998779296875
+      ],
+      "maskPixels": 88459,
+      "byBand": {
+        "0.20": {
+          "count": 7955,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0096_bamboo-fence_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.7959540875433078,
+            1.0155565728525333,
+            -0.08437305251470083
+          ],
+          "aabbPC": {
+            "min": [
+              -4.816171646118164,
+              -0.6422649025917053,
+              -2.441436290740967
+            ],
+            "max": [
+              -1.5841293334960938,
+              0.37295788526535034,
+              1.4474390745162964
+            ]
+          },
+          "elapsedMs": 8.51
+        },
+        "0.40": {
+          "count": 10284,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0096_bamboo-fence_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.850487535980971,
+            0.9013434378890294,
+            -0.10244339170135074
+          ],
+          "aabbPC": {
+            "min": [
+              -5.0267109870910645,
+              -0.6422649025917053,
+              -2.441436290740967
+            ],
+            "max": [
+              -1.503921627998352,
+              0.3947661519050598,
+              1.5756299495697021
+            ]
+          },
+          "elapsedMs": 7.524
+        },
+        "0.80": {
+          "count": 12411,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0096_bamboo-fence_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.7784754546929036,
+            0.8432392640243884,
+            -0.09920637591101662
+          ],
+          "aabbPC": {
+            "min": [
+              -5.04110860824585,
+              -0.6422649025917053,
+              -2.441436290740967
+            ],
+            "max": [
+              -1.3227483034133911,
+              0.5160126686096191,
+              1.6038269996643066
+            ]
+          },
+          "elapsedMs": 8.015
+        },
+        "1.60": {
+          "count": 14000,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0096_bamboo-fence_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.7691001685091425,
+            0.6961644140673535,
+            -0.0767696956289666
+          ],
+          "aabbPC": {
+            "min": [
+              -5.437973976135254,
+              -0.6422649025917053,
+              -2.9757370948791504
+            ],
+            "max": [
+              -1.3227483034133911,
+              0.5891467332839966,
+              1.6291046142578125
+            ]
+          },
+          "elapsedMs": 7.364
+        }
+      }
+    },
+    {
+      "observationId": "A_push_f0096_small-stone-bridge_b00",
+      "cameraKey": "A_push:96",
+      "frame": 96,
+      "shot": "A_push",
+      "label": "small stone bridge",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0096_small-stone-bridge_b00.png",
+      "sourceMaskSHA256": "e061a69c4e723a95a1ac3dcf6c4e2f8bdf57bcffb9f9eb16980972f658218b5a",
+      "bbox": [
+        245.27999877929688,
+        423.0899963378906,
+        418.0799865722656,
+        539.1900024414062
+      ],
+      "maskPixels": 14818,
+      "byBand": {
+        "0.20": {
+          "count": 905,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0096_small-stone-bridge_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.8314409167727055,
+            -0.3303616944597571,
+            -0.6151780746918357
+          ],
+          "aabbPC": {
+            "min": [
+              -2.237886905670166,
+              -0.9135494828224182,
+              -0.08589434623718262
+            ],
+            "max": [
+              -1.4571189880371094,
+              -0.3650856614112854,
+              0.6983596086502075
+            ]
+          },
+          "elapsedMs": 7.383
+        },
+        "0.40": {
+          "count": 1228,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0096_small-stone-bridge_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.8921768041115241,
+            -0.27353009615542445,
+            -0.6061346360545982
+          ],
+          "aabbPC": {
+            "min": [
+              -2.457875967025757,
+              -0.9135494828224182,
+              -0.1700068712234497
+            ],
+            "max": [
+              -1.4571189880371094,
+              -0.3650856614112854,
+              0.6983596086502075
+            ]
+          },
+          "elapsedMs": 5.74
+        },
+        "0.80": {
+          "count": 1413,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0096_small-stone-bridge_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.946622998598022,
+            -0.24970304383846859,
+            -0.611011412535166
+          ],
+          "aabbPC": {
+            "min": [
+              -2.6017189025878906,
+              -0.9135494828224182,
+              -0.22014343738555908
+            ],
+            "max": [
+              -1.4571189880371094,
+              -0.3650856614112854,
+              0.6983596086502075
+            ]
+          },
+          "elapsedMs": 5.93
+        },
+        "1.60": {
+          "count": 1413,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0096_small-stone-bridge_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.946622998598022,
+            -0.24970304383846859,
+            -0.611011412535166
+          ],
+          "aabbPC": {
+            "min": [
+              -2.6017189025878906,
+              -0.9135494828224182,
+              -0.22014343738555908
+            ],
+            "max": [
+              -1.4571189880371094,
+              -0.3650856614112854,
+              0.6983596086502075
+            ]
+          },
+          "elapsedMs": 5.643
+        }
+      }
+    },
+    {
+      "observationId": "A_push_f0096_stone-lantern_b00",
+      "cameraKey": "A_push:96",
+      "frame": 96,
+      "shot": "A_push",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0096_stone-lantern_b00.png",
+      "sourceMaskSHA256": "d5a32a42770c87ac6d10f5593eeb3b86b22e709a4e52eff194a184375ec82c4c",
+      "bbox": [
+        441.1199951171875,
+        332.9100036621094,
+        488.1600036621094,
+        412.2900085449219
+      ],
+      "maskPixels": 1105,
+      "byBand": {
+        "0.20": {
+          "count": 221,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0096_stone-lantern_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.2325807998622706,
+            0.828323509898121,
+            -0.420313956780671
+          ],
+          "aabbPC": {
+            "min": [
+              -2.383402109146118,
+              -0.5109981298446655,
+              -0.925470232963562
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.28720176219940186,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 5.62
+        },
+        "0.40": {
+          "count": 253,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0096_stone-lantern_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.250035389609959,
+            0.8371739038836815,
+            -0.4190743600898109
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4805006980895996,
+              -0.5201780200004578,
+              -0.9731234312057495
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.28720176219940186,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 5.549
+        },
+        "0.80": {
+          "count": 260,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0096_stone-lantern_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.2599823135596053,
+            0.8442007789245018,
+            -0.42132462377731617
+          ],
+          "aabbPC": {
+            "min": [
+              -2.6929242610931396,
+              -0.5463550090789795,
+              -1.165528416633606
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.28720176219940186,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 5.943
+        },
+        "1.60": {
+          "count": 260,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0096_stone-lantern_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.2599823135596053,
+            0.8442007789245018,
+            -0.42132462377731617
+          ],
+          "aabbPC": {
+            "min": [
+              -2.6929242610931396,
+              -0.5463550090789795,
+              -1.165528416633606
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.28720176219940186,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 5.461
+        }
+      }
+    },
+    {
+      "observationId": "A_push_f0096_stone-lantern_b01",
+      "cameraKey": "A_push:96",
+      "frame": 96,
+      "shot": "A_push",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0096_stone-lantern_b01.png",
+      "sourceMaskSHA256": "ab4a0f56f33d1de92d268dfd31dd3889dc8c32a08a3ec31540a28b76db7d2ce8",
+      "bbox": [
+        409.44000244140625,
+        393.3900146484375,
+        443.0400085449219,
+        452.25
+      ],
+      "maskPixels": 167,
+      "byBand": {
+        "0.20": {
+          "count": 57,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0096_stone-lantern_b01-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.9457314558196486,
+            0.34529856631630346,
+            -0.4293443801110251
+          ],
+          "aabbPC": {
+            "min": [
+              -2.0438315868377686,
+              -0.5211108326911926,
+              -0.40314948558807373
+            ],
+            "max": [
+              -1.9119272232055664,
+              -0.3689817190170288,
+              -0.3041919469833374
+            ]
+          },
+          "elapsedMs": 7.167
+        },
+        "0.40": {
+          "count": 61,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0096_stone-lantern_b01-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.96105842512162,
+            0.3554384298011905,
+            -0.4391223162901206
+          ],
+          "aabbPC": {
+            "min": [
+              -2.231691598892212,
+              -0.5952777862548828,
+              -0.5145204067230225
+            ],
+            "max": [
+              -1.9119272232055664,
+              -0.3689817190170288,
+              -0.3041919469833374
+            ]
+          },
+          "elapsedMs": 5.862
+        },
+        "0.80": {
+          "count": 61,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0096_stone-lantern_b01-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.96105842512162,
+            0.3554384298011905,
+            -0.4391223162901206
+          ],
+          "aabbPC": {
+            "min": [
+              -2.231691598892212,
+              -0.5952777862548828,
+              -0.5145204067230225
+            ],
+            "max": [
+              -1.9119272232055664,
+              -0.3689817190170288,
+              -0.3041919469833374
+            ]
+          },
+          "elapsedMs": 5.608
+        },
+        "1.60": {
+          "count": 61,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0096_stone-lantern_b01-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.96105842512162,
+            0.3554384298011905,
+            -0.4391223162901206
+          ],
+          "aabbPC": {
+            "min": [
+              -2.231691598892212,
+              -0.5952777862548828,
+              -0.5145204067230225
+            ],
+            "max": [
+              -1.9119272232055664,
+              -0.3689817190170288,
+              -0.3041919469833374
+            ]
+          },
+          "elapsedMs": 6.314
+        }
+      }
+    },
+    {
+      "observationId": "A_push_f0096_traditional-tiled-roof_b00",
+      "cameraKey": "A_push:96",
+      "frame": 96,
+      "shot": "A_push",
+      "label": "traditional tiled roof",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0096_traditional-tiled-roof_b00.png",
+      "sourceMaskSHA256": "51c8c831056363847290f7746d1ca6b4086cdea7022827d491fb13fd0aa03f56",
+      "bbox": [
+        0.47999998927116394,
+        129.3300018310547,
+        122.4000015258789,
+        310.7699890136719
+      ],
+      "maskPixels": 14674,
+      "byBand": {
+        "0.20": {
+          "count": 279,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0096_traditional-tiled-roof_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -3.667422141652808,
+            -1.3063019958448239,
+            0.6154783478133568
+          ],
+          "aabbPC": {
+            "min": [
+              -3.9847571849823,
+              0.19098062813282013,
+              1.0443254709243774
+            ],
+            "max": [
+              -3.3191866874694824,
+              0.8989356160163879,
+              1.5634214878082275
+            ]
+          },
+          "elapsedMs": 6.284
+        },
+        "0.40": {
+          "count": 641,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0096_traditional-tiled-roof_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -3.7449233160004045,
+            -1.3141162613066795,
+            0.5895690969111581
+          ],
+          "aabbPC": {
+            "min": [
+              -4.3367228507995605,
+              0.18402820825576782,
+              0.9441989660263062
+            ],
+            "max": [
+              -3.1559338569641113,
+              1.0202723741531372,
+              1.5634214878082275
+            ]
+          },
+          "elapsedMs": 5.613
+        },
+        "0.80": {
+          "count": 1180,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0096_traditional-tiled-roof_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -3.828421062736188,
+            -1.2874203468278302,
+            0.5816180125889131
+          ],
+          "aabbPC": {
+            "min": [
+              -4.716346263885498,
+              0.08466193079948425,
+              0.7389336228370667
+            ],
+            "max": [
+              -2.755110740661621,
+              1.0202723741531372,
+              1.5757496356964111
+            ]
+          },
+          "elapsedMs": 5.712
+        },
+        "1.60": {
+          "count": 1855,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0096_traditional-tiled-roof_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -4.146909554885083,
+            -1.2057226761332098,
+            0.5290757043503044
+          ],
+          "aabbPC": {
+            "min": [
+              -5.510476589202881,
+              -0.22123432159423828,
+              0.5356622338294983
+            ],
+            "max": [
+              -2.552280902862549,
+              1.0202723741531372,
+              1.620607852935791
+            ]
+          },
+          "elapsedMs": 5.621
+        }
+      }
+    },
+    {
+      "observationId": "A_push_f0144_bamboo-fence_b00",
+      "cameraKey": "A_push:144",
+      "frame": 144,
+      "shot": "A_push",
+      "label": "bamboo fence",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0144_bamboo-fence_b00.png",
+      "sourceMaskSHA256": "085694ccb7b4c22cc0f9fd31c67bfa09f0791f84ebbf93f110ccfa0245e32796",
+      "bbox": [
+        0.47999998927116394,
+        242.72999572753906,
+        795.3599853515625,
+        382.5899963378906
+      ],
+      "maskPixels": 89431,
+      "byBand": {
+        "0.20": {
+          "count": 8031,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_bamboo-fence_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.7912935374935275,
+            1.02584534027021,
+            -0.07227417019715034
+          ],
+          "aabbPC": {
+            "min": [
+              -4.8681769371032715,
+              -0.6275218725204468,
+              -2.4100027084350586
+            ],
+            "max": [
+              -1.6102161407470703,
+              0.37295788526535034,
+              1.4024150371551514
+            ]
+          },
+          "elapsedMs": 7.727
+        },
+        "0.40": {
+          "count": 9894,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_bamboo-fence_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.8682833467562174,
+            0.8832451839542929,
+            -0.1005220620655546
+          ],
+          "aabbPC": {
+            "min": [
+              -5.025717735290527,
+              -0.6275218725204468,
+              -2.4100027084350586
+            ],
+            "max": [
+              -1.5829424858093262,
+              0.37295788526535034,
+              1.469143033027649
+            ]
+          },
+          "elapsedMs": 6.813
+        },
+        "0.80": {
+          "count": 11603,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_bamboo-fence_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.797737308147703,
+            0.8385702217821108,
+            -0.09611025003382925
+          ],
+          "aabbPC": {
+            "min": [
+              -5.209282398223877,
+              -0.6275218725204468,
+              -2.4292545318603516
+            ],
+            "max": [
+              -1.5253233909606934,
+              0.4809373617172241,
+              1.475945234298706
+            ]
+          },
+          "elapsedMs": 6.88
+        },
+        "1.60": {
+          "count": 12988,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_bamboo-fence_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.7857909659201967,
+            0.7073664994704418,
+            -0.07458505401353965
+          ],
+          "aabbPC": {
+            "min": [
+              -5.437973976135254,
+              -0.6275218725204468,
+              -2.9757370948791504
+            ],
+            "max": [
+              -1.5253233909606934,
+              0.5633864402770996,
+              1.5258278846740723
+            ]
+          },
+          "elapsedMs": 6.942
+        }
+      }
+    },
+    {
+      "observationId": "A_push_f0144_small-stone-bridge_b00",
+      "cameraKey": "A_push:144",
+      "frame": 144,
+      "shot": "A_push",
+      "label": "small stone bridge",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0144_small-stone-bridge_b00.png",
+      "sourceMaskSHA256": "0f47a48723f5b306be008cd6fd704c5b89f12cfdad3a5132005d5ba024045aec",
+      "bbox": [
+        232.8000030517578,
+        435.510009765625,
+        415.20001220703125,
+        539.1900024414062
+      ],
+      "maskPixels": 14623,
+      "byBand": {
+        "0.20": {
+          "count": 903,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_small-stone-bridge_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.8034240007400513,
+            -0.29052517910468356,
+            -0.5958189093657374
+          ],
+          "aabbPC": {
+            "min": [
+              -2.237886905670166,
+              -0.8105732798576355,
+              -0.08964598178863525
+            ],
+            "max": [
+              -1.4356228113174438,
+              -0.3650856614112854,
+              0.6750850677490234
+            ]
+          },
+          "elapsedMs": 6.959
+        },
+        "0.40": {
+          "count": 1231,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_small-stone-bridge_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.8763977714324753,
+            -0.24613263934342286,
+            -0.5925450004473825
+          ],
+          "aabbPC": {
+            "min": [
+              -2.487691640853882,
+              -0.8105732798576355,
+              -0.1700068712234497
+            ],
+            "max": [
+              -1.4356228113174438,
+              -0.3650856614112854,
+              0.6750850677490234
+            ]
+          },
+          "elapsedMs": 6.242
+        },
+        "0.80": {
+          "count": 1395,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_small-stone-bridge_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.9264612691804073,
+            -0.22609028914496035,
+            -0.5987917689866917
+          ],
+          "aabbPC": {
+            "min": [
+              -2.672281503677368,
+              -0.8105732798576355,
+              -0.22014343738555908
+            ],
+            "max": [
+              -1.4356228113174438,
+              -0.3650856614112854,
+              0.6750850677490234
+            ]
+          },
+          "elapsedMs": 6.263
+        },
+        "1.60": {
+          "count": 1395,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_small-stone-bridge_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.9264612691804073,
+            -0.22609028914496035,
+            -0.5987917689866917
+          ],
+          "aabbPC": {
+            "min": [
+              -2.672281503677368,
+              -0.8105732798576355,
+              -0.22014343738555908
+            ],
+            "max": [
+              -1.4356228113174438,
+              -0.3650856614112854,
+              0.6750850677490234
+            ]
+          },
+          "elapsedMs": 6.3
+        }
+      }
+    },
+    {
+      "observationId": "A_push_f0144_stone-lantern_b00",
+      "cameraKey": "A_push:144",
+      "frame": 144,
+      "shot": "A_push",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0144_stone-lantern_b00.png",
+      "sourceMaskSHA256": "ff121a87f391625ffcb9813c0b1e5d4ed9c82dacadc995828fe4788a7b5ab120",
+      "bbox": [
+        437.2799987792969,
+        335.07000732421875,
+        487.20001220703125,
+        417.69000244140625
+      ],
+      "maskPixels": 1152,
+      "byBand": {
+        "0.20": {
+          "count": 212,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_stone-lantern_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.2324728223512755,
+            0.8265819960045364,
+            -0.42072188601178945
+          ],
+          "aabbPC": {
+            "min": [
+              -2.3760786056518555,
+              -0.5109981298446655,
+              -0.9194573163986206
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.28720176219940186,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 6.254
+        },
+        "0.40": {
+          "count": 241,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_stone-lantern_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.2496847898633647,
+            0.8353031824238567,
+            -0.420648532289687
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4805006980895996,
+              -0.5201780200004578,
+              -1.0001609325408936
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.28720176219940186,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 6.005
+        },
+        "0.80": {
+          "count": 247,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_stone-lantern_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.258688839823611,
+            0.8414365733683351,
+            -0.42260937700387435
+          ],
+          "aabbPC": {
+            "min": [
+              -2.6929242610931396,
+              -0.5463550090789795,
+              -1.165528416633606
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.28720176219940186,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 6.337
+        },
+        "1.60": {
+          "count": 247,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_stone-lantern_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.258688839823611,
+            0.8414365733683351,
+            -0.42260937700387435
+          ],
+          "aabbPC": {
+            "min": [
+              -2.6929242610931396,
+              -0.5463550090789795,
+              -1.165528416633606
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.28720176219940186,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 5.381
+        }
+      }
+    },
+    {
+      "observationId": "A_push_f0144_stone-lantern_b01",
+      "cameraKey": "A_push:144",
+      "frame": 144,
+      "shot": "A_push",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0144_stone-lantern_b01.png",
+      "sourceMaskSHA256": "2894add04288704c729b550da845ddb10f1a171f63668e55dc89174732b8f1a7",
+      "bbox": [
+        693.5999755859375,
+        360.989990234375,
+        752.1599731445312,
+        418.2300109863281
+      ],
+      "maskPixels": 1206,
+      "byBand": {
+        "0.20": {
+          "count": 302,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_stone-lantern_b01-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.1209283269793782,
+            1.9666845845860361,
+            -0.33139169670098667
+          ],
+          "aabbPC": {
+            "min": [
+              -1.2902021408081055,
+              -0.3994731903076172,
+              -2.1666202545166016
+            ],
+            "max": [
+              -1.011160969734192,
+              -0.21986395120620728,
+              -1.8560999631881714
+            ]
+          },
+          "elapsedMs": 5.958
+        },
+        "0.40": {
+          "count": 318,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_stone-lantern_b01-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.1277176149236332,
+            1.975716919269202,
+            -0.3348347840818969
+          ],
+          "aabbPC": {
+            "min": [
+              -1.3863229751586914,
+              -0.4909929633140564,
+              -2.2524752616882324
+            ],
+            "max": [
+              -1.011160969734192,
+              -0.21986395120620728,
+              -1.8560999631881714
+            ]
+          },
+          "elapsedMs": 5.949
+        },
+        "0.80": {
+          "count": 333,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_stone-lantern_b01-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.139885186791062,
+            1.9888696598935056,
+            -0.34138747110023154
+          ],
+          "aabbPC": {
+            "min": [
+              -1.508257508277893,
+              -0.5293228030204773,
+              -2.3719472885131836
+            ],
+            "max": [
+              -1.011160969734192,
+              -0.21986395120620728,
+              -1.8560999631881714
+            ]
+          },
+          "elapsedMs": 7.126
+        },
+        "1.60": {
+          "count": 333,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_stone-lantern_b01-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.139885186791062,
+            1.9888696598935056,
+            -0.34138747110023154
+          ],
+          "aabbPC": {
+            "min": [
+              -1.508257508277893,
+              -0.5293228030204773,
+              -2.3719472885131836
+            ],
+            "max": [
+              -1.011160969734192,
+              -0.21986395120620728,
+              -1.8560999631881714
+            ]
+          },
+          "elapsedMs": 6.5
+        }
+      }
+    },
+    {
+      "observationId": "A_push_f0144_stone-lantern_b02",
+      "cameraKey": "A_push:144",
+      "frame": 144,
+      "shot": "A_push",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0144_stone-lantern_b02.png",
+      "sourceMaskSHA256": "7226555dce750e614084f92eb9340581830c981aee9e413025f6a4ca39199c05",
+      "bbox": [
+        405.6000061035156,
+        399.3299865722656,
+        441.1199951171875,
+        460.8900146484375
+      ],
+      "maskPixels": 703,
+      "byBand": {
+        "0.20": {
+          "count": 276,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_stone-lantern_b02-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.9732589799424876,
+            0.37121698130731995,
+            -0.3858458529347959
+          ],
+          "aabbPC": {
+            "min": [
+              -2.0782501697540283,
+              -0.5211108326911926,
+              -0.4374788999557495
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.29241544008255005,
+              -0.3000525236129761
+            ]
+          },
+          "elapsedMs": 6.226
+        },
+        "0.40": {
+          "count": 281,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_stone-lantern_b02-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.9765162332202193,
+            0.37361195757719967,
+            -0.3892237949201645
+          ],
+          "aabbPC": {
+            "min": [
+              -2.2136802673339844,
+              -0.5952777862548828,
+              -0.5290560722351074
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.29241544008255005,
+              -0.3000525236129761
+            ]
+          },
+          "elapsedMs": 5.837
+        },
+        "0.80": {
+          "count": 316,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_stone-lantern_b02-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.0146865769277644,
+            0.3970506315744376,
+            -0.40967004736767537
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6179109215736389,
+              -0.679897665977478
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.29241544008255005,
+              -0.3000525236129761
+            ]
+          },
+          "elapsedMs": 5.902
+        },
+        "1.60": {
+          "count": 316,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_stone-lantern_b02-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.0146865769277644,
+            0.3970506315744376,
+            -0.40967004736767537
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6179109215736389,
+              -0.679897665977478
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.29241544008255005,
+              -0.3000525236129761
+            ]
+          },
+          "elapsedMs": 5.51
+        }
+      }
+    },
+    {
+      "observationId": "A_push_f0144_traditional-tiled-roof_b01",
+      "cameraKey": "A_push:144",
+      "frame": 144,
+      "shot": "A_push",
+      "label": "traditional tiled roof",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/A_push_f0144_traditional-tiled-roof_b01.png",
+      "sourceMaskSHA256": "de77e522ed740489e50acea350176893325be8c931609e7c44c47160518607f2",
+      "bbox": [
+        0.47999998927116394,
+        140.1300048828125,
+        793.4400024414062,
+        383.1300048828125
+      ],
+      "maskPixels": 199067,
+      "byBand": {
+        "0.20": {
+          "count": 8581,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_traditional-tiled-roof_b01-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.558808293046408,
+            1.2504528351366875,
+            -0.02493671172149475
+          ],
+          "aabbPC": {
+            "min": [
+              -4.900347709655762,
+              -0.6083723902702332,
+              -2.713438034057617
+            ],
+            "max": [
+              -1.1176185607910156,
+              0.9830679297447205,
+              1.4474390745162964
+            ]
+          },
+          "elapsedMs": 8.492
+        },
+        "0.40": {
+          "count": 12561,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_traditional-tiled-roof_b01-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.711200385154048,
+            1.035290888367769,
+            -0.03457754633649881
+          ],
+          "aabbPC": {
+            "min": [
+              -5.167872905731201,
+              -0.6083723902702332,
+              -2.713438034057617
+            ],
+            "max": [
+              -0.9059727191925049,
+              1.213732361793518,
+              1.469143033027649
+            ]
+          },
+          "elapsedMs": 8.135
+        },
+        "0.80": {
+          "count": 20214,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_traditional-tiled-roof_b01-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.572258305898156,
+            1.1391172326877868,
+            0.10193270482760551
+          ],
+          "aabbPC": {
+            "min": [
+              -5.593496322631836,
+              -0.6083723902702332,
+              -2.7920145988464355
+            ],
+            "max": [
+              -0.5881951451301575,
+              1.213732361793518,
+              1.475945234298706
+            ]
+          },
+          "elapsedMs": 9.263
+        },
+        "1.60": {
+          "count": 26727,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/A_push_f0144_traditional-tiled-roof_b01-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.233818617817089,
+            1.215689046037368,
+            0.18946864323886856
+          ],
+          "aabbPC": {
+            "min": [
+              -5.783442974090576,
+              -0.6083723902702332,
+              -2.9757370948791504
+            ],
+            "max": [
+              -0.07408984750509262,
+              1.3386743068695068,
+              1.5258278846740723
+            ]
+          },
+          "elapsedMs": 8.766
+        }
+      }
+    },
+    {
+      "observationId": "D_truck_f0001_bamboo-fence_b00",
+      "cameraKey": "D_truck:1",
+      "frame": 1,
+      "shot": "D_truck",
+      "label": "bamboo fence",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/D_truck_f0001_bamboo-fence_b00.png",
+      "sourceMaskSHA256": "76211ad2d9b3408c2ea52984c2163ad80ed74d5fa86652e0b8f08192835e7452",
+      "bbox": [
+        80.16000366210938,
+        241.11000061035156,
+        958.5599975585938,
+        539.1900024414062
+      ],
+      "maskPixels": 235062,
+      "byBand": {
+        "0.20": {
+          "count": 5827,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_bamboo-fence_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.9111407756120073,
+            0.8058067465321531,
+            -0.26042801735279225
+          ],
+          "aabbPC": {
+            "min": [
+              -4.016005039215088,
+              -0.7749457955360413,
+              -2.4412074089050293
+            ],
+            "max": [
+              -0.45637860894203186,
+              0.5641157031059265,
+              1.6073522567749023
+            ]
+          },
+          "elapsedMs": 10.791
+        },
+        "0.40": {
+          "count": 11687,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_bamboo-fence_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.9040445478221375,
+            0.7622742616886495,
+            -0.3073795252577869
+          ],
+          "aabbPC": {
+            "min": [
+              -4.2222394943237305,
+              -0.7784863114356995,
+              -2.582174301147461
+            ],
+            "max": [
+              -0.29230526089668274,
+              0.5691308975219727,
+              1.7660990953445435
+            ]
+          },
+          "elapsedMs": 9.166
+        },
+        "0.80": {
+          "count": 26653,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_bamboo-fence_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.8929674176452633,
+            0.8544398056542999,
+            -0.30654960878066745
+          ],
+          "aabbPC": {
+            "min": [
+              -4.469799518585205,
+              -0.9408172965049744,
+              -2.6903605461120605
+            ],
+            "max": [
+              0.07612510770559311,
+              0.5691308975219727,
+              1.8745481967926025
+            ]
+          },
+          "elapsedMs": 9.413
+        },
+        "1.60": {
+          "count": 41418,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_bamboo-fence_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.659872853538539,
+            0.7004400582399366,
+            -0.32258318618477455
+          ],
+          "aabbPC": {
+            "min": [
+              -5.209282398223877,
+              -0.9408172965049744,
+              -2.6903605461120605
+            ],
+            "max": [
+              0.732149064540863,
+              0.5765515565872192,
+              2.128478527069092
+            ]
+          },
+          "elapsedMs": 10.491
+        }
+      }
+    },
+    {
+      "observationId": "D_truck_f0001_bamboo-fence_b01",
+      "cameraKey": "D_truck:1",
+      "frame": 1,
+      "shot": "D_truck",
+      "label": "bamboo fence",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/D_truck_f0001_bamboo-fence_b01.png",
+      "sourceMaskSHA256": "2f8f96c16ff77a2ae3bd8ccbffea2f2393e7b5968446d118889c955c4bfb25ec",
+      "bbox": [
+        82.08000183105469,
+        242.72999572753906,
+        759.8400268554688,
+        371.25
+      ],
+      "maskPixels": 59510,
+      "byBand": {
+        "0.20": {
+          "count": 486,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_bamboo-fence_b01-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.242170497713756,
+            0.33816925243095114,
+            0.2090121118865386
+          ],
+          "aabbPC": {
+            "min": [
+              -3.383624792098999,
+              -0.0809045135974884,
+              -0.6499936580657959
+            ],
+            "max": [
+              -2.0665037631988525,
+              0.5672593116760254,
+              1.2421536445617676
+            ]
+          },
+          "elapsedMs": 6.496
+        },
+        "0.40": {
+          "count": 1544,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_bamboo-fence_b01-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.1759552888456404,
+            0.5691670129567848,
+            0.07493316164056872
+          ],
+          "aabbPC": {
+            "min": [
+              -3.383624792098999,
+              -0.4443344473838806,
+              -1.4593473672866821
+            ],
+            "max": [
+              -1.4385086297988892,
+              0.5672593116760254,
+              1.310741901397705
+            ]
+          },
+          "elapsedMs": 6.14
+        },
+        "0.80": {
+          "count": 3413,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_bamboo-fence_b01-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.2031562989525804,
+            0.7921124466905278,
+            -0.09291655249585862
+          ],
+          "aabbPC": {
+            "min": [
+              -4.355781078338623,
+              -0.5736870765686035,
+              -2.293872833251953
+            ],
+            "max": [
+              -1.3227483034133911,
+              0.5672593116760254,
+              1.5103951692581177
+            ]
+          },
+          "elapsedMs": 6.905
+        },
+        "1.60": {
+          "count": 12042,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_bamboo-fence_b01-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.5869210927594524,
+            1.0189326550725528,
+            -0.07237412056501591
+          ],
+          "aabbPC": {
+            "min": [
+              -4.985032558441162,
+              -0.6083723902702332,
+              -2.4292545318603516
+            ],
+            "max": [
+              -1.3227483034133911,
+              0.5672593116760254,
+              1.5103951692581177
+            ]
+          },
+          "elapsedMs": 6.09
+        }
+      }
+    },
+    {
+      "observationId": "D_truck_f0001_small-stone-bridge_b00",
+      "cameraKey": "D_truck:1",
+      "frame": 1,
+      "shot": "D_truck",
+      "label": "small stone bridge",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/D_truck_f0001_small-stone-bridge_b00.png",
+      "sourceMaskSHA256": "8a1d386a4a242e22fbc692c5c57de444dbf171194070a5e771aa0de2f9ced64d",
+      "bbox": [
+        282.7200012207031,
+        409.04998779296875,
+        450.7200012207031,
+        513.8099975585938
+      ],
+      "maskPixels": 14036,
+      "byBand": {
+        "0.20": {
+          "count": 910,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_small-stone-bridge_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.8308698869013524,
+            -0.3635382804896805,
+            -0.6428614540414496
+          ],
+          "aabbPC": {
+            "min": [
+              -2.194132089614868,
+              -0.9133041501045227,
+              -0.014966964721679688
+            ],
+            "max": [
+              -1.4291554689407349,
+              -0.3650856614112854,
+              0.7462302446365356
+            ]
+          },
+          "elapsedMs": 6.576
+        },
+        "0.40": {
+          "count": 1231,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_small-stone-bridge_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.8734821460771909,
+            -0.29895796166213906,
+            -0.6299852903154591
+          ],
+          "aabbPC": {
+            "min": [
+              -2.371187448501587,
+              -0.9135494828224182,
+              -0.12143588066101074
+            ],
+            "max": [
+              -1.2997359037399292,
+              -0.3650856614112854,
+              0.8178317546844482
+            ]
+          },
+          "elapsedMs": 5.977
+        },
+        "0.80": {
+          "count": 1504,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_small-stone-bridge_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.9439561455015173,
+            -0.25799636239621865,
+            -0.6303740003483093
+          ],
+          "aabbPC": {
+            "min": [
+              -2.6154136657714844,
+              -0.9135494828224182,
+              -0.25372862815856934
+            ],
+            "max": [
+              -1.2997359037399292,
+              -0.3650856614112854,
+              0.8178317546844482
+            ]
+          },
+          "elapsedMs": 5.385
+        },
+        "1.60": {
+          "count": 1505,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_small-stone-bridge_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.9444182868811775,
+            -0.25774634880480973,
+            -0.6304289741373538
+          ],
+          "aabbPC": {
+            "min": [
+              -2.639478921890259,
+              -0.9135494828224182,
+              -0.25372862815856934
+            ],
+            "max": [
+              -1.2997359037399292,
+              -0.3650856614112854,
+              0.8178317546844482
+            ]
+          },
+          "elapsedMs": 5.743
+        }
+      }
+    },
+    {
+      "observationId": "D_truck_f0001_stone-lantern_b00",
+      "cameraKey": "D_truck:1",
+      "frame": 1,
+      "shot": "D_truck",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/D_truck_f0001_stone-lantern_b00.png",
+      "sourceMaskSHA256": "43710c70d1cd14ce9715655b605935f5f39d37d4a38695efa4d08125f0a86b2d",
+      "bbox": [
+        452.6400146484375,
+        327.510009765625,
+        484.32000732421875,
+        390.1499938964844
+      ],
+      "maskPixels": 177,
+      "byBand": {
+        "0.20": {
+          "count": 62,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_stone-lantern_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.320001217626756,
+            0.8316694113516039,
+            -0.3346431274567881
+          ],
+          "aabbPC": {
+            "min": [
+              -2.3902242183685303,
+              -0.4018290638923645,
+              -0.9316593408584595
+            ],
+            "max": [
+              -2.2433583736419678,
+              -0.25273340940475464,
+              -0.7746869325637817
+            ]
+          },
+          "elapsedMs": 5.72
+        },
+        "0.40": {
+          "count": 66,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_stone-lantern_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.3290929505319307,
+            0.8388728174296293,
+            -0.3388457957542304
+          ],
+          "aabbPC": {
+            "min": [
+              -2.51247501373291,
+              -0.43413639068603516,
+              -0.9796960353851318
+            ],
+            "max": [
+              -2.2433583736419678,
+              -0.25273340940475464,
+              -0.7746869325637817
+            ]
+          },
+          "elapsedMs": 5.461
+        },
+        "0.80": {
+          "count": 70,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_stone-lantern_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.3502438272748676,
+            0.8562132682119097,
+            -0.34792395915303914
+          ],
+          "aabbPC": {
+            "min": [
+              -2.755115270614624,
+              -0.5372212529182434,
+              -1.1531463861465454
+            ],
+            "max": [
+              -2.2433583736419678,
+              -0.25273340940475464,
+              -0.7746869325637817
+            ]
+          },
+          "elapsedMs": 5.869
+        },
+        "1.60": {
+          "count": 70,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_stone-lantern_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.3502438272748676,
+            0.8562132682119097,
+            -0.34792395915303914
+          ],
+          "aabbPC": {
+            "min": [
+              -2.755115270614624,
+              -0.5372212529182434,
+              -1.1531463861465454
+            ],
+            "max": [
+              -2.2433583736419678,
+              -0.25273340940475464,
+              -0.7746869325637817
+            ]
+          },
+          "elapsedMs": 5.29
+        }
+      }
+    },
+    {
+      "observationId": "D_truck_f0001_stone-lantern_b01",
+      "cameraKey": "D_truck:1",
+      "frame": 1,
+      "shot": "D_truck",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/D_truck_f0001_stone-lantern_b01.png",
+      "sourceMaskSHA256": "917da42a8c3da4d120c8f827603ea573e47201f14992eee6e3c57c30f7aecc08",
+      "bbox": [
+        425.760009765625,
+        379.8900146484375,
+        457.44000244140625,
+        432.80999755859375
+      ],
+      "maskPixels": 525,
+      "byBand": {
+        "0.20": {
+          "count": 277,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_stone-lantern_b01-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.9729406201021766,
+            0.36852823482954117,
+            -0.3894608005719925
+          ],
+          "aabbPC": {
+            "min": [
+              -2.0782501697540283,
+              -0.5211108326911926,
+              -0.4374788999557495
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.31434565782546997,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.703
+        },
+        "0.40": {
+          "count": 284,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_stone-lantern_b01-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.9771113072482633,
+            0.37212688780166736,
+            -0.3939485121780718
+          ],
+          "aabbPC": {
+            "min": [
+              -2.2136802673339844,
+              -0.5952777862548828,
+              -0.5445032119750977
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.31434565782546997,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.96
+        },
+        "0.80": {
+          "count": 330,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_stone-lantern_b01-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.0269049127896626,
+            0.4051115455049457,
+            -0.4172707964073528
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6178444027900696,
+              -0.7045373916625977
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.31434565782546997,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.356
+        },
+        "1.60": {
+          "count": 330,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_stone-lantern_b01-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.0269049127896626,
+            0.4051115455049457,
+            -0.4172707964073528
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6178444027900696,
+              -0.7045373916625977
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.31434565782546997,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.396
+        }
+      }
+    },
+    {
+      "observationId": "D_truck_f0001_traditional-tiled-roof_b00",
+      "cameraKey": "D_truck:1",
+      "frame": 1,
+      "shot": "D_truck",
+      "label": "traditional tiled roof",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/D_truck_f0001_traditional-tiled-roof_b00.png",
+      "sourceMaskSHA256": "8b5ac5a71e646ba6c7b734377ecce7730ff315de62ca54354c4f3f9c6a427b79",
+      "bbox": [
+        0.47999998927116394,
+        110.43000030517578,
+        155.0399932861328,
+        325.3500061035156
+      ],
+      "maskPixels": 20456,
+      "byBand": {
+        "0.20": {
+          "count": 524,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_traditional-tiled-roof_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -3.277717369203349,
+            -1.6034394550414486,
+            0.5485472265659398
+          ],
+          "aabbPC": {
+            "min": [
+              -3.6909687519073486,
+              0.21617065370082855,
+              1.2824256420135498
+            ],
+            "max": [
+              -2.904803514480591,
+              0.9773989319801331,
+              1.820473074913025
+            ]
+          },
+          "elapsedMs": 6.902
+        },
+        "0.40": {
+          "count": 1083,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_traditional-tiled-roof_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -3.3142488771088128,
+            -1.6016331583068861,
+            0.5504115224022174
+          ],
+          "aabbPC": {
+            "min": [
+              -3.9438180923461914,
+              0.1529848575592041,
+              1.1926403045654297
+            ],
+            "max": [
+              -2.6899468898773193,
+              1.0328779220581055,
+              1.911287546157837
+            ]
+          },
+          "elapsedMs": 5.48
+        },
+        "0.80": {
+          "count": 2034,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_traditional-tiled-roof_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -3.418116498485779,
+            -1.5604136138421831,
+            0.5623563648354456
+          ],
+          "aabbPC": {
+            "min": [
+              -4.532264709472656,
+              0.05531379580497742,
+              0.9462178945541382
+            ],
+            "max": [
+              -2.3260045051574707,
+              1.3278114795684814,
+              1.9392964839935303
+            ]
+          },
+          "elapsedMs": 5.708
+        },
+        "1.60": {
+          "count": 3004,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0001_traditional-tiled-roof_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -3.6694342076937145,
+            -1.4608895280231013,
+            0.555474513906058
+          ],
+          "aabbPC": {
+            "min": [
+              -5.367634296417236,
+              -0.12476202845573425,
+              0.7048251628875732
+            ],
+            "max": [
+              -1.985796570777893,
+              1.3278114795684814,
+              1.9792416095733643
+            ]
+          },
+          "elapsedMs": 6.071
+        }
+      }
+    },
+    {
+      "observationId": "D_truck_f0048_bamboo-fence_b00",
+      "cameraKey": "D_truck:48",
+      "frame": 48,
+      "shot": "D_truck",
+      "label": "bamboo fence",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/D_truck_f0048_bamboo-fence_b00.png",
+      "sourceMaskSHA256": "03529fed64827fcf2c57fa8433025d963c11c8ed9f84585b4bca0ee9c7362717",
+      "bbox": [
+        82.08000183105469,
+        248.6699981689453,
+        756.9600219726562,
+        372.3299865722656
+      ],
+      "maskPixels": 66662,
+      "byBand": {
+        "0.20": {
+          "count": 7692,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0048_bamboo-fence_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.754994334851586,
+            1.0582914206582434,
+            -0.09145286191473762
+          ],
+          "aabbPC": {
+            "min": [
+              -4.624493598937988,
+              -0.6275218725204468,
+              -2.3020858764648438
+            ],
+            "max": [
+              -1.5841293334960938,
+              0.37295788526535034,
+              1.2951964139938354
+            ]
+          },
+          "elapsedMs": 6.409
+        },
+        "0.40": {
+          "count": 9716,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0048_bamboo-fence_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.8374809070887905,
+            0.9134096042603904,
+            -0.12076361047486653
+          ],
+          "aabbPC": {
+            "min": [
+              -4.9764533042907715,
+              -0.6275218725204468,
+              -2.317612648010254
+            ],
+            "max": [
+              -1.4552028179168701,
+              0.37295788526535034,
+              1.3358702659606934
+            ]
+          },
+          "elapsedMs": 6.356
+        },
+        "0.80": {
+          "count": 11901,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0048_bamboo-fence_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.7410321270515015,
+            0.8730429422829333,
+            -0.11736239188509362
+          ],
+          "aabbPC": {
+            "min": [
+              -5.04110860824585,
+              -0.6275218725204468,
+              -2.387253761291504
+            ],
+            "max": [
+              -1.3227483034133911,
+              0.49195143580436707,
+              1.3413314819335938
+            ]
+          },
+          "elapsedMs": 5.892
+        },
+        "1.60": {
+          "count": 13384,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0048_bamboo-fence_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.737194732223452,
+            0.7234488115298021,
+            -0.09507458342837133
+          ],
+          "aabbPC": {
+            "min": [
+              -5.48917293548584,
+              -0.6275218725204468,
+              -2.5763626098632812
+            ],
+            "max": [
+              -1.3227483034133911,
+              0.5672593116760254,
+              1.498779296875
+            ]
+          },
+          "elapsedMs": 5.774
+        }
+      }
+    },
+    {
+      "observationId": "D_truck_f0048_small-stone-bridge_b00",
+      "cameraKey": "D_truck:48",
+      "frame": 48,
+      "shot": "D_truck",
+      "label": "small stone bridge",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/D_truck_f0048_small-stone-bridge_b00.png",
+      "sourceMaskSHA256": "b1826c5c02730c3f06297e7cf687583e57511e8ec94ab4c9749c85f33e5e25eb",
+      "bbox": [
+        273.1199951171875,
+        404.7300109863281,
+        428.6400146484375,
+        513.8099975585938
+      ],
+      "maskPixels": 12814,
+      "byBand": {
+        "0.20": {
+          "count": 877,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0048_small-stone-bridge_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.8463449060848935,
+            -0.38888619461244434,
+            -0.6373055092693055
+          ],
+          "aabbPC": {
+            "min": [
+              -2.194132089614868,
+              -0.9133041501045227,
+              -0.01110309362411499
+            ],
+            "max": [
+              -1.455925703048706,
+              -0.3650856614112854,
+              0.7997241020202637
+            ]
+          },
+          "elapsedMs": 5.756
+        },
+        "0.40": {
+          "count": 1189,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0048_small-stone-bridge_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.8872233536987368,
+            -0.3161326370337513,
+            -0.6253833347152922
+          ],
+          "aabbPC": {
+            "min": [
+              -2.371187448501587,
+              -0.9135494828224182,
+              -0.14624834060668945
+            ],
+            "max": [
+              -1.455925703048706,
+              -0.3650856614112854,
+              0.8308942317962646
+            ]
+          },
+          "elapsedMs": 5.292
+        },
+        "0.80": {
+          "count": 1473,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0048_small-stone-bridge_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.9616089380281116,
+            -0.2723514874897599,
+            -0.6264904087607908
+          ],
+          "aabbPC": {
+            "min": [
+              -2.6154136657714844,
+              -0.9135494828224182,
+              -0.25372862815856934
+            ],
+            "max": [
+              -1.455925703048706,
+              -0.3650856614112854,
+              0.8308942317962646
+            ]
+          },
+          "elapsedMs": 5.483
+        },
+        "1.60": {
+          "count": 1474,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0048_small-stone-bridge_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.9620688226847345,
+            -0.2720864769197707,
+            -0.6265491734447117
+          ],
+          "aabbPC": {
+            "min": [
+              -2.639478921890259,
+              -0.9135494828224182,
+              -0.25372862815856934
+            ],
+            "max": [
+              -1.455925703048706,
+              -0.3650856614112854,
+              0.8308942317962646
+            ]
+          },
+          "elapsedMs": 5.546
+        }
+      }
+    },
+    {
+      "observationId": "D_truck_f0048_stone-lantern_b00",
+      "cameraKey": "D_truck:48",
+      "frame": 48,
+      "shot": "D_truck",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/D_truck_f0048_stone-lantern_b00.png",
+      "sourceMaskSHA256": "6f7fdf2e30c46624107dfcdce4a30e23b69af48cc6e2b2efae8b836125133375",
+      "bbox": [
+        447.8399963378906,
+        326.42999267578125,
+        490.0799865722656,
+        398.25
+      ],
+      "maskPixels": 485,
+      "byBand": {
+        "0.20": {
+          "count": 148,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0048_stone-lantern_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.3052351200902783,
+            0.8530823016488874,
+            -0.3674376820390289
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4330689907073975,
+              -0.46760112047195435,
+              -0.9525017738342285
+            ],
+            "max": [
+              -2.1287388801574707,
+              -0.2801769971847534,
+              -0.7447496652603149
+            ]
+          },
+          "elapsedMs": 5.753
+        },
+        "0.40": {
+          "count": 159,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0048_stone-lantern_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.313998007924302,
+            0.8586794497831812,
+            -0.3708944586837817
+          ],
+          "aabbPC": {
+            "min": [
+              -2.51247501373291,
+              -0.5191333293914795,
+              -1.0001609325408936
+            ],
+            "max": [
+              -2.1287388801574707,
+              -0.2801769971847534,
+              -0.7447496652603149
+            ]
+          },
+          "elapsedMs": 5.494
+        },
+        "0.80": {
+          "count": 167,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0048_stone-lantern_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.3302663400501546,
+            0.8712691197138347,
+            -0.37755065870856097
+          ],
+          "aabbPC": {
+            "min": [
+              -2.755115270614624,
+              -0.5463550090789795,
+              -1.165528416633606
+            ],
+            "max": [
+              -2.1287388801574707,
+              -0.2801769971847534,
+              -0.7447496652603149
+            ]
+          },
+          "elapsedMs": 5.824
+        },
+        "1.60": {
+          "count": 167,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0048_stone-lantern_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.3302663400501546,
+            0.8712691197138347,
+            -0.37755065870856097
+          ],
+          "aabbPC": {
+            "min": [
+              -2.755115270614624,
+              -0.5463550090789795,
+              -1.165528416633606
+            ],
+            "max": [
+              -2.1287388801574707,
+              -0.2801769971847534,
+              -0.7447496652603149
+            ]
+          },
+          "elapsedMs": 5.008
+        }
+      }
+    },
+    {
+      "observationId": "D_truck_f0048_stone-lantern_b01",
+      "cameraKey": "D_truck:48",
+      "frame": 48,
+      "shot": "D_truck",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/D_truck_f0048_stone-lantern_b01.png",
+      "sourceMaskSHA256": "a68097680f42ce35be395383dfff125405cdff6df43fcf99537c36c89a0c70e0",
+      "bbox": [
+        419.0400085449219,
+        379.3500061035156,
+        449.760009765625,
+        431.7300109863281
+      ],
+      "maskPixels": 685,
+      "byBand": {
+        "0.20": {
+          "count": 341,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0048_stone-lantern_b01-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.970067461914331,
+            0.3666223836434552,
+            -0.40349251433901073
+          ],
+          "aabbPC": {
+            "min": [
+              -2.0782501697540283,
+              -0.5262141823768616,
+              -0.4539450407028198
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 7.2
+        },
+        "0.40": {
+          "count": 352,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0048_stone-lantern_b01-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.9759302288293839,
+            0.3700269169428132,
+            -0.4090675459328023
+          ],
+          "aabbPC": {
+            "min": [
+              -2.243185520172119,
+              -0.6053445339202881,
+              -0.5290560722351074
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 8.484
+        },
+        "0.80": {
+          "count": 403,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0048_stone-lantern_b01-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.023376251864374,
+            0.39814229047032207,
+            -0.42787624144968267
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6179109215736389,
+              -0.6984801292419434
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 5.563
+        },
+        "1.60": {
+          "count": 403,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0048_stone-lantern_b01-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.023376251864374,
+            0.39814229047032207,
+            -0.42787624144968267
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6179109215736389,
+              -0.6984801292419434
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.29241544008255005,
+              -0.2857789993286133
+            ]
+          },
+          "elapsedMs": 6.003
+        }
+      }
+    },
+    {
+      "observationId": "D_truck_f0048_traditional-tiled-roof_b00",
+      "cameraKey": "D_truck:48",
+      "frame": 48,
+      "shot": "D_truck",
+      "label": "traditional tiled roof",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/D_truck_f0048_traditional-tiled-roof_b00.png",
+      "sourceMaskSHA256": "7557f42763e2c543e73b605d035c61cdab5b1da8cdfee68354d705358bbbbbbb",
+      "bbox": [
+        0.47999998927116394,
+        111.51000213623047,
+        159.83999633789062,
+        321.0299987792969
+      ],
+      "maskPixels": 20917,
+      "byBand": {
+        "0.20": {
+          "count": 540,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0048_traditional-tiled-roof_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -3.376096800963084,
+            -1.5831752121448517,
+            0.546752033189491
+          ],
+          "aabbPC": {
+            "min": [
+              -3.827972650527954,
+              0.20287130773067474,
+              1.220184326171875
+            ],
+            "max": [
+              -3.002073049545288,
+              1.0328779220581055,
+              1.8436241149902344
+            ]
+          },
+          "elapsedMs": 5.652
+        },
+        "0.40": {
+          "count": 1108,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0048_traditional-tiled-roof_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -3.3995786171527547,
+            -1.5759062771332393,
+            0.5519773712253958
+          ],
+          "aabbPC": {
+            "min": [
+              -4.090244770050049,
+              0.17838452756404877,
+              1.1372205018997192
+            ],
+            "max": [
+              -2.8065803050994873,
+              1.0965933799743652,
+              1.892425537109375
+            ]
+          },
+          "elapsedMs": 5.37
+        },
+        "0.80": {
+          "count": 2049,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0048_traditional-tiled-roof_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -3.493562739322452,
+            -1.5347965226457316,
+            0.5823337180533602
+          ],
+          "aabbPC": {
+            "min": [
+              -4.558673858642578,
+              0.09031689167022705,
+              0.932334840297699
+            ],
+            "max": [
+              -2.4375200271606445,
+              1.389261245727539,
+              1.9299134016036987
+            ]
+          },
+          "elapsedMs": 5.501
+        },
+        "1.60": {
+          "count": 3085,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0048_traditional-tiled-roof_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -3.733818127347739,
+            -1.4323043735718997,
+            0.5576663013360489
+          ],
+          "aabbPC": {
+            "min": [
+              -5.26706075668335,
+              -0.19824111461639404,
+              0.5932855606079102
+            ],
+            "max": [
+              -1.985796570777893,
+              1.389261245727539,
+              1.9617867469787598
+            ]
+          },
+          "elapsedMs": 5.902
+        }
+      }
+    },
+    {
+      "observationId": "D_truck_f0096_bamboo-fence_b00",
+      "cameraKey": "D_truck:96",
+      "frame": 96,
+      "shot": "D_truck",
+      "label": "bamboo fence",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/D_truck_f0096_bamboo-fence_b00.png",
+      "sourceMaskSHA256": "a5b748b8f81cd5899614f66a2dc43ea38c683b83650862cd5ba516aeedf0a512",
+      "bbox": [
+        93.5999984741211,
+        242.19000244140625,
+        753.1199951171875,
+        377.19000244140625
+      ],
+      "maskPixels": 71168,
+      "byBand": {
+        "0.20": {
+          "count": 2610,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0096_bamboo-fence_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.119098560746145,
+            1.0184208962195678,
+            -0.12588720133820713
+          ],
+          "aabbPC": {
+            "min": [
+              -4.006119728088379,
+              -0.5736870765686035,
+              -2.4424800872802734
+            ],
+            "max": [
+              -1.1634783744812012,
+              0.46006396412849426,
+              1.5665168762207031
+            ]
+          },
+          "elapsedMs": 6.653
+        },
+        "0.40": {
+          "count": 6587,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0096_bamboo-fence_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.1288729510467297,
+            1.1810136955733073,
+            -0.09058191391202663
+          ],
+          "aabbPC": {
+            "min": [
+              -4.2391252517700195,
+              -0.626671552658081,
+              -2.5216808319091797
+            ],
+            "max": [
+              -1.1634783744812012,
+              0.5672593116760254,
+              1.5665168762207031
+            ]
+          },
+          "elapsedMs": 6.299
+        },
+        "0.80": {
+          "count": 13073,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0096_bamboo-fence_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.5487642382131033,
+            0.8877027675806952,
+            -0.09353336882438053
+          ],
+          "aabbPC": {
+            "min": [
+              -4.655327796936035,
+              -0.6520677208900452,
+              -2.5216808319091797
+            ],
+            "max": [
+              -1.1634783744812012,
+              0.5672593116760254,
+              1.5665168762207031
+            ]
+          },
+          "elapsedMs": 5.921
+        },
+        "1.60": {
+          "count": 14394,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0096_bamboo-fence_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.6898785362280755,
+            0.7604582716963333,
+            -0.09704278993560189
+          ],
+          "aabbPC": {
+            "min": [
+              -5.209282398223877,
+              -0.6520677208900452,
+              -2.5763626098632812
+            ],
+            "max": [
+              -1.1634783744812012,
+              0.5672593116760254,
+              1.5665168762207031
+            ]
+          },
+          "elapsedMs": 6.76
+        }
+      }
+    },
+    {
+      "observationId": "D_truck_f0096_small-stone-bridge_b00",
+      "cameraKey": "D_truck:96",
+      "frame": 96,
+      "shot": "D_truck",
+      "label": "small stone bridge",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/D_truck_f0096_small-stone-bridge_b00.png",
+      "sourceMaskSHA256": "7cf76cbee9f89a91c681034a1aca6679fc3cd0829e461c62322c9134caabe188",
+      "bbox": [
+        257.760009765625,
+        405.2699890136719,
+        410.3999938964844,
+        500.30999755859375
+      ],
+      "maskPixels": 9146,
+      "byBand": {
+        "0.20": {
+          "count": 695,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0096_small-stone-bridge_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.869899584063523,
+            -0.3774124247135876,
+            -0.5963822657255817
+          ],
+          "aabbPC": {
+            "min": [
+              -2.194132089614868,
+              -0.9135494828224182,
+              -0.07701516151428223
+            ],
+            "max": [
+              -1.4478282928466797,
+              -0.3650856614112854,
+              0.7807008028030396
+            ]
+          },
+          "elapsedMs": 5.579
+        },
+        "0.40": {
+          "count": 1014,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0096_small-stone-bridge_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.9235916185896307,
+            -0.29504268914755044,
+            -0.5919051179754193
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4037044048309326,
+              -0.9135494828224182,
+              -0.15408110618591309
+            ],
+            "max": [
+              -1.4478282928466797,
+              -0.3650856614112854,
+              0.8178317546844482
+            ]
+          },
+          "elapsedMs": 5.588
+        },
+        "0.80": {
+          "count": 1253,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0096_small-stone-bridge_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.9968672442797746,
+            -0.25817217944815746,
+            -0.6015321618542134
+          ],
+          "aabbPC": {
+            "min": [
+              -2.6184709072113037,
+              -0.9135494828224182,
+              -0.25372862815856934
+            ],
+            "max": [
+              -1.4478282928466797,
+              -0.3650856614112854,
+              0.8178317546844482
+            ]
+          },
+          "elapsedMs": 6.196
+        },
+        "1.60": {
+          "count": 1254,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0096_small-stone-bridge_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.9973796937834514,
+            -0.25787198305890513,
+            -0.6016211390400237
+          ],
+          "aabbPC": {
+            "min": [
+              -2.639478921890259,
+              -0.9135494828224182,
+              -0.25372862815856934
+            ],
+            "max": [
+              -1.4478282928466797,
+              -0.3650856614112854,
+              0.8178317546844482
+            ]
+          },
+          "elapsedMs": 5.159
+        }
+      }
+    },
+    {
+      "observationId": "D_truck_f0096_stone-lantern_b00",
+      "cameraKey": "D_truck:96",
+      "frame": 96,
+      "shot": "D_truck",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/D_truck_f0096_stone-lantern_b00.png",
+      "sourceMaskSHA256": "214d5b7c54eef0978ab862486c21a133a4a959f32356d3f1d8b11450d269ee79",
+      "bbox": [
+        441.1199951171875,
+        325.3500061035156,
+        474.7200012207031,
+        391.2300109863281
+      ],
+      "maskPixels": 594,
+      "byBand": {
+        "0.20": {
+          "count": 220,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0096_stone-lantern_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.3272143309766595,
+            0.8586457729339599,
+            -0.26846880547024987
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4405951499938965,
+              -0.408383846282959,
+              -0.9667061567306519
+            ],
+            "max": [
+              -2.1287388801574707,
+              -0.1506117880344391,
+              -0.770453929901123
+            ]
+          },
+          "elapsedMs": 5.658
+        },
+        "0.40": {
+          "count": 229,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0096_stone-lantern_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.331645941630201,
+            0.8621075330342788,
+            -0.2713558872974596
+          ],
+          "aabbPC": {
+            "min": [
+              -2.51247501373291,
+              -0.43413639068603516,
+              -0.9796960353851318
+            ],
+            "max": [
+              -2.1287388801574707,
+              -0.1506117880344391,
+              -0.770453929901123
+            ]
+          },
+          "elapsedMs": 5.388
+        },
+        "0.80": {
+          "count": 263,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0096_stone-lantern_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.3854222905046587,
+            0.8956228639689688,
+            -0.2882352409027375
+          ],
+          "aabbPC": {
+            "min": [
+              -2.8233025074005127,
+              -0.5558105111122131,
+              -1.1893874406814575
+            ],
+            "max": [
+              -2.1287388801574707,
+              -0.1506117880344391,
+              -0.770453929901123
+            ]
+          },
+          "elapsedMs": 5.047
+        },
+        "1.60": {
+          "count": 263,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0096_stone-lantern_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.3854222905046587,
+            0.8956228639689688,
+            -0.2882352409027375
+          ],
+          "aabbPC": {
+            "min": [
+              -2.8233025074005127,
+              -0.5558105111122131,
+              -1.1893874406814575
+            ],
+            "max": [
+              -2.1287388801574707,
+              -0.1506117880344391,
+              -0.770453929901123
+            ]
+          },
+          "elapsedMs": 5.092
+        }
+      }
+    },
+    {
+      "observationId": "D_truck_f0096_stone-lantern_b01",
+      "cameraKey": "D_truck:96",
+      "frame": 96,
+      "shot": "D_truck",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/D_truck_f0096_stone-lantern_b01.png",
+      "sourceMaskSHA256": "a2162fabad6100e40cb7b950905d6166c3c7c65f00a9bd318461b087ff1ea4ef",
+      "bbox": [
+        407.5199890136719,
+        378.80999755859375,
+        437.2799987792969,
+        430.6499938964844
+      ],
+      "maskPixels": 97,
+      "byBand": {
+        "0.20": {
+          "count": 36,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0096_stone-lantern_b01-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.9492600659529369,
+            0.3512054880460103,
+            -0.44461746513843536
+          ],
+          "aabbPC": {
+            "min": [
+              -2.0438315868377686,
+              -0.5211108326911926,
+              -0.40314948558807373
+            ],
+            "max": [
+              -1.912961721420288,
+              -0.3902689814567566,
+              -0.3117166757583618
+            ]
+          },
+          "elapsedMs": 6.528
+        },
+        "0.40": {
+          "count": 39,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0096_stone-lantern_b01-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.9708184554026678,
+            0.3623180450537266,
+            -0.4550520517887213
+          ],
+          "aabbPC": {
+            "min": [
+              -2.243185520172119,
+              -0.5913681983947754,
+              -0.5145204067230225
+            ],
+            "max": [
+              -1.912961721420288,
+              -0.3902689814567566,
+              -0.3117166757583618
+            ]
+          },
+          "elapsedMs": 5.451
+        },
+        "0.80": {
+          "count": 41,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0096_stone-lantern_b01-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.9893424772634738,
+            0.37154282593145604,
+            -0.4629947644908254
+          ],
+          "aabbPC": {
+            "min": [
+              -2.3523178100585938,
+              -0.6179109215736389,
+              -0.5587121248245239
+            ],
+            "max": [
+              -1.912961721420288,
+              -0.3902689814567566,
+              -0.3117166757583618
+            ]
+          },
+          "elapsedMs": 5.282
+        },
+        "1.60": {
+          "count": 41,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0096_stone-lantern_b01-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.9893424772634738,
+            0.37154282593145604,
+            -0.4629947644908254
+          ],
+          "aabbPC": {
+            "min": [
+              -2.3523178100585938,
+              -0.6179109215736389,
+              -0.5587121248245239
+            ],
+            "max": [
+              -1.912961721420288,
+              -0.3902689814567566,
+              -0.3117166757583618
+            ]
+          },
+          "elapsedMs": 6.433
+        }
+      }
+    },
+    {
+      "observationId": "D_truck_f0096_traditional-tiled-roof_b00",
+      "cameraKey": "D_truck:96",
+      "frame": 96,
+      "shot": "D_truck",
+      "label": "traditional tiled roof",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/D_truck_f0096_traditional-tiled-roof_b00.png",
+      "sourceMaskSHA256": "2a9fa4802438b623be8e8014bfccea1602276d97a5064ae388b1cd486976b42f",
+      "bbox": [
+        0.47999998927116394,
+        113.66999816894531,
+        165.60000610351562,
+        315.0899963378906
+      ],
+      "maskPixels": 19951,
+      "byBand": {
+        "0.20": {
+          "count": 512,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0096_traditional-tiled-roof_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -3.474126080982387,
+            -1.5385202981997281,
+            0.5896125375875272
+          ],
+          "aabbPC": {
+            "min": [
+              -3.866791248321533,
+              0.2776455581188202,
+              1.1926403045654297
+            ],
+            "max": [
+              -3.1118571758270264,
+              1.0785760879516602,
+              1.8102643489837646
+            ]
+          },
+          "elapsedMs": 5.84
+        },
+        "0.40": {
+          "count": 1012,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0096_traditional-tiled-roof_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -3.496202364505044,
+            -1.5288135107798067,
+            0.5869094532704636
+          ],
+          "aabbPC": {
+            "min": [
+              -4.252377986907959,
+              0.23421889543533325,
+              1.0623195171356201
+            ],
+            "max": [
+              -2.906702995300293,
+              1.1824548244476318,
+              1.8334486484527588
+            ]
+          },
+          "elapsedMs": 5.503
+        },
+        "0.80": {
+          "count": 1929,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0096_traditional-tiled-roof_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -3.5751111916521783,
+            -1.5005285683353062,
+            0.6186733946258259
+          ],
+          "aabbPC": {
+            "min": [
+              -4.651876449584961,
+              0.13883601129055023,
+              0.8940197229385376
+            ],
+            "max": [
+              -2.5264980792999268,
+              1.3380358219146729,
+              1.9028329849243164
+            ]
+          },
+          "elapsedMs": 6.12
+        },
+        "1.60": {
+          "count": 2806,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0096_traditional-tiled-roof_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -3.7893483703338666,
+            -1.4115548940828164,
+            0.5777977037104809
+          ],
+          "aabbPC": {
+            "min": [
+              -5.436964511871338,
+              -0.12946432828903198,
+              0.7000588774681091
+            ],
+            "max": [
+              -2.0812625885009766,
+              1.3380358219146729,
+              1.9028329849243164
+            ]
+          },
+          "elapsedMs": 5.449
+        }
+      }
+    },
+    {
+      "observationId": "D_truck_f0144_bamboo-fence_b00",
+      "cameraKey": "D_truck:144",
+      "frame": 144,
+      "shot": "D_truck",
+      "label": "bamboo fence",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/D_truck_f0144_bamboo-fence_b00.png",
+      "sourceMaskSHA256": "282cb6f5d519217c349fb55d6031d0eae9934bac10330b8e6bc4e027f6d0f1e1",
+      "bbox": [
+        100.31999969482422,
+        231.92999267578125,
+        747.3599853515625,
+        380.42999267578125
+      ],
+      "maskPixels": 73504,
+      "byBand": {
+        "0.20": {
+          "count": 2778,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0144_bamboo-fence_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.0576612863118395,
+            0.9294545697041602,
+            -0.06649080777636014
+          ],
+          "aabbPC": {
+            "min": [
+              -3.8164784908294678,
+              -0.5605361461639404,
+              -2.4150686264038086
+            ],
+            "max": [
+              -1.1860215663909912,
+              0.5641157031059265,
+              1.6036640405654907
+            ]
+          },
+          "elapsedMs": 6.204
+        },
+        "0.40": {
+          "count": 6238,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0144_bamboo-fence_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.135641648758677,
+            0.9976835493935955,
+            -0.06675203221946543
+          ],
+          "aabbPC": {
+            "min": [
+              -4.006119728088379,
+              -0.5792190432548523,
+              -2.5216808319091797
+            ],
+            "max": [
+              -1.1702033281326294,
+              0.5641157031059265,
+              1.6036640405654907
+            ]
+          },
+          "elapsedMs": 6.086
+        },
+        "0.80": {
+          "count": 12135,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0144_bamboo-fence_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.3910273967380626,
+            1.0020013483871293,
+            -0.09506789696992647
+          ],
+          "aabbPC": {
+            "min": [
+              -4.428625106811523,
+              -0.6520677208900452,
+              -2.5216808319091797
+            ],
+            "max": [
+              -1.1702033281326294,
+              0.5641157031059265,
+              1.6139671802520752
+            ]
+          },
+          "elapsedMs": 5.912
+        },
+        "1.60": {
+          "count": 14978,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0144_bamboo-fence_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.690168211887987,
+            0.7638760313604588,
+            -0.09335018499903724
+          ],
+          "aabbPC": {
+            "min": [
+              -5.04110860824585,
+              -0.6520677208900452,
+              -2.5532588958740234
+            ],
+            "max": [
+              -1.1702033281326294,
+              0.5641157031059265,
+              1.6139671802520752
+            ]
+          },
+          "elapsedMs": 6.54
+        }
+      }
+    },
+    {
+      "observationId": "D_truck_f0144_small-stone-bridge_b00",
+      "cameraKey": "D_truck:144",
+      "frame": 144,
+      "shot": "D_truck",
+      "label": "small stone bridge",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/D_truck_f0144_small-stone-bridge_b00.png",
+      "sourceMaskSHA256": "b6e100209ff48ae6ec08b357c6300abca51a362f4e721371f71e368a08603a16",
+      "bbox": [
+        251.0399932861328,
+        403.1099853515625,
+        401.760009765625,
+        494.9100036621094
+      ],
+      "maskPixels": 7199,
+      "byBand": {
+        "0.20": {
+          "count": 664,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0144_small-stone-bridge_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.8063131622880337,
+            -0.2695672266544348,
+            -0.5693619604929384
+          ],
+          "aabbPC": {
+            "min": [
+              -2.194132089614868,
+              -0.7222834229469299,
+              -0.10807597637176514
+            ],
+            "max": [
+              -1.4356228113174438,
+              -0.3650856614112854,
+              0.664976179599762
+            ]
+          },
+          "elapsedMs": 5.63
+        },
+        "0.40": {
+          "count": 984,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0144_small-stone-bridge_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.8804579226951288,
+            -0.2213390528913436,
+            -0.5695274242056094
+          ],
+          "aabbPC": {
+            "min": [
+              -2.4037044048309326,
+              -0.7341000437736511,
+              -0.15408110618591309
+            ],
+            "max": [
+              -1.4356228113174438,
+              -0.3650856614112854,
+              0.664976179599762
+            ]
+          },
+          "elapsedMs": 5.299
+        },
+        "0.80": {
+          "count": 1219,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0144_small-stone-bridge_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -1.9656132235695243,
+            -0.2026872651267971,
+            -0.5837830606300973
+          ],
+          "aabbPC": {
+            "min": [
+              -2.672281503677368,
+              -0.7784863114356995,
+              -0.22309601306915283
+            ],
+            "max": [
+              -1.4356228113174438,
+              -0.3650856614112854,
+              0.664976179599762
+            ]
+          },
+          "elapsedMs": 6.071
+        },
+        "1.60": {
+          "count": 1219,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0144_small-stone-bridge_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -1.9656132235695243,
+            -0.2026872651267971,
+            -0.5837830606300973
+          ],
+          "aabbPC": {
+            "min": [
+              -2.672281503677368,
+              -0.7784863114356995,
+              -0.22309601306915283
+            ],
+            "max": [
+              -1.4356228113174438,
+              -0.3650856614112854,
+              0.664976179599762
+            ]
+          },
+          "elapsedMs": 5.246
+        }
+      }
+    },
+    {
+      "observationId": "D_truck_f0144_stone-lantern_b00",
+      "cameraKey": "D_truck:144",
+      "frame": 144,
+      "shot": "D_truck",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/D_truck_f0144_stone-lantern_b00.png",
+      "sourceMaskSHA256": "9c0dbccae02b8dc326749a0f667eed65d20c77eb48bf5ca0cf4806609a482198",
+      "bbox": [
+        436.32000732421875,
+        325.3500061035156,
+        474.7200012207031,
+        396.6300048828125
+      ],
+      "maskPixels": 955,
+      "byBand": {
+        "0.20": {
+          "count": 268,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0144_stone-lantern_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -2.2574661934553686,
+            0.8327141986854041,
+            -0.3926795776655425
+          ],
+          "aabbPC": {
+            "min": [
+              -2.426516056060791,
+              -0.5201780200004578,
+              -0.9472253322601318
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.19692659378051758,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 5.305
+        },
+        "0.40": {
+          "count": 288,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0144_stone-lantern_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -2.2723938723405204,
+            0.8351225960585806,
+            -0.3961312890880638
+          ],
+          "aabbPC": {
+            "min": [
+              -2.5689432621002197,
+              -0.5460869073867798,
+              -0.9796960353851318
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.19692659378051758,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 5.619
+        },
+        "0.80": {
+          "count": 302,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0144_stone-lantern_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.293485786741143,
+            0.8448579627157047,
+            -0.4009179814367105
+          ],
+          "aabbPC": {
+            "min": [
+              -2.782302141189575,
+              -0.5626810193061829,
+              -1.1501833200454712
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.19692659378051758,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 5.07
+        },
+        "1.60": {
+          "count": 302,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0144_stone-lantern_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.293485786741143,
+            0.8448579627157047,
+            -0.4009179814367105
+          ],
+          "aabbPC": {
+            "min": [
+              -2.782302141189575,
+              -0.5626810193061829,
+              -1.1501833200454712
+            ],
+            "max": [
+              -2.0792183876037598,
+              -0.19692659378051758,
+              -0.7228626012802124
+            ]
+          },
+          "elapsedMs": 4.905
+        }
+      }
+    },
+    {
+      "observationId": "D_truck_f0144_stone-lantern_b01",
+      "cameraKey": "D_truck:144",
+      "frame": 144,
+      "shot": "D_truck",
+      "label": "stone lantern",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/D_truck_f0144_stone-lantern_b01.png",
+      "sourceMaskSHA256": "e7985cd6e091cd6f4db68bda0cce1d5936facd0517d7f347e218bf4b04f84ddf",
+      "bbox": [
+        400.79998779296875,
+        377.19000244140625,
+        431.5199890136719,
+        429.57000732421875
+      ],
+      "maskPixels": 625,
+      "byBand": {
+        "0.20": {
+          "count": 328,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0144_stone-lantern_b01-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -1.9682876166047119,
+            0.36713521364258556,
+            -0.40770865976810455
+          ],
+          "aabbPC": {
+            "min": [
+              -2.0782501697540283,
+              -0.5308189988136292,
+              -0.4539450407028198
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.31434565782546997,
+              -0.2970799207687378
+            ]
+          },
+          "elapsedMs": 6.13
+        },
+        "0.40": {
+          "count": 338,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0144_stone-lantern_b01-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -1.974722947241992,
+            0.37013877848901694,
+            -0.41272785042869975
+          ],
+          "aabbPC": {
+            "min": [
+              -2.243185520172119,
+              -0.6053445339202881,
+              -0.5697718858718872
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.31434565782546997,
+              -0.2970799207687378
+            ]
+          },
+          "elapsedMs": 5.337
+        },
+        "0.80": {
+          "count": 384,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0144_stone-lantern_b01-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -2.0229852066064873,
+            0.39227961531529826,
+            -0.43031942487383884
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6496534943580627,
+              -0.6330610513687134
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.31434565782546997,
+              -0.2970799207687378
+            ]
+          },
+          "elapsedMs": 5.205
+        },
+        "1.60": {
+          "count": 384,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0144_stone-lantern_b01-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -2.0229852066064873,
+            0.39227961531529826,
+            -0.43031942487383884
+          ],
+          "aabbPC": {
+            "min": [
+              -2.47331166267395,
+              -0.6496534943580627,
+              -0.6330610513687134
+            ],
+            "max": [
+              -1.8927290439605713,
+              -0.31434565782546997,
+              -0.2970799207687378
+            ]
+          },
+          "elapsedMs": 5.527
+        }
+      }
+    },
+    {
+      "observationId": "D_truck_f0144_traditional-tiled-roof_b00",
+      "cameraKey": "D_truck:144",
+      "frame": 144,
+      "shot": "D_truck",
+      "label": "traditional tiled roof",
+      "confidence": null,
+      "scoreIsSyntheticAPIPlaceholder": true,
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2d-anchorless-grabcut-masks/D_truck_f0144_traditional-tiled-roof_b00.png",
+      "sourceMaskSHA256": "5989c56a391f2667cfd92ce98e54a14ecfcb03f5789a76820404fd853444cdde",
+      "bbox": [
+        0.47999998927116394,
+        114.75,
+        169.44000244140625,
+        305.9100036621094
+      ],
+      "maskPixels": 20343,
+      "byBand": {
+        "0.20": {
+          "count": 484,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0144_traditional-tiled-roof_b00-d0.20.bin",
+          "centroidBlenderXYZ": [
+            -3.4725424667035254,
+            -1.5311747365746617,
+            0.6081682471327545
+          ],
+          "aabbPC": {
+            "min": [
+              -3.918633460998535,
+              0.2976445257663727,
+              1.1873785257339478
+            ],
+            "max": [
+              -3.1118571758270264,
+              1.1637418270111084,
+              1.8270750045776367
+            ]
+          },
+          "elapsedMs": 7.05
+        },
+        "0.40": {
+          "count": 971,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0144_traditional-tiled-roof_b00-d0.40.bin",
+          "centroidBlenderXYZ": [
+            -3.493045181005303,
+            -1.5237215844536416,
+            0.6062619653592762
+          ],
+          "aabbPC": {
+            "min": [
+              -4.287434101104736,
+              0.2828834652900696,
+              1.0623195171356201
+            ],
+            "max": [
+              -2.9212918281555176,
+              1.326154351234436,
+              1.8352956771850586
+            ]
+          },
+          "elapsedMs": 5.501
+        },
+        "0.80": {
+          "count": 1869,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0144_traditional-tiled-roof_b00-d0.80.bin",
+          "centroidBlenderXYZ": [
+            -3.5873004509970237,
+            -1.4972711086209411,
+            0.632730144359582
+          ],
+          "aabbPC": {
+            "min": [
+              -4.560903072357178,
+              0.11605983972549438,
+              0.9227241277694702
+            ],
+            "max": [
+              -2.554590940475464,
+              1.3380358219146729,
+              1.9036054611206055
+            ]
+          },
+          "elapsedMs": 6.084
+        },
+        "1.60": {
+          "count": 2767,
+          "indicesPath": "/tmp/war126-r2d-anchorless-lifts/D_truck_f0144_traditional-tiled-roof_b00-d1.60.bin",
+          "centroidBlenderXYZ": [
+            -3.8184393305273576,
+            -1.404787108533685,
+            0.5782625487361697
+          ],
+          "aabbPC": {
+            "min": [
+              -5.436964511871338,
+              -0.14389601349830627,
+              0.6865900754928589
+            ],
+            "max": [
+              -2.130284309387207,
+              1.3380358219146729,
+              1.9036054611206055
+            ]
+          },
+          "elapsedMs": 5.47
+        }
+      }
+    }
+  ],
+  "totalMaskCount": 43,
+  "elapsedMs": 1164.566,
+  "semanticObjectGroundTruthAvailable": false,
+  "semanticLabelsTrusted": false,
+  "sourceTextGroundedRoiWithPriorAnchor": false,
+  "anchorCoordinatesEverUsed": false,
+  "scoreIsSyntheticAPIPlaceholder": true,
+  "sourceSemanticRisks": [
+    "Center-seeded GrabCut is not prompt segmentation and can include background",
+    "Multi-view splat overlap might be caused by background or occlusion",
+    "Class phrase comes from the prompt, not an independent image label",
+    "Images are from similar camera paths and no object-level ground truth is available"
+  ],
+  "colliderCertified": false,
+  "roomFloorPortalCertified": false,
+  "GPUUsed": false,
+  "originalDataModified": false
+}

@@ -1,0 +1,11 @@
+--- services-before.txt	2026-12-12 22:06:31.499973406 +0800
++++ services-after.txt	2026-12-12 22:15:38.063926945 +0800
+@@ -18,7 +18,7 @@
+ Id=strata-caller.service
+ ActiveState=inactive
+ 
+-MainPID=252231
++MainPID=275880
+ NRestarts=0
+ Id=comfyui.service
+ ActiveState=active

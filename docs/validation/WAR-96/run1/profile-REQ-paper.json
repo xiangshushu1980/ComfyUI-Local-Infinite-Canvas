@@ -1,0 +1,23 @@
+{
+  "anchors": {
+    "bottom": {
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "point": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "asset_record_sha256": "9ce1d8b2dc7e1a09d6bee2884bf27a7490cb964d41976e8176e46b9bb0ce211a",
+  "coordinate_frame": "asset_local_m",
+  "id": "WAR96-REQ-paper",
+  "kind": "geometry_profile",
+  "schema_version": 1,
+  "scope": "analytic-procedural-proxy-only_not_measured-prepared-asset",
+  "unit": "meter"
+}

@@ -1,0 +1,17 @@
+{
+  "experimentSequenceNo": 9,
+  "issueId": "WAR-96",
+  "scene": "meeting_room",
+  "source": "docs/validation/WAR-96/experiment-008/layout-control-lc2/run_D_96111922/output-00.png",
+  "sourceSha256": "65dfc9fa28161cbe38a117ec89675cf357972a5078c0e9e1d49b772f9f0e276e",
+  "promptPath": "docs/validation/WAR-96/experiment-008/layout-control-lc2/request-frozen.json",
+  "promptSha256": "d1d74c79dbf579ec8bb230898e6db303f4836fa3976fd2a0097a5dd7c97cebc5",
+  "reuse": true,
+  "frozenUtc": "2026-11-19T13:05:59.877676+00:00",
+  "observed": [
+    "one table, four visible chair silhouettes, an east/right doorway, one red mug and one dark pen on table"
+  ],
+  "assumed": [
+    "room dimensions, world frame and metric furniture placement are provisional until independent inspection"
+  ]
+}

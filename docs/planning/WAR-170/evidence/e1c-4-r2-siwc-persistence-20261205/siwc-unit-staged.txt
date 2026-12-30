@@ -1,0 +1,4 @@
+MainPID=423
+WorkingDirectory=/home/sean/projects/canvas-lab-worktrees/war-159-i4e-v1-20261204/scripts/canvas-siwc
+ActiveState=active
+DropInPaths=/home/sean/.config/systemd/user/canvas-lab-siwc.service.d/persistent-session.conf

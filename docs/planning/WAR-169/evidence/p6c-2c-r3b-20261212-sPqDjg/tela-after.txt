@@ -1,0 +1,5 @@
+MainPID=0
+ControlGroup=
+Description=canvas-lab-tela.service
+ActiveState=inactive
+InvocationID=

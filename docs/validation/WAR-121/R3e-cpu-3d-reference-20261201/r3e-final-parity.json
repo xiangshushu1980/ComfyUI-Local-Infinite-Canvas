@@ -1,0 +1,12 @@
+{
+  "actual_voxel_bin_decoded_voxels": 15680,
+  "cpu_rebuilt_voxels": 15680,
+  "mismatched_voxels": 0,
+  "match_fraction": 1.0,
+  "true_positive": 13894,
+  "false_positive": 0,
+  "false_negative": 0,
+  "iou": 1.0,
+  "actual_decoded_sha256": "7e8b370e6cdba2dee64d6228ad6ceff6c97241a1f8eb82d27f3a77ed77259fd2",
+  "cpu_rebuilt_sha256": "7e8b370e6cdba2dee64d6228ad6ceff6c97241a1f8eb82d27f3a77ed77259fd2"
+}

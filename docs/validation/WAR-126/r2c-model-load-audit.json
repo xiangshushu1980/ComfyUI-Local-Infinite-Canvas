@@ -1,0 +1,10 @@
+{
+  "missing": [
+    "language_model.model.encoder.embed_tokens.weight",
+    "language_model.model.decoder.embed_tokens.weight",
+    "language_model.lm_head.weight"
+  ],
+  "unexpected": [],
+  "modelPath": "/home/sean/projects/models/llm/comfyui/Florence-2-base-ft",
+  "status": "CPU_LOAD_INDEPENDENT_AUDIT"
+}

@@ -1,0 +1,49 @@
+{
+  "experimentNo": 10,
+  "stageId": "05_office_proxy_audit",
+  "startedAtUtc": "2026-11-19T13:27:06.352770+00:00",
+  "status": "LIMITED_PROXY_PASS_WITH_DOOR_FAIL",
+  "door": {
+    "sourceDoorState": "CLOSED",
+    "promptDoorState": "OPEN",
+    "doorStatePromptCompliance": "FAIL",
+    "testScope": "walkable inside room to closed door face; cannot validate through-door access"
+  },
+  "personRadiusAssumedM": 0.27,
+  "route": [
+    [
+      1.36,
+      -1.46
+    ],
+    [
+      2.16,
+      -1.46
+    ],
+    [
+      2.16,
+      1.0
+    ],
+    [
+      2.65,
+      1.0
+    ]
+  ],
+  "proxyCollisions": [],
+  "smallPropsOnAssumedDesk": true,
+  "phoneMoved": true,
+  "otherPropTransformsFixed": true,
+  "renderViewsPerState": [
+    "main",
+    "top",
+    "reverse",
+    "detail"
+  ],
+  "remainingUnknown": [
+    "actual real world metric scale",
+    "full-mesh character collision",
+    "door hinge/actual passability",
+    "semantic object mesh fidelity",
+    "independent multi-view image generation consistency",
+    "user director visual approval"
+  ]
+}

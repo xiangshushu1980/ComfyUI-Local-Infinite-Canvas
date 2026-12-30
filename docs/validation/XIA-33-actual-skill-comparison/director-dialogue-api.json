@@ -1,0 +1,185 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "prompt": "Create one 8-second photorealistic audiovisual video in a single generation. Picture 1 is a master reference for the two adults’ identities, clothing, seating, cafe geography, and window-lit look only; it is not a required opening frame. Keep the woman with short dark curly hair in a moss-green cardigan seated screen-left, holding the white ceramic cup in her right hand throughout. Keep the close-cropped dark-haired man in a navy overshirt seated screen-right. They remain across the same small round wooden table; preserve this screen geography and stay on the same side of the 180-degree axis in every setup. Cut at exactly 2.333 seconds and 5.208 seconds. From 0.000 to 2.333 seconds: medium two-shot, locked camera. The woman asks, “Did you get my message yesterday?” The man listens and holds his gaze on her. Her exit state is the question finished, cup still in her right hand; he is poised to answer. At 2.333 seconds, cut to an over-the-woman’s-shoulder view of the man, with her shoulder in the near foreground and his eyeline directed screen-left toward her. From 2.333 to 5.208 seconds: the man answers, “Yes. I read it this morning.” The woman listens without speaking; the man’s exit state is his answer finished, gaze still on her. At 5.208 seconds, cut to an over-the-man’s-shoulder view of the woman, with his shoulder in the near foreground and her eyeline directed screen-right toward him. From 5.208 to 8.000 seconds: the woman responds, “Good. Then we have a plan.” The man listens without speaking. End with the woman’s line finished, her cup still in her right hand, and both holding their established seats and eyelines. Speak the complete original dialogue exactly as written, in English, with lip movement synchronized to each line; do not overlap speakers or add words. Keep identities, hair, wardrobe, cup ownership and hand, table, seating, window light, and cafe room tone continuous across the cuts. Natural quiet cafe ambience only; no music.",
+      "width": 1024,
+      "height": 576,
+      "length": 192,
+      "ref_image_size": "match",
+      "ref_images.ref_image_0": [
+        "16",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "7": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "conditioning": [
+        "5",
+        0
+      ]
+    }
+  },
+  "8": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 34001
+    }
+  },
+  "9": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    }
+  },
+  "10": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 4,
+      "denoise": 1.0
+    }
+  },
+  "11": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "8",
+        0
+      ],
+      "guider": [
+        "7",
+        0
+      ],
+      "sampler": [
+        "9",
+        0
+      ],
+      "sigmas": [
+        "10",
+        0
+      ],
+      "latent_image": [
+        "5",
+        1
+      ]
+    }
+  },
+  "12": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "13": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    }
+  },
+  "14": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "12",
+        0
+      ],
+      "audio": [
+        "13",
+        0
+      ],
+      "fps": 24
+    }
+  },
+  "15": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "14",
+        0
+      ],
+      "filename_prefix": "XIA-33/director-dialogue-s34001",
+      "format": "auto"
+    }
+  },
+  "16": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "XIA53_independent_dialogue_ref-master.png"
+    }
+  }
+}

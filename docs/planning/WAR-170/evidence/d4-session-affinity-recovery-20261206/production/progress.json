@@ -1,0 +1,81 @@
+{
+  "head": "4b58f2cb23d497789151be4069e1b232b40f7362",
+  "testOnly": true,
+  "cases": {},
+  "pageErrors": [],
+  "before": {
+    "sourceSha": "17d3cf19182393a1a827b6120c8264a49f4919912c44ee3cac56f62a9344a465",
+    "knowledge": "N@6",
+    "knowledgeSha": "620b40ea9a5ad9e89a4b3c12056a7897a7b99a266dfe84c408e0347bffef4686"
+  },
+  "model": "gpt-6-luna",
+  "wire": [
+    {
+      "label": "main-init",
+      "affinityEnabled": true,
+      "affinitySha": "2091fb13623c93ded58d4d8ac79d47fd487dc6b18f861b10c30e48d4e6069c80",
+      "localSha": "389fcae49c86cc3c06c6e5690097ecd669d0ddd6f6ba84c082e1a40df6390765",
+      "inputItems": 3,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "cacheKey": false
+    },
+    {
+      "label": "side-init",
+      "affinityEnabled": true,
+      "affinitySha": "2091fb13623c93ded58d4d8ac79d47fd487dc6b18f861b10c30e48d4e6069c80",
+      "localSha": "c781bb7bf0b076bd1734e810d321369977cc2ad48cfbf6fb0da9af38c3f76186",
+      "inputItems": 6,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "cacheKey": false
+    },
+    {
+      "label": "main-recall",
+      "affinityEnabled": true,
+      "affinitySha": "2091fb13623c93ded58d4d8ac79d47fd487dc6b18f861b10c30e48d4e6069c80",
+      "localSha": "389fcae49c86cc3c06c6e5690097ecd669d0ddd6f6ba84c082e1a40df6390765",
+      "inputItems": 5,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "cacheKey": false
+    },
+    {
+      "label": "main-new",
+      "affinityEnabled": true,
+      "affinitySha": "2091fb13623c93ded58d4d8ac79d47fd487dc6b18f861b10c30e48d4e6069c80",
+      "localSha": "389fcae49c86cc3c06c6e5690097ecd669d0ddd6f6ba84c082e1a40df6390765",
+      "inputItems": 3,
+      "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+      "cacheKey": false
+    }
+  ],
+  "isolatedChat": true,
+  "comparisons": [
+    {
+      "label": "side-init",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 3,
+      "oldItems": 3,
+      "newItems": 6
+    },
+    {
+      "label": "main-recall",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 3,
+      "oldItems": 3,
+      "newItems": 5
+    },
+    {
+      "label": "main-new",
+      "toolsSame": true,
+      "settingsSame": true,
+      "instructionsSame": true,
+      "prefix": 2,
+      "oldItems": 3,
+      "newItems": 3
+    }
+  ],
+  "businessUnchanged": true
+}

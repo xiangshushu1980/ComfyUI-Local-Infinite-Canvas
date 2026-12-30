@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-19T13:49:53.477550+00:00",
+  "clientId": "war96-012-dining-p-96111942-88d8da2d89f44cdeb302458120e8f9e8",
+  "freeGiB": 7.879,
+  "leaseId": "e80e24a4-b6da-4504-9154-eb3942afbbca",
+  "queue": [
+    0,
+    0
+  ],
+  "requestSha256": "1bf995060152b4ba41ef2f252a8a53511941742539fa78ac013a3be84f6b2249",
+  "status": "POST_ONCE_NO_RETRY",
+  "workflowSha256": "638e311a3e1a352e8286716abeac89f3005e60fac866749039c07593b3fd1008"
+}

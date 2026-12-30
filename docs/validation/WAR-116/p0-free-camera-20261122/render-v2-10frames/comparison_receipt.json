@@ -1,0 +1,216 @@
+{
+  "version": "5.3.0",
+  "input": "I:\\BlenderAssets\\Incoming\\WAR116-camera-p0-20261122\\WAR116_Studio11_AutoCamOrbit75_141f.blend",
+  "capturedAt": "2026-11-22T10:18:54.718069+00:00",
+  "framesRequested": [
+    1,
+    17,
+    32,
+    48,
+    63,
+    79,
+    94,
+    110,
+    125,
+    141
+  ],
+  "output": "I:\\BlenderAssets\\Incoming\\WAR116-camera-p0-20261122\\render-10frames-after-settings-20261122",
+  "blenderUserPrefGPUBackend": "VULKAN",
+  "cyclesDeviceType": "OPTIX",
+  "cyclesDevices": [
+    {
+      "name": "NVIDIA GeForce RTX 4090",
+      "type": "CUDA",
+      "enabled": true
+    },
+    {
+      "name": "AMD Ryzen 9 5950X 16-Core Processor",
+      "type": "CPU",
+      "enabled": false
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4090",
+      "type": "OPTIX",
+      "enabled": true
+    }
+  ],
+  "status": "RENDER_PASS",
+  "completedFrames": [
+    {
+      "frame": 1,
+      "filename": "after_0001.png",
+      "bytes": 806881,
+      "elapsedSec": 1.865
+    },
+    {
+      "frame": 17,
+      "filename": "after_0017.png",
+      "bytes": 801889,
+      "elapsedSec": 2.535
+    },
+    {
+      "frame": 32,
+      "filename": "after_0032.png",
+      "bytes": 794682,
+      "elapsedSec": 3.284
+    },
+    {
+      "frame": 48,
+      "filename": "after_0048.png",
+      "bytes": 782763,
+      "elapsedSec": 4.049
+    },
+    {
+      "frame": 63,
+      "filename": "after_0063.png",
+      "bytes": 770571,
+      "elapsedSec": 4.801
+    },
+    {
+      "frame": 79,
+      "filename": "after_0079.png",
+      "bytes": 743551,
+      "elapsedSec": 5.571
+    },
+    {
+      "frame": 94,
+      "filename": "after_0094.png",
+      "bytes": 758141,
+      "elapsedSec": 6.344
+    },
+    {
+      "frame": 110,
+      "filename": "after_0110.png",
+      "bytes": 757746,
+      "elapsedSec": 7.028
+    },
+    {
+      "frame": 125,
+      "filename": "after_0125.png",
+      "bytes": 756869,
+      "elapsedSec": 7.748
+    },
+    {
+      "frame": 141,
+      "filename": "after_0141.png",
+      "bytes": 752386,
+      "elapsedSec": 8.464
+    }
+  ],
+  "sceneOriginalEngine": "BLENDER_EEVEE",
+  "sceneOriginalResolution": [
+    960,
+    540,
+    100
+  ],
+  "effectiveEngine": "BLENDER_EEVEE",
+  "effectiveResolution": [
+    960,
+    540
+  ],
+  "elapsedSeconds": 8.464,
+  "finishedAt": "2026-11-22T10:19:03.182199+00:00",
+  "pixelComparison": [
+    {
+      "frame": 1,
+      "identical_sha": false,
+      "pixel_identical": true,
+      "mean_abs_rgba": 0.0,
+      "max_abs_rgba": 0,
+      "nonzero_pixel_ratio": 0.0,
+      "oldSize": 806881,
+      "newSize": 806881
+    },
+    {
+      "frame": 17,
+      "identical_sha": false,
+      "pixel_identical": true,
+      "mean_abs_rgba": 0.0,
+      "max_abs_rgba": 0,
+      "nonzero_pixel_ratio": 0.0,
+      "oldSize": 801889,
+      "newSize": 801889
+    },
+    {
+      "frame": 32,
+      "identical_sha": false,
+      "pixel_identical": true,
+      "mean_abs_rgba": 0.0,
+      "max_abs_rgba": 0,
+      "nonzero_pixel_ratio": 0.0,
+      "oldSize": 794682,
+      "newSize": 794682
+    },
+    {
+      "frame": 48,
+      "identical_sha": false,
+      "pixel_identical": true,
+      "mean_abs_rgba": 0.0,
+      "max_abs_rgba": 0,
+      "nonzero_pixel_ratio": 0.0,
+      "oldSize": 782763,
+      "newSize": 782763
+    },
+    {
+      "frame": 63,
+      "identical_sha": false,
+      "pixel_identical": true,
+      "mean_abs_rgba": 0.0,
+      "max_abs_rgba": 0,
+      "nonzero_pixel_ratio": 0.0,
+      "oldSize": 770571,
+      "newSize": 770571
+    },
+    {
+      "frame": 79,
+      "identical_sha": false,
+      "pixel_identical": true,
+      "mean_abs_rgba": 0.0,
+      "max_abs_rgba": 0,
+      "nonzero_pixel_ratio": 0.0,
+      "oldSize": 743551,
+      "newSize": 743551
+    },
+    {
+      "frame": 94,
+      "identical_sha": false,
+      "pixel_identical": true,
+      "mean_abs_rgba": 0.0,
+      "max_abs_rgba": 0,
+      "nonzero_pixel_ratio": 0.0,
+      "oldSize": 758141,
+      "newSize": 758141
+    },
+    {
+      "frame": 110,
+      "identical_sha": false,
+      "pixel_identical": true,
+      "mean_abs_rgba": 0.0,
+      "max_abs_rgba": 0,
+      "nonzero_pixel_ratio": 0.0,
+      "oldSize": 757746,
+      "newSize": 757746
+    },
+    {
+      "frame": 125,
+      "identical_sha": false,
+      "pixel_identical": true,
+      "mean_abs_rgba": 0.0,
+      "max_abs_rgba": 0,
+      "nonzero_pixel_ratio": 0.0,
+      "oldSize": 756869,
+      "newSize": 756869
+    },
+    {
+      "frame": 141,
+      "identical_sha": false,
+      "pixel_identical": true,
+      "mean_abs_rgba": 0.0,
+      "max_abs_rgba": 0,
+      "nonzero_pixel_ratio": 0.0,
+      "oldSize": 752386,
+      "newSize": 752386
+    }
+  ],
+  "pixelChangeCount": 0
+}

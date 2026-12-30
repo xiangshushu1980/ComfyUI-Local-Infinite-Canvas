@@ -1,0 +1,205 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is woman A in <Picture 1>, with short dark curly hair, a green cardigan, and a pale purple top.\n<Subject 2> is man B in <Picture 2>, with short dark hair, a navy overshirt, and a white T-shirt.\n<Picture 3> is the composition and scene reference for [Shot 1]: <Subject 1> sits on the left and <Subject 2> sits on the right at a round café table, with a white cup near <Subject 1> and daylight outside the window.\n\nsummary:\n[reference generation] An eight-second café scene uses <Picture 3> to establish the setting and seating arrangement, while <Subject 1> and <Subject 2> retain their appearances from their respective references. <Subject 1> notices that <Subject 2> is downcast and slides her white cup across the table to him. He receives it, leaves it in front of himself, and looks up at her; she gives him a slight, comforting smile.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - retain her identity, short dark curly hair, green cardigan, and pale purple top.\n<Subject 2> (appears in [Shot 1]): fully_preserved - retain his identity, short dark hair, navy overshirt, and white T-shirt.\n<Picture 3> ([Shot 1] composition and scene reference): fully_preserved - retain the café setting, round table, daylight outside the window, <Subject 1> on the left, <Subject 2> on the right, and the white cup initially near <Subject 1>. The cup moves across the table during the action.\n\ndetailed_description:\nA quiet, naturalistic café scene unfolds in daylight over eight seconds. The shot follows the composition of <Picture 3>, keeping both people and the tabletop visible in one continuous, steady view.\n\n[Shot 1] At the round table, <Subject 1>, the woman with short dark curly hair, a green cardigan, and a pale purple top, sits on the left. <Subject 2>, the man with short dark hair, a navy overshirt, and a white T-shirt, sits on the right. The white cup rests on the table near <Subject 1>, and daylight is visible through the café window. <Subject 2> looks downcast. <Subject 1> notices his expression and turns her attention toward him.\n\nOver the next few seconds, <Subject 1> reaches for the white cup in front of her and gently slides it across the tabletop toward <Subject 2>. The cup stays upright and moves continuously along the table. <Subject 2> reaches out and receives the cup as it arrives, bringing it to rest on the table in front of himself. A soft sound accompanies the cup sliding and settling.\n\n<Subject 2> leaves the cup in front of him and lifts his eyes toward <Subject 1>. She meets his look and gives him a slight, comforting smile. Their gestures and expressions change naturally and continuously. Both remain seated in their original left and right positions, with their identities and clothing consistent throughout. The camera remains steady, and there is no dialogue.\n\noverall_soundscape:\nQuiet café ambience and soft room tone continue throughout. The white cup makes a gentle sliding sound against the table and a subtle sound as it comes to rest. No dialogue.\n\nnon_diegetic_music:\nN/A",
+      "width": 1024,
+      "height": 576,
+      "length": 192,
+      "ref_image_size": "match",
+      "ref_images.ref_image_0": [
+        "16",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "17",
+        0
+      ],
+      "ref_images.ref_image_2": [
+        "18",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "7": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "conditioning": [
+        "5",
+        0
+      ]
+    }
+  },
+  "8": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 34001
+    }
+  },
+  "9": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    }
+  },
+  "10": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 8,
+      "denoise": 1.0
+    }
+  },
+  "11": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "8",
+        0
+      ],
+      "guider": [
+        "7",
+        0
+      ],
+      "sampler": [
+        "9",
+        0
+      ],
+      "sigmas": [
+        "10",
+        0
+      ],
+      "latent_image": [
+        "5",
+        1
+      ]
+    }
+  },
+  "12": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "13": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    }
+  },
+  "14": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "12",
+        0
+      ],
+      "audio": [
+        "13",
+        0
+      ],
+      "fps": 24
+    }
+  },
+  "15": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "14",
+        0
+      ],
+      "filename_prefix": "XIA-56/dynamic-cup-s34001-8step",
+      "format": "auto"
+    }
+  },
+  "16": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "XIA56_ref1_woman.png"
+    }
+  },
+  "17": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "XIA56_ref2_man.png"
+    }
+  },
+  "18": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "XIA56_ref3_cafe-two-shot.png"
+    }
+  }
+}

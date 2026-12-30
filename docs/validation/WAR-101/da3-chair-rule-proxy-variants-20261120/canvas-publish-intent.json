@@ -1,0 +1,16 @@
+{
+  "status": "BEFORE_WRITE",
+  "projectId": "coD6mFizSohl4Bl0sx_mm",
+  "beforeNodes": 39,
+  "beforeConnections": 35,
+  "newIds": [
+    "war101-20261120-s12-original",
+    "war101-20261120-s12-side",
+    "war101-20261120-s12-conclusion"
+  ],
+  "blenderSha256": "8084541d60b52a628e6416f1f3ab94663fa3d011aaf4a24a749107f3d2349e41",
+  "sourceImages": {
+    "four_candidates_original_actual_blender.png": "ff52db8f7cdbb551c31acab6ed321bf0fd091af6bb445938296efc6c51af431e",
+    "four_candidates_side_actual_blender.png": "94417a7c82685f50b1849640f8f5f2f0763f1eaf10bcae1a75b185438659e709"
+  }
+}

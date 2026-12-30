@@ -1,0 +1,131 @@
+{
+  "cfg": 1,
+  "createdAtUtc": "2026-11-19T08:08:16.310552+00:00",
+  "experimentNo": 8,
+  "height": 576,
+  "model_role": "identical prompt+seed A(no image) B(two image reference)",
+  "prompt": "ONE single realistic cinematic interior photograph, empty contemporary SMALL MEETING ROOM, NO PEOPLE. Camera at southwest corner eye height 1.6 m looking northeast, showing NORTH/back wall and EAST/right wall in a believable 16:9 wide-angle human-eye view. The room has ONE centrally positioned rectangular long conference table with realistic wood and metal materials, approximately 2.35 m long, 1 m wide, normal 0.76 m height. Exactly FOUR independent modern meeting chairs: one WEST/left of table, one EAST/right, one NORTH/far side, one SOUTH/near side; EVERY chair is turned INWARD and faces the TABLE, with the chair BACKREST on the OUTER/FAR SIDE away from the table. An OPEN single doorway is on the EAST/right wall, NOT on the back/north wall, and the walkable floor to it is clear. On the tabletop put EXACTLY ONE visibly RED CERAMIC COFFEE MUG near the right half, and EXACTLY ONE thin PEN near the left half, both separate, clearly recognizable and correctly scaled; NO additional cups or pens. Warm natural daylight, harmonious realistic furniture proportions, contemporary tasteful office decor with uncluttered walls, precise perspective, clear floor and readable table/chair silhouettes, realistic photography rather than CGI. Honor spatial relationships and furniture facing directions above. No second table, no duplicate door, no reversed chairs, no people, no text, labels, CAD drawing, wireframe, floorplan inset, collage, fish-eye, extra mug or pen.",
+  "qwen": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+  "reference_role": "approx spatial layout, do not adopt proxy appearance",
+  "references": [
+    {
+      "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-008/references/perspective-control.png",
+      "role": "main_perspective_CPU_proxy",
+      "sha256": "ffb61cf8392b74d46f339145fc82a177074b6ed57e957d66de1b7d10084890c8"
+    },
+    {
+      "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-008/references/topdown-control.png",
+      "role": "north_up_plan_CPU_proxy",
+      "sha256": "0c456cc43bbfc28e026d075b45096ed0f89fe4fe0d5bb8747c8453788e106f5f"
+    }
+  ],
+  "sampler": "euler",
+  "scene": {
+    "axes": "X east/right, Y north/back, Z up",
+    "chairs": [
+      {
+        "back_outward": "-X",
+        "center": [
+          -1.68,
+          0,
+          0
+        ],
+        "faces": "+X toward table",
+        "id": "chair_w"
+      },
+      {
+        "back_outward": "+X",
+        "center": [
+          1.68,
+          0,
+          0
+        ],
+        "faces": "-X toward table",
+        "id": "chair_e"
+      },
+      {
+        "back_outward": "+Y",
+        "center": [
+          0,
+          1.14,
+          0
+        ],
+        "faces": "-Y toward table",
+        "id": "chair_n"
+      },
+      {
+        "back_outward": "-Y",
+        "center": [
+          0,
+          -1.14,
+          0
+        ],
+        "faces": "+Y toward table",
+        "id": "chair_s"
+      }
+    ],
+    "east_door": {
+      "center_y": -0.85,
+      "clear_width_m": 0.9,
+      "count": 1,
+      "height_m": 2.05,
+      "id": "east_door",
+      "wall": "east x=+2.75"
+    },
+    "hard_constraints": [
+      "one single room",
+      "one central long table",
+      "one single EAST wall door",
+      "exactly four chairs all facing INWARD",
+      "exactly one red mug and one pen visible ON tabletop",
+      "no humans",
+      "walkable clear space"
+    ],
+    "identity": "WAR-96-008-MEETING-ROOM",
+    "limitations": "All meter sizes and camera locations are initial Agent layout hypotheses, not Qwen/DA3 measured ground truth.",
+    "props": [
+      {
+        "at_xy": [
+          0.55,
+          0.14
+        ],
+        "color": "red",
+        "count": 1,
+        "id": "red_mug",
+        "on": "central_table"
+      },
+      {
+        "at_xy": [
+          -0.4,
+          -0.15
+        ],
+        "count": 1,
+        "id": "pen",
+        "on": "central_table"
+      }
+    ],
+    "room_assumed_m": [
+      5.5,
+      4.2,
+      2.8
+    ],
+    "scope": "unoccupied meeting room, no people",
+    "table": {
+      "center": [
+        0,
+        0,
+        0.77
+      ],
+      "id": "central_table",
+      "size": [
+        2.35,
+        1.0,
+        0.76
+      ]
+    }
+  },
+  "scheduler": "simple",
+  "seed": 96111908,
+  "steps": 8,
+  "width": 1024
+}

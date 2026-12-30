@@ -1,0 +1,114 @@
+{
+  "status": "INDEPENDENT_CAPSULE_AABB_CHECK_PASS",
+  "implementation": "distance between voxel AABB and capsule centreline segment; separate implementation from main R3f helper",
+  "units": "Blender world units (BU), not physically calibrated metres",
+  "capsule": {
+    "radius": 0.28,
+    "total_height": 1.7,
+    "centreline_half_length": 0.57
+  },
+  "filled_voxels": 573132,
+  "mask_voxels": 2096,
+  "obstacle_voxels": 571149,
+  "route_dense_spacing": 0.01,
+  "route_baseline": {
+    "samples": 337,
+    "colliding_samples": 337,
+    "free_samples": 0,
+    "first_collisions": [
+      {
+        "sample": 0,
+        "point_pc": [
+          -3.0,
+          0.85,
+          -0.800000011920929
+        ],
+        "voxel_xyz": [
+          42,
+          28,
+          33
+        ],
+        "distance_sq": 0.049399997615814296
+      },
+      {
+        "sample": 1,
+        "point_pc": [
+          -2.99015736579895,
+          0.85,
+          -0.800000011920929
+        ],
+        "voxel_xyz": [
+          42,
+          28,
+          33
+        ],
+        "distance_sq": 0.05244966532414491
+      },
+      {
+        "sample": 2,
+        "point_pc": [
+          -2.9803147315979004,
+          0.85,
+          -0.800000011920929
+        ],
+        "voxel_xyz": [
+          42,
+          28,
+          33
+        ],
+        "distance_sq": 0.05569308792850687
+      },
+      {
+        "sample": 3,
+        "point_pc": [
+          -2.9704720973968506,
+          0.85,
+          -0.800000011920929
+        ],
+        "voxel_xyz": [
+          42,
+          28,
+          33
+        ],
+        "distance_sq": 0.059130265428900194
+      },
+      {
+        "sample": 4,
+        "point_pc": [
+          -2.960629463195801,
+          0.85,
+          -0.800000011920929
+        ],
+        "voxel_xyz": [
+          42,
+          28,
+          33
+        ],
+        "distance_sq": 0.06276119782532485
+      }
+    ],
+    "occupied_voxel_tests": 6232
+  },
+  "route_after_mask": {
+    "samples": 337,
+    "colliding_samples": 0,
+    "free_samples": 337,
+    "first_collisions": [],
+    "occupied_voxel_tests": 5832
+  },
+  "doorway_centre_section": {
+    "-0.075": {
+      "free": 26,
+      "total": 36
+    },
+    "0": {
+      "free": 26,
+      "total": 36
+    },
+    "0.075": {
+      "free": 28,
+      "total": 36
+    }
+  },
+  "mask_sha256": "686b038496acf0bffbc1dca7fbea5366cbb14ad451b5af2c592636553b440080"
+}

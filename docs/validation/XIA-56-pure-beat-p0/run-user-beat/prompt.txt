@@ -1,0 +1,25 @@
+subject_definitions:
+<Subject 1> is the woman in <Picture 1>; retain her recognizable appearance and clothing.
+<Subject 2> is the man in <Picture 2>; retain his recognizable appearance and clothing.
+<Subject 3> is the house interior in <Picture 3>; retain its recognizable architecture, furnishings, and lighting.
+
+summary:
+[reference generation] A 10-second suspense scene with <Subject 1> and <Subject 2> in <Subject 3>. Knocking draws the woman to the door; she opens it to find nobody outside, closes it, turns back, and suddenly finds the smiling man behind her. His smile fades and she reacts in terror.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1], [Shot 2], [Shot 3], [Shot 4]): fully_preserved - Preserve the woman's identity, appearance, and clothing while adapting her actions and expressions to the scene.
+<Subject 2> (appears in [Shot 4]): fully_preserved - Preserve the man's identity, appearance, and clothing as he suddenly appears behind the woman.
+<Subject 3> (appears in [Shot 1], [Shot 2], [Shot 3], [Shot 4]): fully_preserved - Use the referenced house interior as the continuous setting.
+
+detailed_description:
+A grounded suspense scene with natural movement and restrained, progressively unsettling sound. Keep the house interior visually consistent with <Subject 3> throughout the 10-second sequence.
+[Shot 1] In a medium view inside <Subject 3>, <Subject 1>, the woman from <Picture 1>, hears a knock at the door. She lifts her head and looks toward it. Several more distinct knocks sound from the door while she keeps her attention fixed on it. The camera holds steady long enough to register her reaction.
+[Shot 2] At 00:02.200, the view follows <Subject 1> as she walks to the door in the same interior. She reaches for the handle and carefully opens the door. The handle moves with a soft click, followed by the quiet sound of the door opening.
+[Shot 3] At 00:04.500, frame the open doorway and the space immediately outside clearly: no one is there. <Subject 1> looks out, then her face tightens with confusion as she realizes the exterior is empty. She closes the door; the latch clicks shut. She turns back toward the room.
+[Shot 4] At 00:07.000, as her turn reveals the room behind her, <Subject 2>, the man from <Picture 2>, is suddenly standing behind her with a smile. Hold both in view so his unexpected presence and her reaction are legible. His smile slowly fades, leaving his face still and unsettling. <Subject 1> sees him; her eyes widen and her expression shifts to fear. Hold on her frightened face through 00:10.000.
+
+overall_soundscape:
+Quiet indoor room tone under the knocks, footsteps, handle, door, and latch. The ambience becomes conspicuously still after the door closes. No dialogue.
+
+non_diegetic_music:
+A very low sustained ominous tone emerges as the woman turns back, subtly intensifies when the man appears, and holds through the end.

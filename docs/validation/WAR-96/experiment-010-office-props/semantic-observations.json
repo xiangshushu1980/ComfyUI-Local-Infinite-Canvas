@@ -1,0 +1,49 @@
+{
+  "experimentNo": 10,
+  "sourceSha256": "e04ed50aced7f0c377d627a42897afe1b08c40cfe2c9f3ace1b45447555116d5",
+  "observedImageDirect": [
+    {
+      "id": "desk",
+      "evidence": "one broad desk against back-left wall"
+    },
+    {
+      "id": "chair",
+      "evidence": "one dark ergonomic office chair on viewer right, facing laptop"
+    },
+    {
+      "id": "file_cabinet",
+      "evidence": "narrow drawer cabinet immediately beyond desk right edge"
+    },
+    {
+      "id": "laptop",
+      "evidence": "one open dark laptop on desk rear-mid-left"
+    },
+    {
+      "id": "smartphone",
+      "evidence": "one black smartphone lying on tabletop near front-center"
+    },
+    {
+      "id": "pen",
+      "evidence": "one thin dark pen slightly left/front of phone"
+    },
+    {
+      "id": "file_folder",
+      "evidence": "one flat blue folder on left tabletop"
+    },
+    {
+      "id": "right_door",
+      "evidence": "single right wall door is CLOSED, contrary to open doorway prompt"
+    }
+  ],
+  "DA3use": "relative big surfaces and depth only, no independent small prop detection",
+  "agentAssumptions": [
+    "room dimensions",
+    "cabinet footprint",
+    "door width/hinge",
+    "desk xy coordinates",
+    "small props relative xy coordinates"
+  ],
+  "cameraConstraint": "desk top and phone/file must be distinguishable from above",
+  "propRevision": "move only smartphone; laptop,pen,file_folder unchanged",
+  "createdAtUtc": "2026-11-19T13:22:16.960133+00:00"
+}

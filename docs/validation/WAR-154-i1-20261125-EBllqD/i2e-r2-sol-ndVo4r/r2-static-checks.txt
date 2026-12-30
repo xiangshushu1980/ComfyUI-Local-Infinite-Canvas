@@ -1,0 +1,22 @@
+$ git diff --check
+$ python3 -B (syntax and frozen-function checks)
+pdocs.py: syntax OK
+tests/test_pdocs.py: syntax OK
+_audit_report: identical to frozen source
+_audit_page: identical to frozen source
+audit_links: identical to frozen source
+publish: identical to frozen source
+read_snapshot: identical to frozen source
+search: identical to frozen source
+locate: identical to frozen source
+read_source: identical to frozen source
+main: identical to frozen source
+32 original test methods are identical to frozen source
+
+$ git diff --check && git status --short --branch && git rev-parse HEAD
+## war-154/i2
+ M README.md
+ M VALIDATION.md
+ M pdocs.py
+ M tests/test_pdocs.py
+7dff87be28cc505b60e725910a3823c1c33229cc

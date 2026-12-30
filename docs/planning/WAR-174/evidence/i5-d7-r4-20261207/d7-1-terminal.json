@@ -1,0 +1,489 @@
+{
+  "n": null,
+  "snapshot": {
+    "projectId": "war174-i5-d7-story",
+    "canvasId": "war174-i5-d7",
+    "sceneId": "scope",
+    "sceneShortId": "SC01",
+    "revision": null,
+    "batches": [],
+    "blockingBundles": [],
+    "profile": "fixture",
+    "observation": {
+      "epoch": "586b6a26-3bc0-4929-a110-e4994ef4f15b",
+      "sequence": 9
+    },
+    "initialized": true,
+    "fault": null,
+    "instances": [
+      {
+        "id": "instance-4068666a15642420cd4d1f4753edc43b",
+        "role": "frame",
+        "executor": "cpu-frame",
+        "slot": "cpu-local",
+        "sessionId": null,
+        "sessionState": "none",
+        "waitingAttemptId": null,
+        "slotAttemptId": null
+      },
+      {
+        "id": "instance-08b524aa0ed581430dcff3fa80b71a29",
+        "role": "compiler",
+        "executor": "cpu-compiler",
+        "slot": "cpu-local",
+        "sessionId": null,
+        "sessionState": "none",
+        "waitingAttemptId": null,
+        "slotAttemptId": null
+      },
+      {
+        "id": "instance-3b74024a88a5bf8546a6924ef56829a9",
+        "role": "h3",
+        "executor": "h3-disabled",
+        "slot": null,
+        "sessionId": null,
+        "sessionState": "none",
+        "waitingAttemptId": null,
+        "slotAttemptId": null
+      }
+    ],
+    "recovery": [],
+    "objects": [
+      {
+        "id": "scope",
+        "kind": "scene",
+        "parentId": null,
+        "versionId": null,
+        "available": false,
+        "shortId": "SC01",
+        "shotId": null
+      },
+      {
+        "id": "segment-main",
+        "kind": "segment",
+        "parentId": "scope",
+        "versionId": null,
+        "available": false,
+        "shortId": "SEG01",
+        "shotId": null
+      },
+      {
+        "id": "take-main",
+        "kind": "take",
+        "parentId": "segment-main",
+        "versionId": null,
+        "available": false,
+        "shotId": null
+      }
+    ],
+    "relations": {
+      "inputs": [],
+      "dependencies": [
+        {
+          "taskId": "0609f16d-d91f-4e7d-9a6f-0872b672ca58",
+          "dependencyId": "43a3ef73-0eda-409b-bec9-cc72eb6e5a9a"
+        },
+        {
+          "taskId": "9d4b0c2e-44c4-40f3-8b25-8e7aadafa48a",
+          "dependencyId": "0609f16d-d91f-4e7d-9a6f-0872b672ca58"
+        },
+        {
+          "taskId": "ffe1d270-d7b3-4a7c-a485-9f2c31173045",
+          "dependencyId": "9d4b0c2e-44c4-40f3-8b25-8e7aadafa48a"
+        }
+      ]
+    },
+    "processes": [
+      {
+        "id": "c1276596-a8f8-45cd-8fa2-b96bb8780123",
+        "commandId": "d7-release-1",
+        "paused": false,
+        "workflowApproved": true
+      }
+    ],
+    "tasks": [
+      {
+        "stageBudget": {
+          "maxAttempts": 2,
+          "usedAttempts": 2,
+          "remainingAttempts": 0,
+          "maxStepsPerAttempt": 24
+        },
+        "id": "43a3ef73-0eda-409b-bec9-cc72eb6e5a9a",
+        "shortId": "T01",
+        "processId": "c1276596-a8f8-45cd-8fa2-b96bb8780123",
+        "key": "T0",
+        "role": "script",
+        "instanceId": "instance-645356db4ab88f3328d6c3b193b020cd",
+        "targetId": "scope",
+        "status": "failed",
+        "reason": "native_stage_failed:STAGE_DELIVERY_MISSING",
+        "policy": "local",
+        "resultKind": "receipt",
+        "executor": "native-professional-text",
+        "expectedParent": null
+      },
+      {
+        "stageBudget": {
+          "maxAttempts": 2,
+          "usedAttempts": 0,
+          "remainingAttempts": 2,
+          "maxStepsPerAttempt": 24
+        },
+        "id": "0609f16d-d91f-4e7d-9a6f-0872b672ca58",
+        "shortId": "T02",
+        "processId": "c1276596-a8f8-45cd-8fa2-b96bb8780123",
+        "key": "T1-1",
+        "role": "script",
+        "instanceId": "instance-645356db4ab88f3328d6c3b193b020cd",
+        "targetId": "scope",
+        "status": "waiting",
+        "reason": "dependency",
+        "policy": "local",
+        "resultKind": "receipt",
+        "executor": "native-professional-text",
+        "expectedParent": null
+      },
+      {
+        "stageBudget": {
+          "maxAttempts": 2,
+          "usedAttempts": 0,
+          "remainingAttempts": 2,
+          "maxStepsPerAttempt": 24
+        },
+        "id": "9d4b0c2e-44c4-40f3-8b25-8e7aadafa48a",
+        "shortId": "T03",
+        "processId": "c1276596-a8f8-45cd-8fa2-b96bb8780123",
+        "key": "T2",
+        "role": "script",
+        "instanceId": "instance-645356db4ab88f3328d6c3b193b020cd",
+        "targetId": "scope",
+        "status": "waiting",
+        "reason": "dependency",
+        "policy": "local",
+        "resultKind": "receipt",
+        "executor": "native-professional-text",
+        "expectedParent": null
+      },
+      {
+        "stageBudget": {
+          "maxAttempts": 2,
+          "usedAttempts": 0,
+          "remainingAttempts": 2,
+          "maxStepsPerAttempt": 24
+        },
+        "id": "ffe1d270-d7b3-4a7c-a485-9f2c31173045",
+        "shortId": "T04",
+        "processId": "c1276596-a8f8-45cd-8fa2-b96bb8780123",
+        "key": "T4",
+        "role": "script",
+        "instanceId": "instance-645356db4ab88f3328d6c3b193b020cd",
+        "targetId": "scope",
+        "status": "waiting",
+        "reason": "dependency",
+        "policy": "local",
+        "resultKind": "receipt",
+        "executor": "native-professional-text",
+        "expectedParent": null
+      }
+    ],
+    "attempts": [
+      {
+        "id": "4a384616-93ea-4af8-a231-3136ac8de621",
+        "shortId": "T01.A1",
+        "taskId": "43a3ef73-0eda-409b-bec9-cc72eb6e5a9a",
+        "ordinal": 1,
+        "executor": "native-professional-text",
+        "state": "failed",
+        "requestSha": "cc4d3a2ca03edf7b7565cba24feb9362290c4a7cc9f6829a7eb8a511ea2acbda",
+        "externalId": "4a384616-93ea-4af8-a231-3136ac8de621",
+        "disputed": false,
+        "storedApplicable": false,
+        "currentApplicable": null,
+        "artifactAvailable": null,
+        "applicable": false,
+        "cancelRequested": false,
+        "resultSha": null,
+        "receiptRecorded": true,
+        "manifestValid": true,
+        "frozenInputs": [],
+        "frozenDependencies": []
+      },
+      {
+        "id": "57a1a454-68d1-49ba-ba6a-2020972ede1b",
+        "shortId": "T01.A2",
+        "taskId": "43a3ef73-0eda-409b-bec9-cc72eb6e5a9a",
+        "ordinal": 2,
+        "executor": "native-professional-text",
+        "state": "failed",
+        "requestSha": "da60386837d398d020cbfbf7ff5a15df1eaf0ec22c737b2ba6628e49596bc23f",
+        "externalId": "57a1a454-68d1-49ba-ba6a-2020972ede1b",
+        "disputed": false,
+        "storedApplicable": false,
+        "currentApplicable": null,
+        "artifactAvailable": null,
+        "applicable": false,
+        "cancelRequested": false,
+        "resultSha": null,
+        "receiptRecorded": true,
+        "manifestValid": true,
+        "frozenInputs": [],
+        "frozenDependencies": []
+      }
+    ],
+    "publications": [],
+    "takes": [],
+    "artifacts": []
+  },
+  "run": {
+    "projectId": "war174-i5-d7",
+    "threadId": "c691589c-04df-4461-86d4-b408788ed08e",
+    "runId": "57a1a454-68d1-49ba-ba6a-2020972ede1b",
+    "groupId": "canvas-lab-siwc-preview-group",
+    "model": "gpt-6-luna",
+    "expectedRunId": "4a384616-93ea-4af8-a231-3136ac8de621",
+    "role": "script",
+    "taskId": "43a3ef73-0eda-409b-bec9-cc72eb6e5a9a",
+    "stageName": "T0",
+    "stageBinding": {
+      "planSha": "5201d9114bf08ee70820e1acf0163138bf818f322ee7042d39b2e4fc353916ee",
+      "taskKey": "T0",
+      "requestSha": "da60386837d398d020cbfbf7ff5a15df1eaf0ec22c737b2ba6628e49596bc23f",
+      "attemptOrdinal": 2
+    },
+    "deliveryTaskId": "43a3ef73-0eda-409b-bec9-cc72eb6e5a9a",
+    "skillSha": "407be99f75fc18ece5e61defd6da9c31a928465a85b7c2d0c121230fdb8da4b4",
+    "fingerprint": "50b4a03a18e46e33f211fe617df9cc8fb32c51c8770e9ddab75fc48047505ee5",
+    "reusedInputs": [],
+    "status": "failed",
+    "activity": "执行失败，请查看原因",
+    "startedAt": 1796578171646,
+    "baseConfigHash": "49fc6cf612c50d4779e9fa84fa61ef5fe2e81ffd6de3282404b2947b5ba93cc4",
+    "stageBudget": {
+      "maxSteps": 24,
+      "started": 2,
+      "completed": 2,
+      "batches": 0,
+      "knownInputTokens": 11035,
+      "knownOutputTokens": 105,
+      "unknownUsageSteps": 0
+    },
+    "diagnostics": {
+      "text": "T0 目录核对完成：绑定章节 C1 为作者章《玻璃房》，范围 0–245；目录返回的段键及边界为 C1.P1（0–8）、C1.P2（8–112）、C1.P3（112–161）、C1.P4（161–245）。目标范围为完整章 C1。",
+      "tools": [
+        {
+          "id": "call_953a585e793b47c1983227ddd2ad9edc",
+          "role": "tool",
+          "toolName": "stage_directory",
+          "text": "调用 stage_directory",
+          "toolInput": {
+            "chapterKey": "C1"
+          },
+          "status": "done",
+          "toolOutput": {
+            "key": "C1",
+            "kind": "author",
+            "title": "玻璃房",
+            "start": 0,
+            "end": 245,
+            "segments": [
+              {
+                "key": "C1.P1",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "key": "C1.P2",
+                "start": 8,
+                "end": 112
+              },
+              {
+                "key": "C1.P3",
+                "start": 112,
+                "end": 161
+              },
+              {
+                "key": "C1.P4",
+                "start": 161,
+                "end": 245
+              }
+            ]
+          }
+        }
+      ],
+      "finishReason": "stop",
+      "terminalError": {
+        "category": "Error"
+      }
+    },
+    "toolCalls": [],
+    "usage": {
+      "inputTokens": 11035,
+      "outputTokens": 105,
+      "totalTokens": 11140,
+      "cacheReadTokens": 5248,
+      "reasoningTokens": 0,
+      "contextTokens": 5662,
+      "steps": [
+        {
+          "inputTokens": 5456,
+          "outputTokens": 22,
+          "totalTokens": 5478,
+          "cacheReadTokens": 0,
+          "cacheReported": true,
+          "reasoningTokens": 0,
+          "toolsCalled": [
+            "stage_directory"
+          ],
+          "request": {
+            "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "13d773c20b41cdb3462926cf911b6c0a39844e3f0a7b4d4c99a97949d2c4c896",
+              "d22e8bfd279ab1f9d3da93e8b52bf7e4ac0856f9c6dbcb3dcd6ecfd6e5add138"
+            ]
+          }
+        },
+        {
+          "inputTokens": 5579,
+          "outputTokens": 83,
+          "totalTokens": 5662,
+          "cacheReadTokens": 5248,
+          "cacheReported": true,
+          "reasoningTokens": 0,
+          "toolsCalled": [],
+          "request": {
+            "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+            "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+            "inputShas": [
+              "13d773c20b41cdb3462926cf911b6c0a39844e3f0a7b4d4c99a97949d2c4c896",
+              "d22e8bfd279ab1f9d3da93e8b52bf7e4ac0856f9c6dbcb3dcd6ecfd6e5add138",
+              "5d17e7aa427337f0c80f98ca3120aff8dcc089cb8c5fce927b7a2caaa6ceab0c",
+              "027130cde7866ebcffafdde1aa25a6a041476479c4a5f1c72116997f77a9ac85"
+            ]
+          }
+        }
+      ]
+    },
+    "finishedAt": 1796578176991,
+    "error": "STAGE_DELIVERY_MISSING"
+  },
+  "histories": [
+    {
+      "id": "4a384616-93ea-4af8-a231-3136ac8de621",
+      "usage": {
+        "inputTokens": 11035,
+        "outputTokens": 100,
+        "totalTokens": 11135,
+        "cacheReadTokens": 5376,
+        "reasoningTokens": 0,
+        "contextTokens": 5657,
+        "steps": [
+          {
+            "inputTokens": 5456,
+            "outputTokens": 22,
+            "totalTokens": 5478,
+            "cacheReadTokens": 0,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [
+              "stage_directory"
+            ],
+            "request": {
+              "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "13d773c20b41cdb3462926cf911b6c0a39844e3f0a7b4d4c99a97949d2c4c896",
+                "74adc4324731f95f9ec2908612e01b786da4930a2ad92db4d234c5f0cfbc94e3"
+              ]
+            }
+          },
+          {
+            "inputTokens": 5579,
+            "outputTokens": 78,
+            "totalTokens": 5657,
+            "cacheReadTokens": 5376,
+            "cacheReported": true,
+            "reasoningTokens": 0,
+            "toolsCalled": [],
+            "request": {
+              "toolsSha": "1f3117668ab482cf2be2cd14aeb9b54af66707ea5a9f2eb27b9e6c2a15bef671",
+              "instructionsSha": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "settingsSha": "f3cd2df3ccaeb3f0ba094ea8fe7fddf576c17fd18694da1fc15e05f1feeb0b8c",
+              "inputShas": [
+                "13d773c20b41cdb3462926cf911b6c0a39844e3f0a7b4d4c99a97949d2c4c896",
+                "74adc4324731f95f9ec2908612e01b786da4930a2ad92db4d234c5f0cfbc94e3",
+                "51714570d97e586c4cb185cb6ac8aa7795fab8dc147d11a65d8a509ca30a2728",
+                "94590643510c68ddd92ccb1d09f493826280d4687c99624364c7d26ff8b65560"
+              ]
+            }
+          }
+        ]
+      },
+      "stageBudget": {
+        "maxSteps": 24,
+        "started": 2,
+        "completed": 2,
+        "batches": 0,
+        "knownInputTokens": 11035,
+        "knownOutputTokens": 100,
+        "unknownUsageSteps": 0
+      },
+      "error": "STAGE_DELIVERY_MISSING",
+      "startedAt": 1796578166575,
+      "finishedAt": 1796578171207,
+      "diagnostics": {
+        "text": "T0 目录核对完成：作品含作者章「玻璃房」（C1），绑定范围为全章 UTF-16 边界 0–245，目录分为 C1.P1–C1.P4 四段。目标范围是完整章 C1；后续待执行 T1-1、T2 与 T4。",
+        "tools": [
+          {
+            "id": "call_2bc15158276c4893b6f78b500be98dbc",
+            "role": "tool",
+            "toolName": "stage_directory",
+            "text": "调用 stage_directory",
+            "toolInput": {
+              "chapterKey": "C1"
+            },
+            "status": "done",
+            "toolOutput": {
+              "key": "C1",
+              "kind": "author",
+              "title": "玻璃房",
+              "start": 0,
+              "end": 245,
+              "segments": [
+                {
+                  "key": "C1.P1",
+                  "start": 0,
+                  "end": 8
+                },
+                {
+                  "key": "C1.P2",
+                  "start": 8,
+                  "end": 112
+                },
+                {
+                  "key": "C1.P3",
+                  "start": 112,
+                  "end": 161
+                },
+                {
+                  "key": "C1.P4",
+                  "start": 161,
+                  "end": 245
+                }
+              ]
+            }
+          }
+        ],
+        "finishReason": "stop",
+        "terminalError": {
+          "category": "Error"
+        }
+      }
+    }
+  ],
+  "elapsedMs": 12038
+}

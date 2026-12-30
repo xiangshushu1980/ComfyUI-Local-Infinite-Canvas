@@ -1,0 +1,13 @@
+{
+  "available_vram_bytes": 8460444588,
+  "comfyui_version": "0.44.0",
+  "input_source": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-011-living-props/qwen_source.png",
+  "lease_id": "e23e4dfc-d6c1-44c9-92b8-60a3125ae5f1",
+  "mode": "mono",
+  "model": "depth_anything_3_base.safetensors",
+  "queue_pending": 0,
+  "queue_running": 0,
+  "resolution": 504,
+  "scope": "single_image_not_metric_not_multiview",
+  "source_sha": "1ac48c010c6924cc863b2ec87d97235767dac6d138c8b70d840e6c17fa0ff045"
+}

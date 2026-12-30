@@ -1,0 +1,65 @@
+{
+  "head": "f72238f2d9e24e2611982c13971f38e02eefcc68",
+  "testOnly": true,
+  "cases": {
+    "inserted": "中文前缀 @S@1 ",
+    "atomicBackspace": true,
+    "selectionNative": true,
+    "layout": {
+      "mismatches": [],
+      "spans": [
+        {
+          "text": "@S@1",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "fontWeight": "400"
+        },
+        {
+          "text": "@S@1",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "fontWeight": "400"
+        },
+        {
+          "text": "@S@1",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "fontWeight": "400"
+        },
+        {
+          "text": "@S@1",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "fontWeight": "400"
+        },
+        {
+          "text": "@S@1",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "fontWeight": "400"
+        },
+        {
+          "text": "@S@1",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "fontWeight": "400"
+        }
+      ],
+      "clientWidth": 389,
+      "overlayWidth": 389,
+      "clientHeight": 76,
+      "overlayHeight": 76,
+      "scrollTop": 36,
+      "overlayScrollTop": 36,
+      "maxDelta": 0.03125,
+      "charCount": 149
+    }
+  },
+  "pageErrors": [],
+  "before": {
+    "sourceSha": "17d3cf19182393a1a827b6120c8264a49f4919912c44ee3cac56f62a9344a465",
+    "knowledge": "N@6",
+    "knowledgeSha": "620b40ea9a5ad9e89a4b3c12056a7897a7b99a266dfe84c408e0347bffef4686"
+  },
+  "model": "gpt-6-luna"
+}

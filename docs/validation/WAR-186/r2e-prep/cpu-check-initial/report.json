@@ -1,0 +1,16 @@
+{
+  "source_sha256": "c99e3261ca60e449c25ab25fcadf7ef59336422f0cd0e20f4c30b3cc189d0f61",
+  "camera": {
+    "yaw": 65,
+    "pitch": -25,
+    "hfov": 112,
+    "width": 1200,
+    "height": 960
+  },
+  "no_op_exact": true,
+  "outside_mask_exact": true,
+  "mask_fraction": 0.13539648056030273,
+  "changed_fraction": 0.003437519073486328,
+  "synthetic_only": true,
+  "method": "delta feathered blend; resampling may affect texture inside support; no 3D guarantee"
+}

@@ -1,0 +1,36 @@
+# WAR-164 · N2b-2 整数执行底座与统一命令权威
+日期：2026-11-28；Eric；结论：N2b-2 PASS（独立 receipt-only 本地执行底座），不是专业执行/完整 runtime ready。依据 [N2b-1 执行身份契约](../../planning/WAR-164/N2b-1-execution-identity-contract-20261128.md)、N2a、N1。用户授权 CMD/P/T/A、FrozenRequest v2、发送/回执/恢复及基础依赖的实施与定向回归。
+
+## 实施基线与范围
+工作树 /home/sean/projects/canvas-lab-worktrees/war-164-p05-20261128，HEAD 1af62f7281e4db99d7d4e225de80d911a5289067，N0+N1b+N1c+N2a 冻结增量，N2a source patch bbc607f0d8a45d49ee602bde1f9b193830bd41fc205b17b868dd62924e5b7aa5，执行前 reverse check 与 N2a 源码清单验证通过。N2b-1 无代码改动。
+实际修改3文件：integer-schema.ts、integer-store.ts、canvas-agent/package.json；新增3文件：integer-execution-schema.ts、integer-execution-store.ts、integer-execution-store.test.ts（均在 infinite-canvas/canvas-agent/src/director-domain，package.json 除外）。原旧 DomainStore/TaskStore/RevisionStore/runtime 不变，后续整体替换，不保留永久双系统。
+- Integer schema user_version=13（application_id 仍 0x434c4432）：N2a 14核心表 + commands、command_receipts + 8执行表 =24表。V12 仅前阶段新实验格式，当前不迁移，旧格式只读拒绝；每个 case 新建 fixture。正式新 environment 未初始化。
+- commands 用 workspace allocator CMD，story/operation/binding_json 不可变；command_receipts 统一 digest/result_json，不可变；edit_reservations 通过 typed operation FK 绑定 commands，submissions 保留 typed version detail FK 到 receipt，不再独立保存 digest。现有 edit、start-process、pause、cancel、retry 共5类，跨操作/归属/冲突 payload 拒绝；同 CMD 重放结果，不再分配 P/T，不执行重复副作用。Take/revision/授权相关命令在 N2b-3 接入，不宣称全部命令已接线。
+- processes P、tasks T、attempts A 独立正整数，复合 story/owner FK、typed target/current parent/input version FK、局部 task_key/attempt ordinal、active unique；tasks.gate_scene 固定 scene FK。task_inputs PK 含 kind，E1/SC1 可同时输入；task_deps 同故事 T，既有流程前向依赖禁止，已完成外部流程依赖固定 T/A/sha。无独立 request_id 字段、无 UUID 映射。配置单次 process 最多1023个 task，依据 N1 allocator 单批1024个 ID（含P），是本轮实现默认值。
+- IntegerExecutionStore 继承同一个 IntegerDirectorStore/DB，不是第二数据库；仅 trusted distinct user/reviewer/resource capability。复用原纯 task-decisions，启动流程事务内验证/分配 P/T，claim 分配 A 并冻结 request_json/request_sha；format=director-request/2，整数 story/canvas/process/task/attempt、typed target/inputs、CAS parent/blob、policy/parameters/resultKind/dependencyMode/gateSceneId、dependency result A+bytes+sha。统一 manifest builder，固定输入 kind/id 与 dependency_id 顺序，manifestSha 不含 attemptId，requestSha 含 A，均 exact UTF-8 JSON SHA。冻结字段/终端 first receipt/历史表 SQL immutable；不同 A hash 不同。Gate 及 real executionMode/permit 等专业 manifest extension 在 N2b-3 补齐，当前 gate/gpu/artifact/unconfigured executor/unknown dependency 一律拒绝 claim。仅 frame/cpu-frame、compiler/cpu-compiler 的 local receipt-only fixture 可 claim，不实际运行模型或生产 adapter。
+- beginSend 事务重查 scope、identity/request SHA、CAS/current、依赖、授权与同 story executor slot，验证重建 manifest 后 claimed→intent，仅一次返回 request；二进程竞争唯一。recover 仅在旧写者已停后使用，intent/running→unknown、未发送且可证 stale/dispute claim 退休，保留未证 unknown 占用；不得自动重发。用户 pause/cancel/retry 用 CMD，claimed cancel 无 send；sent 仅 request cancel，等待真实回执；explicit trusted notAccepted 且无 external ID、latest exact A、无 dispute、input/parent/authorization 满足才允许 retry→waiting→new A。当前只本地基础策略，无 GPU 预算/lease。
+- receipt 事务记录 exact outcome/evidence/content SHA/named external IDs；成功字节入原 blob store，typed applicability 检查、receipt/result/task state/reconciliation note 同事务；失败留下可接受的 orphan blob，不是正式成果。同 receipt duplicate；冲突保留 first receipt，双方 disputed、后续阻断；已绑定 external ID 不可缺失/变化，notAccepted 后绑定冲突。late stale success 保留历史结果，applicable=0，不覆盖当前版本。namespace codexThreadTurn/gatewayTaskId/comfyPromptId/localEvidence，opaque 外部值原样；唯一性仅本 story DB；无真实外部发送。当前 disputed 不清除；需要人工解争议/复杂动态 revision/permit settlement 时由 N2b-3 实现，不弱化为任意 reset。
+- 依赖 provenance 基础递归验证 frozen SHA/owner/result bytes、latest exact A、task/attempt 状态、late disputed ancestor、CAS parent 和输入当前性、循环。segment/take 版本 provenance 暂拒绝，Plan candidate/Shot introducing publication 等专业来源、保留旧版本的 proof、revision task replacement、GPU retry/late released dispute、动态 invalidation 及真实 artifact version publication 尚未实现，N2b-3 必须接入。当前保守 strict current，不能拿它作为最终专业编译 retained-input 行为。
+- 所有写事务继承 allocator recovery fence，已预留 CMD 和 receipt 也受阻；N1c offline 前提与可信 high-water 保留。跨 Story registry/资源/外部命名空间、真实 sidecar/worker/adapter、legacy runtime 切换由 N2c；未创建新生产端口服务。
+
+## 实际验证
+Node v24.18.0/SQLite 3.53.1/TS5.9.3（前置已实测），隔离 N2b-2/test-home,test-tmp，每 case 独立 fixture，真实 Python WAR-35 frozen adapter 用于 N2a/同号 E/SC 测试。首轮新执行14+N2a11=25/25，17.492s shell。补充3项测试并给 external namespace 加 SQL CHECK 后正式回归：
+| 范围 | 结果 |
+|---|---|
+| 新整数执行底座 | 17/17 |
+| N2a 整数 core | 11/11 |
+| N1 类型/allocator/并发恢复 | 29/29 |
+| 原 store/Gate/TaskStore | 36/36 |
+| 合计 | 93/93，0fail/skip |
+| TS 测试文件 noEmit strict | PASS，1.625s |
+| Agent npm run build | PASS，4.053s |
+| 测试 shell | 15.565s，runtime15439.895472ms |
+组合实际 exit0，21.28s。命令：canvas-agent/node_modules/.bin/tsc --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --skipLibCheck src/director-domain/integer-execution-store.test.ts src/director-domain/integer-store.test.ts；npm run build；node_modules/.bin/tsx --test src/director-domain/integer-execution-store.test.ts src/director-domain/integer-store.test.ts src/identity/identity.test.ts src/identity/allocator.test.ts src/identity/allocator-concurrency.test.ts src/director-domain/store.test.ts src/director-domain/gate-store.test.ts src/director-domain/task-store.test.ts。
+17项新测试：统一CMD跨操作/重放不耗ID；request v2 与两SHA；错kind/V/story/forward dependency rollback；传递争议阻断；fixed A/SHA；stale before/after send；unknown占用/明确未接受重试/迟到矛盾；外部双向冲突；cancel/pause/fence；专业/GPU/unknown fail closed；receipt transaction fault rollback/reconciliation replay；真实两个 OS 进程 claim/send 唯一；实际子进程 intent 持久后 SIGKILL、reopen/recover不重发；新 core 双进程 publication CAS 一胜一 stale；真实 story SQLite COMMIT 前/后 SIGKILL（测试子进程拦截实际 COMMIT，非 allocator commit），前者 pointer/receipt不变、后者同 CMD 重放不重复发布；真实 E1/SC1 同号输入独立冻结；缺绑定外部身份/SQL不可变/损坏结果阻断。N1 8进程320事务1600 ID零重复继续通过。没有调用真实执行器或外部提交；未运行完整旧 authorization/revision/artifact 测试、真实 Web/MCP/Native/Codex/Blender，后续接线验收。
+
+## 冻结、保护与未证
+证据根 /home/sean/.local/share/canvas-lab-validation/WAR-164/N2b-2/：
+- N2b-2-source.patch 相对 N2a SHA256 be4736a1af496c25881e35238e7d94ecb97032ba3320ec3b4aaa2ebd04f6b28b，reverse check PASS；source-manifest.json b51c6de5d574a935872cfd3fff4c27336a21ebaa49b1b8fe074acf744f45189e（6文件）。before/ 为原3文件，SHA与N2a一致。累计4054路径除3处预期修改一致，新增3文件。HEAD→N0→N1b→N1c→N2a→N2b-2 依序 apply --check/apply 可复现。
+- core-first.log bd9280e3add1527a6d5460de0d7b23cc542b3f407b0b2ae24702627f92d64df6；regression.log c620a1f1f9c603d2674c71fb68fd600390897a6908f3090664bbbaf7e0cbaab0；typecheck.log ee70e1e48e781599c8676b6cc1b5cffa52f993b7736232630b4da0352cad7231；agent-build.log d6c0ee3c6f8cecdfb6fafa2b2d10ef53902fb13bff62977a66fdfa5ee3aa295e。
+- 原 I4c 源码4045/4045一致；N0 保护清单275/275一致，protection-recheck.json 74009cd4f08ab0276570db443b38816c45d12d03cb25c7c901b24a0a6bd52cb6；不含活跃浏览器 profile/volatile lock/shm。正式 environment 仍空。3000/17373/8190、3317/17467监听，新3324/17474未启动。无 GPU/H3/Codex、Git commit/merge/deploy、异机备份。
+本轮选择 V13 fresh-only、统一 receipt + typed edit detail、独立 subclass、1023 tasks、保守 fixture allowlist、固定 dependency fields 等工程细化；不代表用户逐项新批准。新真实 adapter 仍不能调用，跨 story 资源/外部 identity 唯一性、namespace、完整专业 manifest、可保留 immutable input、执行 provenance/动态修订与实际 Take 授权仍未证。基础测试仅证明本阶段边界。N2b-3 规模较大，建议拆 N2b-3a 修订失效/typed artifact/version/candidate provenance，N2b-3b workflow/manifest/batch/lease/permit/receipt授权及 late dispute，N2b-3c Take/Blocking/evidence 与联合回归；接续时先核本报告及N2b-1契约。不得提前启用真实执行、跳过预算/Gate或自动生成。N2c 再完成正式 runtime/registry/恢复与旧代码移除。

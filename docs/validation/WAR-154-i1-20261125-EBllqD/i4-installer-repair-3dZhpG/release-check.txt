@@ -1,0 +1,9 @@
+pdocs.py: OK
+bin/pdocs: OK
+bin/rg: OK
+bin/node: OK
+bin/lychee: OK
+dependencies/lock.json: OK
+qmd/runtime/package-lock.json: OK
+qmd/runtime/node_modules/.bin/qmd: OK
+qmd/tobilu-qmd-2.9.0.tgz: OK

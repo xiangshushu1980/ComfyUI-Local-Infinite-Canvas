@@ -1,0 +1,90 @@
+{
+  "status": "white_model_generated-provisional-NOT_approved",
+  "sceneName": "WAR42_R2_Shot02_03_Provisional",
+  "sceneSpecSha256": "c0aed2f645a6817074099f13cedcead9a56391ede93824d8f4b9c63c69395ca4",
+  "blenderVersion": [
+    5,
+    2,
+    3
+  ],
+  "sceneFile": "war42-r2-shot02-03-provisional.blend",
+  "sceneFileBytes": 140279,
+  "sceneObjectCount": 47,
+  "studyOnly": true,
+  "formalApproval": false,
+  "sourceSha": "58c5895d5d041703fca10f56ffcb96792796953803d32c66edcb7f94b7c7318f",
+  "pilotRevision": "6cbcaf51a55e4bb0a097147eb34dd3cb",
+  "metrics": [
+    {
+      "shot": "Shot02",
+      "frame": 18,
+      "camera": "camera:Shot02",
+      "blockedRays": 8,
+      "rays": 12,
+      "hits": [
+        "prop:shiftedStack"
+      ],
+      "keyProjectedWidthPx": 24.5
+    },
+    {
+      "shot": "Shot02",
+      "frame": 35,
+      "camera": "camera:Shot02",
+      "blockedRays": 8,
+      "rays": 12,
+      "hits": [
+        "prop:shiftedStack"
+      ],
+      "keyProjectedWidthPx": 24.5
+    },
+    {
+      "shot": "Shot03",
+      "frame": 41,
+      "camera": "camera:Shot03",
+      "blockedRays": 6,
+      "rays": 12,
+      "hits": [
+        "prop:shiftedStack"
+      ],
+      "keyProjectedWidthPx": 19.9
+    },
+    {
+      "shot": "Shot03",
+      "frame": 61,
+      "camera": "camera:Shot03",
+      "blockedRays": 6,
+      "rays": 12,
+      "hits": [
+        "prop:shiftedStack"
+      ],
+      "keyProjectedWidthPx": 19.9
+    }
+  ],
+  "renders": [
+    {
+      "shot": "Shot02",
+      "frame": 18,
+      "path": "shot02-key-visible.png",
+      "bytes": 380144
+    },
+    {
+      "shot": "Shot02",
+      "frame": 35,
+      "path": "shot02-blue-folder-covers.png",
+      "bytes": 378614
+    },
+    {
+      "shot": "Shot03",
+      "frame": 41,
+      "path": "shot03-entry-continuous.png",
+      "bytes": 361041
+    },
+    {
+      "shot": "Shot03",
+      "frame": 61,
+      "path": "shot03-folder-lift-reveals.png",
+      "bytes": 361655
+    }
+  ],
+  "technicalDisclaimer": "ray sampling and 2D proxy preview are not audience recognition, POV validity or contact naturalness evidence"
+}

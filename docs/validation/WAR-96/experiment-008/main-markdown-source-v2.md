@@ -1,0 +1,19 @@
+# 008 · WAR-96｜会议室端到端实验
+
+## 0. 冻结场景、CPU 参考（非生成图）
+- 中央桌 / 东墙单门 / 四椅朝桌 / 唯一红杯与笔 / 无人物
+- 假设房间 5.5 × 4.2 × 2.8 m；北↑、东→；米数为候选非测量真值
+- Qwen A/B 固定同一 prompt + seed 96111908；1024×576 / 8 steps
+- B 真正使用两张 CPU 参考：主透视 ffb61cf8392b… / 俯视 0c456cc43bbf…
+- CPU 参考构造 2026-11-19T08:08:16.310552+00:00 → 2026-11-19T08:08:16.377907+00:00；67ms；PASS
+- 主 Markdown 类型与更新 API 已证实；浏览器像素及完整内容保真 UNKNOWN
+
+## Qwen A+B 原始完全相同提示词
+```text
+ONE single realistic cinematic interior photograph, empty contemporary SMALL MEETING ROOM, NO PEOPLE. Camera at southwest corner eye height 1.6 m looking northeast, showing NORTH/back wall and EAST/right wall in a believable 16:9 wide-angle human-eye view. The room has ONE centrally positioned rectangular long conference table with realistic wood and metal materials, approximately 2.35 m long, 1 m wide, normal 0.76 m height. Exactly FOUR independent modern meeting chairs: one WEST/left of table, one EAST/right, one NORTH/far side, one SOUTH/near side; EVERY chair is turned INWARD and faces the TABLE, with the chair BACKREST on the OUTER/FAR SIDE away from the table. An OPEN single doorway is on the EAST/right wall, NOT on the back/north wall, and the walkable floor to it is clear. On the tabletop put EXACTLY ONE visibly RED CERAMIC COFFEE MUG near the right half, and EXACTLY ONE thin PEN near the left half, both separate, clearly recognizable and correctly scaled; NO additional cups or pens. Warm natural daylight, harmonious realistic furniture proportions, contemporary tasteful office decor with uncluttered walls, precise perspective, clear floor and readable table/chair silhouettes, realistic photography rather than CGI. Honor spatial relationships and furniture facing directions above. No second table, no duplicate door, no reversed chairs, no people, no text, labels, CAD drawing, wireframe, floorplan inset, collage, fish-eye, extra mug or pen.
+```
+
+## 1. Qwen A/B：待执行
+## 2. DA3：待执行
+## 3. Blender 共享多视 + 修订：待执行
+## 4. 人工审核：未批准

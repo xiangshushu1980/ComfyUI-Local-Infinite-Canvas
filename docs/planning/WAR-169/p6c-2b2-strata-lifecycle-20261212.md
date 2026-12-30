@@ -1,0 +1,11 @@
+# WAR-169 · C2b-B2 · Strata 生命周期候选实施（2026-12-12）
+状态：B2 限定 PASS（共享协议与注入IO生命周期、受控验收）。实际HTTP/硬件证明适配器和默认关闭的宿主接线尚未实施/验收；不得启用真实Strata、切换PI或宣称C2整体通过。下一B3图形双向准入及真实IO契约核对（仍受控测试），B4综合回归、C2c独审。
+## 代码
+C2独立工作树 /home/sean/projects/canvas-lab-worktrees/war-169-p6-c2-20261212，从bf62057新增提交 a8721edb09a4eec171215fe752fe48e515410474，3文件，557新增/5删除；main 0d7064a不变，两树clean。仅本地候选提交，单次禁用commit hooks避免未知副作用。
+- strata-lease-protocol.ts：在共同flock内记录每caller持久化acquire intent后仅发送一次POST（由注入IO提供）。响应丢失只以完全匹配的owner/caller/PID/boot/startTime、唯一有效Hive独占租约对账；未知/错身份保留意图，不自动重发，迟到确认可显式恢复。取消在POST后仍记录已获租约。check校验私有held记录、Hook指针与实时Hive；release-intent已持久证明终态且旧ID不再存在时仅对账旧记录，不要求新所有者卸载。
+- strata-lifecycle.ts：从历史WAR-179选择性移植one-run租约、常驻复用、续租、显式release、异常恢复和关闭，使用B1统一协议；角色限script/entity；caller身份显式提供；owner使用随机UUID并保留strata-caller dcr-caller前缀，避免将任务ID当身份；模型身份显式注入，不固定当前模型配置。真实Linux /proc bootId/PID startTime探测函数，区分死亡/身份复用与未知IO。获取租约后重读health、加载/执行/卸载前检查有效所有权；未知已加载模型不自动卸载。续租异常取消当前工作、拒绝新工作；清理失败保留证据、有效自有租约仍尝试续租，过期不冒充持有者。业务成功/失败不被后续资源清理故障覆盖，单独faulted状态；close报告未确认清理；显式release可按leaseId防过期操作，busy拒绝。reconcileIdle仅供现有caller轮询，未增加闲置计时器、Controller或改600s策略。恢复只针对自身caller、已证死亡的完整身份、私有记录及终态；外部同前缀、活跃owner、旧v1-only记录、残留模型等不误回收。无自动启动恢复或真实默认IO。
+- strata-lifecycle.test.ts：22项新增生命周期测试，与B1的13项合计35/35。覆盖实际/proc进程身份、单次获取与失联/迟到、获取后状态变化、外部租约/预加载保护、resident/busy/idle对账、续租失败/TTL、释放失败重试与新owner保护、取消/关闭、终态不明、死owner恢复、原Hook兼容。初轮31项通过，补四项后35/35通过，0 fail/skip/cancel。全部Hive/模型/显存副作用均fake IO，Hook使用临时回环fixture，未运行真实模型/GPU。TypeScript最终与main诊断逐字节一致，两者exit2（原三项），未引入新增诊断；未重跑原104项及全仓测试，留B4。
+## 实际接线限制（必须保留）
+该阶段仅候选协议和生命周期，不提供默认真实HTTP、GPU进程归属判断或真实宿主调用。注入assertBackendIdle明确要求无推理、排队、加载/卸载中或未确认的后端动作；当前真实/status字段仅观察busy=false/queued=0/phase=answering，不能以此证明不确定控制请求已终止。B3/B4应核对当前Strata API/Hive、服务PID/cgroup、GPU身份、真实IO适配器及异常控制终态；证据不足必须保留停靠，不能用名字匹配或超时当已卸载。对不确定acquire且没有匹配记录，意图持久阻塞重复发送，尚无独立人工清除工具，安全优先；需在受控后续审核完善明确可证明未接受的对账流程。死owner恢复不能触碰外部PI租约。双方writer必须共同升级，旧PI未迁移时真实Canvas Strata继续禁用；实际外部pin/Hook部署、模型/资源策略、GPU实测和正式切换另行批准。
+## 现场
+Web19456/SIWC427/Strata33427 active/NRestarts0，health正常；gpu:0仍归strata-caller；原PI bundle和Hook指纹未变。不修改实际租约、外部配置、生产数据、服务或GPU。证据 evidence/p6c-2b2-20261212/。下一B3：ComfyUI/Tela双向准入、三态健康/受控GPU进程身份、持租约后紧邻副作用复核、释放与新计算分离；核对真实IO适配器最小充分契约，保留正式Tela异步协议与WAR187修复，C3内存门禁另批。

@@ -1,0 +1,60 @@
+{
+  "started_local": "2026-11-25T17:45:36+08:00",
+  "duration_ms_both_pages": 1239.1,
+  "command": "LYCHEE_BIN=/tmp/war152-r1a-fx1VAC/lychee python3 pdocs.py --root /home/sean/projects/canvas-lab --scope docs/agent audit --links --limit 10; repeat with --offset 10",
+  "working_directory": "/home/sean/projects/project-docs-cli-worktrees/war-154-i2",
+  "base_commit": "6dd1170085788a122e9fd84e40a57577d022f00f",
+  "pdocs_sha256": "5a046eff999b144fc888911f6bb81362118472d6d1706f128394eb49996f5704",
+  "tests_sha256": "8edb1ab03178702a36bf34398701acedade3bfe1f9f25f520bb5b64dd0ec01f7",
+  "lychee_version": "lychee 0.24.2",
+  "lychee_sha256": "5c44b077feb43359fb7ad0fd60452e33e1ed8a7bfdbfe6fdad029a020252943b",
+  "exit_codes": [
+    2,
+    2
+  ],
+  "status": "INCOMPLETE",
+  "checked_files": 77,
+  "broken_count": 16,
+  "skipped_external_count": 117,
+  "broken_occurrences_by_target": {
+    "machine-roles.md": 8,
+    "canvas-agent-remote-control-20261112.md": 8
+  },
+  "broken_source_roots": [
+    "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+    "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+    "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+    "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+    "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+    "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+    "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+    "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler"
+  ],
+  "tree_errors": [
+    {
+      "root": "/tmp/war35-rc4-cleanpush-8Akk3K",
+      "error": "registered tree is prunable"
+    }
+  ],
+  "scope_gaps": [],
+  "scan_errors": [],
+  "checker_errors": [],
+  "main_tree_known_targets": {
+    "docs/agent/machine-roles.md": {
+      "exists": true,
+      "git_status": "untracked",
+      "sha256": "c7b55755233ccf664b01719259a91826e31c759749c1a9e2d603f7cf720ec143"
+    },
+    "docs/agent/canvas-agent-remote-control-20261112.md": {
+      "exists": true,
+      "git_status": "untracked",
+      "sha256": "11ed83cc156cdf45c46ff9d30dab6de2423089263aad98a3a2b8a38267bb8216"
+    }
+  },
+  "limitations": [
+    "Selected docs/agent scope only; not whole-repository link coverage.",
+    "One prunable registered tree made the audit incomplete.",
+    "External URLs are not fetched; excluded URLs are reported as skipped.",
+    "This is a read-only audit; no source files were changed."
+  ]
+}

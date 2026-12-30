@@ -1,0 +1,218 @@
+[
+  {
+    "name": "q1-exact",
+    "args": [
+      "--scope",
+      "docs/validation/WAR-98",
+      "search",
+      "--mode",
+      "exact",
+      "--query",
+      "CAS",
+      "--limit",
+      "5"
+    ],
+    "ms": 154.5,
+    "bytes": 6385,
+    "exit": 0,
+    "status": "FOUND"
+  },
+  {
+    "name": "q1-lexical",
+    "args": [
+      "--scope",
+      "docs/validation/WAR-98",
+      "search",
+      "--mode",
+      "lexical",
+      "--query",
+      "CAS",
+      "--limit",
+      "5"
+    ],
+    "ms": 184.3,
+    "bytes": 125,
+    "exit": 0,
+    "status": "INCOMPLETE"
+  },
+  {
+    "name": "q2-exact",
+    "args": [
+      "--scope",
+      "docs/validation/WAR-126",
+      "search",
+      "--mode",
+      "exact",
+      "--query",
+      "工具整合",
+      "--limit",
+      "5"
+    ],
+    "ms": 124.6,
+    "bytes": 2194,
+    "exit": 0,
+    "status": "FOUND"
+  },
+  {
+    "name": "q2-lexical",
+    "args": [
+      "--scope",
+      "docs/validation/WAR-126",
+      "search",
+      "--mode",
+      "lexical",
+      "--query",
+      "工具整合",
+      "--limit",
+      "5"
+    ],
+    "ms": 192.4,
+    "bytes": 126,
+    "exit": 0,
+    "status": "INCOMPLETE"
+  },
+  {
+    "name": "q3-locate",
+    "args": [
+      "locate",
+      "--path",
+      "docs/knowledge-governance.md"
+    ],
+    "ms": 103.7,
+    "bytes": 6929,
+    "exit": 0,
+    "status": "AMBIGUOUS"
+  },
+  {
+    "name": "q1-read",
+    "args": [
+      "read",
+      "--tree",
+      "/home/sean/projects/canvas-lab",
+      "--path",
+      "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+      "--lines",
+      "7:32"
+    ],
+    "ms": 90.6,
+    "bytes": 3463,
+    "exit": 0,
+    "status": "FOUND"
+  },
+  {
+    "name": "q1-boundary",
+    "args": [
+      "read",
+      "--tree",
+      "/home/sean/projects/canvas-lab",
+      "--path",
+      "docs/validation/WAR-98/stage-b-minimal-revision-guard-20261120.md",
+      "--lines",
+      "76:78"
+    ],
+    "ms": 84.3,
+    "bytes": 1247,
+    "exit": 0,
+    "status": "FOUND"
+  },
+  {
+    "name": "q2-read",
+    "args": [
+      "read",
+      "--tree",
+      "/home/sean/projects/canvas-lab",
+      "--path",
+      "docs/validation/WAR-126/WAR-151-integration-transfer-20261124.md",
+      "--lines",
+      "1:6"
+    ],
+    "ms": 75.9,
+    "bytes": 137,
+    "exit": 2,
+    "status": "NOT_FOUND"
+  },
+  {
+    "name": "q2-boundary",
+    "args": [
+      "read",
+      "--tree",
+      "/home/sean/projects/canvas-lab",
+      "--path",
+      "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+      "--lines",
+      "26:33"
+    ],
+    "ms": 79.5,
+    "bytes": 154,
+    "exit": 2,
+    "status": "NOT_FOUND"
+  },
+  {
+    "name": "q3-main",
+    "args": [
+      "read",
+      "--tree",
+      "/home/sean/projects/canvas-lab",
+      "--path",
+      "docs/knowledge-governance.md",
+      "--lines",
+      "3:3"
+    ],
+    "ms": 102.6,
+    "bytes": 869,
+    "exit": 0,
+    "status": "FOUND"
+  },
+  {
+    "name": "q3-isolated",
+    "args": [
+      "read",
+      "--tree",
+      "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+      "--path",
+      "docs/knowledge-governance.md",
+      "--lines",
+      "3:3"
+    ],
+    "ms": 97.3,
+    "bytes": 775,
+    "exit": 0,
+    "status": "FOUND"
+  },
+  {
+    "name": "q2-source-0",
+    "args": [
+      "read",
+      "--tree",
+      "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+      "--path",
+      "docs/validation/WAR-126/WAR-151-integration-transfer-20261124.md",
+      "--sha256",
+      "863c7edae46118edc7c6dfcf21ef14810f49eaaac3b6c60a2e53d5f04c467fc3",
+      "--lines",
+      "1:6"
+    ],
+    "ms": 93.4,
+    "bytes": 1754,
+    "exit": 0,
+    "status": "FOUND"
+  },
+  {
+    "name": "q2-source-1",
+    "args": [
+      "read",
+      "--tree",
+      "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+      "--path",
+      "docs/validation/WAR-126/R3c8-research-closure-and-integration-handoff-20261124.md",
+      "--sha256",
+      "aa0c7c3dfd3b624c026abae2203cd1aff15005c1ef77bb6a933312553bfb782a",
+      "--lines",
+      "26:33"
+    ],
+    "ms": 85.1,
+    "bytes": 3030,
+    "exit": 0,
+    "status": "FOUND"
+  }
+]

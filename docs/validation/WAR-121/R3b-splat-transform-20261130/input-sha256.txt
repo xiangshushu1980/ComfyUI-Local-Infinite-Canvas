@@ -1,0 +1,1 @@
+397256399e87946e5d438406f80c94b2b72ad2910e1a6e345380f2a8a5d502ba  /mnt/i/BlenderAssets/Incoming/WAR116-camera-p0-20261122/p10-gaussian-collision-20261123/Studio11_500k_sample_world_gaussian.ply

@@ -1,0 +1,196 @@
+{
+  "additional_furnishings": {
+    "cabinet": "observed, optional non-script environment geometry",
+    "chair": "observed, optional non-script environment geometry",
+    "shelf": "observed, optional non-script environment geometry"
+  },
+  "axes": {
+    "cardinal_basis": "unknown_from_reference",
+    "do_not_bind_screen_right_to_east": true,
+    "unit": "m"
+  },
+  "do_not_compile_until": [
+    "east-door world-wall relation reconciled",
+    "K identity/placement fixed",
+    "metric assumption/version approval"
+  ],
+  "frozen_constraints": {
+    "blue_folder": "flat blue rectangular tabletop object; folder type medium confidence",
+    "east_door": "one visible door, but blind observer classifies it on SAME wall as table",
+    "key_K": "not reliably distinguishable; absent from blind object inventory",
+    "north_table": "table visibly near a back wall; north identity not recoverable from pixels",
+    "paper_stack": "white documents visibly supported on table",
+    "room": "visible enclosure; cardinal axes and true extents unknown"
+  },
+  "image_relations_only": [
+    {
+      "a": "door",
+      "b": "table",
+      "evidence": "门出现在桌子的画面右侧。",
+      "relation": "right_of"
+    },
+    {
+      "a": "table",
+      "b": "chair",
+      "evidence": "椅子位于桌子前方，部分伸入桌下。",
+      "relation": "in_front_of"
+    },
+    {
+      "a": "chair",
+      "b": "door",
+      "evidence": "椅子位于门的画面左侧。",
+      "relation": "left_of"
+    },
+    {
+      "a": "documents",
+      "b": "table",
+      "evidence": "白色纸张放在桌面上。",
+      "relation": "on"
+    },
+    {
+      "a": "blue_folder",
+      "b": "table",
+      "evidence": "蓝色扁平物品放在桌面上。",
+      "relation": "on"
+    },
+    {
+      "a": "cabinet",
+      "b": "table",
+      "evidence": "柜体出现在桌子的画面左侧。",
+      "relation": "left_of"
+    },
+    {
+      "a": "cabinet",
+      "b": "shelf",
+      "evidence": "柜体和搁板都位于画面左侧且彼此接近。",
+      "relation": "near"
+    },
+    {
+      "a": "table",
+      "b": "unknown",
+      "evidence": "桌子靠近后方墙面，但画面不能确认是否实际接触墙面。",
+      "relation": "against_wall"
+    }
+  ],
+  "kind": "war96_image_guided_scene_proposal",
+  "layout_compilation_status": "BLOCKED_RECONCILIATION_REQUIRED",
+  "notes": [
+    "This is a single-image semantic proposal, not a reconstructed 3D scene.",
+    "Text prompt and story were not given to the blind vision executor.",
+    "Do not infer hidden geometry or absolute azimuth from screen positions."
+  ],
+  "observed_objects": [
+    {
+      "category": "door",
+      "confidence": "high",
+      "estimated_size_m": [
+        0.85,
+        0.05,
+        2.05
+      ],
+      "id": "door",
+      "likely_support": "unknown",
+      "screen_region": "right",
+      "size_is_provisional": true,
+      "visible": "yes"
+    },
+    {
+      "category": "table",
+      "confidence": "high",
+      "estimated_size_m": [
+        1.8,
+        0.65,
+        0.75
+      ],
+      "id": "table",
+      "likely_support": "floor",
+      "screen_region": "center-left",
+      "size_is_provisional": true,
+      "visible": "yes"
+    },
+    {
+      "category": "chair",
+      "confidence": "high",
+      "estimated_size_m": [
+        0.5,
+        0.5,
+        0.85
+      ],
+      "id": "chair",
+      "likely_support": "floor",
+      "screen_region": "lower-center",
+      "size_is_provisional": true,
+      "visible": "yes"
+    },
+    {
+      "category": "cabinet",
+      "confidence": "high",
+      "estimated_size_m": null,
+      "id": "cabinet",
+      "likely_support": "floor",
+      "screen_region": "lower-left",
+      "size_is_provisional": false,
+      "visible": "yes"
+    },
+    {
+      "category": "shelf",
+      "confidence": "high",
+      "estimated_size_m": null,
+      "id": "shelf",
+      "likely_support": "unknown",
+      "screen_region": "left",
+      "size_is_provisional": false,
+      "visible": "yes"
+    },
+    {
+      "category": "documents",
+      "confidence": "high",
+      "estimated_size_m": null,
+      "id": "documents",
+      "likely_support": "table",
+      "screen_region": "center",
+      "size_is_provisional": false,
+      "visible": "yes"
+    },
+    {
+      "category": "folder",
+      "confidence": "medium",
+      "estimated_size_m": null,
+      "id": "blue_folder",
+      "likely_support": "table",
+      "screen_region": "center",
+      "size_is_provisional": false,
+      "visible": "yes"
+    }
+  ],
+  "revision": "A1-image-concept-observation-only",
+  "room": {
+    "dimensions_m": null,
+    "layout_source": "unresolved_camera_geometry",
+    "walls": "single room, full topology not observable"
+  },
+  "scene_id": "D-missed-key-A1",
+  "schema_version": 1,
+  "source": {
+    "baseline_b_path": "docs/validation/WAR-96/run1/proposal.json",
+    "baseline_b_sha256": "c9fc07d58676b21cde3910dcb2bc510cbd607ff8a51de64ac5333587b5e8853f",
+    "generator": "local Qwen Image 2.1 Turbo INT8 via qwen-image-v1/general",
+    "height_px": 576,
+    "observations_path": "image-guided-a1/vision-only-observations.json",
+    "observations_sha256": "ad2a11835d42f7b3231e8032485e87a56ef7c14c637b6507e1ed0de22d1810eb",
+    "reference_image_path": "image-guided-a1/execution_01/output-00.png",
+    "reference_image_sha256": "ee02e80157f45940b6825a2c1ce89b3a13981095bc13ac9a47cf943e888846ca",
+    "request_path": "image-guided-a1/reference-request.json",
+    "request_sha256": "67eff4ddf54dc18f179afa6bf51fab0a634503fa1c7f440f549337f3a9eb47aa",
+    "script_space_constraints_path": "docs/validation/WAR-65/d-assisted-v1-input.md",
+    "script_space_constraints_sha256": "d0d8968488d23e627bf020776786e64e1ac2efef94eadc974ed3704e3e7f6c49",
+    "seed": 96111802,
+    "width_px": 1024
+  },
+  "status": "COMPOSITION_ONLY_NOT_APPROVED_FOR_BLENDER",
+  "unresolved_required_entities": [
+    "key_K",
+    "east_door_wall_binding",
+    "north_table_wall_binding"
+  ]
+}

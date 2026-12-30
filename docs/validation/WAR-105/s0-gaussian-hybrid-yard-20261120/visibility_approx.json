@@ -1,0 +1,23 @@
+{
+  "method": "Solo color saturated silhouette vs GS+Actor minus GS baseline; threshold mean RGB diff >20; approximate not depth GT",
+  "results": {
+    "front": {
+      "actor_solo_pixels": 26175,
+      "changed_pixels_inside_actor_silhouette": 26160,
+      "visible_ratio_proxy": 0.999,
+      "max_pixel_diff": 153.3333282470703
+    },
+    "middle": {
+      "actor_solo_pixels": 29098,
+      "changed_pixels_inside_actor_silhouette": 26234,
+      "visible_ratio_proxy": 0.902,
+      "max_pixel_diff": 165.0
+    },
+    "back": {
+      "actor_solo_pixels": 13831,
+      "changed_pixels_inside_actor_silhouette": 9665,
+      "visible_ratio_proxy": 0.699,
+      "max_pixel_diff": 146.6666717529297
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "promptId": "e694c9ea-858a-4688-be54-dbccaf5c0025",
+  "status": "SUBMITTED",
+  "clientId": "a90d6b79-025b-4994-a526-7d0591e73212",
+  "response": {
+    "prompt_id": "e694c9ea-858a-4688-be54-dbccaf5c0025",
+    "number": 0,
+    "node_errors": {}
+  },
+  "time": 1795248636.5762913,
+  "workflowSHA256": "485088cd1b791b18a559c570c35c9ce291e081056a5743d875e071259b41249d"
+}

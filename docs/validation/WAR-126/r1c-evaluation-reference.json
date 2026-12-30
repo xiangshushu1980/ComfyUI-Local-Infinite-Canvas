@@ -1,0 +1,117 @@
+{
+  "source": "P4/R2 evaluation-only. Must never be loaded by auto-clustering.",
+  "labels": {
+    "f0001-chair-00": {
+      "referenceGroup": "P4_Chair_Cluster_01",
+      "referenceClassification": "WAR-121 P4 candidates (no independent GT)"
+    },
+    "f0001-chair-01": {
+      "referenceGroup": "P4_Chair_Cluster_04",
+      "referenceClassification": "WAR-121 P4 candidates (no independent GT)"
+    },
+    "f0001-chair-02": {
+      "referenceGroup": "P4_Chair_Cluster_02",
+      "referenceClassification": "WAR-121 P4 candidates (no independent GT)"
+    },
+    "f0001-couch-00": {
+      "referenceGroup": "P4_Couch_Cluster_03",
+      "referenceClassification": "WAR-121 P4 candidates (no independent GT)"
+    },
+    "f0001-dining-table-00": {
+      "referenceGroup": "table",
+      "referenceClassification": "WAR-121 R2 table candidate"
+    },
+    "f0024-chair-00": {
+      "referenceGroup": "P4_Chair_Cluster_01",
+      "referenceClassification": "WAR-121 P4 candidates (no independent GT)"
+    },
+    "f0024-chair-01": {
+      "referenceGroup": "P4_Chair_Cluster_04",
+      "referenceClassification": "WAR-121 P4 candidates (no independent GT)"
+    },
+    "f0024-chair-02": {
+      "referenceGroup": "P4_Chair_Cluster_02",
+      "referenceClassification": "WAR-121 P4 candidates (no independent GT)"
+    },
+    "f0024-couch-00": {
+      "referenceGroup": "P4_Couch_Cluster_03",
+      "referenceClassification": "WAR-121 P4 candidates (no independent GT)"
+    },
+    "f0024-dining-table-00": {
+      "referenceGroup": "table",
+      "referenceClassification": "WAR-121 R2 table candidate"
+    },
+    "f0048-chair-00": {
+      "referenceGroup": "P4_Chair_Cluster_01",
+      "referenceClassification": "WAR-121 P4 candidates (no independent GT)"
+    },
+    "f0048-chair-01": {
+      "referenceGroup": "P4_Chair_Cluster_04",
+      "referenceClassification": "WAR-121 P4 candidates (no independent GT)"
+    },
+    "f0048-chair-02": {
+      "referenceGroup": "P4_Chair_Cluster_02",
+      "referenceClassification": "WAR-121 P4 candidates (no independent GT)"
+    },
+    "f0048-couch-00": {
+      "referenceGroup": "P4_Couch_Cluster_03",
+      "referenceClassification": "WAR-121 P4 candidates (no independent GT)"
+    },
+    "f0048-dining-table-00": {
+      "referenceGroup": "table",
+      "referenceClassification": "WAR-121 R2 table candidate"
+    },
+    "f0071-chair-00": {
+      "referenceGroup": "P4_Chair_Cluster_01",
+      "referenceClassification": "WAR-121 P4 candidates (no independent GT)"
+    },
+    "f0071-chair-01": {
+      "referenceGroup": "P4_Chair_Cluster_04",
+      "referenceClassification": "WAR-121 P4 candidates (no independent GT)"
+    },
+    "f0071-chair-02": {
+      "referenceGroup": "P4_Chair_Cluster_02",
+      "referenceClassification": "WAR-121 P4 candidates (no independent GT)"
+    },
+    "f0071-couch-00": {
+      "referenceGroup": "P4_Couch_Cluster_03",
+      "referenceClassification": "WAR-121 P4 candidates (no independent GT)"
+    },
+    "f0071-dining-table-00": {
+      "referenceGroup": "table",
+      "referenceClassification": "WAR-121 R2 table candidate"
+    },
+    "f0094-chair-00": {
+      "referenceGroup": "P4_Chair_Cluster_01",
+      "referenceClassification": "WAR-121 P4 candidates (no independent GT)"
+    },
+    "f0094-chair-01": {
+      "referenceGroup": "P4_Chair_Cluster_02",
+      "referenceClassification": "WAR-121 P4 candidates (no independent GT)"
+    },
+    "f0094-dining-table-00": {
+      "referenceGroup": "table",
+      "referenceClassification": "WAR-121 R2 table candidate"
+    },
+    "f0118-chair-00": {
+      "referenceGroup": "P4_Chair_Cluster_01",
+      "referenceClassification": "WAR-121 P4 candidates (no independent GT)"
+    },
+    "f0118-dining-table-00": {
+      "referenceGroup": "table",
+      "referenceClassification": "WAR-121 R2 table candidate"
+    },
+    "f0141-chair-00": {
+      "referenceGroup": "P4_Chair_Cluster_01",
+      "referenceClassification": "WAR-121 P4 candidates (no independent GT)"
+    },
+    "f0141-chair-01": {
+      "referenceGroup": "P4_Chair_Cluster_02",
+      "referenceClassification": "WAR-121 P4 candidates (no independent GT)"
+    },
+    "f0141-dining-table-00": {
+      "referenceGroup": "table",
+      "referenceClassification": "WAR-121 R2 table candidate"
+    }
+  }
+}

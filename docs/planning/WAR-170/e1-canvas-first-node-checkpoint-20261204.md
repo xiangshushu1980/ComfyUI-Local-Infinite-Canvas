@@ -1,0 +1,8 @@
+# WAR-169 / WAR-170 · Gateway 退役和 E1 画布内入口
+日期 2026-12-04。用户确认退役 Gateway，E1-Q1=C（复用 Markdown，业务身份扩展）、Q2=C（沿用 P3 自主渐进发布），不重复冻结 QA、不新增非必要侧栏。
+## Gateway
+旧服务 inactive/static，兼容插件 false，target 不依赖旧服务；运行退役完成。原生本地工作流使用原生 Server executor，仍引用历史目录中的必要 runtime/registry/Hive 代码，未删除、卸载或重启。当前 local-workflows.json 配置实例 PID436，实际 ComfyUI MainPID396；前次执行准入 false，存在实例身份/回执失效的具体证据。非新的 Gateway 依赖。当前准入恢复未证，需按现有 Hive 规则对实际实例做必要核验/合法回执恢复；不绕过验证，不重复 GPU。旧三服务启动约定已加新版优先说明（docs/agent/canvas-agent-remote-control.md）。
+## E1 实施
+主线 war-159-i4e-v1-20261204，HEAD 21af5cb6352da1d64414fac21953afe0bd795327（父 fb91b43）。通过已有 Plugin SDK canvas.nodeContext/nodeToolbar 菜单扩展：文本/Markdown 右键显式设为剧本，原节点原位转 multi-format-renderer:document，metadata role source；普通 Markdown 不显示 Process，投影节点排除。剧本节点工具条 Process 打开轻量对话框，读取已配置模型/状态，正常 Owner 入口导入不可变 S@1、提交 Coordinator script Process，禁止待决任务重复启动，候选仍未批准。沿用现有投影、手动呈现与打开对话框期间有限状态查询；未实现真正分段候选的渐进发布，关闭对话框时不强制后台投影。原侧栏保留临时调试，未新增业务侧栏。Owner 令牌只在对话框内输入，不保存，不另设凭据。
+插件 typecheck/build PASS，现有投影回归 1/1 PASS。实际浏览器 http://canvas.localhost/canvas/war170-e1-last-letter：右键设为剧本、原始内容/位置不变、刷新重开、点击 Process、模型选项 Terra/Luna、Owner 未输入时开始分析禁用 PASS。插件已通过正式包接口安装，generation ce5c3301a488247199a515febd204492。Web health ok/clients1；未重启服务。实际源节点已转 Markdown；SQLite 只读核验 S/N/process/task/attempt 均0；未提交真实 Coordinator/LLM，真实结果、布局/收合及 @ 证据仍待验收，不宣称 E1 PASS。模型运行前正常 Owner 授权是实际阻塞，不能用历史冻结答案或模拟产物替代。
+证据 evidence/e1-canvas-first-20261204/，SHA256SUMS SHA256 4e627e8a781bee8b577daf423fec0d5910b7b940435828d0f908aa9d4d1d3b22。实际截图 script-node.png / script-process.png，browser-result.json。继续使用现有画布，用户本地授权后提交真实分析，核验结果，不进入 E2/E3。无需重新设计或重复已完成底层测试。

@@ -1,0 +1,70 @@
+{
+  "experimentNo": 12,
+  "scene": "dining",
+  "sourceImagePath": "qwen_source.png",
+  "sourceSha256": "88ebcc6388fd08253058fb8f31d772df36a14914857b39addc4fe55b11f6fb28",
+  "sourceKindForDirect": "O_IMAGE_PIXELS",
+  "observedObjects": [
+    {
+      "id": "dining_table",
+      "visibleState": "visible",
+      "description": "central near-square rectangular table"
+    },
+    {
+      "id": "chair_front_left",
+      "visibleState": "visible",
+      "description": "front left chair back outward"
+    },
+    {
+      "id": "chair_back_left",
+      "visibleState": "visible",
+      "description": "far left chair facing table"
+    },
+    {
+      "id": "chair_front_right",
+      "visibleState": "visible",
+      "description": "front right chair back outward"
+    },
+    {
+      "id": "chair_back_right",
+      "visibleState": "not_visibly_confirmed",
+      "description": "fourth chair requested by Prompt, not independently visible"
+    },
+    {
+      "id": "door",
+      "visibleState": "visible_open",
+      "description": "recessed doorway behind table"
+    },
+    {
+      "id": "napkin",
+      "visibleState": "visible",
+      "description": "red folded cloth on left table region"
+    },
+    {
+      "id": "plate",
+      "visibleState": "visible",
+      "description": "one white plate central"
+    },
+    {
+      "id": "glass",
+      "visibleState": "visible",
+      "description": "one transparent tall glass behind/right of plate"
+    },
+    {
+      "id": "fork",
+      "visibleState": "visible",
+      "description": "one metal fork to left of plate"
+    }
+  ],
+  "promptMismatch": [
+    "exactly four chairs not independently supported by pixels: three visible; one possibly off-frame/occluded"
+  ],
+  "unknowns": [
+    "fourth chair physical existence",
+    "door true clear width",
+    "absolute table length"
+  ],
+  "provenanceRule": "Prompt and C are requirements, not direct image evidence",
+  "status": "PARTIAL_IMAGE_PASS_WITH_GAPS",
+  "recordedAtUtc": "2026-11-19T13:52:55.366855+00:00"
+}

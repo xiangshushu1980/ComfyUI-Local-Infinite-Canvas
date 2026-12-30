@@ -1,0 +1,39 @@
+{
+  "event": "BEFORE_SUBMIT",
+  "at": 1795258040.7007067,
+  "variant": "C4",
+  "workflowSHA256": "ecccfee850cb6e2bc56a0c09c67da089e744c7db64dcf855ea04e9c40a43e4e2",
+  "inputs": [
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture1_woman_lead.png",
+      "sha256": "0db06fb77dee17283b43addd4b1a22da179560be096d1711e2970995d3ad5957",
+      "role": "identity-and-clothes-only"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture2_man_follow.png",
+      "sha256": "d9ea2cfa7691f3c0352555e5635c8963e49031271a7bfa6787a4efb0d151d6e8",
+      "role": "identity-and-clothes-only"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture3_courtyard_cleanplate.png",
+      "sha256": "71c80efaf9737115dfea9af6572d2b1b78c0d5ac7ce717b8867ddbe6fca195c6",
+      "role": "environment-and-style"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_C4_video1_scaled_person_proxy_141f_24fps.mp4",
+      "sha256": "d23c2477d4c26be49c5548c5e76cf4101372435e2968dfd01db81d5f0f25ff32",
+      "role": "full-height-pawn-scale-position-route-facing-weak-camera"
+    }
+  ],
+  "seed": 34001,
+  "steps": 8,
+  "frames": 141,
+  "resolution": [
+    1024,
+    576
+  ],
+  "leaseId": "ff4d1bd3-9368-4f7f-9585-8563acbf70ba",
+  "owner": "canvas-lab-chatgpt-dcr-WAR-105-S6-C4",
+  "requestDigest": "f272b6e362e6147dfff9d766cd530da8d041903f4961ff9805caac21358a6eb9",
+  "retryPolicy": "EXACTLY_ONE_POST; uncertain outcome must query queue/history before any retry"
+}

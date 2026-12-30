@@ -1,0 +1,136 @@
+{
+  "base": {
+    "totals": {
+      "tests": 426,
+      "pass": 409,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 17
+    },
+    "groups": {
+      "server-base": {
+        "tests": 51,
+        "pass": 51,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "h3-base": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "director-base": {
+        "tests": 142,
+        "pass": 142,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "server-resource": {
+        "tests": 115,
+        "pass": 115,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "gateway-final": {
+        "tests": 79,
+        "pass": 79,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "pi": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "native-extra": {
+        "tests": 33,
+        "pass": 16,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 17
+      },
+      "progress-extra": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "candidate": {
+    "totals": {
+      "tests": 488,
+      "pass": 471,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 17
+    },
+    "groups": {
+      "server-base": {
+        "tests": 51,
+        "pass": 51,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "h3-base": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "director-base": {
+        "tests": 142,
+        "pass": 142,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "server-resource": {
+        "tests": 166,
+        "pass": 166,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "gateway-final": {
+        "tests": 88,
+        "pass": 88,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "pi": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "native-extra": {
+        "tests": 35,
+        "pass": 18,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 17
+      },
+      "progress-extra": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "case": "B1-011",
+  "condition": "image1+text only/no mask",
+  "source": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-011-living-props/qwen_source.png",
+  "source_sha256": "1ac48c010c6924cc863b2ec87d97235767dac6d138c8b70d840e6c17fa0ff045",
+  "baseline_workflow": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-011-living-props/run_P_96111941/workflow.json",
+  "model": {
+    "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+    "weight_dtype": "default"
+  },
+  "seed": 10201101,
+  "prompt": "Edit <image1> only: In this existing photorealistic living-room scene, place the same television remote control so that it is partly UNDER the magazine on the coffee table. The magazine visibly overlaps and occludes the middle portion of the remote, with just one end of the remote protruding from beneath the magazine. Keep exactly one remote and one magazine. Preserve the exact furniture layout, architecture, camera viewpoint, photorealistic style, lighting, other tabletop items and all non-target regions. Do not add text, arrows, overlays or new objects.",
+  "started_utc": "2026-11-20T08:27:32Z",
+  "uploaded_input": {
+    "name": "war102_b1_011_source.png",
+    "subfolder": "",
+    "type": "input",
+    "asset": {
+      "id": "91015691-3e53-419b-ae6b-f73a11643dd6",
+      "name": "war102_b1_011_source.png",
+      "asset_hash": "blake3:eeeef2e577f0966748fdef8b45e93faabcb89c57911af84b310f0c8135061957",
+      "size": 872389,
+      "mime_type": "image/png",
+      "tags": [
+        "input",
+        "uploaded"
+      ],
+      "preview_url": "/api/view?type=input&filename=war102_b1_011_source.png"
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-11-30T15:27:47.913Z",
+  "serviceId": "blender",
+  "profileId": null,
+  "requirements": {
+    "resources": [
+      "gpu:0"
+    ]
+  },
+  "runtime": {
+    "status": "unsupported",
+    "source": "configuration",
+    "capturedAt": "2026-11-30T15:27:47.822Z",
+    "value": null,
+    "error": "Session-scoped MCP pool in projects/3d; no shared HTTP health, queue or Hive0 lifecycle. Select and validate the actual instance in its owning runner."
+  },
+  "health": {
+    "status": "unsupported",
+    "source": "configuration",
+    "capturedAt": "2026-11-30T15:27:47.827Z",
+    "value": null,
+    "error": "No health probe configured"
+  },
+  "workload": {
+    "status": "unsupported",
+    "source": "configuration",
+    "capturedAt": "2026-11-30T15:27:47.827Z",
+    "value": null,
+    "error": "No workload probe configured"
+  },
+  "hardware": {
+    "status": "known",
+    "source": "http://127.0.0.1:3190/api/resources",
+    "capturedAt": "2026-11-30T15:27:47.90101824Z",
+    "value": {
+      "cpu:Eric": {
+        "discovered": true,
+        "host": "Eric",
+        "id": "cpu:Eric",
+        "kind": "cpu",
+        "metrics": {
+          "cores": 32,
+          "load1": 0,
+          "loadPct": 0
+        },
+        "name": "wsl CPU",
+        "updatedAt": "2026-11-30T15:27:47.838374513Z"
+      },
+      "gpu:0": {
+        "discovered": true,
+        "host": "Eric",
+        "id": "gpu:0",
+        "kind": "gpu",
+        "metrics": {
+          "memoryTotalMb": 24564,
+          "memoryUsedMb": 4042,
+          "temperatureC": 37.2,
+          "utilizationPct": 2
+        },
+        "name": "NVIDIA GeForce RTX 4090",
+        "updatedAt": "2026-11-30T15:27:47.901013511Z"
+      },
+      "memory:Eric": {
+        "discovered": true,
+        "host": "Eric",
+        "id": "memory:Eric",
+        "kind": "memory",
+        "metrics": {
+          "freeMb": 52557,
+          "totalMb": 54220,
+          "usagePct": 3.1,
+          "usedMb": 1663
+        },
+        "name": "wsl 内存",
+        "updatedAt": "2026-11-30T15:27:47.838378169Z"
+      },
+      "service:comfyui": {
+        "host": "Eric",
+        "id": "service:comfyui",
+        "kind": "service",
+        "metrics": {},
+        "name": "ComfyUI shared instance",
+        "updatedAt": "2026-10-19T13:40:23.387Z"
+      },
+      "service:film-piweb": {
+        "host": "Eric",
+        "id": "service:film-piweb",
+        "kind": "service",
+        "metrics": {},
+        "name": "Sean Film PiWeb",
+        "updatedAt": "2026-10-05T08:38:34.162Z"
+      },
+      "service:sean-film-editor": {
+        "host": "Eric",
+        "id": "service:sean-film-editor",
+        "kind": "service",
+        "metrics": {},
+        "name": "[Sean] 短片编辑器",
+        "updatedAt": "2026-10-03T23:01:07.531Z"
+      },
+      "service:sean-reference-workspace": {
+        "host": "Eric",
+        "id": "service:sean-reference-workspace",
+        "kind": "service",
+        "metadata": {
+          "entry": "reference-workspace/server/index.mjs",
+          "owner": "Sean",
+          "port": 4188,
+          "project": "comfy-ops",
+          "url": "http://127.0.0.1:4188"
+        },
+        "metrics": {},
+        "name": "[Sean] Reference 工作台",
+        "updatedAt": "2026-10-02T15:48:13.583Z"
+      },
+      "service:strata-swift-iq3-xxs": {
+        "host": "Eric",
+        "id": "service:strata-swift-iq3-xxs",
+        "kind": "service",
+        "metadata": {
+          "gpu": "gpu:0",
+          "owner": "Sean",
+          "port": 8080,
+          "project": "lmstudio",
+          "unit": "strata-swift-iq3-xxs.service",
+          "url": "http://127.0.0.1:8080/v1/models"
+        },
+        "metrics": {},
+        "name": "Strata Swift 1.5 IQ3_XXS",
+        "updatedAt": "2026-10-11T14:55:18.700Z"
+      }
+    },
+    "error": null
+  },
+  "leases": {
+    "status": "known",
+    "source": "http://127.0.0.1:3190/api/resources/occupancy",
+    "capturedAt": "2026-11-30T15:27:47.913Z",
+    "value": {},
+    "error": null
+  },
+  "identity": null,
+  "execution": {
+    "status": "blocked",
+    "capturedAt": "2026-11-30T15:27:47.913Z",
+    "source": "readiness-policy-v1",
+    "error": null,
+    "reasons": [
+      "SERVICE_RUNTIME_UNSUPPORTED",
+      "API_NOT_HEALTHY",
+      "WORKLOAD_UNKNOWN"
+    ],
+    "reservation": "snapshot-only"
+  }
+}

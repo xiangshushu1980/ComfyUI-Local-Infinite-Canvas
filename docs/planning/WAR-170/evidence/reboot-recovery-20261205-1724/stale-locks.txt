@@ -1,0 +1,2 @@
+/home/sean/projects/canvas-lab-worktrees/war-169-v1-isolation-20261202/human-acceptance-20261202/story/director-loop.lock 2026-12-05 17:13:10.375918750 +0800 0
+/home/sean/projects/canvas-lab-worktrees/war-169-v1-isolation-20261202/human-acceptance-20261202/stories/war170-e1-story/director-loop.lock 2026-12-05 17:13:10.619918749 +0800 0

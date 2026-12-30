@@ -1,0 +1,4 @@
+model=gpt-6.3-astra
+effort=high
+sandbox=read-only
+timeout=240s

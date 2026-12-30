@@ -1,0 +1,4 @@
+inventory.json: OK
+protection.json: OK
+research-artifacts.json: OK
+release-manifest-verify.txt: OK

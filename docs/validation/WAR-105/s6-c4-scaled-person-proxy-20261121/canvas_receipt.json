@@ -1,0 +1,14 @@
+{
+  "status": "PASS_READBACK",
+  "projectId": "0IUCMQLGZknVwSKr2durI",
+  "nodesBefore": 0,
+  "nodesAfter": 6,
+  "ids": [
+    "war105-s6-c4-20261121-intro",
+    "war105-s6-c4-20261121-blender",
+    "war105-s6-c4-20261121-h3",
+    "war105-s6-c4-20261121-blenderstrip",
+    "war105-s6-c4-20261121-h3strip",
+    "war105-s6-c4-20261121-review"
+  ]
+}

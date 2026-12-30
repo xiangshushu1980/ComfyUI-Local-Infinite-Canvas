@@ -1,0 +1,23 @@
+subject_definitions:
+<Subject 1> is the woman from <Picture 1>, with short curly dark hair and a green cardigan. The shorter FRONT grey human proxy in <Video 1> represents this woman.
+<Subject 2> is the man from <Picture 2>, with short dark hair and a navy jacket. The taller BACK grey human proxy in <Video 1> represents this man.
+<Video 1> shows two moving grey human proxies on a plain white floor with two stationary reference objects: one red column and one yellow column.
+
+summary:
+[reference generation] One continuous naturalistic shot of two adults walking on the plain white floor. The woman leads, with the man following. Their relative positions and movement are based on the two proxies in Video 1.
+
+retention_analysis:
+<Subject 1>: Use the woman's appearance and clothing from Picture 1 and the front grey proxy's position, facing direction, walking path, and apparent size relative to the red and yellow columns from Video 1.
+<Subject 2>: Use the man's appearance and clothing from Picture 2 and the rear grey proxy's position, facing direction, walking path, and apparent size relative to the red and yellow columns from Video 1.
+<Video 1> environment: A plain white floor with a stationary red column and yellow column as spatial reference landmarks.
+<Video 1> cinematography: Use the camera shot in Video 1 as a weak reference.
+<Video 1> movement: Use each corresponding proxy's displacement and facing direction. Generate relaxed, natural human walking.
+
+detailed_description:
+[Shot 1] A continuous view of the two people walking on the white floor among the two stationary red and yellow reference columns. The woman follows the front proxy's movement track and direction; the man follows the rear proxy's track and direction, maintaining their relative positions to both reference columns over time. Both walk with natural steps. Use the camera shot in Video 1 as a weak reference.
+
+overall_soundscape:
+Gentle footsteps.
+
+non_diegetic_music:
+N/A

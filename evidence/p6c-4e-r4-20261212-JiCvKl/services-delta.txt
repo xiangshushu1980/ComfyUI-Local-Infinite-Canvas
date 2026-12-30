@@ -1,0 +1,15 @@
+--- /home/sean/projects/canvas-lab/evidence/p6c-4e-r4-20261212-JiCvKl/services-before.txt	2026-12-12 23:07:01.815647749 +0800
++++ /home/sean/projects/canvas-lab/evidence/p6c-4e-r4-20261212-JiCvKl/services-after.txt	2026-12-12 23:17:56.111587998 +0800
+@@ -13,10 +13,10 @@
+ Id=strata-qwen4-512k.service
+ ActiveState=active
+ 
+-MainPID=290552
++MainPID=0
+ NRestarts=0
+ Id=strata-caller.service
+-ActiveState=active
++ActiveState=inactive
+ 
+ MainPID=0
+ NRestarts=0

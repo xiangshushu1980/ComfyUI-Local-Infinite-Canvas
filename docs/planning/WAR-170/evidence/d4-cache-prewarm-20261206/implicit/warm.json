@@ -1,0 +1,32 @@
+[
+  {
+    "group": "W_WARM_702",
+    "mode": "ws",
+    "status": 200,
+    "terminal": true,
+    "error": false,
+    "input": 6752,
+    "cached": 0,
+    "write": 0,
+    "elapsedMs": 2878,
+    "prefixShas": [
+      "093a9160991584599abd785737a37f860a1927b65469a899c937c8d8ddf8fe9e",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+    ]
+  },
+  {
+    "group": "H_WARM_703",
+    "mode": "http",
+    "status": 200,
+    "terminal": true,
+    "error": false,
+    "input": 6752,
+    "cached": 0,
+    "write": 0,
+    "elapsedMs": 3001,
+    "prefixShas": [
+      "013456a97a3a179f3315ffb7034c007ca758a7d4c57336f5fff0239b3b314a5b",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2"
+    ]
+  }
+]

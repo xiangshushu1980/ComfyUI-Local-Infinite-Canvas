@@ -1,0 +1,181 @@
+{
+  "status": "FOUND",
+  "generation": 1,
+  "scope": [
+    "docs"
+  ],
+  "limit": 5,
+  "page": 0,
+  "offset": 0,
+  "total": 63,
+  "candidate_limit": 100,
+  "candidate_results_truncated": false,
+  "has_more": true,
+  "next_offset": 3,
+  "source_offset": 0,
+  "results": [
+    {
+      "doc_id": "21b1d7690a9951e0",
+      "sha256": "21b1d7690a9951e0388882066c445e13b716087f6fa3ad24ed4f963c14a14539",
+      "sources": [
+        {
+          "source_id": "aaefbc8f6af7a7dff6f53102",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/canvas-main-source-v1.md",
+          "line": 12,
+          "line_approximate": true
+        },
+        {
+          "source_id": "89de4e36fc4c048bae3618c9",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/canvas-main-source-v1.md",
+          "line": 12,
+          "line_approximate": true
+        },
+        {
+          "source_id": "0d447ae574ac1d9748404bdc",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/canvas-main-source-v1.md",
+          "line": 12,
+          "line_approximate": true
+        },
+        {
+          "source_id": "20144c91fcbf4715bb299330",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/canvas-main-source-v1.md",
+          "line": 12,
+          "line_approximate": true
+        },
+        {
+          "source_id": "40c46194243e98c00940d648",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/canvas-main-source-v1.md",
+          "line": 12,
+          "line_approximate": true
+        },
+        {
+          "source_id": "2917d7d7ef6902a2e3fd4432",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/canvas-main-source-v1.md",
+          "line": 12,
+          "line_approximate": true
+        },
+        {
+          "source_id": "495ddb83c76c24e89d657a4d",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/canvas-main-source-v1.md",
+          "line": 12,
+          "line_approximate": true
+        },
+        {
+          "source_id": "c291f773fdf14ec4f2a5168b",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-empty-frame-fix-20261123",
+          "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/canvas-main-source-v1.md",
+          "line": 12,
+          "line_approximate": true
+        },
+        {
+          "source_id": "66da07b2d46972208f4611b2",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-38-h3-compiler",
+          "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/canvas-main-source-v1.md",
+          "line": 12,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 9,
+      "line": 12,
+      "line_approximate": true,
+      "snippet": "1: @@ -11,4 @@ (10 before, 10 after)\n2: - 人物从东门到餐桌路径：75 个离散位置，碰撞 0。\n3: - 摄影机碰撞球路径：68 个离散位置，碰撞 0。\n4: - 5 个 35 mm 候选机位，餐巾顶部每机位 9/9 射线样本可见。\n5: - Blender 内实测：2026-11-20T06:47:16.833449+00:00 → 2026-11-20T06:47:18.194156+00:00，1361 ms（不含 MCP/ChatGPT 调度）。",
+      "score": 0.86,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "e3628612f7ac9c37",
+      "sha256": "e3628612f7ac9c370208f04a4f362733250e2300bf8b146bb76cd443a92a35e7",
+      "sources": [
+        {
+          "source_id": "60e3829e030f6cb64efcc7a3",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-121/P3-studio11-navigation-follow-20261123.md",
+          "line": 25,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 1,
+      "line": 25,
+      "line_approximate": true,
+      "snippet": "1: @@ -24,4 @@ (23 before, 41 after)\n2: \n3: 1. **P3-v0｜只用区域代理规划**。Gaussian 500k 地面点支撑、AutoTable+门洞四个 R2 代理和额外的局部墙/地面 Box。二维 A* 0.1m 网格，身体半径0.28m，连续路径0.035m抽样。代理路径没有碰撞，但对照旧粗 Mesh，人物约 **122/169 帧**、摄影机 **19/169 帧**存在距离低于各自半径的告警。原始中间输入/输出保存：`p3_cpu_routes_v2.json`、`WAR121_P3_Studio11_ActorCameraNav_Pro",
+      "score": 0.86,
+      "ambiguous_path_version": false,
+      "sources_omitted": 0,
+      "source_next_offset": null
+    },
+    {
+      "doc_id": "f0aa1eb7142686eb",
+      "sha256": "f0aa1eb7142686eb8a6b7f8ab9bbb49f43e36d7623308c0bee63f42d8734714f",
+      "sources": [
+        {
+          "source_id": "57a907ca69900a0efbdb6a15",
+          "root": "/home/sean/projects/canvas-lab",
+          "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/README.md",
+          "line": 25,
+          "line_approximate": true
+        },
+        {
+          "source_id": "31c98b5a66813f339a2b2d79",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-126-r2k2-isolated-20261124",
+          "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/README.md",
+          "line": 25,
+          "line_approximate": true
+        },
+        {
+          "source_id": "2df94229ae40d13e4fd689ca",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124",
+          "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/README.md",
+          "line": 25,
+          "line_approximate": true
+        },
+        {
+          "source_id": "d82e959699758bd303a98b51",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-38-42-interface-audit-20261123",
+          "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/README.md",
+          "line": 25,
+          "line_approximate": true
+        },
+        {
+          "source_id": "029fe6a4690f7596fac4e43d",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-astra-audit-20261124",
+          "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/README.md",
+          "line": 25,
+          "line_approximate": true
+        },
+        {
+          "source_id": "8e18fbdd06f7168450f81e5e",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-offline-20261123",
+          "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/README.md",
+          "line": 25,
+          "line_approximate": true
+        },
+        {
+          "source_id": "2b0f4ffc5f82d11aede37306",
+          "root": "/home/sean/projects/canvas-lab-worktrees/war-36-d1-sol-repair-20261124",
+          "path": "docs/validation/WAR-96/experiment-015-mesh-camera-blocking/README.md",
+          "line": 25,
+          "line_approximate": true
+        }
+      ],
+      "source_count": 9,
+      "line": 25,
+      "line_approximate": true,
+      "snippet": "1: @@ -24,4 @@ (23 before, 30 after)\n2: | 人形网格：东门→餐桌 | 路线每 ≤0.05m 一次，共 **75 采样，0 次相交** | MESH_SAMPLE_LIMITED_PASS |\n3: | 摄影机碰撞球：东门→桌侧 | 每 ≤0.05m 一次，共 **68 采样，0 次相交** | MESH_SAMPLE_LIMITED_PASS |\n4: | 5 个 35mm 候选机位 | 每机位对餐巾顶部 3×3 个目标点做实际 Mesh raycast；**5×9/9** 可见，机位碰撞球无交集 | LIMITED_PASS；不是构图专业批准 |\n5:",
+      "score": 0.85,
+      "ambiguous_path_version": false,
+      "sources_omitted": 2,
+      "source_next_offset": 7
+    }
+  ],
+  "output_truncated": true,
+  "returned": 3
+}

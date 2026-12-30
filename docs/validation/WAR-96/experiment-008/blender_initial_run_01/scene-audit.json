@@ -1,0 +1,79 @@
+{
+  "baselineNotice": "Chair direction failure is deliberate generic placeholder baseline, NOT AI image reading error",
+  "blendSha256": "fa1f18d934ec5763e540aae61728b2ca825f74559e517fc3886b94abdbc5bbdc",
+  "da3InSeparateUnregisteredCollection": true,
+  "da3MeshFaces": 221022,
+  "da3MeshVertices": 113223,
+  "defaultChairHeadingDeg": 0,
+  "doorwayOpen": true,
+  "failedFunctionalChairDirections": [
+    "chair_w",
+    "chair_e",
+    "chair_n"
+  ],
+  "grayboxObjects": 37,
+  "limits": [
+    "No metric DA3/Blender registration",
+    "No complete hidden DA3 surfaces",
+    "No Blender physics/mesh collision proof",
+    "No user approval"
+  ],
+  "nonChairWorldMatrixSignature": "d56fb64a6dca5290d221bab0971f1d78a225cccc0cd468a31cd4ca0b95cd7e7e",
+  "oneSharedEditableGrayboxScene": true,
+  "penCount": 1,
+  "proposalSha256": "7b191d6ced98df0b95ffa785d3697e66b9642d9c08a5f01989a1fd4154e90dd9",
+  "redMugCount": 1,
+  "renders": [
+    {
+      "bytes": 474537,
+      "name": "graybox_main",
+      "path": "graybox_main.png",
+      "sha256": "0b0500d594f5160a28f638f22afc0cae3f4b10cb4a4d7d18ad31070d4e7fb8f2"
+    },
+    {
+      "bytes": 445097,
+      "name": "graybox_reverse",
+      "path": "graybox_reverse.png",
+      "sha256": "7c763d6442a218aac15180430b11476f4a6f196b652419bb1a06fb4565011437"
+    },
+    {
+      "bytes": 421167,
+      "name": "graybox_top",
+      "path": "graybox_top.png",
+      "sha256": "0fe419a4955cbb26badff928d625f11ff7b1f677cdd0d32a519dbcbb269b1e84"
+    },
+    {
+      "bytes": 329105,
+      "name": "da3_front",
+      "path": "da3_front.png",
+      "sha256": "9e58d775ebf23023e096e0ee8845b354b07929b2fa64b2c82aa6ed0c163c46fa"
+    },
+    {
+      "bytes": 331345,
+      "name": "da3_reverse",
+      "path": "da3_reverse.png",
+      "sha256": "63c474c5a700681a51d42af44e842859dbf2237db5bf71c004bcdc6088b7ba22"
+    },
+    {
+      "bytes": 399411,
+      "name": "da3_top",
+      "path": "da3_top.png",
+      "sha256": "3be0a7a825470bbadce27c2251e5ecdd6a5a1d9c28d144cb58a9b2616ae67eca"
+    }
+  ],
+  "roomDimensionsAssumedM": [
+    5.5,
+    4.2,
+    2.8
+  ],
+  "sourceGlbSha256": "f816123897de0d481c6fe8e4d323b2d9b7d0c2a654d8f09e2e8e91272404aef7",
+  "status": "INITIAL_EDITABLE_GRAYBOX_AND_DA3_REFERENCE",
+  "targetYawDeg": {
+    "chair_e": 90,
+    "chair_n": 180,
+    "chair_s": 0,
+    "chair_w": -90
+  },
+  "unapproved": true,
+  "visibleOnly": true
+}

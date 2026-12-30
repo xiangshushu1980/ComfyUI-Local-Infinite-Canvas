@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-21T16:46:45.075588+00:00",
+  "leaseAbsentAfterRelease": true,
+  "lease_id": "9d9500a1-7ba8-4988-82cc-77d39dc74b30",
+  "owner": "canvas-lab-chatgpt-dcr-WAR-108-V2-FLOWER-SWAP",
+  "queue": {
+    "pending": 0,
+    "running": 0
+  },
+  "releaseOutput": "租约 9d9500a1-7ba8-4988-82cc-77d39dc74b30 已释放（2026-11-21T16:46:44.999595236Z）\n"
+}

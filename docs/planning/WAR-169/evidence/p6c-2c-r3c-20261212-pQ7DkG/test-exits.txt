@@ -1,0 +1,4 @@
+server=0
+gateway=0
+pi=0
+tsc=2

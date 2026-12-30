@@ -1,0 +1,214 @@
+{
+  "capturedAt": "2026-11-19T08:27:46.097Z",
+  "execution": {
+    "capturedAt": "2026-11-19T08:27:46.097Z",
+    "error": null,
+    "reasons": [],
+    "reservation": "snapshot-only",
+    "source": "readiness-policy-v1",
+    "status": "eligible"
+  },
+  "hardware": {
+    "capturedAt": "2026-11-19T08:27:45.562248478Z",
+    "error": null,
+    "source": "http://127.0.0.1:3190/api/resources",
+    "status": "known",
+    "value": {
+      "cpu:Eric": {
+        "discovered": true,
+        "host": "Eric",
+        "id": "cpu:Eric",
+        "kind": "cpu",
+        "metrics": {
+          "cores": 32,
+          "load1": 0.1,
+          "loadPct": 0
+        },
+        "name": "wsl CPU",
+        "updatedAt": "2026-11-19T08:27:45.500673348Z"
+      },
+      "gpu:0": {
+        "discovered": true,
+        "host": "Eric",
+        "id": "gpu:0",
+        "kind": "gpu",
+        "metrics": {
+          "memoryTotalMb": 24564,
+          "memoryUsedMb": 15304,
+          "temperatureC": 29.5,
+          "utilizationPct": 0
+        },
+        "name": "NVIDIA GeForce RTX 4090",
+        "updatedAt": "2026-11-19T08:27:45.56224439Z"
+      },
+      "memory:Eric": {
+        "discovered": true,
+        "host": "Eric",
+        "id": "memory:Eric",
+        "kind": "memory",
+        "metrics": {
+          "freeMb": 28445,
+          "totalMb": 54220,
+          "usagePct": 47.5,
+          "usedMb": 25774
+        },
+        "name": "wsl 内存",
+        "updatedAt": "2026-11-19T08:27:45.500676564Z"
+      },
+      "service:comfyui": {
+        "host": "Eric",
+        "id": "service:comfyui",
+        "kind": "service",
+        "metrics": {},
+        "name": "ComfyUI shared instance",
+        "updatedAt": "2026-10-19T13:40:23.387Z"
+      },
+      "service:film-piweb": {
+        "host": "Eric",
+        "id": "service:film-piweb",
+        "kind": "service",
+        "metrics": {},
+        "name": "Sean Film PiWeb",
+        "updatedAt": "2026-10-05T08:38:34.162Z"
+      },
+      "service:sean-film-editor": {
+        "host": "Eric",
+        "id": "service:sean-film-editor",
+        "kind": "service",
+        "metrics": {},
+        "name": "[Sean] 短片编辑器",
+        "updatedAt": "2026-10-03T23:01:07.531Z"
+      },
+      "service:sean-reference-workspace": {
+        "host": "Eric",
+        "id": "service:sean-reference-workspace",
+        "kind": "service",
+        "metadata": {
+          "entry": "reference-workspace/server/index.mjs",
+          "owner": "Sean",
+          "port": 4188,
+          "project": "comfy-ops",
+          "url": "http://127.0.0.1:4188"
+        },
+        "metrics": {},
+        "name": "[Sean] Reference 工作台",
+        "updatedAt": "2026-10-02T15:48:13.583Z"
+      },
+      "service:strata-swift-iq3-xxs": {
+        "host": "Eric",
+        "id": "service:strata-swift-iq3-xxs",
+        "kind": "service",
+        "metadata": {
+          "gpu": "gpu:0",
+          "owner": "Sean",
+          "port": 8080,
+          "project": "lmstudio",
+          "unit": "strata-swift-iq3-xxs.service",
+          "url": "http://127.0.0.1:8080/v1/models"
+        },
+        "metrics": {},
+        "name": "Strata Swift 1.5 IQ3_XXS",
+        "updatedAt": "2026-10-11T14:55:18.700Z"
+      }
+    }
+  },
+  "health": {
+    "capturedAt": "2026-11-19T08:27:45.507Z",
+    "error": null,
+    "source": "http://127.0.0.1:8188/system_stats",
+    "status": "healthy",
+    "value": {
+      "devices": [
+        {
+          "index": 0,
+          "name": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync",
+          "torch_vram_free": 15213484,
+          "torch_vram_total": 33554432,
+          "type": "cuda",
+          "vram_free": 8475124652,
+          "vram_total": 25756696576
+        }
+      ],
+      "system": {
+        "argv": [
+          "main.py",
+          "--enable-assets",
+          "--enable-cors-header",
+          "--fast",
+          "fp16_accumulation"
+        ],
+        "comfy_package_versions": [
+          {
+            "installed": "1.57.6",
+            "name": "comfyui-frontend-package",
+            "required": "1.57.6"
+          },
+          {
+            "installed": "0.11.101",
+            "name": "comfyui-workflow-templates",
+            "required": "0.11.101"
+          },
+          {
+            "installed": "0.5.16",
+            "name": "comfyui-embedded-docs",
+            "required": "0.5.16"
+          },
+          {
+            "installed": "0.6.0",
+            "name": "comfy-aimdo",
+            "required": "0.6.0"
+          },
+          {
+            "installed": "0.2.40",
+            "name": "comfy-kitchen",
+            "required": "0.2.40"
+          }
+        ],
+        "comfyui_version": "0.44.0",
+        "deploy_environment": "local-git",
+        "embedded_python": false,
+        "installed_templates_version": "0.11.101",
+        "os": "linux",
+        "python_version": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:19:41) [GCC 14.3.0]",
+        "pytorch_version": "2.13.0+cu130",
+        "ram_free": 36448686080,
+        "ram_total": 56853450752,
+        "required_frontend_version": "1.57.6",
+        "required_templates_version": "0.11.101"
+      }
+    }
+  },
+  "identity": null,
+  "leases": {
+    "capturedAt": "2026-11-19T08:27:45.507Z",
+    "error": null,
+    "source": "http://127.0.0.1:3190/api/resources/occupancy",
+    "status": "known",
+    "value": {}
+  },
+  "profileId": null,
+  "requirements": {
+    "resources": [
+      "gpu:0"
+    ]
+  },
+  "runtime": {
+    "capturedAt": "2026-11-19T08:27:45Z",
+    "error": null,
+    "source": "systemd-user:comfyui.service",
+    "status": "running",
+    "value": "active"
+  },
+  "schemaVersion": 1,
+  "serviceId": "comfyui",
+  "workload": {
+    "capturedAt": "2026-11-19T08:27:45.505Z",
+    "error": null,
+    "source": "http://127.0.0.1:8188/queue",
+    "status": "idle",
+    "value": {
+      "queue_pending": [],
+      "queue_running": []
+    }
+  }
+}

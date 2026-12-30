@@ -1,0 +1,41 @@
+{
+  "checks": [
+    "REPRO P2-3 initial status 503 hidden",
+    "REPRO P2-3 idle to 503 hidden"
+  ],
+  "pageErrors": [],
+  "requests": [
+    {
+      "path": "/api/models/professional-candidates?role=entity&purpose=interactive",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/strata/status",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/professional-candidates?role=entity&purpose=interactive",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/strata/status",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/professional-candidates?role=entity&purpose=interactive",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "path": "/api/models/strata/status",
+      "method": "GET",
+      "body": null
+    }
+  ],
+  "blocked": [],
+  "result": "PASS"
+}

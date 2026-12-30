@@ -1,0 +1,21 @@
+{
+  "project": "Canvas Lab XIA-33 / XIA-53 M1.5 H3 skill prompt comparison",
+  "task": "Generate ONE 8-second H3 audiovisual video with editorial multi-shot cuts in a SINGLE generation, not video continuation, no segment stitching",
+  "generation": {"mode": "Ref2VA", "duration_seconds": 8, "fps": 24, "frames": 192, "resolution": "1024x576", "sampler": "res_multistep", "steps": 4, "seed": 34001, "model": "minimax_h3_ref2va_pruned_int8_convrot with 4-step ref2v turbo LoRA", "reference_input": "ref_images.ref_image_0 is Picture 1", "guide": "NOT USED for this prompt strategy baseline; Guide separately tested"},
+  "cases": [
+    {
+      "id": "fox", "reference": "A Krea2-generated photorealistic still showing the same orange-red fox with white chest and black paws at the near-bank mossy rock of a shallow creek in an evergreen forest at sunrise; the image is only the fox identity and terrain reference, not a compulsory still frame.",
+      "action": "Exactly one crossing: approach -> paws plant and crouch -> single clear airborne leap from left to right over the creek -> far-bank landing and looking back. No resetting or repeating jump.",
+      "identity": "small left ear notch, orange-red coat, white chest, black lower legs, same geography/lighting/creek in all shots",
+      "shots": [{"number":1,"start_frame":0,"camera":"downstream medium-wide profile","unique_action":"approach near-bank rock; do not jump"},{"number":2,"start_frame":44,"camera":"low close paws","unique_action":"plant paws and compress, remain near bank"},{"number":3,"start_frame":88,"camera":"side tracking medium-wide","unique_action":"only one continuous airborne crossing"},{"number":4,"start_frame":132,"camera":"far bank medium profile","unique_action":"land, recover, look back"}],
+      "audio": "natural creek, birds, footsteps, one takeoff and one landing; no speech, no music"
+    },
+    {
+      "id": "dialogue", "reference": "A Krea2-generated photorealistic master two-shot of two adults seated across a small round wooden table in a windowlit cafe; woman with short dark curly hair in moss-green cardigan on SCREEN LEFT holding white ceramic cup in her RIGHT hand, man with close-cropped dark hair and navy overshirt on SCREEN RIGHT. Only person A owns the cup; image establishes identity, costume and geography, not a compulsory opening frame.",
+      "action": "A asks B a question; B answers; A responds. 180 degree axis stays on same side. No seat change, identity drift or cup hand switch.",
+      "shots": [{"number":1,"start_frame":0,"camera":"medium two-shot A left B right","unique_action":"A asks Did you get my message yesterday?; B listens"},{"number":2,"start_frame":56,"camera":"over A shoulder on B","unique_action":"B responds Yes. I read it this morning.; A listens"},{"number":3,"start_frame":125,"camera":"over B shoulder on A","unique_action":"A responds Good. Then we have a plan.; B listens"}],
+      "audio": "natural cafe room tone and exact English spoken lines synchronized with lips; no overlaps, no music"
+    }
+  ],
+  "hard_constraints": ["Use exactly timed single cut points; avoid range notation and multiple mentions of physical takeoff", "Preserve speaker identity and original dialogue words", "Do not invent new reference assets or use video continuation", "Prompt should be directly pasteable into MiniMax H3 Ref2VA and refer only to supplied Picture 1", "Not comparing quality unless GPU sample is actually run"]
+}

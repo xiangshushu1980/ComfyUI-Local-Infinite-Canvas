@@ -1,0 +1,25 @@
+{
+  "at": "2026-11-18T17:03:47.373095+00:00",
+  "httpStatus": 200,
+  "intent": "ComfyUI idle model cache unload via official /free; no process termination",
+  "freeVramSamples": [
+    {
+      "sec": 0,
+      "freeGiB": 7.893,
+      "totalGiB": 23.988,
+      "deviceName": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync"
+    },
+    {
+      "sec": 2,
+      "freeGiB": 17.269,
+      "totalGiB": 23.988,
+      "deviceName": "cuda:0 NVIDIA GeForce RTX 4090 : cudaMallocAsync"
+    }
+  ],
+  "accepted": true,
+  "thresholdGiB": 15,
+  "queue": {
+    "running": 0,
+    "pending": 0
+  }
+}

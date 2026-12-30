@@ -1,0 +1,39 @@
+{
+  "status": "COMPLETE",
+  "generation": 3,
+  "created": 1795590731.4128296,
+  "last_complete": 1795590731.4128296,
+  "attempt": null,
+  "changes": {
+    "added": 0,
+    "removed": 0,
+    "updated": 0
+  },
+  "counts": {
+    "tracked_clean": 2,
+    "tracked_modified": 0,
+    "untracked": 701,
+    "ignored": 0,
+    "UNREADABLE": 0,
+    "symlink": 0
+  },
+  "roots": [
+    {
+      "root": "/tmp/pdocs-war154-dual-zjTH3e/repo",
+      "head": "77294685a079328bde79a617e7a2eba0f7e623bd",
+      "branch": "refs/heads/main",
+      "state": "AVAILABLE"
+    },
+    {
+      "root": "/tmp/pdocs-war154-dual-zjTH3e/linked",
+      "head": "77294685a079328bde79a617e7a2eba0f7e623bd",
+      "branch": null,
+      "state": "AVAILABLE"
+    }
+  ],
+  "errors": [],
+  "error": null,
+  "unavailable_trees": [],
+  "nested_repositories": [],
+  "symlinks": []
+}

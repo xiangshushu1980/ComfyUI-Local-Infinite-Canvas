@@ -1,0 +1,45 @@
+{
+  "diff": "diff --git a/install-local.sh b/install-local.sh\nindex df8e65d..7b0cd49 100755\n--- a/install-local.sh\n+++ b/install-local.sh\n@@ -7,7 +7,14 @@ if [ \"$#\" -ne 4 ]; then\n     echo \"usage: $0 QMD_RESEARCH_DIR LYCHEE_BIN RG_BIN NODE_BIN\" >&2; exit 2\n fi\n q=$(realpath \"$1\"); ly=$(realpath \"$2\"); rg=$(realpath \"$3\"); node=$(realpath \"$4\")\n-git diff --quiet && git diff --cached --quiet && test -z \"$(git status --porcelain)\"\n+if ! worktree_status=$(git status --porcelain --untracked-files=all); then\n+    echo \"Cannot verify Git worktree status; refusing installation.\" >&2\n+    exit 2\n+fi\n+if [ -n \"$worktree_status\" ]; then\n+    echo \"Git worktree is not clean; refusing installation.\" >&2\n+    exit 2\n+fi\n commit=$(git rev-parse HEAD)\n python3 - \"$q\" \"$ly\" \"$rg\" \"$node\" <<'PY'\n import hashlib,json,sys\n",
+  "active_link": "/home/sean/.local/bin/pdocs",
+  "active_target": "/home/sean/.local/share/project-docs-cli/releases/22e87b149e7b9035e496f66313292dd0f12c2fdf/bin/pdocs",
+  "source_commit": "22e87b149e7b9035e496f66313292dd0f12c2fdf",
+  "approved_commit": "bbe4ba43bf7b95855a1436314547d0ce7ecb6ff6",
+  "pdocs_sha256": "10007d5add47ae29e18a980139112153b04251075237fe5e68f15f2b74642a84",
+  "previous_release": "/home/sean/.local/share/project-docs-cli/releases/c6b025c2b6a25fe994a8f3300131c91ff0040781",
+  "previous_source_commit": "c6b025c2b6a25fe994a8f3300131c91ff0040781",
+  "manifest": [
+    "pdocs.py: OK",
+    "bin/pdocs: OK",
+    "bin/rg: OK",
+    "bin/node: OK",
+    "bin/lychee: OK",
+    "dependencies/lock.json: OK",
+    "qmd/runtime/package-lock.json: OK",
+    "qmd/runtime/node_modules/.bin/qmd: OK",
+    "qmd/tobilu-qmd-2.9.0.tgz: OK"
+  ],
+  "lock_sha256_verified": {
+    "qmd_tarball": "436ce43f4dd9e64ee734c86964195aa049f0abc34ab9ed6d90608ad4b20665d4",
+    "qmd_package_lock": "f2e3bcd028f3f30c3ae8a445c15d82fa60846830031146c2ec0071e81bb9826c",
+    "qmd_package_json": "7882d5a5e096cbdba25f305251df1c59fd36db6bece2d1ff1db9056236e4db34",
+    "qmd_launcher": "850b36ed5d41512271c7bab5875cc6b0cb3ec6713224e9036cf3a7bb2af24952",
+    "lychee": "5c44b077feb43359fb7ad0fd60452e33e1ed8a7bfdbfe6fdad029a020252943b",
+    "node": "41a74efb34cbde5c7632cdac0cf8bd1a14d0b8d73dc1e82755014d9a9ce70f5c",
+    "rg": "e62198eb19b136b88c330af83647b5a962cb99b6b1f066758568f12de1974849"
+  },
+  "recorded_smoke": {
+    "canvas-locate": "FOUND",
+    "canvas-read": "FOUND",
+    "unity-refresh-exact": "COMPLETE",
+    "unity-exact": "FOUND",
+    "unity-locate": "FOUND",
+    "unity-read": "FOUND",
+    "unity-qmd-refresh": "COMPLETE",
+    "unity-qmd-search": "FOUND",
+    "unity-qmd-miss": "NOT_FOUND",
+    "unity-audit": "COMPLETE"
+  },
+  "smoke_all_rc_zero": true,
+  "smoke_all_stderr_empty": true,
+  "fixture_rerun_of_smoke": false
+}

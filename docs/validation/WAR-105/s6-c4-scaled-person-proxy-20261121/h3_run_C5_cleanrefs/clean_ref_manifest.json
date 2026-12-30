@@ -1,0 +1,28 @@
+[
+  {
+    "role": "Picture 1 clean person",
+    "original": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture1_woman_lead.png",
+    "originalSha": "0db06fb77dee17283b43addd4b1a22da179560be096d1711e2970995d3ad5957",
+    "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_C5_clean_person_1.png",
+    "sha256": "7bf030690fdcb8b06cc15766a665c4f7afa7b8411369638e7c90e7634c6dfd7d",
+    "resolution": [
+      425,
+      398
+    ],
+    "grabcutCoverage": 0.4215430091634644,
+    "method": "OpenCV GrabCut largest connected foreground, neutral grey"
+  },
+  {
+    "role": "Picture 2 clean person",
+    "original": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture2_man_follow.png",
+    "originalSha": "d9ea2cfa7691f3c0352555e5635c8963e49031271a7bfa6787a4efb0d151d6e8",
+    "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_C5_clean_person_2.png",
+    "sha256": "4387f45f5c8f95cf83474258cb430b2388a2a3f55e7e53d966d81852fb4ddeff",
+    "resolution": [
+      451,
+      381
+    ],
+    "grabcutCoverage": 0.15184105312778254,
+    "method": "OpenCV GrabCut largest connected foreground, neutral grey"
+  }
+]

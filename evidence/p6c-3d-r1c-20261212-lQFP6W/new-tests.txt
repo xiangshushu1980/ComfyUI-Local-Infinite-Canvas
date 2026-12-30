@@ -1,0 +1,8 @@
+✔ R1c memory refusal with lost release ACK preserves pause after confirmed empty journal (1242.050519ms)
+✔ R1c unresolved lease custody takes precedence over retained memory refusal (1123.110723ms)
+✔ R1c resident Strata memory wait rechecks instance; no inference or unsafe unload (48.893243ms)
+✔ R1c resident Strata memory wait rechecks lease; no inference or unsafe unload (55.592741ms)
+✔ R1c resident Strata memory wait rechecks gpu; no inference or unsafe unload (51.124157ms)
+✔ R1c second Tela memory wait rechecks instance; no render or unsafe release (9.155622ms)
+✔ R1c second Tela memory wait rechecks lease; no render or unsafe release (1.839859ms)
+✔ R1c second Tela memory wait rechecks gpu; no render or unsafe release (1.84861ms)

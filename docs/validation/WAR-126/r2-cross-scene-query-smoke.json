@@ -1,0 +1,221 @@
+{
+  "stage": "WAR-126 R2 cross-scene query contract",
+  "sourceSceneSchemas": [
+    "R1d auto-semantic scene state",
+    "WAR105 S3 human landmark evidence"
+  ],
+  "independentSceneModelLoading": true,
+  "automaticSemanticGeneralizationVerified": false,
+  "blenderAgentAPIIntegrated": false,
+  "floorPortalNavmeshVerified": false,
+  "cases": [
+    {
+      "sceneId": "Studio11",
+      "action": "find",
+      "label": "chair",
+      "anchor": null,
+      "result": {
+        "status": "CANDIDATES_REQUIRE_REVIEW",
+        "objects": [
+          {
+            "id": "obj-0001",
+            "positionXYZ": [
+              1.4126376421633242,
+              -2.3448342189178755,
+              0.5202547274419255
+            ],
+            "sourceEvidence": "multi-view-Gaussian-votes",
+            "physicalGeometryCertified": false
+          },
+          {
+            "id": "obj-0002",
+            "positionXYZ": [
+              1.3066666064481072,
+              -1.0239081353286392,
+              0.5054277278985739
+            ],
+            "sourceEvidence": "multi-view-Gaussian-votes",
+            "physicalGeometryCertified": false
+          },
+          {
+            "id": "obj-0005",
+            "positionXYZ": [
+              0.8558241240165201,
+              -2.4296877216633566,
+              0.6880745825954296
+            ],
+            "sourceEvidence": "multi-view-Gaussian-votes",
+            "physicalGeometryCertified": false
+          }
+        ],
+        "units": "m (Studio11 Blender world, source experiment convention)"
+      }
+    },
+    {
+      "sceneId": "Studio11",
+      "action": "nearest",
+      "label": "chair",
+      "anchor": "dining table",
+      "result": {
+        "status": "TENTATIVE_DISTANCE_ONLY",
+        "unit": "m (Studio11 Blender world, source experiment convention)",
+        "target": "dining table",
+        "candidates": [
+          {
+            "id": "obj-0002",
+            "centerDistanceXY": 0.5716
+          },
+          {
+            "id": "obj-0001",
+            "centerDistanceXY": 0.7862
+          },
+          {
+            "id": "obj-0005",
+            "centerDistanceXY": 0.9128
+          }
+        ],
+        "lineOfSightVerified": false,
+        "freePathVerified": false
+      }
+    },
+    {
+      "sceneId": "OldCourtyard-HY",
+      "action": "find",
+      "label": "lantern",
+      "anchor": null,
+      "result": {
+        "status": "CANDIDATES_REQUIRE_REVIEW",
+        "objects": [
+          {
+            "id": "anchor-stone-lantern",
+            "positionXYZ": [
+              -2.119385,
+              0.66839,
+              -0.25831
+            ],
+            "sourceEvidence": "WAR105-S3 manually selected image landmark rays + Gaussian anchors",
+            "physicalGeometryCertified": false
+          }
+        ],
+        "units": "BU (uncalibrated source scene units; NOT meters)"
+      }
+    },
+    {
+      "sceneId": "OldCourtyard-HY",
+      "action": "find",
+      "label": "fence",
+      "anchor": null,
+      "result": {
+        "status": "CANDIDATES_REQUIRE_REVIEW",
+        "objects": [
+          {
+            "id": "anchor-fence-left",
+            "positionXYZ": [
+              -3.738615,
+              0.01491,
+              -0.104885
+            ],
+            "sourceEvidence": "WAR105-S3 manually selected image landmark rays + Gaussian anchors",
+            "physicalGeometryCertified": false
+          },
+          {
+            "id": "anchor-fence-center",
+            "positionXYZ": [
+              -2.31355,
+              1.595655,
+              -0.087805
+            ],
+            "sourceEvidence": "WAR105-S3 manually selected image landmark rays + Gaussian anchors",
+            "physicalGeometryCertified": false
+          },
+          {
+            "id": "anchor-fence-right",
+            "positionXYZ": [
+              -2.091205,
+              1.82211,
+              -0.068805
+            ],
+            "sourceEvidence": "WAR105-S3 manually selected image landmark rays + Gaussian anchors",
+            "physicalGeometryCertified": false
+          }
+        ],
+        "units": "BU (uncalibrated source scene units; NOT meters)"
+      }
+    },
+    {
+      "sceneId": "OldCourtyard-HY",
+      "action": "nearest",
+      "label": "fence",
+      "anchor": "lantern",
+      "result": {
+        "status": "TENTATIVE_DISTANCE_ONLY",
+        "unit": "BU (uncalibrated source scene units; NOT meters)",
+        "target": "lantern",
+        "candidates": [
+          {
+            "id": "anchor-fence-center",
+            "centerDistanceXY": 0.9474
+          },
+          {
+            "id": "anchor-fence-right",
+            "centerDistanceXY": 1.1541
+          },
+          {
+            "id": "anchor-fence-left",
+            "centerDistanceXY": 1.7461
+          }
+        ],
+        "lineOfSightVerified": false,
+        "freePathVerified": false
+      }
+    },
+    {
+      "sceneId": "OldCourtyard-HY",
+      "action": "navigation",
+      "label": null,
+      "anchor": null,
+      "result": {
+        "status": "UNKNOWN_NOT_VERIFIED",
+        "reason": "No portal/floor occupancy or collider certification"
+      }
+    },
+    {
+      "sceneId": "OldCourtyard-HY",
+      "action": "camera-target",
+      "label": "lantern",
+      "anchor": null,
+      "result": {
+        "status": "CANDIDATE_TARGET_ONLY",
+        "targetXYZ": [
+          -2.119385,
+          0.66839,
+          -0.25831
+        ],
+        "unit": "BU (uncalibrated source scene units; NOT meters)",
+        "validatedCameraPath": false,
+        "validatedVisibility": false
+      }
+    },
+    {
+      "sceneId": "OldCourtyard-HY",
+      "action": "find",
+      "label": "door",
+      "anchor": null,
+      "result": {
+        "status": "CANDIDATES_REQUIRE_REVIEW",
+        "objects": [],
+        "units": "BU (uncalibrated source scene units; NOT meters)"
+      }
+    }
+  ],
+  "sceneObjectCounts": {
+    "Studio11": 5,
+    "OldCourtyard-HY": 5
+  },
+  "notes": [
+    "This query runtime is offline Python only; no Blender Agent or Canvas Agent connection",
+    "Courtyard labels come from human S3 landmark measurements, not automatic masks",
+    "Units differ: Studio11 uses experimental Blender m; courtyard BU is uncalibrated",
+    "No doors, rooms, floor or colliders validated"
+  ]
+}

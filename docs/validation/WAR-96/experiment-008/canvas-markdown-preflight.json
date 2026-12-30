@@ -1,0 +1,15 @@
+{
+  "status": "PASS_OFFICIAL_API_TYPE_AND_TRUNCATED_READBACK",
+  "mainMarkdownNodeId": "war96-008-main-markdown",
+  "nodeType": "markdown:doc",
+  "nodeCountBefore": 53,
+  "nodeCountAfter": 54,
+  "oldNodesUnchanged": true,
+  "oldConnectionsUnchanged": true,
+  "readbackContentPrefixLen": 120,
+  "readbackFullContentAvailable": false,
+  "browserPixelVerified": false,
+  "method": "public add_node(text) + public update_node(type=markdown:doc) + update_node(metadata.content)",
+  "contentSourceSha256": "a2054c804da539ec2538654142fd2f1446c475e9db0ef7a43c98352171d6314e",
+  "finishedAtUtc": "2026-11-19T08:05:22.695798+00:00"
+}

@@ -1,0 +1,3 @@
+# D1 Tela实际生成启动
+2026-12-11 CST，Eric远程连接正常。Comfy队列空，Hive空，GPU446MiB。采用审核稿SHA a56163a3dbadd30a4318a4cc93f9d4a281f25e61c36e0182ba0aec8589ef6196，三张已批准图+真实C02第239帧，固定seed421231，1024x576/243f/24fps/10.125s，audio generate，现行原生Tela INT8/LightX2V8/direct/Auto。
+首次原生生命周期暂停（ComfyUI未完全停止），exit=1，未dispatch、未生成视频、租约a83b4132-e764-4a6a-baa2-257fcf773d77释放确认；证据evidence/p2c4-tela-D1-pilot01/保留。复核Comfy inactive、监听8188消失、GPU无计算进程/0MiB、Hive空后，同输入和配置安全重试，不修改生产。evidence/p2c4-tela-D1-pilot01-retry/实际启动PID12287、node12307，租约8ba7a4d7-aa5b-4747-933f-72b37399b83b，Tela PID12348，render-dispatch确认，10:36:18观测GPU22406MiB/15%，Comfy inactive。结果未确认，不提前启动D2。核验抹布、开关、灯态、多镜连续、声音与尾态。不改原文/Skill/V1/生产，不启Strata/WAR-185。

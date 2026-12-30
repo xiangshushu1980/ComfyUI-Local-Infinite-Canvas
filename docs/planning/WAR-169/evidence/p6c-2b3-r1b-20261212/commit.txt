@@ -1,0 +1,2 @@
+d981db4430d95564baf88fd644e0bea7c6111b0d
+feat(resources): bind activated Strata adapters to a shared runtime contract

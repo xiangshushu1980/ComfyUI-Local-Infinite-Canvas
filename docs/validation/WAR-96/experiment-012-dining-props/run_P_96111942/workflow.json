@@ -1,0 +1,108 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "device": "default",
+      "type": "qwen_image"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "QwenImage21Cache",
+    "inputs": {
+      "device": "auto",
+      "dtype": "default",
+      "model": [
+        "1",
+        0
+      ]
+    }
+  },
+  "5": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "negative_prompt": "duplicate doors, back-wall door, doorway behind desk, same-wall table and door, second table, extra keys, no visible key, missing key, people, mannequin, character, prop crowding, cluttered entry, impossible scale, stylized 3D blocks, CAD, grey boxes, white model, flat-shaded surfaces, blueprints, labels, arrows, annotations, text, floor plan, bird's eye, split screen, collage, floating objects, fisheye, watermark",
+      "prompt": "A single photorealistic wide interior photograph of a welcoming compact dining room without people. One rectangular wooden dining table is centered, EXACTLY FOUR chairs placed as TWO on the left long side and TWO on the right long side, each chair oriented inward toward the table with the chair back outward. There is a single visibly OPEN doorway on the right wall with an unblocked route around the dining table and enough space for people to pull out chairs. Three-quarter slightly elevated room-corner camera shows the entire table surface, doorway and floor path, believable room scale and good interior composition. On the table place exactly ONE distinctly RED folded cloth napkin next to ONE plain white dinner plate on the near half, exactly ONE transparent empty drinking glass near the upper-right edge of that plate, and exactly ONE dark silver fork to the left of the plate. All four small objects are separate, legible, naturally scaled, and NOT overlapping. The napkin can later be moved independently but the plate, glass and fork should remain in place. Subtle decor, realistic light and photo materials. No extra place settings, no other forks, no extra glasses, no duplicated plates, no people, no text or labels, no diagrams, no CGI mockup, no dollhouse cutaway.",
+      "resolution": 1024,
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "batch_size": 1,
+      "height": 576,
+      "width": 1024
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "cfg": 1.0,
+      "denoise": 1.0,
+      "latent_image": [
+        "6",
+        0
+      ],
+      "model": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        1
+      ],
+      "positive": [
+        "5",
+        0
+      ],
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "seed": 96111942,
+      "steps": 8
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "WAR96_012_LC2_P_96111942_20261119/6f50d3bc165b",
+      "images": [
+        "8",
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+subject_definitions:
+<Subject 1> is the woman in <Picture 1> with short curly dark hair, green cardigan, and muted purple top. She leads the walk. <Subject 2> is the man in <Picture 2> with close cropped dark hair and navy overshirt over a light T-shirt. He follows behind her. <Picture 3> is the daytime Japanese stone-path courtyard and defines the environment only.
+
+summary:
+[one continuous shot] Two adults move steadily forward one behind the other along the stepping stones in the garden. The woman leads and the man follows a little behind, offset to one side. The camera slowly advances behind them, with both staying visible. No dialogue, no cut.
+
+retention_analysis:
+<Subject 1> (in [Shot 1]): preserve face, hair, outfit from <Picture 1>, not the seated pose or cafe props.
+<Subject 2> (in [Shot 1]): preserve face, hair, outfit from <Picture 2>, not the seated pose or indoor cafe.
+<Picture 3>: preserve the courtyard's recognizable bridge, bamboo fence, stepping stones, pink flowers, shrubs and soft daytime light; do not include reference-image humans or cafe furniture.
+
+detailed_description:
+[Shot 1] One continuous naturalistic cinematic outdoor shot, about 5.9 seconds. The woman in the green cardigan walks on the irregular stone path ahead of the man in his navy overshirt. The man remains behind at a consistent short distance, slightly to one side so both are visually distinct. Walk at an unhurried believable pace, taking several small steps forward; natural balanced weight shifts and arms. The camera stays behind and moves gradually forward along the path, keeping both people in frame at approximately the same visual scale with a gentle cinematic follow. The path continues into the bamboo-lined garden. Keep the scene spatially coherent from beginning to end; do not add new subjects, a dog, coffee cup, buildings or a sudden cut. No talking.
+
+overall_soundscape:
+Quiet outdoor garden ambience, soft footsteps on stone and rustling bamboo. No dialogue.
+
+non_diegetic_music:
+N/A

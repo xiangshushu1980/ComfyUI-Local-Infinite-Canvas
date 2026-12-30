@@ -1,0 +1,31 @@
+{
+  "case": "B2-012",
+  "condition": "image1+text only/no mask",
+  "source": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-012-dining-props/qwen_source.png",
+  "source_sha256": "88ebcc6388fd08253058fb8f31d772df36a14914857b39addc4fe55b11f6fb28",
+  "baseline_workflow": "/home/sean/projects/canvas-lab/docs/validation/WAR-96/experiment-012-dining-props/run_P_96111942/workflow.json",
+  "model": {
+    "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+    "weight_dtype": "default"
+  },
+  "seed": 10201201,
+  "prompt": "Edit <image1> only: Retain this exact realistic dining room, wood table, glass, plate, red napkin, fork, walls, door, perspective and lighting, but make EXACTLY FOUR clearly visible separate dining chairs arranged naturally around the table, each facing inward toward the tabletop. There are currently only three visible chairs; add exactly one matching wooden dining chair on the FAR RIGHT side of the table, partly visible yet clearly identifiable as a fourth separate chair, placed without blocking the door, without overlapping any existing chair, with its backrest away from the table. Keep all existing chairs and their positions unchanged. Preserve furniture dimensions, tableware, camera view, material and proportions. No extra plates, no new tables, no text or marks.",
+  "started_utc": "2026-11-20T08:30:30Z",
+  "uploaded_input": {
+    "name": "war102_b2_012_source.png",
+    "subfolder": "",
+    "type": "input",
+    "asset": {
+      "id": "ca87a19a-562e-4c93-931b-1567c2d76687",
+      "name": "war102_b2_012_source.png",
+      "asset_hash": "blake3:9789974acd82a04c93a66a66f78471a9f51c780d0c01d3aa5bf1dc428cd246cb",
+      "size": 861705,
+      "mime_type": "image/png",
+      "tags": [
+        "input",
+        "uploaded"
+      ],
+      "preview_url": "/api/view?type=input&filename=war102_b2_012_source.png"
+    }
+  }
+}

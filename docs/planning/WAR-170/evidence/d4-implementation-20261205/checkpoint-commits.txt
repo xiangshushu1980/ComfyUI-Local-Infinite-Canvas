@@ -1,0 +1,7 @@
+60399d4 WAR-170 D4 I3: explicit creative decisions, atomic application and shared work recycle
+3c637e7 WAR-171 E4c: use radio presets for Tela resolution and frames
+6b7ad75 WAR-170 D4 I2: durable shared professional work and candidate version projections
+8c6ede1 WAR-171 E4c: align LightX2V and show measured Tela performance envelopes
+5649f4f WAR-170 D4 I1: retire script-wide approval and enable evidence-based professional maintenance
+965f458 WAR-171 E4b: publish selectable ComfyUI and Tela models with shared admission
+e47547a WAR-171 E4b: compact connected backend and shared task counter

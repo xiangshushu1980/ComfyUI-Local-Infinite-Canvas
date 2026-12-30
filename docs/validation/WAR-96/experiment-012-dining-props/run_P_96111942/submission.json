@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-19T13:49:53.485440+00:00",
+  "clientId": "war96-012-dining-p-96111942-88d8da2d89f44cdeb302458120e8f9e8",
+  "promptId": "baa9d547-d3ff-4cbf-8af4-06457b3df7ae",
+  "status": "CONFIRMED_ONE_POST",
+  "submissionResponse": {
+    "node_errors": {},
+    "number": 18,
+    "prompt_id": "baa9d547-d3ff-4cbf-8af4-06457b3df7ae"
+  }
+}

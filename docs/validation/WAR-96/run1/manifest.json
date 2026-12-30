@@ -1,0 +1,35 @@
+{
+  "assets": [
+    {
+      "record": {
+        "path": "asset-REQ-table.json",
+        "sha256": "e710d27e38c18b5d78c461c77f1a19b55a931b0fc26ea1f353458e0f38655248"
+      },
+      "requirement": "REQ-table"
+    },
+    {
+      "record": {
+        "path": "asset-REQ-paper.json",
+        "sha256": "9ce1d8b2dc7e1a09d6bee2884bf27a7490cb964d41976e8176e46b9bb0ce211a"
+      },
+      "requirement": "REQ-paper"
+    },
+    {
+      "record": {
+        "path": "asset-REQ-folder.json",
+        "sha256": "b56c341655e7fecdc33dfa1095e5faaed7bed785bfa23c292869323bd185a61a"
+      },
+      "requirement": "REQ-folder"
+    },
+    {
+      "record": {
+        "path": "asset-REQ-key.json",
+        "sha256": "c7e82980ade25935349c98f93c3a182a0a7d85046e1e40b063963dd9aade1184"
+      },
+      "requirement": "REQ-key"
+    }
+  ],
+  "id": "WAR96-procedural-proxy-not-ready",
+  "kind": "asset_manifest",
+  "schema_version": 1
+}

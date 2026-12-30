@@ -1,0 +1,2 @@
+PASS: original index-loss statuses, counts, hint, source and manifest hashes; positive path, shared lock, generation advance, registered empty scope
+wall=2.19 exit=0

@@ -1,0 +1,28 @@
+{
+  "variant": "C_cyberpunk",
+  "sourceVideo": "/mnt/i/BlenderAssets/Incoming/WAR105-studio11-strong-edit-20261122/Studio11_StrongTruckDolly_141f_24fps.mp4",
+  "sourceSha256": "b440f6d74a4c19251bb2c24fa09feb7af89037bff44a15a26ee05599d081e6f2",
+  "comfyInput": "/home/sean/projects/ComfyUI/input/WAR105_Studio11_STRONG_141f_24fps.mp4",
+  "license": "CC BY 4.0 Goce Milanoski https://superspl.at/scene/c37cb759",
+  "promptSha256": "6977099c4c729b529ca623b654a949bc598412246916f9ae5471e865de02ed8f",
+  "workflowSha256": "31b3f1da99a2f094c6bff30db1f95a85ab65834200dd8d5fbb01485b36280ca8",
+  "parameters": {
+    "seed": 34001,
+    "steps": 8,
+    "frames": 141,
+    "fps": 24,
+    "resolution": [
+      1024,
+      576
+    ],
+    "refImages": 0,
+    "refVideos": 1
+  },
+  "inputVideoStream": {
+    "width": 960,
+    "height": 540,
+    "avg_frame_rate": "24/1",
+    "nb_frames": "141"
+  },
+  "userInstruction": "2026-11-22 explicit A+B+C strong H3 editing with more camera travel"
+}

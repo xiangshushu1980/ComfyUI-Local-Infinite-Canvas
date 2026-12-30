@@ -1,0 +1,7 @@
+# WAR-156 G5a-4 真实小增量维护（2026-11-26）
+
+PASS（局部主题）。Eric DCR Hotmail，正式 pdocs bbf61a4412915a076a2cbd3d19a67d1bee72c9ef，System Monitor 四 scope/tree 与 G5a-2b 相同。G5a-3 完整分页与冻结证据一致，46 Markdown SHA 不变，2 页 15553 bytes / 0.294s，未重读业务正文或 Skill、未 refresh/confirm。此轮无外部新运行事实，选择真实 WAR-155 报告既有证据中新提炼的可复用知识，不是新增实验。核查 WAR-155 当前正文、报告全文分两段和现行方法，重复项不另建文件；将 operation 数、候选可领取数、实际领取完成及 LLM 调用区分，父子聚合、延期不等于失败、HTTP 返回不等于完成及吞吐边界原位加入 docs/knowledge/hindsight/provider-evaluation.md。新增一条 649 bytes，旧 SHA cf3e3d2358bb5dbc769e3ee9a2401a8f8829713ff7bdd8e9d53c763925df1edd，新 SHA cdf2d3c26f327dfffade490c84ae40f33d44864ae0f22d8e8fcdac48a433d20f。现有引用已覆盖 WAR-155，不改导航。其他45 Markdown SHA 一致，原始报告/历史证据保留，git diff --check 无输出，离线审计 COMPLETE 45/45、0 broken/timeout/diagnostic。唯一修改被 changes 识别，41 pending 原样保留；显式确认单文件后 revision 572f088b1fb1f65a1e8769025652f7347461db2daae4203df55ef5417bd3c2b1，4 unchanged、41 added（未接受），0 modified/deleted/unknown。再次重复完整分页一致，无需额外 confirm/refresh。
+
+证据 G5a-4-increment-evidence-20261126.json SHA c1246202aa8739768f1639c3aae2dd7e1bc0eb6f05b5422fbe46670060e8117b，包含确认前后及重复分页、全 Markdown SHA、扫描成本。5 次完整分页扫描共10次 CLI changes（15553/15959/15959/15553/15553 bytes，0.297/0.289/0.275/0.286/0.281s）；另有 audit/confirm/其他查询，非全部调用成本。业务正文文件原始大小 2909+11595=14504 bytes（报告分段，工具输出另有重复匹配；不等于精确上下文字节数），同会话 Skill 未重读，Linear 与结构元数据另计。未测精确 token、端到端收益；审计为现场摘要。未运行独立重复语义输入测试，机械重复扫描通过，不将其冒充独立语义去重测试。
+
+下一步 G5a-5：新会话仅给 WAR-156 入口，读取现行 Skill/Issue，按缺口定位基线/增量证据，核验新 revision、知识权威与历史边界，验证无有效变化不写业务文档，分别计量全文/摘录/元数据/Skill 及操作成本。不得提前把本报告正文注入新会话。保留 41 pending，不以全仓验收表述。无 Hindsight、Ledger、生产服务修改，无提交推送。报告及证据未提交，非异机备份。

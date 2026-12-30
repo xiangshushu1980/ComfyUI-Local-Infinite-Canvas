@@ -1,0 +1,3 @@
+M	packages/server/src/models/strata-lease-protocol.ts
+A	packages/server/src/models/strata-lifecycle.test.ts
+A	packages/server/src/models/strata-lifecycle.ts

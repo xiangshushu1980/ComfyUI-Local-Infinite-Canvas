@@ -1,0 +1,97 @@
+{
+  "stage": "WAR126 R2e independent-after-prediction posthoc comparison",
+  "independentMaskGroundTruth": false,
+  "referenceBaseline": "R2c human-anchor-seeded GrabCut, not GT",
+  "priorHumanLandmarkUsedInPrediction": false,
+  "priorHumanLandmarkUsedInThisEvaluator": true,
+  "priorCenterBU": [
+    -2.1193850000000003,
+    0.66839,
+    -0.25831000000000004
+  ],
+  "r2eLanternClusterCentersComparedToPrior": [
+    {
+      "clusterId": "candidate-03",
+      "views": 8,
+      "centerDistanceToPriorS3AnchorBU": 0.2492,
+      "centerXYZ_Bu": [
+        -2.2671771548549726,
+        0.8375802096943304,
+        -0.36620772089610004
+      ]
+    },
+    {
+      "clusterId": "candidate-04",
+      "views": 8,
+      "centerDistanceToPriorS3AnchorBU": 0.376,
+      "centerXYZ_Bu": [
+        -1.9726165636920574,
+        0.36862812865353,
+        -0.4314603650455566
+      ]
+    },
+    {
+      "clusterId": "candidate-10",
+      "views": 1,
+      "centerDistanceToPriorS3AnchorBU": 1.6408,
+      "centerXYZ_Bu": [
+        -1.1262745729742203,
+        1.9713830890502522,
+        -0.34843797670966165
+      ]
+    }
+  ],
+  "fourSharedImageMaskIoUHeuristicComparison": [
+    {
+      "shot": "A_push",
+      "frame": 1,
+      "humanPriorAnchorOnlyHereForPosthocBBoxChoice": true,
+      "priorAnchoredInputId": "A_push-f1-stone-lantern",
+      "selectedAnchorFreeObservationId": "A_push_f0001_stone-lantern_b00",
+      "maskIoUVsPriorSeededHeuristic": 0.7394,
+      "pixelsPriorSeeded": 1275,
+      "pixelsAnchorFree": 1609,
+      "bboxCenterVsPriorLandmarkProjectionPx": 9.932,
+      "predictedClusterId": "candidate-03"
+    },
+    {
+      "shot": "A_push",
+      "frame": 144,
+      "humanPriorAnchorOnlyHereForPosthocBBoxChoice": true,
+      "priorAnchoredInputId": "A_push-f144-stone-lantern",
+      "selectedAnchorFreeObservationId": "A_push_f0144_stone-lantern_b00",
+      "maskIoUVsPriorSeededHeuristic": 0.5583,
+      "pixelsPriorSeeded": 1352,
+      "pixelsAnchorFree": 2254,
+      "bboxCenterVsPriorLandmarkProjectionPx": 10.554,
+      "predictedClusterId": "candidate-03"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 1,
+      "humanPriorAnchorOnlyHereForPosthocBBoxChoice": true,
+      "priorAnchoredInputId": "D_truck-f1-stone-lantern",
+      "selectedAnchorFreeObservationId": "D_truck_f0001_stone-lantern_b00",
+      "maskIoUVsPriorSeededHeuristic": 0.771,
+      "pixelsPriorSeeded": 1276,
+      "pixelsAnchorFree": 1299,
+      "bboxCenterVsPriorLandmarkProjectionPx": 4.252,
+      "predictedClusterId": "candidate-03"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 144,
+      "humanPriorAnchorOnlyHereForPosthocBBoxChoice": true,
+      "priorAnchoredInputId": "D_truck-f144-stone-lantern",
+      "selectedAnchorFreeObservationId": "D_truck_f0144_stone-lantern_b00",
+      "maskIoUVsPriorSeededHeuristic": 0.7269,
+      "pixelsPriorSeeded": 1316,
+      "pixelsAnchorFree": 1656,
+      "bboxCenterVsPriorLandmarkProjectionPx": 10.955,
+      "predictedClusterId": "candidate-03"
+    }
+  ],
+  "maskIoUMedianVsOldHeuristic": 0.7331,
+  "numberOfPredictedClustersForPriorSelected4Views": 1,
+  "honesty": "These comparisons measure consistency to an old human-assisted mask, NOT real pixel mask accuracy."
+}

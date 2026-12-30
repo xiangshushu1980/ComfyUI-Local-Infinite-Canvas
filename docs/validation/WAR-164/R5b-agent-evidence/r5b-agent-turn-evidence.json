@@ -1,0 +1,135 @@
+{
+  "date": "2026-11-30",
+  "scope": "R5b real Canvas Agent built-in chat read-only turn",
+  "runtime": {
+    "web_port": 3318,
+    "agent_port": 17475,
+    "codex_cli": "0.171.0",
+    "preview_login": "Logged in using ChatGPT",
+    "models_available": 10,
+    "selected_model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "mcp_ready": {
+      "infinite-canvas": "ready",
+      "codex_apps": "ready"
+    }
+  },
+  "session": {
+    "thread_id": "01a22b5d-480f-7750-b229-05770b9a1ea5",
+    "turn_id": "01a22b5e-d89b-7772-a036-8e231064950a",
+    "turn_status": "completed",
+    "turn_error": null,
+    "conversation_id": "929ddf3a-283e-45cd-9173-f1e88332a7ab",
+    "thread_list_count": 1,
+    "thread_list_contains": true,
+    "history_ready": true,
+    "settled_turn_ids": [
+      "01a22b5e-d89b-7772-a036-8e231064950a"
+    ],
+    "message_count": 11,
+    "codex_busy_after": false,
+    "connected_browser_clients": 1,
+    "namespace": "ws-f10700ec-af62-4426-810e-23d187fc887c"
+  },
+  "canvas": {
+    "canvas_ref": "C1",
+    "story_ref": "ST1",
+    "storage_revision": 23,
+    "node_count": 0,
+    "connection_count": 0
+  },
+  "director_objects": [
+    {
+      "ref": "SC1",
+      "version_ref": "V1",
+      "kind": "scene"
+    },
+    {
+      "ref": "S1",
+      "version_ref": "V2",
+      "kind": "shot"
+    },
+    {
+      "ref": "S2",
+      "version_ref": "V3",
+      "kind": "shot"
+    }
+  ],
+  "professional_counts": {
+    "processes": 0,
+    "tasks": 0,
+    "attempts": 0
+  },
+  "mcp_calls": [
+    {
+      "server": "infinite-canvas",
+      "tool": "integer_workspace",
+      "operation": null,
+      "status": "completed",
+      "error": null
+    },
+    {
+      "server": "infinite-canvas",
+      "tool": "integer_list_connections",
+      "operation": null,
+      "status": "completed",
+      "error": null
+    },
+    {
+      "server": "infinite-canvas",
+      "tool": "canvas_read_confirmed",
+      "operation": null,
+      "status": "completed",
+      "error": null
+    },
+    {
+      "server": "infinite-canvas",
+      "tool": "director_objects",
+      "operation": "list",
+      "status": "completed",
+      "error": null
+    },
+    {
+      "server": "infinite-canvas",
+      "tool": "director_professional",
+      "operation": "snapshot",
+      "status": "completed",
+      "error": null
+    },
+    {
+      "server": "infinite-canvas",
+      "tool": "director_objects",
+      "operation": "read",
+      "status": "completed",
+      "error": null
+    },
+    {
+      "server": "infinite-canvas",
+      "tool": "director_objects",
+      "operation": "read",
+      "status": "completed",
+      "error": null
+    },
+    {
+      "server": "infinite-canvas",
+      "tool": "director_objects",
+      "operation": "read",
+      "status": "completed",
+      "error": null
+    }
+  ],
+  "forbidden_calls": [],
+  "assistant_final": "- **当前画布与故事**：`C1 / ST1`，画布无节点。\n- **Director 专业对象**：共 **3 个**，含 1 个 Scene `SC1 / V1`、2 个 Shot `S1 / V2` 和 `S2 / V3`。无 Entity、Segment 或 Take。\n- **SC1 当前 Plan**：狐狸在近岸蓄力，只跳过小溪一次，并在对岸落地站稳。`S1` 交代近岸蓄力、起跳到腾空。`S2` 接续同一次腾空，确认狐狸在对岸落地站稳，且没有第二次起跳。\n- **专业快照**：processes、tasks、attempts 均为 **0**。",
+  "event_history_sha256": "563153709486edd7010a8854e7aebc1a597ea155d6cedc9825422807e9c1639c",
+  "source": {
+    "repo_head": "d6b6731e44b21260885160bd9e6825a7ed274143",
+    "repo_dirty_entries": 367,
+    "no_source_changes_in_this_stage": true
+  },
+  "limitations": [
+    "C1/ST1 is the isolated sample, not the real I4c Wait story",
+    "Canvas contains zero nodes, so @-mention selection was not exercised",
+    "History list and GET read-back passed; explicit POST resume was not executed after the client safety gate blocked that call"
+  ],
+  "director_object_count": 3
+}

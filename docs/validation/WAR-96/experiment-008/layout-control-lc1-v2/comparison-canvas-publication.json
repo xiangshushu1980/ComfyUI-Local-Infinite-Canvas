@@ -1,0 +1,19 @@
+{
+  "status": "PASS_API_COMPARISON_PUBLISHED",
+  "atUtc": "2026-11-19T10:41:06.583888+00:00",
+  "oldNodeCount": 65,
+  "newNodeCount": 66,
+  "newNodeId": "war96-008-lc1-abcd-compare",
+  "newEdges": 4,
+  "oldNodesPreserved": true,
+  "oldConnectionsPreserved": true,
+  "browserPixelsVerified": false,
+  "sourcePngSha256": "c8e5081a86a4d2d2e15485c9f883e442e79f146f4bd26752a8a7abc02786e519",
+  "originalImagesSha256": {
+    "A": "da0017d3e5346ad71571821f6377027510ab797f38069a19b76449e20620ff37",
+    "B": "7117f519f709c8fa1f4092dc5a7130dd212c9aa607622dabc7d40bc812f2973d",
+    "C": "3b2e2d0528e8f352f287b2ff999b7b889bb485cf75cde4872ff6f3488ddf4b4f",
+    "D": "471f58b2cd1a05a3c8b228a98c7833d137d1358d37e6db0de4f78c2559342a3c"
+  },
+  "publicationDurationMs": 281
+}

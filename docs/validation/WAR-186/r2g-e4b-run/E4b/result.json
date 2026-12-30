@@ -1,0 +1,15 @@
+{
+  "group": "E4b",
+  "success": true,
+  "seconds_submit_to_history": 28.054200121994654,
+  "sampled_peak_gpu_mib": 6256,
+  "sampled_peak_wsl_ram_mib": 10459,
+  "sampled_peak_swap_mib": 119,
+  "samples": 27,
+  "output": [
+    {
+      "file": "output-11-0.png",
+      "sha256": "e737fb9208e95ab87143c31d54d05f23d0566aaf50f9d523721c836fed300db7"
+    }
+  ]
+}

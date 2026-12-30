@@ -1,0 +1,71 @@
+{
+  "segments": [
+    {
+      "start": 0.8,
+      "end": 1.98,
+      "text": "你还好吗",
+      "words": [
+        {
+          "start": 0.7200000000000002,
+          "end": 0.98,
+          "text": "你"
+        },
+        {
+          "start": 0.98,
+          "end": 1.08,
+          "text": "还"
+        },
+        {
+          "start": 1.08,
+          "end": 1.28,
+          "text": "好"
+        },
+        {
+          "start": 1.28,
+          "end": 1.98,
+          "text": "吗"
+        }
+      ]
+    },
+    {
+      "start": 2.6800000000000006,
+      "end": 3.52,
+      "text": "有点累",
+      "words": [
+        {
+          "start": 2.6800000000000006,
+          "end": 3.2,
+          "text": "有"
+        },
+        {
+          "start": 3.2,
+          "end": 3.32,
+          "text": "点"
+        },
+        {
+          "start": 3.32,
+          "end": 3.52,
+          "text": "累"
+        }
+      ]
+    },
+    {
+      "start": 6.960000000000001,
+      "end": 7.74,
+      "text": "谢谢你",
+      "words": [
+        {
+          "start": 6.960000000000001,
+          "end": 7.48,
+          "text": "谢谢"
+        },
+        {
+          "start": 7.48,
+          "end": 7.74,
+          "text": "你"
+        }
+      ]
+    }
+  ],
+  "method": "faster-whisper-small CPU (ASR estimate, not human listening)"
+}

@@ -1,0 +1,28 @@
+commit fce0e36b2ff8463a31c8cac5d6ce1d84280c3a26
+Author:     shushu <xiangshushu@hotmail.com>
+AuthorDate: Sat Dec 12 23:05:35 2026 +0800
+Commit:     shushu <xiangshushu@hotmail.com>
+CommitDate: Sat Dec 12 23:05:35 2026 +0800
+
+    fix(director): validate formal model identity before task admission
+
+ .../src/director-service/operator-http.ts          |  4 +--
+ .../src/director-service/personal-local.mts        |  3 +-
+ .../src/director-service/professional-text.ts      | 27 ++++++++++------
+ .../ai-director/src/director-service/read-http.ts  |  7 +++-
+ .../ai-director/src/director-service/runtime.ts    | 10 +++---
+ packages/server/src/models/director-text.ts        | 26 ++++++++++++++-
+ .../server/src/models/professional-candidates.ts   |  8 ++---
+ .../src/models/professional-provider.test.ts       | 20 ++++++++++++
+ .../server/src/models/professional-provider.ts     |  7 ++--
+ .../server/src/models/script-stage-host.test.ts    | 37 +++++++++++++++++++---
+ packages/server/src/server/director-text.ts        |  7 ++++
+ packages/shared/src/professional-model-route.ts    | 25 ++++++++++++---
+ .../src/components/canvas/canvas-strata-status.tsx |  2 +-
+ .../src/lib/agent/professional-routing.ts          |  7 +++-
+ .../workbench/tests/professional-routing.test.ts   | 11 ++++++-
+ plugins/canvas-lab-director/formal-models.test.ts  | 27 ++++++++++++++--
+ plugins/canvas-lab-director/src/formal-models.ts   | 26 ++++++++++++---
+ plugins/canvas-lab-director/src/operator.tsx       | 16 +++++-----
+ plugins/canvas-lab-director/src/script-node.tsx    | 32 +++++++------------
+ 19 files changed, 226 insertions(+), 76 deletions(-)

@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-12-11T11:40:45.049496597Z",
+  "leases": {
+    "db2d5d21-f966-40c9-933a-26e790e198b3": {
+      "acquiredAt": "2026-12-11T11:40:44.982963942Z",
+      "expiresAt": "2026-12-11T11:55:44.982963942Z",
+      "id": "db2d5d21-f966-40c9-933a-26e790e198b3",
+      "kind": "job",
+      "metadata": {},
+      "owner": "canvas-lab-chatgpt-dcr-WAR-186-R2b",
+      "resources": [
+        "gpu:0"
+      ]
+    }
+  },
+  "occupied": [
+    {
+      "expiresAt": "2026-12-11T11:55:44.982963942Z",
+      "leaseId": "db2d5d21-f966-40c9-933a-26e790e198b3",
+      "owner": "canvas-lab-chatgpt-dcr-WAR-186-R2b",
+      "resource": "gpu:0"
+    }
+  ]
+}

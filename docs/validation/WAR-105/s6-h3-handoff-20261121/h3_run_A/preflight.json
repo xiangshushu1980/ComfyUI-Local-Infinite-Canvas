@@ -1,0 +1,52 @@
+{
+  "status": "CONDITIONAL_RESEARCH_USE_PREPARED",
+  "conditionReason": "Video is a moving proxy/GS capture with white holes and mismatch to human clothing; explore leakage, not assert independent reference semantics.",
+  "userApproval": "2026-11-21 user explicitly authorized this H3 A/B/C comparative test with ref separation and weak video motion.",
+  "branch": "A",
+  "task": "WAR-105-S6-H3",
+  "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+  "textEncoder": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+  "lora": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+  "settings": {
+    "seed": 34001,
+    "steps": 8,
+    "sampler": "res_multistep",
+    "scheduler": "simple",
+    "fps": 24,
+    "frames": 141,
+    "width": 1024,
+    "height": 576
+  },
+  "reference": [
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture1_woman_lead.png",
+      "sha256": "0db06fb77dee17283b43addd4b1a22da179560be096d1711e2970995d3ad5957",
+      "role": "identity-and-clothes-only"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture2_man_follow.png",
+      "sha256": "d9ea2cfa7691f3c0352555e5635c8963e49031271a7bfa6787a4efb0d151d6e8",
+      "role": "identity-and-clothes-only"
+    },
+    {
+      "path": "/home/sean/projects/ComfyUI/input/WAR105_S6_20261121_picture3_courtyard_cleanplate.png",
+      "sha256": "71c80efaf9737115dfea9af6572d2b1b78c0d5ac7ce717b8867ddbe6fca195c6",
+      "role": "environment-and-style"
+    }
+  ],
+  "characterMap": {
+    "Subject 1": "woman leader Picture 1, green cardigan",
+    "Subject 2": "man following Picture 2, navy shirt"
+  },
+  "sceneMap": "Picture 3 clean courtyard, no humans",
+  "referenceVideo": false,
+  "noAddGuide": true,
+  "noFirstLastFrame": true,
+  "speaker": "none",
+  "workflowSha256": "f45db3e7e05e87355bdc8edf79135e4255db282abbdb186ee6a63637e5e7c6da",
+  "promptSha256": "888cde79f6d554ddbb53db2547ecfa0548a48e891b8b7c1b5e2226a43716d469",
+  "sourceWorkflow": "/home/sean/projects/canvas-lab/docs/validation/XIA-56-pure-beat-p0/run-chase/workflow.json",
+  "sourceWorkflowSHA": "d54a50568da51d19e194bd83bda845aff9e73681a848b349d4915d3c782d33d9",
+  "notYetSubmitted": true,
+  "risk": "Historical portrait faces show indoor setting and seated upper-body pose; cropped to exclude coffee cup and most hands; mismatch with walking remains possible. Weak role control cannot guarantee isolation."
+}

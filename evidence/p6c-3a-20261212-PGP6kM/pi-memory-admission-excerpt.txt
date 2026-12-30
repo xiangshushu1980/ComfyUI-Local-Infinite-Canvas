@@ -1,0 +1,20 @@
+io.acquire=(owner,meta,ttl)=>rawAcquire(owner,{...meta,caller:"strata-caller"},ttl);
+io.load=async signal=>{
+  if(!(await io.health()).loaded){
+    const deadline=Date.now()+20000;
+    for(;;){
+      signal.throwIfAborted();
+      let p;
+      try{
+        const r=await fetch("http://127.0.0.1:3190/api/resources/memory-pressure",{redirect:"error",signal:AbortSignal.any([signal,AbortSignal.timeout(2000)])});
+        if(r.ok)p=await r.json();
+      }catch{signal.throwIfAborted()}
+      const age=Date.now()-Date.parse(p?.sampledAt);
+      if(age>=-2000&&age<=10000&&["normal","warning"].includes(p?.status))break;
+      if(Date.now()>=deadline)throw new CallerError("MEMORY_ADMISSION_BLOCKED","Hive memory pressure critical or unconfirmed");
+      await delay(2000,undefined,{signal});
+    }
+  }
+  return rawLoad(signal);
+};
+const gate=createStrataExecutionGate(io,{resident:true});

@@ -1,0 +1,8 @@
+{
+  "status": "PASS_READBACK",
+  "before": 35,
+  "after": 36,
+  "nodeId": "war105-s6-restore-c2-baseline-20261121",
+  "restoredC2": true,
+  "newGpuJobs": 0
+}

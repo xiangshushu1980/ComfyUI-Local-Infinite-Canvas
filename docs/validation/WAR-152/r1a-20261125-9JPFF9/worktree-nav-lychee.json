@@ -1,0 +1,42 @@
+{
+  "total": 2,
+  "unique": 2,
+  "successful": 1,
+  "unknown": 0,
+  "unsupported": 0,
+  "timeouts": 0,
+  "redirects": 0,
+  "remaps": 0,
+  "excludes": 1,
+  "errors": 0,
+  "cached": 0,
+  "success_map": {},
+  "error_map": {},
+  "timeout_map": {},
+  "suggestion_map": {},
+  "redirect_map": {},
+  "excluded_map": {
+    "/home/sean/projects/canvas-lab-worktrees/war-151-i1-20261124/docs/validation/WAR-126/WAR-151-integration-transfer-20261124.md": [
+      {
+        "url": "https://linear.app/xiangshushu/issue/WAR-151",
+        "status": {
+          "text": "Excluded",
+          "details": "This is due to your 'exclude' values"
+        },
+        "span": {
+          "line": 3,
+          "column": 7
+        },
+        "duration": {
+          "secs": 0,
+          "nanos": 541
+        }
+      }
+    ]
+  },
+  "duration": {
+    "secs": 0,
+    "nanos": 1167478
+  },
+  "detailed_stats": false
+}

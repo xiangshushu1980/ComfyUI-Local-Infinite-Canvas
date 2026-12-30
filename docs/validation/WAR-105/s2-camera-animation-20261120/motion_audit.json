@@ -1,0 +1,23 @@
+{
+  "frames": 168,
+  "fps": 24,
+  "cameraStartXYZ": [
+    2.05,
+    -2.05,
+    1.72
+  ],
+  "cameraEndXYZ": [
+    1.25,
+    -1.73,
+    1.62
+  ],
+  "totalPathUnits": 0.867977,
+  "maxStepUnits": 0.007796,
+  "cameraSpeedStepUnitsMin": 9.042e-05,
+  "meanFramePixelDifferenceDownsampled": 1.64721,
+  "p95FramePixelDifferenceDownsampled": 2.03285,
+  "maxFramePixelDifferenceDownsampled": 2.06225,
+  "maxDiffFrameTransition": 82,
+  "allFramesValid": true,
+  "note": "Frame difference is a numerical motion continuity screening, not optical-flow or geometry correctness ground truth"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "FOUND",
+  "path": "/home/sean/projects/canvas-lab/docs/validation/WAR-108/roi-artifact-audit-20261122/README.md",
+  "sha256": "61069e9821ff13603023883b8968d93c6279f165dd1585dbbb74ea0bf9154c29",
+  "line_start": 1,
+  "line_end": 5,
+  "text": "# WAR-108｜高斯近物/边缘“光斑”候选证据（R0-close；2026-11-22）\n\n**性质：离线只读定位/CPU 抽帧，不是一次新的 H3 视频生成，也不是最终缺陷标注。**\n\n## 用户新定义\n",
+  "next_line": 6,
+  "total_lines": 21,
+  "generation_bound": true,
+  "snapshot_generation": null,
+  "source_id": "0f87de6aa94f69ad9d449163",
+  "scope": "docs",
+  "branch": "refs/heads/war-35-schema-freeze-review-20261114",
+  "head": "78f16a627c9f4d63c6bfad59e8b10b1da915a823",
+  "source_status": "tracked_clean"
+}

@@ -1,0 +1,95 @@
+{
+  "resolution": [
+    960,
+    540
+  ],
+  "sourceModelSha256": "r2c-florence-cpu-text-bbox-plus-seeded-grabcut",
+  "maskEncoding": "uint8 255 foreground",
+  "confidenceIsSyntheticAPIPlaceholder": true,
+  "instances": [
+    {
+      "shot": "A_push",
+      "frame": 1,
+      "instance": 0,
+      "label": "stone lantern",
+      "confidence": 1.0,
+      "maskConfidenceIsSyntheticPlaceholder": true,
+      "boxXYXY": [
+        452.6400146484375,
+        332.3699951171875,
+        493.9200134277344,
+        403.1099853515625
+      ],
+      "maskPixelCount": 1275,
+      "maskBinary": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/A_push_f0001_stone-lantern-seeded.bin",
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/A_push_f0001_stone-lantern-seeded.png",
+      "sourceMaskSHA256": "817709e3a51745b0f33ee2e53bb8581b72fe55b6c44974537de93d68a7cafa9c",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0001.png",
+      "anchorProvenance": "WAR-105 S3 human-selected stone lantern top/bottom 3D proxy",
+      "sourceImageSHA256": "8fc5de14bc01a56ccb57547bf3a7c01d825e2be8434762ec411cfef6789d769b"
+    },
+    {
+      "shot": "A_push",
+      "frame": 144,
+      "instance": 0,
+      "label": "stone lantern",
+      "confidence": 1.0,
+      "maskConfidenceIsSyntheticPlaceholder": true,
+      "boxXYXY": [
+        437.2799987792969,
+        335.07000732421875,
+        487.20001220703125,
+        417.69000244140625
+      ],
+      "maskPixelCount": 1352,
+      "maskBinary": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/A_push_f0144_stone-lantern-seeded.bin",
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/A_push_f0144_stone-lantern-seeded.png",
+      "sourceMaskSHA256": "29c1d288ad46e32a9985c040e524f6ae5d9952d96e1e85884159c6f77734e68f",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/A_push/frames/frame_0144.png",
+      "anchorProvenance": "WAR-105 S3 human-selected stone lantern top/bottom 3D proxy",
+      "sourceImageSHA256": "575ba3274ad82834c9a90577631a4f59822ae02221f928449bdfcb52aa619ed0"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 1,
+      "instance": 0,
+      "label": "stone lantern",
+      "confidence": 1.0,
+      "maskConfidenceIsSyntheticPlaceholder": true,
+      "boxXYXY": [
+        452.6400146484375,
+        327.510009765625,
+        484.32000732421875,
+        390.1499938964844
+      ],
+      "maskPixelCount": 1276,
+      "maskBinary": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/D_truck_f0001_stone-lantern-seeded.bin",
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/D_truck_f0001_stone-lantern-seeded.png",
+      "sourceMaskSHA256": "cede1ab717de545ee8710cea2258aa52e96dea2da1abb8e7a3009c37e3ddacf4",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0001.png",
+      "anchorProvenance": "WAR-105 S3 human-selected stone lantern top/bottom 3D proxy",
+      "sourceImageSHA256": "ca04c30c15af74af583e2eb81c1136a69e5b9902805a0821d7b0ed4c746c8976"
+    },
+    {
+      "shot": "D_truck",
+      "frame": 144,
+      "instance": 0,
+      "label": "stone lantern",
+      "confidence": 1.0,
+      "maskConfidenceIsSyntheticPlaceholder": true,
+      "boxXYXY": [
+        436.32000732421875,
+        325.3500061035156,
+        474.7200012207031,
+        396.6300048828125
+      ],
+      "maskPixelCount": 1316,
+      "maskBinary": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/D_truck_f0144_stone-lantern-seeded.bin",
+      "maskFile": "/home/sean/projects/canvas-lab/docs/validation/WAR-126/r2c-stone-lantern-seeded-masks/D_truck_f0144_stone-lantern-seeded.png",
+      "sourceMaskSHA256": "f6710da3228b1701bade493b2893711a0e51bf31d61fb3beb9532d9826f32c55",
+      "sourcePng": "/mnt/i/BlenderAssets/Incoming/WAR105-s4-camera-basics-20261121/D_truck/frames/frame_0144.png",
+      "anchorProvenance": "WAR-105 S3 human-selected stone lantern top/bottom 3D proxy",
+      "sourceImageSHA256": "bbf7c984b49b142562a94bfc2a51b13a909bcc0c70f451ca70bad6f91e1e7034"
+    }
+  ]
+}

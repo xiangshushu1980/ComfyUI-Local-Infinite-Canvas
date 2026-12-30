@@ -1,0 +1,326 @@
+[
+  {
+    "label": "cold-1-none-1",
+    "phase": "phase1",
+    "pid": 62898,
+    "started": "2026-12-06T05:18:43.185Z",
+    "elapsedMs": 1491,
+    "affinity": false,
+    "affinitySha": null,
+    "localSha": "c6999753d33249001260ef45dd81251b52b3cc873870d87320ac559e91ebb2cc",
+    "inputItems": 3,
+    "inputShas": [
+      "fdebf9f2266344b168fdbc9752c7875727c43d335a2d9bbdf61ae355c8199f4f",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "8e0c5d9f641da110b3d6e89ac46deb73371cb2217e147ab2596ddda70f7904d4"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6800,
+    "cached": 0,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "B4351E0F",
+    "match": true,
+    "answerLength": 8
+  },
+  {
+    "label": "cold-1-fixed-1",
+    "phase": "phase1",
+    "pid": 62898,
+    "started": "2026-12-06T05:18:44.677Z",
+    "elapsedMs": 2051,
+    "affinity": true,
+    "affinitySha": "0290008973423f91ebeae76dd39baf0d3668b15c083e19d1a7b0205ca4550331",
+    "localSha": "714d4e4ea766008ec1248893843468afc008c78313b014f0a9b295128f96ec84",
+    "inputItems": 3,
+    "inputShas": [
+      "a13ddc8b7cc9f56e94a8b2cab92a112c783c3eac6ee2628f6bd5c60ee6d1bf2b",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "3675ee86f0303de5b9a27bc4c3977c03c32df7e48d45ecf2b5469b6893200e30"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6799,
+    "cached": 3968,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "01A45EBF",
+    "match": true,
+    "answerLength": 8
+  },
+  {
+    "label": "cold-1-rotating-1",
+    "phase": "phase1",
+    "pid": 62898,
+    "started": "2026-12-06T05:18:46.729Z",
+    "elapsedMs": 1832,
+    "affinity": true,
+    "affinitySha": "7629c30452777579d32009ff40a9559f922db98449911a71a26ff6bb15ea011b",
+    "localSha": "79097e42be70b0ac9e68d35756b3a83e752ff115b738b8080753152045b4a8ed",
+    "inputItems": 3,
+    "inputShas": [
+      "a2da415c7aa013295197e6c6f21d00ef525c8fed0747b0cc3746d4e57ee4d7a3",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "d8daa0477342b21b61cdf00fdb6477fe16053526fe3319cf492615d7df0ee2b7"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6800,
+    "cached": 3968,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "7FE0F6D5",
+    "match": true,
+    "answerLength": 8
+  },
+  {
+    "label": "cold-1-fixed-2",
+    "phase": "phase1",
+    "pid": 62898,
+    "started": "2026-12-06T05:18:48.561Z",
+    "elapsedMs": 1717,
+    "affinity": true,
+    "affinitySha": "0290008973423f91ebeae76dd39baf0d3668b15c083e19d1a7b0205ca4550331",
+    "localSha": "be749d7540a82525dffa3e15032d613e77a9205a7e2ae6cd313407aaa8964b33",
+    "inputItems": 3,
+    "inputShas": [
+      "a13ddc8b7cc9f56e94a8b2cab92a112c783c3eac6ee2628f6bd5c60ee6d1bf2b",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "479430e2597df1cfe178dee83d86d18a24336769954f81d922bd1fb0d59aaab8"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6799,
+    "cached": 6656,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "29F361D5",
+    "match": true,
+    "answerLength": 8
+  },
+  {
+    "label": "cold-1-rotating-2",
+    "phase": "phase1",
+    "pid": 62898,
+    "started": "2026-12-06T05:18:50.279Z",
+    "elapsedMs": 1879,
+    "affinity": true,
+    "affinitySha": "26fc8ba97a40833fb4033518ad4d32b50ce852e5ac51f07bda3398cd846bc96c",
+    "localSha": "e26476c7ff9519bb06e873d1edf55cdca20634b507b068cc67c100b79b0e8bed",
+    "inputItems": 3,
+    "inputShas": [
+      "a2da415c7aa013295197e6c6f21d00ef525c8fed0747b0cc3746d4e57ee4d7a3",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "2f9b729b8c43c60e8c758e82bcdff3c6cef4037b93d8bcc3eb788eade8c0bac1"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6797,
+    "cached": 0,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "F93ED39F",
+    "match": true,
+    "answerLength": 8
+  },
+  {
+    "label": "cold-1-none-2",
+    "phase": "phase1",
+    "pid": 62898,
+    "started": "2026-12-06T05:18:52.159Z",
+    "elapsedMs": 1843,
+    "affinity": false,
+    "affinitySha": null,
+    "localSha": "2ffc8736d726a42a4887a01702ea4f92d140478db52068cb8e043adfac2c5a7d",
+    "inputItems": 3,
+    "inputShas": [
+      "fdebf9f2266344b168fdbc9752c7875727c43d335a2d9bbdf61ae355c8199f4f",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "41006400d42a86715832631a41c787adea35a7f3fa48d23bcacd7294b907417b"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6799,
+    "cached": 3968,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "5187F473",
+    "match": true,
+    "answerLength": 8
+  },
+  {
+    "label": "cold-1-rotating-3",
+    "phase": "phase1",
+    "pid": 62898,
+    "started": "2026-12-06T05:18:54.003Z",
+    "elapsedMs": 1672,
+    "affinity": true,
+    "affinitySha": "c86ca0024308d14102aef80bde9e05df0334850ca670b08d7f993e1843ec881b",
+    "localSha": "36edaa32619e2898169b985fd8882d24221776dd17de9608d152a8e2d62647a2",
+    "inputItems": 3,
+    "inputShas": [
+      "a2da415c7aa013295197e6c6f21d00ef525c8fed0747b0cc3746d4e57ee4d7a3",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "574b756800c20b630e38094d5a031ff955d73426b3aeae52d3a52e60c1e3a4ec"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6799,
+    "cached": 3968,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "9263D8E9",
+    "match": true,
+    "answerLength": 8
+  },
+  {
+    "label": "cold-1-none-3",
+    "phase": "phase1",
+    "pid": 62898,
+    "started": "2026-12-06T05:18:55.676Z",
+    "elapsedMs": 1926,
+    "affinity": false,
+    "affinitySha": null,
+    "localSha": "5c6dcbfb9ee54407b3c46da132511e56aef96b4ca762157f0b0e64a6431e720b",
+    "inputItems": 3,
+    "inputShas": [
+      "fdebf9f2266344b168fdbc9752c7875727c43d335a2d9bbdf61ae355c8199f4f",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "3e4f8c40aa50607c2caca707366eeccf95535f92a210d03d2b7276f394807833"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6799,
+    "cached": 3968,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "9BE22AAA",
+    "match": true,
+    "answerLength": 8
+  },
+  {
+    "label": "cold-1-fixed-3",
+    "phase": "phase1",
+    "pid": 62898,
+    "started": "2026-12-06T05:18:57.603Z",
+    "elapsedMs": 2600,
+    "affinity": true,
+    "affinitySha": "0290008973423f91ebeae76dd39baf0d3668b15c083e19d1a7b0205ca4550331",
+    "localSha": "95f5753011e9fca1ad0fe351cf17af89081465057527890ae54b39a84156bb6a",
+    "inputItems": 3,
+    "inputShas": [
+      "a13ddc8b7cc9f56e94a8b2cab92a112c783c3eac6ee2628f6bd5c60ee6d1bf2b",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "aab4497da39f4c65ed98ba15cf5d49e554d90cee13c08eccf994ee653cd60219"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6797,
+    "cached": 6656,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "019DE189",
+    "match": true,
+    "answerLength": 8
+  },
+  {
+    "label": "cold-2-fixed-1",
+    "phase": "phase1",
+    "pid": 62898,
+    "started": "2026-12-06T05:19:00.204Z",
+    "elapsedMs": 1455,
+    "affinity": true,
+    "affinitySha": "d3e0648a61af72cde5b50c0b319d378a30d6ed423ee224b1c320fc3d959cc069",
+    "localSha": "31ff73f07e1d541a983b017c71e0bc0c16506a42a5a679c247469f52d06082f5",
+    "inputItems": 3,
+    "inputShas": [
+      "ce2a417f41d6900f47983059c48052bdfc62331f61e8e0e3b5ec58e463c40df8",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "ab837979b186ac5d7eecd783d65315225a144f36b7f2799f3e7ff955211969f3"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6798,
+    "cached": 0,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "1237E7B2",
+    "match": true,
+    "answerLength": 8
+  },
+  {
+    "label": "cold-2-rotating-1",
+    "phase": "phase1",
+    "pid": 62898,
+    "started": "2026-12-06T05:19:01.660Z",
+    "elapsedMs": 1723,
+    "affinity": true,
+    "affinitySha": "b9f939a754f9ad3955a7dd90eb2d1929d560c5dfdf7b03a41f0260ed31f58bc0",
+    "localSha": "a094088a2a28e0b05600ab204899c2c6aa9572c3ef085f03cd436adf061c45e9",
+    "inputItems": 3,
+    "inputShas": [
+      "22ca228c9889e4ae51dcf3cad311155e96912b2bd7bd8cca1b43686caedb9a57",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "1e89ae0695383d56ba0e0cf4a2c4c38cfd57fa2c264e2432983fd5bea282781d"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6797,
+    "cached": 3968,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "6FA74989",
+    "match": true,
+    "answerLength": 8
+  },
+  {
+    "label": "cold-2-none-1",
+    "phase": "phase1",
+    "pid": 62898,
+    "started": "2026-12-06T05:19:03.384Z",
+    "elapsedMs": 1811,
+    "affinity": false,
+    "affinitySha": null,
+    "localSha": "08e099974faa29b088790c3387f7158d1b4d9eef2cab140d858d4dcb8857aac3",
+    "inputItems": 3,
+    "inputShas": [
+      "6c54080d32890ab7c5bfb0ce20ddb43eddb84ef719f034ef092b822939178c22",
+      "1a343c2f0a511478634a214efa1998d2b2ad353004b5915dc37b9291c2e87bf2",
+      "abca99198e2d7dfcf9ec5340b6db16b4ef74322af8708bf2ebe5f47849866f84"
+    ],
+    "toolsSha": "c46d44bbb755eb161d63a81edea5645869b7d7a89dfef47ccb32ab4e7104928a",
+    "settingsHash": "64c2e1d85de98004bf0e6ccb23c9d6f97a4ea660c846dd623b256e4835e1b97d",
+    "input": 6799,
+    "cached": 3968,
+    "write": 0,
+    "outputTypes": [
+      "message"
+    ],
+    "expected": "C51C2D4A",
+    "match": false,
+    "answerLength": 9
+  }
+]

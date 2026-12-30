@@ -1,0 +1,67 @@
+{
+  "stage": "WAR-126 R2 independent Courtyard input compatibility",
+  "sourceFile": "/mnt/c/Users/xiang/Pictures/360/scene.ply",
+  "sha256": "58a7d31de8557dbea2c38f43da9a14ce4359425712bc0c815b1c048d3a86ee58",
+  "bytes": 100903963,
+  "numberOfGaussians": 1801850,
+  "format": "binary_little_endian standard gaussian PLY",
+  "requiredFields": [
+    "x",
+    "y",
+    "z",
+    "f_dc_0",
+    "f_dc_1",
+    "f_dc_2",
+    "opacity",
+    "scale_0",
+    "scale_1",
+    "scale_2",
+    "rot_0",
+    "rot_1",
+    "rot_2",
+    "rot_3"
+  ],
+  "missing": [],
+  "parser": "actual PlayCanvas PlyParser intercepted before GPU resource creation",
+  "parseMs": 134.87,
+  "sampleStride": 10,
+  "sampleCount": 180185,
+  "nonfiniteSampleXYZ": 0,
+  "localRawXYZBounds": [
+    -9.603947639465332,
+    -6.4279608726501465,
+    -0.9408172965049744,
+    6.504263401031494,
+    3.1503891944885254,
+    5.4143548011779785
+  ],
+  "trimmedRawXYZ2to98": [
+    [
+      -4.234156131744385,
+      3.362612009048462
+    ],
+    [
+      -3.769242763519287,
+      2.3111252784729004
+    ],
+    [
+      -0.7452883124351501,
+      2.819819211959839
+    ]
+  ],
+  "provisionalCellSizeLocalUnits": 0.21705051830836705,
+  "sampleSpatialBucketCount": 7625,
+  "testSpatialHashMs": 702.05,
+  "coordinateSystem": "source PLY / Blender-like Z-up; not world meters",
+  "actualSplatGridFromUpstream": false,
+  "independentScene": true,
+  "renderVerified": false,
+  "segmentationVerified": false,
+  "sourceImagesPresent": true,
+  "cameraTrajectoriesPresent": true,
+  "cameraConsistencyVerified": false,
+  "sourceMaskAvailability": "missing semantic masks for this scene",
+  "gpuUsed": false,
+  "originalFileModified": false,
+  "notes": "No object labels or Room/Floor/Portal recovered. Camera needs source Blender transform and FOV verification; cannot call this a second-scene semantic transfer."
+}

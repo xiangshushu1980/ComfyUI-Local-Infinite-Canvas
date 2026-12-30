@@ -1,0 +1,1101 @@
+{
+  "status": "FULL_4_SHOT_STORYBOARD_RENDERED-REVIEW_PENDING",
+  "case": "D《错过的钥匙》",
+  "sourceSha": "58c5895d5d041703fca10f56ffcb96792796953803d32c66edcb7f94b7c7318f",
+  "pilotRevision": "6cbcaf51a55e4bb0a097147eb34dd3cb",
+  "sourceSpecSha": "a8195fb72b20b6feeeafa1c7d2fded0443ae4663eb39352e0087482d5d515632",
+  "blenderSceneSha": "5147d7869bd0808397a00c6c8cca80a5b8a703765ac6a55974d49bf5a4879a1f",
+  "geometryReportSha": "6a5a57b9b8e38ab7eebff76e91ccfea14407a1f7a881df55dae1b96592d6dbea",
+  "fourShots": [
+    "Shot01",
+    "Shot02",
+    "Shot03",
+    "Shot04"
+  ],
+  "frames": [
+    {
+      "shot": "Shot01",
+      "frame": 1,
+      "filename": "storyboard-shot01-f001.png",
+      "sha256": "34f3827d4f15b7f11ec58414b39c8c91cbf55e9e8a063e1a27275e6981747270",
+      "bytes": 501162,
+      "narrativeState": "寻找与办公室定位",
+      "audienceKnowledge": "钥匙被文件遮住，不提前展示"
+    },
+    {
+      "shot": "Shot01",
+      "frame": 8,
+      "filename": "storyboard-shot01-f008.png",
+      "sha256": "411ba98aff1dfaf2d6175037c19c9ec4022e7dbb98f9ec165d1c269119050019",
+      "bytes": 500791,
+      "narrativeState": "起提文件切出",
+      "audienceKnowledge": "寻找行动开始，答案仍未知"
+    },
+    {
+      "shot": "Shot02",
+      "frame": 18,
+      "filename": "storyboard-shot02-f018.png",
+      "sha256": "d95bbecf330aeb4a76529bea74bd4107e6d4b31e2832117e8956b8add90a4806",
+      "bytes": 510319,
+      "narrativeState": "首次露钥匙",
+      "audienceKnowledge": "观众可先于角色知道 K 位置"
+    },
+    {
+      "shot": "Shot02",
+      "frame": 28,
+      "filename": "storyboard-shot02-f028.png",
+      "sha256": "f2c4012a9dfceac1c2443a88acbf514c111db96c6a2749675af207d772e876b7",
+      "bytes": 512137,
+      "narrativeState": "蓝夹落下过程",
+      "audienceKnowledge": "观众理解无意再次遮挡的原因"
+    },
+    {
+      "shot": "Shot02",
+      "frame": 35,
+      "filename": "storyboard-shot02-f035.png",
+      "sha256": "7502397de160d1cedeb4fd6e0fa653f599d63102f6899a946984052a28b62a3c",
+      "bytes": 510879,
+      "narrativeState": "蓝夹已遮钥匙",
+      "audienceKnowledge": "遮挡应由蓝夹而非纸叠造成"
+    },
+    {
+      "shot": "Shot02",
+      "frame": 40,
+      "filename": "storyboard-shot02-f040.png",
+      "sha256": "25a562f1007fb9c9bf788ce0dc6dafc0d44dd2cd49cffc92141503f4cb9ae5d7",
+      "bytes": 513497,
+      "narrativeState": "右手轻理切点",
+      "audienceKnowledge": "动作未完成，留给 Shot03"
+    },
+    {
+      "shot": "Shot03",
+      "frame": 41,
+      "filename": "storyboard-shot03-f041.png",
+      "sha256": "5617bf02f3ed5b66bddd996c3d40798dd1c13bc5002ceba2426bcff9f08d7835",
+      "bytes": 521166,
+      "narrativeState": "承接同一右手运动",
+      "audienceKnowledge": "周只关注覆盖区域，不知道钥匙先露出"
+    },
+    {
+      "shot": "Shot03",
+      "frame": 54,
+      "filename": "storyboard-shot03-f054.png",
+      "sha256": "5cd0167f09e4ebf5e370e1f97e007c54f7be835529b1f92d24f7fec89db0bb71",
+      "bytes": 519503,
+      "narrativeState": "周的问句打断",
+      "audienceKnowledge": "正在运动的右手应在发问后才停"
+    },
+    {
+      "shot": "Shot03",
+      "frame": 61,
+      "filename": "storyboard-shot03-f061.png",
+      "sha256": "c991465891fa6a14c4cbea3c10b06f75bb13ad17953c99a6e0f997fef472877e",
+      "bytes": 519164,
+      "narrativeState": "移夹与首次确认",
+      "audienceKnowledge": "林第一次发现 K，K 还没拿"
+    },
+    {
+      "shot": "Shot03",
+      "frame": 67,
+      "filename": "storyboard-shot03-f067.png",
+      "sha256": "4cef9db65d977a78f81af4129438e844d082478b481236526b7166452303bf30",
+      "bytes": 519164,
+      "narrativeState": "第四句结束，交付尚未启动",
+      "audienceKnowledge": "钥匙仍在桌面，周未伸手"
+    },
+    {
+      "shot": "Shot04",
+      "frame": 73,
+      "filename": "storyboard-shot04-f073.png",
+      "sha256": "79c9d87a79c4c455236f4af15ab663fd986905ddb05381f564eb295f3355f609",
+      "bytes": 522364,
+      "narrativeState": "周先伸出右掌",
+      "audienceKnowledge": "唯一钥匙仍在桌面"
+    },
+    {
+      "shot": "Shot04",
+      "frame": 85,
+      "filename": "storyboard-shot04-f085.png",
+      "sha256": "c637d6f6d024ac5e91f9ca445b487731f002b4e9652c19f2c38737910b51db78",
+      "bytes": 521742,
+      "narrativeState": "林右手起取",
+      "audienceKnowledge": "钥匙从桌面转为林右手"
+    },
+    {
+      "shot": "Shot04",
+      "frame": 94,
+      "filename": "storyboard-shot04-f094.png",
+      "sha256": "a30aa105249264d89feb250213b4c0bed729a83bc5257c9c0d211646d83eebcb",
+      "bytes": 521583,
+      "narrativeState": "共同接触",
+      "audienceKnowledge": "双方短暂共同持有"
+    },
+    {
+      "shot": "Shot04",
+      "frame": 101,
+      "filename": "storyboard-shot04-f101.png",
+      "sha256": "fad52acd9f8b9e8a635ddaa9cb6976ae1ce0164a12eb070dec90cedf8b067855",
+      "bytes": 522137,
+      "narrativeState": "周右手独立持有",
+      "audienceKnowledge": "林右手松开"
+    },
+    {
+      "shot": "Shot04",
+      "frame": 111,
+      "filename": "storyboard-shot04-f111.png",
+      "sha256": "1707192369a706beefd7faf5cab75e292c2cc9289c82cc69170771644c0204fa",
+      "bytes": 528130,
+      "narrativeState": "周持钥匙向门走",
+      "audienceKnowledge": "周离开、林留下"
+    }
+  ],
+  "checks": {
+    "shot02To03RHandDisplacementMeters": 0.01,
+    "shot03To04KeyMovementMeters": 0.0,
+    "preShot04KeyStationary": true,
+    "folderStaysPutAtCut": true,
+    "paperStackStaysPutAtCut": true,
+    "keyNotDuplicated": true,
+    "noFormalApproval": true
+  },
+  "sampledState": {
+    "1": {
+      "linRightWorld": [
+        -0.21,
+        0.11,
+        0.9
+      ],
+      "linLeftWorld": [
+        -0.1,
+        0.1,
+        0.92
+      ],
+      "zhouRightWorld": [
+        1.72,
+        -0.98,
+        0.9
+      ],
+      "linRootWorld": [
+        0.42,
+        -0.28,
+        0.0
+      ],
+      "zhouRootWorld": [
+        2.0,
+        -1.3,
+        0.0
+      ],
+      "paperWorld": [
+        -0.265,
+        0.45,
+        0.765
+      ],
+      "stackWorld": [
+        0.07,
+        0.45,
+        0.79
+      ],
+      "folderWorld": [
+        -0.79,
+        0.12,
+        0.77
+      ],
+      "uniqueKeyGroupTranslation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "8": {
+      "linRightWorld": [
+        -0.2079,
+        0.1086,
+        0.8963
+      ],
+      "linLeftWorld": [
+        -0.0742,
+        0.0963,
+        0.926
+      ],
+      "zhouRightWorld": [
+        1.6758,
+        -0.9157,
+        0.9
+      ],
+      "linRootWorld": [
+        0.42,
+        -0.28,
+        0.0
+      ],
+      "zhouRootWorld": [
+        1.9558,
+        -1.2357,
+        0.0
+      ],
+      "paperWorld": [
+        -0.24,
+        0.45,
+        0.775
+      ],
+      "stackWorld": [
+        0.07,
+        0.45,
+        0.79
+      ],
+      "folderWorld": [
+        -0.79,
+        0.12,
+        0.77
+      ],
+      "uniqueKeyGroupTranslation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "18": {
+      "linRightWorld": [
+        -0.18,
+        0.09,
+        0.89
+      ],
+      "linLeftWorld": [
+        -0.03,
+        0.09,
+        0.98
+      ],
+      "zhouRightWorld": [
+        1.52,
+        -0.73,
+        0.9
+      ],
+      "linRootWorld": [
+        0.42,
+        -0.28,
+        0.0
+      ],
+      "zhouRootWorld": [
+        1.8,
+        -1.05,
+        0.0
+      ],
+      "paperWorld": [
+        0.07,
+        0.45,
+        0.828
+      ],
+      "stackWorld": [
+        0.07,
+        0.45,
+        0.79
+      ],
+      "folderWorld": [
+        -0.79,
+        0.12,
+        0.77
+      ],
+      "uniqueKeyGroupTranslation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "28": {
+      "linRightWorld": [
+        -0.0007,
+        -0.1179,
+        0.9026
+      ],
+      "linLeftWorld": [
+        -0.1,
+        0.12,
+        1.06
+      ],
+      "zhouRightWorld": [
+        1.3131,
+        -0.5779,
+        0.9
+      ],
+      "linRootWorld": [
+        0.42,
+        -0.28,
+        0.0
+      ],
+      "zhouRootWorld": [
+        1.5931,
+        -0.8979,
+        0.0
+      ],
+      "paperWorld": [
+        0.07,
+        0.45,
+        0.828
+      ],
+      "stackWorld": [
+        0.07,
+        0.45,
+        0.79
+      ],
+      "folderWorld": [
+        -0.26,
+        0.42,
+        1.05
+      ],
+      "uniqueKeyGroupTranslation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "35": {
+      "linRightWorld": [
+        0.09,
+        -0.23,
+        0.91
+      ],
+      "linLeftWorld": [
+        -0.14,
+        0.38,
+        0.94
+      ],
+      "zhouRightWorld": [
+        1.06,
+        -0.38,
+        0.9
+      ],
+      "linRootWorld": [
+        0.42,
+        -0.28,
+        0.0
+      ],
+      "zhouRootWorld": [
+        1.34,
+        -0.7,
+        0.0
+      ],
+      "paperWorld": [
+        0.07,
+        0.45,
+        0.828
+      ],
+      "stackWorld": [
+        0.07,
+        0.45,
+        0.79
+      ],
+      "folderWorld": [
+        -0.1,
+        0.45,
+        0.824
+      ],
+      "uniqueKeyGroupTranslation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "39": {
+      "linRightWorld": [
+        -0.1239,
+        0.0657,
+        0.8652
+      ],
+      "linLeftWorld": [
+        0.0392,
+        0.0126,
+        0.8828
+      ],
+      "zhouRightWorld": [
+        0.9002,
+        -0.2392,
+        0.9
+      ],
+      "linRootWorld": [
+        0.3125,
+        -0.3875,
+        0.0
+      ],
+      "zhouRootWorld": [
+        1.1802,
+        -0.5592,
+        0.0
+      ],
+      "paperWorld": [
+        0.07,
+        0.45,
+        0.828
+      ],
+      "stackWorld": [
+        0.07,
+        0.45,
+        0.79
+      ],
+      "folderWorld": [
+        -0.1,
+        0.45,
+        0.824
+      ],
+      "uniqueKeyGroupTranslation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "40": {
+      "linRightWorld": [
+        -0.16,
+        0.1,
+        0.86
+      ],
+      "linLeftWorld": [
+        0.06,
+        -0.03,
+        0.88
+      ],
+      "zhouRightWorld": [
+        0.89,
+        -0.23,
+        0.9
+      ],
+      "linRootWorld": [
+        0.3,
+        -0.4,
+        0.0
+      ],
+      "zhouRootWorld": [
+        1.17,
+        -0.55,
+        0.0
+      ],
+      "paperWorld": [
+        0.07,
+        0.45,
+        0.828
+      ],
+      "stackWorld": [
+        0.07,
+        0.45,
+        0.79
+      ],
+      "folderWorld": [
+        -0.1,
+        0.45,
+        0.824
+      ],
+      "uniqueKeyGroupTranslation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "41": {
+      "linRightWorld": [
+        -0.17,
+        0.1,
+        0.86
+      ],
+      "linLeftWorld": [
+        0.06,
+        -0.03,
+        0.88
+      ],
+      "zhouRightWorld": [
+        0.89,
+        -0.23,
+        0.9
+      ],
+      "linRootWorld": [
+        0.3,
+        -0.4,
+        0.0
+      ],
+      "zhouRootWorld": [
+        1.17,
+        -0.55,
+        0.0
+      ],
+      "paperWorld": [
+        0.07,
+        0.45,
+        0.828
+      ],
+      "stackWorld": [
+        0.07,
+        0.45,
+        0.79
+      ],
+      "folderWorld": [
+        -0.1,
+        0.45,
+        0.824
+      ],
+      "uniqueKeyGroupTranslation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "53": {
+      "linRightWorld": [
+        -0.2885,
+        0.0607,
+        0.86
+      ],
+      "linLeftWorld": [
+        0.06,
+        -0.03,
+        0.88
+      ],
+      "zhouRightWorld": [
+        0.8212,
+        -0.2005,
+        0.9
+      ],
+      "linRootWorld": [
+        0.3,
+        -0.4,
+        0.0
+      ],
+      "zhouRootWorld": [
+        1.1012,
+        -0.5205,
+        0.0
+      ],
+      "paperWorld": [
+        0.07,
+        0.45,
+        0.828
+      ],
+      "stackWorld": [
+        0.07,
+        0.45,
+        0.79
+      ],
+      "folderWorld": [
+        -0.1,
+        0.45,
+        0.824
+      ],
+      "uniqueKeyGroupTranslation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "54": {
+      "linRightWorld": [
+        -0.29,
+        0.06,
+        0.86
+      ],
+      "linLeftWorld": [
+        0.06,
+        -0.03,
+        0.88
+      ],
+      "zhouRightWorld": [
+        0.82,
+        -0.2,
+        0.9
+      ],
+      "linRootWorld": [
+        0.3,
+        -0.4,
+        0.0
+      ],
+      "zhouRootWorld": [
+        1.1,
+        -0.52,
+        0.0
+      ],
+      "paperWorld": [
+        0.07,
+        0.45,
+        0.828
+      ],
+      "stackWorld": [
+        0.07,
+        0.45,
+        0.79
+      ],
+      "folderWorld": [
+        -0.1,
+        0.45,
+        0.824
+      ],
+      "uniqueKeyGroupTranslation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "61": {
+      "linRightWorld": [
+        -0.29,
+        0.06,
+        0.86
+      ],
+      "linLeftWorld": [
+        0.44,
+        -0.18,
+        1.14
+      ],
+      "zhouRightWorld": [
+        0.82,
+        -0.2,
+        0.9
+      ],
+      "linRootWorld": [
+        0.3,
+        -0.4,
+        0.0
+      ],
+      "zhouRootWorld": [
+        1.1,
+        -0.52,
+        0.0
+      ],
+      "paperWorld": [
+        0.07,
+        0.45,
+        0.828
+      ],
+      "stackWorld": [
+        0.07,
+        0.45,
+        0.79
+      ],
+      "folderWorld": [
+        0.3,
+        -0.1,
+        1.17
+      ],
+      "uniqueKeyGroupTranslation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "67": {
+      "linRightWorld": [
+        -0.29,
+        0.06,
+        0.86
+      ],
+      "linLeftWorld": [
+        0.44,
+        -0.18,
+        1.14
+      ],
+      "zhouRightWorld": [
+        0.82,
+        -0.2,
+        0.9
+      ],
+      "linRootWorld": [
+        0.3,
+        -0.4,
+        0.0
+      ],
+      "zhouRootWorld": [
+        1.1,
+        -0.52,
+        0.0
+      ],
+      "paperWorld": [
+        0.07,
+        0.45,
+        0.828
+      ],
+      "stackWorld": [
+        0.07,
+        0.45,
+        0.79
+      ],
+      "folderWorld": [
+        0.3,
+        -0.1,
+        1.17
+      ],
+      "uniqueKeyGroupTranslation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "68": {
+      "linRightWorld": [
+        -0.2912,
+        0.0619,
+        0.86
+      ],
+      "linLeftWorld": [
+        0.4388,
+        -0.1781,
+        1.14
+      ],
+      "zhouRightWorld": [
+        0.8122,
+        -0.1962,
+        0.9006
+      ],
+      "linRootWorld": [
+        0.2988,
+        -0.3981,
+        0.0
+      ],
+      "zhouRootWorld": [
+        1.1,
+        -0.52,
+        0.0
+      ],
+      "paperWorld": [
+        0.07,
+        0.45,
+        0.828
+      ],
+      "stackWorld": [
+        0.07,
+        0.45,
+        0.79
+      ],
+      "folderWorld": [
+        0.3,
+        -0.1,
+        1.17
+      ],
+      "uniqueKeyGroupTranslation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "73": {
+      "linRightWorld": [
+        -0.321,
+        0.1087,
+        0.86
+      ],
+      "linLeftWorld": [
+        0.409,
+        -0.1313,
+        1.14
+      ],
+      "zhouRightWorld": [
+        0.65,
+        -0.13,
+        0.92
+      ],
+      "linRootWorld": [
+        0.269,
+        -0.3513,
+        0.0
+      ],
+      "zhouRootWorld": [
+        1.1,
+        -0.52,
+        0.0
+      ],
+      "paperWorld": [
+        0.07,
+        0.45,
+        0.828
+      ],
+      "stackWorld": [
+        0.07,
+        0.45,
+        0.79
+      ],
+      "folderWorld": [
+        0.3,
+        -0.1,
+        1.17
+      ],
+      "uniqueKeyGroupTranslation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "80": {
+      "linRightWorld": [
+        -0.3121,
+        0.3274,
+        0.793
+      ],
+      "linLeftWorld": [
+        0.37,
+        -0.07,
+        1.14
+      ],
+      "zhouRightWorld": [
+        0.5144,
+        -0.0929,
+        0.978
+      ],
+      "linRootWorld": [
+        0.23,
+        -0.29,
+        0.0
+      ],
+      "zhouRootWorld": [
+        1.1,
+        -0.52,
+        0.0
+      ],
+      "paperWorld": [
+        0.07,
+        0.45,
+        0.828
+      ],
+      "stackWorld": [
+        0.07,
+        0.45,
+        0.79
+      ],
+      "folderWorld": [
+        0.3,
+        -0.1,
+        1.17
+      ],
+      "uniqueKeyGroupTranslation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "85": {
+      "linRightWorld": [
+        -0.33,
+        0.44,
+        0.82
+      ],
+      "linLeftWorld": [
+        0.37,
+        -0.07,
+        1.14
+      ],
+      "zhouRightWorld": [
+        0.5,
+        -0.09,
+        1.0
+      ],
+      "linRootWorld": [
+        0.23,
+        -0.29,
+        0.0
+      ],
+      "zhouRootWorld": [
+        1.1,
+        -0.52,
+        0.0
+      ],
+      "paperWorld": [
+        0.07,
+        0.45,
+        0.828
+      ],
+      "stackWorld": [
+        0.07,
+        0.45,
+        0.79
+      ],
+      "folderWorld": [
+        0.3,
+        -0.1,
+        1.17
+      ],
+      "uniqueKeyGroupTranslation": [
+        0.0,
+        0.0,
+        0.065
+      ]
+    },
+    "94": {
+      "linRightWorld": [
+        0.4488,
+        -0.0039,
+        1.03
+      ],
+      "linLeftWorld": [
+        0.3888,
+        -0.1039,
+        1.14
+      ],
+      "zhouRightWorld": [
+        0.5,
+        -0.09,
+        1.0
+      ],
+      "linRootWorld": [
+        0.2488,
+        -0.3239,
+        0.0
+      ],
+      "zhouRootWorld": [
+        1.1,
+        -0.52,
+        0.0
+      ],
+      "paperWorld": [
+        0.07,
+        0.45,
+        0.828
+      ],
+      "stackWorld": [
+        0.07,
+        0.45,
+        0.79
+      ],
+      "folderWorld": [
+        0.3,
+        -0.1,
+        1.17
+      ],
+      "uniqueKeyGroupTranslation": [
+        0.715,
+        -0.55,
+        0.245
+      ]
+    },
+    "101": {
+      "linRightWorld": [
+        0.4374,
+        -0.08,
+        1.0126
+      ],
+      "linLeftWorld": [
+        0.42,
+        -0.16,
+        1.14
+      ],
+      "zhouRightWorld": [
+        0.56,
+        -0.11,
+        1.03
+      ],
+      "linRootWorld": [
+        0.28,
+        -0.38,
+        0.0
+      ],
+      "zhouRootWorld": [
+        1.1,
+        -0.52,
+        0.0
+      ],
+      "paperWorld": [
+        0.07,
+        0.45,
+        0.828
+      ],
+      "stackWorld": [
+        0.07,
+        0.45,
+        0.79
+      ],
+      "folderWorld": [
+        0.3,
+        -0.1,
+        1.17
+      ],
+      "uniqueKeyGroupTranslation": [
+        0.715,
+        -0.55,
+        0.245
+      ]
+    },
+    "111": {
+      "linRightWorld": [
+        0.03,
+        -0.08,
+        0.92
+      ],
+      "linLeftWorld": [
+        0.42,
+        -0.16,
+        1.14
+      ],
+      "zhouRightWorld": [
+        1.18,
+        -0.55,
+        1.03
+      ],
+      "linRootWorld": [
+        0.28,
+        -0.38,
+        0.0
+      ],
+      "zhouRootWorld": [
+        1.72,
+        -0.96,
+        0.0
+      ],
+      "paperWorld": [
+        0.07,
+        0.45,
+        0.828
+      ],
+      "stackWorld": [
+        0.07,
+        0.45,
+        0.79
+      ],
+      "folderWorld": [
+        0.3,
+        -0.1,
+        1.17
+      ],
+      "uniqueKeyGroupTranslation": [
+        0.9,
+        -0.65,
+        0.32
+      ]
+    }
+  },
+  "geometryKeyVisibility": [
+    {
+      "frame": 18,
+      "rays": 12,
+      "blocked": 0,
+      "blockers": [],
+      "inFrame": 12,
+      "keyAreaProjectedWidthPx": 70.9
+    },
+    {
+      "frame": 28,
+      "rays": 12,
+      "blocked": 0,
+      "blockers": [],
+      "inFrame": 12,
+      "keyAreaProjectedWidthPx": 70.9
+    },
+    {
+      "frame": 35,
+      "rays": 12,
+      "blocked": 9,
+      "blockers": [
+        "prop:blueFolder"
+      ],
+      "inFrame": 12,
+      "keyAreaProjectedWidthPx": 70.9
+    },
+    {
+      "frame": 40,
+      "rays": 12,
+      "blocked": 9,
+      "blockers": [
+        "prop:blueFolder"
+      ],
+      "inFrame": 12,
+      "keyAreaProjectedWidthPx": 70.9
+    }
+  ],
+  "unknown": [
+    "No formal Beat binding or WAR-35 approval",
+    "Proxy actors have no face acting/IK/continuous hand contact",
+    "No audience key comprehension test",
+    "Timing 35–40s not evaluated",
+    "Still render does not prove continuous motion, pose, gaze or handoff validity"
+  ]
+}

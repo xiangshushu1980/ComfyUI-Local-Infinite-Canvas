@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "war170-e1-last-letter",
+  "title": "最后一封信",
+  "createdAt": "2026-12-04T13:17:15.933694+00:00",
+  "updatedAt": "2026-12-04T15:56:40.745Z",
+  "nodes": [
+    {
+      "id": "war170-original",
+      "type": "multi-format-renderer:document",
+      "title": "最后一封信 · 剧本原文",
+      "position": {
+        "x": 108.916748046875,
+        "y": 136.91668701171875
+      },
+      "width": 560,
+      "height": 600,
+      "metadata": {
+        "content": "第一章：约定\n- SC1 咖啡馆/傍晚/20秒：林雨坐在窗边，拿着未拆的信。店员陈默放下咖啡，说“他让我把这个交给你。”林雨低头不语。\n- SC2 火车站候车厅/夜晚/15秒：林雨拖着行李箱，取出信，犹豫后拆开。广播提示列车即将出发。\n\n第二章：回来\n- SC3 火车站站台/夜晚/20秒：林雨读完信，眼眶微红。信中写“如果你愿意，明天我还在老地方等你。”她看着驶来的列车，转身离开。\n- SC4 咖啡馆/次日清晨/25秒：陈默擦桌，林雨拿着信推门进来。陈默望向窗边，林雨顺着视线看过去，露出微笑。",
+        "composerContent": "\n",
+        "status": "success",
+        "interactive": false,
+        "format": "markdown",
+        "war170ScriptRole": "source",
+        "editing": false,
+        "war170SourceRef": "S@1",
+        "war170SourceSha": "17d3cf19182393a1a827b6120c8264a49f4919912c44ee3cac56f62a9344a465"
+      }
+    },
+    {
+      "id": "war170-script-overall",
+      "type": "multi-format-renderer:document",
+      "title": "N@1 · 作品总览",
+      "position": {
+        "x": 768.916748046875,
+        "y": 136.91668701171875
+      },
+      "width": 420,
+      "height": 350,
+      "metadata": {
+        "content": "# 作品总览\n\n候选 · 未批准 · S@1\n\n林雨收到一封由陈默转交的信，之后读到写信者提出次日于“老地方”等候的邀请；她离开站台，次日回到咖啡馆并看向窗边微笑。写信者身份及窗边对象均未明示。\n\n## 主题 / 弧光\n\n候选：故事可能涉及回应邀约、等待或重新靠近；原文未直接陈述主题。\n\n推断：林雨从持有未拆信、犹豫拆信，发展到读完邀约后转身离开站台，并于次日带信回到咖啡馆。可见行动有所变化，但其内心动机未明说。\n\n## 叙事结构\n\n原文按两章四场顺序展开：第一章“约定”含SC1、SC2；第二章“回来”含SC3、SC4。场景依次由咖啡馆转至火车站，再回到咖啡馆；标注时长合计80秒。\n\n## 信息揭示\n\n信息递进为：SC1交代“他”托陈默转交信；SC2林雨拆信但不呈现内容；SC3揭出次日等候邀约；SC4以林雨回到咖啡馆、看向窗边并微笑收尾，未确认等待者是否出现。\n\n## 缺口\n\n- G1 · unknown：“他”及信中“我”的身份、二者是否为同一人，以及其与林雨的关系均未说明。\n- G2 · unknown：“老地方”具体所指未定义；SC4发生在咖啡馆，但是否为约定地点未确认。\n- G3 · unknown：SC4窗边所见为何物、是否有人在等、林雨是否见到写信者，均未交代。\n- G4 · unknown：咖啡馆至候车厅、候车厅至站台的移动过程、具体时间间隔，以及林雨是否准备乘车，未说明。\n\n## 分析依据\n\n- AN1 · inference：事件顺序支持“转交信—拆信—读到邀约—次日进入咖啡馆”的链条；SC4与邀约在时间上呼应，但林雨离开站台是否由邀约导致、咖啡馆是否就是“老地方”均未确认。\n- AN2 · inference：章节标题可分别联系信中邀约与次日返回；这是标题和情节的解释性对应，不足以确认人物身份或动机。",
+        "status": "success",
+        "format": "markdown",
+        "war170Projection": "overall",
+        "war170Knowledge": "N@1",
+        "war170Source": "S@1"
+      }
+    },
+    {
+      "id": "war170-script-group-CH1",
+      "type": "group",
+      "title": "CH1 · 约定",
+      "position": {
+        "x": 1264.916748046875,
+        "y": 84.91668701171875
+      },
+      "width": 468,
+      "height": 1246,
+      "metadata": {}
+    },
+    {
+      "id": "war170-script-CH1",
+      "type": "multi-format-renderer:document",
+      "title": "CH1 · 约定",
+      "position": {
+        "x": 1288.916748046875,
+        "y": 136.91668701171875
+      },
+      "width": 420,
+      "height": 350,
+      "metadata": {
+        "content": "# 约定\n\n建立信件转交及林雨尚未拆信的状态，并呈现她在候车厅拆信。\n\nSC1 · SC2",
+        "status": "success",
+        "format": "markdown",
+        "war170Projection": "CH1",
+        "war170Knowledge": "N@1",
+        "war170Source": "S@1",
+        "groupId": "war170-script-group-CH1"
+      }
+    },
+    {
+      "id": "war170-script-SC1",
+      "type": "multi-format-renderer:document",
+      "title": "SC1 · 信件交付",
+      "position": {
+        "x": 1288.916748046875,
+        "y": 546.9166870117188
+      },
+      "width": 420,
+      "height": 350,
+      "metadata": {
+        "content": "# 信件交付\n\n咖啡馆 · 20 秒 · N@1 未批准\n\n## 目标与冲突\n\n未知：林雨的明确目标未说明；场内呈现她持有未拆信。\n\n推断：信已交到林雨手中但尚未拆开，形成信息张力；没有明示外部对抗，低头不语的原因不明。\n\n## 转折及状态\n\n事实：陈默转交信并说“他”让他交给林雨；林雨仍低头不语。\n\n进入：林雨坐在窗边，拿着未拆的信。\n\n离开：信已由陈默交到林雨手中；她低头不语，信仍未拆。\n\n承接：推断：SC2继续围绕这封信展开；从咖啡馆到候车厅的具体行程和间隔未交代。\n\n## 事件与因果\n\n- EV1 · fact：陈默将未拆信交给林雨，并转述“他”让自己交信；林雨低头不语。\n\n## 揭示\n\n- RV1 · fact：SC1交代“他”托陈默交信，但未揭示此人的身份或信件内容。\n\n## 原文依据 S@1\n\n> - SC1 咖啡馆/傍晚/20秒：林雨坐在窗边，拿着未拆的信。店员陈默放下咖啡，说“他让我把这个交给你。”林雨低头不语。\n\n范围 7–67",
+        "status": "success",
+        "format": "markdown",
+        "war170Projection": "SC1",
+        "war170Knowledge": "N@1",
+        "war170Source": "S@1",
+        "groupId": "war170-script-group-CH1"
+      }
+    },
+    {
+      "id": "war170-script-SC2",
+      "type": "multi-format-renderer:document",
+      "title": "SC2 · 候车厅拆信",
+      "position": {
+        "x": 1288.916748046875,
+        "y": 956.9166870117188
+      },
+      "width": 420,
+      "height": 350,
+      "metadata": {
+        "content": "# 候车厅拆信\n\n火车站候车厅 · 15 秒 · N@1 未批准\n\n## 目标与冲突\n\n事实：林雨取出并拆开信；她是否以赶车或离开为目标未说明。\n\n事实：林雨拆信前犹豫；广播提示列车即将出发，形成时间压力提示，但她对广播的回应未交代。\n\n## 转折及状态\n\n事实：林雨由犹豫转为拆信；信中文字未在本场呈现。\n\n进入：林雨拖着行李箱在候车厅，取出信。\n\n离开：信已拆开；广播提示列车即将出发。\n\n承接：推断：承接SC1交付的信；场景转至火车站候车厅，具体移动过程与时间间隔未说明。\n\n## 事件与因果\n\n- EV2 · fact：林雨在候车厅取出信，犹豫后拆开；广播提示列车即将出发。\n\nEV2 关联：EV1\n\n## 揭示\n\n- RV2 · fact：SC2交代林雨犹豫后拆信，但未呈现信中文字。\n\n## 原文依据 S@1\n\n> - SC2 火车站候车厅/夜晚/15秒：林雨拖着行李箱，取出信，犹豫后拆开。广播提示列车即将出发。\n\n范围 68–117",
+        "status": "success",
+        "format": "markdown",
+        "war170Projection": "SC2",
+        "war170Knowledge": "N@1",
+        "war170Source": "S@1",
+        "groupId": "war170-script-group-CH1"
+      }
+    },
+    {
+      "id": "war170-script-group-CH2",
+      "type": "group",
+      "title": "CH2 · 回来",
+      "position": {
+        "x": 1804.916748046875,
+        "y": 84.91668701171875
+      },
+      "width": 468,
+      "height": 1246,
+      "metadata": {}
+    },
+    {
+      "id": "war170-script-CH2",
+      "type": "multi-format-renderer:document",
+      "title": "CH2 · 回来",
+      "position": {
+        "x": 1828.916748046875,
+        "y": 136.91668701171875
+      },
+      "width": 420,
+      "height": 350,
+      "metadata": {
+        "content": "# 回来\n\n揭出信中邀约，接续林雨次日回到咖啡馆的行动，并以窗边注视和微笑收尾。\n\nSC3 · SC4",
+        "status": "success",
+        "format": "markdown",
+        "war170Projection": "CH2",
+        "war170Knowledge": "N@1",
+        "war170Source": "S@1",
+        "groupId": "war170-script-group-CH2"
+      }
+    },
+    {
+      "id": "war170-script-SC3",
+      "type": "multi-format-renderer:document",
+      "title": "SC3 · 站台读信",
+      "position": {
+        "x": 1828.916748046875,
+        "y": 546.9166870117188
+      },
+      "width": 420,
+      "height": 350,
+      "metadata": {
+        "content": "# 站台读信\n\n火车站站台 · 20 秒 · N@1 未批准\n\n## 目标与冲突\n\n未知：林雨在本场的明确目标未说明；可见行动为读完信、看向列车并转身离开。\n\n推断：信中邀请以“如果你愿意”为条件，驶来的列车构成离开情境；她是否准备乘车及离开原因未说明。\n\n## 转折及状态\n\n事实：信中次日等候邀约在本场揭示；林雨看着驶来的列车后转身离开，去向未明。\n\n进入：林雨在站台读信，读完后眼眶微红。\n\n离开：读者获知信中邀约；林雨看着驶来的列车，转身离开。\n\n承接：推断：承接SC2拆开的信，SC3呈现林雨读完信；候车厅至站台的移动过程和间隔未交代。\n\n## 事件与因果\n\n- EV3 · fact：林雨读完信；信中写有次日于“老地方”等候的条件式邀约。\n\nEV3 关联：EV2\n\n## 揭示\n\n- RV3 · fact：SC3揭出信中次日于“老地方”等候的条件式邀约；写信者身份仍未明示。\n\n## 原文依据 S@1\n\n> - SC3 火车站站台/夜晚/20秒：林雨读完信，眼眶微红。信中写“如果你愿意，明天我还在老地方等你。”她看着驶来的列车，转身离开。\n\n范围 126–192",
+        "status": "success",
+        "format": "markdown",
+        "war170Projection": "SC3",
+        "war170Knowledge": "N@1",
+        "war170Source": "S@1",
+        "groupId": "war170-script-group-CH2"
+      }
+    },
+    {
+      "id": "war170-script-SC4",
+      "type": "multi-format-renderer:document",
+      "title": "SC4 · 次日回到咖啡馆",
+      "position": {
+        "x": 1828.916748046875,
+        "y": 956.9166870117188
+      },
+      "width": 420,
+      "height": 350,
+      "metadata": {
+        "content": "# 次日回到咖啡馆\n\n咖啡馆 · 25 秒 · N@1 未批准\n\n## 目标与冲突\n\n推断：林雨持信进入咖啡馆，可能是在回应次日邀约；明确目标及是否见到写信者未说明。\n\n未知：本场没有明示冲突；窗边所见及林雨是否与等待者相见未交代。\n\n## 转折及状态\n\n事实：林雨次日清晨持信进入咖啡馆，顺着陈默的视线看向窗边并微笑。\n\n进入：次日清晨，陈默在咖啡馆擦桌；林雨持信推门进来。\n\n离开：林雨看向窗边并微笑；窗边对象或景象未明示。\n\n承接：推断：“次日清晨”接续信中“明天”的邀约；咖啡馆是否即“老地方”未确认。\n\n## 事件与因果\n\n- EV4 · fact：林雨次日清晨持信进入咖啡馆，顺着陈默望向窗边的视线看过去并微笑。\n\nEV4 关联：EV3\n\n## 揭示\n\n- RV4 · candidate：窗边注视与微笑可能暗示有人在场或林雨认出了某个对象，但原文未确认对象或相见。\n\n## 原文依据 S@1\n\n> - SC4 咖啡馆/次日清晨/25秒：陈默擦桌，林雨拿着信推门进来。陈默望向窗边，林雨顺着视线看过去，露出微笑。\n\n范围 193–249",
+        "status": "success",
+        "format": "markdown",
+        "war170Projection": "SC4",
+        "war170Knowledge": "N@1",
+        "war170Source": "S@1",
+        "groupId": "war170-script-group-CH2"
+      }
+    }
+  ],
+  "connections": []
+}

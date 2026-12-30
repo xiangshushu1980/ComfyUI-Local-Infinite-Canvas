@@ -1,0 +1,73 @@
+{
+  "prompt": "B不错",
+  "runId": "549d26fe-caeb-448b-8f4f-a4d783bac853",
+  "status": "completed",
+  "usage": {
+    "inputTokens": 17265,
+    "outputTokens": 127,
+    "totalTokens": 17392,
+    "cacheReadTokens": 16000
+  },
+  "elapsedMs": 5074,
+  "items": [
+    {
+      "id": "42a6a7b5-f484-41d6-b1d3-bf0d8d22e02f",
+      "role": "assistant",
+      "text": "明白，你偏好 **B（CP-2@1）**的日常温度：让情感从咖啡馆里的细节浮现，而不是靠直接表白或煽情表演。\n\n这只是偏好，我不会据此把 B 或相关方案应用到剧本。B 中“陈默主动留位”会新增原文未说明的知情与行动；若想保留 B 的暖意、同时避免替他补设定，可以改由林雨注意到窗边的空位，或由她自己选择坐下。",
+      "managedRunId": "549d26fe-caeb-448b-8f4f-a4d783bac853",
+      "usage": {
+        "inputTokens": 17265,
+        "outputTokens": 127,
+        "cacheReadTokens": 16000
+      }
+    }
+  ],
+  "snapshot": {
+    "latest": "N@6",
+    "entries": [
+      {
+        "ref": "S@1",
+        "kind": "source"
+      },
+      {
+        "ref": "N@5",
+        "kind": "script"
+      },
+      {
+        "ref": "N@6",
+        "kind": "script"
+      },
+      {
+        "ref": "CP-1@1",
+        "title": "SC4情感方案A｜以动作承接旧约",
+        "kind": "document"
+      },
+      {
+        "ref": "CP-2@1",
+        "title": "SC4情感方案B｜用日常习惯留下缺席",
+        "kind": "document"
+      },
+      {
+        "ref": "CP-3@1",
+        "title": "SC4情感方案C｜让微笑带一点迟疑",
+        "kind": "document"
+      },
+      {
+        "ref": "CP-4@1",
+        "title": "SC4情感方案D｜日常留位与迟疑微笑",
+        "kind": "document"
+      },
+      {
+        "ref": "CP-4@2",
+        "title": "SC4情感方案D｜日常留位与迟疑微笑（细化）",
+        "kind": "document"
+      },
+      {
+        "ref": "WK-1@1",
+        "title": "SC4情感方案比较",
+        "kind": "document"
+      }
+    ],
+    "decisions": []
+  }
+}

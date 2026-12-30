@@ -1,0 +1,233 @@
+{
+  "status": "DA3_RAW_OBJECT_SURFACE_INSPECTION",
+  "sourceGLBSHA": "950970dc5e27f797bc253af55aff35be4140602fb1751a2e6eb98831eed280b0",
+  "model": "DA3 Base fp16 single image",
+  "coordinateBasis": "DA3 native camera, Blender=(x,-z,y)",
+  "floorNormal": [
+    -0.0229632143955481,
+    0.8809756745704856,
+    0.4726040114088137
+  ],
+  "tablePlane": {
+    "point": [
+      -0.022082833006380524,
+      -0.005952194477347269,
+      -0.7216862630600203
+    ],
+    "normal": [
+      -0.022253731907109765,
+      0.8961111156259459,
+      0.4432715193510961
+    ],
+    "dotFloorNormal": 0.9994550099841697,
+    "inliers": 23431,
+    "samples": 29675,
+    "thresholdRelative": 0.006
+  },
+  "maskSource": "cup/fork YOLO bounding boxes, all four visualization/test polygons manually defined, NOT YOLO plate/napkin segmentation",
+  "objects": {
+    "napkin": {
+      "maskKind": "manual-polygon",
+      "pixels": 7726,
+      "triangles": 3820,
+      "surfaceMedianXYZDA3": [
+        -0.07943246141076088,
+        -0.01668718488266071,
+        -0.698913077513377
+      ],
+      "planeSignedHeightDistributionRelativeUnits": [
+        -0.001391444896818107,
+        -0.0006413835746933389,
+        0.0007779156330874845,
+        0.01051302311604705,
+        0.012723012895093236
+      ],
+      "surfaceHeightSpreadP90P10DA3": 0.014114457791911342,
+      "imageBBox": [
+        366,
+        262,
+        489,
+        342
+      ],
+      "imagePixelCentroid": [
+        429.568728967124,
+        304.6504012425576
+      ],
+      "medianXYZProjectedUV": [
+        430.87621377256033,
+        305.67562244948573
+      ],
+      "geometryPercentilesXYZDA3": [
+        [
+          -0.12028017615278562,
+          -0.04118897492686907,
+          -0.747129108508428
+        ],
+        [
+          -0.07943246141076088,
+          -0.01668718488266071,
+          -0.698913077513377
+        ],
+        [
+          -0.042104074731469154,
+          0.015329362203677494,
+          -0.6528657297293345
+        ]
+      ]
+    },
+    "plate": {
+      "maskKind": "manual-polygon",
+      "pixels": 7349,
+      "triangles": 3636,
+      "surfaceMedianXYZDA3": [
+        0.04332236076394717,
+        -0.02574739543100198,
+        -0.6736932694911957
+      ],
+      "planeSignedHeightDistributionRelativeUnits": [
+        -0.0010830438880101946,
+        -0.0006379374660810761,
+        0.0005469503793849742,
+        0.010430703782878416,
+        0.014258838513703291
+      ],
+      "surfaceHeightSpreadP90P10DA3": 0.015341882401713487,
+      "imageBBox": [
+        493,
+        283,
+        635,
+        352
+      ],
+      "imagePixelCentroid": [
+        560.9375425227922,
+        316.3656279765955
+      ],
+      "medianXYZProjectedUV": [
+        558.6855447936451,
+        315.99205203609046
+      ],
+      "geometryPercentilesXYZDA3": [
+        [
+          0.0011087018938269466,
+          -0.045399909218152366,
+          -0.6953131655852001
+        ],
+        [
+          0.04332236076394717,
+          -0.02574739543100198,
+          -0.6736932694911957
+        ],
+        [
+          0.09154017517964044,
+          -0.004958982268969218,
+          -0.6394416590531667
+        ]
+      ]
+    },
+    "fork": {
+      "maskKind": "YOLO bbox 0.9346 + human polygon",
+      "pixels": 1547,
+      "triangles": 764,
+      "surfaceMedianXYZDA3": [
+        -0.010758592126270134,
+        -0.03160001213351885,
+        -0.6700841387112936
+      ],
+      "planeSignedHeightDistributionRelativeUnits": [
+        -0.0018526399815733232,
+        -0.0009299206932699231,
+        -0.0003887386514318969,
+        0.00040748600630344695,
+        0.0017080558074726014
+      ],
+      "surfaceHeightSpreadP90P10DA3": 0.0035606957890459245,
+      "imageBBox": [
+        471,
+        278,
+        552,
+        353
+      ],
+      "imagePixelCentroid": [
+        504.98319327731093,
+        319.6748545572075
+      ],
+      "medianXYZProjectedUV": [
+        500.96980600709554,
+        322.4225712486313
+      ],
+      "geometryPercentilesXYZDA3": [
+        [
+          -0.035609904676675797,
+          -0.04755569361150265,
+          -0.7296708365281424
+        ],
+        [
+          -0.010758592126270134,
+          -0.03160001213351885,
+          -0.6700841387112936
+        ],
+        [
+          0.02442214420686166,
+          -0.0013928283452211271,
+          -0.6332651297251384
+        ]
+      ]
+    },
+    "cup": {
+      "maskKind": "YOLO bbox 0.9012 + human polygon",
+      "pixels": 2959,
+      "triangles": 1139,
+      "surfaceMedianXYZDA3": [
+        0.10484182089567184,
+        0.07269310454527537,
+        -0.8000756502151489
+      ],
+      "planeSignedHeightDistributionRelativeUnits": [
+        0.009759456710419768,
+        0.015381818676877827,
+        0.03233322585292224,
+        0.04978731130190489,
+        0.06281699932847097
+      ],
+      "surfaceHeightSpreadP90P10DA3": 0.05305754261805121,
+      "imageBBox": [
+        587,
+        178,
+        630,
+        257
+      ],
+      "imagePixelCentroid": [
+        607.5049003041568,
+        216.43021290976682
+      ],
+      "medianXYZProjectedUV": [
+        606.6141711286737,
+        223.14795594180674
+      ],
+      "geometryPercentilesXYZDA3": [
+        [
+          0.08961798946062724,
+          0.04459986264506976,
+          -0.8052907188733419
+        ],
+        [
+          0.10484182089567184,
+          0.07269310454527537,
+          -0.8000756502151489
+        ],
+        [
+          0.12205214500427246,
+          0.1027223398288091,
+          -0.792772909005483
+        ]
+      ]
+    }
+  },
+  "scale": "DA3-relative units, not meters",
+  "limitations": [
+    "No 3D ground truth",
+    "Mask polygons approximate; are not verified segmentation",
+    "DA3 visible-face depth cannot recover hidden tabletop or mug interior",
+    "Table plane measured from DA3 itself, not independent ground truth"
+  ]
+}

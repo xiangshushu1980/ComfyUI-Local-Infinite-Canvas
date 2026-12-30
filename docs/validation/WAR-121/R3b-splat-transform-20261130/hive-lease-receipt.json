@@ -1,0 +1,10 @@
+{
+  "lease_id": "eea567d0-44ad-40ca-9045-19e7785cfc03",
+  "owner": "canvas-lab-chatgpt-dcr-WAR-121-R3b-splat-transform",
+  "resources": [
+    "gpu:0"
+  ],
+  "ttl_ms": 600000,
+  "source": "hive-resource lease acquire (direct external SplatTransform GPU process)",
+  "verified": true
+}

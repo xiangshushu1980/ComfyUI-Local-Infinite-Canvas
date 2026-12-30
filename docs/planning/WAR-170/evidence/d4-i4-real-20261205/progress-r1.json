@@ -1,0 +1,70 @@
+{
+  "head": "132f42325b414f383aa1be211826a37d2632dba1",
+  "testOnly": true,
+  "cases": {
+    "T1": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 31208,
+        "outputTokens": 521,
+        "totalTokens": 31729,
+        "cacheReadTokens": 0
+      },
+      "elapsedMs": 22031,
+      "latest": "N@6",
+      "entries": [],
+      "decisions": 0
+    },
+    "T2": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 36978,
+        "outputTokens": 1525,
+        "totalTokens": 38503,
+        "cacheReadTokens": 5376
+      },
+      "elapsedMs": 35076,
+      "latest": "N@6",
+      "entries": [
+        {
+          "ref": "WK-1@1",
+          "title": "SC4结尾的戏剧功能与开放性分析",
+          "kind": "document"
+        }
+      ],
+      "decisions": 0
+    },
+    "T3": {
+      "status": "completed",
+      "usage": {
+        "inputTokens": 46741,
+        "outputTokens": 2642,
+        "totalTokens": 49383,
+        "cacheReadTokens": 0
+      },
+      "elapsedMs": 54479,
+      "latest": "N@6",
+      "entries": [
+        {
+          "ref": "CP-1@1",
+          "title": "SC4增强感人度但避免俗套的结尾方案",
+          "kind": "document"
+        },
+        {
+          "ref": "WK-1@1",
+          "title": "SC4结尾的戏剧功能与开放性分析",
+          "kind": "document"
+        }
+      ],
+      "decisions": 0
+    }
+  },
+  "pageErrors": [],
+  "before": {
+    "sourceSha": "17d3cf19182393a1a827b6120c8264a49f4919912c44ee3cac56f62a9344a465",
+    "knowledge": "N@6",
+    "knowledgeSha": "620b40ea9a5ad9e89a4b3c12056a7897a7b99a266dfe84c408e0347bffef4686"
+  },
+  "model": "gpt-6-luna",
+  "error": "AssertionError [ERR_ASSERTION]: T3 did not persist at least two candidates\n    at <anonymous> (/home/sean/projects/canvas-lab/docs/planning/WAR-170/evidence/d4-i4-real-20261205/real-acceptance.mts:77:9)"
+}
