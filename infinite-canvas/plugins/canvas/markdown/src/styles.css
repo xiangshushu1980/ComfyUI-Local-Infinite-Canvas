@@ -34,14 +34,21 @@
     font-size: 0.9em;
 }
 .cnv-md pre {
+    max-width: 100%;
     padding: 12px;
     border-radius: 8px;
     background: rgba(120, 120, 120, 0.14);
-    overflow: auto;
+    /* Render long fenced code/text inside the card without changing the source. */
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: hidden;
+    tab-size: 4;
 }
 .cnv-md pre code {
     padding: 0;
     background: transparent;
+    white-space: inherit;
+    overflow-wrap: inherit;
 }
 .cnv-md ul,
 .cnv-md ol {

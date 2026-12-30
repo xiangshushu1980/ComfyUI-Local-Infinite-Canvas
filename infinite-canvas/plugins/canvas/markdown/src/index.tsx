@@ -73,6 +73,12 @@ function MarkdownEditor({ ctx }: CanvasNodeContentProps) {
             value={value}
             placeholder="# 输入 Markdown"
             onChange={(e) => ctx.updateMetadata({ content: e.target.value })}
+            onKeyDown={(e) => {
+                if (e.key === "Escape") {
+                    e.preventDefault();
+                    ctx.updateMetadata({ editing: false });
+                }
+            }}
             onMouseDown={(e) => e.stopPropagation()}
             onPointerDown={(e) => e.stopPropagation()}
             onWheel={(e) => e.stopPropagation()}
@@ -88,7 +94,7 @@ function MarkdownContent({ ctx }: CanvasNodeContentProps) {
 export default definePlugin({
     id: "markdown",
     name: "Markdown 节点",
-    version: "1.1.0",
+    version: "1.1.1",
     description: "在画布中编辑与渲染 Markdown",
     css,
     nodes: [

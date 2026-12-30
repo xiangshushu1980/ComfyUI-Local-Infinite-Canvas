@@ -1,1 +1,5 @@
-["/plugins/comfyui-params.js", "/plugins/comfyui-lora.js"]
+[
+  "/plugins/comfyui-params.js",
+  "/plugins/comfyui-lora.js",
+  "/plugins/markdown.js"
+]

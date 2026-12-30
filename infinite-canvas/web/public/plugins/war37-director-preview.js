@@ -1,0 +1,1 @@
+../../../../docs/planning/WAR-37/war37-canvas-plugin-preview.js
