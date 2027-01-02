@@ -1,3 +1,5 @@
+> **已归档（2026-12-31）**：本仓库已整体退役存档。当前主力仓库为 `~/projects/canvas-lab-web`（infinite-canvas 上游 fork + 重写 gateway）。归档说明见 `~/projects/archive/README-canvas-lab-main-repo-20261231.md`。以下内容均为历史快照，不代表当前状态。
+
 # Canvas Lab rebuild worktree
 
 - This project starts from the `ComfyUI-Local-Infinite-Canvas` reference repository, not from the upstream-derived `/home/sean/projects/canvas-lab-backup` implementation.
